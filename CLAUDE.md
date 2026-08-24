@@ -225,6 +225,35 @@ Mt. Squaring kills it: a swap would need `a + d == b + c` and
 **The regression test is the probe that found the bug**: close every lane
 that carries nothing, and nothing may move.
 
+## What M4 added (the map, and two traps)
+
+**The layering is: engine -> mapview.py -> app.py -> template -> JS, and
+each layer only consumes.** `mapview.py` (repo root, Flask-free) turns a
+World + Solution into drawing geometry and panel data; every number the
+browser shows exists in that view model first, where `tests/test_app.py`
+reads it. The JS formats and reveals — it computes nothing. Keep it that
+way: any new on-screen number starts life in `mapview.py`.
+
+**Arcs are routed THROUGH their chokepoints** using the edge's chokepoint
+list, which is in transit order from the edge's `from` end (reversed for
+backward flows). Width grows with √volume — linear widths, as the kickoff
+literally asked, make most of the world invisible; the page's legend says
+so.
+
+**`DISPLAY_NUDGE` displaces a few Gulf nodes for legibility.** Display
+only: the dataset's `xy` is untouched, and the nudge applies to node dots
+and arc endpoints alike (test-pinned) so lanes still land on their ports.
+
+**Trap: CSS silently beats SVG presentation attributes.** A per-element
+`text-anchor="end"` lost to the stylesheet's `text-anchor: middle`;
+per-label anchors are inline styles for that reason. Found by measuring
+label bounding boxes in the live DOM, which is also how the layout is
+checked — 14 collisions at first render, 0 shipped.
+
+**Trap: the offline invariant greps for `http`.** Inline SVG needs no
+`xmlns`, so the template carries none, and nothing in templates/ or
+static/ may mention a URL, even in a comment.
+
 ## Data honesty
 
 `DATA_NOTES.md` (arrives at M1) is a product, not paperwork. The rule from
@@ -235,7 +264,7 @@ and expected; **stylized-but-presented-as-sourced is not**.
 
 ## How to run
 
-- `run.bat` — one double-click (Flask app arrives at M4, port **5087**).
+- `run.bat` — one double-click: the map on port **5087** (or `python app.py`).
 - `python verify.py` — smoke test; `--restart` replaces a stale server.
 - `python -m pytest tests/ -q` — the full suite (invariants + unit tests).
 

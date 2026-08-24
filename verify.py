@@ -73,10 +73,13 @@ MUST_CONTAIN = [                               # strings that must appear in the
                                                # "Chokepoint" alone is too generic a word)
 ]
 EXTRA_PAGES = [                                # (path, must-contain) — more pages to smoke-test
+    ("/api/solution", '"total_cost"'),         # the engine's structured data, served as data
+    ("/api/map", '"arcs"'),                    # the view model the page was drawn from
 ]
 STARTUP_TIMEOUT_SECONDS = 20
 SERVED_SOURCES = [                             # what the running app loads or
     "app.py",                                  # serves — the ONLY files whose
+    "mapview.py",                              # (solution -> SVG geometry)
     "engine/**/*.py",                          # edits can make a live server
     "templates/**/*",                          # stale. data/*.json IS here:
     "static/**/*",                             # the world dataset is read-only

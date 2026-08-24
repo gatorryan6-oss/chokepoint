@@ -1,0 +1,371 @@
+"""mapview.py — turn a solved world into drawing geometry.
+
+This module is the bridge between the engine's structured data and the SVG
+the browser shows. It imports NO Flask: everything here is plain Python that
+takes a World and a Solution and returns a JSON-friendly dict (the "view
+model"). app.py hands that dict to a Jinja template; the template draws it.
+That keeps the invariant intact: the map is a CONSUMER of the solve's data,
+never its owner — every number on screen exists in the view model first,
+where a test can read it.
+
+Geometry decisions, in plain English:
+
+- Node and chokepoint positions come from the dataset's `xy` fields (0-100
+  map coordinates, set at M1), scaled to the SVG canvas. Nothing here
+  invents a position.
+- A flow arc is routed THROUGH its chokepoints: the edge's chokepoint list
+  is in transit order from the edge's `from` end (checked against the
+  dataset at M4), so the waypoints are simply from-node, each strait in
+  order, to-node — reversed when the solver sent the cargo backward along
+  the lane. This is the whole point of the schematic: every lane visibly
+  squeezes through its strait.
+- Arc width grows with the SQUARE ROOT of volume, not linearly. The kickoff
+  says "width proportional to volume", but volumes span 0.1 to 184 Mt/yr:
+  linear widths make nine-tenths of the world's plumbing invisible. The
+  legend on the page says so.
+- Lanes shared by two commodities get a small perpendicular offset per
+  commodity so the arcs sit side by side like metro lines instead of
+  covering each other.
+"""
+import math
+
+from engine.solve import DUAL_EXPLAINER, RENT_EXPLAINER
+
+CANVAS_W, CANVAS_H = 1240, 700
+MARGIN_X, MARGIN_Y = 50, 40
+EPS = 1e-9
+
+COMMODITY_LABELS = {"crude_oil": "Crude oil", "lng": "LNG", "grain": "Grain"}
+
+# Perpendicular offset (px) per commodity, so three flows on one lane read
+# as three parallel metro lines rather than one smear.
+LANE_OFFSET = {"crude_oil": 0.0, "lng": 5.0, "grain": -5.0}
+
+# DISPLAY-ONLY nudges, in the dataset's 0-100 units. Metro maps displace
+# geography for legibility; the Persian Gulf cluster (seven nodes plus the
+# Hormuz badge inside ~6 map units) is unreadable at true positions. The
+# DATASET's xy is untouched — these apply to dots and arc endpoints alike,
+# so lanes still land exactly on their nodes.
+DISPLAY_NUDGE = {
+    "kuwait": (58.8, 41.0),
+    "iran": (65.3, 38.0),
+    "qatar": (60.4, 44.3),
+    "uae": (63.0, 46.3),
+    "oman": (66.2, 47.3),
+    "saudi_arabia": (59.0, 45.8),
+    "turkey": (56.0, 36.6),
+    "southeast_asia": (79.8, 54.8),
+    "east_africa": (56.3, 56.5),
+}
+
+# Short labels for the map itself; panels and tooltips keep the full
+# dataset names. Anything not listed falls back to the name with its
+# parenthetical stripped ("West Africa (Nigeria, ...)" -> "West Africa").
+SHORT_NAMES = {
+    "europe_nw": "Europe NW",
+    "europe_med": "Europe Med",
+    "united_kingdom": "UK",
+    "uae": "UAE",
+}
+CP_SHORT_NAMES = {
+    "hormuz": "Hormuz", "suez": "Suez", "malacca": "Malacca",
+    "bab_el_mandeb": "Bab el-Mandeb", "panama": "Panama",
+    "bosphorus": "Bosphorus",
+}
+# Chokepoints whose name sits ABOVE the badge because nodes crowd below it.
+CP_LABEL_ABOVE = {"hormuz", "malacca", "panama"}
+
+# Where a node's label sits relative to its dot: (side, dy). Side "start"
+# puts the text to the right, "end" to the left, "middle" underneath
+# (the default). Chosen by measuring collisions in the rendered page.
+LABEL_POS = {
+    "iraq": ("middle", "above"),
+    "kuwait": ("end", 0),
+    "iran": ("start", -1),
+    "qatar": ("middle", "above"),
+    "uae": ("start", 0),
+    "saudi_arabia": ("start", "below"),
+    "india": ("start", 0),
+    "japan": ("start", 0),
+    "south_korea": ("end", 0),
+    "southeast_asia": ("start", 0),
+}
+
+
+def _short_name(node):
+    return SHORT_NAMES.get(node.id, node.name.split(" (")[0])
+
+
+def _node_xy(node):
+    return DISPLAY_NUDGE.get(node.id, node.xy)
+
+MAX_ARC_WIDTH = 11.0   # px, for the single biggest flow on the map
+MIN_ARC_WIDTH = 1.1    # px, so the smallest real flow is still a line
+
+# Shown on an idle chokepoint so 0% does not read as a bug (M2 deferral):
+# the model carries crude, LNG and grain on hand-curated lanes, and some
+# straits earn their fame on cargo outside that set.
+IDLE_NOTE = (
+    "Idle in this solve. Real traffic here is dominated by cargo this "
+    "model does not carry (containers, refined products) or by routings "
+    "its curated lanes do not use — expected, not a bug."
+)
+
+
+def _px(xy):
+    """Dataset 0-100 coordinates -> canvas pixels."""
+    x, y = xy
+    return (MARGIN_X + x / 100.0 * (CANVAS_W - 2 * MARGIN_X),
+            MARGIN_Y + y / 100.0 * (CANVAS_H - 2 * MARGIN_Y))
+
+
+def _unit_perp(p0, p1):
+    """Unit vector perpendicular to the line p0 -> p1."""
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    length = math.hypot(dx, dy) or 1.0
+    return (-dy / length, dx / length)
+
+
+def _rounded_path(points, corner=14.0):
+    """An SVG path through `points`: straight segments with the elbows cut
+    into quadratic curves, which is what makes it read as a metro line
+    rather than a jagged wire."""
+    if len(points) == 2:
+        (x0, y0), (x1, y1) = points
+        return f"M {x0:.1f} {y0:.1f} L {x1:.1f} {y1:.1f}"
+    d = [f"M {points[0][0]:.1f} {points[0][1]:.1f}"]
+    for i in range(1, len(points) - 1):
+        prev, here, nxt = points[i - 1], points[i], points[i + 1]
+        len_in = math.hypot(here[0] - prev[0], here[1] - prev[1])
+        len_out = math.hypot(nxt[0] - here[0], nxt[1] - here[1])
+        r_in = min(corner, len_in / 2)
+        r_out = min(corner, len_out / 2)
+        # entry point: back off along the incoming segment
+        ex = here[0] - (here[0] - prev[0]) / (len_in or 1) * r_in
+        ey = here[1] - (here[1] - prev[1]) / (len_in or 1) * r_in
+        # exit point: ahead along the outgoing segment
+        sx = here[0] + (nxt[0] - here[0]) / (len_out or 1) * r_out
+        sy = here[1] + (nxt[1] - here[1]) / (len_out or 1) * r_out
+        d.append(f"L {ex:.1f} {ey:.1f}")
+        d.append(f"Q {here[0]:.1f} {here[1]:.1f} {sx:.1f} {sy:.1f}")
+    d.append(f"L {points[-1][0]:.1f} {points[-1][1]:.1f}")
+    return " ".join(d)
+
+
+def arc_points(world, flow):
+    """The pixel waypoints a flow's arc passes through, in travel order:
+    origin node, each chokepoint on the lane (transit order, reversed for a
+    backward flow), destination node. Offset sideways per commodity so
+    shared lanes stay readable."""
+    edge = world.edge(flow["edge"])
+    cps = list(edge.chokepoints)
+    if flow.get("direction") == "backward":
+        cps = cps[::-1]
+    points = [_px(_node_xy(world.node(flow["from"])))]
+    points += [_px(world.chokepoint(cp).xy) for cp in cps]
+    points.append(_px(_node_xy(world.node(flow["to"]))))
+
+    offset = LANE_OFFSET.get(flow["commodity"], 0.0)
+    if offset and len(points) >= 2:
+        perp = _unit_perp(points[0], points[-1])
+        # endpoints stay pinned to their nodes; only the middle shifts
+        points = ([points[0]]
+                  + [(x + perp[0] * offset, y + perp[1] * offset)
+                     for x, y in points[1:-1]]
+                  + [points[-1]])
+        if len(points) == 2:
+            # a straight lane bows gently instead, so parallel commodities
+            # separate: quadratic through an offset midpoint
+            mid = ((points[0][0] + points[1][0]) / 2 + perp[0] * offset * 3,
+                   (points[0][1] + points[1][1]) / 2 + perp[1] * offset * 3)
+            points = [points[0], mid, points[1]]
+    return points
+
+
+def _width(volume, vmax):
+    return round(MIN_ARC_WIDTH
+                 + (MAX_ARC_WIDTH - MIN_ARC_WIDTH)
+                 * math.sqrt(volume / vmax), 2) if vmax > 0 else MIN_ARC_WIDTH
+
+
+def _node_panel(world, sol, node):
+    """One region's balance sheet, per commodity: production (used vs
+    capacity), consumption, shortage, the price proxy with its two duals,
+    and imports/exports by route. Everything the click-through panel shows
+    is computed HERE, where a test can read it — the JS only formats."""
+    used = {(r["node"], r["commodity"]): r["volume"]
+            for r in sol.production_used}
+    short = {(r["node"], r["commodity"]): r["volume"] for r in sol.shortages}
+    price = {(r["node"], r["commodity"]): r for r in sol.prices}
+
+    commodities = {}
+    for c in sorted(world.commodities):
+        imports = sorted(
+            [{"other": f["from"], "other_name": world.node(f["from"]).name,
+              "volume": round(f["volume"], 2),
+              "mode": world.edge(f["edge"]).mode,
+              "via": [world.chokepoint(cp).name for cp in f["chokepoints"]]}
+             for f in sol.flows
+             if f["commodity"] == c and f["to"] == node.id],
+            key=lambda r: -r["volume"])
+        exports = sorted(
+            [{"other": f["to"], "other_name": world.node(f["to"]).name,
+              "volume": round(f["volume"], 2),
+              "mode": world.edge(f["edge"]).mode,
+              "via": [world.chokepoint(cp).name for cp in f["chokepoints"]]}
+             for f in sol.flows
+             if f["commodity"] == c and f["from"] == node.id],
+            key=lambda r: -r["volume"])
+        p = price.get((node.id, c))
+        commodities[c] = {
+            "label": COMMODITY_LABELS.get(c, c),
+            "production_capacity": round(node.production.get(c, 0.0), 2),
+            "production_used": round(used.get((node.id, c), 0.0), 2),
+            "consumption": round(node.consumption.get(c, 0.0), 2),
+            "shortage": round(short.get((node.id, c), 0.0), 2),
+            # the price proxy IS the sum of the two duals (M3.5); both parts
+            # ride along so the number on screen can be taken apart
+            "price": None if p is None else {
+                "price": round(p["price"], 2),
+                "dual": round(p["dual"], 4),
+                "shortage_bound_dual": round(p["shortage_bound_dual"], 4),
+                "determinate": bool(p["determinate"]),
+                "cut_off": bool(p.get("cut_off", False)),
+            },
+            "imports": imports,
+            "exports": exports,
+        }
+    return {"id": node.id, "name": node.name, "commodities": commodities}
+
+
+def _chokepoint_panel(world, sol, cp, util_rec):
+    """What a chokepoint badge opens into: how full, what the squeeze is
+    worth, and the lanes that pass through it, biggest first."""
+    lanes = sorted(
+        [{"from": f["from"], "from_name": world.node(f["from"]).name,
+          "to": f["to"], "to_name": world.node(f["to"]).name,
+          "commodity": f["commodity"],
+          "commodity_label": COMMODITY_LABELS.get(f["commodity"]),
+          "volume": round(f["volume"], 2)}
+         for f in sol.flows if cp.id in f["chokepoints"]],
+        key=lambda r: -r["volume"])
+    return {
+        "id": cp.id, "name": cp.name,
+        "used": round(util_rec["used"], 1),
+        "capacity": round(util_rec["capacity"], 1),
+        "utilization": round(util_rec["utilization"], 4),
+        "congestion_rent": round(util_rec["congestion_rent"], 4),
+        "capacity_basis": (
+            "Capacity here is DERIVED from peak observed transit, not an "
+            "engineering figure — the honest weak point of the dataset "
+            "(see DATA_NOTES.md)."),
+        "lanes": lanes,
+        "note": IDLE_NOTE if util_rec["used"] <= EPS else None,
+    }
+
+
+def view_model(world, sol, solve_ms=None):
+    """Everything the map page needs, as one JSON-friendly dict."""
+    vmax = max((f["volume"] for f in sol.flows), default=0.0)
+
+    arcs = []
+    for f in sorted(sol.flows, key=lambda f: -f["volume"]):
+        points = arc_points(world, f)
+        arcs.append({
+            "edge": f["edge"],
+            "mode": world.edge(f["edge"]).mode,
+            "commodity": f["commodity"],
+            "commodity_label": COMMODITY_LABELS.get(f["commodity"]),
+            "from": f["from"], "from_name": world.node(f["from"]).name,
+            "to": f["to"], "to_name": world.node(f["to"]).name,
+            "volume": round(f["volume"], 2),
+            "freight": round(f["cost"], 1),
+            "via": [world.chokepoint(cp).name for cp in f["chokepoints"]],
+            "width": _width(f["volume"], vmax),
+            "path": _rounded_path(points),
+        })
+
+    short_nodes = {s["node"] for s in sol.shortages if s["volume"] > EPS}
+    tmax = max((sum(n.production.values()) + sum(n.consumption.values())
+                for n in world.nodes), default=1.0)
+    nodes = []
+    for n in world.nodes:
+        x, y = _px(_node_xy(n))
+        t = sum(n.production.values()) + sum(n.consumption.values())
+        r = round(4.0 + 9.0 * math.sqrt(t / tmax), 1)
+        side, dy = LABEL_POS.get(n.id, ("middle", 0))
+        if dy == "above":
+            label_x, label_y = 0, -(r + 6)
+        elif dy == "below":
+            # below the dot but left-aligned at its edge, for a wide label
+            # that must not spill sideways into a neighbour
+            label_x, label_y = -r, r + 11
+        elif side == "middle":
+            label_x, label_y = 0, r + 11
+        else:
+            label_x = (r + 5) if side == "start" else -(r + 5)
+            label_y = 3.5 + dy
+        nodes.append({
+            "id": n.id, "name": n.name,
+            "label": _short_name(n),
+            "x": round(x, 1), "y": round(y, 1),
+            "r": r,
+            "anchor": "middle" if dy == "above" else side,
+            "label_x": round(label_x, 1), "label_y": round(label_y, 1),
+            "has_shortage": n.id in short_nodes,
+        })
+
+    util_by_id = {u["chokepoint"]: u for u in sol.utilizations}
+    chokepoints = []
+    for cp in world.chokepoints:
+        x, y = _px(cp.xy)
+        u = util_by_id[cp.id]
+        chokepoints.append({
+            "id": cp.id, "name": cp.name,
+            "label": CP_SHORT_NAMES.get(cp.id, cp.name),
+            "label_y": -20 if cp.id in CP_LABEL_ABOVE else 27,
+            "x": round(x, 1), "y": round(y, 1),
+            "used": round(u["used"], 1),
+            "capacity": round(u["capacity"], 1),
+            "utilization": round(u["utilization"], 4),
+            "pct": round(u["utilization"] * 100, 1),
+            "congestion_rent": round(u["congestion_rent"], 4),
+            "level": ("high" if u["utilization"] >= 0.8 else
+                      "mid" if u["utilization"] >= 0.5 else "low"),
+        })
+
+    moved = {c: round(sum(f["volume"] for f in sol.flows
+                          if f["commodity"] == c), 1)
+             for c in sorted(world.commodities)}
+
+    return {
+        "canvas": {"w": CANVAS_W, "h": CANVAS_H},
+        "meta": {
+            "baseline_year": world.raw.get("baseline_year"),
+            "unit": world.raw.get("unit"),
+            "total_cost": round(sol.total_cost, 1),
+            "shortage_total": round(sum(s["volume"]
+                                        for s in sol.shortages), 2),
+            "solve_ms": None if solve_ms is None else round(solve_ms),
+            "tie_broken": sol.tie_broken,
+            "moved": moved,
+            "n_nodes": len(world.nodes),
+            "n_edges": len(world.edges),
+            "n_chokepoints": len(world.chokepoints),
+        },
+        "arcs": arcs,
+        "nodes": nodes,
+        "chokepoints": chokepoints,
+        "panel": {n.id: _node_panel(world, sol, n) for n in world.nodes},
+        "chokepoint_panel": {
+            cp.id: _chokepoint_panel(world, sol, cp, util_by_id[cp.id])
+            for cp in world.chokepoints},
+        "explainers": {
+            "dual": DUAL_EXPLAINER,
+            "rent": RENT_EXPLAINER,
+            "width": ("Arc width grows with the square root of volume — "
+                      "linear widths would make most of the world's "
+                      "plumbing invisible next to the biggest lanes."),
+        },
+        "commodity_labels": COMMODITY_LABELS,
+    }

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chokepoint · world trade network</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Chokepoint <span class="dim">· world trade network</span></h1>
+    <p class="sub">baseline {{ vm.meta.baseline_year }} —
+      {{ vm.meta.n_nodes }} regions, {{ vm.meta.n_edges }} lanes,
+      {{ vm.meta.n_chokepoints }} chokepoints · unit {{ vm.meta.unit }}</p>
+  </div>
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-label">total system cost</span>
+      <span class="stat-value">{{ "{:,.1f}".format(vm.meta.total_cost) }}</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">unmet demand</span>
+      {% if vm.meta.shortage_total > 0 %}
+        <span class="stat-value bad">{{ vm.meta.shortage_total }} Mt/yr</span>
+      {% else %}
+        <span class="stat-value good">none</span>
+      {% endif %}
+    </div>
+    <div class="stat">
+      <span class="stat-label">solved in</span>
+      <span class="stat-value">{{ vm.meta.solve_ms }} ms</span>
+    </div>
+  </div>
+  <nav class="filters" id="filters">
+    <button data-commodity="all" class="active">All</button>
+    <button data-commodity="crude_oil"><i class="swatch c-crude_oil"></i>Crude oil
+      <span class="mt">{{ "{:,.0f}".format(vm.meta.moved.crude_oil) }} Mt</span></button>
+    <button data-commodity="lng"><i class="swatch c-lng"></i>LNG
+      <span class="mt">{{ "{:,.0f}".format(vm.meta.moved.lng) }} Mt</span></button>
+    <button data-commodity="grain"><i class="swatch c-grain"></i>Grain
+      <span class="mt">{{ "{:,.0f}".format(vm.meta.moved.grain) }} Mt</span></button>
+  </nav>
+</header>
+
+<main>
+  <div id="mapwrap">
+    <svg id="map" viewBox="0 0 {{ vm.canvas.w }} {{ vm.canvas.h }}"
+         data-filter="all" role="img"
+         aria-label="Schematic map of world trade flows">
+
+      <g id="arcs">
+        {% for a in vm.arcs %}
+        <path class="arc c-{{ a.commodity }}{% if a.mode == 'pipeline' %} pipe{% endif %}"
+              d="{{ a.path }}"
+              stroke-width="{{ a.width }}" data-i="{{ loop.index0 }}"/>
+        {% endfor %}
+      </g>
+
+      <g id="chokepoints">
+        {% for cp in vm.chokepoints %}
+        <g class="cp cp-{{ cp.level }}" data-id="{{ cp.id }}"
+           transform="translate({{ cp.x }},{{ cp.y }})">
+          <circle class="cp-hit" r="20"/>
+          <circle class="cp-ring-bg" r="13" pathLength="100"/>
+          <circle class="cp-ring" r="13" pathLength="100"
+                  stroke-dasharray="{{ cp.pct }} 100"
+                  transform="rotate(-90)"/>
+          <text class="cp-pct" y="3.5">{{ cp.pct | round | int }}%</text>
+          <text class="cp-name" y="{{ cp.label_y }}">{{ cp.label }}</text>
+        </g>
+        {% endfor %}
+      </g>
+
+      <g id="nodes">
+        {% for n in vm.nodes %}
+        <g class="node{% if n.has_shortage %} short{% endif %}"
+           data-id="{{ n.id }}" transform="translate({{ n.x }},{{ n.y }})">
+          <circle class="node-hit" r="{{ [n.r + 6, 12] | max }}"/>
+          <circle class="node-dot" r="{{ n.r }}"/>
+          <text class="node-name" x="{{ n.label_x }}" y="{{ n.label_y }}"
+                style="text-anchor: {{ n.anchor }}">{{ n.label }}</text>
+        </g>
+        {% endfor %}
+      </g>
+    </svg>
+    <div id="tooltip" hidden></div>
+    <p class="mapnote">{{ vm.explainers.width }}
+      Click a region or a chokepoint to open its balance sheet.</p>
+  </div>
+
+  <aside id="panel">
+    <div id="panel-empty">
+      <h2>The world's plumbing, solved</h2>
+      <p>This is the cheapest way to satisfy the world's demand for crude
+        oil, LNG and grain — one minimum-cost flow across
+        {{ vm.meta.n_edges }} lanes, squeezed through
+        {{ vm.meta.n_chokepoints }} chokepoints.</p>
+      <p>Click any <strong>region</strong> for its balance sheet —
+        production, consumption, imports by route, and its price proxy.
+        Click a <strong>chokepoint ring</strong> for how full it is and
+        what passes through.</p>
+      <p class="explainer">{{ vm.explainers.dual }}</p>
+      <p class="explainer">{{ vm.explainers.rent }}</p>
+    </div>
+    <div id="panel-content" hidden></div>
+  </aside>
+</main>
+
+<script>window.CHOKEPOINT = {{ vm | tojson }};</script>
+<script src="{{ url_for('static', filename='map.js') }}"></script>
+</body>
+</html>

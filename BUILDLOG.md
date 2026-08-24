@@ -20,10 +20,18 @@ Entry format:
 
 - **Committed:** M0 (repo scaffolding), M1 (the world, headless), M2 (the
   equilibrium solver, headless), M3 (shocks and deltas, headless), M3.5
-  (both of M3's open bugs fixed). Next up:
-  **M4 — the map** (Flask app on port 5087, server-generated schematic SVG,
-  flow arcs, chokepoint badges, click-through node panel; baseline view
-  only).
+  (both of M3's open bugs fixed), M4 (the map — Flask on port 5087,
+  server-rendered schematic SVG, baseline view). Next up:
+  **M5 — the shock console** (build scenarios in the interface, apply,
+  comparison view: changed arcs, price-delta table, shortage flags,
+  who-got-hurt ranking; save/load scenario files). M5 ends Phase 1 —
+  STOP for confirmation after it.
+- **The app:** `app.py` (the only file that imports Flask) loads the world
+  and solves the baseline once at startup, then serves the map page plus
+  `/api/solution` (the engine's Solution as JSON) and `/api/map` (the view
+  model the page was drawn from). `mapview.py` (repo root, Flask-free) is
+  the (world, solution) -> drawing-geometry translator; it is in verify.py's
+  SERVED_SOURCES. Launch: `run.bat` or `python app.py`.
 - **The shock engine:** `engine/shock.py`. `load_scenario`, `plan`,
   `apply`, `diff`, `cheapest_route`, and the CLI. Two solves in ~25 ms.
   Seven scenarios in `scenarios/`, one worked example per operation.
@@ -94,6 +102,64 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-24 — M4: The map
+
+- Shipped: `app.py` (Flask, port 5087 — the only file on the Flask side of
+  the boundary), `mapview.py` (Flask-free: World + Solution in, drawing
+  geometry out), `templates/map.html` (the SVG is rendered server-side by
+  Jinja), `static/style.css` + `static/map.js` (hover tooltips, commodity
+  filters, click-through panels — formats only, computes nothing), and
+  `tests/test_app.py` (15 cases). **Checkpoint met:** the world's plumbing
+  at a glance — 78 flow arcs routed *through* their chokepoints, width
+  scaling with volume, color by commodity, pipelines dashed; chokepoint
+  badges are utilization rings (Hormuz 59.2%, matching the M2 report);
+  clicking a region opens its balance sheet (production used vs capacity,
+  consumption, shortage, imports/exports by route, price proxy shown with
+  both of its duals); clicking a chokepoint itemises what squeezes through,
+  its congestion rent, and the derived-capacity caveat. Tests: **129
+  passed, 1 skipped** — every one of M0's 16 invariants is now armed,
+  including the offline-map check. `verify.py` PASS, now also smoke-testing
+  `/api/solution` and `/api/map`.
+
+- Deferred: nothing new. The map is baseline-only by design; shocks arrive
+  on it at M5.
+
+- Open bugs: none known.
+
+- Decisions:
+  * **Arc width grows with the square root of volume, not linearly.** The
+    kickoff says "proportional", but volumes span 0.1–184 Mt/yr and linear
+    widths make nine-tenths of the plumbing invisible. The legend on the
+    page says so out loud.
+  * **Display-only nudges for the Persian Gulf cluster.** Seven nodes plus
+    the Hormuz badge sit inside ~6 map units and were unreadable at true
+    positions. `mapview.DISPLAY_NUDGE` shifts them slightly — applied to
+    node dots and arc endpoints ALIKE (a test pins this), so lanes still
+    land exactly on their ports. The dataset's `xy` is untouched.
+  * **Short labels on the map, full names everywhere else.** "West Africa
+    (Nigeria, Angola, Gabon)" is a panel name, not a map label.
+  * **Every number the panel shows is computed in `mapview.py`**, where a
+    test can read it; the JS only formats. Panel prices carry `determinate`,
+    `dual` and `shortage_bound_dual`, so the screen never prints an
+    indeterminate dual and any price can be taken apart (tests pin both).
+  * **`mapview.py` lives at repo root, not in `engine/`.** It is
+    presentation (geometry, labels, nudges), so it does not belong in the
+    model — but it imports no Flask, so it stays testable headless. Added
+    to `SERVED_SOURCES` in verify.py so editing it makes a live server
+    count as stale.
+  * **An idle chokepoint explains itself.** Panama at 0% carries a note
+    that its real traffic is cargo this model does not carry (the M2
+    deferral, now on screen where it was needed).
+  * **Trap for the next person: CSS beats SVG presentation attributes.**
+    `text-anchor="end"` on the element silently lost to `text-anchor:
+    middle` in the stylesheet; per-label anchors had to move to inline
+    styles. Found by measuring, not by looking.
+  * **Label layout was verified by measuring the rendered DOM** (bounding
+    boxes of every label, dot and ring, checked for pairwise overlap in the
+    live browser): 14 collisions at first render, 0 after the nudges. The
+    screenshot path was unavailable, and the measurement turned out to be
+    the better instrument anyway.
 
 ## 2026-08-24 — M3.5: Both of M3's open bugs, fixed
 
