@@ -1,0 +1,376 @@
+"""Invariant tests for Chokepoint — the checkable rules from kickoff §2 and §5.
+
+These guard the design decisions that must never silently break:
+  (a) verify.py and run.bat agree on this project's dedicated port (5087),
+      and that port collides with no other project on this machine,
+  (b) the identity marker is set: MUST_CONTAIN[0] == "Chokepoint · world
+      trade network", never empty ("Chokepoint" alone is a common word),
+  (c) engine/ imports cleanly with Flask absent — the engine is a pure
+      headless package; Flask lives on the other side of the API boundary,
+  (d) exactly three commodities in Phase 1 (crude oil, LNG, grain), and the
+      dataset ships with DATA_NOTES.md recording sources,
+  (e) solves are deterministic — same world in, identical numbers out,
+  (f) flow is conserved at every node: what arrives + what is produced =
+      what leaves + what is consumed + what goes short,
+  (g) no edge or chokepoint carries more than its capacity,
+  (h) MONOTONICITY — restricting the network (closing an edge, cutting a
+      capacity) can never REDUCE total system cost. This is the beautiful
+      tripwire: a shrunken feasible set cannot contain a cheaper optimum, so
+      if this ever fires, the model is broken, full stop,
+  (i) shortage is explicit, never hidden — unmet demand is reported as a
+      number, not absorbed by a fudge,
+  (j) prices are the solver's duals, not a separate invented calculation,
+  (k) single-period static — solve() takes no time/period argument,
+  (l) apply() never mutates the world handed to it,
+  (m) the map is fully offline — no external URLs in templates/ or static/.
+
+Engine-dependent tests SKIP with a loud reason until the relevant module
+exists (world at M1, solver at M2, shock at M3). They arm themselves
+automatically — do not delete the skips, just build the milestones.
+
+Run: python -m pytest tests/test_invariants.py -q
+"""
+import inspect
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+# Ports already owned by other projects on this machine (surveyed from their
+# verify.py files at M0, 2026-08-24). 5000 is Flask's default and belongs to
+# nobody — taking it is how two projects end up fighting over one port.
+FORBIDDEN_PORTS = {5000, 5050, 5055, 5057, 5077, 5078, 5079, 5080, 5081,
+                   5082, 5083, 5084, 5085, 5086, 8000, 8501, 8503, 8504}
+
+IDENTITY_MARKER = "Chokepoint · world trade network"
+
+# Phase 1 commodities, locked by kickoff §2. Semiconductors are deferred.
+COMMODITIES = {"crude_oil", "lng", "grain"}
+
+WORLD_FILE = ROOT / "data" / "world.json"
+
+# How close is "equal" for floating-point money and volumes. Flows are at
+# millions-of-tonnes scale, so 1e-6 is far below anything meaningful.
+TOL = 1e-6
+
+
+def _read(p: Path) -> str:
+    return p.read_text(encoding="utf-8", errors="replace")
+
+
+def _module_or_skip(name, arrives):
+    """Import an engine module or skip the calling test loudly."""
+    try:
+        return __import__(name, fromlist=["_"])
+    except ImportError:
+        pytest.skip(f"{name} doesn't exist yet (arrives at {arrives}) — "
+                    "this invariant arms itself when it does")
+
+
+def _world_or_skip():
+    """Load the curated world, or skip until M1 has built it."""
+    if not WORLD_FILE.exists():
+        pytest.skip("data/world.json doesn't exist yet (arrives at M1) — "
+                    "this invariant arms itself when it does")
+    world_mod = _module_or_skip("engine.world", "M1")
+    return world_mod.load(WORLD_FILE)
+
+
+def _solved_or_skip():
+    """Baseline world + its solution, or skip until M2 has a solver."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    return world, solver.solve(world)
+
+
+def _get(obj, name, default=None):
+    """Read `name` off an object OR a dict — so these invariants stay true
+    whether the engine returns dataclasses or plain dicts. The rules below
+    are about the NUMBERS being right, not about which container holds them;
+    freezing the container here would fail an honest refactor for no reason.
+    """
+    if isinstance(obj, dict):
+        return obj.get(name, default)
+    return getattr(obj, name, default)
+
+
+# ---------------------------------------------------------------- (a) port
+def test_port_agreement_between_verify_and_runbat():
+    vm = re.search(r"^PORT\s*=\s*(\d+)", _read(ROOT / "verify.py"), re.M)
+    rm = re.search(r"set\s+PORT\s*=\s*(\d+)", _read(ROOT / "run.bat"), re.I)
+    assert vm, "could not find `PORT = <n>` in verify.py"
+    assert rm, "could not find `set PORT=<n>` in run.bat"
+    assert vm.group(1) == rm.group(1), (
+        f"port mismatch: verify.py={vm.group(1)} run.bat={rm.group(1)}"
+    )
+
+
+def test_port_is_dedicated_not_borrowed():
+    vm = re.search(r"^PORT\s*=\s*(\d+)", _read(ROOT / "verify.py"), re.M)
+    port = int(vm.group(1))
+    assert port not in FORBIDDEN_PORTS, (
+        f"port {port} belongs to another project on this machine"
+    )
+
+
+# ------------------------------------------------------ (b) identity marker
+def test_identity_marker_is_set():
+    src = _read(ROOT / "verify.py")
+    m = re.search(r"MUST_CONTAIN\s*=\s*\[[^\n]*\n\s*\"([^\"]*)\"", src)
+    assert m, "could not find MUST_CONTAIN[0] in verify.py"
+    assert m.group(1) == IDENTITY_MARKER, (
+        f"MUST_CONTAIN[0] must be the identity marker {IDENTITY_MARKER!r}, "
+        f"got {m.group(1)!r} (an empty or generic marker is a failure, "
+        "not a default)"
+    )
+
+
+# ------------------------------------- (c) engine imports with Flask absent
+def test_engine_imports_cleanly_with_flask_absent():
+    """Import engine and EVERY submodule in a subprocess where any attempt
+    to import flask raises. If this fails, a Flask import has leaked across
+    the API boundary into the headless engine."""
+    probe = (
+        "import sys, importlib, importlib.abc, pkgutil\n"
+        "class _Block(importlib.abc.MetaPathFinder):\n"
+        "    def find_spec(self, name, path=None, target=None):\n"
+        "        if name == 'flask' or name.startswith('flask.'):\n"
+        "            raise ImportError('BLOCKED: engine tried to import flask')\n"
+        "        return None\n"
+        "sys.meta_path.insert(0, _Block())\n"
+        "import engine\n"
+        "for m in pkgutil.walk_packages(engine.__path__, 'engine.'):\n"
+        "    importlib.import_module(m.name)\n"
+        "print('engine imported clean:', "
+        "sorted(n for n in sys.modules if n.startswith('engine')))\n"
+    )
+    out = subprocess.run([sys.executable, "-c", probe], cwd=ROOT,
+                         capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0, (
+        "engine/ failed to import with Flask blocked:\n" + out.stderr
+    )
+
+
+# ------------------------------------------- (d) three commodities, sourced
+def test_exactly_three_commodities():
+    """Kickoff §2 locks Phase 1 to crude oil, LNG and grain. A fourth
+    commodity appearing here means scope crept in without a decision."""
+    world = _world_or_skip()
+    raw = _get(world, "commodities", [])
+    got = {str(_get(c, "id", c)) for c in raw}
+    assert got == COMMODITIES, (
+        f"Phase 1 commodities are {sorted(COMMODITIES)}; world.json has "
+        f"{sorted(got)}. Semiconductors are deferred by decision, not by "
+        "oversight — add a commodity only with a kickoff amendment."
+    )
+
+
+def test_data_notes_exist_and_cite_sources():
+    """The dataset is stylized but HONEST: every figure's origin and every
+    simplification is written down where a curious human can read it."""
+    if not WORLD_FILE.exists():
+        pytest.skip("world dataset arrives at M1 — this arms itself then")
+    notes = ROOT / "DATA_NOTES.md"
+    assert notes.exists(), (
+        "DATA_NOTES.md is missing. The curated dataset is only defensible "
+        "if its sources and simplifications are recorded alongside it."
+    )
+    text = _read(notes)
+    assert len(text) > 500, "DATA_NOTES.md is too thin to document anything"
+    for commodity in ("oil", "LNG", "grain"):
+        assert commodity.lower() in text.lower(), (
+            f"DATA_NOTES.md never mentions {commodity} — every commodity in "
+            "the dataset needs its numbers accounted for"
+        )
+
+
+# ---------------------------------------------------------- (e) determinism
+def test_solves_are_deterministic():
+    """Same world in, identical numbers out — twice, bit for bit. A solver
+    that wobbles makes every before/after diff meaningless."""
+    world, first = _solved_or_skip()
+    solver = sys.modules["engine.solver"]
+    second = solver.solve(world)
+    assert _get(first, "total_cost") == _get(second, "total_cost"), (
+        "two solves of the same world returned different total costs"
+    )
+    a = json.dumps(_get(first, "flows"), sort_keys=True, default=str)
+    b = json.dumps(_get(second, "flows"), sort_keys=True, default=str)
+    assert a == b, "two solves of the same world returned different flows"
+
+
+# ------------------------------------------------------- (f) flow conserved
+def test_flow_is_conserved_at_every_node():
+    """For each node and commodity:
+         production + imports  ==  consumption + exports + shortage
+    Anything else means volume is being created or destroyed inside the
+    solver, which would make every downstream number a fiction."""
+    world, sol = _solved_or_skip()
+    solver = sys.modules["engine.solver"]
+    residuals = solver.conservation_residuals(world, sol)
+    worst = max((abs(_get(r, "residual", 0.0)) for r in residuals), default=0.0)
+    assert worst < TOL, (
+        f"flow is not conserved; worst node/commodity residual = {worst:g}. "
+        f"Offenders: {[r for r in residuals if abs(_get(r, 'residual', 0.0)) >= TOL][:5]}"
+    )
+
+
+# ---------------------------------------------------- (g) capacity respected
+def test_no_edge_exceeds_its_capacity():
+    world, sol = _solved_or_skip()
+    edges = {_get(e, "id"): e for e in _get(world, "edges", [])}
+    over = []
+    for rec in _get(sol, "flows", []):
+        edge = edges.get(_get(rec, "edge"))
+        if edge is None:
+            continue
+        cap = _get(edge, "capacity")
+        if cap is not None and _get(rec, "volume", 0.0) > cap + TOL:
+            over.append((_get(rec, "edge"), _get(rec, "volume"), cap))
+    assert not over, f"edges carrying more than capacity: {over[:5]}"
+
+
+def test_no_chokepoint_exceeds_its_capacity():
+    """Chokepoints are the whole point: a shared ceiling across every lane
+    that squeezes through them. If Hormuz can be oversubscribed, the model
+    has nothing to say."""
+    world, sol = _solved_or_skip()
+    over = []
+    for rec in _get(sol, "utilizations", []):
+        used, cap = _get(rec, "used", 0.0), _get(rec, "capacity")
+        if cap is not None and used > cap + TOL:
+            over.append((_get(rec, "chokepoint"), used, cap))
+    assert not over, f"chokepoints over capacity: {over[:5]}"
+
+
+# -------------------------------------------------------- (h) MONOTONICITY
+def test_restricting_the_network_never_reduces_total_cost():
+    """THE tripwire. Closing an edge shrinks the set of possible answers.
+    A smaller set cannot contain a better optimum than the bigger set that
+    contains it — so the shocked world's total cost must be >= baseline's,
+    every time, for every edge. If this fails, something is wrong in the
+    formulation itself, not in the data."""
+    world, base = _solved_or_skip()
+    solver = sys.modules["engine.solver"]
+    shock = _module_or_skip("engine.shock", "M3")
+    baseline_cost = _get(base, "total_cost")
+    failures = []
+    for edge in _get(world, "edges", []):
+        eid = _get(edge, "id")
+        shocked = shock.apply(world, {"modifications": [
+            {"op": "close_edge", "edge": eid}]})
+        cost = _get(solver.solve(shocked), "total_cost")
+        if cost < baseline_cost - TOL:
+            failures.append((eid, baseline_cost, cost))
+    assert not failures, (
+        "closing an edge REDUCED total system cost — the model is broken. "
+        f"Offenders (edge, baseline, shocked): {failures[:5]}"
+    )
+
+
+# ------------------------------------------------- (i) shortage is explicit
+def test_unmet_demand_is_reported_not_hidden():
+    """Demand is inelastic: if the network cannot deliver, the remainder is
+    a reported shortage at a painful penalty, never quietly absorbed."""
+    world, sol = _solved_or_skip()
+    assert _get(sol, "shortages") is not None, (
+        "the solution has no `shortages` field — unmet demand must be a "
+        "first-class reported number, not an absence"
+    )
+    solver = sys.modules["engine.solver"]
+    penalty = _get(solver, "SHORTAGE_PENALTY", None)
+    assert penalty is not None, (
+        "engine.solver must expose SHORTAGE_PENALTY — the price of going "
+        "short has to be a named, inspectable number"
+    )
+    costs = [_get(e, "cost", 0.0) for e in _get(world, "edges", [])]
+    assert penalty > max(costs, default=0.0), (
+        f"SHORTAGE_PENALTY ({penalty}) must exceed the most expensive edge "
+        f"({max(costs, default=0.0)}), or the solver will choose to starve "
+        "a region rather than pay for a long haul"
+    )
+
+
+# ------------------------------------------------- (j) prices are the duals
+def test_prices_come_from_the_duals():
+    """Kickoff §2: a node's price proxy IS the solver's dual value, not a
+    separate invented calculation. This test proves the number the app shows
+    is the one HiGHS returned."""
+    world, sol = _solved_or_skip()
+    prices = _get(sol, "prices")
+    assert prices, "the solution exposes no `prices`"
+    duals = _get(sol, "duals")
+    assert duals is not None, (
+        "the solution must carry the raw `duals` it read from the solver, "
+        "so the price shown on screen can be traced back to them"
+    )
+    by_key = {(_get(d, "node"), _get(d, "commodity")): _get(d, "value")
+              for d in duals}
+    mismatched = []
+    for p in prices:
+        key = (_get(p, "node"), _get(p, "commodity"))
+        dual = by_key.get(key)
+        if dual is None or abs(_get(p, "price", 0.0) - dual) > TOL:
+            mismatched.append((*key, _get(p, "price"), dual))
+    assert not mismatched, (
+        "price proxies do not equal the duals they claim to come from: "
+        f"{mismatched[:5]}"
+    )
+
+
+# --------------------------------------------------- (k) single-period model
+def test_solve_is_single_period_static():
+    """Phase 1 is one snapshot of the world in balance. If a time, period or
+    step argument shows up in solve(), dynamics arrived without a decision."""
+    solver = _module_or_skip("engine.solver", "M2")
+    params = set(inspect.signature(solver.solve).parameters)
+    smuggled = params & {"t", "time", "period", "step", "timestep",
+                         "horizon", "periods", "days"}
+    assert not smuggled, (
+        f"solve() takes time-like arguments {sorted(smuggled)}; Phase 1 is "
+        "a single-period static equilibrium by decision (kickoff §2)"
+    )
+
+
+# --------------------------------------------------------- (l) apply is pure
+def test_apply_does_not_mutate_the_world_it_is_given():
+    """A shock returns a NEW world. If it edited the baseline in place, the
+    'before' half of every before/after comparison would quietly change."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    edges = _get(world, "edges", [])
+    if not edges:
+        pytest.skip("world has no edges to close")
+    before = json.dumps(_get(world, "raw", world), sort_keys=True, default=str)
+    shock.apply(world, {"modifications": [
+        {"op": "close_edge", "edge": _get(edges[0], "id")}]})
+    after = json.dumps(_get(world, "raw", world), sort_keys=True, default=str)
+    assert before == after, (
+        "apply() mutated the world it was handed; it must return a copy"
+    )
+
+
+# ---------------------------------------------------------- (m) fully offline
+def test_map_has_no_external_dependencies():
+    """The schematic map is server-generated SVG. No tile services, no CDN
+    charting libraries — the app must work with the network unplugged."""
+    files = [p for d in ("templates", "static")
+             for p in (ROOT / d).rglob("*") if p.is_file()]
+    if not files:
+        pytest.skip("no templates/ or static/ files yet (arrive at M4)")
+    offenders = []
+    for path in files:
+        for n, line in enumerate(_read(path).splitlines(), 1):
+            if re.search(r"https?://|(?<!\w)//(cdn|unpkg|tile)", line):
+                offenders.append(
+                    f"{path.relative_to(ROOT)}:{n}: {line.strip()[:80]}")
+    assert not offenders, (
+        "external URLs found — the map must be fully offline:\n"
+        + "\n".join(offenders[:10])
+    )

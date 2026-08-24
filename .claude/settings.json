@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/verify.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
