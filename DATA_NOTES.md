@@ -277,8 +277,9 @@ model rather than the data — see `BUILDLOG.md` for their status:
    allocated it by war-risk insurance and willingness to sail, which cut
    LNG first. Per-commodity chokepoint claims are not trustworthy until
    this is represented.
-7. **Distances that do not satisfy the triangle inequality**, item 2 above,
-   turn out to matter more than expected: they create exact cost ties, and
-   the solver breaks a tie arbitrarily, so a diff shows lanes "rerouting"
-   that were never affected by the shock. Measured distances would remove
-   most of it. Until then, read the freight change rather than the tonnage.
+7. ~~**Distances that do not satisfy the triangle inequality** create exact
+   cost ties, and the solver breaks a tie arbitrarily, so a diff shows lanes
+   "rerouting" that were never affected by the shock.~~ **Handled at M3.5**
+   by breaking ties canonically in the solver: the same probe that showed
+   73.7 Mt of phantom rerouting now shows 7.8e-11 Mt. Measured distances are
+   still worth having (item 2), but no longer for this reason.

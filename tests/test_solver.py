@@ -286,3 +286,102 @@ def test_gulf_oil_reaches_asia_through_hormuz_and_malacca():
     assert any("malacca" in f["chokepoints"] for f in gulf_to_asia), (
         "no Gulf crude reaches Asia via Malacca"
     )
+
+
+# ======================================================= M3.5: tie-breaking
+
+def test_the_solution_says_whether_ties_were_broken():
+    """If the canonical second solve ever silently fails, the solver falls
+    back to an arbitrary plan — which is the bug it exists to prevent. It
+    has to say so rather than quietly regress."""
+    assert solver.solve(load(WORLD_FILE)).tie_broken is True
+
+
+def test_breaking_ties_does_not_change_the_answer():
+    """The tie-break chooses AMONG plans that cost the optimum. It must
+    never buy a canonical plan with real money."""
+    world = load(WORLD_FILE)
+    canonical = solver.solve(world)
+
+    original = solver._break_ties
+    try:                      # solve again with the tie-break disabled
+        solver._break_ties = lambda *a: (a[-1].x, False)
+        raw = solver.solve(world)
+    finally:
+        solver._break_ties = original
+
+    assert raw.tie_broken is False
+    assert canonical.total_cost == pytest.approx(raw.total_cost, abs=1e-9)
+    assert canonical.price_at("europe_med", "crude_oil") == pytest.approx(
+        raw.price_at("europe_med", "crude_oil"))
+
+
+def test_a_shock_that_changes_nothing_moves_nothing():
+    """THE M3.5 regression test, and the probe that found the bug.
+
+    Closing a lane that carries no cargo cannot matter: the cheapest plan
+    did not use it, so the cheapest plan is still available. Before the fix,
+    doing this left total cost identical to twelve decimal places and moved
+    zero prices, yet still shuffled 73.7 Mt between exactly-tied routes —
+    australia/canada LNG to china/japan costs 16.0 whichever way round it
+    goes — and the diff reported that as cargo rerouting.
+
+    Runs over EVERY idle lane, not a sample, because the tie that broke it
+    was one specific quartet of columns.
+    """
+    from engine import shock
+
+    world = load(WORLD_FILE)
+    base = solver.solve(world)
+    carrying = {f["edge"] for f in base.flows}
+    idle = sorted(e.id for e in world.edges if e.id not in carrying)
+    assert idle, "no idle lanes to probe with"
+
+    offenders = []
+    for eid in idle:
+        shocked = shock.apply(world, {"name": "null probe", "modifications": [
+            {"op": "close_edge", "edge": eid}]})
+        after = solver.solve(shocked)
+        assert after.total_cost == pytest.approx(base.total_cost, abs=1e-6), (
+            f"closing idle lane {eid} changed the total cost"
+        )
+        moved = sum(abs(r["delta"])
+                    for r in shock.diff(base, after).flow_changes)
+        if moved > 1e-6:
+            offenders.append((eid, moved))
+    assert not offenders, (
+        "closing lanes that carry nothing still moved cargo — the solver is "
+        f"breaking cost ties differently between the two worlds: {offenders[:5]}"
+    )
+
+
+def test_the_canonical_plan_is_stable_under_an_irrelevant_change():
+    """The same property on a hand-worked tie. Two routes from A to C cost
+    3 apiece; adding a third, more expensive route must not disturb which of
+    the two the solver picked."""
+    two_ways = [edge("cheap1", "A", "C", cost=3.0),
+                edge("cheap2", "A", "C", cost=3.0)]
+    w1 = tiny([node("A", produces=10), node("C", consumes=10)], two_ways)
+    w2 = tiny([node("A", produces=10), node("C", consumes=10)],
+              two_ways + [edge("dear", "A", "C", cost=9.0)])
+    s1, s2 = solver.solve(w1), solver.solve(w2)
+    assert s1.total_cost == pytest.approx(s2.total_cost)
+    assert s1.flow_on("cheap1") == pytest.approx(s2.flow_on("cheap1"))
+    assert s1.flow_on("cheap2") == pytest.approx(s2.flow_on("cheap2"))
+    assert s2.flow_on("dear") == pytest.approx(0.0)
+
+
+# ================================================ M3.5: the two-dual price
+
+def test_a_price_is_the_sum_of_both_duals_demand_touches():
+    """Demand sets the IN row's right-hand side AND the ceiling on that
+    node's shortage, so the price is both duals added. The second term is
+    zero everywhere except at a region receiving nothing at all."""
+    world = load(WORLD_FILE)
+    sol = solver.solve(world)
+    for p in sol.prices:
+        assert p["price"] == pytest.approx(
+            p["dual"] + p["shortage_bound_dual"], abs=1e-9)
+        if not p["cut_off"]:
+            assert p["shortage_bound_dual"] == pytest.approx(0.0, abs=1e-9)
+

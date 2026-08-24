@@ -552,21 +552,36 @@ def test_a_dual_is_a_range_when_supply_exactly_equals_demand():
     assert _true_marginal(w, "C", "crude_oil", base) == pytest.approx(P)
 
 
-def test_a_dual_is_a_range_at_a_node_that_is_cut_off_completely():
-    """The other half of the same gap, and this one shows up in a scenario
-    the repo ships: with Hormuz shut, south_africa receives nothing, its
-    shortage sits at its UPPER bound, and its dual is pinned only to a range
-    ABOVE the penalty (it reports 1,003.50 where the truth is 1,000.00)."""
+def test_a_cut_off_node_is_priced_at_exactly_the_penalty():
+    """FIXED at M3.5. A region receiving nothing has its shortage sitting at
+    its upper bound, and that bound IS its demand — so raising demand
+    relaxes the bound as well as the IN row, and the price is the sum of
+    both duals. M2 read only the IN row and reported 1,003.50 for
+    south_africa with Hormuz shut, where the truth is exactly 1,000.00."""
     w = tiny([node("A", produces=10, consumes=10), node("C", consumes=5)],
              [edge("AC", "A", "C", cost=1.0)])
     base = solver.solve(w)
     assert base.shortage_at("C", "crude_oil") == pytest.approx(5.0)
-    reported = base.price_at("C", "crude_oil")
-    actual = _true_marginal(w, "C", "crude_oil", base)
-    assert actual == pytest.approx(P)
-    assert reported >= P - 1e-9, (
-        "a cut-off node's dual is never below the shortage penalty"
-    )
+    rec = next(p for p in base.prices if p["node"] == "C")
+    assert rec["cut_off"] is True
+    assert rec["price"] == pytest.approx(P)
+    assert rec["price"] == pytest.approx(
+        rec["dual"] + rec["shortage_bound_dual"])
+    assert _true_marginal(w, "C", "crude_oil", base) == pytest.approx(P)
+
+
+def test_the_real_world_case_the_m3_5_price_fix_was_built_for():
+    """south_africa with Hormuz shut — the one price in the shipped
+    scenarios that M2 got wrong. Pinned so it cannot come back."""
+    w = shock.apply(load(WORLD_FILE), shock.load_scenario(
+        ROOT / "scenarios" / "hormuz_closed.json"))
+    sol = solver.solve(w)
+    rec = next(p for p in sol.prices
+               if p["node"] == "south_africa" and p["commodity"] == "crude_oil")
+    assert rec["cut_off"] is True
+    assert rec["dual"] == pytest.approx(1003.50, abs=1e-6)
+    assert rec["shortage_bound_dual"] == pytest.approx(-3.50, abs=1e-6)
+    assert rec["price"] == pytest.approx(1000.0, abs=1e-6)
 
 
 # ==================================== the scenarios that ship with the repo

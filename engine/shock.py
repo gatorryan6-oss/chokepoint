@@ -754,6 +754,55 @@ def cheapest_route(world, destination, commodity, solution=None):
     return None, None
 
 
+def verify_prices(world, solution=None, step=0.01, tolerance=1e-4):
+    """Check every price the report would show, by MEASURING it.
+
+    For each determinate price, add `step` more tonnes of that region's
+    demand, re-solve, and see what the world's bill actually does. That is
+    the definition a price is supposed to satisfy, computed without going
+    anywhere near a dual — so it catches any way the duals could be wrong,
+    not just the ways anyone has thought of.
+
+    Two things it is built to catch, both found at M3:
+      * a price read from too few duals (fixed at M3.5), and
+      * a KINK — a demand sitting exactly on a breakpoint, where one more
+        tonne and one fewer tonne cost different amounts. There the price is
+        not a number at all but a range, and the solver returns an arbitrary
+        end of it. Measured on the shipped scenarios: zero kinks. It is a
+        real possibility rather than a real problem, and this is how anyone
+        writing a new scenario can find out which.
+
+    Costs one solve per determinate price — a couple of seconds on the full
+    world — so it is a check you run, not something `solve()` does.
+
+    Returns a record per price: reported, measured_up, measured_down, and
+    whether they agree.
+    """
+    if solution is None:
+        solution = solver.solve(world)
+    out = []
+    for p in solution.prices:
+        if not p["determinate"]:
+            continue
+        nid, comm, dem = p["node"], p["commodity"], p["demand"]
+        costs = {}
+        for label, delta in (("up", step), ("down", -step)):
+            bumped = apply(world, {"name": f"verify {nid}", "modifications": [
+                {"op": "scale_demand", "node": nid, "commodity": comm,
+                 "factor": (dem + delta) / dem}]})
+            costs[label] = solver.solve(bumped).total_cost
+        up = (costs["up"] - solution.total_cost) / step
+        down = (solution.total_cost - costs["down"]) / step
+        out.append({
+            "node": nid, "commodity": comm,
+            "reported": p["price"],
+            "measured_up": up, "measured_down": down,
+            "kink": abs(up - down) > tolerance,
+            "agrees": abs(up - p["price"]) <= tolerance,
+        })
+    return out
+
+
 # ===================================================================== #
 #  5. THE REPORT
 # ===================================================================== #
@@ -1052,6 +1101,9 @@ def main(argv=None):
                    help="list the scenario files in scenarios/")
     p.add_argument("--json", action="store_true",
                    help="dump the whole Diff as JSON instead")
+    p.add_argument("--verify-prices", action="store_true",
+                   help="measure every price in the shocked world by adding "
+                        "a tonne of demand and re-solving (slow, exact)")
     args = p.parse_args(argv)
 
     if args.list:
@@ -1103,6 +1155,27 @@ def main(argv=None):
         return 0
 
     report(world, shocked, base, shot, combined, actions, top=args.top)
+
+    if args.verify_prices:
+        print()
+        print("PRICE VERIFICATION — every price measured, not trusted")
+        checks = verify_prices(shocked, shot)
+        bad = [c for c in checks if not c["agrees"]]
+        kinks = [c for c in checks if c["kink"]]
+        print(f"  {len(checks)} determinate prices checked by adding a tonne "
+              "of demand and re-solving")
+        for c in bad[:10]:
+            print(f"  ** {c['node']:<16} {c['commodity']:<10} reports "
+                  f"{c['reported']:,.2f}, actually costs "
+                  f"{c['measured_up']:,.2f}")
+        for c in kinks[:10]:
+            print(f"  ~~ {c['node']:<16} {c['commodity']:<10} sits on a "
+                  f"kink: one more tonne costs {c['measured_up']:,.2f}, one "
+                  f"fewer saves {c['measured_down']:,.2f} — the price is a "
+                  "range, not a number")
+        if not bad and not kinks:
+            print("  all agree, and none sits on a kink.")
+
     print()
     print(f"two solves in {elapsed * 1000:.0f} ms")
     worst = max(abs(r["residual"])

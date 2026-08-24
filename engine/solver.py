@@ -49,20 +49,36 @@ HiGHS returns an arbitrary level — in the probe, a price of ZERO at the
 consuming node. Both variables add columns that break the dependency. The
 full probe is written up in CLAUDE.md.
 
-PRICES ARE DUALS
-The dual value on a node's balance constraint answers: "if this node needed
-one more tonne, how much more would the whole world have to spend?" That is
-the marginal delivered cost — the price proxy. It is read straight from
-`res.eqlin.marginals` and passed through unchanged, and the Solution carries
-the raw duals alongside the prices so any number on screen can be traced
-back. Congestion rents on the chokepoints come from `res.ineqlin.marginals`
-the same way: HiGHS reports them negative, so the rent is the magnitude.
+PRICES ARE DUALS — BUT DEMAND TOUCHES TWO OF THEM (corrected at M3.5)
+A price answers: "if this node needed one more tonne, how much more would
+the whole world have to spend?" That is the marginal delivered cost, and it
+is read off the solver's duals rather than calculated separately.
+
+M2 read the dual on the node's IN row and stopped there. That is right only
+while the node is actually receiving something. Demand appears in the LP
+TWICE — as the right-hand side of the IN row, and as the upper bound on that
+node's shortage variable, since you cannot fail to deliver more than was
+wanted — so the price is the sum of both duals:
+
+    price = res.eqlin.marginals[IN row] + res.upper.marginals[shortage col]
+
+The second term is zero unless the shortage sits at that bound, which means
+the region is receiving nothing at all. When it does, the two sum to exactly
+SHORTAGE_PENALTY. Measured with Hormuz shut: south_africa came back with an
+IN-row dual of 1,003.50, a bound dual of -3.50, and a true marginal cost —
+found by adding a tonne of demand and re-solving — of exactly 1,000.00.
+
+Both terms are the solver's own output, so the rule that a price is never an
+invented calculation still holds; the Solution carries `dual` and
+`shortage_bound_dual` on every price record so the sum can be checked.
+Congestion rents on the chokepoints come from `res.ineqlin.marginals` the
+same way: HiGHS reports them negative, so the rent is the magnitude.
 """
 from dataclasses import dataclass, field
 
 import numpy as np
 from scipy.optimize import linprog
-from scipy.sparse import coo_matrix
+from scipy.sparse import coo_matrix, csr_matrix, vstack
 
 # What it costs to leave one tonne of demand unmet. It has to be far above
 # the most expensive way to actually deliver a tonne, or the solver will
@@ -92,6 +108,11 @@ TRANSSHIPMENT_COST = 1.0
 # Anything below this is solver noise, not a shipment.
 EPS = 1e-9
 
+# How far the canonical plan is allowed to drift from the true optimum
+# before we treat it as a real problem rather than floating-point dust.
+# Measured across all seven shipped scenarios: 1e-12 to 1e-10.
+TIE_BREAK_TOL = 1e-6
+
 FORWARD, BACKWARD = 0, 1
 
 
@@ -106,6 +127,7 @@ class Solution:
     utilizations: list = field(default_factory=list)
     production_used: list = field(default_factory=list)
     status: str = ""
+    tie_broken: bool = True
 
     def flow_on(self, edge_id, commodity=None):
         """Total tonnes moved along a lane, optionally for one commodity."""
@@ -134,6 +156,77 @@ class Solution:
 
 class SolverError(Exception):
     """The LP did not produce a usable answer, and here is why."""
+
+
+def _break_ties(cost, A_eq, b_eq, A_ub, b_ub, bounds, res):
+    """Pick ONE canonical plan out of the many that cost the same (M3.5).
+
+    THE BUG THIS FIXES. Several routes in the dataset cost exactly the same
+    amount — australia->china plus canada->japan is 16.0, and so is
+    australia->japan plus canada->china — because the lane distances are
+    hand-estimated round numbers. The LP is genuinely indifferent, so HiGHS
+    returns whichever it happened to land on. That is fine for one solve and
+    ruinous for a diff: measured at M3, closing a lane that carries NOTHING
+    left total cost unchanged to twelve decimal places and moved zero
+    prices, yet still shuffled 73.7 Mt between those tied routes. The report
+    then presented that as cargo "rerouting" because of the shock.
+
+    THE FIX. Solve twice. The first solve finds the cheapest cost. The
+    second re-solves with that cost as a hard ceiling and a different
+    objective: minimise a fixed weighted sum of the columns. The weights are
+    arbitrary, and that is the point. They are not meant to mean anything;
+    they are meant to be the SAME arbitrary preference every time, so a tie
+    resolves the same way in the baseline and in the shocked world, and the
+    diff shows only cargo that actually moved.
+
+    WHY THE WEIGHTS ARE SQUARES AND NOT JUST THE COLUMN NUMBER. The obvious
+    choice, weight = column index, does not work, and the australia/canada
+    swap above is exactly what it fails on. Swapping an outer pair of
+    columns a < d for an inner pair b < c leaves an index-weighted sum
+    unchanged whenever a + d == b + c, which happens by coincidence often
+    enough to matter: it still left 2 of the 52 idle-lane probes shuffling
+    57.8 Mt. Squaring removes it. A swap would then need a + d == b + c AND
+    a^2 + d^2 == b^2 + c^2 at once, and those two together force {a,d} to be
+    {b,c} — impossible for distinct columns. Measured with squares: all 52
+    probes move 0.0 Mt (worst residual 1.6e-10). The weights are scaled into
+    (1, 2] so the second objective stays well conditioned.
+
+    The ceiling is the first plan's own computed cost rather than `res.fun`,
+    so the first plan is always feasible for the second solve and the
+    second can never return anything dearer. Measured drift across all seven
+    shipped scenarios: 1e-12 to 1e-10, i.e. nothing.
+
+    Costs one extra HiGHS call — about 12 ms on the full world, taking a
+    solve from roughly 12 ms to 25 ms.
+
+    Returns (x, tie_broken). If the second solve fails for any reason the
+    first plan is returned unchanged with tie_broken False, so a solve never
+    fails over a cosmetic stage — but `Solution.tie_broken` says so, rather
+    than the nondeterminism creeping back in silently.
+    """
+    n = len(cost)
+    ceiling = float(cost @ res.x)
+    cost_row = csr_matrix(np.asarray(cost, dtype=float).reshape(1, -1))
+    if A_ub is None:
+        A2, b2 = cost_row, np.array([ceiling])
+    else:
+        A2 = vstack([A_ub, cost_row]).tocsr()
+        b2 = np.concatenate([np.asarray(b_ub, dtype=float), [ceiling]])
+
+    weights = 1.0 + (np.arange(1, n + 1, dtype=float) / (n + 1)) ** 2
+    canonical = linprog(c=weights, A_eq=A_eq, b_eq=b_eq, A_ub=A2, b_ub=b2,
+                        bounds=bounds, method="highs")
+    if not canonical.success:
+        return res.x, False
+
+    drift = float(cost @ canonical.x) - float(res.fun)
+    if drift > TIE_BREAK_TOL + 1e-9 * abs(float(res.fun)):
+        raise SolverError(
+            f"the tie-breaking solve returned a plan costing {drift:g} more "
+            "than the optimum, which means the cost ceiling is not holding. "
+            "The plan would look canonical while being wrong; refusing it."
+        )
+    return canonical.x, True
 
 
 def _index(world):
@@ -323,7 +416,12 @@ def solve(world):
             "rather than the world being impossible."
         )
 
-    x = res.x
+    # Among all the plans that cost the optimum, take a canonical one, so
+    # that comparing two worlds shows cargo that MOVED rather than cargo the
+    # solver was indifferent about. `total_cost` stays the first solve's
+    # exact optimum and the duals stay the first solve's duals — for a given
+    # LP, any optimal primal pairs correctly with any optimal dual.
+    x, tie_broken = _break_ties(cost, A_eq, b_eq, A_ub, b_ub, bounds, res)
 
     # ---- read the answer back out ------------------------------------
     flows = []
@@ -368,14 +466,39 @@ def solve(world):
     #
     # Such a number must never be printed as "the price of crude there". So
     # each price is marked `determinate`, and the report shows only those.
+    # DEMAND APPEARS TWICE IN THIS LP, AND M2 READ ONLY ONE OF THEM (fixed
+    # at M3.5). A node's demand sets the right-hand side of its IN row, and
+    # it ALSO sets the upper bound on that node's shortage variable, because
+    # you cannot fail to deliver more than was wanted. So the derivative of
+    # total cost with respect to demand has two terms:
+    #
+    #     d(cost)/d(demand) = (dual on the IN row)
+    #                       + (dual on the shortage variable's upper bound)
+    #
+    # The second term is zero unless the shortage is AT that bound — which
+    # means the node receives nothing at all. When it is, the two terms sum
+    # to exactly SHORTAGE_PENALTY, which is right: a region that is cut off
+    # pays the penalty for the next tonne, no more and no less.
+    #
+    # Measured on the real world with Hormuz shut, south_africa returned an
+    # IN-row dual of 1,003.50 and a bound dual of -3.50. M2 printed 1,003.50
+    # as the price; perturbing demand and re-solving says the true figure is
+    # 1,000.00. Both numbers are still the solver's own duals — this is not
+    # a separate invented calculation, it is the same calculation finished.
     marginals = np.asarray(res.eqlin.marginals, dtype=float)
+    bound_marginals = np.asarray(res.upper.marginals, dtype=float)
     duals, prices = [], []
     for i, (nid, c) in enumerate(in_rows):
         value = float(marginals[i])
+        bound = float(bound_marginals[short_cols[(nid, c)]])
         demand = node_by_id[nid].consumption.get(c, 0.0)
-        duals.append({"node": nid, "commodity": c, "value": value})
-        prices.append({"node": nid, "commodity": c, "price": value,
-                       "demand": demand, "determinate": demand > EPS})
+        short = float(x[short_cols[(nid, c)]])
+        duals.append({"node": nid, "commodity": c, "value": value,
+                      "shortage_bound": bound})
+        prices.append({"node": nid, "commodity": c, "price": value + bound,
+                       "dual": value, "shortage_bound_dual": bound,
+                       "demand": demand, "determinate": demand > EPS,
+                       "cut_off": demand > EPS and short >= demand - EPS})
 
     # Congestion rents. HiGHS reports bound marginals negative; the rent a
     # chokepoint earns per tonne is the magnitude.
@@ -406,6 +529,7 @@ def solve(world):
         utilizations=utilizations,
         production_used=production_used,
         status=str(res.message),
+        tie_broken=tie_broken,
     )
 
 

@@ -19,7 +19,8 @@ Entry format:
 ## Current state
 
 - **Committed:** M0 (repo scaffolding), M1 (the world, headless), M2 (the
-  equilibrium solver, headless), M3 (shocks and deltas, headless). Next up:
+  equilibrium solver, headless), M3 (shocks and deltas, headless), M3.5
+  (both of M3's open bugs fixed). Next up:
   **M4 — the map** (Flask app on port 5087, server-generated schematic SVG,
   flow arcs, chokepoint badges, click-through node panel; baseline view
   only).
@@ -37,10 +38,19 @@ Entry format:
   `python tools/build_world.py`. Provenance is attached to every one of its
   400 quantities: **72 sourced, 193 derived, 135 unverified recollection**
   (`python -m engine sources` prints the census from the data itself).
-- **Read the freight change, not the tonnage,** in any reroute figure.
-  Measured at M3: closing a lane that carries NOTHING still shuffles 73.7 Mt
-  between exactly-tied routes at a freight change of 0.0. `Diff` carries
-  `freight_delta` for exactly this reason.
+- **Solves are two HiGHS calls, not one** (M3.5). The second picks a
+  canonical plan among the equally cheap ones so a diff shows cargo that
+  moved rather than cargo the solver was indifferent about. ~45 ms for the
+  pair. `Solution.tie_broken` says whether it worked.
+- **A price is `dual + shortage_bound_dual`** (M3.5), because demand sets
+  both the IN row's right-hand side and the ceiling on that node's shortage.
+  The second term is zero except at a region receiving nothing.
+- **`shock.verify_prices(world)`** measures every price by adding a tonne of
+  demand and re-solving — the complete check, ~2 s. `--verify-prices` on the
+  shock CLI. Run it before believing a new scenario's prices.
+- **Read the freight change, not the tonnage,** in any reroute figure. Not
+  because of tie noise any more (M3.5 fixed that), but because it is the
+  honest measure: `Diff.freight_delta`.
 - **The weakest number, flagged deliberately:** chokepoint capacities are
   `derived` from observed transit volumes, not engineering figures. Every
   saturation claim rests on them. Top of the fix list in `DATA_NOTES.md`.
@@ -85,6 +95,68 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-24 — M3.5: Both of M3's open bugs, fixed
+
+- Shipped: two corrections in `engine/solver.py`, `shock.verify_prices()`
+  and its `--verify-prices` CLI flag, and the regression tests for both.
+  Tests: **112 passed, 2 skipped** (up from 107/2). `verify.py` PASS.
+  Baseline optimum unchanged at 12,185.0430 and Suez-closed unchanged at
+  12,836.2990 — neither fix moves an answer, which is the point.
+
+- **Bug 1 — a price is the sum of TWO duals.** Demand appears twice in the
+  LP: the IN row's right-hand side, and the upper bound on that node's
+  shortage variable (you cannot fail to deliver more than was wanted). M2
+  read only the first. The second is zero unless the shortage sits at that
+  bound — the region receives nothing — and then the two sum to exactly
+  SHORTAGE_PENALTY. south_africa with Hormuz shut: IN-row dual 1,003.50,
+  bound dual −3.50, true marginal cost 1,000.00 exactly. Both terms are the
+  solver's own output, so kickoff §2's "prices are the duals, never an
+  invented calculation" is unbroken — the calculation was just unfinished.
+  Price records now carry `dual` and `shortage_bound_dual`.
+
+- **Bug 2 — ties are now broken canonically.** Solve twice: the first finds
+  the cheapest cost, the second re-solves with that cost as a hard ceiling
+  and a fixed weighted-sum objective, so the same plan is chosen among
+  equally cheap ones every time. The null-shock probe — close every lane
+  that carries nothing — went from **73.7 Mt of spurious movement to
+  7.8e-11 Mt**. The Suez reroute list dropped from 32 lanes / 784.8 Mt to
+  28 lanes / 690.2 Mt, and what is left is explainable (Caspian crude
+  switches from China to the Mediterranean because the closure repriced it).
+
+- Open bugs:
+  * **A dual is a genuine KINK where supply is exactly exhausted with zero
+    shortage** — one more tonne costs the penalty, one fewer saves only the
+    freight, so the price is a range rather than a number and the solver
+    returns an arbitrary end. INHERENT, not a coding error. Measured across
+    the baseline and all seven scenarios: **zero occurrences**, because the
+    world has surplus production; reproduced only in a hand-built toy world,
+    where a test pins it. `verify_prices()` detects it if it ever arises.
+
+- Decisions:
+  * **The tie-break weights are SQUARES of the column index.** Plain index
+    weights do not work: swapping an outer pair of columns a < d for an
+    inner pair b < c leaves the sum unchanged whenever a + d == b + c, and
+    that still left 2 of 52 probes shuffling 57.8 Mt on the australia/canada
+    LNG quartet. Squares need a + d == b + c AND a² + d² == b² + c² at once,
+    which forces {a,d} == {b,c}. Seeded-random weights also worked; squares
+    won for being deterministic with no dependency on a RNG's version.
+  * **The cost ceiling is the first plan's own computed cost**, not
+    `res.fun`, so the first plan is feasible for the second solve by
+    construction and the second can never return anything dearer. With a
+    tolerance instead, the second solve spent the whole slack (1.3e-5) and
+    could have false-fired the monotonicity tripwire.
+  * **`total_cost` and the duals still come from the FIRST solve.** For a
+    given LP any optimal primal pairs correctly with any optimal dual, so
+    the canonical plan and the first solve's duals are consistent — and
+    nothing about the reported cost changes.
+  * **A failed tie-break degrades rather than raises**, returning the first
+    plan with `tie_broken=False`, so a solve never dies over a cosmetic
+    stage. But a plan costing more than the optimum DOES raise: that would
+    look canonical while being wrong.
+  * **The invariants test now checks the SUM of the two duals**, not the
+    first term. Checking only the first would keep passing on the baseline
+    while missing every cut-off region — which is exactly how M2 shipped it.
+
 ## 2026-08-24 — M3: Shocks and deltas, headless
 
 - Shipped: `engine/shock.py` (scenario format, `plan`, `apply`, `diff`,
@@ -109,7 +181,7 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
   * **How a contested chokepoint rations capacity** (DATA_NOTES fix #6),
     raised by the backtest.
 
-- Open bugs:
+- Open bugs (BOTH FIXED at M3.5 — see the entry above):
   * **The `determinate` price flag is incomplete.** It asks "does this node
     have demand?", not "is this dual unique?". Two degenerate cases slip
     through: supply exactly exhausted with zero shortage (dual is the range

@@ -125,15 +125,25 @@ therefore carries `determinate`, and only determinate prices are ever shown.
 **Do not remove that flag**; printing an indeterminate dual as a price is
 exactly the plausible-but-wrong number this project keeps almost producing.
 
-**M3 found the flag is incomplete** (open bug in `BUILDLOG.md`). It asks
-only "does this node have demand?", not "is this dual unique?". Two more
-degenerate cases slip through: a node whose supply is *exactly* exhausted
-with zero shortage (the dual is the whole range between freight and the
-penalty), and a node cut off *completely*, where shortage sits at its upper
-bound and the dual is pinned only to a range above the penalty. Measured on
-the real dataset: 0 of 73 baseline prices are affected, 0 with Suez shut,
-and 1 with Hormuz shut (south_africa, reported 1,003.50 against a true
-1,000.00). Latent, not active — but do not widen the flag's promise.
+**M3 found the flag is incomplete; M3.5 fixed half of it.** The flag asks
+only "does this node have demand?", not "is this dual unique?". Two further
+degenerate cases got past it:
+
+* *A node cut off completely* — shortage sitting at its upper bound. **Fixed
+  at M3.5**, and it was not really a degeneracy at all: demand appears in
+  the LP twice, and M2 read only one of its two duals. See "What M3.5
+  fixed" below.
+* *A node whose supply is exactly exhausted with zero shortage* — one more
+  tonne costs the penalty while one fewer saves only the freight, so the
+  dual is a genuine KINK and the solver returns an arbitrary end of it.
+  **Still open, and inherent** — the price is not a number there, it is a
+  range. Measured across the baseline and every shipped scenario: zero
+  occurrences, because the world has surplus production. Reproduced only in
+  a hand-built toy world, where it is pinned by a test.
+
+`shock.verify_prices(world)` measures every price by adding a tonne of
+demand and re-solving, which catches both cases and anything else. Run it on
+a new scenario before believing its prices: `--verify-prices` on the CLI.
 
 **Shortage is bounded above by demand.** Shortage means unmet demand, so
 more of it than there is demand is meaningless — and the bound also stops a
@@ -162,10 +172,9 @@ carries *nothing* changes total cost by 0.000000 and moves zero prices, yet
 still shuffles 73.7 Mt between routes — australia/canada LNG to china/japan
 is 16.0 either way, an exact tie, and HiGHS breaks it arbitrarily. So every
 flow change carries `cost_delta` and the Diff carries `freight_delta`: a tie
-swap moves tonnes at a freight change of zero. **Read the freight change,
-not the tonnage.** Root cause is the hand-estimated distances (DATA_NOTES
-fix #2/#7); a deterministic tie-break would need a solver change, which is
-M2's territory and needs a decision, not a quiet commit.
+swap moves tonnes at a freight change of zero. **Fixed at M3.5** — the same
+probe now moves 7.8e-11 Mt — but `freight_delta` stays, because it is the
+honest measure of a reroute either way.
 
 **The "who got hurt" column does not sum to the change in the bill**, and
 never will: a price is what the LAST tonne costs, the bill is what ALL of
@@ -181,6 +190,40 @@ from producers below their ceiling, which is the question the dual asks.
 It is a check ON a dual and never a substitute FOR one; a *negative* gap
 against it is fine, because the solver can shuffle cargo already at sea
 along residual paths a simple walk cannot use.
+
+## What M3.5 fixed (both bugs M3 logged)
+
+**A price is the sum of TWO duals, not one.** Demand appears twice in the
+LP: as the right-hand side of the node's IN row, and as the upper bound on
+that node's shortage variable, since you cannot fail to deliver more than
+was wanted. M2 read only the first. The second is zero unless the shortage
+sits at that bound — meaning the region receives nothing at all — and then
+the two sum to exactly `SHORTAGE_PENALTY`. With Hormuz shut, south_africa
+returned an IN-row dual of 1,003.50 and a bound dual of −3.50; measuring the
+true cost of one more tonne gives exactly 1,000.00. **Both terms are the
+solver's own duals**, so "prices are never an invented calculation" still
+holds — the calculation was simply unfinished. Every price record now
+carries `dual` and `shortage_bound_dual` so the sum can be taken apart, and
+the invariants test checks the sum rather than the first term alone.
+
+**Ties are broken canonically, by solving twice.** The first solve finds the
+cheapest cost; the second re-solves with that cost as a hard ceiling and a
+different objective — minimise a fixed weighted sum of the columns — so that
+among equally cheap plans the same one is always chosen. The ceiling is the
+first plan's own computed cost, so the first plan is always feasible and the
+second can never cost more. Measured drift on all seven scenarios: 1e-12 to
+1e-10. Cost: one extra HiGHS call, roughly 12 ms.
+
+**The weights are SQUARES of the column index, and that detail is
+load-bearing.** With plain index weights, swapping an outer pair of columns
+`a < d` for an inner pair `b < c` leaves the weighted sum unchanged whenever
+`a + d == b + c` — which still left 2 of 52 idle-lane probes shuffling 57.8
+Mt. Squaring kills it: a swap would need `a + d == b + c` and
+`a² + d² == b² + c²` at once, which forces `{a,d} == {b,c}`. Do not
+"simplify" those weights back to `arange`.
+
+**The regression test is the probe that found the bug**: close every lane
+that carries nothing, and nothing may move.
 
 ## Data honesty
 

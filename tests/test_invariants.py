@@ -305,7 +305,16 @@ def test_unmet_demand_is_reported_not_hidden():
 def test_prices_come_from_the_duals():
     """Kickoff §2: a node's price proxy IS the solver's dual value, not a
     separate invented calculation. This test proves the number the app shows
-    is the one HiGHS returned."""
+    is the one HiGHS returned.
+
+    Demand touches TWO duals, not one (found at M3.5): it sets the IN row's
+    right-hand side AND the upper bound on that node's shortage variable,
+    because you cannot fail to deliver more than was wanted. So the price is
+    the SUM of those two duals. The second is zero unless the region is
+    receiving nothing at all — which is exactly the case M2 got wrong — so
+    checking only the first term would pass on the baseline while missing
+    every cut-off region. Check the sum.
+    """
     world, sol = _solved_or_skip()
     prices = _get(sol, "prices")
     assert prices, "the solution exposes no `prices`"
@@ -314,14 +323,25 @@ def test_prices_come_from_the_duals():
         "the solution must carry the raw `duals` it read from the solver, "
         "so the price shown on screen can be traced back to them"
     )
-    by_key = {(_get(d, "node"), _get(d, "commodity")): _get(d, "value")
-              for d in duals}
+    by_key = {(_get(d, "node"), _get(d, "commodity")): d for d in duals}
     mismatched = []
     for p in prices:
         key = (_get(p, "node"), _get(p, "commodity"))
-        dual = by_key.get(key)
-        if dual is None or abs(_get(p, "price", 0.0) - dual) > TOL:
-            mismatched.append((*key, _get(p, "price"), dual))
+        d = by_key.get(key)
+        if d is None:
+            mismatched.append((*key, _get(p, "price"), None))
+            continue
+        composed = _get(d, "value", 0.0) + _get(d, "shortage_bound", 0.0)
+        if abs(_get(p, "price", 0.0) - composed) > TOL:
+            mismatched.append((*key, _get(p, "price"), composed))
+        # and the price record must carry its own parts, so a number on
+        # screen can be taken apart without re-deriving it
+        assert _get(p, "dual") is not None, (
+            f"price at {key} does not carry the dual it came from")
+        assert abs(_get(p, "price", 0.0)
+                   - _get(p, "dual", 0.0)
+                   - _get(p, "shortage_bound_dual", 0.0)) <= TOL, (
+            f"price at {key} is not the sum of the two duals it reports")
     assert not mismatched, (
         "price proxies do not equal the duals they claim to come from: "
         f"{mismatched[:5]}"
