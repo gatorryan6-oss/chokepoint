@@ -18,10 +18,16 @@ Entry format:
 
 ## Current state
 
-- **Committed:** M0 (repo scaffolding), M1 (the world, headless). Next up:
-  **M2 — the equilibrium solver, headless** (min-cost flow per commodity via
-  scipy/HiGHS, `python -m engine.solve` printing the baseline world).
-- **Dataset:** `data/world.json` — 31 nodes, 96 edges, 6 chokepoints, three
+- **Committed:** M0 (repo scaffolding), M1 (the world, headless), M2 (the
+  equilibrium solver, headless). Next up: **M3 — shocks and deltas**
+  (scenario JSON format, `apply`, the structured diff, and
+  `python -m engine.shock scenarios/suez_closed.json`).
+- **The solver:** `engine/solver.py`. One joint multi-commodity min-cost
+  flow through scipy/HiGHS, solving in 14–38 ms. `engine/solve.py` is the
+  report. Baseline total system cost **12,185.0**, no unmet demand, busiest
+  chokepoint Hormuz at 59.2%. No chokepoint binds in the baseline, so every
+  congestion rent is legitimately zero — they arrive with the shocks.
+- **Dataset:** `data/world.json` — 31 nodes, 109 edges, 6 chokepoints, three
   commodities, baseline year 2025, everything in Mt/yr. Regenerate with
   `python tools/build_world.py`. Provenance is attached to every one of its
   400 quantities: **72 sourced, 193 derived, 135 unverified recollection**
@@ -69,6 +75,67 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-24 — M2: The equilibrium solver, headless
+
+- Shipped: `engine/solver.py` (the LP), `engine/solve.py` (the report),
+  `tests/test_solver.py` (17 hand-worked cases).
+  **Checkpoint met:** baseline solves in **14–38 ms**, well under the
+  one-second bar. Oil flows look like the real world — Saudi and UAE crude
+  to India and Southeast Asia through Hormuz, Iran to Asia through Hormuz
+  *and* Malacca, Iraq to the Mediterranean through Hormuz/Bab-el-Mandeb/
+  Suez, Ukrainian grain to North Africa through the Bosphorus. Conservation,
+  capacity and **monotonicity are all live**: closing each of the 109 lanes
+  in turn never reduces total system cost. Tests: 48 passed, 2 skipped (the
+  remaining two arm at M3 and M4).
+
+- Deferred:
+  * **Residual short-hop relaying.** `southeast_asia -> china` and
+    `japan -> south_korea` still carry crude the destination could import
+    directly. Real transshipment does work this way (Singapore is a genuine
+    hub), and the handling charge keeps it bounded, but measured distances
+    (DATA_NOTES fix #2) would settle it properly.
+  * Panama sits at 0% in the baseline. Its real traffic is containers and
+    grain that this model does not carry, so this is expected rather than
+    wrong — worth a note on the map at M4 so it does not read as a bug.
+
+- Open bugs: none.
+
+- Decisions:
+  * **One joint multi-commodity LP, not three per-commodity solves.** The
+    kickoff's wording says "per commodity", but a chokepoint is one ceiling
+    shared by oil, LNG and grain. Independent solves would each need a
+    guessed private slice of Hormuz, and the guess would decide the answer.
+    Recorded as an interpretation of §2, not an amendment to it.
+  * **TRANSSHIPMENT_COST = 1.0.** Without a handling charge a min-cost flow
+    treats every port as a free relay: the first solve had India "exporting"
+    536 Mt of crude, because Gulf→India→SE Asia→China summed to slightly
+    fewer km than the direct lane. Hand-estimated distances do not satisfy
+    the triangle inequality, so near-ties are everywhere.
+  * **The `domestic` arc — the worst bug of the milestone.** Splitting nodes
+    to charge for transit put production at OUT and consumption at IN with
+    no path between them, so a country could not consume its own output. The
+    solver's optimal answer was for the US to export 468 Mt of crude to
+    Canada and re-import 461 Mt. Every total was self-consistent and the
+    conservation residual was 1e-13; only reading the lane list caught it.
+    Fixing it dropped total cost from 22,890 to 12,185.
+  * **Prices carry a `determinate` flag.** At a node with no demand for a
+    commodity the dual is pinned only to a range; HiGHS returned −1.0 for
+    one such node. Only determinate prices are reported. This is the third
+    time this project has nearly shipped a plausible-but-meaningless number
+    from a degenerate dual.
+  * **Shortage is bounded above by demand** — meaningful in itself, and it
+    stops a demandless node laundering shortage into exportable supply.
+  * **Pipelines carry crude only, and are separate edges** (`__pipe` ids)
+    from any sea lane between the same pair. Given every commodity plus
+    their cost discount, the solver shipped 96 Mt of LNG up the Canadian
+    crude pipeline to reach Europe.
+  * **Monotonicity arms at M2, not M3.** It is a property of the solver, so
+    the test restricts the world directly rather than waiting for the
+    scenario format.
+  * **Data gap found by the solver:** no direct Gulf→Southeast Asia lanes
+    existed, forcing all SE Asian crude demand to relay through India. Seven
+    lanes added.
 
 ## 2026-08-24 — M1: The world, headless
 

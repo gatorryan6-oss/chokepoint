@@ -256,16 +256,20 @@ def test_restricting_the_network_never_reduces_total_cost():
     contains it — so the shocked world's total cost must be >= baseline's,
     every time, for every edge. If this fails, something is wrong in the
     formulation itself, not in the data."""
+    import dataclasses
+
     world, base = _solved_or_skip()
     solver = sys.modules["engine.solver"]
-    shock = _module_or_skip("engine.shock", "M3")
     baseline_cost = _get(base, "total_cost")
     failures = []
-    for edge in _get(world, "edges", []):
+    # Restrict the world directly rather than through engine.shock: this is
+    # a property of the SOLVER, so it should arm at M2 and not wait for the
+    # scenario format at M3.
+    for edge in list(_get(world, "edges", [])):
         eid = _get(edge, "id")
-        shocked = shock.apply(world, {"modifications": [
-            {"op": "close_edge", "edge": eid}]})
-        cost = _get(solver.solve(shocked), "total_cost")
+        restricted = dataclasses.replace(
+            world, edges=[e for e in world.edges if e.id != eid])
+        cost = _get(solver.solve(restricted), "total_cost")
         if cost < baseline_cost - TOL:
             failures.append((eid, baseline_cost, cost))
     assert not failures, (

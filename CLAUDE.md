@@ -94,6 +94,46 @@ This is load-bearing and was nearly a silent bug:
   congestion rent per unit. Sign convention: capacity duals come back
   negative; the rent is the magnitude.
 
+## What M2 added to the formulation (and three traps it hit)
+
+**One joint LP, not three.** The kickoff says "min-cost flow per commodity",
+but a chokepoint is ONE ceiling shared by oil, LNG and grain — Suez has no
+separate canal for wheat. Solving the commodities independently would mean
+guessing each one's private slice of Hormuz in advance, and the guess would
+determine the answer. So it is a single multi-commodity flow. Still one
+HiGHS call, ~14–38 ms.
+
+**Nodes are split, with TWO internal arcs.** Passing through a node must
+cost something or the network treats every port as a free relay:
+
+    IN  : inflow + shortage + domestic - transit = consumption
+    OUT : production + transit - domestic - outflow = 0
+    transit   IN -> OUT, costs TRANSSHIPMENT_COST (the relay charge)
+    domestic  OUT -> IN, free (local production meeting local demand)
+
+The `domestic` arc is not optional. Without it there is no path from
+production (which enters at OUT) to consumption (drawn at IN), so a country
+cannot consume what it produces — and the solver's answer was to make the US
+export 468 Mt of its own crude to Canada and buy 461 Mt straight back.
+Totals looked fine; only the lane list gave it away.
+
+**Prices are the IN-row duals, and some of them are meaningless.** At a node
+with no demand for a commodity, "what would one more tonne here cost?" has
+no determinate answer — the dual is pinned only to a range and HiGHS returns
+an arbitrary point in it (a test node came back at −1.0). Every price record
+therefore carries `determinate`, and only determinate prices are ever shown.
+**Do not remove that flag**; printing an indeterminate dual as a price is
+exactly the plausible-but-wrong number this project keeps almost producing.
+
+**Shortage is bounded above by demand.** Shortage means unmet demand, so
+more of it than there is demand is meaningless — and the bound also stops a
+node with no demand from laundering shortage into exportable supply.
+
+**Pipelines carry crude only.** They also get a per-tonne-km discount, and
+the first build let them carry everything: the solver promptly pushed 96 Mt
+of LNG up the Canadian crude pipeline to reach Europe more cheaply than
+sailing there.
+
 ## Data honesty
 
 `DATA_NOTES.md` (arrives at M1) is a product, not paperwork. The rule from

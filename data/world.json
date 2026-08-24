@@ -2649,6 +2649,188 @@
       "capacity": null
     },
     {
+      "id": "saudi_arabia__southeast_asia",
+      "from": "saudi_arabia",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 6400.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 6.4,
+        "src": "derived",
+        "note": "6400 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "iraq__southeast_asia",
+      "from": "iraq",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 6700.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 6.7,
+        "src": "derived",
+        "note": "6700 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "iran__southeast_asia",
+      "from": "iran",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 6200.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 6.2,
+        "src": "derived",
+        "note": "6200 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "kuwait__southeast_asia",
+      "from": "kuwait",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 6600.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 6.6,
+        "src": "derived",
+        "note": "6600 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "uae__southeast_asia",
+      "from": "uae",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 5900.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 5.9,
+        "src": "derived",
+        "note": "5900 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "qatar__southeast_asia",
+      "from": "qatar",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 6100.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 6.1,
+        "src": "derived",
+        "note": "6100 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "oman__southeast_asia",
+      "from": "oman",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 5500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 5.5,
+        "src": "derived",
+        "note": "5500 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "outside Hormuz by geography"
+    },
+    {
       "id": "oman__india",
       "from": "oman",
       "to": "india",
@@ -2724,68 +2906,6 @@
       "capacity": null
     },
     {
-      "id": "saudi_arabia__oman",
-      "from": "saudi_arabia",
-      "to": "oman",
-      "distance_km": {
-        "value": 1200.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 0.72,
-        "src": "derived",
-        "note": "1200 km / 1000 * 1.0 * 0.6 (pipeline)"
-      },
-      "chokepoints": [],
-      "commodities": [
-        "crude_oil",
-        "lng"
-      ],
-      "mode": "pipeline",
-      "capacity": {
-        "value": 248.9768,
-        "src": "eia_hormuz",
-        "note": "Saudi East-West pipeline, 5 million b/d (temporarily expanded to 7.0 in 2019)",
-        "original": {
-          "value": 5.0,
-          "unit": "million_bbl_per_day"
-        }
-      },
-      "note": "PIPELINE: Saudi East-West to the Red Sea, then round to Oman-side loading. Stands in for the 5.0 million b/d East-West line."
-    },
-    {
-      "id": "uae__oman",
-      "from": "uae",
-      "to": "oman",
-      "distance_km": {
-        "value": 400.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 0.24,
-        "src": "derived",
-        "note": "400 km / 1000 * 1.0 * 0.6 (pipeline)"
-      },
-      "chokepoints": [],
-      "commodities": [
-        "crude_oil",
-        "lng"
-      ],
-      "mode": "pipeline",
-      "capacity": {
-        "value": 89.6317,
-        "src": "eia_hormuz",
-        "note": "UAE Fujairah pipeline, 1.8 million b/d",
-        "original": {
-          "value": 1.8,
-          "unit": "million_bbl_per_day"
-        }
-      },
-      "note": "PIPELINE: the Fujairah line, 1.8 million b/d, bypassing Hormuz"
-    },
-    {
       "id": "russia__china",
       "from": "russia",
       "to": "china",
@@ -2795,9 +2915,9 @@
         "note": "sea-route distance estimated from a world map, not measured from a routing service"
       },
       "cost": {
-        "value": 3.48,
+        "value": 5.8,
         "src": "derived",
-        "note": "5800 km / 1000 * 1.0 * 0.6 (pipeline)"
+        "note": "5800 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -2805,17 +2925,9 @@
         "lng",
         "grain"
       ],
-      "mode": "pipeline",
-      "capacity": {
-        "value": 79.6726,
-        "src": "recollection",
-        "note": "ESPO-scale overland capacity",
-        "original": {
-          "value": 1.6,
-          "unit": "million_bbl_per_day"
-        }
-      },
-      "note": "PIPELINE/rail overland, no chokepoint"
+      "mode": "sea",
+      "capacity": null,
+      "note": "overland rail and road"
     },
     {
       "id": "russia__india",
@@ -2853,9 +2965,9 @@
         "note": "sea-route distance estimated from a world map, not measured from a routing service"
       },
       "cost": {
-        "value": 1.2,
+        "value": 2.0,
         "src": "derived",
-        "note": "2000 km / 1000 * 1.0 * 0.6 (pipeline)"
+        "note": "2000 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -2863,16 +2975,8 @@
         "lng",
         "grain"
       ],
-      "mode": "pipeline",
-      "capacity": {
-        "value": 74.693,
-        "src": "recollection",
-        "note": "residual Druzhba/Baltic capacity",
-        "original": {
-          "value": 1.5,
-          "unit": "million_bbl_per_day"
-        }
-      },
+      "mode": "sea",
+      "capacity": null,
       "note": "Baltic and pipeline"
     },
     {
@@ -2959,9 +3063,9 @@
         "note": "sea-route distance estimated from a world map, not measured from a routing service"
       },
       "cost": {
-        "value": 2.7,
+        "value": 4.5,
         "src": "derived",
-        "note": "4500 km / 1000 * 1.0 * 0.6 (pipeline)"
+        "note": "4500 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -2969,16 +3073,8 @@
         "lng",
         "grain"
       ],
-      "mode": "pipeline",
-      "capacity": {
-        "value": 19.9181,
-        "src": "recollection",
-        "note": "Kazakhstan-China pipeline",
-        "original": {
-          "value": 0.4,
-          "unit": "million_bbl_per_day"
-        }
-      },
+      "mode": "sea",
+      "capacity": null,
       "note": "overland pipeline"
     },
     {
@@ -3016,9 +3112,9 @@
         "note": "sea-route distance estimated from a world map, not measured from a routing service"
       },
       "cost": {
-        "value": 1.08,
+        "value": 1.8,
         "src": "derived",
-        "note": "1800 km / 1000 * 1.0 * 0.6 (pipeline)"
+        "note": "1800 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3026,16 +3122,8 @@
         "lng",
         "grain"
       ],
-      "mode": "pipeline",
-      "capacity": {
-        "value": 59.7544,
-        "src": "recollection",
-        "note": "BTC-scale capacity",
-        "original": {
-          "value": 1.2,
-          "unit": "million_bbl_per_day"
-        }
-      },
+      "mode": "sea",
+      "capacity": null,
       "note": "BTC-style pipeline to the Med"
     },
     {
@@ -3079,10 +3167,13 @@
         "bosphorus"
       ],
       "commodities": [
+        "crude_oil",
+        "lng",
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Black Sea shipping carries oil products as well as grain"
     },
     {
       "id": "ukraine__southeast_asia",
@@ -3362,9 +3453,9 @@
         "note": "sea-route distance estimated from a world map, not measured from a routing service"
       },
       "cost": {
-        "value": 0.9,
+        "value": 1.5,
         "src": "derived",
-        "note": "1500 km / 1000 * 1.0 * 0.6 (pipeline)"
+        "note": "1500 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3372,16 +3463,8 @@
         "lng",
         "grain"
       ],
-      "mode": "pipeline",
-      "capacity": {
-        "value": 199.1814,
-        "src": "recollection",
-        "note": "aggregate cross-border pipeline capacity",
-        "original": {
-          "value": 4.0,
-          "unit": "million_bbl_per_day"
-        }
-      },
+      "mode": "sea",
+      "capacity": null,
       "note": "pipeline and rail"
     },
     {
@@ -4433,6 +4516,246 @@
       ],
       "mode": "sea",
       "capacity": null
+    },
+    {
+      "id": "saudi_arabia__oman__pipe",
+      "from": "saudi_arabia",
+      "to": "oman",
+      "distance_km": {
+        "value": 1200.0,
+        "src": "recollection",
+        "note": "pipeline length estimated from a world map"
+      },
+      "cost": {
+        "value": 0.72,
+        "src": "derived",
+        "note": "1200 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 248.9768,
+        "src": "eia_hormuz",
+        "note": "Saudi East-West pipeline, 5 million b/d (temporarily expanded to 7.0 in 2019) — crude to the Red Sea coast, bypassing Hormuz entirely",
+        "original": {
+          "value": 5.0,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "Saudi East-West pipeline, 5 million b/d (temporarily expanded to 7.0 in 2019) — crude to the Red Sea coast, bypassing Hormuz entirely"
+    },
+    {
+      "id": "uae__oman__pipe",
+      "from": "uae",
+      "to": "oman",
+      "distance_km": {
+        "value": 400.0,
+        "src": "recollection",
+        "note": "pipeline length estimated from a world map"
+      },
+      "cost": {
+        "value": 0.24,
+        "src": "derived",
+        "note": "400 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 89.6317,
+        "src": "eia_hormuz",
+        "note": "UAE Fujairah pipeline, 1.8 million b/d, bypassing Hormuz",
+        "original": {
+          "value": 1.8,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "UAE Fujairah pipeline, 1.8 million b/d, bypassing Hormuz"
+    },
+    {
+      "id": "russia__china__pipe",
+      "from": "russia",
+      "to": "china",
+      "distance_km": {
+        "value": 5800.0,
+        "src": "recollection",
+        "note": "pipeline length estimated from a world map"
+      },
+      "cost": {
+        "value": 3.48,
+        "src": "derived",
+        "note": "5800 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 79.6726,
+        "src": "recollection",
+        "note": "ESPO-scale overland crude capacity",
+        "original": {
+          "value": 1.6,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "ESPO-scale overland crude capacity"
+    },
+    {
+      "id": "caspian__china__pipe",
+      "from": "caspian",
+      "to": "china",
+      "distance_km": {
+        "value": 4500.0,
+        "src": "recollection",
+        "note": "pipeline length estimated from a world map"
+      },
+      "cost": {
+        "value": 2.7,
+        "src": "derived",
+        "note": "4500 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 19.9181,
+        "src": "recollection",
+        "note": "Kazakhstan-China crude pipeline",
+        "original": {
+          "value": 0.4,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "Kazakhstan-China crude pipeline"
+    },
+    {
+      "id": "caspian__turkey__pipe",
+      "from": "caspian",
+      "to": "turkey",
+      "distance_km": {
+        "value": 1800.0,
+        "src": "recollection",
+        "note": "pipeline length estimated from a world map"
+      },
+      "cost": {
+        "value": 1.08,
+        "src": "derived",
+        "note": "1800 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 59.7544,
+        "src": "recollection",
+        "note": "BTC-scale crude capacity to the Mediterranean",
+        "original": {
+          "value": 1.2,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "BTC-scale crude capacity to the Mediterranean"
+    },
+    {
+      "id": "canada__united_states__pipe",
+      "from": "canada",
+      "to": "united_states",
+      "distance_km": {
+        "value": 1500.0,
+        "src": "recollection",
+        "note": "pipeline length estimated from a world map"
+      },
+      "cost": {
+        "value": 0.9,
+        "src": "derived",
+        "note": "1500 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 199.1814,
+        "src": "recollection",
+        "note": "aggregate cross-border crude pipeline capacity",
+        "original": {
+          "value": 4.0,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "aggregate cross-border crude pipeline capacity"
+    },
+    {
+      "id": "russia__europe_nw__pipe",
+      "from": "russia",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 2000.0,
+        "src": "recollection",
+        "note": "pipeline length estimated from a world map"
+      },
+      "cost": {
+        "value": 1.2,
+        "src": "derived",
+        "note": "2000 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 74.693,
+        "src": "recollection",
+        "note": "residual Druzhba/Baltic crude capacity",
+        "original": {
+          "value": 1.5,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "residual Druzhba/Baltic crude capacity"
+    },
+    {
+      "id": "russia__ukraine__pipe",
+      "from": "russia",
+      "to": "ukraine",
+      "distance_km": {
+        "value": 1000.0,
+        "src": "recollection",
+        "note": "pipeline length estimated from a world map"
+      },
+      "cost": {
+        "value": 0.6,
+        "src": "derived",
+        "note": "1000 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 14.9386,
+        "src": "recollection",
+        "note": "Druzhba transit crude — the reason Ukraine has refineries at all",
+        "original": {
+          "value": 0.3,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "Druzhba transit crude — the reason Ukraine has refineries at all"
     }
   ],
   "chokepoints": [

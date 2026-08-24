@@ -603,23 +603,40 @@ LIQUID = ("crude_oil", "lng")
 # EDGE CAPACITY: a sea lane has no meaningful ceiling of its own — the ocean
 # is not the constraint, the chokepoint is, and that is modelled separately.
 # So sea edges are uncapped (capacity None) and the squeeze lives entirely in
-# the chokepoints, which is the whole thesis of the project. A PIPELINE is
-# different: it is a steel tube with a stated throughput, and two of the ones
-# that matter most have capacities from a real source.
-PIPELINE_CAPACITY_MBD = {
-    ("saudi_arabia", "oman"): (5.0, "eia_hormuz",
-                               "Saudi East-West pipeline, 5 million b/d "
-                               "(temporarily expanded to 7.0 in 2019)"),
-    ("uae", "oman"): (1.8, "eia_hormuz",
-                      "UAE Fujairah pipeline, 1.8 million b/d"),
-    ("russia", "china"): (1.6, "recollection", "ESPO-scale overland capacity"),
-    ("caspian", "china"): (0.4, "recollection", "Kazakhstan-China pipeline"),
-    ("caspian", "turkey"): (1.2, "recollection", "BTC-scale capacity"),
-    ("canada", "united_states"): (4.0, "recollection",
-                                  "aggregate cross-border pipeline capacity"),
-    ("russia", "europe_nw"): (1.5, "recollection",
-                              "residual Druzhba/Baltic capacity"),
-}
+# the chokepoints, which is the whole thesis of the project.
+#
+# A PIPELINE is different: a steel tube with a stated throughput, and two of
+# the ones that matter most have capacities from a real source.
+#
+# PIPELINES CARRY CRUDE ONLY. This is not a detail. The first build gave
+# pipelines every commodity, and because pipelines also get a per-tonne-km
+# discount, the solver promptly discovered it could push 96 Mt of LNG up the
+# Canadian crude pipeline and out to Europe more cheaply than shipping it
+# across the Atlantic directly. An oil pipeline does not carry liquefied gas
+# or wheat. Restricting them fixes the physics and the exploit at once.
+#
+# Each entry below emits its OWN edge, separate from any sea lane between
+# the same pair, with id "<from>__<to>__pipe".
+#   (from, to, km, capacity_million_bbl_per_day, src, note)
+PIPELINES = [
+    ("saudi_arabia", "oman", 1200, 5.0, "eia_hormuz",
+     "Saudi East-West pipeline, 5 million b/d (temporarily expanded to 7.0 "
+     "in 2019) — crude to the Red Sea coast, bypassing Hormuz entirely"),
+    ("uae", "oman", 400, 1.8, "eia_hormuz",
+     "UAE Fujairah pipeline, 1.8 million b/d, bypassing Hormuz"),
+    ("russia", "china", 5800, 1.6, "recollection",
+     "ESPO-scale overland crude capacity"),
+    ("caspian", "china", 4500, 0.4, "recollection",
+     "Kazakhstan-China crude pipeline"),
+    ("caspian", "turkey", 1800, 1.2, "recollection",
+     "BTC-scale crude capacity to the Mediterranean"),
+    ("canada", "united_states", 1500, 4.0, "recollection",
+     "aggregate cross-border crude pipeline capacity"),
+    ("russia", "europe_nw", 2000, 1.5, "recollection",
+     "residual Druzhba/Baltic crude capacity"),
+    ("russia", "ukraine", 1000, 0.3, "recollection",
+     "Druzhba transit crude — the reason Ukraine has refineries at all"),
+]
 
 EDGES = [
     # --- Persian Gulf outbound: everything squeezes through Hormuz -----
@@ -647,18 +664,30 @@ EDGES = [
     ("qatar", "south_korea", 11700, ["hormuz", "malacca"], ALL, None),
     ("qatar", "europe_nw", 11300, ["hormuz"], ALL, "via the Cape"),
     ("qatar", "europe_med", 6300, ["hormuz", "bab_el_mandeb", "suez"], ALL, None),
+    # Gulf -> Southeast Asia direct. Singapore and the Malaysian refineries
+    # take Gulf crude straight off a VLCC; leaving these lanes out at first
+    # forced the entire Southeast Asian crude demand to relay through India,
+    # which made India look like a 208 Mt/yr crude exporter. Distances are
+    # consistent with the India legs (Hormuz -> Singapore is about 6,400 km,
+    # which is also roughly Gulf -> Mumbai -> Singapore).
+    ("saudi_arabia", "southeast_asia", 6400, ["hormuz", "malacca"], ALL, None),
+    ("iraq", "southeast_asia", 6700, ["hormuz", "malacca"], ALL, None),
+    ("iran", "southeast_asia", 6200, ["hormuz", "malacca"], ALL, None),
+    ("kuwait", "southeast_asia", 6600, ["hormuz", "malacca"], ALL, None),
+    ("uae", "southeast_asia", 5900, ["hormuz", "malacca"], ALL, None),
+    ("qatar", "southeast_asia", 6100, ["hormuz", "malacca"], ALL, None),
+    ("oman", "southeast_asia", 5500, ["malacca"], ALL,
+     "outside Hormuz by geography"),
     # Oman sits OUTSIDE Hormuz — that is the whole point of Duqm/Salalah.
     ("oman", "india", 1900, [], ALL, "outside the strait by geography"),
     ("oman", "china", 10200, ["malacca"], ALL, None),
     ("oman", "europe_med", 5900, ["bab_el_mandeb", "suez"], ALL, None),
-    # --- The Hormuz bypass pipelines (capacities are SOURCED) ----------
-    ("saudi_arabia", "oman", 1200, [], LIQUID,
-     "PIPELINE: Saudi East-West to the Red Sea, then round to Oman-side "
-     "loading. Stands in for the 5.0 million b/d East-West line."),
-    ("uae", "oman", 400, [], LIQUID,
-     "PIPELINE: the Fujairah line, 1.8 million b/d, bypassing Hormuz"),
+    # NOTE: the Hormuz bypass pipelines are NOT sea lanes and are generated
+    # from PIPELINES above, not here. Sailing from Saudi Arabia to Oman
+    # means going through Hormuz — which is exactly what the pipelines
+    # exist to avoid, so modelling them as sea lanes would erase the point.
     # --- Russia and the Caspian ---------------------------------------
-    ("russia", "china", 5800, [], ALL, "PIPELINE/rail overland, no chokepoint"),
+    ("russia", "china", 5800, [], ALL, "overland rail and road"),
     ("russia", "india", 12000, ["suez", "bab_el_mandeb"], ALL, None),
     ("russia", "europe_nw", 2000, [], ALL, "Baltic and pipeline"),
     ("russia", "turkey", 1100, ["bosphorus"], ALL, None),
@@ -668,7 +697,8 @@ EDGES = [
     ("caspian", "europe_med", 3500, ["bosphorus"], ALL, None),
     ("caspian", "turkey", 1800, [], ALL, "BTC-style pipeline to the Med"),
     ("ukraine", "north_africa", 2200, ["bosphorus"], ("grain",), None),
-    ("ukraine", "europe_med", 2000, ["bosphorus"], ("grain",), None),
+    ("ukraine", "europe_med", 2000, ["bosphorus"], ALL,
+     "Black Sea shipping carries oil products as well as grain"),
     ("ukraine", "southeast_asia", 11000, ["bosphorus", "suez", "bab_el_mandeb", "malacca"], ("grain",), None),
     ("ukraine", "china", 12000, ["bosphorus", "suez", "bab_el_mandeb", "malacca"], ("grain",), None),
     # --- The Atlantic basin -------------------------------------------
@@ -766,9 +796,8 @@ def build():
         assert to in node_ids, f"edge to unknown node {to}"
         for c in cps:
             assert c in cp_ids, f"edge {frm}->{to} names unknown chokepoint {c}"
-        pipe = PIPELINE_CAPACITY_MBD.get((frm, to))
-        is_pipeline = pipe is not None
-        factor = PIPELINE_COST_FACTOR if is_pipeline else 1.0
+        is_pipeline = False
+        factor = 1.0
         cost = km / 1000.0 * COST_PER_1000KM * factor
         edge = {
             "id": f"{frm}__{to}",
@@ -785,15 +814,34 @@ def build():
             "commodities": list(comms),
             "mode": "pipeline" if is_pipeline else "sea",
         }
-        if is_pipeline:
-            mbd, src, why = pipe
-            edge["capacity"] = oil(mbd, src, why)
-        else:
-            # Uncapped by design — see PIPELINE_CAPACITY_MBD above.
-            edge["capacity"] = None
+        # Uncapped by design — the ocean is not the constraint. See PIPELINES.
+        edge["capacity"] = None
         if note:
             edge["note"] = note
         edges.append(edge)
+
+    # Pipelines are their own edges: crude only, discounted per tonne-km,
+    # and carrying a real throughput ceiling.
+    for frm, to, km, mbd, src, why in PIPELINES:
+        assert frm in node_ids, f"pipeline from unknown node {frm}"
+        assert to in node_ids, f"pipeline to unknown node {to}"
+        cost = km / 1000.0 * COST_PER_1000KM * PIPELINE_COST_FACTOR
+        edges.append({
+            "id": f"{frm}__{to}__pipe",
+            "from": frm,
+            "to": to,
+            "distance_km": q(km, "recollection",
+                             "pipeline length estimated from a world map"),
+            "cost": q(cost, "derived",
+                      f"{km} km / 1000 * {COST_PER_1000KM} * "
+                      f"{PIPELINE_COST_FACTOR} (pipelines are cheaper per "
+                      f"tonne-km than sea freight)"),
+            "chokepoints": [],
+            "commodities": ["crude_oil"],
+            "mode": "pipeline",
+            "capacity": oil(mbd, src, why),
+            "note": why,
+        })
 
     # Put crude demand on the same measure as crude supply. See
     # CRUDE_DEMAND_BASIS above for why this is a reconciliation and not a
