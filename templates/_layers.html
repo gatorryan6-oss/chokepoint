@@ -1,0 +1,50 @@
+{# The SVG layers, as macros. Both the initial page and the shock console's
+   re-renders come through here, so the SVG is server-generated in every
+   state of the app — the JS only swaps whole layers in and out.
+   Offline rule: nothing in this file may mention a URL, even in a comment. #}
+
+{% macro arcs(arc_list) -%}
+{% for a in arc_list %}
+<path class="arc c-{{ a.commodity }}{% if a.mode == 'pipeline' %} pipe{% endif %}"
+      d="{{ a.path }}"
+      stroke-width="{{ a.width }}" data-i="{{ loop.index0 }}"/>
+{% endfor %}
+{%- endmacro %}
+
+{% macro delta_arcs(arc_list) -%}
+{% for a in arc_list %}
+<path class="arc darc d-{{ a.cls }}" d="{{ a.path }}"
+      stroke-width="{{ a.width }}" data-i="{{ loop.index0 }}"/>
+{% endfor %}
+{%- endmacro %}
+
+{% macro chokepoints(cp_list) -%}
+{% for cp in cp_list %}
+<g class="cp cp-{{ cp.level }}" data-id="{{ cp.id }}"
+   transform="translate({{ cp.x }},{{ cp.y }})">
+  <circle class="cp-hit" r="20"/>
+  <circle class="cp-ring-bg" r="13" pathLength="100"/>
+  <circle class="cp-ring" r="13" pathLength="100"
+          stroke-dasharray="{{ cp.pct }} 100"
+          transform="rotate(-90)"/>
+  {% if cp.closed %}
+  <text class="cp-x" y="4.5">×</text>
+  {% else %}
+  <text class="cp-pct" y="3.5">{{ cp.pct | round | int }}%</text>
+  {% endif %}
+  <text class="cp-name" y="{{ cp.label_y }}">{{ cp.label }}</text>
+</g>
+{% endfor %}
+{%- endmacro %}
+
+{% macro nodes(node_list) -%}
+{% for n in node_list %}
+<g class="node{% if n.has_shortage %} short{% endif %}"
+   data-id="{{ n.id }}" transform="translate({{ n.x }},{{ n.y }})">
+  <circle class="node-hit" r="{{ [n.r + 6, 12] | max }}"/>
+  <circle class="node-dot" r="{{ n.r }}"/>
+  <text class="node-name" x="{{ n.label_x }}" y="{{ n.label_y }}"
+        style="text-anchor: {{ n.anchor }}">{{ n.label }}</text>
+</g>
+{% endfor %}
+{%- endmacro %}

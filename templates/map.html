@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+{% import "_layers.html" as layers %}
 
 <header>
   <div class="brand">
@@ -18,19 +19,15 @@
   <div class="stats">
     <div class="stat">
       <span class="stat-label">total system cost</span>
-      <span class="stat-value">{{ "{:,.1f}".format(vm.meta.total_cost) }}</span>
+      <span class="stat-value" id="stat-cost">{{ "{:,.1f}".format(vm.meta.total_cost) }}</span>
     </div>
     <div class="stat">
       <span class="stat-label">unmet demand</span>
-      {% if vm.meta.shortage_total > 0 %}
-        <span class="stat-value bad">{{ vm.meta.shortage_total }} Mt/yr</span>
-      {% else %}
-        <span class="stat-value good">none</span>
-      {% endif %}
+      <span class="stat-value good" id="stat-shortage">none</span>
     </div>
     <div class="stat">
-      <span class="stat-label">solved in</span>
-      <span class="stat-value">{{ vm.meta.solve_ms }} ms</span>
+      <span class="stat-label" id="stat-solve-label">solved in</span>
+      <span class="stat-value" id="stat-solve">{{ vm.meta.solve_ms }} ms</span>
     </div>
   </div>
   <nav class="filters" id="filters">
@@ -44,53 +41,83 @@
   </nav>
 </header>
 
+<section id="console">
+  <div class="console-row">
+    <span class="console-title">Shock console</span>
+
+    <div class="cp-toggles" id="cp-toggles">
+      <span class="console-label">close a chokepoint:</span>
+      {% for cp in vm.chokepoints %}
+      <button class="cp-toggle" data-cp="{{ cp.id }}">{{ cp.label }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="scale-form">
+      <span class="console-label">scale:</span>
+      <select id="scale-op">
+        <option value="scale_production">production</option>
+        <option value="scale_demand">demand</option>
+      </select>
+      <select id="scale-node">
+        {% for n in vm.nodes | sort(attribute="name") %}
+        <option value="{{ n.id }}">{{ n.name }}</option>
+        {% endfor %}
+      </select>
+      <select id="scale-commodity">
+        <option value="all">all commodities</option>
+        <option value="crude_oil">crude oil</option>
+        <option value="lng">LNG</option>
+        <option value="grain">grain</option>
+      </select>
+      <input id="scale-factor" type="number" value="50" min="0" max="500" step="5">
+      <span class="console-label">%</span>
+      <button id="scale-add">add</button>
+    </div>
+
+    <div class="scenario-io">
+      <select id="scenario-select"><option value="">saved scenarios…</option></select>
+      <button id="scenario-load" title="replace the current shocks with this file">load</button>
+      <button id="scenario-stack" title="add this file's shocks on top of the current ones">stack</button>
+      <input id="scenario-name" type="text" placeholder="save as…" maxlength="40">
+      <button id="scenario-save">save</button>
+    </div>
+  </div>
+
+  <div class="console-row" id="mods-row" hidden>
+    <span class="console-label">active shocks:</span>
+    <span id="mods-list"></span>
+    <button id="mods-clear">clear all</button>
+    <span class="view-modes" id="view-modes" hidden>
+      <span class="console-label">show:</span>
+      <button data-mode="shocked" class="active">shocked flows</button>
+      <button data-mode="delta">changes only</button>
+      <button data-mode="baseline">baseline</button>
+    </span>
+    <span id="console-status"></span>
+  </div>
+</section>
+
 <main>
   <div id="mapwrap">
     <svg id="map" viewBox="0 0 {{ vm.canvas.w }} {{ vm.canvas.h }}"
-         data-filter="all" role="img"
+         data-filter="all" data-mode="baseline" role="img"
          aria-label="Schematic map of world trade flows">
 
-      <g id="arcs">
-        {% for a in vm.arcs %}
-        <path class="arc c-{{ a.commodity }}{% if a.mode == 'pipeline' %} pipe{% endif %}"
-              d="{{ a.path }}"
-              stroke-width="{{ a.width }}" data-i="{{ loop.index0 }}"/>
-        {% endfor %}
-      </g>
-
-      <g id="chokepoints">
-        {% for cp in vm.chokepoints %}
-        <g class="cp cp-{{ cp.level }}" data-id="{{ cp.id }}"
-           transform="translate({{ cp.x }},{{ cp.y }})">
-          <circle class="cp-hit" r="20"/>
-          <circle class="cp-ring-bg" r="13" pathLength="100"/>
-          <circle class="cp-ring" r="13" pathLength="100"
-                  stroke-dasharray="{{ cp.pct }} 100"
-                  transform="rotate(-90)"/>
-          <text class="cp-pct" y="3.5">{{ cp.pct | round | int }}%</text>
-          <text class="cp-name" y="{{ cp.label_y }}">{{ cp.label }}</text>
-        </g>
-        {% endfor %}
-      </g>
-
-      <g id="nodes">
-        {% for n in vm.nodes %}
-        <g class="node{% if n.has_shortage %} short{% endif %}"
-           data-id="{{ n.id }}" transform="translate({{ n.x }},{{ n.y }})">
-          <circle class="node-hit" r="{{ [n.r + 6, 12] | max }}"/>
-          <circle class="node-dot" r="{{ n.r }}"/>
-          <text class="node-name" x="{{ n.label_x }}" y="{{ n.label_y }}"
-                style="text-anchor: {{ n.anchor }}">{{ n.label }}</text>
-        </g>
-        {% endfor %}
-      </g>
+      <g id="arcs">{{ layers.arcs(vm.arcs) }}</g>
+      <g id="delta-arcs"></g>
+      <g id="chokepoints">{{ layers.chokepoints(vm.chokepoints) }}</g>
+      <g id="nodes">{{ layers.nodes(vm.nodes) }}</g>
     </svg>
     <div id="tooltip" hidden></div>
-    <p class="mapnote">{{ vm.explainers.width }}
+    <p class="mapnote" id="mapnote">{{ vm.explainers.width }}
       Click a region or a chokepoint to open its balance sheet.</p>
   </div>
 
   <aside id="panel">
+    <div id="panel-tabs" hidden>
+      <button id="tab-report" class="active">impact report</button>
+      <button id="tab-detail" disabled>details</button>
+    </div>
     <div id="panel-empty">
       <h2>The world's plumbing, solved</h2>
       <p>This is the cheapest way to satisfy the world's demand for crude
@@ -101,9 +128,12 @@
         production, consumption, imports by route, and its price proxy.
         Click a <strong>chokepoint ring</strong> for how full it is and
         what passes through.</p>
+      <p>Or break something: close a chokepoint above, halve a harvest,
+        and read the damage.</p>
       <p class="explainer">{{ vm.explainers.dual }}</p>
       <p class="explainer">{{ vm.explainers.rent }}</p>
     </div>
+    <div id="panel-report" hidden></div>
     <div id="panel-content" hidden></div>
   </aside>
 </main>

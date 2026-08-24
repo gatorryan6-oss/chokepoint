@@ -240,6 +240,156 @@ def test_idle_chokepoint_carries_its_expected_note(vm):
     assert busy["note"] is None
 
 
+# ===================================================================== #
+#  M5 — the shock console
+# ===================================================================== #
+
+from engine import shock  # noqa: E402
+
+SUEZ = {"modifications": [{"op": "close_chokepoint", "chokepoint": "suez"}]}
+
+
+@pytest.fixture(scope="module")
+def suez_response(client):
+    r = client.post("/api/shock", json=SUEZ)
+    assert r.status_code == 200
+    return r.get_json()
+
+
+@pytest.fixture(scope="module")
+def suez_diff(world, solution):
+    scenario = dict(SUEZ, name="test suez")
+    shocked = shock.apply(world, scenario)
+    return shock.diff(solution, solver.solve(shocked))
+
+
+def test_shock_endpoint_numbers_are_the_engines(suez_response, suez_diff):
+    """The console's report must equal what engine.shock computes directly —
+    the endpoint is a pipe, not a second implementation."""
+    bill = suez_response["vm"]["report"]["bill"]
+    assert bill["before"] == pytest.approx(suez_diff.total_cost_before, abs=0.05)
+    assert bill["after"] == pytest.approx(suez_diff.total_cost_after, abs=0.05)
+    assert bill["delta"] == pytest.approx(suez_diff.total_cost_delta, abs=0.05)
+    top = suez_response["vm"]["report"]["impact"][0]
+    engine_top = [e for e in suez_diff.impact if e["extra_cost"] > EPS][0]
+    assert top["node"] == engine_top["node"]
+    assert top["extra_cost"] == pytest.approx(engine_top["extra_cost"], abs=0.05)
+
+
+def test_shock_endpoint_marks_restriction_and_monotonicity(suez_response):
+    rep = suez_response["vm"]["report"]
+    assert rep["is_restriction"] is True
+    assert rep["monotonic_ok"] is True
+
+
+def test_delta_arcs_are_exactly_the_changed_flows(suez_response, suez_diff):
+    changed = [r for r in suez_diff.flow_changes
+               if abs(r["delta"]) > 1e-6 or r["kind"] == "reversed"]
+    arcs = suez_response["vm"]["delta_arcs"]
+    assert len(arcs) == len(changed)
+    for a in arcs:
+        assert a["cls"] in ("up", "down", "rev")
+        assert a["path"].startswith("M ")
+
+
+def test_shocked_panel_carries_before_and_after(suez_response, suez_diff):
+    """europe_med crude is the M3 reference number: 6.10 -> 11.12. The
+    panel must show both, and the change must come from the Diff."""
+    entry = suez_response["vm"]["panel"]["europe_med"]["commodities"]["crude_oil"]
+    pc = suez_diff.price_change("europe_med", "crude_oil")
+    assert entry["change"]["comparable"] is True
+    assert entry["change"]["price_before"] == pytest.approx(pc["before"], abs=0.01)
+    assert entry["price"]["price"] == pytest.approx(pc["after"], abs=0.01)
+
+
+def test_closed_chokepoint_badge_and_reopen_saving(suez_response, suez_diff):
+    suez_cp = next(c for c in suez_response["vm"]["chokepoints"]
+                   if c["id"] == "suez")
+    assert suez_cp["closed"] is True and suez_cp["level"] == "closed"
+    panel = suez_response["vm"]["chokepoint_panel"]["suez"]
+    cc = suez_diff.chokepoint_change("suez")
+    assert panel["change"]["reopen_saving"] == pytest.approx(
+        cc["rent_after"], abs=0.01)
+    assert "cp-closed" in suez_response["svg"]["chokepoints"]
+
+
+def test_shock_svg_layers_are_server_rendered(suez_response):
+    """The map stays server-generated SVG in every state: the endpoint
+    hands back rendered layers, and their arc count matches the data."""
+    svg = suez_response["svg"]
+    assert svg["arcs"].count("<path") == len(suez_response["vm"]["arcs"])
+    assert svg["delta_arcs"].count("<path") == len(
+        suez_response["vm"]["delta_arcs"])
+    assert 'class="arc darc d-' in svg["delta_arcs"]
+    assert svg["nodes"].count('class="node') >= 31
+
+
+def test_shock_leaves_the_baseline_untouched(client, suez_response, solution):
+    """apply() purity, observed at the HTTP layer: after any number of
+    shocks, the baseline endpoints still answer with baseline numbers."""
+    base = client.get("/api/solution").get_json()
+    assert base["total_cost"] == pytest.approx(solution.total_cost)
+    page = client.get("/").data.decode("utf-8")
+    assert IDENTITY_MARKER in page
+
+
+def test_shock_endpoint_refuses_bad_scenarios_loudly(client):
+    r = client.post("/api/shock", json={"modifications": []})
+    assert r.status_code == 400
+    assert "empty" in r.get_json()["error"]
+    r = client.post("/api/shock", json={"modifications": [
+        {"op": "close_chokepoint", "chokepoint": "suez_canal"}]})
+    assert r.status_code == 400
+    assert "Did you mean" in r.get_json()["error"]
+
+
+def test_scenario_list_and_get(client):
+    stems = {s["stem"] for s in
+             client.get("/api/scenarios").get_json()["scenarios"]}
+    assert "suez_closed" in stems and "hormuz_closed" in stems
+    one = client.get("/api/scenarios/suez_closed").get_json()
+    assert one["modifications"] == SUEZ["modifications"]
+    assert client.get("/api/scenarios/no_such_file").status_code == 404
+    assert client.get("/api/scenarios/..%2Fdata%2Fworld").status_code in (400, 404)
+
+
+def test_scenario_save_roundtrip(client):
+    """Save writes a file engine.shock itself can read; overwriting needs
+    an explicit flag; a scenario that would not apply is refused unsaved."""
+    stem = "test_console_scratch"
+    path = ROOT / "scenarios" / f"{stem}.json"
+    try:
+        body = {"name": "console scratch", "modifications":
+                [{"op": "close_chokepoint", "chokepoint": "panama"}]}
+        r = client.post(f"/api/scenarios/{stem}", json=body)
+        assert r.status_code == 200 and path.exists()
+        # the saved file is valid engine format
+        s = shock.load_scenario(path)
+        world = load(ROOT / "data" / "world.json")
+        assert shock.plan(world, s)
+        # a second save without the flag is refused
+        r2 = client.post(f"/api/scenarios/{stem}", json=body)
+        assert r2.status_code == 409 and r2.get_json()["exists"]
+        r3 = client.post(f"/api/scenarios/{stem}",
+                         json=dict(body, overwrite=True))
+        assert r3.status_code == 200
+    finally:
+        if path.exists():
+            path.unlink()
+
+
+def test_scenario_save_refuses_invalid_content(client):
+    stem = "test_console_invalid"
+    path = ROOT / "scenarios" / f"{stem}.json"
+    r = client.post(f"/api/scenarios/{stem}", json={
+        "modifications": [{"op": "explode", "chokepoint": "suez"}]})
+    assert r.status_code == 400
+    assert not path.exists(), "a scenario that cannot apply must not be saved"
+    r2 = client.post("/api/scenarios/bad name!", json={
+        "modifications": SUEZ["modifications"]})
+    assert r2.status_code in (400, 404)
+
+
 def test_mapview_is_flask_free():
     """mapview sits with the presentation layer but must stay importable
     headless — it is (world, solution) -> geometry, nothing more."""

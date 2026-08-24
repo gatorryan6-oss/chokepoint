@@ -264,9 +264,15 @@ def _chokepoint_panel(world, sol, cp, util_rec):
     }
 
 
-def view_model(world, sol, solve_ms=None):
-    """Everything the map page needs, as one JSON-friendly dict."""
-    vmax = max((f["volume"] for f in sol.flows), default=0.0)
+def view_model(world, sol, solve_ms=None, vmax=None):
+    """Everything the map page needs, as one JSON-friendly dict.
+
+    `vmax` fixes the volume that gets the maximum arc width. The baseline
+    page leaves it None (the biggest baseline flow); a shocked view passes
+    the max across BOTH solves, so an arc keeps the same width before and
+    after unless its volume actually changed."""
+    if vmax is None:
+        vmax = max((f["volume"] for f in sol.flows), default=0.0)
 
     arcs = []
     for f in sorted(sol.flows, key=lambda f: -f["volume"]):
@@ -369,3 +375,227 @@ def view_model(world, sol, solve_ms=None):
         },
         "commodity_labels": COMMODITY_LABELS,
     }
+
+
+# ===================================================================== #
+#  M5 — the shock console's view of a before/after pair
+# ===================================================================== #
+
+# Shown with the who-got-hurt ranking, because the column genuinely does
+# not sum to the change in the bill and someone will add it up (M3).
+IMPACT_EXPLAINER = (
+    "Extra cost = a region's demand x the rise in its marginal delivered "
+    "cost. It does NOT sum to the change in the total bill, and is not "
+    "meant to: a price is what the LAST tonne costs, the bill is what ALL "
+    "of them cost, and the gap is inframarginal rent."
+)
+REROUTE_EXPLAINER = (
+    "Trust the freight change over the tonnage: some lanes are exact ties "
+    "in the hand-estimated distances, and cargo swapping between equally "
+    "cheap routes moves tonnes at a freight change of zero."
+)
+
+
+def _action_text(world, a):
+    """One scenario action as a plain-English line for the console."""
+    if a["kind"] == "chokepoint_capacity":
+        name = world.chokepoint(a["target"]).name
+        tail = "CLOSED" if a["value"] <= EPS else f"{a['value']:,.1f} Mt/yr"
+        return f"{name}: capacity {a['was']:,.1f} → {tail}"
+    if a["kind"] == "edge_capacity":
+        e = world.edge(a["target"])
+        lane = (f"{world.node(e.frm).name} – {world.node(e.to).name}"
+                + (" (pipeline)" if e.mode == "pipeline" else ""))
+        head = "uncapped" if a["was"] is None else f"{a['was']:,.1f}"
+        tail = "CLOSED" if a["value"] <= EPS else f"{a['value']:,.1f} Mt/yr"
+        return f"{lane}: capacity {head} → {tail}"
+    what = COMMODITY_LABELS.get(a["commodity"], a["commodity"]).lower()
+    return (f"{world.node(a['target']).name}: {what} {a['kind']} "
+            f"{a['was']:,.1f} → {a['value']:,.1f} Mt/yr")
+
+
+def _delta_arcs(world, d, base_sol, shocked_sol):
+    """One arc per lane/commodity whose flow CHANGED: the geometry of the
+    reroute. Width scales with the size of the change; the classes are
+    up (grew/opened), down (shrank/closed) and rev (direction flipped).
+    Routed exactly like normal arcs, so a change through Suez visibly
+    passes Suez."""
+    fb = {(f["edge"], f["commodity"]): f for f in base_sol.flows}
+    fa = {(f["edge"], f["commodity"]): f for f in shocked_sol.flows}
+    changes = [r for r in d.flow_changes
+               if abs(r["delta"]) > 1e-6 or r["kind"] == "reversed"]
+    dmax = max((abs(r["delta"]) for r in changes), default=0.0)
+    arcs = []
+    for r in sorted(changes, key=lambda r: -abs(r["delta"])):
+        key = (r["edge"], r["commodity"])
+        # geometry follows where the cargo runs NOW; a closed lane has no
+        # "now", so it is drawn along its old direction
+        f = fa.get(key) or fb.get(key)
+        cls = ("rev" if r["kind"] == "reversed"
+               else "up" if r["delta"] > 0 else "down")
+        arcs.append({
+            "edge": r["edge"],
+            "commodity": r["commodity"],
+            "commodity_label": COMMODITY_LABELS.get(r["commodity"]),
+            "kind": r["kind"],
+            "cls": cls,
+            "from_name": world.node(f["from"]).name,
+            "to_name": world.node(f["to"]).name,
+            "before": round(r["before"], 2),
+            "after": round(r["after"], 2),
+            "delta": round(r["delta"], 2),
+            "freight_delta": round(r["cost_delta"], 1),
+            "via": [world.chokepoint(cp).name for cp in f["chokepoints"]],
+            "width": _width(abs(r["delta"]), dmax) if dmax else MIN_ARC_WIDTH,
+            "path": _rounded_path(arc_points(world, f)),
+        })
+    return arcs
+
+
+def _report(world, d, actions, scenario, restriction):
+    """The impact report as data — the same content as the M3 CLI report,
+    for the right-hand panel to format."""
+    new_short = sorted((s for s in d.shortage_changes if s["delta"] > EPS),
+                       key=lambda s: -s["delta"])
+    stranded = sorted((q for q in d.production_changes if q["delta"] < -EPS),
+                      key=lambda q: q["delta"])
+    hurt = [e for e in d.impact if e["extra_cost"] > EPS]
+    helped = sorted((e for e in d.impact if e["extra_cost"] < -EPS),
+                    key=lambda e: e["extra_cost"])
+    names = {n.id: n.name for n in world.nodes}
+
+    def impact_row(e):
+        return {
+            "node": e["node"], "name": names.get(e["node"], e["node"]),
+            "extra_cost": round(e["extra_cost"], 1),
+            "worst_commodity": e["worst_commodity"],
+            "worst_label": COMMODITY_LABELS.get(e["worst_commodity"]),
+            "price_before": None if e["worst_price_before"] is None
+            else round(e["worst_price_before"] + 0.0, 2),
+            "price_after": None if e["worst_price_after"] is None
+            else round(e["worst_price_after"] + 0.0, 2),
+            "price_pct": None if e["worst_price_pct"] is None
+            else round(e["worst_price_pct"] * 100, 1),
+            "shortage_after": round(e["shortage_after"], 1),
+        }
+
+    kinds = {}
+    for r in d.flow_changes:
+        kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
+    top_reroutes = sorted(
+        (r for r in d.flow_changes if abs(r["delta"]) > 1e-6),
+        key=lambda r: -abs(r["delta"]))[:10]
+
+    return {
+        "scenario_name": scenario.get("name") or "(unnamed)",
+        "actions": [_action_text(world, a) for a in actions],
+        "is_restriction": restriction,
+        "monotonic_ok": (d.total_cost_delta >= -1e-6) if restriction else None,
+        "bill": {
+            "before": round(d.total_cost_before, 1),
+            "after": round(d.total_cost_after, 1),
+            "delta": round(d.total_cost_delta, 1),
+            "pct": round(d.total_cost_pct * 100, 2),
+        },
+        "shortage": {
+            "before": round(d.shortage_before, 1),
+            "after": round(d.shortage_after, 1),
+            "new": [{"node": s["node"],
+                     "name": names.get(s["node"], s["node"]),
+                     "commodity": s["commodity"],
+                     "commodity_label": COMMODITY_LABELS.get(s["commodity"]),
+                     "before": round(s["before"], 1),
+                     "after": round(s["after"], 1),
+                     "is_new": s["new"]} for s in new_short[:10]],
+        },
+        "stranded": [{"node": q["node"],
+                      "name": names.get(q["node"], q["node"]),
+                      "commodity": q["commodity"],
+                      "commodity_label": COMMODITY_LABELS.get(q["commodity"]),
+                      "before": round(q["before"], 1),
+                      "after": round(q["after"], 1),
+                      "capacity": round(q["capacity"], 1)}
+                     for q in stranded[:10]],
+        "impact": [impact_row(e) for e in hurt[:12]],
+        "helped": [impact_row(e) for e in helped[:5]],
+        "reroutes": {
+            "counts": kinds,
+            "volume_rerouted": round(d.volume_rerouted, 1),
+            "freight_delta": round(d.freight_delta, 1),
+            "top": [{"commodity_label": COMMODITY_LABELS.get(r["commodity"]),
+                     "direction": (r["direction_after"]
+                                   or r["direction_before"]),
+                     "kind": r["kind"],
+                     "before": round(r["before"], 1),
+                     "after": round(r["after"], 1),
+                     "delta": round(r["delta"], 1)}
+                    for r in top_reroutes],
+        },
+        "explainers": {
+            "impact": IMPACT_EXPLAINER,
+            "reroute": REROUTE_EXPLAINER,
+            "dual": DUAL_EXPLAINER,
+            "rent": RENT_EXPLAINER,
+        },
+    }
+
+
+def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
+                     actions, scenario, restriction):
+    """Everything the console needs after an apply: the shocked world drawn
+    like any world (same width scale as the baseline, so only real changes
+    change an arc), the delta arcs, before/after enrichment on every panel,
+    and the impact report — all as data, none of it computed in JS."""
+    vmax = max((f["volume"] for f in list(base_sol.flows)
+                + list(shocked_sol.flows)), default=0.0)
+    vm = view_model(shocked_world, shocked_sol, vmax=vmax)
+
+    # tag each shocked arc with how it changed, for tooltips
+    by_key = {(r["edge"], r["commodity"]): r for r in d.flow_changes}
+    for a in vm["arcs"]:
+        r = by_key.get((a["edge"], a["commodity"]))
+        a["kind"] = r["kind"] if r else "unchanged"
+        a["before"] = round(r["before"], 2) if r else a["volume"]
+
+    # chokepoint badges learn their before-state and closure
+    cp_change = {c["chokepoint"]: c for c in d.chokepoint_changes}
+    for cp in vm["chokepoints"]:
+        c = cp_change[cp["id"]]
+        cp["closed"] = c["closed"]
+        cp["pct_before"] = round(c["utilization_before"] * 100, 1)
+        cp["binding_now"] = c["binding_now"]
+        if c["closed"]:
+            cp["level"] = "closed"
+    for cp_id, panel in vm["chokepoint_panel"].items():
+        c = cp_change[cp_id]
+        panel["change"] = {
+            "closed": c["closed"],
+            "used_before": round(c["used_before"], 1),
+            "utilization_before": round(c["utilization_before"], 4),
+            "rent_before": round(c["rent_before"], 4),
+            "rent_after": round(c["rent_after"], 4),
+            # a closed chokepoint's capacity dual: what reopening it for
+            # one tonne would save the world
+            "reopen_saving": round(c["rent_after"], 2) if c["closed"] else None,
+        }
+
+    # node panels learn before -> after prices and shortages
+    price_change = {(p["node"], p["commodity"]): p for p in d.price_changes}
+    short_change = {(s["node"], s["commodity"]): s
+                    for s in d.shortage_changes}
+    for nid, panel in vm["panel"].items():
+        for c, entry in panel["commodities"].items():
+            pc = price_change.get((nid, c))
+            sc = short_change.get((nid, c))
+            entry["change"] = {
+                "comparable": bool(pc and pc["comparable"]),
+                "price_before": (round(pc["before"], 2)
+                                 if pc and pc["comparable"] else None),
+                "price_delta": (round(pc["delta"], 2)
+                                if pc and pc["comparable"] else None),
+                "shortage_before": round(sc["before"], 2) if sc else 0.0,
+            }
+
+    vm["delta_arcs"] = _delta_arcs(world, d, base_sol, shocked_sol)
+    vm["report"] = _report(world, d, actions, scenario, restriction)
+    return vm

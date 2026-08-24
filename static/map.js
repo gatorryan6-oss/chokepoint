@@ -1,14 +1,28 @@
-/* Chokepoint — map interactivity. Deliberately thin: the SVG was rendered
-   by the server from the engine's structured data, and every number this
-   file shows already exists in window.CHOKEPOINT (the view model). This
-   script only formats and reveals; it computes nothing new. */
+/* Chokepoint — map + shock console interactivity. Deliberately thin: the
+   SVG layers are rendered by the server (the same Jinja macros in every
+   state), and every number shown here already exists in a view model the
+   server computed. This script formats, swaps layers, and keeps the list
+   of modifications the user is building; it computes nothing. */
 "use strict";
 
-const VM = window.CHOKEPOINT;
+const BASE = window.CHOKEPOINT;          // the baseline view model
 const svg = document.getElementById("map");
 const tooltip = document.getElementById("tooltip");
 const panelEmpty = document.getElementById("panel-empty");
+const panelReport = document.getElementById("panel-report");
 const panelContent = document.getElementById("panel-content");
+const panelTabs = document.getElementById("panel-tabs");
+const statusEl = document.getElementById("console-status");
+
+const LAYER_IDS = ["arcs", "delta-arcs", "chokepoints", "nodes"];
+const BASE_SVG = {};                      // the baseline layers, kept to restore
+LAYER_IDS.forEach(id => { BASE_SVG[id] = document.getElementById(id).innerHTML; });
+
+const state = {
+  mods: [],          // the scenario being built, as engine-format modifications
+  shocked: null,     // the last /api/shock response ({vm, svg, solve_ms})
+  mode: "baseline",  // baseline | shocked | delta
+};
 
 /* ---------------- helpers ---------------- */
 
@@ -26,9 +40,25 @@ function fmt(x, dp) {
   });
 }
 
+function signed(x, dp) {
+  const s = fmt(x, dp);
+  return x > 0 ? "+" + s : s;
+}
+
 function viaText(via, mode) {
   if (mode === "pipeline") return "by pipeline";
   return via && via.length ? "via " + via.join(", ") : "direct";
+}
+
+function cur() {
+  /* the view model the map is currently showing */
+  return (state.mode === "baseline" || !state.shocked)
+    ? BASE : state.shocked.vm;
+}
+
+function setStatus(msg, isError) {
+  statusEl.textContent = msg || "";
+  statusEl.classList.toggle("err", !!isError);
 }
 
 /* ---------------- commodity filter ---------------- */
@@ -41,16 +71,32 @@ document.getElementById("filters").addEventListener("click", e => {
     .forEach(b => b.classList.toggle("active", b === btn));
 });
 
-/* ---------------- arc tooltips ---------------- */
+/* ---------------- tooltips (flow arcs and delta arcs) ---------------- */
 
 svg.addEventListener("mousemove", e => {
-  const arc = e.target.closest(".arc");
-  if (!arc) { tooltip.hidden = true; return; }
-  const a = VM.arcs[Number(arc.dataset.i)];
-  tooltip.innerHTML =
-    `<div class="t-head">${esc(a.from_name)} → ${esc(a.to_name)}</div>` +
-    `<div>${esc(a.commodity_label)}: <strong>${fmt(a.volume)} Mt/yr</strong></div>` +
-    `<div class="t-dim">${esc(viaText(a.via, a.mode))} · freight ${fmt(a.freight)}</div>`;
+  const el = e.target.closest(".arc");
+  if (!el) { tooltip.hidden = true; return; }
+  const vm = cur();
+  let html;
+  if (el.classList.contains("darc")) {
+    const a = vm.delta_arcs[Number(el.dataset.i)];
+    html =
+      `<div class="t-head">${esc(a.from_name)} → ${esc(a.to_name)}</div>` +
+      `<div>${esc(a.commodity_label)}: ${fmt(a.before)} → ` +
+      `<strong>${fmt(a.after)} Mt/yr</strong> (${signed(a.delta)})</div>` +
+      `<div class="t-dim">${esc(a.kind)} · ${esc(viaText(a.via))} · ` +
+      `freight ${signed(a.freight_delta)}</div>`;
+  } else {
+    const a = vm.arcs[Number(el.dataset.i)];
+    const changed = a.kind && a.kind !== "unchanged"
+      ? ` · ${esc(a.kind)}, was ${fmt(a.before)}` : "";
+    html =
+      `<div class="t-head">${esc(a.from_name)} → ${esc(a.to_name)}</div>` +
+      `<div>${esc(a.commodity_label)}: <strong>${fmt(a.volume)} Mt/yr</strong></div>` +
+      `<div class="t-dim">${esc(viaText(a.via, a.mode))} · ` +
+      `freight ${fmt(a.freight)}${changed}</div>`;
+  }
+  tooltip.innerHTML = html;
   tooltip.hidden = false;
   const wrap = document.getElementById("mapwrap").getBoundingClientRect();
   let x = e.clientX - wrap.left + 14, y = e.clientY - wrap.top + 14;
@@ -60,21 +106,42 @@ svg.addEventListener("mousemove", e => {
 });
 svg.addEventListener("mouseleave", () => { tooltip.hidden = true; });
 
-/* ---------------- selection & highlighting ---------------- */
+/* ---------------- panel plumbing ---------------- */
+
+function showPanel(which) {
+  panelEmpty.hidden = which !== "empty";
+  panelReport.hidden = which !== "report";
+  panelContent.hidden = which !== "content";
+  panelTabs.hidden = !state.shocked;
+  document.getElementById("tab-report").classList
+    .toggle("active", which === "report");
+  const detail = document.getElementById("tab-detail");
+  detail.classList.toggle("active", which === "content");
+  if (which === "content") detail.disabled = false;
+}
 
 function clearSelection() {
   document.querySelectorAll(".node.sel, .cp.sel")
     .forEach(el => el.classList.remove("sel"));
   document.querySelectorAll(".arc.hl")
     .forEach(el => el.classList.remove("hl"));
-  panelContent.hidden = true;
-  panelEmpty.hidden = false;
+  showPanel(state.shocked ? "report" : "empty");
 }
 
+document.getElementById("tab-report").addEventListener("click", () => {
+  document.querySelectorAll(".node.sel, .cp.sel")
+    .forEach(el => el.classList.remove("sel"));
+  showPanel("report");
+});
+document.getElementById("tab-detail").addEventListener("click", () => {
+  if (!panelContent.innerHTML) return;
+  showPanel("content");
+});
+
 function highlightArcs(predicate) {
-  document.querySelectorAll(".arc").forEach(el => {
-    const a = VM.arcs[Number(el.dataset.i)];
-    el.classList.toggle("hl", predicate(a));
+  const vm = cur();
+  document.querySelectorAll("#arcs .arc").forEach(el => {
+    el.classList.toggle("hl", predicate(vm.arcs[Number(el.dataset.i)]));
   });
 }
 
@@ -93,6 +160,14 @@ function markSelected(selector, id) {
   if (el) el.classList.add("sel");
 }
 
+function backlinkHtml() {
+  return `<p><button class="backlink" id="back">← back</button></p>`;
+}
+
+function wireBack() {
+  document.getElementById("back").addEventListener("click", clearSelection);
+}
+
 /* ---------------- node panel: a region's balance sheet ---------------- */
 
 function priceHtml(c, label) {
@@ -103,6 +178,14 @@ function priceHtml(c, label) {
       no determinate price — the dual is a range, and showing a point in it
       would be fiction.</div>`;
   }
+  const ch = c.change;
+  let now = `${fmt(p.price, 2)} / t`;
+  if (ch && ch.comparable && Math.abs(ch.price_delta) > 0.005) {
+    const cls = ch.price_delta > 0 ? "delta-up" : "delta-down";
+    now = `<span class="before-after">${fmt(ch.price_before, 2)} →
+      ${fmt(p.price, 2)} / t
+      <span class="${cls}">(${signed(ch.price_delta, 2)})</span></span>`;
+  }
   let breakdown = "";
   if (Math.abs(p.shortage_bound_dual) > 1e-9) {
     breakdown = `<div class="kv"><span class="k">…the sum of two duals</span>
@@ -111,7 +194,7 @@ function priceHtml(c, label) {
   const cut = p.cut_off
     ? ` <span class="pill bad">cut off — paying the shortage penalty</span>` : "";
   return `<div class="kv price-line"><span class="k">price proxy</span>
-    <span class="v">${fmt(p.price, 2)} / t${cut}</span></div>` + breakdown;
+    <span class="v">${now}${cut}</span></div>` + breakdown;
 }
 
 function routesTable(rows, dirWord) {
@@ -124,7 +207,7 @@ function routesTable(rows, dirWord) {
 }
 
 function selectNode(id) {
-  const d = VM.panel[id];
+  const d = cur().panel[id];
   if (!d) return;
   markSelected(".node", id);
   highlightArcs(a => a.from === id || a.to === id);
@@ -142,9 +225,11 @@ function selectNode(id) {
       <span class="v">${fmt(c.production_used)} of ${fmt(c.production_capacity)} Mt capacity</span></div>`;
     html += `<div class="kv"><span class="k">consumes</span>
       <span class="v">${fmt(c.consumption)} Mt</span></div>`;
-    if (c.shortage > 0) {
+    if (c.shortage > 0 || (c.change && c.change.shortage_before > 0)) {
+      const was = c.change && c.change.shortage_before > 0
+        ? ` (was ${fmt(c.change.shortage_before)})` : "";
       html += `<div class="kv"><span class="k">goes short</span>
-        <span class="v bad">${fmt(c.shortage)} Mt</span></div>`;
+        <span class="v bad">${fmt(c.shortage)} Mt${was}</span></div>`;
     }
     if (c.consumption > 0 && c.price && c.price.determinate) showedDualNote = true;
     html += priceHtml(c, c.label);
@@ -153,30 +238,44 @@ function selectNode(id) {
   }
 
   if (showedDualNote) {
-    html += `<p class="explainer">${esc(VM.explainers.dual)}</p>`;
+    html += `<p class="explainer">${esc(cur().explainers.dual)}</p>`;
   }
-  html += `<p><button class="backlink" id="back">← back to the world</button></p>`;
+  html += backlinkHtml();
   panelContent.innerHTML = html;
-  panelContent.hidden = false;
-  panelEmpty.hidden = true;
-  document.getElementById("back").addEventListener("click", clearSelection);
+  showPanel("content");
+  wireBack();
 }
 
 /* ------------- chokepoint panel: the squeeze, itemised ------------- */
 
 function selectChokepoint(id) {
-  const d = VM.chokepoint_panel[id];
+  const vm = cur();
+  const d = vm.chokepoint_panel[id];
   if (!d) return;
   markSelected(".cp", id);
   highlightArcs(a => a.via.includes(d.name));
 
+  const ch = d.change;
   let html = `<h2>${esc(d.name)}</h2>`;
+  if (ch && ch.closed) {
+    html += `<div class="verdict fail">CLOSED by this scenario —
+      carried ${fmt(ch.used_before)} Mt/yr before</div>`;
+    if (ch.reopen_saving > 0) {
+      html += `<div class="kv"><span class="k">reopening it for one tonne
+        would save</span><span class="v">${fmt(ch.reopen_saving, 2)}</span></div>
+        <p class="explainer">That number is the dual on its (now zero)
+        capacity — the same arithmetic as a congestion rent.</p>`;
+    }
+  }
+  const thr = `${fmt(d.used)} of ${fmt(d.capacity)} Mt/yr
+    (${fmt(d.utilization * 100)}%)`;
+  const was = ch && !ch.closed && Math.abs(ch.used_before - d.used) > 0.05
+    ? ` <span class="via">(was ${fmt(ch.used_before)})</span>` : "";
   html += `<div class="kv"><span class="k">throughput</span>
-    <span class="v">${fmt(d.used)} of ${fmt(d.capacity)} Mt/yr
-    (${fmt(d.utilization * 100)}%)</span></div>`;
+    <span class="v">${thr}${was}</span></div>`;
   html += `<div class="kv"><span class="k">congestion rent</span>
     <span class="v${d.congestion_rent > 0 ? " bad" : ""}">${fmt(d.congestion_rent, 2)} / t</span></div>`;
-  html += `<p class="explainer">${esc(VM.explainers.rent)}</p>`;
+  html += `<p class="explainer">${esc(vm.explainers.rent)}</p>`;
   html += `<p class="explainer">${esc(d.capacity_basis)}</p>`;
   if (d.note) html += `<p class="explainer">${esc(d.note)}</p>`;
 
@@ -188,9 +287,357 @@ function selectChokepoint(id) {
        <td class="num">${fmt(l.volume)}</td></tr>`).join("");
     html += `<table>${tr}</table>`;
   }
-  html += `<p><button class="backlink" id="back">← back to the world</button></p>`;
+  html += backlinkHtml();
   panelContent.innerHTML = html;
-  panelContent.hidden = false;
-  panelEmpty.hidden = true;
-  document.getElementById("back").addEventListener("click", clearSelection);
+  showPanel("content");
+  wireBack();
 }
+
+/* ==================================================================== */
+/*  THE SHOCK CONSOLE                                                    */
+/* ==================================================================== */
+
+const cpNames = {};
+BASE.chokepoints.forEach(cp => { cpNames[cp.id] = cp.label; });
+const nodeNames = {};
+BASE.nodes.forEach(n => { nodeNames[n.id] = n.name; });
+
+function modLabel(m) {
+  /* a short human label for one modification chip (display only) */
+  const pc = m.factor === undefined ? "" : ` ×${m.factor}`;
+  switch (m.op) {
+    case "close_chokepoint": return `close ${cpNames[m.chokepoint] || m.chokepoint}`;
+    case "close_edge": return `close lane ${m.edge}`;
+    case "close_node": return `blockade ${nodeNames[m.node] || m.node}`;
+    case "scale_capacity":
+      return `${cpNames[m.chokepoint] || m.chokepoint || m.edge} capacity${pc}`;
+    case "scale_production":
+      return `${nodeNames[m.node] || m.node} ${m.commodity === undefined || m.commodity === "all" ? "" : m.commodity + " "}production${pc}`;
+    case "scale_demand":
+      return `${nodeNames[m.node] || m.node} ${m.commodity === undefined || m.commodity === "all" ? "" : m.commodity + " "}demand${pc}`;
+    default: return JSON.stringify(m);
+  }
+}
+
+function renderMods() {
+  const row = document.getElementById("mods-row");
+  const list = document.getElementById("mods-list");
+  row.hidden = state.mods.length === 0 && !state.shocked;
+  list.innerHTML = state.mods.map((m, i) =>
+    `<span class="mod-chip">${esc(modLabel(m))}
+     <button class="x" data-i="${i}" title="remove">×</button></span>`).join("");
+  document.querySelectorAll("#cp-toggles .cp-toggle").forEach(btn => {
+    const closed = state.mods.some(m =>
+      m.op === "close_chokepoint" && m.chokepoint === btn.dataset.cp);
+    btn.classList.toggle("active", closed);
+  });
+  document.getElementById("view-modes").hidden = !state.shocked;
+}
+
+document.getElementById("mods-list").addEventListener("click", e => {
+  const x = e.target.closest(".x");
+  if (!x) return;
+  state.mods.splice(Number(x.dataset.i), 1);
+  applyMods();
+});
+
+document.getElementById("mods-clear").addEventListener("click", () => {
+  state.mods = [];
+  applyMods();
+});
+
+document.getElementById("cp-toggles").addEventListener("click", e => {
+  const btn = e.target.closest(".cp-toggle");
+  if (!btn) return;
+  const id = btn.dataset.cp;
+  const i = state.mods.findIndex(m =>
+    m.op === "close_chokepoint" && m.chokepoint === id);
+  if (i >= 0) state.mods.splice(i, 1);
+  else state.mods.push({op: "close_chokepoint", chokepoint: id});
+  applyMods();
+});
+
+document.getElementById("scale-add").addEventListener("click", () => {
+  const factor = Number(document.getElementById("scale-factor").value) / 100;
+  if (!isFinite(factor) || factor < 0) {
+    setStatus("the factor must be a percentage ≥ 0", true);
+    return;
+  }
+  const mod = {
+    op: document.getElementById("scale-op").value,
+    node: document.getElementById("scale-node").value,
+    factor: factor,
+  };
+  const commodity = document.getElementById("scale-commodity").value;
+  if (commodity !== "all") mod.commodity = commodity;
+  state.mods.push(mod);
+  applyMods();
+});
+
+/* ---------------- applying: POST, then swap the server's SVG -------- */
+
+function swapLayers(svgLayers) {
+  document.getElementById("arcs").innerHTML = svgLayers.arcs;
+  document.getElementById("delta-arcs").innerHTML = svgLayers.delta_arcs;
+  document.getElementById("chokepoints").innerHTML = svgLayers.chokepoints;
+  document.getElementById("nodes").innerHTML = svgLayers.nodes;
+}
+
+function restoreBaselineLayers() {
+  LAYER_IDS.forEach(id => {
+    document.getElementById(id).innerHTML = BASE_SVG[id];
+  });
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  svg.dataset.mode = mode;
+  if (mode === "baseline" || !state.shocked) restoreBaselineLayers();
+  else swapLayers(state.shocked.svg);
+  document.querySelectorAll("#view-modes button").forEach(b =>
+    b.classList.toggle("active", b.dataset.mode === mode));
+  updateHeader();
+  clearSelection();
+}
+
+document.getElementById("view-modes").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (btn) setMode(btn.dataset.mode);
+});
+
+function updateHeader() {
+  const costEl = document.getElementById("stat-cost");
+  const shortEl = document.getElementById("stat-shortage");
+  const solveEl = document.getElementById("stat-solve");
+  const solveLabel = document.getElementById("stat-solve-label");
+  const vm = cur();
+  const meta = vm.meta;
+  if (state.shocked && state.mode !== "baseline") {
+    const bill = state.shocked.vm.report.bill;
+    const cls = bill.delta > 0 ? "delta-up" : "delta-down";
+    costEl.innerHTML = `${fmt(bill.after)}
+      <span class="${cls}" style="font-size:13px">${signed(bill.delta)}
+      (${signed(bill.pct, 1)}%)</span>`;
+    solveLabel.textContent = "re-solved in";
+    solveEl.textContent = `${state.shocked.solve_ms} ms`;
+  } else {
+    costEl.textContent = fmt(BASE.meta.total_cost);
+    solveLabel.textContent = "solved in";
+    solveEl.textContent = `${BASE.meta.solve_ms} ms`;
+  }
+  if (meta.shortage_total > 0) {
+    shortEl.textContent = `${fmt(meta.shortage_total)} Mt/yr`;
+    shortEl.className = "stat-value bad";
+  } else {
+    shortEl.textContent = "none";
+    shortEl.className = "stat-value good";
+  }
+  document.querySelectorAll("#filters button .mt").forEach(el => {
+    const c = el.closest("button").dataset.commodity;
+    el.textContent = `${fmt(meta.moved[c], 0)} Mt`;
+  });
+}
+
+let applySeq = 0;
+async function applyMods() {
+  renderMods();
+  if (state.mods.length === 0) {
+    state.shocked = null;
+    setMode("baseline");
+    setStatus("");
+    renderMods();
+    return;
+  }
+  const seq = ++applySeq;
+  setStatus("solving…");
+  try {
+    const resp = await fetch("/api/shock", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({modifications: state.mods}),
+    });
+    const data = await resp.json();
+    if (seq !== applySeq) return;   // a newer click superseded this one
+    if (!resp.ok) {
+      setStatus(data.error || `apply failed (${resp.status})`, true);
+      return;
+    }
+    state.shocked = data;
+    renderReport(data.vm.report);
+    setMode(state.mode === "baseline" ? "shocked" : state.mode);
+    setStatus(`re-solved in ${data.solve_ms} ms`);
+    renderMods();
+  } catch (err) {
+    if (seq === applySeq) setStatus(`apply failed: ${err.message}`, true);
+  }
+}
+
+/* ---------------- the impact report ---------------- */
+
+function renderReport(r) {
+  let html = `<h2>${esc(r.scenario_name)}</h2>`;
+  html += r.actions.map(a =>
+    `<div class="report-action">· ${esc(a)}</div>`).join("");
+
+  const cls = r.bill.delta > 0 ? "delta-up" : "delta-down";
+  html += `<h3>the bill — total system cost</h3>
+    <div class="kv"><span class="k">before</span><span class="v">${fmt(r.bill.before)}</span></div>
+    <div class="kv"><span class="k">after</span><span class="v">${fmt(r.bill.after)}</span></div>
+    <div class="kv"><span class="k">change</span>
+      <span class="v ${cls}">${signed(r.bill.delta)} (${signed(r.bill.pct, 1)}%)</span></div>`;
+  if (r.is_restriction) {
+    html += r.monotonic_ok
+      ? `<div class="verdict ok">monotonicity holds: this scenario only
+         restricts the network, and cost did not fall</div>`
+      : `<div class="verdict fail">MONOTONICITY VIOLATED — a smaller
+         feasible set cannot hold a cheaper optimum. The model is broken;
+         trust nothing below.</div>`;
+  } else {
+    html += `<p class="explainer">Not a pure restriction — it changes demand
+      or adds capacity — so cost is free to move either way.</p>`;
+  }
+
+  html += `<h3>unmet demand</h3>`;
+  if (r.shortage.new.length) {
+    const tr = r.shortage.new.map(s =>
+      `<tr><td>${esc(s.name)}${s.is_new ? ' <span class="pill bad">new</span>' : ""}</td>
+       <td class="via">${esc(s.commodity_label)}</td>
+       <td class="num before-after">${fmt(s.before)} → ${fmt(s.after)}</td></tr>`).join("");
+    html += `<table>${tr}</table>`;
+  } else if (r.shortage.after > 0) {
+    html += `<p class="explainer">Unchanged at ${fmt(r.shortage.after)} Mt/yr.</p>`;
+  } else {
+    html += `<p class="explainer">None. Every region's demand is still met
+      in full.</p>`;
+  }
+
+  if (r.stranded.length) {
+    html += `<h3>production stranded</h3><table>` + r.stranded.map(q =>
+      `<tr><td>${esc(q.name)}</td>
+       <td class="via">${esc(q.commodity_label)}</td>
+       <td class="num before-after">${fmt(q.before)} → ${fmt(q.after)}</td></tr>`).join("")
+      + `</table>
+      <p class="explainer">Output that could be produced but can no longer
+      be sold — the producer's side of the damage, which no price or
+      shortage figure captures.</p>`;
+  }
+
+  html += `<h3>who got hurt</h3>`;
+  if (r.impact.length) {
+    const tr = r.impact.map((e, i) => {
+      const px = e.price_before === null ? "" :
+        `<span class="before-after">${fmt(e.price_before, 2)} →
+         ${fmt(e.price_after, 2)}
+         ${e.price_pct === null ? "" : `(${signed(e.price_pct, 0)}%)`}</span>`;
+      const short = e.shortage_after > 0
+        ? ` <span class="pill bad">${fmt(e.shortage_after)} Mt short</span>` : "";
+      return `<tr><td><span class="rank">${i + 1}</span> ${esc(e.name)}${short}</td>
+        <td class="via">${esc(e.worst_label || "")}<br>${px}</td>
+        <td class="num">${fmt(e.extra_cost)}</td></tr>`;
+    }).join("");
+    html += `<table><tr><th>region</th><th class="via">worst commodity,
+      price before → after</th><th class="num">extra cost</th></tr>${tr}</table>`;
+  } else {
+    html += `<p class="explainer">Nobody. No region's marginal delivered
+      cost rose.</p>`;
+  }
+  if (r.helped.length) {
+    html += `<p class="explainer">Came out ahead: ` + r.helped.map(e =>
+      `${esc(e.name)} (${fmt(e.extra_cost)})`).join(", ") + `.</p>`;
+  }
+  html += `<p class="explainer">${esc(r.explainers.impact)}</p>`;
+
+  html += `<h3>reroutes</h3>`;
+  const k = r.reroutes.counts;
+  const parts = [];
+  if (k.closed) parts.push(`${k.closed} lanes abandoned`);
+  if (k.opened) parts.push(`${k.opened} opened`);
+  if (k.reversed) parts.push(`${k.reversed} reversed`);
+  if (k.grew) parts.push(`${k.grew} grew`);
+  if (k.shrank) parts.push(`${k.shrank} shrank`);
+  html += `<p class="explainer">${parts.join(", ") || "nothing moved"}.
+    ${fmt(r.reroutes.volume_rerouted)} Mt/yr found a different way round,
+    changing the freight bill by ${signed(r.reroutes.freight_delta)}.</p>`;
+  if (r.reroutes.top.length) {
+    const tr = r.reroutes.top.map(t =>
+      `<tr><td>${esc(t.direction || "")}</td>
+       <td class="via">${esc(t.commodity_label)} · ${esc(t.kind)}</td>
+       <td class="num before-after">${fmt(t.before)} → ${fmt(t.after)}</td></tr>`).join("");
+    html += `<table>${tr}</table>`;
+  }
+  html += `<p class="explainer">${esc(r.explainers.reroute)}</p>`;
+  html += `<p class="explainer">${esc(r.explainers.dual)}</p>`;
+
+  panelReport.innerHTML = html;
+}
+
+/* ---------------- scenario files: load, stack, save ---------------- */
+
+async function refreshScenarioList() {
+  try {
+    const resp = await fetch("/api/scenarios");
+    const data = await resp.json();
+    const sel = document.getElementById("scenario-select");
+    const current = sel.value;
+    sel.innerHTML = `<option value="">saved scenarios…</option>` +
+      data.scenarios.map(s =>
+        `<option value="${esc(s.stem)}" title="${esc(s.description)}">
+         ${esc(s.name)} (${s.n_modifications})</option>`).join("");
+    sel.value = current;
+  } catch (err) {
+    setStatus(`could not list scenarios: ${err.message}`, true);
+  }
+}
+
+async function loadScenario(stack) {
+  const stem = document.getElementById("scenario-select").value;
+  if (!stem) { setStatus("pick a scenario to load first", true); return; }
+  try {
+    const resp = await fetch(`/api/scenarios/${encodeURIComponent(stem)}`);
+    const data = await resp.json();
+    if (!resp.ok) { setStatus(data.error, true); return; }
+    state.mods = stack
+      ? state.mods.concat(data.modifications)
+      : data.modifications.slice();
+    applyMods();
+  } catch (err) {
+    setStatus(`load failed: ${err.message}`, true);
+  }
+}
+
+document.getElementById("scenario-load")
+  .addEventListener("click", () => loadScenario(false));
+document.getElementById("scenario-stack")
+  .addEventListener("click", () => loadScenario(true));
+
+document.getElementById("scenario-save").addEventListener("click", async () => {
+  const stem = document.getElementById("scenario-name").value.trim();
+  if (!stem) { setStatus("give the scenario a filename first", true); return; }
+  if (!state.mods.length) { setStatus("nothing to save — add a shock first", true); return; }
+  const save = async overwrite => fetch(
+    `/api/scenarios/${encodeURIComponent(stem)}`, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        name: stem.replace(/_/g, " "),
+        modifications: state.mods,
+        overwrite: overwrite,
+      }),
+    });
+  try {
+    let resp = await save(false);
+    let data = await resp.json();
+    if (resp.status === 409 && data.exists) {
+      if (!window.confirm(`${stem}.json already exists. Overwrite it?`)) return;
+      resp = await save(true);
+      data = await resp.json();
+    }
+    if (!resp.ok) { setStatus(data.error, true); return; }
+    setStatus(`saved scenarios/${data.saved}`);
+    refreshScenarioList();
+  } catch (err) {
+    setStatus(`save failed: ${err.message}`, true);
+  }
+});
+
+refreshScenarioList();

@@ -254,6 +254,31 @@ checked — 14 collisions at first render, 0 shipped.
 `xmlns`, so the template carries none, and nothing in templates/ or
 static/ may mention a URL, even in a comment.
 
+## What M5 added (the shock console)
+
+**The console is a client of `POST /api/shock`, which is a pipe to the
+engine, never a second implementation.** The browser keeps one list of
+engine-format modifications; every change POSTs the whole list, and the
+server runs `plan -> apply -> solve -> diff` from the startup baseline.
+Stacking is list concatenation — the same semantics as the M3 CLI taking
+several files — so browser and CLI cannot disagree.
+
+**The SVG stays server-generated in every state.** `templates/_layers.html`
+holds the layers as Jinja macros; the initial page renders them, and
+`/api/shock` renders them again (via the template-module API) and returns
+the strings. The JS swaps whole layers and computes nothing.
+
+**"Changes only" draws the Diff:** one arc per changed lane/commodity,
+width from |delta|, green grew/opened, red shrank/closed, purple reversed,
+routed through the same chokepoint waypoints. Shocked-view widths share one
+vmax with the baseline so a width only changes when a volume did.
+
+**Saving validates first.** A scenario is run through `plan()` before its
+file is written, so `scenarios/` can never hold a file the engine refuses;
+overwrite needs an explicit flag; stems are `[A-Za-z0-9_-]` only. Scenario
+files stay OUT of verify.py's SERVED_SOURCES on purpose — they are read per
+request, and saving one must not make the server look stale.
+
 ## Data honesty
 
 `DATA_NOTES.md` (arrives at M1) is a product, not paperwork. The rule from

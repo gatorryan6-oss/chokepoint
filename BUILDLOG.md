@@ -21,17 +21,20 @@ Entry format:
 - **Committed:** M0 (repo scaffolding), M1 (the world, headless), M2 (the
   equilibrium solver, headless), M3 (shocks and deltas, headless), M3.5
   (both of M3's open bugs fixed), M4 (the map — Flask on port 5087,
-  server-rendered schematic SVG, baseline view). Next up:
-  **M5 — the shock console** (build scenarios in the interface, apply,
-  comparison view: changed arcs, price-delta table, shortage flags,
-  who-got-hurt ranking; save/load scenario files). M5 ends Phase 1 —
-  STOP for confirmation after it.
+  server-rendered schematic SVG, baseline view), M5 (the shock console —
+  build/apply/stack scenarios in the browser, comparison views, impact
+  report, save/load scenario files).
+  **PHASE 1 IS COMPLETE. STOPPED, awaiting the human's confirmation
+  before anything Phase 2.**
 - **The app:** `app.py` (the only file that imports Flask) loads the world
   and solves the baseline once at startup, then serves the map page plus
-  `/api/solution` (the engine's Solution as JSON) and `/api/map` (the view
-  model the page was drawn from). `mapview.py` (repo root, Flask-free) is
-  the (world, solution) -> drawing-geometry translator; it is in verify.py's
-  SERVED_SOURCES. Launch: `run.bat` or `python app.py`.
+  `/api/solution`, `/api/map`, `POST /api/shock` (plan -> apply -> solve ->
+  diff per request, returns the shocked view model, impact report and
+  freshly server-rendered SVG layers), and `/api/scenarios` (list/load/save
+  scenario files, read per request by design). `mapview.py` (repo root,
+  Flask-free) is the (world, solution) -> drawing-geometry translator, and
+  `shock_view_model()` is its before/after counterpart; both are in
+  verify.py's SERVED_SOURCES. Launch: `run.bat` or `python app.py`.
 - **The shock engine:** `engine/shock.py`. `load_scenario`, `plan`,
   `apply`, `diff`, `cheapest_route`, and the CLI. Two solves in ~25 ms.
   Seven scenarios in `scenarios/`, one worked example per operation.
@@ -102,6 +105,58 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-24 — M5: The shock console (Phase 1 complete)
+
+- Shipped: the console bar on the map page (chokepoint toggles, a
+  production/demand scaling form, an active-shocks chip list, scenario
+  load/stack/save), `POST /api/shock` and the `/api/scenarios` endpoints in
+  `app.py`, `mapview.shock_view_model()` (delta arcs, before/after panel
+  enrichment, the impact report as data), `templates/_layers.html` (the SVG
+  layers as Jinja macros, shared by the initial page and every re-render),
+  and 11 new test cases. **Checkpoint met, driven in the live browser:**
+  one click closes Hormuz — re-solved in 28 ms, the bill jumps +3,802%,
+  467 Mt/yr goes short, the badge crosses out, and the report ranks the
+  damage; "changes only" swaps to 67 delta arcs (green grew, red died);
+  stacking Ukraine's halved harvest on top updates everything; India's
+  panel reads crude 2.60 → 995.00/t; clear-all restores the baseline
+  bit-for-bit. Load/stack/save of scenario files all work, and a saved file
+  is valid input for the M3 CLI. Tests: **140 passed, 1 skipped**;
+  `verify.py` PASS.
+
+- Deferred: nothing new. (Per-commodity edge closure and the chokepoint
+  rationing question remain from M3, unchanged.)
+
+- Open bugs: none known.
+
+- Decisions:
+  * **The console re-solves from the baseline every time**, sending the full
+    modification list to `POST /api/shock`. Stacking is list concatenation —
+    exactly the M3 CLI's semantics — so the browser and the CLI can never
+    disagree about what a stack means.
+  * **Every apply returns freshly server-rendered SVG layers**, produced by
+    the same `_layers.html` macros the initial page used (called directly
+    via Jinja's template-module API). The JS swaps whole layers and computes
+    nothing, so "the map is server-generated SVG" stays true in every state
+    of the app, not just at first paint.
+  * **The "changes only" view draws the Diff, not the world:** one arc per
+    changed lane/commodity, width from |delta|, green for grew/opened, red
+    for shrank/closed, purple for reversed — routed through the same
+    chokepoint waypoints as normal arcs, so a reroute around the Cape is
+    visibly a reroute around the Cape.
+  * **Shocked arc widths share one scale with the baseline** (vmax across
+    both solves), so an arc's width only changes if its volume did.
+  * **The report shows the monotonicity verdict on screen** whenever the
+    scenario is a pure restriction, and the who-got-hurt table carries the
+    M3 caveat (marginal × demand does not sum to the bill) verbatim.
+  * **Saving validates first**: a scenario is run through `plan()` before
+    the file is written, so `scenarios/` can never accumulate a file the
+    engine would refuse. Overwriting an existing file needs an explicit
+    flag; filenames are restricted to a plain stem so a request cannot
+    reach outside `scenarios/`.
+  * **A closed chokepoint's panel shows the reopen saving** — the dual on
+    its now-zero capacity — labelled as the same arithmetic as a congestion
+    rent.
 
 ## 2026-08-24 — M4: The map
 
