@@ -1,0 +1,4548 @@
+{
+  "schema_version": 1,
+  "name": "Chokepoint world dataset",
+  "baseline_year": 2025,
+  "baseline_note": "Calendar year 2025 — the last complete undisrupted year in the sources. The 2026 Persian Gulf disruption visible in EIA STEO (Aug 2026) is deliberately NOT in the baseline; it becomes a validation scenario at M3.",
+  "unit": "Mt_per_year",
+  "built": "2026-08-24",
+  "sources": {
+    "eia_steo_3d": {
+      "title": "EIA Short-Term Energy Outlook, Table 3d: World Crude Oil Production (million barrels per day)",
+      "url": "https://www.eia.gov/outlooks/steo/tables/pdf/3dtab.pdf",
+      "published": "August 2026 STEO; EIA completed modeling 2026-08-06",
+      "retrieved": "2026-08-24",
+      "used_for": "crude oil production, 2025 annual column"
+    },
+    "eia_steo_3a": {
+      "title": "EIA Short-Term Energy Outlook, Table 3a: World Petroleum and Other Liquid Fuels Production, Consumption, and Inventories",
+      "url": "https://www.eia.gov/outlooks/steo/tables/pdf/3atab.pdf",
+      "published": "August 2026 STEO; EIA completed modeling 2026-08-06",
+      "retrieved": "2026-08-24",
+      "used_for": "petroleum consumption by region, 2025 annual column"
+    },
+    "eia_steo_chokepoints": {
+      "title": "EIA Short-Term Energy Outlook — Energy Security / maritime chokepoint transit volumes",
+      "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+      "published": "2026-08-12",
+      "retrieved": "2026-08-24",
+      "used_for": "chokepoint oil transit volumes by quarter, 1Q25-2Q26"
+    },
+    "eia_hormuz": {
+      "title": "EIA Today in Energy — Amid regional conflict, the Strait of Hormuz remains critical oil chokepoint",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+      "published": "2025-06-16",
+      "retrieved": "2026-08-24",
+      "used_for": "Hormuz volumes and share, destination split, bypass pipeline capacities"
+    },
+    "eia_lng_2025": {
+      "title": "EIA Today in Energy — Global liquefied natural gas trade volumes reached record high in 2025",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=67864",
+      "published": "2026-07-14",
+      "retrieved": "2026-08-24",
+      "used_for": "global LNG trade total and exporter volumes, 2025"
+    },
+    "eia_lng_2024": {
+      "title": "EIA Today in Energy — The United States remained the world's largest liquefied natural gas exporter in 2024",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=64844",
+      "published": "2025-03-27",
+      "retrieved": "2026-08-24",
+      "used_for": "LNG exporter and importer volumes, 2024 (used where 2025 country detail was not published)"
+    },
+    "usda_grain": {
+      "title": "USDA Foreign Agricultural Service — Grain: World Markets and Trade",
+      "url": "https://apps.fas.usda.gov/psdonline/circulars/grain.pdf",
+      "published": "August 2026",
+      "retrieved": "2026-08-24",
+      "used_for": "wheat and corn production, consumption, exports and imports by country, MY 2026/27 (August forecast)"
+    },
+    "eia_faq_709": {
+      "title": "EIA FAQ — What countries are the top producers and consumers of oil?",
+      "url": "https://www.eia.gov/tools/faqs/faq.php?id=709&t=6",
+      "published": "last updated 2024-04-11",
+      "retrieved": "2026-08-24",
+      "used_for": "country detail for producers/consumers the STEO tables aggregate away. NOTE THE MEASURE MISMATCH — see below."
+    }
+  },
+  "conversions": {
+    "mbd_to_mtyr": {
+      "value": 49.7954,
+      "basis": "365 days / 7.33 barrels per tonne (world average crude)",
+      "src": "recollection"
+    },
+    "bcfd_to_mtyr": {
+      "value": 7.6042,
+      "basis": "365 days / 48.0 Bcf of natural gas per Mt LNG",
+      "src": "recollection"
+    }
+  },
+  "crude_demand_basis": {
+    "value": 0.7587,
+    "src": "derived",
+    "note": "crude demand scaling; see build_world.py for the full reasoning. Inputs are sourced world totals."
+  },
+  "commodities": [
+    {
+      "id": "crude_oil",
+      "name": "Crude oil",
+      "unit": "Mt_per_year"
+    },
+    {
+      "id": "lng",
+      "name": "Liquefied natural gas",
+      "unit": "Mt_per_year"
+    },
+    {
+      "id": "grain",
+      "name": "Grain (wheat + corn)",
+      "unit": "Mt_per_year"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "united_states",
+      "name": "United States",
+      "xy": [
+        22,
+        38
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 676.719,
+          "src": "eia_steo_3d",
+          "original": {
+            "value": 13.59,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 114.8229,
+          "src": "eia_lng_2025",
+          "original": {
+            "value": 15.1,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 448.404,
+          "src": "usda_grain",
+          "note": "wheat 41,656 + corn 406,748",
+          "original": {
+            "value": 448404.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 778.6441,
+          "src": "derived",
+          "original": {
+            "value": 20.61,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "note": "net exporter; domestic gas is pipeline, not LNG",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 361.521,
+          "src": "usda_grain",
+          "note": "wheat 29,909 + corn 331,612",
+          "original": {
+            "value": 361521.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "xy": [
+        20,
+        26
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 286.8213,
+          "src": "eia_faq_709:total_liquids",
+          "note": "2023 total liquids, not 2025 crude — STEO 3d does not break Canada out",
+          "original": {
+            "value": 5.76,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 2.2812,
+          "src": "eia_lng_2025",
+          "note": "first exports began June 2025",
+          "original": {
+            "value": 0.3,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 51.5,
+          "src": "usda_grain",
+          "note": "wheat 35,000 + corn 16,500",
+          "original": {
+            "value": 51500.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 93.6942,
+          "src": "derived",
+          "original": {
+            "value": 2.48,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 15.4,
+          "src": "usda_grain",
+          "note": "corn 15,400; wheat consumption in USDA 'Others'",
+          "original": {
+            "value": 15400.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "mexico",
+      "name": "Mexico",
+      "xy": [
+        19,
+        47
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 71.2074,
+          "src": "eia_steo_3d",
+          "original": {
+            "value": 1.43,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 24.6,
+          "src": "usda_grain",
+          "note": "corn 24,600",
+          "original": {
+            "value": 24600.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 71.7819,
+          "src": "derived",
+          "note": "share of STEO 'Other OECD' 6.18 | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "original": {
+            "value": 1.9,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 1.5208,
+          "src": "recollection",
+          "original": {
+            "value": 0.2,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 59.3,
+          "src": "usda_grain",
+          "note": "wheat 5,900 + corn 53,400",
+          "original": {
+            "value": 59300.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "xy": [
+        33,
+        66
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 213.1241,
+          "src": "eia_faq_709:total_liquids",
+          "note": "2023 total liquids; STEO 3d does not break Brazil out",
+          "original": {
+            "value": 4.28,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 139.0,
+          "src": "usda_grain",
+          "note": "corn 139,000",
+          "original": {
+            "value": 139000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 114.4731,
+          "src": "derived",
+          "note": "2022 figure | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "original": {
+            "value": 3.03,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 1.5208,
+          "src": "recollection",
+          "original": {
+            "value": 0.2,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 112.3,
+          "src": "usda_grain",
+          "note": "wheat 12,300 + corn 100,000",
+          "original": {
+            "value": 112300.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "argentina",
+      "name": "Argentina",
+      "xy": [
+        30,
+        78
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 39.8363,
+          "src": "recollection",
+          "original": {
+            "value": 0.8,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 76.0,
+          "src": "usda_grain",
+          "note": "wheat 21,000 + corn 55,000",
+          "original": {
+            "value": 76000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 26.446,
+          "src": "derived",
+          "original": {
+            "value": 0.7,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.7604,
+          "src": "recollection",
+          "original": {
+            "value": 0.1,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 17.7,
+          "src": "usda_grain",
+          "note": "corn 17,700",
+          "original": {
+            "value": 17700.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "venezuela",
+      "name": "Venezuela",
+      "xy": [
+        29,
+        56
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 46.8076,
+          "src": "eia_steo_3d",
+          "original": {
+            "value": 0.94,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 15.1119,
+          "src": "derived",
+          "original": {
+            "value": 0.4,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 2.0,
+          "src": "recollection",
+          "original": {
+            "value": 2000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "europe_nw",
+      "name": "Europe (northwest)",
+      "xy": [
+        46,
+        26
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 29.8772,
+          "src": "derived",
+          "note": "UK/Netherlands residual within STEO non-OPEC+ aggregate",
+          "original": {
+            "value": 0.6,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "note": "EU totals held at europe_med",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 304.5061,
+          "src": "derived",
+          "note": "60% of STEO OECD Europe 13.43 | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "original": {
+            "value": 8.06,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 91.25,
+          "src": "derived",
+          "note": "Europe's 2025 LNG imports concentrate in NW terminals; Europe total was +29%",
+          "original": {
+            "value": 12.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "europe_med",
+      "name": "Europe (Mediterranean)",
+      "xy": [
+        47,
+        35
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 9.9591,
+          "src": "recollection",
+          "original": {
+            "value": 0.2,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 184.692,
+          "src": "usda_grain",
+          "note": "EU wheat 134,492 + EU corn 50,200; the whole EU is held at this node",
+          "original": {
+            "value": 184692.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 202.8782,
+          "src": "derived",
+          "note": "40% of STEO OECD Europe 13.43 | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "original": {
+            "value": 5.37,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 45.625,
+          "src": "derived",
+          "original": {
+            "value": 6.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 183.7,
+          "src": "usda_grain",
+          "note": "EU wheat 109,000 + corn 74,700",
+          "original": {
+            "value": 183700.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "norway",
+      "name": "Norway",
+      "xy": [
+        47,
+        17
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 89.6317,
+          "src": "recollection",
+          "original": {
+            "value": 1.8,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 4.5625,
+          "src": "recollection",
+          "original": {
+            "value": 0.6,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 7.556,
+          "src": "derived",
+          "original": {
+            "value": 0.2,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "united_kingdom",
+      "name": "United Kingdom",
+      "xy": [
+        43,
+        24
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 34.8568,
+          "src": "recollection",
+          "original": {
+            "value": 0.7,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 12.0,
+          "src": "usda_grain",
+          "note": "wheat 12,000",
+          "original": {
+            "value": 12000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 56.6698,
+          "src": "derived",
+          "original": {
+            "value": 1.5,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 15.2083,
+          "src": "recollection",
+          "original": {
+            "value": 2.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 17.8,
+          "src": "usda_grain",
+          "note": "wheat 15,200 + corn 2,600",
+          "original": {
+            "value": 17800.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "ukraine",
+      "name": "Ukraine",
+      "xy": [
+        53,
+        27
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 2.4898,
+          "src": "recollection",
+          "original": {
+            "value": 0.05,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 57.2,
+          "src": "usda_grain",
+          "note": "wheat 25,400 + corn 31,800",
+          "original": {
+            "value": 57200.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 7.556,
+          "src": "derived",
+          "original": {
+            "value": 0.2,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 9.2,
+          "src": "usda_grain",
+          "note": "wheat 9,200",
+          "original": {
+            "value": 9200.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "russia",
+      "name": "Russia",
+      "xy": [
+        63,
+        18
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 454.1337,
+          "src": "eia_steo_3d",
+          "original": {
+            "value": 9.12,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 30.4167,
+          "src": "eia_lng_2024",
+          "note": "4.4 Bcf/d in 2024, less the 8% 2025 fall reported in eia_lng_2025",
+          "original": {
+            "value": 4.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 105.7,
+          "src": "usda_grain",
+          "note": "wheat 88,500 + corn 17,200",
+          "original": {
+            "value": 105700.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 139.0301,
+          "src": "derived",
+          "note": "2022 figure | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "original": {
+            "value": 3.68,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 53.9,
+          "src": "usda_grain",
+          "note": "wheat 41,200 + corn 12,700",
+          "original": {
+            "value": 53900.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "caspian",
+      "name": "Caspian (Kazakhstan, Azerbaijan)",
+      "xy": [
+        64,
+        30
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 109.5498,
+          "src": "eia_steo_3d",
+          "note": "Kazakhstan 1.75 + Azerbaijan 0.45",
+          "original": {
+            "value": 2.2,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 16.0,
+          "src": "usda_grain",
+          "note": "Kazakhstan wheat 16,000",
+          "original": {
+            "value": 16000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 18.89,
+          "src": "derived",
+          "original": {
+            "value": 0.5,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 3.0,
+          "src": "recollection",
+          "original": {
+            "value": 3000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "turkey",
+      "name": "Turkiye",
+      "xy": [
+        54,
+        34
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 4.9795,
+          "src": "recollection",
+          "original": {
+            "value": 0.1,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 22.5,
+          "src": "usda_grain",
+          "note": "wheat 22,500",
+          "original": {
+            "value": 22500.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 41.5579,
+          "src": "derived",
+          "original": {
+            "value": 1.1,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 11.4062,
+          "src": "recollection",
+          "original": {
+            "value": 1.5,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 23.7,
+          "src": "usda_grain",
+          "note": "wheat 19,200 + corn 4,500",
+          "original": {
+            "value": 23700.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "saudi_arabia",
+      "name": "Saudi Arabia",
+      "xy": [
+        60,
+        45
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 464.5907,
+          "src": "eia_steo_3d",
+          "original": {
+            "value": 9.33,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 137.8967,
+          "src": "derived",
+          "note": "2022 figure | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "original": {
+            "value": 3.65,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 8.8,
+          "src": "usda_grain",
+          "note": "wheat imports 4,100 + corn 4,700",
+          "original": {
+            "value": 8800.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "iraq",
+      "name": "Iraq",
+      "xy": [
+        59,
+        39
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 215.6139,
+          "src": "eia_steo_3d",
+          "original": {
+            "value": 4.33,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 30.2239,
+          "src": "derived",
+          "original": {
+            "value": 0.8,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 5.0,
+          "src": "recollection",
+          "original": {
+            "value": 5000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "iran",
+      "name": "Iran",
+      "xy": [
+        63,
+        40
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 168.3083,
+          "src": "eia_steo_3d",
+          "original": {
+            "value": 3.38,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 16.0,
+          "src": "usda_grain",
+          "note": "wheat 16,000",
+          "original": {
+            "value": 16000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 71.7819,
+          "src": "derived",
+          "original": {
+            "value": 1.9,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 26.55,
+          "src": "usda_grain",
+          "note": "wheat 17,050 + corn imports 9,500",
+          "original": {
+            "value": 26550.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "kuwait",
+      "name": "Kuwait",
+      "xy": [
+        60,
+        41
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 123.9905,
+          "src": "eia_steo_3d",
+          "original": {
+            "value": 2.49,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 15.1119,
+          "src": "derived",
+          "original": {
+            "value": 0.4,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 1.0,
+          "src": "recollection",
+          "original": {
+            "value": 1000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "uae",
+      "name": "United Arab Emirates",
+      "xy": [
+        63,
+        44
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 207.1487,
+          "src": "eia_faq_709:total_liquids",
+          "note": "2023 total liquids; the UAE is not in STEO 3d's OPEC list",
+          "original": {
+            "value": 4.16,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 6.0833,
+          "src": "recollection",
+          "original": {
+            "value": 0.8,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 37.7799,
+          "src": "derived",
+          "original": {
+            "value": 1.0,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 2.0,
+          "src": "recollection",
+          "original": {
+            "value": 2000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "qatar",
+      "name": "Qatar",
+      "xy": [
+        62,
+        44
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 64.734,
+          "src": "recollection",
+          "original": {
+            "value": 1.3,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 80.6042,
+          "src": "eia_lng_2025",
+          "original": {
+            "value": 10.6,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 11.334,
+          "src": "derived",
+          "original": {
+            "value": 0.3,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.8,
+          "src": "recollection",
+          "original": {
+            "value": 800.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "oman",
+      "name": "Oman",
+      "xy": [
+        65,
+        46
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 38.3424,
+          "src": "eia_steo_3d",
+          "original": {
+            "value": 0.77,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 10.6458,
+          "src": "recollection",
+          "original": {
+            "value": 1.4,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 7.556,
+          "src": "derived",
+          "original": {
+            "value": 0.2,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 1.0,
+          "src": "recollection",
+          "original": {
+            "value": 1000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "north_africa",
+      "name": "North Africa (Algeria, Libya, Egypt)",
+      "xy": [
+        48,
+        43
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 110.5457,
+          "src": "eia_steo_3d",
+          "note": "Algeria 0.93 + Libya 1.29",
+          "original": {
+            "value": 2.22,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 13.6875,
+          "src": "recollection",
+          "note": "Algerian LNG; Egypt was a net importer in 2025 per eia_lng_2025",
+          "original": {
+            "value": 1.8,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 10.0,
+          "src": "usda_grain",
+          "note": "Egypt wheat 10,000",
+          "original": {
+            "value": 10000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 56.6698,
+          "src": "derived",
+          "original": {
+            "value": 1.5,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 9.125,
+          "src": "eia_lng_2025",
+          "note": "Egypt imported 1.2 Bcf/d in 2025",
+          "original": {
+            "value": 1.2,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 66.575,
+          "src": "usda_grain",
+          "note": "Egypt wheat 20,700 + Egypt corn 20,100 + Algeria wheat 12,575 + Algeria corn imports 13,200",
+          "original": {
+            "value": 66575.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "west_africa",
+      "name": "West Africa (Nigeria, Angola, Gabon)",
+      "xy": [
+        45,
+        55
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 96.603,
+          "src": "eia_steo_3d",
+          "note": "Nigeria 1.41 + Congo 0.24 + Eq Guinea 0.05 + Gabon 0.24",
+          "original": {
+            "value": 1.94,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 16.7292,
+          "src": "recollection",
+          "note": "Nigeria LNG",
+          "original": {
+            "value": 2.2,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 11.5,
+          "src": "usda_grain",
+          "note": "Nigeria corn 11,500",
+          "original": {
+            "value": 11500.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 37.7799,
+          "src": "derived",
+          "original": {
+            "value": 1.0,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 18.2,
+          "src": "usda_grain",
+          "note": "Nigeria wheat imports 6,200 + corn 12,000",
+          "original": {
+            "value": 18200.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "east_africa",
+      "name": "East Africa (Sudan, Ethiopia, Kenya)",
+      "xy": [
+        55,
+        55
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 6.9714,
+          "src": "eia_steo_3d",
+          "note": "South Sudan 0.11 + Sudan 0.03",
+          "original": {
+            "value": 0.14,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 10.5,
+          "src": "usda_grain",
+          "note": "Ethiopia corn 10,500",
+          "original": {
+            "value": 10500.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 18.89,
+          "src": "derived",
+          "original": {
+            "value": 0.5,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 5.4,
+          "src": "usda_grain",
+          "note": "Sudan wheat 2,800 + Kenya wheat 2,600",
+          "original": {
+            "value": 5400.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "south_africa",
+      "name": "South Africa",
+      "xy": [
+        51,
+        76
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 16.5,
+          "src": "usda_grain",
+          "note": "corn 16,500",
+          "original": {
+            "value": 16500.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 26.446,
+          "src": "derived",
+          "original": {
+            "value": 0.7,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 14.7,
+          "src": "usda_grain",
+          "note": "corn 14,700",
+          "original": {
+            "value": 14700.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "india",
+      "name": "India",
+      "xy": [
+        69,
+        46
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 34.8568,
+          "src": "recollection",
+          "original": {
+            "value": 0.7,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 173.0,
+          "src": "usda_grain",
+          "note": "wheat 121,000 + corn 52,000",
+          "original": {
+            "value": 173000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 190.7886,
+          "src": "derived",
+          "note": "2022 figure | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "original": {
+            "value": 5.05,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 26.6146,
+          "src": "recollection",
+          "original": {
+            "value": 3.5,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 163.4,
+          "src": "usda_grain",
+          "note": "wheat 111,400 + corn 52,000",
+          "original": {
+            "value": 163400.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "china",
+      "name": "China",
+      "xy": [
+        78,
+        38
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 214.1201,
+          "src": "derived",
+          "note": "STEO 3d does not break China out; eia_faq_709 gives 5.26 total liquids for 2023, scaled to a crude-only estimate",
+          "original": {
+            "value": 4.3,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 448.0,
+          "src": "usda_grain",
+          "note": "wheat 141,000 + corn 307,000",
+          "original": {
+            "value": 448000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 626.3911,
+          "src": "derived",
+          "original": {
+            "value": 16.58,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 64.6354,
+          "src": "recollection",
+          "note": "eia_lng_2025 reports a 1.5 Bcf/d fall (-15%) in 2025, implying ~8.5",
+          "original": {
+            "value": 8.5,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 472.0,
+          "src": "usda_grain",
+          "note": "wheat 148,000 + corn 324,000",
+          "original": {
+            "value": 472000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "japan",
+      "name": "Japan",
+      "xy": [
+        88,
+        36
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 115.9844,
+          "src": "derived",
+          "original": {
+            "value": 3.07,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 60.8333,
+          "src": "recollection",
+          "original": {
+            "value": 8.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 21.05,
+          "src": "usda_grain",
+          "note": "wheat imports 5,550 + corn imports 15,500",
+          "original": {
+            "value": 21050.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "south_korea",
+      "name": "South Korea",
+      "xy": [
+        85,
+        37
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 96.3388,
+          "src": "derived",
+          "note": "2022 figure | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "original": {
+            "value": 2.55,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 41.8229,
+          "src": "recollection",
+          "original": {
+            "value": 5.5,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 16.2,
+          "src": "usda_grain",
+          "note": "wheat imports 4,700 + corn imports 11,500",
+          "original": {
+            "value": 16200.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "southeast_asia",
+      "name": "Southeast Asia",
+      "xy": [
+        80,
+        53
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 22.9059,
+          "src": "eia_steo_3d",
+          "note": "Malaysia 0.37 + Brunei 0.09",
+          "original": {
+            "value": 0.46,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 28.1354,
+          "src": "eia_lng_2024",
+          "note": "Malaysia 3.7 Bcf/d in 2024",
+          "original": {
+            "value": 3.7,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 13.5,
+          "src": "usda_grain",
+          "note": "Indonesia corn 13,500",
+          "original": {
+            "value": 13500.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 207.7896,
+          "src": "derived",
+          "note": "share of STEO 'Other Asia' 14.95 after India is removed | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "original": {
+            "value": 5.5,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 7.6042,
+          "src": "recollection",
+          "original": {
+            "value": 1.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 49.9,
+          "src": "usda_grain",
+          "note": "Indonesia wheat 12,500 + Vietnam corn 15,900 + Indonesia corn 14,400 + Philippines wheat 7,100",
+          "original": {
+            "value": 49900.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    },
+    {
+      "id": "australia",
+      "name": "Australia",
+      "xy": [
+        86,
+        72
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 14.9386,
+          "src": "recollection",
+          "original": {
+            "value": 0.3,
+            "unit": "million_bbl_per_day"
+          }
+        },
+        "lng": {
+          "value": 74.5208,
+          "src": "derived",
+          "note": "eia_lng_2025 gives the top three exporters as 63% of 56.3 Bcf/d = 35.5; less US 15.1 and Qatar 10.6 leaves 9.8 for Australia",
+          "original": {
+            "value": 9.8,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 28.0,
+          "src": "usda_grain",
+          "note": "wheat 28,000",
+          "original": {
+            "value": 28000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 41.5579,
+          "src": "derived",
+          "original": {
+            "value": 1.1,
+            "unit": "million_bbl_per_day"
+          },
+          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 8.0,
+          "src": "recollection",
+          "original": {
+            "value": 8000.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "saudi_arabia__india",
+      "from": "saudi_arabia",
+      "to": "india",
+      "distance_km": {
+        "value": 2600.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.6,
+        "src": "derived",
+        "note": "2600 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "saudi_arabia__china",
+      "from": "saudi_arabia",
+      "to": "china",
+      "distance_km": {
+        "value": 11000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 11.0,
+        "src": "derived",
+        "note": "11000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "saudi_arabia__japan",
+      "from": "saudi_arabia",
+      "to": "japan",
+      "distance_km": {
+        "value": 12500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 12.5,
+        "src": "derived",
+        "note": "12500 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "saudi_arabia__south_korea",
+      "from": "saudi_arabia",
+      "to": "south_korea",
+      "distance_km": {
+        "value": 12000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 12.0,
+        "src": "derived",
+        "note": "12000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "saudi_arabia__europe_med",
+      "from": "saudi_arabia",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 6400.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 6.4,
+        "src": "derived",
+        "note": "6400 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "bab_el_mandeb",
+        "suez"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "saudi_arabia__europe_nw",
+      "from": "saudi_arabia",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 11500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 11.5,
+        "src": "derived",
+        "note": "11500 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "around the Cape of Good Hope — the long way, no canal"
+    },
+    {
+      "id": "saudi_arabia__united_states",
+      "from": "saudi_arabia",
+      "to": "united_states",
+      "distance_km": {
+        "value": 15000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 15.0,
+        "src": "derived",
+        "note": "15000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "iraq__india",
+      "from": "iraq",
+      "to": "india",
+      "distance_km": {
+        "value": 2900.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.9,
+        "src": "derived",
+        "note": "2900 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "iraq__china",
+      "from": "iraq",
+      "to": "china",
+      "distance_km": {
+        "value": 11300.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 11.3,
+        "src": "derived",
+        "note": "11300 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "iraq__europe_med",
+      "from": "iraq",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 6100.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 6.1,
+        "src": "derived",
+        "note": "6100 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "bab_el_mandeb",
+        "suez"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "iran__china",
+      "from": "iran",
+      "to": "china",
+      "distance_km": {
+        "value": 10800.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 10.8,
+        "src": "derived",
+        "note": "10800 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "iran__india",
+      "from": "iran",
+      "to": "india",
+      "distance_km": {
+        "value": 2400.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.4,
+        "src": "derived",
+        "note": "2400 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "kuwait__china",
+      "from": "kuwait",
+      "to": "china",
+      "distance_km": {
+        "value": 11200.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 11.2,
+        "src": "derived",
+        "note": "11200 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "kuwait__japan",
+      "from": "kuwait",
+      "to": "japan",
+      "distance_km": {
+        "value": 12700.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 12.7,
+        "src": "derived",
+        "note": "12700 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "uae__china",
+      "from": "uae",
+      "to": "china",
+      "distance_km": {
+        "value": 10500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 10.5,
+        "src": "derived",
+        "note": "10500 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "uae__japan",
+      "from": "uae",
+      "to": "japan",
+      "distance_km": {
+        "value": 12000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 12.0,
+        "src": "derived",
+        "note": "12000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "uae__india",
+      "from": "uae",
+      "to": "india",
+      "distance_km": {
+        "value": 2000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.0,
+        "src": "derived",
+        "note": "2000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "qatar__india",
+      "from": "qatar",
+      "to": "india",
+      "distance_km": {
+        "value": 2300.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.3,
+        "src": "derived",
+        "note": "2300 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "qatar__china",
+      "from": "qatar",
+      "to": "china",
+      "distance_km": {
+        "value": 10700.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 10.7,
+        "src": "derived",
+        "note": "10700 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "qatar__japan",
+      "from": "qatar",
+      "to": "japan",
+      "distance_km": {
+        "value": 12200.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 12.2,
+        "src": "derived",
+        "note": "12200 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "qatar__south_korea",
+      "from": "qatar",
+      "to": "south_korea",
+      "distance_km": {
+        "value": 11700.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 11.7,
+        "src": "derived",
+        "note": "11700 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "qatar__europe_nw",
+      "from": "qatar",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 11300.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 11.3,
+        "src": "derived",
+        "note": "11300 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "via the Cape"
+    },
+    {
+      "id": "qatar__europe_med",
+      "from": "qatar",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 6300.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 6.3,
+        "src": "derived",
+        "note": "6300 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "bab_el_mandeb",
+        "suez"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "oman__india",
+      "from": "oman",
+      "to": "india",
+      "distance_km": {
+        "value": 1900.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 1.9,
+        "src": "derived",
+        "note": "1900 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "outside the strait by geography"
+    },
+    {
+      "id": "oman__china",
+      "from": "oman",
+      "to": "china",
+      "distance_km": {
+        "value": 10200.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 10.2,
+        "src": "derived",
+        "note": "10200 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "oman__europe_med",
+      "from": "oman",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 5900.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 5.9,
+        "src": "derived",
+        "note": "5900 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bab_el_mandeb",
+        "suez"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "saudi_arabia__oman",
+      "from": "saudi_arabia",
+      "to": "oman",
+      "distance_km": {
+        "value": 1200.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 0.72,
+        "src": "derived",
+        "note": "1200 km / 1000 * 1.0 * 0.6 (pipeline)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 248.9768,
+        "src": "eia_hormuz",
+        "note": "Saudi East-West pipeline, 5 million b/d (temporarily expanded to 7.0 in 2019)",
+        "original": {
+          "value": 5.0,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "PIPELINE: Saudi East-West to the Red Sea, then round to Oman-side loading. Stands in for the 5.0 million b/d East-West line."
+    },
+    {
+      "id": "uae__oman",
+      "from": "uae",
+      "to": "oman",
+      "distance_km": {
+        "value": 400.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 0.24,
+        "src": "derived",
+        "note": "400 km / 1000 * 1.0 * 0.6 (pipeline)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 89.6317,
+        "src": "eia_hormuz",
+        "note": "UAE Fujairah pipeline, 1.8 million b/d",
+        "original": {
+          "value": 1.8,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "PIPELINE: the Fujairah line, 1.8 million b/d, bypassing Hormuz"
+    },
+    {
+      "id": "russia__china",
+      "from": "russia",
+      "to": "china",
+      "distance_km": {
+        "value": 5800.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 3.48,
+        "src": "derived",
+        "note": "5800 km / 1000 * 1.0 * 0.6 (pipeline)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 79.6726,
+        "src": "recollection",
+        "note": "ESPO-scale overland capacity",
+        "original": {
+          "value": 1.6,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "PIPELINE/rail overland, no chokepoint"
+    },
+    {
+      "id": "russia__india",
+      "from": "russia",
+      "to": "india",
+      "distance_km": {
+        "value": 12000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 12.0,
+        "src": "derived",
+        "note": "12000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "suez",
+        "bab_el_mandeb"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "russia__europe_nw",
+      "from": "russia",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 2000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 1.2,
+        "src": "derived",
+        "note": "2000 km / 1000 * 1.0 * 0.6 (pipeline)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 74.693,
+        "src": "recollection",
+        "note": "residual Druzhba/Baltic capacity",
+        "original": {
+          "value": 1.5,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "Baltic and pipeline"
+    },
+    {
+      "id": "russia__turkey",
+      "from": "russia",
+      "to": "turkey",
+      "distance_km": {
+        "value": 1100.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 1.1,
+        "src": "derived",
+        "note": "1100 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bosphorus"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "russia__north_africa",
+      "from": "russia",
+      "to": "north_africa",
+      "distance_km": {
+        "value": 3000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 3.0,
+        "src": "derived",
+        "note": "3000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bosphorus",
+        "suez"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "russia__japan",
+      "from": "russia",
+      "to": "japan",
+      "distance_km": {
+        "value": 2500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.5,
+        "src": "derived",
+        "note": "2500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Sakhalin, Pacific-facing"
+    },
+    {
+      "id": "caspian__china",
+      "from": "caspian",
+      "to": "china",
+      "distance_km": {
+        "value": 4500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.7,
+        "src": "derived",
+        "note": "4500 km / 1000 * 1.0 * 0.6 (pipeline)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 19.9181,
+        "src": "recollection",
+        "note": "Kazakhstan-China pipeline",
+        "original": {
+          "value": 0.4,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "overland pipeline"
+    },
+    {
+      "id": "caspian__europe_med",
+      "from": "caspian",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 3500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 3.5,
+        "src": "derived",
+        "note": "3500 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bosphorus"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "caspian__turkey",
+      "from": "caspian",
+      "to": "turkey",
+      "distance_km": {
+        "value": 1800.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 1.08,
+        "src": "derived",
+        "note": "1800 km / 1000 * 1.0 * 0.6 (pipeline)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 59.7544,
+        "src": "recollection",
+        "note": "BTC-scale capacity",
+        "original": {
+          "value": 1.2,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "BTC-style pipeline to the Med"
+    },
+    {
+      "id": "ukraine__north_africa",
+      "from": "ukraine",
+      "to": "north_africa",
+      "distance_km": {
+        "value": 2200.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.2,
+        "src": "derived",
+        "note": "2200 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bosphorus"
+      ],
+      "commodities": [
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "ukraine__europe_med",
+      "from": "ukraine",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 2000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.0,
+        "src": "derived",
+        "note": "2000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bosphorus"
+      ],
+      "commodities": [
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "ukraine__southeast_asia",
+      "from": "ukraine",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 11000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 11.0,
+        "src": "derived",
+        "note": "11000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bosphorus",
+        "suez",
+        "bab_el_mandeb",
+        "malacca"
+      ],
+      "commodities": [
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "ukraine__china",
+      "from": "ukraine",
+      "to": "china",
+      "distance_km": {
+        "value": 12000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 12.0,
+        "src": "derived",
+        "note": "12000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bosphorus",
+        "suez",
+        "bab_el_mandeb",
+        "malacca"
+      ],
+      "commodities": [
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "united_states__europe_nw",
+      "from": "united_states",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 6500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 6.5,
+        "src": "derived",
+        "note": "6500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "united_states__europe_med",
+      "from": "united_states",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 7500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 7.5,
+        "src": "derived",
+        "note": "7500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "united_states__japan",
+      "from": "united_states",
+      "to": "japan",
+      "distance_km": {
+        "value": 16000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 16.0,
+        "src": "derived",
+        "note": "16000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "panama"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "united_states__china",
+      "from": "united_states",
+      "to": "china",
+      "distance_km": {
+        "value": 16500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 16.5,
+        "src": "derived",
+        "note": "16500 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "panama"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "united_states__south_korea",
+      "from": "united_states",
+      "to": "south_korea",
+      "distance_km": {
+        "value": 16200.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 16.2,
+        "src": "derived",
+        "note": "16200 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "panama"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "united_states__india",
+      "from": "united_states",
+      "to": "india",
+      "distance_km": {
+        "value": 14000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 14.0,
+        "src": "derived",
+        "note": "14000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "via the Cape or Suez-free"
+    },
+    {
+      "id": "united_states__mexico",
+      "from": "united_states",
+      "to": "mexico",
+      "distance_km": {
+        "value": 2000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.0,
+        "src": "derived",
+        "note": "2000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "united_states__north_africa",
+      "from": "united_states",
+      "to": "north_africa",
+      "distance_km": {
+        "value": 8000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 8.0,
+        "src": "derived",
+        "note": "8000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "united_states__southeast_asia",
+      "from": "united_states",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 17000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 17.0,
+        "src": "derived",
+        "note": "17000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "panama"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "canada__united_states",
+      "from": "canada",
+      "to": "united_states",
+      "distance_km": {
+        "value": 1500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 0.9,
+        "src": "derived",
+        "note": "1500 km / 1000 * 1.0 * 0.6 (pipeline)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 199.1814,
+        "src": "recollection",
+        "note": "aggregate cross-border pipeline capacity",
+        "original": {
+          "value": 4.0,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "pipeline and rail"
+    },
+    {
+      "id": "canada__japan",
+      "from": "canada",
+      "to": "japan",
+      "distance_km": {
+        "value": 8000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 8.0,
+        "src": "derived",
+        "note": "8000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Pacific coast"
+    },
+    {
+      "id": "canada__china",
+      "from": "canada",
+      "to": "china",
+      "distance_km": {
+        "value": 9000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 9.0,
+        "src": "derived",
+        "note": "9000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "canada__europe_nw",
+      "from": "canada",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 5500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 5.5,
+        "src": "derived",
+        "note": "5500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "brazil__china",
+      "from": "brazil",
+      "to": "china",
+      "distance_km": {
+        "value": 19000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 19.0,
+        "src": "derived",
+        "note": "19000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "around the Cape"
+    },
+    {
+      "id": "brazil__europe_nw",
+      "from": "brazil",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 9000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 9.0,
+        "src": "derived",
+        "note": "9000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "brazil__united_states",
+      "from": "brazil",
+      "to": "united_states",
+      "distance_km": {
+        "value": 7000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 7.0,
+        "src": "derived",
+        "note": "7000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "brazil__north_africa",
+      "from": "brazil",
+      "to": "north_africa",
+      "distance_km": {
+        "value": 7500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 7.5,
+        "src": "derived",
+        "note": "7500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "brazil__southeast_asia",
+      "from": "brazil",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 17000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 17.0,
+        "src": "derived",
+        "note": "17000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "argentina__brazil",
+      "from": "argentina",
+      "to": "brazil",
+      "distance_km": {
+        "value": 2000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.0,
+        "src": "derived",
+        "note": "2000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "argentina__china",
+      "from": "argentina",
+      "to": "china",
+      "distance_km": {
+        "value": 19500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 19.5,
+        "src": "derived",
+        "note": "19500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "argentina__north_africa",
+      "from": "argentina",
+      "to": "north_africa",
+      "distance_km": {
+        "value": 9500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 9.5,
+        "src": "derived",
+        "note": "9500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "argentina__southeast_asia",
+      "from": "argentina",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 17500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 17.5,
+        "src": "derived",
+        "note": "17500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "venezuela__united_states",
+      "from": "venezuela",
+      "to": "united_states",
+      "distance_km": {
+        "value": 3000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 3.0,
+        "src": "derived",
+        "note": "3000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "venezuela__china",
+      "from": "venezuela",
+      "to": "china",
+      "distance_km": {
+        "value": 17000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 17.0,
+        "src": "derived",
+        "note": "17000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "panama"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "venezuela__europe_nw",
+      "from": "venezuela",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 7500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 7.5,
+        "src": "derived",
+        "note": "7500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "west_africa__europe_nw",
+      "from": "west_africa",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 6000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 6.0,
+        "src": "derived",
+        "note": "6000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "west_africa__china",
+      "from": "west_africa",
+      "to": "china",
+      "distance_km": {
+        "value": 15000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 15.0,
+        "src": "derived",
+        "note": "15000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "around the Cape"
+    },
+    {
+      "id": "west_africa__india",
+      "from": "west_africa",
+      "to": "india",
+      "distance_km": {
+        "value": 11000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 11.0,
+        "src": "derived",
+        "note": "11000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "west_africa__united_states",
+      "from": "west_africa",
+      "to": "united_states",
+      "distance_km": {
+        "value": 8500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 8.5,
+        "src": "derived",
+        "note": "8500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "north_africa__europe_med",
+      "from": "north_africa",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 1500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 1.5,
+        "src": "derived",
+        "note": "1500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "short Mediterranean hop"
+    },
+    {
+      "id": "north_africa__europe_nw",
+      "from": "north_africa",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 3000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 3.0,
+        "src": "derived",
+        "note": "3000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "east_africa__india",
+      "from": "east_africa",
+      "to": "india",
+      "distance_km": {
+        "value": 4500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 4.5,
+        "src": "derived",
+        "note": "4500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "east_africa__north_africa",
+      "from": "east_africa",
+      "to": "north_africa",
+      "distance_km": {
+        "value": 3000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 3.0,
+        "src": "derived",
+        "note": "3000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bab_el_mandeb",
+        "suez"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "south_africa__east_africa",
+      "from": "south_africa",
+      "to": "east_africa",
+      "distance_km": {
+        "value": 4000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 4.0,
+        "src": "derived",
+        "note": "4000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "south_africa__china",
+      "from": "south_africa",
+      "to": "china",
+      "distance_km": {
+        "value": 12000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 12.0,
+        "src": "derived",
+        "note": "12000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "norway__europe_nw",
+      "from": "norway",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 1200.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 1.2,
+        "src": "derived",
+        "note": "1200 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "norway__united_kingdom",
+      "from": "norway",
+      "to": "united_kingdom",
+      "distance_km": {
+        "value": 900.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 0.9,
+        "src": "derived",
+        "note": "900 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "united_kingdom__europe_nw",
+      "from": "united_kingdom",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 600.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 0.6,
+        "src": "derived",
+        "note": "600 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "europe_nw__europe_med",
+      "from": "europe_nw",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 2500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.5,
+        "src": "derived",
+        "note": "2500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "europe_nw__turkey",
+      "from": "europe_nw",
+      "to": "turkey",
+      "distance_km": {
+        "value": 4000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 4.0,
+        "src": "derived",
+        "note": "4000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "europe_med__turkey",
+      "from": "europe_med",
+      "to": "turkey",
+      "distance_km": {
+        "value": 1500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 1.5,
+        "src": "derived",
+        "note": "1500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "europe_med__north_africa",
+      "from": "europe_med",
+      "to": "north_africa",
+      "distance_km": {
+        "value": 1400.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 1.4,
+        "src": "derived",
+        "note": "1400 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "australia__china",
+      "from": "australia",
+      "to": "china",
+      "distance_km": {
+        "value": 8000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 8.0,
+        "src": "derived",
+        "note": "8000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "australia__japan",
+      "from": "australia",
+      "to": "japan",
+      "distance_km": {
+        "value": 7000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 7.0,
+        "src": "derived",
+        "note": "7000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "australia__south_korea",
+      "from": "australia",
+      "to": "south_korea",
+      "distance_km": {
+        "value": 7500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 7.5,
+        "src": "derived",
+        "note": "7500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "australia__india",
+      "from": "australia",
+      "to": "india",
+      "distance_km": {
+        "value": 8500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 8.5,
+        "src": "derived",
+        "note": "8500 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "australia__southeast_asia",
+      "from": "australia",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 5000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 5.0,
+        "src": "derived",
+        "note": "5000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "southeast_asia__china",
+      "from": "southeast_asia",
+      "to": "china",
+      "distance_km": {
+        "value": 3500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 3.5,
+        "src": "derived",
+        "note": "3500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "southeast_asia__japan",
+      "from": "southeast_asia",
+      "to": "japan",
+      "distance_km": {
+        "value": 5000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 5.0,
+        "src": "derived",
+        "note": "5000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "southeast_asia__south_korea",
+      "from": "southeast_asia",
+      "to": "south_korea",
+      "distance_km": {
+        "value": 4500.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 4.5,
+        "src": "derived",
+        "note": "4500 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "southeast_asia__india",
+      "from": "southeast_asia",
+      "to": "india",
+      "distance_km": {
+        "value": 3800.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 3.8,
+        "src": "derived",
+        "note": "3800 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "india__china",
+      "from": "india",
+      "to": "china",
+      "distance_km": {
+        "value": 8000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 8.0,
+        "src": "derived",
+        "note": "8000 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "china__japan",
+      "from": "china",
+      "to": "japan",
+      "distance_km": {
+        "value": 2000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 2.0,
+        "src": "derived",
+        "note": "2000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "china__south_korea",
+      "from": "china",
+      "to": "south_korea",
+      "distance_km": {
+        "value": 1000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 1.0,
+        "src": "derived",
+        "note": "1000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    },
+    {
+      "id": "japan__south_korea",
+      "from": "japan",
+      "to": "south_korea",
+      "distance_km": {
+        "value": 1000.0,
+        "src": "recollection",
+        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+      },
+      "cost": {
+        "value": 1.0,
+        "src": "derived",
+        "note": "1000 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null
+    }
+  ],
+  "chokepoints": [
+    {
+      "id": "hormuz",
+      "name": "Strait of Hormuz",
+      "xy": [
+        63,
+        43
+      ],
+      "capacity": {
+        "value": 1546.146,
+        "src": "derived",
+        "note": "peak observed oil transit 21.6 million b/d (4Q25, the highest quarter before the 2026 disruption, eia_steo_chokepoints) converted to Mt/yr, times 1.25 for non-oil cargo (~one-fifth of global LNG also transits, per eia_hormuz), times 1.15 headroom. NOT an engineering capacity."
+      },
+      "observed_oil_transit": {
+        "value": 1075.5798,
+        "src": "eia_steo_chokepoints",
+        "note": "4Q25, the highest quarter before the 2026 disruption"
+      }
+    },
+    {
+      "id": "malacca",
+      "name": "Strait of Malacca",
+      "xy": [
+        78,
+        52
+      ],
+      "capacity": {
+        "value": 1924.9517,
+        "src": "derived",
+        "note": "peak observed oil transit 24.9 million b/d (4Q25, eia_steo_chokepoints) converted to Mt/yr, times 1.35 for non-oil cargo (carries LNG (5.5 Bcf/d in 2Q26) and the bulk of Asia-bound grain), times 1.15 headroom. NOT an engineering capacity."
+      },
+      "observed_oil_transit": {
+        "value": 1239.9045,
+        "src": "eia_steo_chokepoints",
+        "note": "4Q25"
+      }
+    },
+    {
+      "id": "suez",
+      "name": "Suez Canal and SUMED",
+      "xy": [
+        53,
+        41
+      ],
+      "capacity": {
+        "value": 540.5784,
+        "src": "derived",
+        "note": "peak observed oil transit 5.9 million b/d (4Q25, eia_steo_chokepoints) converted to Mt/yr, times 1.6 for non-oil cargo (Suez carries a high share of non-oil cargo relative to its oil volume), times 1.15 headroom. NOT an engineering capacity."
+      },
+      "observed_oil_transit": {
+        "value": 293.7926,
+        "src": "eia_steo_chokepoints",
+        "note": "4Q25"
+      }
+    },
+    {
+      "id": "bab_el_mandeb",
+      "name": "Bab el-Mandeb",
+      "xy": [
+        56,
+        50
+      ],
+      "capacity": {
+        "value": 463.8438,
+        "src": "derived",
+        "note": "peak observed oil transit 5.4 million b/d (4Q25, eia_steo_chokepoints) converted to Mt/yr, times 1.5 for non-oil cargo (the Red Sea approach to Suez, so it carries comparable mixed cargo), times 1.15 headroom. NOT an engineering capacity."
+      },
+      "observed_oil_transit": {
+        "value": 268.895,
+        "src": "eia_steo_chokepoints",
+        "note": "4Q25"
+      }
+    },
+    {
+      "id": "panama",
+      "name": "Panama Canal",
+      "xy": [
+        25,
+        53
+      ],
+      "capacity": {
+        "value": 320.6821,
+        "src": "derived",
+        "note": "peak observed oil transit 2.8 million b/d (4Q25, eia_steo_chokepoints) converted to Mt/yr, times 2.0 for non-oil cargo (grain and containers dominate Panama's traffic; oil is a minority of transits), times 1.15 headroom. NOT an engineering capacity."
+      },
+      "observed_oil_transit": {
+        "value": 139.427,
+        "src": "eia_steo_chokepoints",
+        "note": "4Q25"
+      }
+    },
+    {
+      "id": "bosphorus",
+      "name": "Turkish Straits (Bosphorus)",
+      "xy": [
+        53,
+        33
+      ],
+      "capacity": {
+        "value": 369.9297,
+        "src": "derived",
+        "note": "peak observed oil transit 3.8 million b/d (1Q25, eia_steo_chokepoints) converted to Mt/yr, times 1.7 for non-oil cargo (the Black Sea grain corridor shares this water with Russian and Caspian crude), times 1.15 headroom. NOT an engineering capacity."
+      },
+      "observed_oil_transit": {
+        "value": 189.2224,
+        "src": "eia_steo_chokepoints",
+        "note": "1Q25"
+      }
+    }
+  ]
+}

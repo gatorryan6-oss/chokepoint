@@ -18,10 +18,17 @@ Entry format:
 
 ## Current state
 
-- **Committed:** M0 (repo scaffolding). Next up: **M1 — the world, headless**
-  (schema for nodes/edges/commodities/chokepoints, the curated world dataset
-  as JSON, `DATA_NOTES.md` with sources, a loader with integrity checks, and
-  CLI inspection tools).
+- **Committed:** M0 (repo scaffolding), M1 (the world, headless). Next up:
+  **M2 — the equilibrium solver, headless** (min-cost flow per commodity via
+  scipy/HiGHS, `python -m engine.solve` printing the baseline world).
+- **Dataset:** `data/world.json` — 31 nodes, 96 edges, 6 chokepoints, three
+  commodities, baseline year 2025, everything in Mt/yr. Regenerate with
+  `python tools/build_world.py`. Provenance is attached to every one of its
+  400 quantities: **72 sourced, 193 derived, 135 unverified recollection**
+  (`python -m engine sources` prints the census from the data itself).
+- **The weakest number, flagged deliberately:** chokepoint capacities are
+  `derived` from observed transit volumes, not engineering figures. Every
+  saturation claim rests on them. Top of the fix list in `DATA_NOTES.md`.
 - **Port:** 5087. Surveyed every `verify.py` on this machine at M0: 5055,
   5077–5086, 8501, 8503 and 8504 are taken by other projects; 5000 is Flask's
   default and belongs to nobody. The registry lives in
@@ -62,6 +69,70 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-24 — M1: The world, headless
+
+- Shipped: the dataset and everything needed to interrogate it.
+  `tools/build_world.py` (the figures, each welded to its provenance, which
+  emits the JSON), `data/world.json` (31 nodes, 96 edges, 6 chokepoints),
+  `DATA_NOTES.md`, `engine/world.py` (schema, loader, integrity checks), and
+  `engine/__main__.py` (the CLI).
+  **Checkpoint met** — all three questions the kickoff asked for:
+  `python -m engine producers crude_oil` ranks the US, Saudi, Russia, Canada,
+  Iraq, China...; `python -m engine routes saudi_arabia japan --commodity
+  crude_oil` returns the Gulf→Asia lanes with `hormuz, malacca` named on
+  each; `python -m engine chokepoint malacca` gives capacity, its basis, and
+  the 18 lanes that squeeze through it. Integrity checks pass on the full
+  dataset. Tests: 23 passed, 10 skipped.
+
+- Deferred:
+  * **Real chokepoint engineering capacities** — currently derived from peak
+    observed transit. Documented as fix #1 in `DATA_NOTES.md`.
+  * **Measured sea distances** for the 96 lanes (currently map estimates).
+  * **Country-level LNG import volumes** for the big Asian buyers.
+
+- Open bugs: none.
+
+- Decisions:
+  * **Sourcing pass done first, at the human's instruction.** Eight documents
+    retrieved on 2026-08-24 (EIA STEO tables 3a/3d, EIA chokepoint transit
+    article, EIA Hormuz brief, two EIA LNG articles, USDA FAS grain
+    circular, EIA FAQ). All listed in `DATA_NOTES.md`; nothing else is cited.
+  * **Provenance is a data field, not a document.** Every quantity carries a
+    `src` tag of either a source id, `derived`, or `recollection`. This makes
+    the working agreement's no-fabricated-provenance rule mechanical rather
+    than aspirational, and it means the census can be computed from the data.
+  * **Baseline year is 2025, not 2026.** The sources themselves show a severe
+    Persian Gulf disruption during 2026 (Saudi crude 9.17→6.73 M b/d between
+    1Q26 and 2Q26; OPEC unplanned outages 10.57 M b/d; Hormuz transit
+    21.6→4.9). Building the baseline from that would bake a shock into the
+    reference world. **This turns into an asset at M3:** shocking the 2025
+    baseline at Hormuz can be checked against what the 2026 data says
+    actually happened — a real backtest, not a toy.
+  * **Everything in Mt/yr.** A chokepoint is one ceiling shared by oil, LNG
+    and grain, so the three could not stay in native units. Conversion
+    constants are tagged `recollection` — standard industry figures, but not
+    retrieved this session.
+  * **The measure trap, caught twice.** EIA STEO 3d reports crude only; the
+    EIA FAQ reports total petroleum liquids. Mixing them silently would have
+    (a) made Canada/Brazil/UAE incomparable with everyone else — now tagged
+    and warned about by the loader — and (b) produced a permanent ~24% world
+    crude shortage, since production was crude-only and consumption was total
+    liquids. Fixed with a documented `crude_demand_basis` of 0.7587 derived
+    from the two sourced world totals. World now balances at +6.8% crude,
+    +1.2% LNG, +7.2% grain.
+  * **Edges are undirected lanes; sea lanes are uncapped.** The ocean is not
+    the constraint — the chokepoint is, which is the project's whole thesis.
+    Only pipelines carry an edge capacity, and the two that matter most (the
+    Saudi East-West line at 5.0 M b/d and the UAE Fujairah line at 1.8) are
+    sourced. They are exactly the edges that decide how bad a Hormuz closure
+    gets.
+  * **USDA PDF column order was verified before use.** The extracted text
+    runs newest-first; this was checked against Egypt's known wheat imports
+    before any figure was taken. Reading the wrong column would have been
+    silent and total.
+  * **pypdf is a build-time tool, not a runtime dependency** — used to read
+    the source PDFs, deliberately kept out of `requirements.txt`.
 
 ## 2026-08-24 — M0: Repo scaffolding
 

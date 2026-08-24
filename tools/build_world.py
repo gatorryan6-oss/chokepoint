@@ -1,0 +1,880 @@
+"""build_world.py — emit data/world.json from sourced figures.
+
+Run: python tools/build_world.py
+
+WHY THIS IS A SCRIPT AND NOT HAND-TYPED JSON
+Every number below sits next to the source it came from. That makes the
+dataset regenerable, reviewable, and — most importantly — honest: the
+provenance is not a claim in a separate document that can drift away from
+the data, it is attached to the figure itself and copied into world.json.
+
+PROVENANCE TIERS (the working agreement's hard rule, made mechanical)
+Every quantity carries a `src` tag. Tags starting with a source id name
+something actually retrieved on 2026-08-24 and listed in DATA_NOTES.md.
+Two tags mean the number is NOT sourced:
+    derived      — arithmetic on sourced figures (residuals, splits, unit
+                   conversions). Traceable, but no source says this number.
+    recollection — from model training, NOT verified this session. These are
+                   flagged loudly in DATA_NOTES.md and must be checked before
+                   anyone leans on them.
+A figure is never allowed to look sourced when it is not.
+
+BASELINE YEAR = 2025, AND WHY IT ISN'T 2026
+The sources retrieved show a severe Persian Gulf disruption during 2026:
+EIA STEO (Aug 2026) has Saudi crude falling 9.17 -> 6.73 million b/d between
+1Q26 and 2Q26, Iraq 3.40 -> 1.52, Kuwait 2.07 -> 0.79, and OPEC unplanned
+outages of 10.57 million b/d in 2Q26; Hormuz oil transit falls 21.6 (4Q25)
+-> 4.9 (2Q26). Building the BASELINE from 2026 data would bake a shock into
+the "normal" world and leave nothing to compare against. So the baseline is
+calendar year 2025 — the last complete undisrupted year in the sources — and
+the 2026 collapse becomes a validation SCENARIO at M3, where the model's
+predicted rerouting can be checked against what the sources say actually
+happened. That is a real backtest, not a toy.
+
+UNITS: everything is million tonnes per year (Mt/yr).
+A chokepoint is one physical ceiling shared by oil, LNG and grain, so the
+three cannot stay in their native units (million b/d, Bcf/d, Mt/yr) — they
+must meet in one. Tonnes is the honest common denominator for a ship.
+Conversion factors are tagged `recollection`: they are standard industry
+constants but were NOT retrieved this session.
+"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, "data", "world.json")
+
+# --------------------------------------------------------------------------
+# SOURCES — every id here is a URL actually fetched on 2026-08-24.
+# --------------------------------------------------------------------------
+SOURCES = {
+    "eia_steo_3d": {
+        "title": "EIA Short-Term Energy Outlook, Table 3d: World Crude Oil "
+                 "Production (million barrels per day)",
+        "url": "https://www.eia.gov/outlooks/steo/tables/pdf/3dtab.pdf",
+        "published": "August 2026 STEO; EIA completed modeling 2026-08-06",
+        "retrieved": "2026-08-24",
+        "used_for": "crude oil production, 2025 annual column",
+    },
+    "eia_steo_3a": {
+        "title": "EIA Short-Term Energy Outlook, Table 3a: World Petroleum "
+                 "and Other Liquid Fuels Production, Consumption, and "
+                 "Inventories",
+        "url": "https://www.eia.gov/outlooks/steo/tables/pdf/3atab.pdf",
+        "published": "August 2026 STEO; EIA completed modeling 2026-08-06",
+        "retrieved": "2026-08-24",
+        "used_for": "petroleum consumption by region, 2025 annual column",
+    },
+    "eia_steo_chokepoints": {
+        "title": "EIA Short-Term Energy Outlook — Energy Security / maritime "
+                 "chokepoint transit volumes",
+        "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+        "published": "2026-08-12",
+        "retrieved": "2026-08-24",
+        "used_for": "chokepoint oil transit volumes by quarter, 1Q25-2Q26",
+    },
+    "eia_hormuz": {
+        "title": "EIA Today in Energy — Amid regional conflict, the Strait of "
+                 "Hormuz remains critical oil chokepoint",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+        "published": "2025-06-16",
+        "retrieved": "2026-08-24",
+        "used_for": "Hormuz volumes and share, destination split, bypass "
+                    "pipeline capacities",
+    },
+    "eia_lng_2025": {
+        "title": "EIA Today in Energy — Global liquefied natural gas trade "
+                 "volumes reached record high in 2025",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=67864",
+        "published": "2026-07-14",
+        "retrieved": "2026-08-24",
+        "used_for": "global LNG trade total and exporter volumes, 2025",
+    },
+    "eia_lng_2024": {
+        "title": "EIA Today in Energy — The United States remained the "
+                 "world's largest liquefied natural gas exporter in 2024",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=64844",
+        "published": "2025-03-27",
+        "retrieved": "2026-08-24",
+        "used_for": "LNG exporter and importer volumes, 2024 (used where "
+                    "2025 country detail was not published)",
+    },
+    "usda_grain": {
+        "title": "USDA Foreign Agricultural Service — Grain: World Markets "
+                 "and Trade",
+        "url": "https://apps.fas.usda.gov/psdonline/circulars/grain.pdf",
+        "published": "August 2026",
+        "retrieved": "2026-08-24",
+        "used_for": "wheat and corn production, consumption, exports and "
+                    "imports by country, MY 2026/27 (August forecast)",
+    },
+    "eia_faq_709": {
+        "title": "EIA FAQ — What countries are the top producers and "
+                 "consumers of oil?",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=709&t=6",
+        "published": "last updated 2024-04-11",
+        "retrieved": "2026-08-24",
+        "used_for": "country detail for producers/consumers the STEO tables "
+                    "aggregate away. NOTE THE MEASURE MISMATCH — see below.",
+    },
+}
+
+# THE MEASURE TRAP, recorded so nobody re-introduces it:
+# eia_faq_709 reports TOTAL PETROLEUM AND OTHER LIQUIDS (US 21.91 in 2023),
+# while eia_steo_3d reports CRUDE OIL ONLY (US 13.59 in 2025). They are not
+# the same quantity and must never be added together or compared. Where a
+# figure comes from the FAQ it is tagged `eia_faq_709:total_liquids` so the
+# mismatch is visible in world.json itself, and the loader checks that no
+# node mixes measures for one commodity.
+
+# --------------------------------------------------------------------------
+# UNIT CONVERSIONS — tagged `recollection`, NOT retrieved this session.
+# --------------------------------------------------------------------------
+# Crude: ~7.33 barrels per tonne (world average gravity).
+#   1 million b/d = 1e6 * 365 / 7.33 tonnes/yr = 49.8 Mt/yr
+MBD_TO_MTYR = 365.0 / 7.33
+# LNG: ~48.0 Bcf of natural gas per Mt of LNG.
+#   1 Bcf/d = 365 / 48.0 Mt/yr = 7.60 Mt/yr
+BCFD_TO_MTYR = 365.0 / 48.0
+# Grain is already million tonnes per marketing year; USDA thousand tonnes.
+KT_TO_MT = 1.0 / 1000.0
+
+CONVERSIONS_NOTE = {
+    "mbd_to_mtyr": {
+        "value": round(MBD_TO_MTYR, 4),
+        "basis": "365 days / 7.33 barrels per tonne (world average crude)",
+        "src": "recollection",
+    },
+    "bcfd_to_mtyr": {
+        "value": round(BCFD_TO_MTYR, 4),
+        "basis": "365 days / 48.0 Bcf of natural gas per Mt LNG",
+        "src": "recollection",
+    },
+}
+
+
+# --------------------------------------------------------------------------
+# THE CRUDE DEMAND BASIS — reconciling two different measures
+# --------------------------------------------------------------------------
+# Production figures come from STEO Table 3d, which reports CRUDE OIL ONLY:
+# 78.89 million b/d worldwide in 2025. Consumption figures come from Table
+# 3a, which reports PETROLEUM AND OTHER LIQUID FUELS: 103.98 million b/d.
+# Those are genuinely different quantities — the gap is natural gas liquids,
+# biofuels, and refinery processing gain, none of which is crude and none of
+# which travels the crude routes this model is about.
+#
+# Subtracting one from the other would manufacture a permanent 24% world
+# shortage that has nothing to do with geography and would drown out every
+# real scenario. So crude demand is put on the same basis as crude supply by
+# scaling it by the ratio of the two SOURCED world totals. The number is
+# derived, the inputs are sourced, and the reasoning is here rather than
+# hidden in a fudge factor.
+WORLD_CRUDE_PRODUCTION_MBD = 78.89      # eia_steo_3d, 2025 annual
+WORLD_LIQUIDS_CONSUMPTION_MBD = 103.98  # eia_steo_3a, 2025 annual
+CRUDE_DEMAND_BASIS = WORLD_CRUDE_PRODUCTION_MBD / WORLD_LIQUIDS_CONSUMPTION_MBD
+
+
+def q(value, src, note=None):
+    """A quantity with its provenance welded on."""
+    rec = {"value": round(float(value), 4), "src": src}
+    if note:
+        rec["note"] = note
+    return rec
+
+
+def oil(mbd, src, note=None):
+    """Crude in million b/d -> Mt/yr, keeping the original figure visible."""
+    rec = q(mbd * MBD_TO_MTYR, src, note)
+    rec["original"] = {"value": round(float(mbd), 4), "unit": "million_bbl_per_day"}
+    return rec
+
+
+def lng(bcfd, src, note=None):
+    """LNG in Bcf/d -> Mt/yr, keeping the original figure visible."""
+    rec = q(bcfd * BCFD_TO_MTYR, src, note)
+    rec["original"] = {"value": round(float(bcfd), 4), "unit": "bcf_per_day"}
+    return rec
+
+
+def grain(kt, src, note=None):
+    """Grain in thousand tonnes -> Mt/yr, keeping the original visible."""
+    rec = q(kt * KT_TO_MT, src, note)
+    rec["original"] = {"value": round(float(kt), 1), "unit": "thousand_tonnes"}
+    return rec
+
+
+# --------------------------------------------------------------------------
+# NODES
+# --------------------------------------------------------------------------
+# Thirty country/region nodes. Granularity follows what the SOURCES support:
+# where EIA reports a region (OECD Europe, Other Asia) rather than a country,
+# the node is a region, and the split into countries is either sourced from
+# eia_faq_709 or tagged `derived`. `xy` is a schematic map position in a
+# 0-100 x 0-100 box (not a projection) — the map is a metro diagram, not a
+# satellite view. Positions are eyeballed from a world map: `recollection`.
+#
+# Grain figures are wheat + corn combined (kickoff §2 aggregates them).
+# USDA MY 2026/27 August forecast, thousand tonnes, from usda_grain.
+
+NODES = [
+    # ---- North America -----------------------------------------------
+    dict(id="united_states", name="United States", xy=(22, 38),
+         production=dict(crude_oil=oil(13.59, "eia_steo_3d"),
+                         lng=lng(15.1, "eia_lng_2025"),
+                         grain=grain(41656 + 406748, "usda_grain",
+                                     "wheat 41,656 + corn 406,748")),
+         consumption=dict(crude_oil=oil(20.61, "eia_steo_3a"),
+                          lng=lng(0.0, "derived", "net exporter; domestic gas "
+                                  "is pipeline, not LNG"),
+                          grain=grain(29909 + 331612, "usda_grain",
+                                      "wheat 29,909 + corn 331,612"))),
+    dict(id="canada", name="Canada", xy=(20, 26),
+         production=dict(crude_oil=oil(5.76, "eia_faq_709:total_liquids",
+                                       "2023 total liquids, not 2025 crude — "
+                                       "STEO 3d does not break Canada out"),
+                         lng=lng(0.3, "eia_lng_2025",
+                                 "first exports began June 2025"),
+                         grain=grain(35000 + 16500, "usda_grain",
+                                     "wheat 35,000 + corn 16,500")),
+         consumption=dict(crude_oil=oil(2.48, "eia_steo_3a"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(0 + 15400, "usda_grain",
+                                      "corn 15,400; wheat consumption in "
+                                      "USDA 'Others'"))),
+    dict(id="mexico", name="Mexico", xy=(19, 47),
+         production=dict(crude_oil=oil(1.43, "eia_steo_3d"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(0 + 24600, "usda_grain", "corn 24,600")),
+         consumption=dict(crude_oil=oil(1.9, "derived",
+                                        "share of STEO 'Other OECD' 6.18"),
+                          lng=lng(0.2, "recollection"),
+                          grain=grain(5900 + 53400, "usda_grain",
+                                      "wheat 5,900 + corn 53,400"))),
+    # ---- South America -----------------------------------------------
+    dict(id="brazil", name="Brazil", xy=(33, 66),
+         production=dict(crude_oil=oil(4.28, "eia_faq_709:total_liquids",
+                                       "2023 total liquids; STEO 3d does not "
+                                       "break Brazil out"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(0 + 139000, "usda_grain", "corn 139,000")),
+         consumption=dict(crude_oil=oil(3.03, "eia_faq_709:total_liquids",
+                                        "2022 figure"),
+                          lng=lng(0.2, "recollection"),
+                          grain=grain(12300 + 100000, "usda_grain",
+                                      "wheat 12,300 + corn 100,000"))),
+    dict(id="argentina", name="Argentina", xy=(30, 78),
+         production=dict(crude_oil=oil(0.8, "recollection"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(21000 + 55000, "usda_grain",
+                                     "wheat 21,000 + corn 55,000")),
+         consumption=dict(crude_oil=oil(0.7, "recollection"),
+                          lng=lng(0.1, "recollection"),
+                          grain=grain(0 + 17700, "usda_grain",
+                                      "corn 17,700"))),
+    dict(id="venezuela", name="Venezuela", xy=(29, 56),
+         production=dict(crude_oil=oil(0.94, "eia_steo_3d"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(0, "derived")),
+         consumption=dict(crude_oil=oil(0.4, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(2000, "recollection"))),
+    # ---- Europe -------------------------------------------------------
+    dict(id="europe_nw", name="Europe (northwest)", xy=(46, 26),
+         production=dict(crude_oil=oil(0.6, "derived",
+                                       "UK/Netherlands residual within STEO "
+                                       "non-OPEC+ aggregate"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(0, "derived",
+                                     "EU totals held at europe_med")),
+         consumption=dict(crude_oil=oil(8.06, "derived",
+                                        "60% of STEO OECD Europe 13.43"),
+                          lng=lng(12.0, "derived",
+                                  "Europe's 2025 LNG imports concentrate in "
+                                  "NW terminals; Europe total was +29%"),
+                          grain=grain(0, "derived"))),
+    dict(id="europe_med", name="Europe (Mediterranean)", xy=(47, 35),
+         production=dict(crude_oil=oil(0.2, "recollection"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(134492 + 50200, "usda_grain",
+                                     "EU wheat 134,492 + EU corn 50,200; the "
+                                     "whole EU is held at this node")),
+         consumption=dict(crude_oil=oil(5.37, "derived",
+                                        "40% of STEO OECD Europe 13.43"),
+                          lng=lng(6.0, "derived"),
+                          grain=grain(109000 + 74700, "usda_grain",
+                                      "EU wheat 109,000 + corn 74,700"))),
+    dict(id="norway", name="Norway", xy=(47, 17),
+         production=dict(crude_oil=oil(1.8, "recollection"),
+                         lng=lng(0.6, "recollection"),
+                         grain=grain(0, "derived")),
+         consumption=dict(crude_oil=oil(0.2, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(0, "derived"))),
+    dict(id="united_kingdom", name="United Kingdom", xy=(43, 24),
+         production=dict(crude_oil=oil(0.7, "recollection"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(12000, "usda_grain", "wheat 12,000")),
+         consumption=dict(crude_oil=oil(1.5, "recollection"),
+                          lng=lng(2.0, "recollection"),
+                          grain=grain(15200 + 2600, "usda_grain",
+                                      "wheat 15,200 + corn 2,600"))),
+    dict(id="ukraine", name="Ukraine", xy=(53, 27),
+         production=dict(crude_oil=oil(0.05, "recollection"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(25400 + 31800, "usda_grain",
+                                     "wheat 25,400 + corn 31,800")),
+         consumption=dict(crude_oil=oil(0.2, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(9200, "usda_grain", "wheat 9,200"))),
+    dict(id="russia", name="Russia", xy=(63, 18),
+         production=dict(crude_oil=oil(9.12, "eia_steo_3d"),
+                         lng=lng(4.0, "eia_lng_2024",
+                                 "4.4 Bcf/d in 2024, less the 8% 2025 fall "
+                                 "reported in eia_lng_2025"),
+                         grain=grain(88500 + 17200, "usda_grain",
+                                     "wheat 88,500 + corn 17,200")),
+         consumption=dict(crude_oil=oil(3.68, "eia_faq_709:total_liquids",
+                                        "2022 figure"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(41200 + 12700, "usda_grain",
+                                      "wheat 41,200 + corn 12,700"))),
+    dict(id="caspian", name="Caspian (Kazakhstan, Azerbaijan)", xy=(64, 30),
+         production=dict(crude_oil=oil(1.75 + 0.45, "eia_steo_3d",
+                                       "Kazakhstan 1.75 + Azerbaijan 0.45"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(16000, "usda_grain",
+                                     "Kazakhstan wheat 16,000")),
+         consumption=dict(crude_oil=oil(0.5, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(3000, "recollection"))),
+    dict(id="turkey", name="Turkiye", xy=(54, 34),
+         production=dict(crude_oil=oil(0.1, "recollection"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(22500, "usda_grain", "wheat 22,500")),
+         consumption=dict(crude_oil=oil(1.1, "recollection"),
+                          lng=lng(1.5, "recollection"),
+                          grain=grain(19200 + 4500, "usda_grain",
+                                      "wheat 19,200 + corn 4,500"))),
+    # ---- Middle East ---------------------------------------------------
+    dict(id="saudi_arabia", name="Saudi Arabia", xy=(60, 45),
+         production=dict(crude_oil=oil(9.33, "eia_steo_3d"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(0, "derived")),
+         consumption=dict(crude_oil=oil(3.65, "eia_faq_709:total_liquids",
+                                        "2022 figure"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(4100 + 4700, "usda_grain",
+                                      "wheat imports 4,100 + corn 4,700"))),
+    dict(id="iraq", name="Iraq", xy=(59, 39),
+         production=dict(crude_oil=oil(4.33, "eia_steo_3d"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(0, "derived")),
+         consumption=dict(crude_oil=oil(0.8, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(5000, "recollection"))),
+    dict(id="iran", name="Iran", xy=(63, 40),
+         production=dict(crude_oil=oil(3.38, "eia_steo_3d"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(16000, "usda_grain", "wheat 16,000")),
+         consumption=dict(crude_oil=oil(1.9, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(17050 + 9500, "usda_grain",
+                                      "wheat 17,050 + corn imports 9,500"))),
+    dict(id="kuwait", name="Kuwait", xy=(60, 41),
+         production=dict(crude_oil=oil(2.49, "eia_steo_3d"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(0, "derived")),
+         consumption=dict(crude_oil=oil(0.4, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(1000, "recollection"))),
+    dict(id="uae", name="United Arab Emirates", xy=(63, 44),
+         production=dict(crude_oil=oil(4.16, "eia_faq_709:total_liquids",
+                                       "2023 total liquids; the UAE is not "
+                                       "in STEO 3d's OPEC list"),
+                         lng=lng(0.8, "recollection"),
+                         grain=grain(0, "derived")),
+         consumption=dict(crude_oil=oil(1.0, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(2000, "recollection"))),
+    dict(id="qatar", name="Qatar", xy=(62, 44),
+         production=dict(crude_oil=oil(1.3, "recollection"),
+                         lng=lng(10.6, "eia_lng_2025"),
+                         grain=grain(0, "derived")),
+         consumption=dict(crude_oil=oil(0.3, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(800, "recollection"))),
+    dict(id="oman", name="Oman", xy=(65, 46),
+         production=dict(crude_oil=oil(0.77, "eia_steo_3d"),
+                         lng=lng(1.4, "recollection"),
+                         grain=grain(0, "derived")),
+         consumption=dict(crude_oil=oil(0.2, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(1000, "recollection"))),
+    # ---- Africa --------------------------------------------------------
+    dict(id="north_africa", name="North Africa (Algeria, Libya, Egypt)",
+         xy=(48, 43),
+         production=dict(crude_oil=oil(0.93 + 1.29, "eia_steo_3d",
+                                       "Algeria 0.93 + Libya 1.29"),
+                         lng=lng(1.8, "recollection",
+                                 "Algerian LNG; Egypt was a net importer in "
+                                 "2025 per eia_lng_2025"),
+                         grain=grain(10000, "usda_grain", "Egypt wheat 10,000")),
+         consumption=dict(crude_oil=oil(1.5, "recollection"),
+                          lng=lng(1.2, "eia_lng_2025",
+                                  "Egypt imported 1.2 Bcf/d in 2025"),
+                          grain=grain(20700 + 20100 + 12575 + 13200,
+                                      "usda_grain",
+                                      "Egypt wheat 20,700 + Egypt corn "
+                                      "20,100 + Algeria wheat 12,575 + "
+                                      "Algeria corn imports 13,200"))),
+    dict(id="west_africa", name="West Africa (Nigeria, Angola, Gabon)",
+         xy=(45, 55),
+         production=dict(crude_oil=oil(1.41 + 0.24 + 0.05 + 0.24,
+                                       "eia_steo_3d",
+                                       "Nigeria 1.41 + Congo 0.24 + Eq "
+                                       "Guinea 0.05 + Gabon 0.24"),
+                         lng=lng(2.2, "recollection", "Nigeria LNG"),
+                         grain=grain(11500, "usda_grain",
+                                     "Nigeria corn 11,500")),
+         consumption=dict(crude_oil=oil(1.0, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(6200 + 12000, "usda_grain",
+                                      "Nigeria wheat imports 6,200 + corn "
+                                      "12,000"))),
+    dict(id="east_africa", name="East Africa (Sudan, Ethiopia, Kenya)",
+         xy=(55, 55),
+         production=dict(crude_oil=oil(0.11 + 0.03, "eia_steo_3d",
+                                       "South Sudan 0.11 + Sudan 0.03"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(10500, "usda_grain",
+                                     "Ethiopia corn 10,500")),
+         consumption=dict(crude_oil=oil(0.5, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(2800 + 2600, "usda_grain",
+                                      "Sudan wheat 2,800 + Kenya wheat "
+                                      "2,600"))),
+    dict(id="south_africa", name="South Africa", xy=(51, 76),
+         production=dict(crude_oil=oil(0.0, "derived"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(16500, "usda_grain", "corn 16,500")),
+         consumption=dict(crude_oil=oil(0.7, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(14700, "usda_grain", "corn 14,700"))),
+    # ---- Asia ----------------------------------------------------------
+    dict(id="india", name="India", xy=(69, 46),
+         production=dict(crude_oil=oil(0.7, "recollection"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(121000 + 52000, "usda_grain",
+                                     "wheat 121,000 + corn 52,000")),
+         consumption=dict(crude_oil=oil(5.05, "eia_faq_709:total_liquids",
+                                        "2022 figure"),
+                          lng=lng(3.5, "recollection"),
+                          grain=grain(111400 + 52000, "usda_grain",
+                                      "wheat 111,400 + corn 52,000"))),
+    dict(id="china", name="China", xy=(78, 38),
+         production=dict(crude_oil=oil(4.3, "derived",
+                                       "STEO 3d does not break China out; "
+                                       "eia_faq_709 gives 5.26 total liquids "
+                                       "for 2023, scaled to a crude-only "
+                                       "estimate"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(141000 + 307000, "usda_grain",
+                                     "wheat 141,000 + corn 307,000")),
+         consumption=dict(crude_oil=oil(16.58, "eia_steo_3a"),
+                          lng=lng(8.5, "recollection",
+                                  "eia_lng_2025 reports a 1.5 Bcf/d fall "
+                                  "(-15%) in 2025, implying ~8.5"),
+                          grain=grain(148000 + 324000, "usda_grain",
+                                      "wheat 148,000 + corn 324,000"))),
+    dict(id="japan", name="Japan", xy=(88, 36),
+         production=dict(crude_oil=oil(0.0, "derived"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(0, "derived")),
+         consumption=dict(crude_oil=oil(3.07, "eia_steo_3a"),
+                          lng=lng(8.0, "recollection"),
+                          grain=grain(5550 + 15500, "usda_grain",
+                                      "wheat imports 5,550 + corn imports "
+                                      "15,500"))),
+    dict(id="south_korea", name="South Korea", xy=(85, 37),
+         production=dict(crude_oil=oil(0.0, "derived"),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(0, "derived")),
+         consumption=dict(crude_oil=oil(2.55, "eia_faq_709:total_liquids",
+                                        "2022 figure"),
+                          lng=lng(5.5, "recollection"),
+                          grain=grain(4700 + 11500, "usda_grain",
+                                      "wheat imports 4,700 + corn imports "
+                                      "11,500"))),
+    dict(id="southeast_asia", name="Southeast Asia", xy=(80, 53),
+         production=dict(crude_oil=oil(0.37 + 0.09, "eia_steo_3d",
+                                       "Malaysia 0.37 + Brunei 0.09"),
+                         lng=lng(3.7, "eia_lng_2024",
+                                 "Malaysia 3.7 Bcf/d in 2024"),
+                         grain=grain(13500, "usda_grain",
+                                     "Indonesia corn 13,500")),
+         consumption=dict(crude_oil=oil(5.5, "derived",
+                                        "share of STEO 'Other Asia' 14.95 "
+                                        "after India is removed"),
+                          lng=lng(1.0, "recollection"),
+                          grain=grain(12500 + 15900 + 14400 + 7100,
+                                      "usda_grain",
+                                      "Indonesia wheat 12,500 + Vietnam corn "
+                                      "15,900 + Indonesia corn 14,400 + "
+                                      "Philippines wheat 7,100"))),
+    dict(id="australia", name="Australia", xy=(86, 72),
+         production=dict(crude_oil=oil(0.3, "recollection"),
+                         lng=lng(9.8, "derived",
+                                 "eia_lng_2025 gives the top three exporters "
+                                 "as 63% of 56.3 Bcf/d = 35.5; less US 15.1 "
+                                 "and Qatar 10.6 leaves 9.8 for Australia"),
+                         grain=grain(28000, "usda_grain", "wheat 28,000")),
+         consumption=dict(crude_oil=oil(1.1, "recollection"),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(8000, "recollection"))),
+]
+
+# --------------------------------------------------------------------------
+# CHOKEPOINTS
+# --------------------------------------------------------------------------
+# Capacity is the hard part. EIA publishes OBSERVED TRANSIT VOLUMES, not
+# engineering capacity — a canal's true ceiling is set by lock cycles, draft
+# and traffic management, which the sources retrieved do not state. So each
+# capacity below is derived from the highest observed quarterly oil transit
+# in the 1Q25-4Q25 window plus a headroom factor, converted to Mt/yr and
+# grossed up for the non-oil cargo sharing the same water. That is an
+# ASSUMPTION, tagged `derived`, and it is the single most important number to
+# replace with a real engineering figure before anyone trusts a saturation
+# claim. It is called out at the top of DATA_NOTES.md for that reason.
+HEADROOM = 1.15
+
+CHOKEPOINTS = [
+    dict(id="hormuz", name="Strait of Hormuz", xy=(63, 43),
+         peak_oil_mbd=21.6, peak_src="eia_steo_chokepoints",
+         peak_note="4Q25, the highest quarter before the 2026 disruption",
+         non_oil_multiplier=1.25,
+         non_oil_note="~one-fifth of global LNG also transits, per eia_hormuz"),
+    dict(id="malacca", name="Strait of Malacca", xy=(78, 52),
+         peak_oil_mbd=24.9, peak_src="eia_steo_chokepoints",
+         peak_note="4Q25",
+         non_oil_multiplier=1.35,
+         non_oil_note="carries LNG (5.5 Bcf/d in 2Q26) and the bulk of "
+                      "Asia-bound grain"),
+    dict(id="suez", name="Suez Canal and SUMED", xy=(53, 41),
+         peak_oil_mbd=5.9, peak_src="eia_steo_chokepoints",
+         peak_note="4Q25",
+         non_oil_multiplier=1.6,
+         non_oil_note="Suez carries a high share of non-oil cargo relative "
+                      "to its oil volume"),
+    dict(id="bab_el_mandeb", name="Bab el-Mandeb", xy=(56, 50),
+         peak_oil_mbd=5.4, peak_src="eia_steo_chokepoints",
+         peak_note="4Q25",
+         non_oil_multiplier=1.5,
+         non_oil_note="the Red Sea approach to Suez, so it carries "
+                      "comparable mixed cargo"),
+    dict(id="panama", name="Panama Canal", xy=(25, 53),
+         peak_oil_mbd=2.8, peak_src="eia_steo_chokepoints",
+         peak_note="4Q25",
+         non_oil_multiplier=2.0,
+         non_oil_note="grain and containers dominate Panama's traffic; oil "
+                      "is a minority of transits"),
+    dict(id="bosphorus", name="Turkish Straits (Bosphorus)", xy=(53, 33),
+         peak_oil_mbd=3.8, peak_src="eia_steo_chokepoints",
+         peak_note="1Q25",
+         non_oil_multiplier=1.7,
+         non_oil_note="the Black Sea grain corridor shares this water with "
+                      "Russian and Caspian crude"),
+]
+
+# --------------------------------------------------------------------------
+# EDGES — shipping lanes and pipelines.
+# --------------------------------------------------------------------------
+# (from, to, distance_km, [chokepoints], commodities, note)
+# Distances are great-circle-ish sea route estimates read off a world map,
+# tagged `recollection`. Cost is derived from distance: a lane costs
+# COST_PER_1000KM per tonne per 1,000 km, so routing preference is driven by
+# real geography rather than invented numbers. Pipelines get an explicit
+# capacity from a source where one exists.
+COST_PER_1000KM = 1.0          # cost units per tonne per 1,000 km
+PIPELINE_COST_FACTOR = 0.6     # pipelines are cheaper per tonne-km than sea
+ALL = ("crude_oil", "lng", "grain")
+LIQUID = ("crude_oil", "lng")
+
+# EDGE CAPACITY: a sea lane has no meaningful ceiling of its own — the ocean
+# is not the constraint, the chokepoint is, and that is modelled separately.
+# So sea edges are uncapped (capacity None) and the squeeze lives entirely in
+# the chokepoints, which is the whole thesis of the project. A PIPELINE is
+# different: it is a steel tube with a stated throughput, and two of the ones
+# that matter most have capacities from a real source.
+PIPELINE_CAPACITY_MBD = {
+    ("saudi_arabia", "oman"): (5.0, "eia_hormuz",
+                               "Saudi East-West pipeline, 5 million b/d "
+                               "(temporarily expanded to 7.0 in 2019)"),
+    ("uae", "oman"): (1.8, "eia_hormuz",
+                      "UAE Fujairah pipeline, 1.8 million b/d"),
+    ("russia", "china"): (1.6, "recollection", "ESPO-scale overland capacity"),
+    ("caspian", "china"): (0.4, "recollection", "Kazakhstan-China pipeline"),
+    ("caspian", "turkey"): (1.2, "recollection", "BTC-scale capacity"),
+    ("canada", "united_states"): (4.0, "recollection",
+                                  "aggregate cross-border pipeline capacity"),
+    ("russia", "europe_nw"): (1.5, "recollection",
+                              "residual Druzhba/Baltic capacity"),
+}
+
+EDGES = [
+    # --- Persian Gulf outbound: everything squeezes through Hormuz -----
+    ("saudi_arabia", "india", 2600, ["hormuz"], ALL, None),
+    ("saudi_arabia", "china", 11000, ["hormuz", "malacca"], ALL, None),
+    ("saudi_arabia", "japan", 12500, ["hormuz", "malacca"], ALL, None),
+    ("saudi_arabia", "south_korea", 12000, ["hormuz", "malacca"], ALL, None),
+    ("saudi_arabia", "europe_med", 6400, ["hormuz", "bab_el_mandeb", "suez"], ALL, None),
+    ("saudi_arabia", "europe_nw", 11500, ["hormuz"], ALL,
+     "around the Cape of Good Hope — the long way, no canal"),
+    ("saudi_arabia", "united_states", 15000, ["hormuz"], ALL, None),
+    ("iraq", "india", 2900, ["hormuz"], ALL, None),
+    ("iraq", "china", 11300, ["hormuz", "malacca"], ALL, None),
+    ("iraq", "europe_med", 6100, ["hormuz", "bab_el_mandeb", "suez"], ALL, None),
+    ("iran", "china", 10800, ["hormuz", "malacca"], ALL, None),
+    ("iran", "india", 2400, ["hormuz"], ALL, None),
+    ("kuwait", "china", 11200, ["hormuz", "malacca"], ALL, None),
+    ("kuwait", "japan", 12700, ["hormuz", "malacca"], ALL, None),
+    ("uae", "china", 10500, ["hormuz", "malacca"], ALL, None),
+    ("uae", "japan", 12000, ["hormuz", "malacca"], ALL, None),
+    ("uae", "india", 2000, ["hormuz"], ALL, None),
+    ("qatar", "india", 2300, ["hormuz"], ALL, None),
+    ("qatar", "china", 10700, ["hormuz", "malacca"], ALL, None),
+    ("qatar", "japan", 12200, ["hormuz", "malacca"], ALL, None),
+    ("qatar", "south_korea", 11700, ["hormuz", "malacca"], ALL, None),
+    ("qatar", "europe_nw", 11300, ["hormuz"], ALL, "via the Cape"),
+    ("qatar", "europe_med", 6300, ["hormuz", "bab_el_mandeb", "suez"], ALL, None),
+    # Oman sits OUTSIDE Hormuz — that is the whole point of Duqm/Salalah.
+    ("oman", "india", 1900, [], ALL, "outside the strait by geography"),
+    ("oman", "china", 10200, ["malacca"], ALL, None),
+    ("oman", "europe_med", 5900, ["bab_el_mandeb", "suez"], ALL, None),
+    # --- The Hormuz bypass pipelines (capacities are SOURCED) ----------
+    ("saudi_arabia", "oman", 1200, [], LIQUID,
+     "PIPELINE: Saudi East-West to the Red Sea, then round to Oman-side "
+     "loading. Stands in for the 5.0 million b/d East-West line."),
+    ("uae", "oman", 400, [], LIQUID,
+     "PIPELINE: the Fujairah line, 1.8 million b/d, bypassing Hormuz"),
+    # --- Russia and the Caspian ---------------------------------------
+    ("russia", "china", 5800, [], ALL, "PIPELINE/rail overland, no chokepoint"),
+    ("russia", "india", 12000, ["suez", "bab_el_mandeb"], ALL, None),
+    ("russia", "europe_nw", 2000, [], ALL, "Baltic and pipeline"),
+    ("russia", "turkey", 1100, ["bosphorus"], ALL, None),
+    ("russia", "north_africa", 3000, ["bosphorus", "suez"], ALL, None),
+    ("russia", "japan", 2500, [], LIQUID, "Sakhalin, Pacific-facing"),
+    ("caspian", "china", 4500, [], ALL, "overland pipeline"),
+    ("caspian", "europe_med", 3500, ["bosphorus"], ALL, None),
+    ("caspian", "turkey", 1800, [], ALL, "BTC-style pipeline to the Med"),
+    ("ukraine", "north_africa", 2200, ["bosphorus"], ("grain",), None),
+    ("ukraine", "europe_med", 2000, ["bosphorus"], ("grain",), None),
+    ("ukraine", "southeast_asia", 11000, ["bosphorus", "suez", "bab_el_mandeb", "malacca"], ("grain",), None),
+    ("ukraine", "china", 12000, ["bosphorus", "suez", "bab_el_mandeb", "malacca"], ("grain",), None),
+    # --- The Atlantic basin -------------------------------------------
+    ("united_states", "europe_nw", 6500, [], ALL, None),
+    ("united_states", "europe_med", 7500, [], ALL, None),
+    ("united_states", "japan", 16000, ["panama"], ALL, None),
+    ("united_states", "china", 16500, ["panama"], ALL, None),
+    ("united_states", "south_korea", 16200, ["panama"], ALL, None),
+    ("united_states", "india", 14000, [], ALL, "via the Cape or Suez-free"),
+    ("united_states", "mexico", 2000, [], ALL, None),
+    ("united_states", "north_africa", 8000, [], ALL, None),
+    ("united_states", "southeast_asia", 17000, ["panama"], ALL, None),
+    ("canada", "united_states", 1500, [], ALL, "pipeline and rail"),
+    ("canada", "japan", 8000, [], ALL, "Pacific coast"),
+    ("canada", "china", 9000, [], ALL, None),
+    ("canada", "europe_nw", 5500, [], ALL, None),
+    ("brazil", "china", 19000, [], ALL, "around the Cape"),
+    ("brazil", "europe_nw", 9000, [], ALL, None),
+    ("brazil", "united_states", 7000, [], ALL, None),
+    ("brazil", "north_africa", 7500, [], ALL, None),
+    ("brazil", "southeast_asia", 17000, [], ALL, None),
+    ("argentina", "brazil", 2000, [], ALL, None),
+    ("argentina", "china", 19500, [], ALL, None),
+    ("argentina", "north_africa", 9500, [], ALL, None),
+    ("argentina", "southeast_asia", 17500, [], ALL, None),
+    ("venezuela", "united_states", 3000, [], ALL, None),
+    ("venezuela", "china", 17000, ["panama"], ALL, None),
+    ("venezuela", "europe_nw", 7500, [], ALL, None),
+    # --- Africa and Europe --------------------------------------------
+    ("west_africa", "europe_nw", 6000, [], ALL, None),
+    ("west_africa", "china", 15000, [], ALL, "around the Cape"),
+    ("west_africa", "india", 11000, [], ALL, None),
+    ("west_africa", "united_states", 8500, [], ALL, None),
+    ("north_africa", "europe_med", 1500, [], ALL, "short Mediterranean hop"),
+    ("north_africa", "europe_nw", 3000, [], ALL, None),
+    ("east_africa", "india", 4500, [], ALL, None),
+    ("east_africa", "north_africa", 3000, ["bab_el_mandeb", "suez"], ALL, None),
+    ("south_africa", "east_africa", 4000, [], ALL, None),
+    ("south_africa", "china", 12000, [], ALL, None),
+    ("norway", "europe_nw", 1200, [], ALL, None),
+    ("norway", "united_kingdom", 900, [], ALL, None),
+    ("united_kingdom", "europe_nw", 600, [], ALL, None),
+    ("europe_nw", "europe_med", 2500, [], ALL, None),
+    ("europe_nw", "turkey", 4000, [], ALL, None),
+    ("europe_med", "turkey", 1500, [], ALL, None),
+    ("europe_med", "north_africa", 1400, [], ALL, None),
+    # --- Asia-Pacific --------------------------------------------------
+    ("australia", "china", 8000, [], ALL, None),
+    ("australia", "japan", 7000, [], ALL, None),
+    ("australia", "south_korea", 7500, [], ALL, None),
+    ("australia", "india", 8500, ["malacca"], ALL, None),
+    ("australia", "southeast_asia", 5000, [], ALL, None),
+    ("southeast_asia", "china", 3500, [], ALL, None),
+    ("southeast_asia", "japan", 5000, [], ALL, None),
+    ("southeast_asia", "south_korea", 4500, [], ALL, None),
+    ("southeast_asia", "india", 3800, ["malacca"], ALL, None),
+    ("india", "china", 8000, ["malacca"], ALL, None),
+    ("china", "japan", 2000, [], ALL, None),
+    ("china", "south_korea", 1000, [], ALL, None),
+    ("japan", "south_korea", 1000, [], ALL, None),
+]
+
+
+def build():
+    commodities = [
+        {"id": "crude_oil", "name": "Crude oil", "unit": "Mt_per_year"},
+        {"id": "lng", "name": "Liquefied natural gas", "unit": "Mt_per_year"},
+        {"id": "grain", "name": "Grain (wheat + corn)", "unit": "Mt_per_year"},
+    ]
+
+    chokepoints = []
+    for cp in CHOKEPOINTS:
+        oil_mtyr = cp["peak_oil_mbd"] * MBD_TO_MTYR
+        cap = oil_mtyr * cp["non_oil_multiplier"] * HEADROOM
+        chokepoints.append({
+            "id": cp["id"],
+            "name": cp["name"],
+            "xy": list(cp["xy"]),
+            "capacity": q(cap, "derived",
+                          f"peak observed oil transit {cp['peak_oil_mbd']} "
+                          f"million b/d ({cp['peak_note']}, "
+                          f"{cp['peak_src']}) converted to Mt/yr, times "
+                          f"{cp['non_oil_multiplier']} for non-oil cargo "
+                          f"({cp['non_oil_note']}), times {HEADROOM} "
+                          f"headroom. NOT an engineering capacity."),
+            "observed_oil_transit": q(oil_mtyr, cp["peak_src"], cp["peak_note"]),
+        })
+
+    node_ids = {n["id"] for n in NODES}
+    cp_ids = {c["id"] for c in CHOKEPOINTS}
+
+    edges = []
+    for frm, to, km, cps, comms, note in EDGES:
+        assert frm in node_ids, f"edge from unknown node {frm}"
+        assert to in node_ids, f"edge to unknown node {to}"
+        for c in cps:
+            assert c in cp_ids, f"edge {frm}->{to} names unknown chokepoint {c}"
+        pipe = PIPELINE_CAPACITY_MBD.get((frm, to))
+        is_pipeline = pipe is not None
+        factor = PIPELINE_COST_FACTOR if is_pipeline else 1.0
+        cost = km / 1000.0 * COST_PER_1000KM * factor
+        edge = {
+            "id": f"{frm}__{to}",
+            "from": frm,
+            "to": to,
+            "distance_km": q(km, "recollection",
+                             "sea-route distance estimated from a world map, "
+                             "not measured from a routing service"),
+            "cost": q(cost, "derived",
+                      f"{km} km / 1000 * {COST_PER_1000KM}"
+                      + (f" * {PIPELINE_COST_FACTOR} (pipeline)"
+                         if is_pipeline else "")),
+            "chokepoints": list(cps),
+            "commodities": list(comms),
+            "mode": "pipeline" if is_pipeline else "sea",
+        }
+        if is_pipeline:
+            mbd, src, why = pipe
+            edge["capacity"] = oil(mbd, src, why)
+        else:
+            # Uncapped by design — see PIPELINE_CAPACITY_MBD above.
+            edge["capacity"] = None
+        if note:
+            edge["note"] = note
+        edges.append(edge)
+
+    # Put crude demand on the same measure as crude supply. See
+    # CRUDE_DEMAND_BASIS above for why this is a reconciliation and not a
+    # fudge. Applied here, in one place, so it is impossible to miss.
+    nodes_out = []
+    for n in NODES:
+        cons = dict(n["consumption"])
+        crude = dict(cons["crude_oil"])
+        crude["value"] = round(crude["value"] * CRUDE_DEMAND_BASIS, 4)
+        crude["src"] = "derived"
+        crude["note"] = (
+            (crude.get("note", "") + " | " if crude.get("note") else "")
+            + f"scaled by {CRUDE_DEMAND_BASIS:.4f} to put crude demand on the "
+              f"same measure as crude supply: world crude production "
+              f"{WORLD_CRUDE_PRODUCTION_MBD} (eia_steo_3d) / world liquids "
+              f"consumption {WORLD_LIQUIDS_CONSUMPTION_MBD} (eia_steo_3a)"
+        )
+        cons["crude_oil"] = crude
+        nodes_out.append({
+            "id": n["id"],
+            "name": n["name"],
+            "xy": list(n["xy"]),
+            "production": n["production"],
+            "consumption": cons,
+        })
+
+    world = {
+        "schema_version": 1,
+        "name": "Chokepoint world dataset",
+        "baseline_year": 2025,
+        "baseline_note":
+            "Calendar year 2025 — the last complete undisrupted year in the "
+            "sources. The 2026 Persian Gulf disruption visible in EIA STEO "
+            "(Aug 2026) is deliberately NOT in the baseline; it becomes a "
+            "validation scenario at M3.",
+        "unit": "Mt_per_year",
+        "built": "2026-08-24",
+        "sources": SOURCES,
+        "conversions": CONVERSIONS_NOTE,
+        "crude_demand_basis": {
+            "value": round(CRUDE_DEMAND_BASIS, 4),
+            "src": "derived",
+            "note": "crude demand scaling; see build_world.py for the full "
+                    "reasoning. Inputs are sourced world totals.",
+        },
+        "commodities": commodities,
+        "nodes": nodes_out,
+        "edges": edges,
+        "chokepoints": chokepoints,
+    }
+
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(world, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+    # A quick provenance census — the number that matters for honesty.
+    tiers = {}
+
+    def walk(obj):
+        if isinstance(obj, dict):
+            if "src" in obj and "value" in obj:
+                tiers[obj["src"]] = tiers.get(obj["src"], 0) + 1
+            for v in obj.values():
+                walk(v)
+        elif isinstance(obj, list):
+            for v in obj:
+                walk(v)
+
+    walk(world)
+    total = sum(tiers.values())
+    print(f"wrote {OUT}")
+    print(f"  {len(world['nodes'])} nodes, {len(edges)} edges, "
+          f"{len(chokepoints)} chokepoints")
+    print(f"  {total} quantities by provenance tier:")
+    for src, n in sorted(tiers.items(), key=lambda kv: -kv[1]):
+        kind = ("SOURCED" if src in SOURCES or src.split(":")[0] in SOURCES
+                else src.upper())
+        print(f"    {n:5d}  {src:35s} {kind}")
+    return world
+
+
+if __name__ == "__main__":
+    build()
