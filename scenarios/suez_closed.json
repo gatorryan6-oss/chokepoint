@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "Suez closed",
+  "description": "The Suez Canal and the SUMED pipeline stop completely. Everything between the Gulf/Asia and Europe must go round the Cape of Good Hope.",
+  "notes": "The reference shock. Closing the chokepoint sets its shared ceiling to zero, so every lane tagged `suez` carries nothing: Gulf and Red Sea crude bound for the Mediterranean, Russian and Ukrainian cargo out of the Black Sea, and East African traffic northbound. The dataset's Cape alternatives are the long Gulf->europe_nw lanes (11,300-11,500 km through Hormuz only), so the reroute should show up as those lanes opening and europe_med being supplied overland from europe_nw.",
+  "modifications": [
+    {"op": "close_chokepoint", "chokepoint": "suez"}
+  ]
+}

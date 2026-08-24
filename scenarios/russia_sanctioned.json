@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "name": "Russian exports to Europe sanctioned",
+  "description": "Russia's direct lanes into Europe close: the Baltic sea route, the Druzhba pipeline into the EU, and the Ukrainian transit line. Asian lanes stay open.",
+  "notes": "A stylized import ban, not a production shut-in - the barrels still exist, they just cannot take these routes. Expect them to go east instead, and to watch europe_nw pay for longer hauls. KNOWN LIMITATION: `close_edge` shuts a lane for every commodity it carries, so this also stops Russian LNG and grain on the same lanes. The op set has no way to ban one commodity on one lane; that is logged as a deferral in BUILDLOG.md. Also worth watching: the model may relay Russian crude through Turkey to the Mediterranean, which is roughly what the real trade did.",
+  "modifications": [
+    {"op": "close_edge", "edge": "russia__europe_nw"},
+    {"op": "close_edge", "edge": "russia__europe_nw__pipe"},
+    {"op": "close_edge", "edge": "russia__ukraine__pipe"}
+  ]
+}

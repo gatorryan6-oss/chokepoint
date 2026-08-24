@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "Hormuz closed",
+  "description": "The Strait of Hormuz stops completely. Gulf crude and LNG can only leave by the two bypass pipelines to the Red Sea and to Fujairah.",
+  "notes": "The worst case in the dataset. Saudi Arabia, Iraq, Iran, Kuwait, UAE and Qatar all sit behind this one strait. The only ways out are the Saudi East-West line (249 Mt/yr, sourced from eia_hormuz) and the UAE Fujairah line (90 Mt/yr, same source) - both crude-only, so Qatari LNG has no exit at all. Expect large shortages, not just higher prices.",
+  "modifications": [
+    {"op": "close_chokepoint", "chokepoint": "hormuz"}
+  ]
+}

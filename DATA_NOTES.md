@@ -118,6 +118,61 @@ is a genuine backtest against observed data, not a toy.
 
 ---
 
+## The 2026 backtest, run (M3)
+
+The promise above was kept. `scenarios/hormuz_2026.json` throttles Hormuz to
+**22.7%** of its baseline ceiling — the factor is 4.9 / 21.6, both figures
+from `eia_steo_chokepoints` as quoted in the section above — and changes
+nothing else. No production is cut by hand. Run it with:
+
+```bash
+python -m engine.shock scenarios/hormuz_2026.json
+```
+
+**What the model predicts, from the transit constraint alone:**
+
+| | model | observed | observed figures |
+|---|---:|---:|---|
+| Saudi crude sold | −12.5% | **−26.6%** | 9.17 → 6.73 M b/d, `eia_steo_3d` |
+| Iraqi crude sold | −21.1% | **−55.3%** | 3.40 → 1.52 M b/d, `eia_steo_3d` |
+| Kuwaiti crude sold | 0.0% | **−61.8%** | 2.07 → 0.79 M b/d, `eia_steo_3d` |
+| Iranian crude sold | −55.1% | — | not quoted in the retrieved tables |
+| LNG through Hormuz | −21.9% | **−93.2%** | 11.7 → 0.8 Bcf/d, `eia_steo_chokepoints` |
+
+**The mechanism is right.** Given only a narrowed strait, the model strands
+Gulf crude and Qatari LNG at the wellhead — 233 Mt/yr of production that
+could physically be made and can no longer be sold — reroutes what escapes,
+and puts 116 Mt/yr of demand into shortage. Nobody told it that Gulf
+producers were the ones to hurt; it worked that out from the graph.
+
+**The magnitudes are too small, and that is explainable rather than
+mysterious.** The scenario imposes a *transit* constraint and nothing else,
+while the real 2026 was a shooting conflict: the same sources report OPEC
+unplanned production outages of 10.57 million b/d, which is supply
+destruction the scenario deliberately does not impose. A pure chokepoint
+throttle cannot reproduce shut-in wells.
+
+**One disagreement is a genuine finding about the model, not about 2026.**
+The model keeps LNG moving (−22%) and cuts crude (−66%); reality did close
+to the opposite, with LNG through Hormuz collapsing 93%. The reason is
+structural: a chokepoint here is one shared ceiling, and the LP hands the
+surviving capacity to whatever cargo is worth most per tonne of strait. Real
+chokepoint capacity is not allocated that way — it is rationed by war-risk
+insurance, convoy priority and which masters are willing to sail, and the
+LNG carriers stopped first. **The model has no representation of that, so
+any per-commodity claim about who gets through a contested strait should be
+distrusted accordingly.** The aggregate and the crude figures are the
+defensible outputs.
+
+**One caveat on the method.** The 4.9 million b/d figure is an *observed
+outcome*, not a measured capacity, so using it as a ceiling partly assumes
+the answer: the model's Hormuz throughput lands on that ceiling by
+construction. What the backtest genuinely tests is the *distribution* — who
+gets cut, who reroutes, who pays — and there it is right in kind and light
+in degree.
+
+---
+
 ## Units: everything is million tonnes per year
 
 A chokepoint is one physical ceiling shared by oil, LNG and grain, so the
@@ -213,3 +268,17 @@ In priority order, if someone wants to harden this dataset:
 4. **Country-level LNG import volumes** for the big Asian buyers.
 5. **UAE, Canada and Brazil crude-only production**, to retire the
    total-liquids mismatch entirely.
+
+Two items promoted onto this list by the M3 backtest above, both about the
+model rather than the data — see `BUILDLOG.md` for their status:
+
+6. **How a contested chokepoint rations its remaining capacity.** The LP
+   allocates it to the highest-value cargo. The 2026 data says reality
+   allocated it by war-risk insurance and willingness to sail, which cut
+   LNG first. Per-commodity chokepoint claims are not trustworthy until
+   this is represented.
+7. **Distances that do not satisfy the triangle inequality**, item 2 above,
+   turn out to matter more than expected: they create exact cost ties, and
+   the solver breaks a tie arbitrarily, so a diff shows lanes "rerouting"
+   that were never affected by the shock. Measured distances would remove
+   most of it. Until then, read the freight change rather than the tonnage.

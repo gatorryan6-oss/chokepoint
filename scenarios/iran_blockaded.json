@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "Iran blockaded",
+  "description": "Every lane touching Iran closes. Its production and its demand stay exactly where they were, so it must now meet its own needs from its own output.",
+  "notes": "This is what `close_node` means: a total blockade, not a shut-in. Iran keeps producing and keeps consuming; it simply cannot trade. The interesting number is not Iran's - it is what happens to the buyers who were taking Iranian crude through Hormuz and Malacca, and whether the rest of the Gulf can cover it.",
+  "modifications": [
+    {"op": "close_node", "node": "iran"}
+  ]
+}

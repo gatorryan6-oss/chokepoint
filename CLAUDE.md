@@ -125,6 +125,16 @@ therefore carries `determinate`, and only determinate prices are ever shown.
 **Do not remove that flag**; printing an indeterminate dual as a price is
 exactly the plausible-but-wrong number this project keeps almost producing.
 
+**M3 found the flag is incomplete** (open bug in `BUILDLOG.md`). It asks
+only "does this node have demand?", not "is this dual unique?". Two more
+degenerate cases slip through: a node whose supply is *exactly* exhausted
+with zero shortage (the dual is the whole range between freight and the
+penalty), and a node cut off *completely*, where shortage sits at its upper
+bound and the dual is pinned only to a range above the penalty. Measured on
+the real dataset: 0 of 73 baseline prices are affected, 0 with Suez shut,
+and 1 with Hormuz shut (south_africa, reported 1,003.50 against a true
+1,000.00). Latent, not active — but do not widen the flag's promise.
+
 **Shortage is bounded above by demand.** Shortage means unmet demand, so
 more of it than there is demand is meaningless — and the bound also stops a
 node with no demand from laundering shortage into exportable supply.
@@ -133,6 +143,44 @@ node with no demand from laundering shortage into exportable supply.
 the first build let them carry everything: the solver promptly pushed 96 Mt
 of LNG up the Canadian crude pipeline to reach Europe more cheaply than
 sailing there.
+
+## What M3 added (and what it exposed)
+
+**Scenarios are files, and closing is zero capacity — not deletion.** A
+closed lane keeps its row with `capacity = 0.0`, so the map at M4 can draw
+Suez greyed out rather than have it vanish, and the diff can say "184 Mt to
+nothing" instead of losing the row. `world.py` still rightly rejects a zero
+capacity in the *dataset*; a scenario is where a closure belongs.
+
+**`apply()` must not re-run the loader's integrity checks.** Those ask "can
+every consumer be reached from a producer?", and a blockade is supposed to
+make the answer no. Re-validating would turn every interesting scenario into
+a crash.
+
+**Tonnage overstates a reroute.** Measured, not guessed: closing a lane that
+carries *nothing* changes total cost by 0.000000 and moves zero prices, yet
+still shuffles 73.7 Mt between routes — australia/canada LNG to china/japan
+is 16.0 either way, an exact tie, and HiGHS breaks it arbitrarily. So every
+flow change carries `cost_delta` and the Diff carries `freight_delta`: a tie
+swap moves tonnes at a freight change of zero. **Read the freight change,
+not the tonnage.** Root cause is the hand-estimated distances (DATA_NOTES
+fix #2/#7); a deterministic tie-break would need a solver change, which is
+M2's territory and needs a decision, not a quiet commit.
+
+**The "who got hurt" column does not sum to the change in the bill**, and
+never will: a price is what the LAST tonne costs, the bill is what ALL of
+them cost, and the gap is inframarginal rent. The report says so, because
+otherwise someone adds the column up and files a bug.
+
+**`cheapest_route()` needs the solution, not just the world.** Without it,
+every producer counts as a source — including the destination, which
+produces a little and already sells all of it — so it answered "the cheapest
+route to europe_med is europe_med, 0.00/t". True, useless, and it reads as a
+claim that Mediterranean crude is free. With the solution it starts only
+from producers below their ceiling, which is the question the dual asks.
+It is a check ON a dual and never a substitute FOR one; a *negative* gap
+against it is fine, because the solver can shuffle cargo already at sea
+along residual paths a simple walk cannot use.
 
 ## Data honesty
 

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "Chinese crude demand up 25%",
+  "description": "China's crude oil demand rises by a quarter. Everything else is unchanged.",
+  "notes": "The one shipped scenario that is NOT a restriction, and it is here to prove the distinction matters. Raising demand changes the problem rather than shrinking the feasible set, so the monotonicity invariant does not apply and the report says so rather than pretending to check it. Watch Malacca: China's extra barrels have to squeeze through something.",
+  "modifications": [
+    {"op": "scale_demand", "node": "china", "commodity": "crude_oil", "factor": 1.25}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "Hormuz 2026 (backtest)",
+  "description": "Hormuz throttled to 22.7% of its baseline ceiling, matching the observed collapse in transit during 2026: 21.6 million b/d in 4Q25 to 4.9 in 2Q26.",
+  "notes": "NOT a hypothetical - a backtest. DATA_NOTES.md records that the baseline year was set to 2025 precisely so that the 2026 Persian Gulf disruption could be used to check the model instead of being baked into it. The factor 0.227 = 4.9 / 21.6, both figures attributed to `eia_steo_chokepoints` and quoted in DATA_NOTES.md from the M1 retrieval on 2026-08-24. What the same sources say actually happened, to check the model's answer against: Saudi crude production fell 9.17 -> 6.73 million b/d (a 27% cut), Iraq 3.40 -> 1.52, Kuwait 2.07 -> 0.79; OPEC unplanned outages reached 10.57 million b/d; LNG through Hormuz collapsed 11.7 -> 0.8 Bcf/d; and Cape of Good Hope LNG traffic rose to 9.7 Bcf/d. The model is scored on whether it reroutes the same way, not on hitting those numbers exactly - it is a stylized static equilibrium, and the real 2026 also involved production shut-ins this scenario does not impose.",
+  "modifications": [
+    {"op": "scale_capacity", "chokepoint": "hormuz", "factor": 0.227}
+  ]
+}

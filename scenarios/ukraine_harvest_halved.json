@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "Ukrainian harvest halved",
+  "description": "Ukraine's grain production falls by half. Nothing about the network changes - only how much there is to ship.",
+  "notes": "The cleanest test that a supply shock and a transport shock are different things. No lane closes and no chokepoint tightens, so any price move here is pure scarcity. Ukraine's grain runs to North Africa through the Bosphorus in the baseline (48.0 Mt/yr, the single biggest grain lane), so watch who replaces it and how far that grain has to come.",
+  "modifications": [
+    {"op": "scale_production", "node": "ukraine", "commodity": "grain", "factor": 0.5}
+  ]
+}

@@ -19,9 +19,14 @@ Entry format:
 ## Current state
 
 - **Committed:** M0 (repo scaffolding), M1 (the world, headless), M2 (the
-  equilibrium solver, headless). Next up: **M3 — shocks and deltas**
-  (scenario JSON format, `apply`, the structured diff, and
-  `python -m engine.shock scenarios/suez_closed.json`).
+  equilibrium solver, headless), M3 (shocks and deltas, headless). Next up:
+  **M4 — the map** (Flask app on port 5087, server-generated schematic SVG,
+  flow arcs, chokepoint badges, click-through node panel; baseline view
+  only).
+- **The shock engine:** `engine/shock.py`. `load_scenario`, `plan`,
+  `apply`, `diff`, `cheapest_route`, and the CLI. Two solves in ~25 ms.
+  Seven scenarios in `scenarios/`, one worked example per operation.
+  `python -m engine.shock --list` names them.
 - **The solver:** `engine/solver.py`. One joint multi-commodity min-cost
   flow through scipy/HiGHS, solving in 14–38 ms. `engine/solve.py` is the
   report. Baseline total system cost **12,185.0**, no unmet demand, busiest
@@ -32,6 +37,10 @@ Entry format:
   `python tools/build_world.py`. Provenance is attached to every one of its
   400 quantities: **72 sourced, 193 derived, 135 unverified recollection**
   (`python -m engine sources` prints the census from the data itself).
+- **Read the freight change, not the tonnage,** in any reroute figure.
+  Measured at M3: closing a lane that carries NOTHING still shuffles 73.7 Mt
+  between exactly-tied routes at a freight change of 0.0. `Diff` carries
+  `freight_delta` for exactly this reason.
 - **The weakest number, flagged deliberately:** chokepoint capacities are
   `derived` from observed transit volumes, not engineering figures. Every
   saturation claim rests on them. Top of the fix list in `DATA_NOTES.md`.
@@ -75,6 +84,83 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-24 — M3: Shocks and deltas, headless
+
+- Shipped: `engine/shock.py` (scenario format, `plan`, `apply`, `diff`,
+  `cheapest_route`, the CLI), seven scenario files in `scenarios/`, and
+  `tests/test_shock.py` (58 cases). **Checkpoint met:** closing Suez empties
+  the canal AND Bab el-Mandeb (every BAM lane in the dataset also passes
+  Suez), strands the 184.3 Mt Iraq->europe_med crude lane, and reroutes the
+  Mediterranean onto Atlantic crude via North Africa (+144.0 Mt) and Caspian
+  crude via the Bosphorus (+32.9 Mt). europe_med crude goes 6.10 -> 11.12 a
+  tonne (+82%) and tops the who-got-hurt ranking at 980.4. Reopening the
+  canal for one tonne would save 7.20 — the dual on its now-zero capacity.
+  Two solves in ~25 ms. Tests: **106 passed, 2 skipped** (up from 48/2); the
+  `apply()`-purity invariant armed and passes, and only the M4 map skip
+  remains.
+
+- Deferred:
+  * **Per-commodity edge closure.** `close_edge` shuts a lane for every
+    commodity on it, so `russia_sanctioned.json` also stops Russian grain
+    and LNG on those lanes. Noted in that scenario's own `notes` field.
+  * **Deterministic tie-breaking in the solver.** See the open bug below;
+    this is M2's code, so it needs a decision rather than a quiet commit.
+  * **How a contested chokepoint rations capacity** (DATA_NOTES fix #6),
+    raised by the backtest.
+
+- Open bugs:
+  * **The `determinate` price flag is incomplete.** It asks "does this node
+    have demand?", not "is this dual unique?". Two degenerate cases slip
+    through: supply exactly exhausted with zero shortage (dual is the range
+    between freight and the penalty; HiGHS returned the bottom), and a node
+    cut off completely, where shortage sits at its UPPER bound and the dual
+    is pinned to a range above the penalty. Measured against the true
+    marginal cost by perturbing demand: **0 of 73 baseline prices affected,
+    0 with Suez shut, 1 with Hormuz shut** — south_africa crude reports
+    1,003.50 where the truth is 1,000.00 (0.35%). Latent, not active. Both
+    cases are pinned by tests that assert the RANGE, so fixing the flag
+    makes them pass rather than fail. The fix lives in `engine/solver.py`,
+    which is M2's, so it is logged rather than done.
+  * **Exact cost ties make diffs noisy.** Closing an unused lane moves 73.7
+    Mt of unrelated cargo at zero cost. Mitigated by reporting
+    `freight_delta`, not fixed.
+
+- Decisions:
+  * **Six ops, four from kickoff §2 plus two shorthands.** `close_edge`,
+    `scale_capacity`, `scale_production`, `scale_demand` are the kickoff's;
+    `close_chokepoint` (= scale to zero) and `close_node` (= close every
+    lane touching it, a blockade rather than a shut-in) are shorthand for
+    what a human actually wants to write. Human chose this over the bare
+    four. A test asserts every op has a worked example in `scenarios/`,
+    because the scenario files ARE the documentation for the format.
+  * **Closing sets capacity to 0, it does not delete.** The map at M4 needs
+    to draw a closed Suez, and the diff needs the row to say "184 Mt to
+    nothing" rather than lose it.
+  * **`apply()` deliberately does NOT re-run the loader's integrity
+    checks.** They ask whether every consumer is reachable, and a blockade
+    is supposed to make the answer no.
+  * **"Who got hurt" is ranked by extra cost** = demand x the rise in
+    marginal delivered cost (human's choice; shortage volume and price rise
+    are still shown as columns). It does NOT sum to the change in the total
+    bill — marginal vs total — and the report says so, because otherwise
+    someone adds it up and files a bug.
+  * **The Diff gained `production_changes`.** A producer is hurt by being
+    unable to SELL, which no price or shortage figure captures. It is also
+    the number the backtest is scored on.
+  * **`cheapest_route()` takes the solution.** Without it the destination
+    counts as its own source and it answered "the cheapest route to
+    europe_med is europe_med, 0.00/t" — true, useless, and it reads as a
+    claim that Mediterranean crude is free.
+  * **The strongest test in the project now perturbs demand and reads the
+    bill.** For every determinate price on the real world, adding one more
+    tonne of that demand really does raise total cost by that amount. That
+    is the "prices ARE the duals" claim checked without going near a dual.
+  * **The 2026 backtest was run and written up** in `DATA_NOTES.md`. Verdict:
+    mechanism right, magnitudes light, and one honest structural miss —
+    the model keeps LNG moving through a throttled Hormuz while reality cut
+    LNG first, because the LP rations scarce capacity by cargo value and
+    reality rationed it by war-risk insurance.
 
 ## 2026-08-24 — M2: The equilibrium solver, headless
 
