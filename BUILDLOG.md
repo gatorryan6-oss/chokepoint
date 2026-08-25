@@ -32,8 +32,20 @@ Entry format:
   the dataset's weakest numbers with sourced or measured ones, then re-run
   the 2026 Hormuz backtest that scores them — and M10 did, with the results
   two bullets down.
+- **PHASE 4 IS UNDERWAY (2026-08-25, confirmed by the human): tranched
+  demand — fix M14's bang-bang rationing overshoot.** The spec is
+  `chokepoint_phase4_kickoff_r2.md` (M16–M21) — **build from the r2**,
+  which survived an adversarial review pass (kickoff-spec-reviewer,
+  2026-08-25); the plain `chokepoint_phase4_kickoff.md` is the pre-review
+  draft, kept for the record. In one line: split demand into tranches
+  with sourced willingness-to-pay values so the LP can say "some paid,
+  most did not" — scored against BOTH contested-Hormuz 2026 and the 2022
+  Europe-outbids-Asia crisis, with tranche values anchored independently
+  of both events, never tuned. M16 (sourcing pass) is committed; next is
+  M17 (the mechanism in the engine).
 - **PHASE 3 IS COMPLETE (M11–M15 committed), stopped on 2026-08-25 for
-  the human's confirmation before Phase 4.** It was contested-strait
+  the human's confirmation before Phase 4 — and the human confirmed it
+  the same day by launching Phase 4.** It was contested-strait
   rationing (DATA_NOTES fix #6), chosen by the human on 2026-08-25. The
   spec is `chokepoint_phase3_kickoff.md` — M11 through M15,
   committed after an adversarial review pass (kickoff-spec-reviewer,
@@ -292,6 +304,80 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M16: Sourcing pass 4 — what a tonne is worth
+
+- Shipped: the M16 findings memo in `DATA_NOTES.md`, accounting for all
+  five hunt targets by name, with **14 new sources actually retrieved and
+  read** (two of them PDFs — the 49-page EIA elasticities working paper
+  and the 11-page FAO food-crisis panel paper — pulled by WebFetch and
+  extracted with pypdf, the M1/M6/M11 pattern). **(a) FOUND:** Japan's
+  LNG demand is structurally captive — 98% arrives as LNG, power +
+  industry take 82% of gas (2022), and the demonstrated substitute is
+  OIL-fired generation (2012: +105,000 b/d of crude and fuel oil burned
+  for power) — with a revealed price floor: **Japan paid $16.62/MMBtu
+  average through 2012 while raising volumes 11%**; Korea has documented
+  coal/nuclear switching room (gas burn −20% in early 2015 on price).
+  **(b) PARTLY FOUND:** the unit chain is fully sourced (48.7 Bcf/Mt ×
+  1,037 Btu/cf → **50.5 MMBtu/t LNG**; 5.689 MMBtu/bbl for oil parity),
+  giving derived previews — captive floor ~839/t, oil-parity backstop
+  ~620/t at $70 crude, glut floor ~90/t — but **no retrievable document
+  stated a gas-to-coal switching parity**; three fallbacks recorded for
+  M18. **(c) FOUND:** short-run crude-price elasticity of demand averages
+  **−0.07** (China −0.01; EIA working paper) — supports at most a thin
+  crude tranche. **(d) FOUND:** grain's cliff is already honest (2007/08:
+  prices doubled-tripled, food consumption barely moved); the only
+  evidence-backed split is FEED-vs-food, M18's call per node. **(e)
+  FOUND, five sourced numbers:** EU+UK LNG +73% (+6.3 Bcf/d) in 2022;
+  China −20%; India+Pakistan+Bangladesh −18%; Japan retook the #1 rank
+  and Korea held at +2% on a record bill — the captive/spot split exactly
+  where the mechanism needs it. No data changed; census untouched.
+  **Checkpoint met:** memo accounts for (a)–(e) by name; every new
+  sources-table entry was retrieved and read this session; suite
+  untouched at 210 passed, 1 skipped; `verify.py` PASS.
+
+- Deferred:
+  * **The gas-to-coal switching parity** — not found in any retrievable
+    independent document. M18 falls back to the pre-2021 spot band the
+    documents DO support (glut floor ~$2/MMBtu to oil-parity ceiling),
+    hunts coal-parity arithmetic again, or labels `recollection`.
+  * **IEA's *Gas Market Lessons from the 2022–2023 Energy Crisis*
+    refused automated fetch (403)** — would have been the single best
+    (e) document; recorded so the hunt is not repeated.
+  * **Japan's exact 2022 import change ("−3%") is NOT citable** — it
+    appeared only in a search snippet, never in a retrieved page. Japan's
+    2022 hold rests on `eia_tie_57000` (rank) and Korea's `mees_korea_2022`.
+
+- Open bugs: none.
+
+- Decisions:
+  * **October-2021 price records corroborate but must not anchor.** The
+    2021 run-up is the 2022 crisis's own onset (Russian flows already
+    falling), so hanging a tranche value on it would leak the scored
+    event into the anchors. Fukushima 2012 is the primary independent
+    anchor; the memo flags the entanglement rather than smoothing it.
+  * **The uniform `SHORTAGE_PENALTY` of 1,000/t turns out to be almost
+    exactly a captive buyer's oil-parity ceiling at 2012 crude prices** —
+    the cliff was accidentally calibrated to the one buyer who never
+    jumps, which is precisely why it rations everyone as if they were
+    Japan. Recorded as the cleanest one-sentence diagnosis of the
+    bang-bang overshoot yet.
+  * **The captive story is internally consistent and the memo shows it:**
+    Japan paid $16.62 when its own oil parity was ~$19.7 — it paid UP TO
+    the cost of burning oil instead, and burned some oil at the margin.
+    The captive core's value is oil parity, not infinity.
+  * **M20's double-count trap, caught two milestones early:** the 2025
+    baseline already contains post-2022 elevated European LNG demand, so
+    scaling by the observed +73% would apply the surge twice. The
+    scenario must argue from the absolute +6.3 Bcf/d (≈ +37% on the
+    model's European total); options go in the scenario's notes.
+  * **Pakistan and Bangladesh are not nodes**, so their 2022 dropout has
+    no exact counterpart; `india` maps directly and `southeast_asia` is
+    the nearest price-sensitive proxy. The scorecard tests direction and
+    rough shares, never node-exact tonnages — written into the memo.
+  * **SPR behaviour is out of scope, not a tranche** — stockpile response
+    needs storage, which the single-period model deliberately lacks
+    (kickoff §2). Recorded so nobody models a reserve as demand.
 
 ## 2026-08-25 — M15: The console — rent beside fear (PHASE 3 COMPLETE)
 

@@ -2305,3 +2305,221 @@ from the sweep than the backtest: it says the model's LNG stops sailing at
 $10/t, that 2Q26 charged $104/t, and therefore that **insurance alone is
 more than sufficient to explain a Gulf LNG collapse — the interesting
 question is no longer why LNG stopped, but why 6 Mt of it kept going.**
+
+---
+
+## M16 findings memo — Phase 4 sourcing pass (2026-08-25)
+
+The hunt: what a tonne is worth to the buyer who doesn't get it. Five
+targets from the Phase 4 kickoff (r2) — **(a)** the LNG captive core,
+**(b)** the price-sensitive backstop and its unit chain, **(c)** crude
+demand-side evidence, **(d)** grain, **(e)** the 2022 scorecard. All five
+came back with retrieved documents. **No data changed this milestone** —
+everything below is input to M18's curation, recorded here first.
+
+**The circularity rule, restated where the numbers live:** Phase 4 scores
+the mechanism against TWO events — contested Hormuz 2026 and the 2022
+European gas crisis. Therefore **(e) is scorecard, never anchor**: no
+tranche value may be derived from 2022 or 2026 observations, or the
+backtest becomes a mirror. The anchors below are Fukushima-era prices
+(2011–2014), structural shares, switching physics, and pre-crisis
+literature. One entanglement is flagged rather than smoothed: the
+October-2021 price records are the crisis's own onset (Russian flows were
+already falling), so they corroborate but must not anchor.
+
+### New sources (all retrieved and read 2026-08-25)
+
+| id | document | published | retrieved |
+|---|---|---|---|
+| `eia_tie_61945` | [EIA Today in Energy — Japan's energy policies aim to reduce use of fossil fuels in electricity generation](https://www.eia.gov/todayinenergy/detail.php?id=61945) | 2024-05-02 | 2026-08-25 |
+| `eia_tie_10391` | [EIA Today in Energy — Japan's fossil-fueled generation remains high because of continuing nuclear plant outages](https://www.eia.gov/todayinenergy/detail.php?id=10391) | 2013-03-15 | 2026-08-25 |
+| `eia_ngwu_0313` | [EIA Natural Gas Weekly Update — In the News: Japan](https://www.eia.gov/naturalgas/weekly/archivenew_ngwu/2013/03_07/index.cfm) | 2013-03-07 | 2026-08-25 |
+| `eia_tie_27652` | [EIA Today in Energy — As Japan and South Korea import less LNG, other Asian countries begin to import more](https://www.eia.gov/todayinenergy/detail.php?id=27652) | 2016-08-24 | 2026-08-25 |
+| `eia_tie_23132` | [EIA Today in Energy — Natural gas prices in Asia mainly linked to crude oil, but use of spot indexes increases](https://www.eia.gov/todayinenergy/detail.php?id=23132) | 2015-09-29 | 2026-08-25 |
+| `eia_faq_45` | [EIA FAQ — converting natural gas prices between $/cf and $/Btu](https://www.eia.gov/tools/faqs/faq.php?id=45&t=8) | 2025 figure | 2026-08-25 |
+| `eia_calculators` | [EIA Energy Explained — energy conversion calculators](https://www.eia.gov/energyexplained/units-and-calculators/energy-conversion-calculators.php) | 2026 estimates | 2026-08-25 |
+| `eia_wp_elasticities` | [EIA Working Paper — Review of Key International Demand Elasticities for Major Industrializing Economies, Huntington, Barrios & Arora](https://www.eia.gov/workingpapers/pdf/key_international_demand_elasticities.pdf) — 49-page PDF, text extracted with pypdf | Dec 2017 | 2026-08-25 |
+| `fao_bobenrieth_wright` | [FAO joint IGG panel paper — The Food Price Crisis of 2007/2008: Evidence and Implications, Bobenrieth & Wright](https://www.fao.org/fileadmin/templates/est/meetings/joint_igg_grains/Panel_Discussion_paper_2_English_only.pdf) — 11-page PDF, text extracted with pypdf | Nov 2009 | 2026-08-25 |
+| `eia_tie_57000` | [EIA Today in Energy — Global liquefied natural gas trade volumes set a new record in 2022](https://www.eia.gov/todayinenergy/detail.php?id=57000) | 2023-07-05 | 2026-08-25 |
+| `eia_tie_56680` | [EIA Today in Energy — China's natural gas consumption and LNG imports declined in 2022, amid zero-COVID policies](https://www.eia.gov/todayinenergy/detail.php?id=56680) | 2023-06-01 | 2026-08-25 |
+| `eia_tie_53379` | [EIA Today in Energy — Russia's natural gas pipeline exports to Europe decline to almost 40-year lows](https://www.eia.gov/todayinenergy/detail.php?id=53379) | 2022-08-09 | 2026-08-25 |
+| `mees_korea_2022` | [MEES news brief — South Korea: record LNG import bill as Australia overtakes Qatar](https://www.mees.com/2023/1/20/news-in-brief/south-korea-record-lng-import-bill-as-australia-overtakes-qatar/e9184300-98c5-11ed-b7b1-bddb9f82312e) — commercial trade press, labelled accordingly | 2023-01-20 | 2026-08-25 |
+| `eia_ngwu_1021` | [EIA Natural Gas Weekly Update — international prices](https://www.eia.gov/naturalgas/weekly/archivenew_ngwu/2021/10_21) | 2021-10-21 | 2026-08-25 |
+
+**Not obtained, recorded so the hunt is not repeated:** the IEA report
+*Gas Market Lessons from the 2022–2023 Energy Crisis* refuses automated
+fetch (403) — its "anatomy" chapter would have been the single best (e)
+document. Japan's exact 2022 LNG import change ("a 3% decrease") appeared
+only in a search-result snippet, never in a page this session actually
+retrieved, so it is NOT citable here; Japan's 2022 hold is evidenced
+instead by `eia_tie_57000` (Japan resumed top-importer rank in 2022) and
+Korea's +2% (`mees_korea_2022`). A precise gas-to-COAL switching parity in
+$/MMBtu was not found in any retrievable independent document — see (b)
+for the fallback options.
+
+### (a) The LNG captive core — FOUND, strongest for Japan
+
+* **Japan's LNG demand is structurally captive.** 98% of Japan's natural
+  gas arrives as LNG (no international pipelines); the electric power and
+  industrial sectors took **82% of all natural gas consumed in 2022**;
+  gas-fired plants made **34% of generation in 2022**, the largest share
+  of any fuel (`eia_tie_61945`).
+* **The demonstrated substitute is OIL-fired generation, and Japan used
+  it.** Post-Fukushima 2012: nuclear fell from a ~30% historical share to
+  2%, fossil generation hit 90%, LNG use set a record near 9 Bcf/d, and
+  power companies burned **an additional 105,000+ b/d of crude and heavy
+  fuel oil** for electricity (`eia_tie_10391`). So the captive core's
+  ceiling is not infinite — it is roughly OIL PARITY, the cost of doing
+  what Japan actually did.
+* **And the revealed price floor: Japan paid an average $16.62/MMBtu for
+  LNG through 2012 — while increasing volumes 11%.** The trajectory:
+  $10.92 (2010) → $14.78 (2011, +35%) → $16.62 (2012, +12%), with
+  power-sector LNG consumption up 27% FY10→FY11 (`eia_ngwu_0313`). A
+  full year of a hundred-plus-Mt buyer paying crisis prices and buying
+  MORE is the cleanest willingness-to-pay evidence this hunt found, and
+  it predates both scored events by a decade.
+* **South Korea has more switching room than Japan.** In early 2015,
+  Korean gas burn fell 20% while coal generation rose 8% and nuclear 3% —
+  "lower-priced competing fuels" displacing LNG in dispatch
+  (`eia_tie_27652`). Korea's captive core exists (city gas, industry) but
+  its power sector demonstrably switches toward coal and nuclear on
+  price. M18 should tranche Korea less captive-heavy than Japan.
+* **Contract structure corroborates a two-tier market**: most Asian LNG
+  moved on long-term oil-indexed contracts, with spot/short-term trade
+  ~30% of global LNG by 2014 and Asia-Pacific three-quarters of it
+  (`eia_tie_23132`) — a contracted base plus a price-exposed margin is
+  the physical counterpart of a captive tranche plus a switchable one.
+
+### (b) The backstop and the unit chain — PARTS FOUND, one gap
+
+**The unit chain, each constant sourced separately** (the M9 units trap,
+third appearance, handled by refusing to let one number stand in for
+another):
+
+* 1 Mt LNG = 48.7 Bcf (`doe_rglng_uprate`, in hand since M9).
+* 1 cf of delivered natural gas = **1,037 Btu** (`eia_faq_45`, 2025 US
+  average; `eia_calculators` says 1,036 for 2026 — a 0.1% spread,
+  recorded, immaterial at this project's precision).
+* 1 barrel of crude = **5,689,000 Btu** (`eia_calculators`, 2026
+  estimate).
+
+Derived (preview, NOT in the dataset): **1 tonne of LNG ≈ 48,700 cf ×
+1,037 Btu/cf ≈ 50.5 MMBtu.** So a $/MMBtu price × 50.5 is the model's
+$/t, at M12's one-unit-is-one-dollar reading.
+
+**What the anchors imply (derived preview — M18 argues the actual
+values):**
+
+| anchor | $/MMBtu | ≈ $/t LNG | reading |
+|---|---:|---:|---|
+| Japan 2012 average, paid while buying more | 16.62 | **~839** | captive core's revealed FLOOR (`eia_ngwu_0313`) |
+| oil parity at $70/bbl crude | 70 ÷ 5.689 ≈ 12.3 | **~621** | the switch Japan demonstrably makes (`eia_tie_10391`, `eia_calculators`) |
+| oil parity at $112/bbl (2012-era crude) | ~19.7 | ~995 | why Japan's 16.62 was rational — below parity of its day |
+| Oct 2021 Asian spot records | ~35 | ~1,767 | corroboration ONLY — crisis-onset entangled (`eia_ngwu_1021`) |
+| summer 2020 record lows | ~35 ÷ 20 ≈ 2 | ~88 | the switchable margin's floor in a glut (`eia_ngwu_1021`, ">20-fold") |
+
+Two observations worth keeping. First, **the current uniform
+`SHORTAGE_PENALTY` of 1,000/t is almost exactly a captive buyer's
+oil-parity ceiling at 2012 crude prices** — the cliff was accidentally
+calibrated to the one buyer who never jumps, which is precisely why it
+rations everyone as if they were Japan. Second, the captive story is
+internally consistent: Japan paid $16.62 when its own parity was ~$19.7,
+i.e. it paid UP TO the cost of burning oil instead, and burned some oil
+at the margin.
+
+**The gap: no retrievable independent document stated a gas-to-coal
+switching parity in $/MMBtu.** The switchable tranche's value therefore
+has three fallback options for M18, in preference order: (i) derive from
+the pre-2021 Asian spot RANGE the documents do support (glut floor ~$2,
+oil-parity ceiling ~$12–14 at 2025-baseline crude — a switchable buyer
+lives inside that band, and its top is the honest value), (ii) a further
+hunt for coal-parity arithmetic, (iii) `recollection`, labelled. Nothing
+in the dataset yet.
+
+### (c) Crude demand-side — FOUND, and it argues for a thin tranche or none
+
+`eia_wp_elasticities` (Huntington, Barrios & Arora, EIA working paper,
+Dec 2017), measured at the CRUDE price level (their Table 5): **average
+short-run price elasticity −0.07** (long-run −0.15), with China's
+long-run at **−0.01**, the Middle East ~−0.25, Non-OECD combined −0.26.
+Gasoline measured at the product level is bigger (SR −0.33, LR −0.61)
+but the paper itself explains the denominator effect: crude is a
+fraction of the pump price, so crude-level elasticities are the ones in
+this model's units. Reading for M18: a doubling of delivered crude cost
+removes ~7% of short-run demand on the world average — **the evidence
+supports at most a thin price-sensitive tranche on crude (single-digit
+percent of demand), and a cliff for the rest is honest.** Strategic
+reserves are a stockpile response this single-period model deliberately
+cannot represent (kickoff §2), so SPR behaviour is recorded as
+out-of-scope rather than as a tranche.
+
+### (d) Grain — FOUND, and the cliff survives; the only honest split is feed-vs-food
+
+`fao_bobenrieth_wright` (Bobenrieth & Wright, FAO panel paper, 2009) on
+2007/08, when rice rose 224%, wheat 108%, corn 89% peak-vs-2004 while
+world consumption barely moved: staple FOOD demand is where "a large
+increase in price is needed to achieve a relatively small reduction in
+their consumption"; rich and middle-class consumers "make little or no
+adjustment"; and **"most of the adjustment to negative shocks is made in
+the consumption of animal feed."** The paper ties the 2007/08 price
+magnification to "low consumption demand price elasticities for major
+grain" plus near-irreducible stocks. Reading for M18: **the kickoff's
+expectation holds — grain's cliff is already the honest model of food
+demand.** If any grain tranche is written, the evidence supports exactly
+one shape: a FEED tranche (price-elastic, absorbs the shock) above a
+FOOD cliff — not an income split. Whether the model's Gulf-importer
+grain demand is feed-heavy enough to justify it is M18's call, argued
+per node, and "no grain tranches" is a fine outcome.
+
+### (e) The 2022 scorecard — FOUND, the event in five sourced numbers
+
+The event: Russia's pipeline exports to the EU+UK — 16.0 Bcf/d (2019),
+12.4 (2020), 10.9 (2021) — fell ~40% year-on-year in the first seven
+months of 2022, reaching 1.2 Bcf/d by mid-July, the lowest in ~40 years
+(`eia_tie_53379`). Europe replaced the pipe with cargoes: **EU-27+UK LNG
+imports rose 73% (+6.3 Bcf/d) in 2022** (`eia_tie_57000`). The cargoes
+came out of Asia, sorted exactly by price exposure:
+
+| 2022 vs 2021 | change | source |
+|---|---|---|
+| EU-27 + UK LNG imports | **+73% (+6.3 Bcf/d)** | `eia_tie_57000` |
+| China LNG imports | **−20% (−2.0 Bcf/d, to 8.3)** — zero-COVID, coal prioritized, "relatively high LNG spot prices" | `eia_tie_56680` |
+| India + Pakistan + Bangladesh LNG | **−18% (−0.9 Bcf/d)** — spot-reliant buyers priced out | `eia_tie_57000` |
+| Japan | held — resumed rank as world's TOP LNG importer | `eia_tie_57000` |
+| South Korea | held — 46.39 Mt, **+2%**, at a record import bill | `mees_korea_2022` (trade press) |
+| price backdrop | Asia ~$35/MMBtu, Europe ~$40 records by Oct 2021, >20× the summer-2020 lows | `eia_ngwu_1021` |
+
+That is the allocation M20 must reproduce: **the captive cores (japan,
+south_korea) held at record cost; the spot-exposed buyers (China and
+South Asia) surrendered the cargoes.** In-model mapping, stated per the
+kickoff: India maps to the `india` node directly; Pakistan and
+Bangladesh are NOT nodes in this 31-node world, so their dropout has no
+exact counterpart and `southeast_asia` is the nearest price-sensitive
+proxy — the scorecard tests direction and rough shares, never node-exact
+tonnages.
+
+**One trap for M20, caught now rather than in the scenario file: the
+model's 2025 baseline already contains the post-2022 elevated European
+LNG demand** (the sourced 16.9 Bcf/d European total, M9.5). Scaling
+European demand by +73% ON TOP of 2025 would apply the surge twice. The
+honest 2022-shaped shock is argued from the ABSOLUTE surge — +6.3 Bcf/d
+≈ +37% on the model's own European total — or from removing-and-re-adding
+the pipe another defensible way; M20 lays the options out and picks one
+in the scenario's notes.
+
+### What this means for M17–M20, in one paragraph
+
+The tranche structure the evidence supports is asymmetric, as the kickoff
+predicted: **LNG gets the real structure** (a Japanese captive core
+anchored at oil parity with a revealed 2012 floor of ~$839/t; a Korean
+core with documented coal/nuclear switching room; a switchable remainder
+whose value tops out near oil parity ~$620/t at baseline crude and whose
+floor in a glut is ~$90/t — the one number still needing either a
+coal-parity hunt or an honest label); **crude gets at most a thin
+tranche** (short-run elasticity −0.07, China −0.01); **grain keeps its
+cliff** unless M18 can argue a feed tranche per node. The 2022 scorecard
+is five sourced numbers with the captive/spot split exactly where the
+mechanism needs it — and the M20 scenario must anchor its scale factor
+on the absolute +6.3 Bcf/d, because the 2025 baseline already ate the
+surge. Nothing above entered the dataset; M18 does that, value by value,
+with this memo as its bibliography.
