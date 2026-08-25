@@ -35,6 +35,31 @@ Entry format:
   Flask-free) is the (world, solution) -> drawing-geometry translator, and
   `shock_view_model()` is its before/after counterpart; both are in
   verify.py's SERVED_SOURCES. Launch: `run.bat` or `python app.py`.
+- **DEFERRED, by the human's decision (2026-08-24): the whole visual
+  design.** Reviewing the shipped M5 page, his verdict was that the UI is a
+  mess — "that generic AI look", cluttered panels, a non-distinct colour
+  scheme, and a right-hand panel too small to read. He explicitly chose NOT
+  to patch it now: it needs a serious design pass, possibly with outside
+  tools, rather than a bandaid. **Do not restyle piecemeal.** Nothing
+  depends on this — it is entirely cosmetic, every number is correct and
+  reachable, and Phase 1's checkpoints are met. The diagnosis, recorded so
+  it does not have to be re-derived:
+  * *Typography is the biggest tell.* Default system sans for every single
+    element, no hierarchy, and proportional figures — so before/after
+    columns of numbers do not line up. A tabular/monospace face for data
+    would fix both at once.
+  * *Uniform geometry.* The same ~6px radius and the same padding on every
+    button, chip, stat and panel, so nothing reads as more important than
+    anything else.
+  * *No contrast steps.* Navy chrome on navy background on navy panels;
+    the commodity colours are the only saturated things on screen.
+  * *Chrome crowds the content.* Four stacked rows (title, stats, filters,
+    two console rows) sit above the map, and the report is squeezed into a
+    360px sidebar that starts below all of it.
+  * **Constraint any redesign inherits:** the offline invariant forbids web
+    fonts and external assets (`tests/test_invariants.py` greps templates/
+    and static/ for URLs). Character has to come from locally-installed
+    stacks, layout and colour.
 - **The shock engine:** `engine/shock.py`. `load_scenario`, `plan`,
   `apply`, `diff`, `cheapest_route`, and the CLI. Two solves in ~25 ms.
   Seven scenarios in `scenarios/`, one worked example per operation.
