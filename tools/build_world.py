@@ -257,6 +257,98 @@ SOURCES = {
         "used_for": "Panamax grain cargo of 60,000-69,000 metric tons of "
                     "corn/sorghum per shipment (2.4-2.7 million bushels)",
     },
+    # ---- added by the M16/M18 Phase 4 sourcing pass (all retrieved and
+    # read 2026-08-25; the full findings memo is DATA_NOTES.md M16) -------
+    "eia_brent_annual": {
+        "title": "EIA — Europe Brent Spot Price FOB, annual series "
+                 "(dollars per barrel)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx"
+               "?n=PET&s=RBRTE&f=A",
+        "published": "series through 2025",
+        "retrieved": "2026-08-25",
+        "used_for": "Brent 2025 annual average $69.14/bbl — the oil-parity "
+                    "anchor for LNG tranche values",
+    },
+    "eia_faq_45": {
+        "title": "EIA FAQ — converting natural gas prices between $/cf "
+                 "and $/Btu (heat content of delivered natural gas)",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=45&t=8",
+        "published": "2025 figure",
+        "retrieved": "2026-08-25",
+        "used_for": "1,037 Btu per cubic foot, US 2025 delivered average — "
+                    "the Bcf-to-MMBtu step of the LNG unit chain",
+    },
+    "eia_calculators": {
+        "title": "EIA Energy Explained — energy conversion calculators",
+        "url": "https://www.eia.gov/energyexplained/units-and-calculators/"
+               "energy-conversion-calculators.php",
+        "published": "2026 estimates",
+        "retrieved": "2026-08-25",
+        "used_for": "1 barrel of crude oil = 5,689,000 Btu (2026 est.) — "
+                    "the oil side of the parity arithmetic",
+    },
+    "eia_tie_61945": {
+        "title": "EIA Today in Energy — Japan's energy policies aim to "
+                 "reduce use of fossil fuels in electricity generation",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=61945",
+        "published": "2024-05-02",
+        "retrieved": "2026-08-25",
+        "used_for": "Japan: 98% of gas arrives as LNG; power + industrial "
+                    "sectors took 82% of gas in 2022; gas 34% of generation",
+    },
+    "eia_tie_10391": {
+        "title": "EIA Today in Energy — Japan's fossil-fueled generation "
+                 "remains high because of continuing nuclear plant outages",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=10391",
+        "published": "2013-03-15",
+        "retrieved": "2026-08-25",
+        "used_for": "Japan's demonstrated switch is OIL-fired generation: "
+                    "+105,000 b/d of crude and fuel oil burned for power "
+                    "in 2012",
+    },
+    "eia_ngwu_0313": {
+        "title": "EIA Natural Gas Weekly Update — In the News: Japan "
+                 "(post-Fukushima LNG import prices)",
+        "url": "https://www.eia.gov/naturalgas/weekly/archivenew_ngwu/"
+               "2013/03_07/index.cfm",
+        "published": "2013-03-07",
+        "retrieved": "2026-08-25",
+        "used_for": "Japan average LNG import price $10.92 (2010) -> "
+                    "$14.78 (2011) -> $16.62/MMBtu (2012), volumes rising "
+                    "throughout — the captive core's revealed floor",
+    },
+    "eia_tie_27652": {
+        "title": "EIA Today in Energy — As Japan and South Korea import "
+                 "less LNG, other Asian countries begin to import more",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=27652",
+        "published": "2016-08-24",
+        "retrieved": "2026-08-25",
+        "used_for": "Korea's power sector swings to coal and nuclear on "
+                    "price: gas burn -20% in early 2015 while coal +8%, "
+                    "nuclear +3%",
+    },
+    "eia_tie_23132": {
+        "title": "EIA Today in Energy — Natural gas prices in Asia mainly "
+                 "linked to crude oil, but use of spot indexes increases",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=23132",
+        "published": "2015-09-29",
+        "retrieved": "2026-08-25",
+        "used_for": "Asian LNG contract structure: long-term oil-indexed "
+                    "base plus a spot-exposed margin (~30% of global LNG "
+                    "traded spot/short-term by 2014)",
+    },
+    "eia_tie_57000": {
+        "title": "EIA Today in Energy — Global liquefied natural gas trade "
+                 "volumes set a new record in 2022",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=57000",
+        "published": "2023-07-05",
+        "retrieved": "2026-08-25",
+        "used_for": "M20 SCORECARD ONLY (the circularity rule): EU-27+UK "
+                    "LNG +73% (+6.3 Bcf/d) in 2022; India/Pakistan/"
+                    "Bangladesh -18%; Japan resumed top-importer rank. "
+                    "Also the qualitative characterisation of South Asian "
+                    "buyers as spot-reliant.",
+    },
 }
 
 # THE MEASURE TRAP, recorded so nobody re-introduces it:
@@ -317,6 +409,83 @@ CONVERSIONS_NOTE = {
         "src": "doe_rglng_uprate",
     },
 }
+
+# --------------------------------------------------------------------------
+# DEMAND TRANCHES (M18) — what a tonne is worth to the buyer who doesn't
+# get it. The M14 diagnosis: a uniform shortage penalty rations bang-bang,
+# because nothing distinguishes one buyer's willingness to pay from
+# another's. These values give the LNG demand side its structure. THE
+# CIRCULARITY RULE (Phase 4 kickoff, r2): both backtests — contested Hormuz
+# 2026 and Europe-outbids-Asia 2022 — SCORE these numbers, so no value may
+# be derived from either event. The anchors are Fukushima-era prices
+# (2011-2012), oil-parity arithmetic on the 2025 Brent average, and
+# structural facts; the one number no hunt could source is labelled
+# recollection ON ITS FACE. Full argument per tranche: DATA_NOTES.md M18.
+# --------------------------------------------------------------------------
+# The unit chain, every constant sourced separately (the M9 units trap):
+#   1 t LNG = 48,700 cf (doe_rglng_uprate 48.7 Bcf/Mt)
+#           x 1,037 Btu/cf (eia_faq_45)   = 50.50 MMBtu/t
+#   1 bbl crude = 5.689 MMBtu (eia_calculators)
+MMBTU_PER_TONNE_LNG = BCF_PER_MT_LNG * 1.037          # 50.5019
+MMBTU_PER_BBL_CRUDE = 5.689
+BRENT_2025_USD_BBL = 69.14                            # eia_brent_annual
+
+# The CAPTIVE core's value: OIL PARITY — the cost of doing what Japan
+# demonstrably did in 2012 (burn crude and fuel oil for power,
+# eia_tie_10391). Sanity anchor a decade before either scored event: Japan
+# paid $16.62/MMBtu average through 2012 while RAISING volumes 11%
+# (eia_ngwu_0313) — about 84% of that year's oil parity, i.e. captive
+# buyers pay up to parity and then switch to oil at the margin.
+LNG_CORE_VALUE = round(BRENT_2025_USD_BBL / MMBTU_PER_BBL_CRUDE
+                       * MMBTU_PER_TONNE_LNG, 2)      # ~613.8 $/t
+
+# The SWITCHABLE slice's value: the price at which a buyer with a cheaper
+# alternative (coal-capable power, interruptible industry, spot-exposed
+# South Asia) stops buying. NO retrievable independent document stated a
+# gas-to-coal parity in $/MMBtu (hunted at M16 and again at M18), so this
+# is the memo's fallback (iii): ~$6/MMBtu, the middle of the pre-2021
+# Asian spot range whose sourced ENDS are the 2020 glut floor (~$2, from
+# eia_ngwu_1021's ">20-fold below the 2021 records") and the oil-parity
+# ceiling above. RECOLLECTION, labelled — the label is the finding.
+LNG_SWITCH_VALUE = round(6.0 * MMBTU_PER_TONNE_LNG, 2)   # ~303.0 $/t
+
+_PARITY_NOTE = (
+    f"oil parity: Brent 2025 ${BRENT_2025_USD_BBL}/bbl (eia_brent_annual) "
+    f"/ {MMBTU_PER_BBL_CRUDE} MMBtu/bbl (eia_calculators) x "
+    f"{MMBTU_PER_TONNE_LNG:.2f} MMBtu/t LNG (doe_rglng_uprate x "
+    "eia_faq_45). The cost of burning oil instead — the switch Japan "
+    "demonstrably made in 2012 (eia_tie_10391) while paying $16.62/MMBtu "
+    "~= 84% of parity for LNG (eia_ngwu_0313)."
+)
+_SWITCH_NOTE = (
+    f"~$6/MMBtu x {MMBTU_PER_TONNE_LNG:.2f} MMBtu/t. The stop-price of a "
+    "buyer with a cheaper alternative fuel. No gas-to-coal parity document "
+    "was retrievable (M16 memo, fallback iii) — $6 is the recalled middle "
+    "of the pre-2021 Asian spot range; its sourced neighbours are the "
+    "2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. FLAGGED "
+    "for a coal-parity hunt."
+)
+
+
+def tranche(label, share, share_src, share_note, value, value_src,
+            value_note):
+    return {"label": label,
+            "share": q(share, share_src, share_note),
+            "value": q(value, value_src, value_note)}
+
+
+def lng_core_switch(core_share, share_src, share_note):
+    """The two-tranche LNG structure every tranched buyer uses: a captive/
+    contracted core at oil parity above a switchable slice at the
+    alternative-fuel stop-price. Only the SPLIT differs per node, and it is
+    argued per node."""
+    return [
+        tranche("captive core", core_share, share_src, share_note,
+                LNG_CORE_VALUE, "derived", _PARITY_NOTE),
+        tranche("switchable", round(1.0 - core_share, 4), share_src,
+                "the residual of the captive core's share",
+                LNG_SWITCH_VALUE, "recollection", _SWITCH_NOTE),
+    ]
 
 
 # --------------------------------------------------------------------------
@@ -902,7 +1071,15 @@ NODES = [
                           lng=lng(1289 / 365.0, "eia_ies",
                                   _LNG_IMPORT_NOTE.format("1,289")),
                           grain=grain(111400 + 52000, "usda_grain",
-                                      "wheat 111,400 + corn 52,000"))),
+                                      "wheat 111,400 + corn 52,000")),
+         # M18: the most spot-exposed of the four tranched buyers — the
+         # smallest contracted core, the largest switchable slice.
+         tranches=dict(lng=lng_core_switch(
+             0.3, "recollection",
+             "South Asian buyers 'rely more on global LNG spot markets' "
+             "(eia_tie_57000, used qualitatively; its 2022 numbers are M20 "
+             "scorecard, never anchor). The 0.3 contracted core is "
+             "recalled, and says so."))),
     dict(id="china", name="China", xy=(78, 38),
          production=dict(crude_oil=oil(4.3, "derived",
                                        "STEO 3d does not break China out; "
@@ -917,7 +1094,16 @@ NODES = [
                                   "eia_lng_2025 reports a 1.5 Bcf/d fall "
                                   "(-15%) in 2025, implying ~8.5"),
                           grain=grain(148000 + 324000, "usda_grain",
-                                      "wheat 148,000 + corn 324,000"))),
+                                      "wheat 148,000 + corn 324,000")),
+         # M18: a contracted oil-indexed base with real alternatives at the
+         # margin — pipeline gas from Central Asia and Russia, and a coal
+         # fleet policy explicitly prioritises.
+         tranches=dict(lng=lng_core_switch(
+             0.6, "recollection",
+             "most Chinese LNG arrives on long-term oil-indexed contracts "
+             "(the structure eia_tie_23132 documents for Asia); the margin "
+             "is spot-exposed and backed by pipeline imports and coal. The "
+             "0.6 split is recalled, and says so."))),
     dict(id="japan", name="Japan", xy=(88, 36),
          production=dict(crude_oil=oil(0.0, "derived"),
                          lng=lng(0.0, "derived"),
@@ -927,7 +1113,16 @@ NODES = [
                                   _LNG_IMPORT_NOTE.format("3,107")),
                           grain=grain(5550 + 15500, "usda_grain",
                                       "wheat imports 5,550 + corn imports "
-                                      "15,500"))),
+                                      "15,500")),
+         # M18: the archetypal captive buyer — 98% of its gas arrives as
+         # LNG, no import pipelines, and the demonstrated switch is
+         # oil-fired generation. The largest core share of the four.
+         tranches=dict(lng=lng_core_switch(
+             0.8, "derived",
+             "the power and industrial sectors took 82% of Japan's gas in "
+             "2022 (eia_tie_61945), rounded to 0.8; city gas (residential/"
+             "commercial, the other ~18%) is if anything MORE captive, so "
+             "0.8 understates the core rather than inflating it"))),
     dict(id="south_korea", name="South Korea", xy=(85, 37),
          production=dict(crude_oil=oil(0.0, "derived"),
                          lng=lng(0.0, "derived"),
@@ -938,7 +1133,17 @@ NODES = [
                                   _LNG_IMPORT_NOTE.format("2,228")),
                           grain=grain(4700 + 11500, "usda_grain",
                                       "wheat imports 4,700 + corn imports "
-                                      "11,500"))),
+                                      "11,500")),
+         # M18: captive city gas and industry, but a power sector that
+         # demonstrably swings to coal and nuclear on price — so a smaller
+         # core than Japan's.
+         tranches=dict(lng=lng_core_switch(
+             0.6, "recollection",
+             "no sourced split of Korean gas use was found (M16); the core "
+             "is set BELOW Japan's 0.8 because Korea's power sector "
+             "demonstrably dispatches away from gas on price — gas burn "
+             "-20% in early 2015 while coal rose 8% and nuclear 3% "
+             "(eia_tie_27652). The 0.6 itself is recalled, and says so."))),
     dict(id="southeast_asia", name="Southeast Asia", xy=(80, 53),
          production=dict(crude_oil=oil(0.37 + 0.09, "eia_steo_3d",
                                        "Malaysia 0.37 + Brunei 0.09"),
@@ -1686,6 +1891,11 @@ def build():
             "production": n["production"],
             "consumption": cons,
         }
+        # M18: the demand-side value structure, where the evidence supports
+        # one. Nodes without a tranche block keep the uniform penalty — the
+        # asymmetry is deliberate (Phase 4 kickoff: evidence-led coverage).
+        if "tranches" in n:
+            rec["tranches"] = n["tranches"]
         # M7: the representative port every sea distance was measured from.
         # Stored rather than left in the build script, because a later phase
         # that wants real geography needs it and should not have to re-derive

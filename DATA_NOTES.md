@@ -2523,3 +2523,129 @@ mechanism needs it — and the M20 scenario must anchor its scale factor
 on the absolute +6.3 Bcf/d, because the 2025 baseline already ate the
 surge. Nothing above entered the dataset; M18 does that, value by value,
 with this memo as its bibliography.
+
+---
+
+## M18 — the demand side, curated (2026-08-25)
+
+The M16 evidence became data: **four LNG buyers gained a two-tranche value
+structure; everything else deliberately kept the uniform penalty.** The
+kickoff's evidence-led rule, applied: tranche where the sources support
+tranches, and let the asymmetry show.
+
+### What entered the dataset
+
+Every tranched buyer uses the same two-tier shape — a captive/contracted
+core at OIL PARITY above a switchable slice at the alternative-fuel
+stop-price — because those are the two values the M16 anchors support.
+Only the SPLIT differs per node, and each split is argued in its own
+provenance note in `world.json`:
+
+| node | core share | source of the split |
+|---|---:|---|
+| japan | 0.80 | `derived` — power + industry took 82% of gas in 2022 (`eia_tie_61945`); city gas is MORE captive, so 0.8 understates the core |
+| south_korea | 0.60 | `recollection` — set BELOW Japan because Korea's power sector demonstrably swings to coal/nuclear on price (`eia_tie_27652`) |
+| china | 0.60 | `recollection` — oil-indexed contract base (`eia_tie_23132`) with pipeline and coal at the margin |
+| india | 0.30 | `recollection` — the most spot-exposed of the four (`eia_tie_57000`, qualitative only) |
+
+The two values, shared across all four:
+
+* **captive core: 613.76/t** — `derived`, oil parity end to end: Brent
+  2025 $69.14/bbl (`eia_brent_annual`) ÷ 5.689 MMBtu/bbl
+  (`eia_calculators`) × 50.50 MMBtu/t LNG (`doe_rglng_uprate` ×
+  `eia_faq_45`). The parity story is internally consistent with the
+  Fukushima anchor: Japan paid ~84% of its own parity through 2012 while
+  raising volumes (`eia_ngwu_0313`) and burned oil at the margin
+  (`eia_tie_10391`).
+* **switchable: 303.01/t** — **`recollection`**, ~$6/MMBtu × 50.50. No
+  gas-to-coal parity document was retrievable (hunted at M16 and again at
+  M18); $6 is the recalled middle of the pre-2021 Asian spot range whose
+  sourced ENDS are the 2020 glut floor (~$2, `eia_ngwu_1021`) and oil
+  parity above. **The label is the finding**; flagged for a coal-parity
+  hunt.
+
+Crude and grain are deliberately untranched: short-run crude demand
+elasticity averages −0.07 (`eia_wp_elasticities`), so the crude cliff is
+approximately honest, and staple-food demand barely moved through 2007/08
+(`fao_bobenrieth_wright`) — the grain cliff IS the honest model. Census
+**509 → 525**: +6 derived (the parity values and Japan's split), +10
+recollection (the recalled splits and switch values, on their faces).
+
+### The baseline did not move — measured, not asserted
+
+Total cost **13,008.4968 → 13,008.4968 (+0.0000)**; prices unchanged; no
+shortage; nothing saturates. Shortage columns are idle in a fed world, and
+the revealed-preference floor (now a test:
+`test_every_tranche_value_clears_the_baseline_price`) guarantees the LP
+never prefers a tranche value to delivery — baseline LNG prices are
+single-digit against values of 303 and 614.
+
+Three flows "moved" by **±1.8e-08 Mt — eighteen grams a year** — on the
+tied Gulf-crude triangle (`saudi_arabia__china` / `saudi_arabia__india` /
+`uae__china`), with a combined freight delta of **−3.4e-08**. This is the
+layout tie-reshuffle CLAUDE.md's M17 note predicted: tranche columns shift
+the M3.5 tie-break's column indices, and an exact tie may re-break. Pure
+ties, zero freight — exactly the allowance the kickoff r2 wrote.
+
+### The shipped scenarios, re-scored (tranched vs untranched world)
+
+The untranched world under the M17 engine is bit-exact the old model, so
+this table is an exact measurement of what the M18 DATA changed. **Seven
+of ten scenarios are numerically identical** — including
+`hormuz_contested.json`, the fear-only contest, which is a finding in its
+own right: at severity 1.0 the premium plus freight (~115/t) is still
+BELOW the switchable stop-price (303/t), so fear alone prices out nobody
+and the bill stays 25,610.7 to the digit. Tranches bite where a CEILING
+binds:
+
+| scenario | bill | unmet Mt | what moved |
+|---|---|---|---|
+| `hormuz_2026.json` | 283,763.9 → **237,236.1** | 273.3 → 273.3 | LNG through Hormuz **14.9 → 0.0**; crude 213.6 → 228.5; china crude unmet 189.1 → 174.2 |
+| `hormuz_2026_contested.json` | 286,624.5 → **239,964.7** | 273.3 → 273.3 | through-Hormuz volumes unchanged (crude has the whole ceiling either way); the unmet COMPOSITION moved |
+| `hormuz_closed.json` | 525,589.5 → **478,929.6** | 517.3 → 517.3 | composition only |
+
+The bills fall because an unserved tonne now costs its tranche's value
+(303–614) instead of the uniform 1,000 — the model stopped pricing every
+disappointed buyer as if it were a captive Japanese power plant, which is
+what the M16 memo said the old penalty amounted to.
+
+**The composition is the phase's mechanism working.** In every
+shortage-bearing world the captive cores are FED and the switchable slices
+absorb the deficit: japan's unmet LNG is exactly its switchable 12.8 Mt
+with the 34.0 Mt core served; china's core is served with 21.1 of its
+switchable 25.5 unmet; untranched turkey (still valued at the full
+penalty) now outbids the tranched switchable slices and gets served in
+full. Unmet TOTALS are pinned by the ceiling (273.3 either way — the M14
+identity holds); what the tranches move is who, inside a nation, goes
+without. "Some paid, most did not" is now on the record per buyer.
+
+### Two flags raised here and left for M19 — not tuned away
+
+1. **LNG through a THROTTLED Hormuz is now 0.0 with no contest applied**
+   (was 14.9). Under a binding ceiling the LP allocates slots by marginal
+   value, and untranched crude demand — still worth the arbitrary 1,000/t
+   penalty — outbids the sourced LNG cores at 613.76/t. The throttle-only
+   LNG row moves from −82.6% to −100% against the observed −93.2%. Whether
+   that is the model being more honest (reality's ceiling went almost
+   entirely to oil) or a distortion from comparing a sourced value against
+   an unsourced penalty is EXACTLY the cross-commodity question the
+   kickoff's coverage decision flagged, and it belongs to M19's scoring,
+   with the numbers above as evidence.
+2. **The contested backtest's LNG row is unchanged at −100%** — the
+   overshoot M19 exists to score did not close by itself. The captive
+   cores are fed from OUTSIDE the strait (US/Australian/African cargoes
+   reroute to them); no Gulf LNG pays its way through Hormuz against
+   crude at the penalty. M19 scores this honestly and stops for
+   discussion, per the spec.
+
+### The checks
+
+`verify_prices` across the baseline and ALL TEN scenarios: **803 prices
+measured, zero disagreements, zero kinks, 54 s** — the tranched engine's
+first full production kink-watch, clean. The two M14 sweep live-agreement
+tests fired here by design and were **deliberately retired**
+(`snapshots/severity_sweep.json` is now a frozen historical document of
+the uniform-penalty engine under a schema-only check; the retirement note
+is in `tests/test_snapshot.py` and the BUILDLOG); M19 arms their
+equivalents on sweep v2. `snapshots/current.json` re-frozen at sign-off:
+total cost 13,008.4968, 79 flows, 93 prices, 525 quantities.

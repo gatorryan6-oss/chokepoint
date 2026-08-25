@@ -223,16 +223,21 @@ Entry format:
 - **Dataset:** `data/world.json` — 31 nodes, 109 edges, 6 chokepoints, three
   commodities, baseline year 2025, everything in Mt/yr. Regenerate with
   `python tools/build_world.py`. Provenance is attached to every one of its
-  509 quantities: **87 sourced, 224 derived, 156 computed:searoute@1.6.0,
-  42 unverified recollection** (`python -m engine sources` prints the census
-  from the data itself; M12's war-risk block added 5 sourced + 5 derived). Recollection fell 149 → 53 at M7, held at M8 (which
-  replaced derived numbers with better-argued derived ones), and fell to 47
-  at M9. The `eia_faq_709:total_liquids` tier is now **empty** and the loader
-  runs warning-free. Recollection fell again at M9.5, to 42. What is left:
-  23 node figures and 19 edge quantities — 8 pipeline distances and 5
-  overland lanes (both deliberate, see M7) plus **6 pipeline capacities**
-  that no hunt has reached, and which are now the most load-bearing recalled
-  numbers in the dataset.
+  525 quantities (M18 added 16 tranche quantities): **87 sourced, 230
+  derived, 156 computed:searoute@1.6.0, 52 unverified recollection** —
+  the +10 recollection are the tranche splits and the switchable value,
+  each labelled on its face; the switchable 303.01/t is now the weakest
+  number in the dataset after the six pipeline capacities.
+  *(Superseded figures for the record: 509 quantities / 42 recollection
+  from M12 through M17.)* `python -m engine sources` prints the census
+  from the data itself. The recollection trajectory: 149 → 53 at M7, held
+  at M8, 47 at M9, 42 at M9.5 (the `eia_faq_709:total_liquids` tier is
+  empty and the loader runs warning-free), then **up to 52 at M18 by
+  honest labelling**. What recollection holds: 23 node figures and 19
+  edge quantities — 8 pipeline distances and 5 overland lanes (both
+  deliberate, see M7) plus **6 pipeline capacities** that no hunt has
+  reached — and now the 6 tranche splits and the switchable stop-price
+  from M18.
   *(The count was corrected at M6 — this line still read 400/72/193/135, the
   M1 figures, after M2 added 13 lanes. `DATA_NOTES.md`'s stale counts and
   its three born-at-M1 caveats were brought up to date at M10.)*
@@ -304,6 +309,78 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M18: The demand side, curated
+
+- Shipped: **the M16 evidence became data — four LNG buyers gained a
+  two-tranche value structure; everything else deliberately kept the
+  cliff.** One shape for all four (a captive/contracted core at OIL PARITY
+  above a switchable slice at the alternative-fuel stop-price), one split
+  argued per node: japan 0.8 core (`derived` from the sourced 82%
+  power+industry share), south_korea 0.6, china 0.6, india 0.3 (all three
+  `recollection`, each saying why). The two values: **core 613.76/t**,
+  `derived` end to end (Brent 2025 $69.14/bbl retrieved from EIA's own
+  annual series ÷ 5.689 MMBtu/bbl × 50.50 MMBtu/t); **switchable
+  303.01/t, `recollection` on its face** — the coal-parity hunt failed
+  again, so the label is the finding. Crude and grain untranched, argued
+  from the M16 elasticity and FAO evidence. Census **509 → 525** (+6
+  derived, +10 recollection); 9 new source registry entries. The
+  revealed-preference floor test armed
+  (`test_every_tranche_value_clears_the_baseline_price`); the two M14
+  sweep live-agreement tests fired exactly as the spec predicted and were
+  **deliberately retired** — `snapshots/severity_sweep.json` is now a
+  frozen historical document of the uniform-penalty engine under a
+  schema-only check, and M19 re-arms the pattern on sweep v2.
+  **Checkpoint met:** baseline cost 13,008.4968 → 13,008.4968 (+0.0000),
+  prices unchanged, shortage-free, nothing saturates; the only flow
+  movement is ±1.8e-08 Mt (eighteen grams a year) on the tied Gulf-crude
+  triangle at freight −3.4e-08 — the predicted layout tie-reshuffle,
+  pure ties as the r2 kickoff allowed; re-scored scenario table in
+  `DATA_NOTES.md` M18; `verify_prices` on the baseline and ALL TEN
+  scenarios: **803 prices, zero disagreements, zero kinks** (54 s);
+  `snapshots/current.json` re-frozen (79 flows, 93 prices, 525
+  quantities); `verify.py --restart` PASS; **225 passed, 1 skipped**.
+
+- Deferred:
+  * **The switchable value (303.01/t) is the weakest number in the new
+    data** — `recollection`, hunted twice without a retrievable
+    coal-parity document. What would close it: any independent gas-to-coal
+    switching parity in $/MMBtu for Asian power.
+  * (M19: score the contested backtest on the tranched world — and the
+    M18 measurement already says the overshoot did NOT close by itself,
+    so M19 ends in a stop-for-discussion; the flags are written up in
+    `DATA_NOTES.md` M18.)
+
+- Open bugs: none.
+
+- Decisions and findings:
+  * **Seven of ten scenarios are numerically identical, including the
+    fear-only contest** — at severity 1.0 the premium plus freight
+    (~115/t) is still below the switchable stop-price (303/t), so fear
+    alone prices out nobody; tranches bite only where a CEILING binds.
+    The severity at which fear alone starts pricing out switchable
+    buyers is ~2 — M19's sweep will find it exactly.
+  * **The composition is the mechanism working**: in every
+    shortage-bearing world the captive cores are FED (japan's 34.0 Mt
+    core served; its unmet is exactly its 12.8 Mt switchable slice) and
+    untranched turkey outbids the tranched switchable slices. Unmet
+    totals stay pinned by the ceiling (273.3 — the M14 identity holds);
+    tranches move who, inside a nation, goes without.
+  * **The bills fell ~16%** on the throttled scenarios because an
+    unserved tonne now costs its tranche's value instead of 1,000 — the
+    model stopped pricing every disappointed buyer as a captive Japanese
+    power plant (the M16 diagnosis, now retired).
+  * **Two flags raised and NOT tuned away** (full write-up in DATA_NOTES
+    M18): LNG through a throttled Hormuz is now 0.0 with no contest —
+    untranched crude at the arbitrary 1,000 penalty outbids the sourced
+    LNG cores at 613.76 for ceiling slots — and the contested backtest's
+    LNG row is unchanged at −100%. Whether the throttle-only move
+    (−82.6% → −100% vs observed −93.2%) is honesty or a
+    sourced-value-vs-penalty distortion is M19's cross-commodity
+    question, brought to the human with these measurements.
+  * **M15's console needed nothing**: the panel reads `mapview.py`, which
+    reads the engine API, and every number it shows was already carried
+    through. The tranche breakdown reaches the browser at M21.
 
 ## 2026-08-25 — M17: The mechanism in the engine — shortage with a value structure
 

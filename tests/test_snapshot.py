@@ -286,7 +286,13 @@ def _sweep_or_skip():
 def test_the_sweep_records_exist_and_are_queryable():
     """STORE, DON'T JUST DRAW (standing rule). The tipping-point table in
     DATA_NOTES.md is drawn from these records; if the records were only a
-    table, no later phase could re-plot the curve without re-solving."""
+    table, no later phase could re-plot the curve without re-solving.
+
+    SINCE M18 this file is a FROZEN HISTORICAL DOCUMENT: the record of how
+    the uniform-penalty engine rationed (the bang-bang cliff M14 measured).
+    The tranched engine cannot reproduce it, which is the phase's result,
+    not staleness — so this schema check is all that still guards it. DO
+    NOT regenerate it; M19's sweep v2 is where live measurement lives."""
     data = _sweep_or_skip()
     assert data["chokepoint"] == "hormuz"
     assert data["records"], "the sweep file holds no records"
@@ -303,52 +309,18 @@ def test_the_sweep_records_exist_and_are_queryable():
         "throttled Hormuz — that flip IS the phase's tipping-point result.")
 
 
-def test_the_stored_sweep_still_agrees_with_a_live_solve():
-    """A stored data product that has drifted from the engine is worse than
-    none: it reads as measurement and is memory. This re-solves two rows —
-    severity 0 and the sourced 1.0 — and checks the file still matches.
-
-    If it fires, the sweep is stale, not wrong. Regenerate it:
-        python tools/severity_sweep.py
-    """
-    from tools import severity_sweep as sw
-
-    data = _sweep_or_skip()
-    world = snapshot.load(str(WORLD_FILE))
-    by_sev = {r["severity"]: r for r in data["records"]}
-    for severity in (0, 1.0):
-        assert severity in by_sev, f"the sweep has no severity {severity} row"
-        shocked, sol = sw._solve_at(world, severity)
-        for c in sorted(world.commodities):
-            live = sw._through(shocked, sol, sw.CHOKEPOINT, c)
-            stored = by_sev[severity]["through_chokepoint"][c]
-            assert abs(live - stored) < 1e-4, (
-                f"severity {severity}, {c}: the file says {stored:,.4f} "
-                f"Mt/yr through Hormuz, a live solve says {live:,.4f}. The "
-                "stored sweep is stale — regenerate it with "
-                "`python tools/severity_sweep.py`.")
-
-
-def test_the_sweep_at_severity_zero_is_the_throttle_only_backtest():
-    """The sweep's own consistency check, and the reason its severity-0 row
-    is worth having: it must reproduce `hormuz_2026.json` exactly. If it
-    does not, the sweep is measuring a different world from the backtest it
-    is supposed to be the neighbourhood of."""
-    from engine import shock, solver
-    from tools import severity_sweep as sw
-
-    data = _sweep_or_skip()
-    scn = ROOT / "scenarios" / "hormuz_2026.json"
-    if not scn.exists():
-        pytest.skip("scenarios/hormuz_2026.json is missing")
-    world = snapshot.load(str(WORLD_FILE))
-    shocked = shock.apply(world, shock.load_scenario(scn))
-    sol = solver.solve(shocked)
-    zero = next(r for r in data["records"] if r["severity"] == 0)
-    for c in sorted(world.commodities):
-        live = sw._through(shocked, sol, sw.CHOKEPOINT, c)
-        assert abs(live - zero["through_chokepoint"][c]) < 1e-4, (
-            f"{c}: the sweep's severity-0 row disagrees with "
-            "scenarios/hormuz_2026.json. Either the scenario's throttle "
-            f"factor moved away from severity_sweep.THROTTLE_FACTOR "
-            f"({sw.THROTTLE_FACTOR}), or the sweep is stale.")
+# ------------------------------------------------------------------- #
+# RETIRED AT M18, DELIBERATELY — two live-agreement tests used to stand
+# here: `test_the_stored_sweep_still_agrees_with_a_live_solve` and
+# `test_the_sweep_at_severity_zero_is_the_throttle_only_backtest`. Both
+# re-solved against the CURRENT world and compared to the stored file, and
+# both fired the moment M18's tranche data landed — BY DESIGN: the tranched
+# engine allocates a throttled Hormuz differently from the uniform-penalty
+# engine that produced the file. Their error message said "regenerate the
+# sweep", and doing that would have destroyed the phase's before-record
+# while M19 still needed it. So v1 is a frozen historical document under
+# the schema-only check above, and M19 arms the live-agreement pattern on
+# sweep v2 (the tranched engine's own sweep) instead. The retirement is
+# logged in BUILDLOG.md M18. (Phase 4 kickoff r2, the suite-collision
+# clause.)
+# ------------------------------------------------------------------- #

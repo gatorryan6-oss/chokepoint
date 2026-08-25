@@ -145,6 +145,69 @@
       "published": "2017-12-13",
       "retrieved": "2026-08-25",
       "used_for": "Panamax grain cargo of 60,000-69,000 metric tons of corn/sorghum per shipment (2.4-2.7 million bushels)"
+    },
+    "eia_brent_annual": {
+      "title": "EIA — Europe Brent Spot Price FOB, annual series (dollars per barrel)",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=A",
+      "published": "series through 2025",
+      "retrieved": "2026-08-25",
+      "used_for": "Brent 2025 annual average $69.14/bbl — the oil-parity anchor for LNG tranche values"
+    },
+    "eia_faq_45": {
+      "title": "EIA FAQ — converting natural gas prices between $/cf and $/Btu (heat content of delivered natural gas)",
+      "url": "https://www.eia.gov/tools/faqs/faq.php?id=45&t=8",
+      "published": "2025 figure",
+      "retrieved": "2026-08-25",
+      "used_for": "1,037 Btu per cubic foot, US 2025 delivered average — the Bcf-to-MMBtu step of the LNG unit chain"
+    },
+    "eia_calculators": {
+      "title": "EIA Energy Explained — energy conversion calculators",
+      "url": "https://www.eia.gov/energyexplained/units-and-calculators/energy-conversion-calculators.php",
+      "published": "2026 estimates",
+      "retrieved": "2026-08-25",
+      "used_for": "1 barrel of crude oil = 5,689,000 Btu (2026 est.) — the oil side of the parity arithmetic"
+    },
+    "eia_tie_61945": {
+      "title": "EIA Today in Energy — Japan's energy policies aim to reduce use of fossil fuels in electricity generation",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=61945",
+      "published": "2024-05-02",
+      "retrieved": "2026-08-25",
+      "used_for": "Japan: 98% of gas arrives as LNG; power + industrial sectors took 82% of gas in 2022; gas 34% of generation"
+    },
+    "eia_tie_10391": {
+      "title": "EIA Today in Energy — Japan's fossil-fueled generation remains high because of continuing nuclear plant outages",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=10391",
+      "published": "2013-03-15",
+      "retrieved": "2026-08-25",
+      "used_for": "Japan's demonstrated switch is OIL-fired generation: +105,000 b/d of crude and fuel oil burned for power in 2012"
+    },
+    "eia_ngwu_0313": {
+      "title": "EIA Natural Gas Weekly Update — In the News: Japan (post-Fukushima LNG import prices)",
+      "url": "https://www.eia.gov/naturalgas/weekly/archivenew_ngwu/2013/03_07/index.cfm",
+      "published": "2013-03-07",
+      "retrieved": "2026-08-25",
+      "used_for": "Japan average LNG import price $10.92 (2010) -> $14.78 (2011) -> $16.62/MMBtu (2012), volumes rising throughout — the captive core's revealed floor"
+    },
+    "eia_tie_27652": {
+      "title": "EIA Today in Energy — As Japan and South Korea import less LNG, other Asian countries begin to import more",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=27652",
+      "published": "2016-08-24",
+      "retrieved": "2026-08-25",
+      "used_for": "Korea's power sector swings to coal and nuclear on price: gas burn -20% in early 2015 while coal +8%, nuclear +3%"
+    },
+    "eia_tie_23132": {
+      "title": "EIA Today in Energy — Natural gas prices in Asia mainly linked to crude oil, but use of spot indexes increases",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=23132",
+      "published": "2015-09-29",
+      "retrieved": "2026-08-25",
+      "used_for": "Asian LNG contract structure: long-term oil-indexed base plus a spot-exposed margin (~30% of global LNG traded spot/short-term by 2014)"
+    },
+    "eia_tie_57000": {
+      "title": "EIA Today in Energy — Global liquefied natural gas trade volumes set a new record in 2022",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=57000",
+      "published": "2023-07-05",
+      "retrieved": "2026-08-25",
+      "used_for": "M20 SCORECARD ONLY (the circularity rule): EU-27+UK LNG +73% (+6.3 Bcf/d) in 2022; India/Pakistan/Bangladesh -18%; Japan resumed top-importer rank. Also the qualitative characterisation of South Asian buyers as spot-reliant."
     }
   },
   "conversions": {
@@ -2218,6 +2281,36 @@
           }
         }
       },
+      "tranches": {
+        "lng": [
+          {
+            "label": "captive core",
+            "share": {
+              "value": 0.3,
+              "src": "recollection",
+              "note": "South Asian buyers 'rely more on global LNG spot markets' (eia_tie_57000, used qualitatively; its 2022 numbers are M20 scorecard, never anchor). The 0.3 contracted core is recalled, and says so."
+            },
+            "value": {
+              "value": 613.76,
+              "src": "derived",
+              "note": "oil parity: Brent 2025 $69.14/bbl (eia_brent_annual) / 5.689 MMBtu/bbl (eia_calculators) x 50.50 MMBtu/t LNG (doe_rglng_uprate x eia_faq_45). The cost of burning oil instead — the switch Japan demonstrably made in 2012 (eia_tie_10391) while paying $16.62/MMBtu ~= 84% of parity for LNG (eia_ngwu_0313)."
+            }
+          },
+          {
+            "label": "switchable",
+            "share": {
+              "value": 0.7,
+              "src": "recollection",
+              "note": "the residual of the captive core's share"
+            },
+            "value": {
+              "value": 303.01,
+              "src": "recollection",
+              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. FLAGGED for a coal-parity hunt."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "INSIK",
         "name": "Sikka",
@@ -2297,6 +2390,36 @@
           }
         }
       },
+      "tranches": {
+        "lng": [
+          {
+            "label": "captive core",
+            "share": {
+              "value": 0.6,
+              "src": "recollection",
+              "note": "most Chinese LNG arrives on long-term oil-indexed contracts (the structure eia_tie_23132 documents for Asia); the margin is spot-exposed and backed by pipeline imports and coal. The 0.6 split is recalled, and says so."
+            },
+            "value": {
+              "value": 613.76,
+              "src": "derived",
+              "note": "oil parity: Brent 2025 $69.14/bbl (eia_brent_annual) / 5.689 MMBtu/bbl (eia_calculators) x 50.50 MMBtu/t LNG (doe_rglng_uprate x eia_faq_45). The cost of burning oil instead — the switch Japan demonstrably made in 2012 (eia_tie_10391) while paying $16.62/MMBtu ~= 84% of parity for LNG (eia_ngwu_0313)."
+            }
+          },
+          {
+            "label": "switchable",
+            "share": {
+              "value": 0.4,
+              "src": "recollection",
+              "note": "the residual of the captive core's share"
+            },
+            "value": {
+              "value": 303.01,
+              "src": "recollection",
+              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. FLAGGED for a coal-parity hunt."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "CNNGB",
         "name": "Ningbo",
@@ -2374,6 +2497,36 @@
           }
         }
       },
+      "tranches": {
+        "lng": [
+          {
+            "label": "captive core",
+            "share": {
+              "value": 0.8,
+              "src": "derived",
+              "note": "the power and industrial sectors took 82% of Japan's gas in 2022 (eia_tie_61945), rounded to 0.8; city gas (residential/commercial, the other ~18%) is if anything MORE captive, so 0.8 understates the core rather than inflating it"
+            },
+            "value": {
+              "value": 613.76,
+              "src": "derived",
+              "note": "oil parity: Brent 2025 $69.14/bbl (eia_brent_annual) / 5.689 MMBtu/bbl (eia_calculators) x 50.50 MMBtu/t LNG (doe_rglng_uprate x eia_faq_45). The cost of burning oil instead — the switch Japan demonstrably made in 2012 (eia_tie_10391) while paying $16.62/MMBtu ~= 84% of parity for LNG (eia_ngwu_0313)."
+            }
+          },
+          {
+            "label": "switchable",
+            "share": {
+              "value": 0.2,
+              "src": "derived",
+              "note": "the residual of the captive core's share"
+            },
+            "value": {
+              "value": 303.01,
+              "src": "recollection",
+              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. FLAGGED for a coal-parity hunt."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "JPYOK",
         "name": "Yokohama",
@@ -2450,6 +2603,36 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "tranches": {
+        "lng": [
+          {
+            "label": "captive core",
+            "share": {
+              "value": 0.6,
+              "src": "recollection",
+              "note": "no sourced split of Korean gas use was found (M16); the core is set BELOW Japan's 0.8 because Korea's power sector demonstrably dispatches away from gas on price — gas burn -20% in early 2015 while coal rose 8% and nuclear 3% (eia_tie_27652). The 0.6 itself is recalled, and says so."
+            },
+            "value": {
+              "value": 613.76,
+              "src": "derived",
+              "note": "oil parity: Brent 2025 $69.14/bbl (eia_brent_annual) / 5.689 MMBtu/bbl (eia_calculators) x 50.50 MMBtu/t LNG (doe_rglng_uprate x eia_faq_45). The cost of burning oil instead — the switch Japan demonstrably made in 2012 (eia_tie_10391) while paying $16.62/MMBtu ~= 84% of parity for LNG (eia_ngwu_0313)."
+            }
+          },
+          {
+            "label": "switchable",
+            "share": {
+              "value": 0.4,
+              "src": "recollection",
+              "note": "the residual of the captive core's share"
+            },
+            "value": {
+              "value": 303.01,
+              "src": "recollection",
+              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. FLAGGED for a coal-parity hunt."
+            }
+          }
+        ]
       },
       "port": {
         "locode": "KRUSN",

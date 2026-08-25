@@ -1066,3 +1066,29 @@ def test_aggregate_shortage_is_the_sum_of_its_tranches():
             assert key in agg, (
                 f"tranche detail reports unmet demand at {key} that the "
                 "aggregate list omits")
+
+
+def test_every_tranche_value_clears_the_baseline_price():
+    """THE REVEALED-PREFERENCE FLOOR (armed at M18). The demand figures are
+    observed consumption — those buyers pay today's delivered price — so a
+    tranche valuing its slice BELOW the baseline price would be the dataset
+    contradicting itself, and the LP would manufacture voluntary shortage
+    in the UNDISTURBED world. If this fires, the tranche data is wrong:
+    reconcile it, never nudge a value until the test goes quiet (the M9.5
+    rule). `test_no_shortage_in_the_baseline` guards the symptom; this
+    names the cause."""
+    world, sol = _solved_or_skip()
+    tranched = [(n, c, t) for n in world.nodes
+                for c, ts in (n.tranches or {}).items() for t in ts]
+    if not tranched:
+        pytest.skip("no tranches in the dataset yet (they arrive at M18) — "
+                    "this invariant arms itself when they do")
+    for n, c, t in tranched:
+        price = sol.price_at(n.id, c)
+        assert t["value"] > price + TOL, (
+            f"{n.id}/{c} tranche {t['label']!r} values its slice at "
+            f"{t['value']:,.2f}/t, but the baseline delivered price there "
+            f"is {price:,.2f}/t. A buyer who demonstrably pays the price "
+            "cannot value the tonne below it — the value or the demand "
+            "figure is wrong."
+        )
