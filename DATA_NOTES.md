@@ -2870,3 +2870,65 @@ pinned (the kickoff r2's escape hatch, exercised in the open):
 3. `test_the_shipped_contested_backtest_loads_from_the_picker` — the
    panel now rightly shows grain lanes crossing contested Hormuz; the
    claim that survives is that NO LNG crosses.
+
+---
+
+## M20 — the 2022 backtest: Europe outbids Asia (2026-08-25)
+
+The phase's SECOND scored event, and the pure one: no chokepoint, no
+premium — a desperate buyer enters the market and the question is who
+surrenders the cargoes. `scenarios/europe_2022_gas.json`: European LNG
+demand +47.2 Mt/yr (the observed absolute EU+UK surge of +6.3 Bcf/d,
+`eia_tie_57000`, at the sourced 48.7 Bcf/Mt), factor 1.3728 on each of
+the three European nodes. **The factor is argued from the ABSOLUTE surge
+because the 2025 baseline already contains the post-2022 elevated
+European demand** — the double-count trap the M16 memo flagged, dodged in
+the scenario's own notes, where the +73%-relative alternative is recorded
+and rejected.
+
+### What the model did
+
+Bill 13,008.5 → 21,849.3 (+68.0%). **Unmet: 28.92 Mt/yr — exactly the
+surge minus the world's 18.3 Mt of idle LNG capacity.** Europe is served
+in full (Suez and Bab el-Mandeb utilisation rise as Qatari cargoes swing
+west; the US Atlantic supply feeds europe_nw +33.1). Every captive core
+is fed. The entire shed lands on switchable tranches: japan/switchable
+12.8 of 12.8, south_korea/switchable 16.2 of 18.3.
+
+### Scored against 2022, honestly split
+
+| claim | observed 2022 | model | verdict |
+|---|---|---|---|
+| Europe gets the cargoes | EU+UK +73% | served in full | **emerges** |
+| the captive cores hold | Japan top rank again; Korea +2% at a record bill | every core fed, everywhere | **emerges** |
+| the shed is price-sensitive demand | spot-exposed buyers surrendered | 100% of unmet is switchable-tranche | **emerges** |
+| WHO sheds | China −20%, India+Pakistan+Bangladesh −18% | japan + south_korea switchable slices | **misses** |
+
+**The geography miss, diagnosed to one number.** All four switchable
+slices share the same global stop-price (303.01/t, `recollection` — the
+dataset's flagged weakest number), so freight decides who sheds, and the
+buyers farthest from the swing supply (japan, south_korea) lose. The M20
+sensitivity records prove the diagnosis: **perturb india's switchable
+value −20% and the shed moves onto india; china's −20% moves it onto
+china** — a 20% asymmetry, inside that number's own honest uncertainty,
+reproduces the observed geography. Unlike the Hormuz overshoot
+(structural), this residual is pure data resolution: what would close it
+is per-buyer switchable stop-prices, i.e. the coal-parity hunt the memo
+has now flagged twice. Recorded, not tuned — nudging india's number down
+to pass the backtest is precisely what the circularity rule forbids.
+
+Two observed drivers this scenario deliberately does not impose, per the
+sourced record: part of China's −20% was zero-COVID demand contraction,
+not price (`eia_tie_56680` says so in as many words), and 2022's global
+supply pool was tight where the model's 2025 baseline carries +18.3 Mt
+of slack. Both soften the geography miss; neither excuses it.
+
+### Encoded, at the level the mechanism earned
+
+`test_the_2022_backtest_direction_holds` asserts the four rows that
+emerge — Europe served, cores fed, shed price-sensitive-only, shed size
+in a loose band around demand-minus-slack — and its docstring records
+why the geography is deliberately NOT asserted. The sensitivity file
+(`snapshots/tranche_sensitivity.json`, regenerated) now scores BOTH
+backtests under all 24 perturbations: **24/24 hold every conclusion on
+both**, with the shed-geography column stored per case as the diagnosis.

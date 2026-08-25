@@ -1075,6 +1075,65 @@ def test_aggregate_shortage_is_the_sum_of_its_tranches():
                 "aggregate list omits")
 
 
+def test_the_2022_backtest_direction_holds():
+    """THE SECOND BACKTEST (M20): the 2022 European gas crisis as a pure
+    rationing-by-price event — no chokepoint, no premium, just a desperate
+    buyer entering the market. What the tranche mechanism must reproduce,
+    and does:
+
+      * Europe's new demand is served in full (nobody outbids a buyer
+        still valued at the uniform penalty),
+      * every captive/inelastic core stays fed,
+      * the ENTIRE shed lands on price-sensitive tranches, and
+      * its size is demand-minus-slack (~29 Mt/yr; loose band).
+
+    What this test deliberately does NOT assert: WHICH nodes shed. The
+    model sheds japan/south_korea's switchable slices where reality shed
+    china/india/pakistan — because the switchable stop-price is one
+    global 303.01/t (recollection, the dataset's weakest number) and
+    freight then decides the geography. The M20 sensitivity records show
+    a 20% asymmetry in that one number moves the shed onto india or
+    china, i.e. the geography is a data-resolution question, not a
+    mechanism failure — and asserting the model's current geography would
+    pin the wrong thing. See DATA_NOTES.md M20."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    scn = ROOT / "scenarios" / "europe_2022_gas.json"
+    if not scn.exists():
+        pytest.skip("scenarios/europe_2022_gas.json arrives at M20 — this "
+                    "invariant arms itself when it does")
+    sol = solver.solve(shock.apply(world, shock.load_scenario(scn)))
+
+    eu_unmet = sum(s["volume"] for s in sol.shortages
+                   if s["node"] in ("europe_nw", "europe_med",
+                                    "united_kingdom"))
+    assert eu_unmet < 0.5, (
+        f"Europe goes {eu_unmet:,.1f} Mt short of the LNG it is bidding "
+        "for — the desperate buyer lost, which is not what 2022 did and "
+        "not what a penalty-valued buyer can do against tranche values.")
+
+    core_unmet = sum(t["unmet"] for t in sol.shortage_detail
+                     if t["tranche"] in ("captive core", "inelastic core"))
+    assert core_unmet < 0.5, (
+        f"{core_unmet:,.1f} Mt of CAPTIVE-CORE demand went unserved under "
+        "a pure price event — the cores must be the last to go, and in "
+        "2022 they demonstrably held.")
+
+    total = sum(s["volume"] for s in sol.shortages)
+    assert 20.0 <= total <= 40.0, (
+        f"total unmet is {total:,.1f} Mt/yr; the surge (+47.2) minus the "
+        "world's idle LNG capacity (~18.3) puts the honest shed near 29. "
+        "Far outside that band, the supply slack or the scenario factor "
+        "has drifted — a diff to read, not a number to tune.")
+
+    switch_unmet = sum(t["unmet"] for t in sol.shortage_detail
+                       if t["tranche"] in ("switchable", "elastic margin"))
+    assert switch_unmet == pytest.approx(total, abs=0.5), (
+        "part of the shed landed outside the price-sensitive tranches — "
+        "rationing by willingness to pay is the mechanism on trial here.")
+
+
 def test_every_tranche_value_clears_the_baseline_price():
     """THE REVEALED-PREFERENCE FLOOR (armed at M18). The demand figures are
     observed consumption — those buyers pay today's delivered price — so a

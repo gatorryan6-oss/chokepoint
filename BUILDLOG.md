@@ -326,6 +326,60 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-25 — M20: The 2022 backtest — Europe outbids Asia
+
+- Shipped: **the phase's second scored event, and the pure one** — no
+  chokepoint, no premium, a desperate buyer enters the market.
+  `scenarios/europe_2022_gas.json`: European LNG demand +47.2 Mt/yr (the
+  observed ABSOLUTE EU+UK surge of +6.3 Bcf/d, `eia_tie_57000`, at the
+  sourced 48.7 Bcf/Mt), factor 1.3728 per European node — argued from
+  the absolute surge because the 2025 baseline already ate the relative
+  one (the M16 double-count trap, dodged in the scenario's own notes).
+  **Three of the four scorecard rows EMERGE: Europe is served in full,
+  every captive core holds, and 100% of the shed lands on
+  price-sensitive tranches — 28.92 Mt/yr, exactly the surge minus the
+  world's 18.3 Mt of slack. The fourth row misses: the model sheds
+  japan/korea's switchable slices where reality shed China and South
+  Asia.** Diagnosed to ONE number: all switchable slices share the
+  global 303.01/t recollection value, so freight picks the shedders —
+  and the sensitivity records prove it (india's value −20% moves the
+  shed onto india; china's onto china; a 20% asymmetry inside the
+  number's own uncertainty reproduces the observed geography).
+  Direction encoded at the level the mechanism earned
+  (`test_the_2022_backtest_direction_holds`: Europe served, cores fed,
+  shed price-sensitive-only, size in a loose band; geography
+  deliberately NOT asserted, docstring says why); the sensitivity file
+  now scores BOTH backtests under all 24 perturbations — 24/24 hold on
+  both. **Checkpoint met:** the scenario runs on the CLI and the report
+  reads correctly; the scorecard table is in `DATA_NOTES.md` M20; the
+  direction test guards what emerged; 231 passed, 2 skipped (the second
+  skip is the monotonicity test correctly excusing a demand-changing
+  scenario); `verify.py` PASS (scenario files are read per request — no
+  restart needed, by M5's design).
+
+- Deferred:
+  * **Per-buyer switchable stop-prices** — the geography residual's fix,
+    and the same gap as the twice-failed coal-parity hunt. What would
+    close it: independent evidence that South-Asian spot buyers stop
+    lower than Northeast-Asian industrial flex (fuel-substitution
+    economics per country). Logged as the successor to the M18
+    "weakest number" flag.
+  * (M21: the console — the last milestone of the phase.)
+
+- Open bugs: none.
+
+- Decisions:
+  * **Two observed drivers deliberately not imposed, per the sourced
+    record**: part of China's −20% was zero-COVID contraction, not price
+    (`eia_tie_56680` states it), and 2022's supply pool was tight where
+    the model's 2025 baseline carries slack. The scenario tests the
+    price mechanism in isolation; the write-up says what that excludes.
+  * **The geography was NOT encoded and NOT tuned** — pinning
+    japan/korea as the shedders would enshrine an artefact of a uniform
+    recollection value; nudging india's value down to pass the backtest
+    is what the circularity rule exists to forbid. The residual is
+    recorded with its one-number diagnosis instead.
+
 ## 2026-08-25 — M19.5: Crude demand gets a value structure (the human's choice at the M19 stop)
 
 - Shipped: **the cross-commodity comparison is values-vs-values, and the

@@ -1,11 +1,21 @@
 {
-  "what": "M19 tranche-value sensitivity on the contested backtest (+/-20% per value, then all cores / all switchable together) and the fear-only peel ladder (contest with no throttle)",
+  "what": "M19/M19.5/M20 tranche-value sensitivity on BOTH backtests (+/-20% per value; per-node for the LNG buyers, global for the crude block) and the fear-only peel ladder (contest with no throttle)",
   "reference_conclusions": {
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 215.8318,
     "grain_through_hormuz": 28.15,
     "unmet_total": 273.3412,
     "all_captive_cores_fed": true
+  },
+  "reference_conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+      "japan",
+      "south_korea"
+    ]
   },
   "sensitivity": [
     {
@@ -17,7 +27,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "india/captive core x1.2",
@@ -28,7 +50,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "india/switchable x0.8",
@@ -39,7 +73,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "india",
+          "japan"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": true
     },
     {
       "case": "india/switchable x1.2",
@@ -50,7 +96,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "china/captive core x0.8",
@@ -61,7 +119,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "china/captive core x1.2",
@@ -72,7 +142,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "china/switchable x0.8",
@@ -83,7 +165,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "china",
+          "japan"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": true
     },
     {
       "case": "china/switchable x1.2",
@@ -94,7 +188,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "japan/captive core x0.8",
@@ -105,7 +211,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "japan/captive core x1.2",
@@ -116,7 +234,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "japan/switchable x0.8",
@@ -127,7 +257,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "japan/switchable x1.2",
@@ -138,7 +280,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "china",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": true
     },
     {
       "case": "south_korea/captive core x0.8",
@@ -149,7 +303,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "south_korea/captive core x1.2",
@@ -160,7 +326,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "south_korea/switchable x0.8",
@@ -171,7 +349,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "south_korea/switchable x1.2",
@@ -182,7 +372,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "china",
+          "japan"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": true
     },
     {
       "case": "ALL LNG cores x0.8",
@@ -193,7 +395,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "ALL LNG cores x1.2",
@@ -204,7 +418,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "ALL LNG switchable x0.8",
@@ -215,7 +441,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "ALL LNG switchable x1.2",
@@ -226,7 +464,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "CRUDE core x0.8",
@@ -237,7 +487,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "CRUDE core x1.2",
@@ -248,7 +510,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "CRUDE margin x0.8",
@@ -259,7 +533,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     },
     {
       "case": "CRUDE margin x1.2",
@@ -270,7 +556,19 @@
         "unmet_total": 273.3412,
         "all_captive_cores_fed": true
       },
-      "flips_vs_reference": {}
+      "conclusions_2022": {
+        "europe_unmet": 0,
+        "all_cores_fed": true,
+        "shed_is_price_sensitive_only": true,
+        "unmet_total": 28.92,
+        "who_shed_lng": [
+          "japan",
+          "south_korea"
+        ]
+      },
+      "flips_vs_reference": {},
+      "flips_vs_reference_2022": {},
+      "shed_geography_moved_2022": false
     }
   ],
   "fear_only_ladder": [
