@@ -459,10 +459,16 @@ def _action_text(world, a):
         name = world.chokepoint(a["target"]).name
         tail = "CLOSED" if a["value"] <= EPS else f"{a['value']:,.1f} Mt/yr"
         return f"{name}: capacity {a['was']:,.1f} → {tail}"
+    if a["kind"] == "edge_commodity":
+        e = world.edge(a["target"])
+        what = COMMODITY_LABELS.get(a["commodity"], a["commodity"])
+        return (f"{world.node(e.frm).name} – {world.node(e.to).name}: "
+                f"CLOSED to {what.lower()}, open to the rest")
     if a["kind"] == "edge_capacity":
         e = world.edge(a["target"])
         lane = (f"{world.node(e.frm).name} – {world.node(e.to).name}"
-                + (" (pipeline)" if e.mode == "pipeline" else ""))
+                + (" (pipeline)" if e.mode == "pipeline"
+                   else " (overland)" if e.mode == "overland" else ""))
         head = "uncapped" if a["was"] is None else f"{a['was']:,.1f}"
         tail = "CLOSED" if a["value"] <= EPS else f"{a['value']:,.1f} Mt/yr"
         return f"{lane}: capacity {head} → {tail}"

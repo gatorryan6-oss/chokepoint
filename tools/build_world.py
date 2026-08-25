@@ -1222,6 +1222,24 @@ PIPELINE_COST_FACTOR = 0.6     # pipelines are cheaper per tonne-km than sea
 ALL = ("crude_oil", "lng", "grain")
 LIQUID = ("crude_oil", "lng")
 
+# M13 — WHAT AN OVERLAND LANE CAN PHYSICALLY CARRY.
+# M1 gave every lane all three commodities and `mode: sea`, including the
+# five the dataset itself describes as landlocked or overland (see NOT_SEA).
+# Measured at M7 and again at M13, the cost of that shortcut is a 1,500 km
+# rail-and-pipeline lane moving 109.4 Mt/yr of LNG from the United States
+# into Canada — from which Canada, a country producing 2.2 Mt of LNG, then
+# "exported" 111.7 Mt to Europe and Japan. The US LNG export business was
+# happening from Canada, by rail.
+#
+# LNG is the commodity that cannot make the trip. An LNG cargo in this model
+# is a refrigerated ship's cargo — a cryogenic tanker load — and the world's
+# overland gas trade is PIPELINE GAS, a different product this model does not
+# carry. Crude and grain genuinely do move by rail and pipe, so they stay,
+# and which of the two survives is argued lane by lane in DATA_NOTES.md.
+# This is a statement about physical mode, not a cost fudge.
+OVERLAND = ("crude_oil", "grain")     # rail and pipe both move these
+CRUDE_ONLY = ("crude_oil",)           # a crude pipeline corridor, nothing else
+
 # EDGE CAPACITY: a sea lane has no meaningful ceiling of its own — the ocean
 # is not the constraint, the chokepoint is, and that is modelled separately.
 # So sea edges are uncapped (capacity None) and the squeeze lives entirely in
@@ -1427,7 +1445,10 @@ EDGES = [
     # means going through Hormuz — which is exactly what the pipelines
     # exist to avoid, so modelling them as sea lanes would erase the point.
     # --- Russia and the Caspian ---------------------------------------
-    ("russia", "china", 5800, [], ALL, "overland rail and road"),
+    ("russia", "china", 5800, [], OVERLAND,
+     "overland rail and road. NO LNG (M13): the Russia-China gas trade is "
+     "Power-of-Siberia pipeline gas, a product this model does not carry; "
+     "Russian LNG reaches Asia by sea and keeps doing so here"),
     # M7: bosphorus added. Russia's Black Sea port is Novorossiysk, so this
     # lane physically transits the Bosphorus before Suez. searoute reports
     # the passage; the M1 list simply missed it.
@@ -1439,9 +1460,17 @@ EDGES = [
     # way, to the Red Sea. The M1 list over-assigned it.
     ("russia", "north_africa", 3000, ["bosphorus"], ALL, None),
     ("russia", "japan", 2500, [], LIQUID, "Sakhalin, Pacific-facing"),
-    ("caspian", "china", 4500, [], ALL, "overland pipeline"),
-    ("caspian", "europe_med", 3500, ["bosphorus"], ALL, None),
-    ("caspian", "turkey", 1800, [], ALL, "BTC-style pipeline to the Med"),
+    ("caspian", "china", 4500, [], OVERLAND,
+     "overland pipeline and rail. NO LNG (M13): the Caspian basin has no "
+     "liquefaction, so there is no cargo to load; Central Asian gas reaches "
+     "China as pipeline gas"),
+    ("caspian", "europe_med", 3500, ["bosphorus"], OVERLAND,
+     "pipeline to a Black Sea port, then a short sea leg through the "
+     "Bosphorus. NO LNG (M13): the Caspian basin has no liquefaction"),
+    ("caspian", "turkey", 1800, [], CRUDE_ONLY,
+     "BTC-style pipeline to the Med. CRUDE ONLY (M13): the dataset's own "
+     "description of this lane is a crude pipeline, and nothing else rides "
+     "in the tube"),
     ("ukraine", "north_africa", 2200, ["bosphorus"], ("grain",), None),
     ("ukraine", "europe_med", 2000, ["bosphorus"], ALL,
      "Black Sea shipping carries oil products as well as grain"),
@@ -1457,7 +1486,10 @@ EDGES = [
     ("united_states", "mexico", 2000, [], ALL, None),
     ("united_states", "north_africa", 8000, [], ALL, None),
     ("united_states", "southeast_asia", 17000, ["panama"], ALL, None),
-    ("canada", "united_states", 1500, [], ALL, "pipeline and rail"),
+    ("canada", "united_states", 1500, [], OVERLAND,
+     "pipeline and rail. NO LNG (M13): Canada-US gas trade is pipeline gas, "
+     "not cryogenic cargo. Before this line existed the solver railed "
+     "109.4 Mt/yr of US LNG into Canada and shipped it back out again"),
     ("canada", "japan", 8000, [], ALL, "Pacific coast"),
     ("canada", "china", 9000, [], ALL, None),
     ("canada", "europe_nw", 5500, [], ALL, None),
@@ -1561,6 +1593,7 @@ def build():
         is_pipeline = False
         factor = 1.0
         eid = f"{frm}__{to}"
+        mode = "sea"
 
         # M7: measure the lane instead of estimating it, unless it is one of
         # the five the dataset itself says is not a sea route.
@@ -1568,6 +1601,12 @@ def build():
             dist = q(km, "recollection",
                      "kept as a map estimate: " + NOT_SEA[eid]
                      + " — a sea-routing tool cannot measure it")
+            # M13: and it is not a sea lane, so stop calling it one. `mode`
+            # was "sea" for all five of these from M1, which is what let the
+            # solver put seaborne cargo on a railway. The commodity list is
+            # the restriction that bites; the mode is the reason for it, on
+            # the record, in the dataset.
+            mode = "overland"
         else:
             measured, got, pa, pb, restrict = sea_distance_km(frm, to, cps)
             disagree = sorted(set(cps) ^ set(got))
@@ -1592,7 +1631,7 @@ def build():
                          if is_pipeline else "")),
             "chokepoints": list(cps),
             "commodities": list(comms),
-            "mode": "pipeline" if is_pipeline else "sea",
+            "mode": mode,
         }
         # Uncapped by design — the ocean is not the constraint. See PIPELINES.
         edge["capacity"] = None

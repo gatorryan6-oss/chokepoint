@@ -48,13 +48,22 @@ class Edge:
     capacity: float | None    # Mt/yr, or None for an uncapped sea lane
     chokepoints: list
     commodities: list
-    mode: str                 # "sea" or "pipeline"
+    mode: str                 # one of TRANSPORT_MODES
     distance_km: float
 
 
 # The three kinds of ceiling a chokepoint can rest on (M8). This is the
 # allowed set; `tests/test_invariants.py` checks the dataset against it.
 CAPACITY_BASES = ("authority", "study", "observed_peak")
+
+# How a lane physically moves cargo (M13). `sea` is a ship, `pipeline` is a
+# steel tube, and `overland` is rail, road or pipe across a land border —
+# the five lanes the dataset's own notes describe as landlocked or overland,
+# which until M13 were all mislabelled `sea`. The mode is not decoration: it
+# is the reason a lane's commodity list is what it is, and the loader
+# refuses a mode it does not recognise so a typo cannot quietly become a
+# fourth kind of transport.
+TRANSPORT_MODES = ("sea", "pipeline", "overland")
 
 
 @dataclass
@@ -345,6 +354,16 @@ def load(path):
                     f"edge {eid!r} carries unknown commodity {c!r}"
                 )
 
+        mode = e.get("mode", "sea")
+        if mode not in TRANSPORT_MODES:
+            problems.append(
+                f"edge {eid!r} has mode {mode!r}; this model knows "
+                f"{', '.join(TRANSPORT_MODES)}. The mode says how the cargo "
+                "physically moves, which is what decides the commodities the "
+                "lane may carry — an unrecognised one would be silently "
+                "treated as a sea lane."
+            )
+
         cost = _value(e.get("cost"), f"edge {eid!r} cost")
         if cost is None or cost < 0:
             problems.append(f"edge {eid!r} has cost {cost!r}; must be >= 0")
@@ -358,7 +377,7 @@ def load(path):
         edges.append(Edge(id=eid, frm=frm, to=to, cost=cost, capacity=cap,
                           chokepoints=list(e.get("chokepoints", [])),
                           commodities=list(ecomms),
-                          mode=e.get("mode", "sea"),
+                          mode=mode,
                           distance_km=_value(e.get("distance_km"),
                                              f"edge {eid!r} distance_km")))
 

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "Russian crude embargoed, gas and grain still sail",
+  "description": "The G7-shaped embargo: Russia's crude oil is barred from the Baltic sea route, the Druzhba pipeline, the Ukrainian transit line and the Pacific route to Japan - and only its crude. Russian LNG and grain keep moving on those same lanes, which is what the real embargo did.",
+  "notes": "The worked example for M13's per-commodity `close_edge`: name a `commodity` and one cargo is barred from a lane that stays open to the rest; omit it and the whole lane shuts, which is what every scenario written before M13 means. Read this beside `russia_sanctioned.json`, which closes lanes to EVERYTHING because the op set had no way to name one cargo - its own notes apologise for exactly that. The Pacific lane is where the difference is visible: Japan barred Russian crude in 2022 and deliberately kept taking Sakhalin LNG, and only now can this model say so. The two Druzhba-type pipelines carry crude and nothing else, so barring crude empties them completely - which is correct, and is why the sea lanes are where you look.",
+  "modifications": [
+    {"op": "close_edge", "edge": "russia__europe_nw", "commodity": "crude_oil"},
+    {"op": "close_edge", "edge": "russia__europe_nw__pipe", "commodity": "crude_oil"},
+    {"op": "close_edge", "edge": "russia__ukraine__pipe", "commodity": "crude_oil"},
+    {"op": "close_edge", "edge": "russia__japan", "commodity": "crude_oil"}
+  ]
+}

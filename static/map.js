@@ -47,6 +47,10 @@ function signed(x, dp) {
 
 function viaText(via, mode) {
   if (mode === "pipeline") return "by pipeline";
+  /* M13: an overland lane is rail, road or pipe across a land border. It
+     used to say "direct", which reads as a clear sail and is how a railway
+     came to be carrying LNG. */
+  if (mode === "overland") return "overland";
   return via && via.length ? "via " + via.join(", ") : "direct";
 }
 

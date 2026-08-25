@@ -141,7 +141,7 @@ main { flex: 1; display: flex; min-height: 0; }
 .arc.c-crude_oil { stroke: var(--crude); }
 .arc.c-lng { stroke: var(--lng); }
 .arc.c-grain { stroke: var(--grain); }
-.arc.pipe { stroke-dasharray: 3 5; }  /* pipelines, as distinct from sea lanes */
+.arc.pipe { stroke-dasharray: 3 5; }  /* pipelines and overland lanes (M13), as distinct from sea lanes */
 
 .arc:hover, .arc.hl {
   opacity: 1;

@@ -206,6 +206,10 @@ def plan(world, scenario):
     # stacking means escalation, and addition is what keeps every contest
     # cost-monotone against any starting world.
     edge_cap = {e.id: e.capacity for e in world.edges}
+    # M13: what each lane still carries, so a per-commodity closure stacks
+    # honestly — banning Russian crude twice is one ban, and the second
+    # modification should say it changed nothing rather than repeat itself.
+    edge_comms = {e.id: list(e.commodities) for e in world.edges}
     cp_cap = {c.id: c.capacity for c in world.chokepoints}
     cp_sev = {c.id: c.contested_severity for c in world.chokepoints}
     prod = {(n.id, c): n.production.get(c, 0.0)
@@ -254,7 +258,37 @@ def plan(world, scenario):
                 raise ScenarioError(
                     f"{w}: no lane {eid!r} in this world."
                     + _did_you_mean(eid, sorted(edge_ids)))
-            close_edge(eid, op)
+            # M13: an optional `commodity` bans ONE cargo from this lane and
+            # leaves the rest sailing. Omitted means the whole lane shuts, so
+            # every scenario written before M13 keeps its exact meaning. This
+            # settles the deferral `russia_sanctioned.json` apologises for in
+            # its own notes: a real oil embargo does not stop the wheat.
+            comm = mod.get("commodity")
+            if comm in (None, "all", "*"):
+                close_edge(eid, op)
+            else:
+                if comm not in world.commodities:
+                    raise ScenarioError(
+                        f"{w}: unknown commodity {comm!r}. This world "
+                        f"carries {', '.join(sorted(world.commodities))}."
+                    )
+                if comm not in edge_comms[eid]:
+                    carried = edge_comms[eid]
+                    raise ScenarioError(
+                        f"{w}: lane {eid!r} does not carry {comm!r}, so "
+                        f"closing it to {comm!r} would change nothing while "
+                        f"reading like a sanction that bit. This lane "
+                        + (f"carries {', '.join(sorted(carried))}."
+                           if carried
+                           else "already carries nothing at all.")
+                    )
+                edge_comms[eid].remove(comm)
+                # `was`/`value` are 1.0/0.0 — carried, then not carried — so
+                # the non-event filter below and every numeric consumer of an
+                # action keep working without a special case.
+                actions.append({"kind": "edge_commodity", "target": eid,
+                                "commodity": comm, "was": 1.0, "value": 0.0,
+                                "op": op})
 
         # ---- close_chokepoint -------------------------------------------
         elif op == "close_chokepoint":
@@ -438,9 +472,12 @@ def apply(world, scenario):
     actions = plan(world, scenario)
 
     edge_cap, cp_cap, cp_sev, prod, dem = {}, {}, {}, {}, {}
+    banned = {}          # M13: edge id -> set of commodities barred from it
     for a in actions:
         if a["kind"] == "edge_capacity":
             edge_cap[a["target"]] = a["value"]
+        elif a["kind"] == "edge_commodity":
+            banned.setdefault(a["target"], set()).add(a["commodity"])
         elif a["kind"] == "chokepoint_capacity":
             cp_cap[a["target"]] = a["value"]
         elif a["kind"] == "chokepoint_contest":
@@ -461,10 +498,16 @@ def apply(world, scenario):
         nodes.append(Node(id=n.id, name=n.name, xy=tuple(n.xy),
                           production=p, consumption=c))
 
+    # A banned commodity is REMOVED from the lane's list, which is exactly
+    # what the solver reads: `build_columns` skips any commodity a lane does
+    # not carry, so the ban costs the LP its columns rather than pricing them
+    # out. No new schema, no new variables, and `world.edges_for(commodity)`
+    # stays true for everything downstream.
     edges = [Edge(id=e.id, frm=e.frm, to=e.to, cost=e.cost,
                   capacity=edge_cap.get(e.id, e.capacity),
                   chokepoints=list(e.chokepoints),
-                  commodities=list(e.commodities),
+                  commodities=[c for c in e.commodities
+                               if c not in banned.get(e.id, ())],
                   mode=e.mode, distance_km=e.distance_km)
              for e in world.edges]
 
@@ -925,6 +968,9 @@ def _describe(action):
         head = "  uncapped" if was is None else f"{was:>10,.1f}"
         tail = "CLOSED" if now <= EPS else f"{now:,.1f} Mt/yr"
         return f"{t:<26} capacity {head} -> {tail}"
+    if k == "edge_commodity":
+        return (f"{t:<26} CLOSED to {action['commodity']} "
+                f"(the lane stays open to everything else it carries)")
     label = f"{t} {action['commodity']}"
     return f"{label:<26} {k:<10} {was:>10,.1f} -> {now:,.1f} Mt/yr"
 

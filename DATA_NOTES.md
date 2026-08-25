@@ -362,6 +362,17 @@ model rather than the data — see `BUILDLOG.md` for their status:
    −31.6% vs observed −93.2%) — proof it is a model question, not a data
    one, and with the crude rows now closing it is the dominant remaining
    error in the backtest. Deferred to Phase 3 by decision.*
+9. **Overland lanes have no capacity** (new at M13). The five lanes that
+   now carry `mode: overland` inherited sea-lane semantics, where the ocean
+   is not the constraint and so a lane is uncapped. That is right for an
+   ocean and wrong for a railway: `russia__china` moves 31.4 Mt/yr of grain
+   and `caspian__china` 34.2 Mt/yr of crude on corridors whose real rail and
+   pipe throughput is a fraction of those figures. M13 fixed what these
+   lanes may CARRY; how much they may carry is still unbounded. What would
+   close it: throughput figures for the Kazakhstan-China crude pipeline, the
+   ESPO spur, and rail grain capacity on the Russia-China and
+   Kazakhstan-China corridors. See the M13 section.
+
 7. ~~**Distances that do not satisfy the triangle inequality** create exact
    cost ties, and the solver breaks a tie arbitrarily, so a diff shows lanes
    "rerouting" that were never affected by the shock.~~ **Handled at M3.5**
@@ -1872,3 +1883,194 @@ crews refusing to sail at any premium, and the brief period when P&I
 cover was unavailable at any price. The premium is the PRICED part of the
 fear; M14 measures how much of 2026 that part explains, and the residual
 is a finding, not an error.
+
+---
+
+## M13 — the model warts (2026-08-25)
+
+Two deferred model bugs, both settled by making the dataset say what it
+means. No new sources were consulted for this milestone and none are cited:
+everything below is either a measurement taken from the model this session,
+or an argument about physical mode. Where an argument rests on general
+knowledge of a corridor rather than a document, it says so.
+
+### Wart 1 — five lanes that were pretending to be sea routes
+
+M1 gave every lane `mode: sea` and all three commodities. Five of them are
+not sea routes at all, and the dataset's own notes said so from the start —
+they are the `NOT_SEA` set in `tools/build_world.py`, kept out of M7's
+measured-distance pass for exactly that reason. What nobody did was stop the
+solver putting seaborne cargo on them.
+
+**The cost of the shortcut, measured on the M12 baseline:**
+
+| lane | note the dataset already carried | it was carrying |
+|---|---|---|
+| `canada__united_states` | "pipeline and rail" | **109.4 Mt/yr of LNG** + 4.0 grain |
+| `caspian__china` | "overland pipeline" | 34.2 crude + 13.0 grain |
+| `russia__china` | "overland rail and road" | 31.4 grain |
+| `caspian__europe_med` | "pipeline plus a short sea leg" | nothing |
+| `caspian__turkey` | "BTC-style pipeline to the Med" | nothing |
+
+The Canada line is the wart. Canada produces **2.2 Mt/yr** of LNG in this
+dataset and consumes none; the United States produces **113.2**. The solver
+railed 109.4 Mt of American LNG 1,500 km into Canada and then shipped
+**111.7 Mt** back out of Canada to Europe (71.1) and Japan (40.6). The US
+LNG export business was happening from Canada, by rail, because the model's
+US node is one point with one port and the overland lane was the cheapest
+way to reach the Pacific.
+
+**The fix is a statement about physical mode, not a cost fudge.** The five
+lanes get `mode: "overland"` — a third transport mode the loader now knows
+and validates (`TRANSPORT_MODES` in `engine/world.py`) — and a commodity
+list argued lane by lane. The general argument, which does the most work:
+
+> **LNG cannot make an overland trip in this model.** An LNG cargo here is
+> a cryogenic ship's cargo. The world's overland gas trade is *pipeline
+> gas* — a different product, in a different physical state, which this
+> model does not carry as a commodity. Every overland lane therefore loses
+> LNG. Crude and grain genuinely do move by rail and by pipe, so which of
+> those survives is argued per lane below.
+
+**Per-lane arguments:**
+
+* **`canada__united_states` -> crude oil, grain.** Crude: the Canada-US
+  pipeline system is real and large, and this model already carries a
+  separate `canada__united_states__pipe` edge for it. Grain: Canadian grain
+  moves into the US by rail. LNG: **no** — Canada-US gas trade is pipeline
+  gas, not cryogenic cargo. (LNG-by-rail exists in North America as a
+  regulated novelty in tank containers; it is nowhere near a 109 Mt/yr
+  trade, and treating it as one is what produced the wart.)
+* **`caspian__china` -> crude oil, grain.** Crude: the Kazakhstan-China
+  crude pipeline. Grain: Kazakh grain reaches China by rail. LNG: **no** —
+  there is no liquefaction on the Caspian, so there is no cargo to load;
+  Central Asian gas reaches China as pipeline gas.
+* **`caspian__europe_med` -> crude oil, grain.** Crude: Caspian crude
+  reaches the Black Sea and the Mediterranean by pipeline and then tanker,
+  which is what this lane's "pipeline plus a short sea leg" describes.
+  Grain: Kazakh grain moves through Black Sea ports. LNG: **no**, same
+  liquefaction argument.
+* **`caspian__turkey` -> crude oil only.** The dataset's own description of
+  this lane is a BTC-style *crude pipeline corridor*. Nothing else rides in
+  the tube. A rail corridor along roughly the same ground exists in reality,
+  but this lane is not it, and inventing a grain option here would be adding
+  a lane the dataset never claimed. It carried nothing in the baseline
+  either way, so this change costs no flows — it just stops the lane being
+  available for cargo it cannot hold under a future shock.
+* **`russia__china` -> crude oil, grain.** Crude: the ESPO pipeline and rail
+  tank cars. Grain: Russian grain moves to China by rail. LNG: **no** — the
+  Russia-China gas trade is Power-of-Siberia pipeline gas. Russian LNG
+  reaches Asia by sea and continues to do so here (`russia__japan` carries
+  23.2 Mt of it), so nothing is stranded by this restriction.
+
+**What moved when the world was regenerated** (`python tools/snapshot.py`,
+against the M12 fixture):
+
+```
+  total system cost: 12,802.2729 -> 13,008.4968 (+206.2239, +1.611%)
+  flows          : 16 changed
+    closed  canada__united_states|lng     109.4250 -> 0 Mt
+    closed  canada__europe_nw|lng          71.1089 -> 0 Mt
+    opened  united_states__europe_nw|lng    0 -> 67.3788 Mt
+    opened  australia__japan|lng            0 -> 38.3161 Mt
+     moved  canada__japan|lng              40.5646 -> 2.2485 Mt
+     moved  qatar__china|lng               17.8687 -> 56.1848 Mt
+    closed  australia__china|lng           27.7002 -> 0 Mt
+    opened  united_states__europe_med|lng   0 -> 23.7434 Mt
+     moved  qatar__europe_med|lng          37.9990 -> 14.2556 Mt
+    ... 7 more, all LNG re-sorting
+  prices (det.)  : 13 changed   (LNG only; crude and grain untouched)
+  production used: 3 changed
+     moved  united_states|lng             113.1725 -> 94.8697 Mt (-18.3028)
+     moved  qatar|lng                      64.8729 -> 79.4456 Mt (+14.5727)
+     moved  west_africa|lng                13.0584 -> 16.7885 Mt  (+3.7301)
+  utilizations   : suez 0.559->0.489, bab_el_mandeb 0.407->0.356,
+                   malacca 0.529->0.565, hormuz 0.607->0.617
+  shortages      : no change (none, before or after)
+  provenance census: no change (509 quantities; mode and commodity lists
+                     are not `q()`-wrapped quantities)
+```
+
+**Every line of that is explainable, and the new picture is the more
+honest one:**
+
+* **The trade map now looks like the real LNG trade.** US LNG goes to
+  Europe (67.4 Mt) and the Mediterranean (23.7); Qatar serves China (56.2,
+  up from 17.9); Australia serves Japan (38.3) and Korea (35.1). That is
+  the actual shape of the world LNG business — Atlantic basin supply serving
+  Europe, Gulf and Australian supply serving Asia — and it emerged from
+  removing a fiction, not from adding a correction.
+* **Panama stayed at 0%.** The US did *not* respond by pushing LNG through
+  the canal to Asia; it sold into the Atlantic instead and let Qatar take
+  Asia. That is the right answer and it was not put there by hand.
+* **The 18.3 Mt of newly idle US LNG is the world's LNG surplus, not a
+  shortage.** World LNG production exceeds consumption by 18.3 Mt in this
+  dataset (+4.8%), so some producer is always idle. Before M13 the idle
+  margin sat on Qatar (14.6) and West Africa (3.7); now it sits on the
+  United States, which — once it can no longer rail cargo to the Pacific —
+  really is the producer furthest from the marginal buyer. Demand is met in
+  full, before and after. **`test_no_shortage_in_the_baseline` passes.**
+* **No chokepoint saturates.** Hormuz is the busiest at 61.7% (was 60.7%),
+  and it rose for a legible reason: Qatari LNG now serves China directly
+  instead of American LNG doing it out of Canada. Malacca rose the same way
+  (52.9% -> 56.5%); Suez and Bab el-Mandeb *fell* because Qatar sends less
+  to the Mediterranean. **`test_no_chokepoint_saturates_in_the_baseline`
+  passes.**
+* **Total cost rose 1.61%,** which is the correct direction: the model lost
+  a cheap route that should never have existed.
+
+**This matters for M14.** There is now more LNG through Hormuz than there
+was before this milestone — Qatar's Asian trade goes through the strait
+rather than being displaced by fictional Canadian cargo. The contested
+backtest is scored on how much of that LNG stops sailing, so the M13
+baseline is a fairer test than the M12 one would have been.
+
+**The data-entanglement the kickoff warned about did not materialise.**
+The Phase 3 spec flagged that if removing this lane's LNG broke the M9.5
+reconciliation, the thread to pull would be whether Canada's LNG production
+figure was standing in for pipeline exports. It did not: Canada's LNG
+production is 2.2 Mt with a real note ("first exports began June 2025"), the
+109 Mt was never Canadian gas, and the balance is a routing question, not a
+measure trap. The M9/M9.5 dry-gas-vs-LNG trap stayed shut.
+
+**Deferred, and worth writing down while it is visible:** an overland lane
+is still *uncapped*, because it inherited sea-lane semantics where the ocean
+is not the constraint. That is wrong for a railway. `russia__china` moves
+31.4 Mt/yr of grain and `caspian__china` 34.2 Mt/yr of crude on lanes whose
+real-world rail and pipe throughput is a fraction of those figures. Fixing
+it means capacities for five overland lanes, which is a sourcing job (and
+would put five more numbers on the recollection tier if the hunt failed);
+M13's scope was mode and commodities. Logged here so the next capacity pass
+has the numbers in hand.
+
+### Wart 2 — `close_edge` could not name a cargo
+
+`scenarios/russia_sanctioned.json` carried an apology in its own notes: it
+shuts three lanes to *everything* because the op set had no way to ban one
+commodity from one lane, so a stylized oil embargo also stopped Russian gas
+and grain. `close_edge` now takes an optional `commodity`. Omitted, it means
+exactly what it always meant — capacity to zero, the whole lane shut, so
+every scenario written before M13 keeps its meaning to the digit. Named, it
+removes that one commodity from the lane's list, which is precisely what the
+solver reads: `build_columns` skips any commodity a lane does not carry, so
+the ban costs the LP its columns rather than pricing them out. No new
+schema, no new variables.
+
+**The worked example is `scenarios/russia_oil_embargo.json`,** and it is
+worth running beside `russia_sanctioned.json`. Japan barred Russian crude in
+2022 and deliberately kept taking Sakhalin LNG; until M13 this model could
+not express that. Measured this session:
+
+| | world bill | russia->japan crude | russia->japan LNG |
+|---|---|---|---|
+| baseline | 13,008.5 | 212.3 | 23.2 |
+| crude barred (M13) | 14,117.1 (+8.52%) | 0.0 | **23.2** |
+| whole lanes shut (pre-M13) | 14,289.2 (+9.84%) | 0.0 | 0.0 |
+
+**The gap between +8.52% and +9.84% is the price of a sanction too blunt to
+name its target** — 1.3 percentage points of world freight bill, plus the
+Sakhalin gas that in reality never stopped.
+
+A per-commodity closure is still a restriction: it only ever takes columns
+away from the LP, so `is_restriction()` keeps returning true for it and the
+monotonicity tripwire stays armed on every scenario that uses it.

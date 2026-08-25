@@ -761,3 +761,120 @@ def test_war_risk_premium_carries_provenance():
             f"components derive {derived:.4f}")
         # And the loader must expose exactly the stated number.
         assert world.war_risk_premium[c] == stated
+
+
+# ===================================================================== #
+#  M13 — THE MODEL WARTS
+#  Two invariants declared in the Phase 3 kickoff §5, plus the schema
+#  check that makes the first of them enforceable.
+# ===================================================================== #
+
+# What each overland lane may carry, and why — the arguments are made lane
+# by lane in DATA_NOTES.md (M13). This table is the enforceable half: if
+# someone widens a lane's commodity list in tools/build_world.py without
+# arguing for it, this fires.
+OVERLAND_LANES = {
+    "canada__united_states": ("crude_oil", "grain"),
+    "caspian__china":        ("crude_oil", "grain"),
+    "caspian__europe_med":   ("crude_oil", "grain"),
+    "caspian__turkey":       ("crude_oil",),
+    "russia__china":         ("crude_oil", "grain"),
+}
+
+
+def test_every_edge_declares_a_transport_mode_the_model_knows():
+    """Declared architecture (M13): `mode` is not decoration. It is the
+    reason a lane's commodity list is what it is, so an unrecognised value
+    would be silently treated as a sea lane — which is exactly the M1 bug
+    this milestone fixes, arriving by a different door."""
+    world = _world_or_skip()
+    world_mod = _module_or_skip("engine.world", "M1")
+    known = set(world_mod.TRANSPORT_MODES)
+    assert known == {"sea", "pipeline", "overland"}, (
+        f"TRANSPORT_MODES is {sorted(known)}. A fourth kind of transport is "
+        "a modelling decision, not a commit.")
+    for e in world.edges:
+        assert e.mode in known, (
+            f"edge {e.id!r} has mode {e.mode!r}, which the model does not "
+            f"know. Valid modes: {', '.join(sorted(known))}.")
+
+
+def test_overland_lanes_never_carry_a_commodity_they_cannot():
+    """THE M13 INVARIANT. M1 gave every lane `mode: sea` and all three
+    commodities, including the five the dataset's own notes describe as
+    landlocked or overland. The cost of that shortcut, measured: a 1,500 km
+    rail-and-pipeline lane moved 109.4 Mt/yr of LNG from the United States
+    into Canada, and Canada — which produces 2.2 Mt of LNG — then shipped
+    111.7 Mt of it back out to Europe and Japan. The US LNG export business
+    was happening from Canada, by rail.
+
+    LNG is the commodity that cannot make the trip: an LNG cargo here is a
+    cryogenic ship's cargo, and the world's overland gas trade is PIPELINE
+    GAS, a different product this model does not carry. Crude and grain do
+    move by rail and pipe, so which of them survives is argued per lane in
+    DATA_NOTES.md — never a global rule, and never a cost fudge."""
+    world = _world_or_skip()
+    overland = {e.id: e for e in world.edges if e.mode == "overland"}
+    assert set(overland) == set(OVERLAND_LANES), (
+        f"the overland lanes are now {sorted(overland)}, but this test "
+        f"knows {sorted(OVERLAND_LANES)}. A lane changing mode needs its "
+        "own argument in DATA_NOTES.md before it changes here.")
+    for eid, allowed in OVERLAND_LANES.items():
+        got = tuple(sorted(overland[eid].commodities))
+        assert got == tuple(sorted(allowed)), (
+            f"overland lane {eid!r} carries {got}, expected "
+            f"{tuple(sorted(allowed))}. Widening it needs the per-lane "
+            "argument in DATA_NOTES.md, not just an edit here.")
+        assert "lng" not in got, (
+            f"overland lane {eid!r} carries LNG. Overland gas is pipeline "
+            "gas, not a cryogenic cargo — this is the M13 wart returning.")
+
+
+def test_the_canada_us_lane_carries_no_lng_in_the_baseline():
+    """The M13 checkpoint as a test, stated in flows rather than schema.
+    The lane may exist and may carry crude and grain; what it must never
+    again do is float a gas cargo down a railway."""
+    world, sol = _solved_or_skip()
+    vol = sol.flow_on("canada__united_states", "lng")
+    assert vol == 0.0, (
+        f"canada__united_states is moving {vol:,.4f} Mt/yr of LNG. Before "
+        "M13 this was 109.4 Mt/yr and it is the wart the milestone exists "
+        "to remove.")
+
+
+def test_closing_one_commodity_leaves_the_others_flowing():
+    """Declared at M13: `close_edge` takes an optional `commodity`, and a
+    sanction on one cargo must not quietly stop the rest. Japan barred
+    Russian crude in 2022 and deliberately kept taking Sakhalin LNG; until
+    M13 this model could not say so, and `russia_sanctioned.json`'s own
+    notes apologised for it."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    base = solver.solve(world)
+    lane = "russia__japan"
+    assert base.flow_on(lane, "crude_oil") > 0 and base.flow_on(lane, "lng") > 0, (
+        f"{lane} no longer carries both crude and LNG in the baseline, so "
+        "it can no longer demonstrate this invariant — pick another lane "
+        "that does rather than deleting the test.")
+
+    one = shock.apply(world, {"name": "crude only", "modifications": [
+        {"op": "close_edge", "edge": lane, "commodity": "crude_oil"}]})
+    both = shock.apply(world, {"name": "whole lane", "modifications": [
+        {"op": "close_edge", "edge": lane}]})
+    assert one.edge(lane).commodities == ["lng"], (
+        f"barring crude from {lane} left {one.edge(lane).commodities!r}; "
+        "expected the LNG to survive alone (grain was never on this lane).")
+
+    a, b = solver.solve(one), solver.solve(both)
+    assert a.flow_on(lane, "crude_oil") == 0.0, "the barred cargo still sails"
+    assert a.flow_on(lane, "lng") > 0.0, (
+        "the per-commodity closure stopped the LNG too, which is the whole "
+        "thing it exists not to do")
+    assert b.flow_on(lane, "lng") == 0.0, (
+        "closing the whole lane left LNG on it — omitting `commodity` must "
+        "still mean what it meant before M13")
+    # And the blunt instrument costs more, which is the point of the field.
+    assert b.total_cost > a.total_cost, (
+        "closing the lane to everything was not dearer than closing it to "
+        "crude alone — then the new field buys nothing")

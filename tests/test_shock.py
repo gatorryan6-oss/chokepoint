@@ -641,6 +641,21 @@ def test_every_op_in_the_format_is_exercised_by_a_shipped_scenario():
     )
 
 
+def test_per_commodity_closure_has_a_worked_example_too():
+    """M13's optional `commodity` on close_edge is a new meaning for an old
+    op, so the op-coverage test above cannot see it. The format's
+    documentation is the scenario files; a field with no example is a field
+    nobody will use correctly."""
+    examples = [p.name for p in SCENARIOS
+                for mod in shock.load_scenario(p)["modifications"]
+                if mod["op"] == "close_edge" and mod.get("commodity")]
+    assert examples, (
+        "no shipped scenario closes a lane to ONE commodity. That field "
+        "settles the deferral russia_sanctioned.json apologises for, and "
+        "scenarios/russia_oil_embargo.json is meant to be its example."
+    )
+
+
 def test_closing_suez_reroutes_europe_and_raises_its_delivered_cost():
     """The M3 checkpoint, as a test. Closing Suez must strand the Gulf ->
     Mediterranean crude lane, empty the canal, and make Mediterranean crude
@@ -776,3 +791,91 @@ def test_cheapest_route_pays_the_premium_too():
     hot_cost, _ = shock.cheapest_route(shocked, "B", "crude_oil")
     assert base_cost == pytest.approx(5.0)
     assert hot_cost == pytest.approx(5.0 + 2.0 * 10.0)
+
+
+# ===================================================================== #
+#  M13 — close_edge takes an optional commodity
+# ===================================================================== #
+
+def test_omitting_the_commodity_still_closes_the_whole_lane():
+    """Every scenario written before M13 must keep its exact meaning. The
+    old form sets capacity to zero and leaves the commodity list alone —
+    closing is zero-capacity, not deletion (M3), so the map can still draw
+    a shut lane rather than lose the row."""
+    w = load(WORLD_FILE)
+    for mod in ({"op": "close_edge", "edge": "russia__japan"},
+                {"op": "close_edge", "edge": "russia__japan",
+                 "commodity": "all"},
+                {"op": "close_edge", "edge": "russia__japan",
+                 "commodity": "*"}):
+        after = shock.apply(w, {"name": "x", "modifications": [mod]})
+        assert after.edge("russia__japan").capacity == 0.0, mod
+        assert after.edge("russia__japan").commodities ==             w.edge("russia__japan").commodities, mod
+
+
+def test_a_per_commodity_closure_leaves_capacity_alone():
+    """The two halves of `close_edge` are different claims. Barring one
+    cargo does not shut the lane, so the capacity must not move — otherwise
+    a per-commodity ban would silently be a closure with extra steps."""
+    w = load(WORLD_FILE)
+    after = shock.apply(w, {"name": "x", "modifications": [
+        {"op": "close_edge", "edge": "russia__japan",
+         "commodity": "crude_oil"}]})
+    e = after.edge("russia__japan")
+    assert e.capacity == w.edge("russia__japan").capacity
+    assert e.commodities == ["lng"]
+
+
+def test_closing_a_commodity_a_lane_does_not_carry_is_an_error():
+    """Make silent failures loud. A pipeline carries crude and nothing
+    else, so banning grain from it would change nothing while reading like
+    a sanction that bit."""
+    w = load(WORLD_FILE)
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.plan(w, {"name": "x", "modifications": [
+            {"op": "close_edge", "edge": "russia__europe_nw__pipe",
+             "commodity": "grain"}]})
+    assert "does not carry" in str(e.value)
+    assert "crude_oil" in str(e.value), (
+        "the message should name what the lane DOES carry")
+
+
+def test_closing_an_unknown_commodity_is_an_error():
+    w = load(WORLD_FILE)
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.plan(w, {"name": "x", "modifications": [
+            {"op": "close_edge", "edge": "russia__japan",
+             "commodity": "semiconductors"}]})
+    assert "unknown commodity" in str(e.value)
+
+
+def test_per_commodity_closures_stack_and_the_second_ban_is_refused():
+    """Stacking is list concatenation, and the running state has to be
+    tracked or a repeated ban would report itself twice as an impact."""
+    w = load(WORLD_FILE)
+    after = shock.apply(w, {"name": "x", "modifications": [
+        {"op": "close_edge", "edge": "russia__japan",
+         "commodity": "crude_oil"},
+        {"op": "close_edge", "edge": "russia__japan", "commodity": "lng"}]})
+    assert after.edge("russia__japan").commodities == []
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.plan(w, {"name": "x", "modifications": [
+            {"op": "close_edge", "edge": "russia__japan",
+             "commodity": "crude_oil"},
+            {"op": "close_edge", "edge": "russia__japan",
+             "commodity": "crude_oil"}]})
+    assert "does not carry" in str(e.value)
+
+
+def test_a_per_commodity_closure_is_still_a_restriction():
+    """It only ever takes a column away from the LP, so the monotonicity
+    guarantee still applies to it and the report may still make the claim."""
+    assert shock.is_restriction({"modifications": [
+        {"op": "close_edge", "edge": "russia__japan",
+         "commodity": "crude_oil"}]})
+    w = load(WORLD_FILE)
+    base = solver.solve(w)
+    after = solver.solve(shock.apply(w, {"name": "x", "modifications": [
+        {"op": "close_edge", "edge": "russia__japan",
+         "commodity": "crude_oil"}]}))
+    assert after.total_cost >= base.total_cost - 1e-6

@@ -5,7 +5,7 @@
 
 {% macro arcs(arc_list) -%}
 {% for a in arc_list %}
-<path class="arc c-{{ a.commodity }}{% if a.mode == 'pipeline' %} pipe{% endif %}"
+<path class="arc c-{{ a.commodity }}{% if a.mode != 'sea' %} pipe{% endif %}"
       d="{{ a.path }}"
       stroke-width="{{ a.width }}" data-i="{{ loop.index0 }}"/>
 {% endfor %}

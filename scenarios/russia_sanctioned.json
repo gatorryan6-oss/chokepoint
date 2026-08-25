@@ -2,10 +2,19 @@
   "schema_version": 1,
   "name": "Russian exports to Europe sanctioned",
   "description": "Russia's direct lanes into Europe close: the Baltic sea route, the Druzhba pipeline into the EU, and the Ukrainian transit line. Asian lanes stay open.",
-  "notes": "A stylized import ban, not a production shut-in - the barrels still exist, they just cannot take these routes. Expect them to go east instead, and to watch europe_nw pay for longer hauls. KNOWN LIMITATION: `close_edge` shuts a lane for every commodity it carries, so this also stops Russian LNG and grain on the same lanes. The op set has no way to ban one commodity on one lane; that is logged as a deferral in BUILDLOG.md. Also worth watching: the model may relay Russian crude through Turkey to the Mediterranean, which is roughly what the real trade did.",
+  "notes": "A stylized import ban, not a production shut-in - the barrels still exist, they just cannot take these routes. Expect them to go east instead, and to watch europe_nw pay for longer hauls. THE LIMITATION THIS FILE USED TO CARRY IS FIXED (M13): `close_edge` shuts a lane for every commodity it carries, which is still what these three modifications mean and why this file is unchanged - but it now takes an optional `commodity`, so one cargo can be barred from a lane that stays open to the rest. `scenarios/russia_oil_embargo.json` is that scenario, and the two files side by side measure what the blunt version costs: closing these lanes to everything is +9.84% on the world bill against +8.52% for crude alone, and it stops the Sakhalin LNG Japan deliberately kept buying. Also worth watching: the model may relay Russian crude through Turkey to the Mediterranean, which is roughly what the real trade did.",
   "modifications": [
-    {"op": "close_edge", "edge": "russia__europe_nw"},
-    {"op": "close_edge", "edge": "russia__europe_nw__pipe"},
-    {"op": "close_edge", "edge": "russia__ukraine__pipe"}
+    {
+      "op": "close_edge",
+      "edge": "russia__europe_nw"
+    },
+    {
+      "op": "close_edge",
+      "edge": "russia__europe_nw__pipe"
+    },
+    {
+      "op": "close_edge",
+      "edge": "russia__ukraine__pipe"
+    }
   ]
 }

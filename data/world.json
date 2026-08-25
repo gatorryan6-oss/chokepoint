@@ -3523,12 +3523,11 @@
       "chokepoints": [],
       "commodities": [
         "crude_oil",
-        "lng",
         "grain"
       ],
-      "mode": "sea",
+      "mode": "overland",
       "capacity": null,
-      "note": "overland rail and road"
+      "note": "overland rail and road. NO LNG (M13): the Russia-China gas trade is Power-of-Siberia pipeline gas, a product this model does not carry; Russian LNG reaches Asia by sea and keeps doing so here"
     },
     {
       "id": "russia__india",
@@ -3674,12 +3673,11 @@
       "chokepoints": [],
       "commodities": [
         "crude_oil",
-        "lng",
         "grain"
       ],
-      "mode": "sea",
+      "mode": "overland",
       "capacity": null,
-      "note": "overland pipeline"
+      "note": "overland pipeline and rail. NO LNG (M13): the Caspian basin has no liquefaction, so there is no cargo to load; Central Asian gas reaches China as pipeline gas"
     },
     {
       "id": "caspian__europe_med",
@@ -3700,11 +3698,11 @@
       ],
       "commodities": [
         "crude_oil",
-        "lng",
         "grain"
       ],
-      "mode": "sea",
-      "capacity": null
+      "mode": "overland",
+      "capacity": null,
+      "note": "pipeline to a Black Sea port, then a short sea leg through the Bosphorus. NO LNG (M13): the Caspian basin has no liquefaction"
     },
     {
       "id": "caspian__turkey",
@@ -3722,13 +3720,11 @@
       },
       "chokepoints": [],
       "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
+        "crude_oil"
       ],
-      "mode": "sea",
+      "mode": "overland",
       "capacity": null,
-      "note": "BTC-style pipeline to the Med"
+      "note": "BTC-style pipeline to the Med. CRUDE ONLY (M13): the dataset's own description of this lane is a crude pipeline, and nothing else rides in the tube"
     },
     {
       "id": "ukraine__north_africa",
@@ -4075,12 +4071,11 @@
       "chokepoints": [],
       "commodities": [
         "crude_oil",
-        "lng",
         "grain"
       ],
-      "mode": "sea",
+      "mode": "overland",
       "capacity": null,
-      "note": "pipeline and rail"
+      "note": "pipeline and rail. NO LNG (M13): Canada-US gas trade is pipeline gas, not cryogenic cargo. Before this line existed the solver railed 109.4 Mt/yr of US LNG into Canada and shipped it back out again"
     },
     {
       "id": "canada__japan",
