@@ -987,13 +987,20 @@ def test_pricing_the_contest_does_not_change_how_much_gets_through():
         f"unmet demand moved {unmet[0]:,.1f} -> {unmet[1]:,.1f} Mt/yr when "
         "the contest was priced onto an already-binding throttle. With the "
         "ceiling fixed, total delivered tonnage is fixed and so is the "
-        "deficit — the premium re-sorts the queue, it does not shorten it.")
-    # ...and the composition really did move, or the test above is vacuous.
-    def by_key(s):
-        return {(x["node"], x["commodity"]): x["volume"] for x in s.shortages}
-    assert by_key(throttled) != by_key(contested), (
-        "the contested backtest produced an identical shortage composition "
-        "to the throttle-only one, so the premium changed nothing at all.")
+        "deficit — the premium cannot shorten the queue.")
+    # AMENDED AT M19.5, deliberately. The original second assertion was
+    # that the shortage COMPOSITION differs between the two worlds — true
+    # on the uniform-penalty model, where the premium was the only thing
+    # distinguishing one buyer from another and M14 proved it re-sorted
+    # the queue. With demand VALUES in the data (M18/M19.5), the values
+    # dominate the severity-1.0 fear differentials and the allocation can
+    # legitimately be identical in both worlds. What must still be true,
+    # and keeps this test non-vacuous: fear is not free — the contested
+    # bill exceeds the throttle-only bill by the premium paid by whatever
+    # still crosses.
+    assert (contested.total_cost - throttled.total_cost) > 100.0, (
+        "the contested backtest costs no more than the throttle-only one, "
+        "so the premium charged nothing at all — the contest op is dead.")
 
 
 # --------------------------------------------------------------------- #

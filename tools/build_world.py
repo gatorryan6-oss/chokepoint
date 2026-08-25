@@ -349,6 +349,39 @@ SOURCES = {
                     "Also the qualitative characterisation of South Asian "
                     "buyers as spot-reliant.",
     },
+    # ---- added by M19.5 (crude demand-side anchors, all retrieved and
+    # read 2026-08-25) ---------------------------------------------------
+    "eia_perf_profiles": {
+        "title": "EIA — Performance Profiles of Major Energy Producers "
+                 "2009, overview",
+        "url": "https://www.eia.gov/finance/performanceprofiles/overview.php",
+        "published": "2011-02-25",
+        "retrieved": "2026-08-25",
+        "used_for": "world oil demand fell 0.6% in 2008 and 1.7% in 2009 "
+                    "(to 84.3 mmbd) — 'the only decreases in world demand "
+                    "since 1983', after 24 consecutive years of increases",
+    },
+    "eia_tie_4550": {
+        "title": "EIA Today in Energy — 2011 Brief: Brent crude oil "
+                 "averages over $100 per barrel in 2011",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=4550",
+        "published": "2012-01-12",
+        "retrieved": "2026-08-25",
+        "used_for": "2011: Brent averaged $111.26/bbl — the first $100+ "
+                    "year — while GLOBAL DEMAND ROSE 1.2% (+1.1 million "
+                    "b/d) and non-OECD demand grew ~4%: the revealed floor "
+                    "under the crude core's willingness to pay",
+    },
+    "eia_tie_9530": {
+        "title": "EIA Today in Energy — 2012 Brief: average 2012 crude "
+                 "oil prices remain near 2011 levels",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=9530",
+        "published": "2013-01-10",
+        "retrieved": "2026-08-25",
+        "used_for": "2012: Brent averaged $111.67/bbl — the sustained "
+                    "$100+ regime continued (the annual series shows "
+                    "$108.56 in 2013 too)",
+    },
 }
 
 # THE MEASURE TRAP, recorded so nobody re-introduces it:
@@ -485,6 +518,71 @@ def lng_core_switch(core_share, share_src, share_note):
         tranche("switchable", round(1.0 - core_share, 4), share_src,
                 "the residual of the captive core's share",
                 LNG_SWITCH_VALUE, "recollection", _SWITCH_NOTE),
+    ]
+
+
+# --------------------------------------------------------------------------
+# CRUDE DEMAND TRANCHES (M19.5, by the human's decision at the M19 stop) —
+# so the ceiling contest under a binding strait is values-vs-values, never
+# a sourced LNG value against an arbitrary penalty. ONE GLOBAL structure,
+# because the anchors are world-level: the demand a doubling removes
+# (eia_wp_elasticities, short-run -0.07) and the revealed floor under
+# everything else (the world bought MORE crude through three years of
+# $108-112/bbl, eia_tie_4550 / eia_tie_9530 / eia_brent_annual; the only
+# demand declines since 1983 took a global financial crisis on top of
+# $97/bbl, eia_perf_profiles). Anchors predate 2026 by a decade — the
+# circularity rule holds.
+# --------------------------------------------------------------------------
+CRUDE_VALUE_PER_T = BRENT_2025_USD_BBL * BBL_PER_TONNE_CRUDE   # ~506.8 $/t
+
+# The ELASTIC MARGIN: the slice of world crude demand that a doubling of
+# delivered cost removes — share 0.07 straight from the sourced short-run
+# elasticity; its representative stop-price is the MEAN of the band it
+# leaves across (P0 to 2xP0 under the linear reading), 1.5 x P0.
+CRUDE_MARGIN_SHARE = 0.07
+CRUDE_MARGIN_VALUE = round(1.5 * CRUDE_VALUE_PER_T, 2)         # ~760.2 $/t
+
+# The CORE: where it actually stops has NEVER been observed — the world
+# has not sustained prices past ~$112/bbl — so the value is RECOLLECTION,
+# kept at the old uniform penalty's 1,000/t, with the sourced bound that
+# makes it honest: demand GREW at $815/t delivered (2011: $111.26/bbl x
+# 7.33), so the core is at least that; and it deliberately equals the old
+# SHORTAGE_PENALTY so untranched-vs-core comparisons change no regime.
+CRUDE_CORE_VALUE = 1000.0
+_CRUDE_CORE_NOTE = (
+    "where the crude core's willingness to pay actually ends has never "
+    "been observed: the world bought MORE crude at $111.26/bbl = ~$815/t "
+    "delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for "
+    "three straight years (eia_brent_annual, eia_tie_9530), and the only "
+    "demand declines since 1983 took a global financial crisis on top of "
+    "$97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above "
+    "the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 "
+    "so the relabelling is visible as exactly that."
+)
+_CRUDE_MARGIN_NOTE = (
+    f"1.5 x the 2025 delivered value of a tonne of crude "
+    f"(${BRENT_2025_USD_BBL}/bbl x {BBL_PER_TONNE_CRUDE} bbl/t = "
+    f"~${CRUDE_VALUE_PER_T:,.0f}/t): the mean stop-price of the slice "
+    "that leaves between 1x and 2x under the sourced short-run elasticity "
+    "of -0.07 (eia_wp_elasticities)."
+)
+_CRUDE_SHARE_NOTE = (
+    "the short-run price elasticity of crude demand averages -0.07 "
+    "(eia_wp_elasticities, crude-price level, Table 5): a doubling of "
+    "delivered cost removes ~7% of demand. World-level evidence, so one "
+    "global structure — no per-node split is claimed."
+)
+
+def crude_tranches():
+    """Built lazily because `q` (the annotated-quantity helper) is defined
+    further down the file, beside the other node helpers."""
+    return [
+        tranche("inelastic core", 1.0 - CRUDE_MARGIN_SHARE, "derived",
+                "the residual of the elastic margin. " + _CRUDE_SHARE_NOTE,
+                CRUDE_CORE_VALUE, "recollection", _CRUDE_CORE_NOTE),
+        tranche("elastic margin", CRUDE_MARGIN_SHARE, "derived",
+                _CRUDE_SHARE_NOTE,
+                CRUDE_MARGIN_VALUE, "derived", _CRUDE_MARGIN_NOTE),
     ]
 
 
@@ -1870,6 +1968,7 @@ def build():
     # Put crude demand on the same measure as crude supply. See
     # CRUDE_DEMAND_BASIS above for why this is a reconciliation and not a
     # fudge. Applied here, in one place, so it is impossible to miss.
+    crude_block = crude_tranches()          # M19.5: one global structure
     nodes_out = []
     for n in NODES:
         cons = dict(n["consumption"])
@@ -1894,8 +1993,16 @@ def build():
         # M18: the demand-side value structure, where the evidence supports
         # one. Nodes without a tranche block keep the uniform penalty — the
         # asymmetry is deliberate (Phase 4 kickoff: evidence-led coverage).
-        if "tranches" in n:
-            rec["tranches"] = n["tranches"]
+        # M19.5: crude's structure is GLOBAL (world-level anchors), so it
+        # attaches to every node that consumes crude at all; the LNG blocks
+        # stay per-node. The gate is the SCALED consumption this record
+        # actually carries, because the loader rightly refuses a value
+        # structure on demand that does not exist.
+        tr = dict(n.get("tranches", {}))
+        if cons["crude_oil"]["value"] > 0:
+            tr["crude_oil"] = crude_block
+        if tr:
+            rec["tranches"] = tr
         # M7: the representative port every sea distance was measured from.
         # Stored rather than left in the build script, because a later phase
         # that wants real geography needs it and should not have to re-derive

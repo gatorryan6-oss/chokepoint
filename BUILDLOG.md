@@ -41,8 +41,11 @@ Entry format:
   with sourced willingness-to-pay values so the LP can say "some paid,
   most did not" — scored against BOTH contested-Hormuz 2026 and the 2022
   Europe-outbids-Asia crisis, with tranche values anchored independently
-  of both events, never tuned. **M16–M19 ARE COMMITTED, and the build is
-  STOPPED at M19's own stop clause, waiting for the human.**
+  of both events, never tuned. **M16–M19.5 ARE COMMITTED. At the M19
+  stop the human chose to source a crude willingness-to-pay (M19.5)
+  before continuing; that is done, the verdict firmed up
+  values-vs-values, and the build proceeds to M20 (the 2022 backtest)
+  and M21 (the console).**
 - **THE M19 RESULT, in one paragraph.** The mechanism works where the
   data allows it — captive cores fed while switchable slices absorb the
   deficit, a fear-peel ladder stepping exactly at the switchable
@@ -322,6 +325,69 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M19.5: Crude demand gets a value structure (the human's choice at the M19 stop)
+
+- Shipped: **the cross-commodity comparison is values-vs-values, and the
+  verdict firmed up.** One GLOBAL crude structure on all 31 consumers
+  (world-level anchors): an **elastic margin, share 0.07 `derived`** from
+  the sourced short-run elasticity, **value 760.19/t `derived`** (1.5 ×
+  the 2025 delivered tonne); an **inelastic core, share 0.93, value
+  1,000.0 `recollection`** — never observed stopping, bounded below by
+  the sourced revealed floor (~$815/t: 2011 demand +1.2% at $111.26/bbl,
+  three years above $108, and the only declines since 1983 took a
+  financial crisis on top of $97 — `eia_tie_4550`, `eia_tie_9530`,
+  `eia_perf_profiles`, `eia_brent_annual`), deliberately equal to the old
+  penalty so the relabelling is visible. Census **525 → 649**. Baseline
+  unmoved AGAIN (±0.0000, same three e-08 tied flows). Sweep v2 and the
+  sensitivity records regenerated (their live-agreement guards fired as
+  designed and now pass against the new world).
+  **The re-score:** crude through contested Hormuz **−74.3%** (observed
+  −77.3 — the closest yet); Saudi −15.5% (toward the observed −26.6);
+  **grain through the contested strait 0.0% — M14's known-wrong −100%
+  grain row FIXED by nobody tuning anything** (crude's 760 margin loses
+  slots to untranched grain at 1,000, and reality's Gulf grain indeed
+  never stopped; the grain knife-edge flip is gone from sweep v2
+  entirely); **LNG −100.0% — the overshoot STANDS, values-vs-values,
+  24/24 sensitivity perturbations holding** (now including crude core
+  and margin ±20%). At severity 1.0 the fear differentials (11/16/104
+  per tonne) are an order below the value gaps, so contested ≡
+  throttle-only physically and fear only re-prices the crossing.
+  **Checkpoint met:** 229 passed, 1 skipped; `verify.py --restart` PASS;
+  `snapshots/current.json` re-frozen (649 quantities); DATA_NOTES M19.5
+  written; three behavioral pins amended in the open (see decisions).
+
+- Deferred: nothing new. (M20 and M21 proceed per the human's M19
+  decision — "re-score and continue".)
+
+- Open bugs: none.
+
+- Decisions:
+  * **The phase's answer on the overshoot, final form:** at
+    historically-evidenced demand values on every side, war-risk
+    insurance at any severity cannot push Gulf LNG through a throttled
+    Hormuz past crude and grain. Reality's surviving 6 Mt/yr belonged to
+    buyers above oil parity — a tail a two-tranche structure cannot see,
+    entangled with M11(d)'s vetting-and-flags evidence. Not tuned, not
+    asserted away; no non-zero-LNG test armed.
+  * **The crude core equals the old penalty ON PURPOSE.** Any number
+    picked for an unobserved stop-price is recollection; picking 1,000
+    makes the relabelling visible as exactly that and keeps
+    untranched-vs-core comparisons regime-neutral. The honest content is
+    the bound (≥ ~815 sourced) and the label, not the digits.
+  * **Three test amendments, each keeping the proven relationship and
+    updating the pinned value** (kickoff r2's escape hatch, exercised in
+    the open, full detail in DATA_NOTES M19.5): the M3.5 cut-off pin now
+    expects the share-weighted tranche average (983.2133, the M17
+    identity); the M14 composition assertion — true only of the
+    uniform-penalty engine — became "fear is not free" (contested bill >
+    throttled bill); the M15 picker pin now expects grain lanes beside
+    crude and asserts no-LNG, which is the claim that survives.
+  * **Grain's fix is the milestone's best evidence the values are
+    pointed the right way**: a row the model had wrong for two phases
+    corrected itself the moment crude demand stopped being uniformly
+    infinite-ish — with the observed behaviour reproduced and the
+    knife-edge dissolved.
 
 ## 2026-08-25 — M19: The overshoot, re-scored — and it did not close. STOPPED for the human.
 

@@ -2761,3 +2761,112 @@ Stopped. The options, laid out but NOT chosen:
 No tranche value was touched to move any number above. The tripwires
 (M10 direction, M14 LNG-deeper-than-crude, composition-not-total) all
 still pass on the tranched world.
+
+---
+
+## M19.5 — crude demand gets a value structure, and the verdict firms up (2026-08-25)
+
+At the M19 stop the human chose option (b): source a crude willingness to
+pay so the ceiling contest is values-vs-values, then re-score. Done — and
+the overshoot stands, now on ground that can carry it.
+
+### The anchors (retrieved 2026-08-25; a decade before either scored event)
+
+* **The elastic margin's SIZE**: short-run crude-price elasticity −0.07
+  (`eia_wp_elasticities`, already in hand) — a doubling of delivered cost
+  removes ~7% of demand.
+* **The revealed floor under everything else**: the world bought MORE
+  crude — demand +1.2% (+1.1 M b/d) — at $111.26/bbl in 2011, the first
+  $100+ year (`eia_tie_4550`), then paid $111.63 (2012, `eia_tie_9530`)
+  and $108.56 (2013, `eia_brent_annual`): three consecutive years above
+  **$815/t delivered** with demand growing throughout.
+* **What it took to make demand actually fall**: a global financial
+  crisis on top of $97/bbl — −0.6% (2008) and −1.7% (2009), "the only
+  decreases in world demand since 1983", after 24 straight years of
+  increases (`eia_perf_profiles`).
+
+### The structure (one GLOBAL block — the anchors are world-level)
+
+Every crude-consuming node (all 31) carries:
+
+* **inelastic core: share 0.93 (`derived`), value 1,000.0
+  (`recollection`)** — where the core actually stops has NEVER been
+  observed; the sourced floor is ~$815/t, and the value deliberately
+  equals the old uniform penalty so the relabelling is visible as exactly
+  that. The label carries the bound.
+* **elastic margin: share 0.07 (`derived` from the elasticity), value
+  760.19/t (`derived`)** — 1.5 × the 2025 delivered value of a tonne
+  ($69.14/bbl × 7.33), the mean stop-price of the slice that leaves
+  between 1× and 2× under the linear elasticity reading.
+
+Census **525 → 649** (+93 derived, +31 recollection — the 31 core values,
+each carrying the floor argument on its face). Baseline: **unchanged
+again** — total cost ±0.0000, prices identical, no shortage, nothing
+saturates, the same three tied Gulf-crude flows shuffling ±1.8e-08 Mt.
+
+### The re-score — three rows moved toward reality, one stood still
+
+With values on both sides, throttle-only and contested are now
+PHYSICALLY IDENTICAL at severity 1.0 — the fear differentials (11.0 /
+16.2 / 104.2 per tonne) are an order smaller than the value gaps, so the
+premium re-prices the crossing without re-sorting it:
+
+| | M14 (uniform) | M19 (LNG tranched) | **M19.5 (both tranched)** | observed |
+|---|---:|---:|---:|---:|
+| crude through Hormuz, contested | −70.9% | −70.9% | **−74.3%** | **−77.3%** |
+| grain through Hormuz, contested | **−100.0%** | −100.0% | **0.0%** | did not stop |
+| Saudi crude sold, contested | −9.5% | −9.5% | **−15.5%** | −26.6% |
+| LNG through Hormuz, contested | −100.0% | −100.0% | **−100.0%** | −93.2% |
+| the bill (throttled / contested) | 283,764 / 286,625 | 237,236 / 239,965 | **188,725 / 191,553** | — |
+
+* **The grain fix nobody tuned for.** M14 listed the grain row as a known
+  wrong ("Gulf grain imports did not stop in 2026; the model stops them
+  entirely — a knife-edge"). With crude's elastic margin at 760/t,
+  untranched grain (still worth the full penalty) outbids it for ceiling
+  slots and **keeps its entire baseline transit through the contested
+  strait — exactly what reality did.** The knife-edge is gone: sweep v2
+  (regenerated) now finds NO flip for grain at any severity to 2.0.
+* **Crude through the strait is the closest it has ever been** (−74.3%
+  vs −77.3% observed), and Saudi moved toward the observed −26.6%.
+* **The overshoot stands at −100.0%, and it is now a values-vs-values
+  result**: the LNG cores at oil parity (613.76) sit below crude's
+  elastic margin (760.19), which sits below grain and the crude core
+  (1,000). The marginal Hormuz slot is worth more to crude and grain
+  buyers than to any LNG buyer the two-tranche structure can see.
+  Sensitivity (regenerated, now 24 perturbations including the crude
+  core and margin at ±20%): **24 of 24 hold every conclusion.**
+
+### The phase's answer on the overshoot, stated once
+
+**At historically-evidenced demand values on every side, war-risk
+insurance at any severity cannot push Gulf LNG through a throttled
+Hormuz past crude and grain.** Reality's 6 Mt/yr of surviving LNG
+transit belonged to buyers whose effective willingness to pay exceeded
+oil parity — a tail above the captive core's average that a two-tranche
+approximation cannot represent, entangled with the contracts, vetting
+and flag politics M11(d) documented. The residual is no longer "a
+sourced value lost to an arbitrary penalty"; it is a measured,
+sensitivity-proofed statement about where the model's demand resolution
+ends. No non-zero-LNG direction test is armed — asserting the overshoot
+away would still be dishonest — and the M10/M14 direction tripwires all
+pass.
+
+### Three test amendments, deliberate and on the record
+
+The M19.5 data legitimately broke three behavioral pins; each was
+amended to keep the relationship it proved while updating the value it
+pinned (the kickoff r2's escape hatch, exercised in the open):
+
+1. `test_the_real_world_case_the_m3_5_price_fix_was_built_for` —
+   south_africa's cut-off price is now the share-weighted tranche
+   average **983.2133** (= 0.93×1,000 + 0.07×760.19, the M17 identity),
+   not the flat penalty; the price = dual + bound relationship is
+   asserted first, unchanged.
+2. `test_pricing_the_contest_does_not_change_how_much_gets_through` —
+   unmet stays pinned by the ceiling (unchanged); the "composition must
+   differ" half was true of the uniform-penalty model only, and is
+   replaced by "fear is not free": the contested bill must exceed the
+   throttle-only bill (it does, by the premium paid: +2,827.8).
+3. `test_the_shipped_contested_backtest_loads_from_the_picker` — the
+   panel now rightly shows grain lanes crossing contested Hormuz; the
+   claim that survives is that NO LNG crosses.

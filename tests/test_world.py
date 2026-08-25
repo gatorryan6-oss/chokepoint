@@ -286,8 +286,9 @@ def test_valid_tranches_load_as_plain_floats(tmp_path, raw):
     assert [t["label"] for t in ts] == ["captive core", "switchable"]
     assert ts[0]["share"] == 0.3 and isinstance(ts[0]["share"], float)
     assert ts[0]["value"] == 900.0 and isinstance(ts[0]["value"], float)
-    assert w.node("saudi_arabia").tranches == {}, (
-        "nodes without a tranche block stay untranched")
+    assert "lng" not in w.node("saudi_arabia").tranches, (
+        "a commodity without a tranche block stays untranched (Saudi "
+        "carries the M19.5 global crude structure, but no LNG tranches)")
 
 
 def test_tranche_shares_must_sum_to_one(tmp_path, raw):

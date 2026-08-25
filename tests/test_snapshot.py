@@ -437,7 +437,7 @@ def test_the_sensitivity_records_exist_and_one_replays_live():
     lng_through = sum(f["volume"] for f in sol.flows
                       if f["edge"] in ids and f["commodity"] == "lng")
     stored = next(r for r in data["sensitivity"]
-                  if r["case"] == "ALL cores x0.8")
+                  if r["case"] == "ALL LNG cores x0.8")
     assert abs(lng_through
                - stored["conclusions"]["lng_through_hormuz"]) < 1e-4, (
         "the stored sensitivity record for 'ALL cores x0.8' no longer "

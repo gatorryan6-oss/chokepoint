@@ -572,24 +572,36 @@ def test_a_cut_off_node_is_priced_at_exactly_the_penalty():
 
 def test_the_real_world_case_the_m3_5_price_fix_was_built_for():
     """south_africa with Hormuz shut — the one price in the shipped
-    scenarios that M2 got wrong. Pinned so it cannot come back."""
+    scenarios that M2 got wrong. Pinned so it cannot come back.
+
+    AMENDED AT M19.5, deliberately: south_africa's crude demand now
+    carries the global crude tranche structure, so a cut-off node prices
+    at the SHARE-WEIGHTED AVERAGE of its tranche values (the M17 probe's
+    identity), not at the flat penalty. The relationship M3.5 actually
+    proved — price = dual + shortage_bound_dual, both the solver's own
+    numbers — is unchanged and asserted first, as always."""
     w = shock.apply(load(WORLD_FILE), shock.load_scenario(
         ROOT / "scenarios" / "hormuz_closed.json"))
     sol = solver.solve(w)
     rec = next(p for p in sol.prices
                if p["node"] == "south_africa" and p["commodity"] == "crude_oil")
     assert rec["cut_off"] is True
-    # THE CLAIM M3.5 PROVED, which is about the relationship and holds for any
-    # data: at a cut-off node the two duals sum to exactly the penalty. Assert
-    # that first, because it is the part that must never break.
+    # THE CLAIM M3.5 PROVED, generalised at M17: at a cut-off node the two
+    # duals sum to what the node's buyers would have paid — the
+    # share-weighted tranche values (the flat penalty is the one-tranche
+    # special case). Assert the relationship first; it must never break.
+    node = next(n for n in w.nodes if n.id == "south_africa")
+    expected = sum(t["share"] * t["value"]
+                   for t in solver.tranches_of(node, "crude_oil"))
     assert rec["dual"] + rec["shortage_bound_dual"] == pytest.approx(
-        solver.SHORTAGE_PENALTY, abs=1e-6)
-    assert rec["price"] == pytest.approx(solver.SHORTAGE_PENALTY, abs=1e-6)
-    # The split between them is the freight to reach south_africa, so these
-    # two DO move when distances do. Updated at M7 (measured distances);
-    # they were 1003.50 / -3.50 on M1's map estimates.
-    assert rec["dual"] == pytest.approx(1001.3055, abs=1e-4)
-    assert rec["shortage_bound_dual"] == pytest.approx(-1.3055, abs=1e-4)
+        expected, abs=1e-6)
+    assert rec["price"] == pytest.approx(expected, abs=1e-6)
+    # The split between them is data-dependent (freight and the tranche
+    # bound duals), so it moves when distances or values do: 1003.50/-3.50
+    # on M1's estimates, 1001.3055/-1.3055 after M7, and these after the
+    # M19.5 crude tranches.
+    assert rec["dual"] == pytest.approx(1000.6784, abs=1e-4)
+    assert rec["shortage_bound_dual"] == pytest.approx(-17.4651, abs=1e-4)
 
 
 # ==================================== the scenarios that ship with the repo

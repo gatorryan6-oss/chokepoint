@@ -526,8 +526,15 @@ def test_the_shipped_contested_backtest_loads_from_the_picker(client):
     assert r.status_code == 200
     vm = r.get_json()["vm"]
     assert vm["chokepoint_panel"]["hormuz"]["contested"] is True
-    # M14: LNG stops crossing entirely, crude takes the whole ceiling.
+    # M14: LNG stops crossing entirely. AMENDED AT M19.5: grain is BACK in
+    # the strait — with crude's elastic margin valued at 760/t, untranched
+    # grain (still worth the full penalty) outbids it for ceiling slots,
+    # which also happens to be what reality did (Gulf grain imports never
+    # stopped in 2026; M14 listed the old -100% grain row as a known
+    # wrong). The claim that survives every re-scoring is that no LNG
+    # crosses.
     lanes = vm["chokepoint_panel"]["hormuz"]["lanes"]
-    assert all(l["commodity"] == "crude_oil" for l in lanes), (
-        "something other than crude is still crossing a contested, throttled "
-        f"Hormuz: {[(l['commodity'], l['volume']) for l in lanes]}")
+    assert all(l["commodity"] != "lng" for l in lanes), (
+        "LNG is crossing a contested, throttled Hormuz: "
+        f"{[(l['commodity'], l['volume']) for l in lanes]}")
+    assert any(l["commodity"] == "crude_oil" for l in lanes)
