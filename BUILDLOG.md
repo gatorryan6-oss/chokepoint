@@ -33,8 +33,8 @@ Entry format:
   the 2026 Hormuz backtest that scores them — and M10 did, with the results
   two bullets down.
 - **PHASE 3 IS UNDER WAY: contested-strait rationing (DATA_NOTES fix #6),
-  chosen by the human on 2026-08-25. M11 is committed; next milestone:
-  M12 (the mechanism in the engine).** The spec is `chokepoint_phase3_kickoff.md` — M11 through M15,
+  chosen by the human on 2026-08-25. M11–M12 are committed; next
+  milestone: M13 (the model warts).** The spec is `chokepoint_phase3_kickoff.md` — M11 through M15,
   committed after an adversarial review pass (kickoff-spec-reviewer,
   2026-08-25); read it before touching the engine. In one line: price a
   contested strait's war-risk per tonne from sourced components
@@ -161,9 +161,9 @@ Entry format:
 - **Dataset:** `data/world.json` — 31 nodes, 109 edges, 6 chokepoints, three
   commodities, baseline year 2025, everything in Mt/yr. Regenerate with
   `python tools/build_world.py`. Provenance is attached to every one of its
-  499 quantities: **82 sourced, 219 derived, 156 computed:searoute@1.6.0,
+  509 quantities: **87 sourced, 224 derived, 156 computed:searoute@1.6.0,
   42 unverified recollection** (`python -m engine sources` prints the census
-  from the data itself). Recollection fell 149 → 53 at M7, held at M8 (which
+  from the data itself; M12's war-risk block added 5 sourced + 5 derived). Recollection fell 149 → 53 at M7, held at M8 (which
   replaced derived numbers with better-argued derived ones), and fell to 47
   at M9. The `eia_faq_709:total_liquids` tier is now **empty** and the loader
   runs warning-free. Recollection fell again at M9.5, to 42. What is left:
@@ -242,6 +242,71 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M12: The mechanism in the engine — the model can be afraid
+
+- Shipped: **`contest_chokepoint`, the seventh scenario op.** A contested
+  strait stays open and charges fear: every (edge, commodity) column whose
+  edge transits it pays `war_risk_premium[commodity] × severity` in the
+  LP's objective — the same cost vector the M3.5 tie-break reuses, so both
+  HiGHS calls see identical economics (probed against scipy 1.18.1 first,
+  per the hard rule). The premium schedule is DATA in `world.json`
+  (`war_risk` block: rate 3% of hull per transit at severity 1.0, hulls,
+  cargos, premiums — crude **10.995/t**, grain **16.1538/t**, LNG
+  **104.1667/t**, all with provenance; the loader refuses a dataset
+  without it and re-checks the product like M8's capacity identity).
+  Severities stack by ADDITION; severity 0 is a bit-exact no-op
+  (test-pinned); the baseline is never contested, and the snapshot proves
+  it: dataset CHANGED (+10 quantities), solution ZERO differences.
+  `cheapest_route()` pays the premium in its hand-walk;
+  `Diff.freight_delta` sees it through the flow records; the monotonicity
+  verdict now reads "restricts or taxes" (CLI + console); the console
+  needed only an action-text line — `/api/shock` takes the op through the
+  existing pipe (driven live: bill +98.2% matches the CLI, action chip
+  shows the premiums, console errors zero). Worked example:
+  `scenarios/hormuz_contested.json`. Census 499 → **509** (87 sourced /
+  224 derived / 156 computed / 42 recollection). 15 new tests.
+  **Checkpoint met:** the CLI runs a contest scenario from a file and the
+  report's "what the scenario did" block shows the premium; the toy-world
+  test pins the allocation flip both ways round; 183 passed, 1 skipped;
+  `verify.py --restart` PASS; `snapshots/current.json` re-frozen.
+
+- Deferred: nothing new. (M13: the model warts; M14: the contested
+  backtest and the severity sweep; M15: the console control and the
+  rent-vs-fear panel decomposition.)
+
+- Open bugs: none.
+
+- Decisions (the four the human made 2026-08-25, plus two structural):
+  * **Severity 1.0 = 3% of hull value per transit, hull cover only.**
+    Midpoint of 2Q26's 1–5%, top of Howden's March 2–3%, bottom of July's
+    3–10%. Cargo cover would roughly double it — which is severity 2.0 on
+    the dial, so the sensitivity costs nothing to explore.
+  * **The contest lives on the chokepoint** (`contested_severity`,
+    scenario state, M8's throttle pattern) **and solve() prices it** while
+    building the LP. The alternative — per-commodity edge costs — would
+    have grown the schema of all 109 edges for one feature.
+  * **One model cost unit is read as one US dollar per tonne**, argued
+    from measurement: freight is 1.0/t per 1,000 km in-model vs $1.0–1.5
+    real — honest to ~50%, inside the rate band's own spread.
+  * **The monotonicity claim extends to contests by a second argument** —
+    raising a cost coefficient cannot lower a minimisation's optimum —
+    and the wording on screen now names both ("restricts or taxes").
+  * **Contest severities ADD when stacked** (escalations compound, like
+    capacity halvings), which is also what keeps every stacked contest
+    cost-monotone against any starting world under `is_restriction()`.
+  * **A world with no premium schedule refuses to be contested**, loudly:
+    a silent no-op would look exactly like a finding ("fear changes
+    nothing") while being a missing number. Toy worlds must set
+    `World.war_risk_premium` before they can be afraid.
+  * **First measurement, and the mechanism is right on arrival** (fear
+    alone, no throttle): total cost +98.2% with ZERO shortage; Hormuz
+    transit −45% through a fully open strait; the Saudi East-West bypass
+    opens at 249 Mt/yr on price alone; Iraq (no bypass) strands 86.6 Mt;
+    Qatari LNG loses only 6% because its buyers are captive and pay the
+    104.17/t. The hand-check validates the premium inside the duals:
+    China's crude dual 11.17 → 22.17/t against the walk's identical
+    number. Full write-up in `DATA_NOTES.md` M12.
 
 ## 2026-08-25 — M11: Sourcing pass 3 — the price of a contested strait
 

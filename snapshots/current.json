@@ -1,7 +1,7 @@
 {
   "census": {
     "computed:searoute@1.6.0": 156,
-    "derived": 219,
+    "derived": 224,
     "doe_rglng_uprate": 1,
     "eia_hormuz": 2,
     "eia_ies": 11,
@@ -9,10 +9,15 @@
     "eia_lng_2025": 4,
     "eia_steo_3d": 14,
     "eia_steo_chokepoints": 6,
+    "howden_hormuz": 1,
     "jodi_conversion": 1,
+    "martool_kmx": 1,
     "recollection": 42,
+    "riviera_lng": 1,
     "sca_2023": 1,
-    "usda_grain": 41
+    "usda_grain": 41,
+    "usgc_vessels": 1,
+    "yahoo_pandi": 1
   },
   "flows": {
     "argentina__brazil|lng": 0.7495,
@@ -97,12 +102,12 @@
   "meta": {
     "chokepoints": 6,
     "edges": 109,
-    "label": "m9.5-lng-balance",
+    "label": "unlabelled",
     "nodes": 31,
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "tie_broken": true,
     "world": "data/world.json",
-    "world_sha256": "e57a619e5189752434e3f8d9177ecfadb32495727aa6ff2b8a823ca8fc617cad"
+    "world_sha256": "650867878cdca9de38b951dcb1bfe3a12e5ee64de83ffb5f33ca65acc0980701"
   },
   "prices": {
     "argentina|crude_oil": {

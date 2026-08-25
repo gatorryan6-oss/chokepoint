@@ -74,6 +74,13 @@ class Chokepoint:
     capacity_real: float | None = None   # the all-cargo ceiling, Mt/yr
     modelled_share: float = 1.0          # the fraction crude/LNG/grain claim
     capacity_basis: str = "observed_peak"
+    # M12: SCENARIO state, never dataset state. A contested chokepoint
+    # charges the world's war-risk premium per tonne, times this severity,
+    # on every lane that transits it. The baseline is never contested — the
+    # loader does not read this field from a file; only a scenario's
+    # `contest_chokepoint` op (engine/shock.py) sets it, which is why it
+    # defaults to 0.0 here and why the solver adds nothing when it is 0.
+    contested_severity: float = 0.0
 
     def __post_init__(self):
         # Keep the product identity true by construction. A hand-built
@@ -91,6 +98,12 @@ class World:
     chokepoints: list         # list[Chokepoint]
     raw: dict                 # the annotated JSON, provenance intact
     warnings: list = field(default_factory=list)
+    # M12: the war-risk premium schedule — commodity id -> cost units per
+    # tonne per transit of a CONTESTED chokepoint, at severity 1.0. Dormant
+    # until a scenario contests something. Empty means this world has no
+    # schedule (hand-built toys); the real dataset must carry one, and
+    # `load()` refuses a file without it.
+    war_risk_premium: dict = field(default_factory=dict)
 
     # -- lookups, so nothing downstream rebuilds these by hand ----------
     def node(self, node_id):
@@ -349,6 +362,56 @@ def load(path):
                           distance_km=_value(e.get("distance_km"),
                                              f"edge {eid!r} distance_km")))
 
+    # ---- war risk (M12) ----------------------------------------------
+    # The premium a CONTESTED chokepoint charges per tonne, by commodity.
+    # Required of a real dataset for the same reason capacity_real is: a
+    # scenario op (`contest_chokepoint`) consumes it, and a dataset that
+    # silently lacked it would make every contest scenario a no-op that
+    # LOOKS like a finding ("fear changes nothing") while actually being a
+    # missing number. The block also carries its own derivation
+    # (rate x hull / cargo), and the product is checked here exactly as a
+    # chokepoint's capacity = capacity_real x modelled_share is.
+    war_risk_premium = {}
+    wr = raw.get("war_risk")
+    if not isinstance(wr, dict):
+        problems.append(
+            "the dataset has no 'war_risk' block. Since M12 a real dataset "
+            "must state what a contested chokepoint charges per tonne — "
+            "regenerate with python tools/build_world.py."
+        )
+    else:
+        rate = _value(wr.get("rate_of_hull_value"), "war_risk rate")
+        prem = wr.get("premium_per_tonne") or {}
+        hulls = wr.get("hull_value_usd") or {}
+        cargos = wr.get("cargo_per_transit_t") or {}
+        for c in commodities:
+            v = _value(prem.get(c), f"war_risk premium_per_tonne[{c!r}]")
+            if v is None or v < 0:
+                problems.append(
+                    f"war_risk premium_per_tonne[{c!r}] is {v!r}; every "
+                    "commodity needs a non-negative premium, even if zero, "
+                    "so a gap can never be mistaken for a zero."
+                )
+                continue
+            hull = _value(hulls.get(c), f"war_risk hull_value_usd[{c!r}]")
+            cargo = _value(cargos.get(c),
+                           f"war_risk cargo_per_transit_t[{c!r}]")
+            if None in (rate, hull, cargo) or not cargo:
+                problems.append(
+                    f"war_risk for {c!r} is missing its derivation — rate, "
+                    "hull_value_usd and cargo_per_transit_t must all be "
+                    "present so the premium on screen can be taken apart."
+                )
+            elif abs(v - rate * hull / cargo) > 1e-3:
+                problems.append(
+                    f"war_risk premium_per_tonne[{c!r}] is {v} but rate "
+                    f"{rate} x hull {hull} / cargo {cargo} = "
+                    f"{rate * hull / cargo:.4f}. The solver consumes the "
+                    "premium, so a stated derivation that does not produce "
+                    "the stated number is a plausible-but-wrong figure."
+                )
+            war_risk_premium[c] = v
+
     if problems:
         raise WorldIntegrityError(
             f"{path} failed {len(problems)} integrity check(s):\n  - "
@@ -356,7 +419,8 @@ def load(path):
         )
 
     world = World(commodities=commodities, nodes=nodes, edges=edges,
-                  chokepoints=chokepoints, raw=raw, warnings=warnings)
+                  chokepoints=chokepoints, raw=raw, warnings=warnings,
+                  war_risk_premium=war_risk_premium)
 
     # ---- reachability: can every consumer actually be supplied? ------
     # Checked per commodity, because a lane that carries grain may not carry

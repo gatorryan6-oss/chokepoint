@@ -307,6 +307,31 @@ def solve(world):
     for col in transit_cols.values():
         cost[col] = TRANSSHIPMENT_COST
 
+    # ---- war-risk premium on CONTESTED chokepoints (M12) -------------
+    # A contested strait does not narrow; it frightens, and the market
+    # prices the fear per transit. Each (edge, commodity) column whose edge
+    # transits a contested chokepoint pays the world's per-tonne premium
+    # for that commodity, times the severity — once per contested passage,
+    # because a voyage through two contested straits buys two premiums.
+    # The premium lands in the SAME cost vector the tie-break reuses for
+    # its ceiling row, so both HiGHS calls see identical economics (probed
+    # at M12). When nothing is contested this whole block adds nothing and
+    # the LP is bit-identical to the pre-M12 one — the baseline is never
+    # contested, so severity 0 being an exact no-op is load-bearing.
+    contested = {cp.id: cp.contested_severity for cp in world.chokepoints
+                 if cp.contested_severity > 0.0}
+    war_extra = {}
+    if contested:
+        premium = world.war_risk_premium
+        for (eid, c, _d), col in flow_cols.items():
+            sev = sum(contested.get(cpid, 0.0)
+                      for cpid in edge_by_id[eid].chokepoints)
+            if sev > 0.0:
+                extra = sev * premium.get(c, 0.0)
+                if extra:
+                    cost[col] += extra
+                    war_extra[(eid, c)] = extra
+
     # ---- bounds ------------------------------------------------------
     bounds = [(0.0, None)] * n_cols
     for n in nodes:
@@ -444,12 +469,16 @@ def solve(world):
             continue
         e = edge_by_id[eid]
         frm, to = (e.frm, e.to) if d == FORWARD else (e.to, e.frm)
+        # The reported cost is what the OBJECTIVE charged this flow — freight
+        # plus any war-risk premium — so diff.freight_delta stays the honest
+        # measure of a reroute under a contest scenario too. war_extra is
+        # empty unless something is contested, so the baseline is unchanged.
         flows.append({
             "edge": eid, "commodity": c, "volume": v,
             "from": frm, "to": to,
             "direction": "forward" if d == FORWARD else "backward",
             "chokepoints": list(e.chokepoints),
-            "cost": e.cost * v,
+            "cost": (e.cost + war_extra.get((eid, c), 0.0)) * v,
         })
 
     shortages = [

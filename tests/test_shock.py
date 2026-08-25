@@ -659,3 +659,120 @@ def test_closing_suez_reroutes_europe_and_raises_its_delivered_cost():
         "European delivered costs must rise when the canal shuts"
     )
     assert d.impact[0]["extra_cost"] > 0
+
+
+# ==================================== contested chokepoints (M12)
+
+def two_cargo_strait(crude_premium, lng_premium, strait_cap=10.0):
+    """P produces 10 crude and 10 LNG; B needs 10 of each; ONE strait
+    between them passes `strait_cap` in total. With the strait at half of
+    total demand, the solver must choose which cargo gets the slots — the
+    situation the whole mechanism exists for."""
+    return World(
+        commodities=["crude_oil", "lng"],
+        nodes=[Node(id="P", name="P", xy=(0, 0),
+                    production={"crude_oil": 10.0, "lng": 10.0},
+                    consumption={"crude_oil": 0.0, "lng": 0.0}),
+               Node(id="B", name="B", xy=(1, 0),
+                    production={"crude_oil": 0.0, "lng": 0.0},
+                    consumption={"crude_oil": 10.0, "lng": 10.0})],
+        edges=[Edge(id="PB", frm="P", to="B", cost=5.0, capacity=None,
+                    chokepoints=["strait"],
+                    commodities=["crude_oil", "lng"],
+                    mode="sea", distance_km=5000.0)],
+        chokepoints=[Chokepoint(id="strait", name="Strait", xy=(0.5, 0),
+                                capacity=strait_cap)],
+        raw={},
+        war_risk_premium={"crude_oil": crude_premium, "lng": lng_premium})
+
+
+def contest(severity=1.0, chokepoint="strait"):
+    return scenario({"op": "contest_chokepoint", "chokepoint": chokepoint,
+                     "severity": severity})
+
+
+def test_premium_asymmetry_decides_who_wins_the_marginal_slot():
+    """THE HEADLINE MECHANISM, pinned on a hand-built world. At a binding
+    strait every shipped tonne averts the same shortage penalty, so the
+    war-risk premium is what separates the cargoes: whichever pays less
+    fear per tonne takes the slots. Run the same world both ways round so
+    the test pins the ASYMMETRY deciding, not some accident of ordering."""
+    # LNG premium 10x crude -> crude sails, LNG goes short.
+    w = two_cargo_strait(crude_premium=10.0, lng_premium=100.0)
+    sol = solver.solve(shock.apply(w, contest()))
+    assert sol.flow_on("PB", "crude_oil") == pytest.approx(10.0)
+    assert sol.shortage_at("B", "lng") == pytest.approx(10.0)
+    # Premiums reversed -> the SAME world flips: LNG sails, crude short.
+    w2 = two_cargo_strait(crude_premium=100.0, lng_premium=10.0)
+    sol2 = solver.solve(shock.apply(w2, contest()))
+    assert sol2.flow_on("PB", "lng") == pytest.approx(10.0)
+    assert sol2.shortage_at("B", "crude_oil") == pytest.approx(10.0)
+
+
+def test_contest_charges_the_premium_but_closes_nothing():
+    """Fear is a price, not a wall: with the strait UNCONSTRAINED, a
+    contest changes what shipping costs and nothing about what can move.
+    10 crude + 10 LNG at freight 5, premiums 10 and 100 at severity 2:
+    bill = 20 x 5 + 10 x (2x10) + 10 x (2x100) = 2,300."""
+    w = two_cargo_strait(crude_premium=10.0, lng_premium=100.0,
+                         strait_cap=1000.0)
+    sol = solver.solve(shock.apply(w, contest(severity=2.0)))
+    assert sol.flow_on("PB", "crude_oil") == pytest.approx(10.0)
+    assert sol.flow_on("PB", "lng") == pytest.approx(10.0)
+    assert not sol.shortages
+    assert sol.total_cost == pytest.approx(20 * 5 + 10 * 20 + 10 * 200)
+
+
+def test_contest_severities_stack_by_addition():
+    """Stacking means escalation: two contests of the same strait ADD, the
+    way two halvings of a capacity compound — and addition is what keeps
+    every stacked contest cost-monotone against the baseline."""
+    w = two_cargo_strait(10.0, 100.0)
+    both = scenario(
+        {"op": "contest_chokepoint", "chokepoint": "strait",
+         "severity": 1.0},
+        {"op": "contest_chokepoint", "chokepoint": "strait",
+         "severity": 0.5})
+    actions = shock.plan(w, both)
+    assert [a["value"] for a in actions] == [1.0, 1.5]
+    assert [a["was"] for a in actions] == [0.0, 1.0]
+    shocked = shock.apply(w, both)
+    assert shocked.chokepoint("strait").contested_severity == 1.5
+    # And the action carries the resulting premiums so a report can show
+    # them without re-deriving: 1.5 x 10 and 1.5 x 100.
+    assert actions[-1]["premiums_per_tonne"] == {"crude_oil": 15.0,
+                                                 "lng": 150.0}
+
+
+def test_contest_validation_refuses_nonsense_loudly():
+    w = two_cargo_strait(10.0, 100.0)
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.plan(w, contest(chokepoint="straut"))
+    assert "straut" in str(e.value), "the error should name the bad id"
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.plan(w, contest(severity=-1.0))
+    assert "negative" in str(e.value).lower()
+    with pytest.raises(shock.ScenarioError):
+        shock.plan(w, contest(severity="scary"))
+    # A world with no premium schedule cannot be contested — a silent no-op
+    # here would look exactly like a finding ("fear changes nothing").
+    bare = tiny([node("A", produces=10), node("C", consumes=10)],
+                [edge("AC", "A", "C", cost=5.0, chokepoints=["x"])],
+                chokepoints=[Chokepoint(id="x", name="X", xy=(0, 0),
+                                        capacity=100.0)])
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.plan(bare, scenario({"op": "contest_chokepoint",
+                                   "chokepoint": "x"}))
+    assert "war_risk" in str(e.value)
+
+
+def test_cheapest_route_pays_the_premium_too():
+    """The hand-walk must see the same economics as the LP, or every
+    contested dual would sit above the check by exactly the premium and
+    the gap would be misread as congestion."""
+    w = two_cargo_strait(10.0, 100.0, strait_cap=1000.0)
+    shocked = shock.apply(w, contest(severity=2.0))
+    base_cost, _ = shock.cheapest_route(w, "B", "crude_oil")
+    hot_cost, _ = shock.cheapest_route(shocked, "B", "crude_oil")
+    assert base_cost == pytest.approx(5.0)
+    assert hot_cost == pytest.approx(5.0 + 2.0 * 10.0)

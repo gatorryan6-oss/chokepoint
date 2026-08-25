@@ -227,3 +227,34 @@ def test_total_liquids_mismatch_is_retired(tmp_path, raw):
         "the mismatch detector no longer fires — retiring the mismatch must "
         "not mean deleting the check that would catch it coming back"
     )
+
+
+# ------------------------------------------------- war risk (M12)
+
+def test_missing_war_risk_block_is_refused(tmp_path, raw):
+    data = copy.deepcopy(raw)
+    del data["war_risk"]
+    expect_refusal(tmp_path, data, "war_risk", "build_world")
+
+
+def test_war_risk_premium_must_match_its_own_derivation(tmp_path, raw):
+    data = copy.deepcopy(raw)
+    data["war_risk"]["premium_per_tonne"]["lng"]["value"] += 5.0
+    expect_refusal(tmp_path, data, "premium_per_tonne", "lng")
+
+
+def test_war_risk_premium_missing_a_commodity_is_refused(tmp_path, raw):
+    data = copy.deepcopy(raw)
+    del data["war_risk"]["premium_per_tonne"]["grain"]
+    expect_refusal(tmp_path, data, "grain")
+
+
+def test_loader_exposes_the_premium_schedule():
+    w = load(WORLD_FILE)
+    assert set(w.war_risk_premium) == set(w.commodities), (
+        "every commodity needs a premium, even if zero, so a gap can never "
+        "be mistaken for a zero")
+    assert all(v > 0 for v in w.war_risk_premium.values())
+    # The asymmetry that IS the mechanism: LNG pays far more fear per tonne
+    # than crude, because the hull is dearer and the cargo lighter.
+    assert w.war_risk_premium["lng"] > 5 * w.war_risk_premium["crude_oil"]

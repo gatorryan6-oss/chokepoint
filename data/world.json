@@ -103,6 +103,48 @@
       "published": "last updated 2024-04-11",
       "retrieved": "2026-08-24",
       "used_for": "country detail for producers/consumers the STEO tables aggregate away. NOTE THE MEASURE MISMATCH — see below."
+    },
+    "howden_hormuz": {
+      "title": "Howden Re Business Intelligence — Strait of Hormuz: (Re)insurance impact from recent events in the Middle East (19-page PDF, text extracted with pypdf)",
+      "url": "https://www.howdenre.com/sites/howdenre.howdenprod.com/files/2026-03/HowdenRe_Strait_of_Hormuz_report_March272026.pdf",
+      "published": "2026-03-26",
+      "retrieved": "2026-08-25",
+      "used_for": "war-risk premium rates (% of vessel value, PER TRANSIT: pre-conflict ~0.10-0.125%, March 2026 2-3%, Lloyd's CEO ~5% peak) and the tanker/LNG hull value range USD 200-300m, average USD 250m"
+    },
+    "yahoo_pandi": {
+      "title": "Yahoo Finance — Shipping Costs Surge as Insurers Drop War Risk Protection in Gulf",
+      "url": "https://finance.yahoo.com/news/shipping-costs-surge-insurers-drop-143000136.html",
+      "published": "March 2026",
+      "retrieved": "2026-08-25",
+      "used_for": "the representative USD 100M VLCC hull value (stated explicitly; the same figure is used as the worked example by howden_hormuz and by Gulf News and Fairway ETA pieces read at M11), and the P&I war-risk cancellations of early March 2026"
+    },
+    "martool_kmx": {
+      "title": "Martool — Kamsarmax Bulk Carrier: Size, Cargo, Rates and BPI (commercial reference page)",
+      "url": "https://martool.com/markets/vessels/bulk-carriers/kamsarmax",
+      "published": "2024 figures",
+      "retrieved": "2026-08-25",
+      "used_for": "Panamax/Kamsarmax bulker values: newbuild USD 35-45M, 5-year-old USD 25-38M, DWT 80-90k"
+    },
+    "eia_tankers": {
+      "title": "EIA Today in Energy — Oil tanker sizes range from general purpose to ultra-large crude carriers on AFRA scale",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=17991",
+      "published": "2014-09-16",
+      "retrieved": "2026-08-25",
+      "used_for": "VLCC cargo capacity of 1.9-2.2 million barrels of crude per voyage"
+    },
+    "riviera_lng": {
+      "title": "Riviera Maritime Media — LNG shipping by numbers",
+      "url": "https://www.rivieramm.com/opinion/opinion/lng-shipping-by-numbers-36027",
+      "published": "2015-08-21",
+      "retrieved": "2026-08-25",
+      "used_for": "a fully loaded ~170,000 m3 LNG carrier transports about 72,000 tonnes of LNG (cargo physics; the 2015 date is harmless for a tonnage figure)"
+    },
+    "usgc_vessels": {
+      "title": "US Grains Council — Common Grain Vessel Sizes (1-page PDF, text extracted with pypdf)",
+      "url": "https://grains.org/mexico/wp-content/uploads/sites/7/2018/02/USGC-Grain-Vessels-12-13-17.pdf",
+      "published": "2017-12-13",
+      "retrieved": "2026-08-25",
+      "used_for": "Panamax grain cargo of 60,000-69,000 metric tons of corn/sorghum per shipment (2.4-2.7 million bushels)"
     }
   },
   "conversions": {
@@ -115,6 +157,65 @@
       "value": 7.4949,
       "basis": "365 days / 48.7 Bcf of natural gas per million tonnes of LNG. NOT DOE's 51.75, which converts DRY NATURAL GAS; the source data measures LNG trade.",
       "src": "doe_rglng_uprate"
+    }
+  },
+  "war_risk": {
+    "note": "What a CONTESTED chokepoint charges per tonne moved through it, per unit of scenario severity. Severity 1.0 is the 2Q26 Hormuz rate of 3% of hull value per transit, hull cover only; premium_per_tonne = rate x hull_value_usd / cargo_per_transit_t with one model cost unit read as one US dollar per tonne. The baseline is never contested; only a scenario's contest_chokepoint op activates these numbers.",
+    "rate_of_hull_value": {
+      "value": 0.03,
+      "src": "derived",
+      "note": "AWRP as a fraction of hull value per transit at severity 1.0. Chosen by the human (2026-08-25) from the sourced 2026 trajectory: 2Q26 indicative band 1-5% with worked example at 2% (Fairway ETA, commercial blog), March 2-3% and Lloyd's-CEO ~5% peak (howden_hormuz), July 3-10% (Marsh via The National). 3% is the midpoint of the 2Q26 band, the top of March and the bottom of July. Hull cover only; cargo cover can roughly double it (howden_hormuz), kept as a DATA_NOTES sensitivity."
+    },
+    "hull_value_usd": {
+      "crude_oil": {
+        "value": 100000000.0,
+        "src": "yahoo_pandi",
+        "note": "USD 100M VLCC, stated explicitly; the same figure is the worked example in howden_hormuz, Gulf News and Fairway ETA pieces read at M11."
+      },
+      "lng": {
+        "value": 250000000.0,
+        "src": "howden_hormuz",
+        "note": "'average value of most tankers/LNG values are between USD 200-300m'; the document's own arithmetic assumes USD 250m. Cross-check: a ~170k m3 newbuild was USD 200-210m in 2015 (riviera_lng)."
+      },
+      "grain": {
+        "value": 35000000.0,
+        "src": "martool_kmx",
+        "note": "Kamsarmax newbuild USD 35-45M (2024), 5-year-old USD 25-38M; 35 is the newbuild low end, a fair fleet representative between the two bands."
+      }
+    },
+    "cargo_per_transit_t": {
+      "crude_oil": {
+        "value": 272851.3,
+        "src": "derived",
+        "note": "2.0 million barrels (centre of eia_tankers' 1.9-2.2 M bbl VLCC range) / 7.33 bbl per tonne (jodi_conversion)."
+      },
+      "lng": {
+        "value": 72000.0,
+        "src": "riviera_lng",
+        "note": "a fully loaded ~170,000 m3 carrier transports about 72,000 tonnes of LNG."
+      },
+      "grain": {
+        "value": 65000.0,
+        "src": "usgc_vessels",
+        "note": "Panamax carries 60,000-69,000 t of corn/sorghum; 65 kt is the centre of the band."
+      }
+    },
+    "premium_per_tonne": {
+      "crude_oil": {
+        "value": 10.995,
+        "src": "derived",
+        "note": "0.03 x 100,000,000 / 272,851.3 t, in model cost units read as US$ per tonne. Applied per transit of a contested chokepoint, times the scenario's severity."
+      },
+      "lng": {
+        "value": 104.1667,
+        "src": "derived",
+        "note": "0.03 x 250,000,000 / 72,000.0 t, in model cost units read as US$ per tonne. Applied per transit of a contested chokepoint, times the scenario's severity."
+      },
+      "grain": {
+        "value": 16.1538,
+        "src": "derived",
+        "note": "0.03 x 35,000,000 / 65,000.0 t, in model cost units read as US$ per tonne. Applied per transit of a contested chokepoint, times the scenario's severity."
+      }
     }
   },
   "crude_demand_basis": {

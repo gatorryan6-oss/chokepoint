@@ -191,6 +191,72 @@ SOURCES = {
         "used_for": "country detail for producers/consumers the STEO tables "
                     "aggregate away. NOTE THE MEASURE MISMATCH — see below.",
     },
+    # ---- M11/M12: the war-risk premium components (Phase 3) --------------
+    "howden_hormuz": {
+        "title": "Howden Re Business Intelligence — Strait of Hormuz: "
+                 "(Re)insurance impact from recent events in the Middle "
+                 "East (19-page PDF, text extracted with pypdf)",
+        "url": "https://www.howdenre.com/sites/howdenre.howdenprod.com/"
+               "files/2026-03/HowdenRe_Strait_of_Hormuz_report_"
+               "March272026.pdf",
+        "published": "2026-03-26",
+        "retrieved": "2026-08-25",
+        "used_for": "war-risk premium rates (% of vessel value, PER TRANSIT: "
+                    "pre-conflict ~0.10-0.125%, March 2026 2-3%, Lloyd's CEO "
+                    "~5% peak) and the tanker/LNG hull value range "
+                    "USD 200-300m, average USD 250m",
+    },
+    "yahoo_pandi": {
+        "title": "Yahoo Finance — Shipping Costs Surge as Insurers Drop War "
+                 "Risk Protection in Gulf",
+        "url": "https://finance.yahoo.com/news/shipping-costs-surge-"
+               "insurers-drop-143000136.html",
+        "published": "March 2026",
+        "retrieved": "2026-08-25",
+        "used_for": "the representative USD 100M VLCC hull value (stated "
+                    "explicitly; the same figure is used as the worked "
+                    "example by howden_hormuz and by Gulf News and Fairway "
+                    "ETA pieces read at M11), and the P&I war-risk "
+                    "cancellations of early March 2026",
+    },
+    "martool_kmx": {
+        "title": "Martool — Kamsarmax Bulk Carrier: Size, Cargo, Rates and "
+                 "BPI (commercial reference page)",
+        "url": "https://martool.com/markets/vessels/bulk-carriers/kamsarmax",
+        "published": "2024 figures",
+        "retrieved": "2026-08-25",
+        "used_for": "Panamax/Kamsarmax bulker values: newbuild USD 35-45M, "
+                    "5-year-old USD 25-38M, DWT 80-90k",
+    },
+    "eia_tankers": {
+        "title": "EIA Today in Energy — Oil tanker sizes range from general "
+                 "purpose to ultra-large crude carriers on AFRA scale",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=17991",
+        "published": "2014-09-16",
+        "retrieved": "2026-08-25",
+        "used_for": "VLCC cargo capacity of 1.9-2.2 million barrels of "
+                    "crude per voyage",
+    },
+    "riviera_lng": {
+        "title": "Riviera Maritime Media — LNG shipping by numbers",
+        "url": "https://www.rivieramm.com/opinion/opinion/"
+               "lng-shipping-by-numbers-36027",
+        "published": "2015-08-21",
+        "retrieved": "2026-08-25",
+        "used_for": "a fully loaded ~170,000 m3 LNG carrier transports "
+                    "about 72,000 tonnes of LNG (cargo physics; the 2015 "
+                    "date is harmless for a tonnage figure)",
+    },
+    "usgc_vessels": {
+        "title": "US Grains Council — Common Grain Vessel Sizes (1-page "
+                 "PDF, text extracted with pypdf)",
+        "url": "https://grains.org/mexico/wp-content/uploads/sites/7/"
+               "2018/02/USGC-Grain-Vessels-12-13-17.pdf",
+        "published": "2017-12-13",
+        "retrieved": "2026-08-25",
+        "used_for": "Panamax grain cargo of 60,000-69,000 metric tons of "
+                    "corn/sorghum per shipment (2.4-2.7 million bushels)",
+    },
 }
 
 # THE MEASURE TRAP, recorded so nobody re-introduces it:
@@ -249,6 +315,137 @@ CONVERSIONS_NOTE = {
                  "tonnes of LNG. NOT DOE's 51.75, which converts DRY NATURAL "
                  "GAS; the source data measures LNG trade.",
         "src": "doe_rglng_uprate",
+    },
+}
+
+
+# --------------------------------------------------------------------------
+# WAR RISK (M12) — what a CONTESTED strait charges per tonne, by commodity
+# --------------------------------------------------------------------------
+# A contested chokepoint does not narrow; it frightens. The market prices
+# that fear as an Additional War Risk Premium: a percentage of the VESSEL's
+# hull value, charged PER TRANSIT of the listed area (howden_hormuz states
+# the basis in its rate table). Per tonne of CARGO that works out to:
+#
+#     premium_per_tonne = rate x hull_value / cargo_per_transit
+#
+# and because an LNG carrier is worth ~2.5x a crude tanker while carrying
+# ~3.8x less cargo, the per-tonne premium is wildly asymmetric across the
+# three commodities. That asymmetry is the whole mechanism: at a binding
+# strait the LP's allocation between commodities is a near-tie decided by
+# per-mille freight differences (measured at M10), so a premium this size
+# decides who sails. Nothing here is tuned to reproduce 2026 — the
+# components are sourced, the arithmetic is below, and whether the LNG-first
+# collapse EMERGES is exactly what the M14 backtest tests.
+#
+# SEVERITY 1.0 = 3% of hull value per transit, hull cover only — the
+# human's choice (2026-08-25) from the sourced 2026 trajectory: midpoint of
+# the 2Q26 indicative band (1-5%, fairway_wri via DATA_NOTES M11), top of
+# howden_hormuz's March table (2-3%), bottom of July's 3-10% (Marsh, via
+# The National). Hull-only is the sourced floor: howden_hormuz notes that
+# insured CARGO can roughly double the bill, recorded as a sensitivity in
+# DATA_NOTES rather than baked in. Scenarios scale severity linearly, and
+# stacked contests ADD (two escalations compound, like two halvings of a
+# capacity compound).
+#
+# UNITS: one model cost unit is treated as one US dollar per tonne,
+# documented in DATA_NOTES M12 — the dataset's freight is COST_PER_1000KM =
+# 1.0 per tonne per 1,000 km, and real seaborne crude freight runs about
+# $1.0-1.5 per tonne per 1,000 km, so the identification is honest to
+# within ~50%.
+#
+# What this number does NOT represent, so nobody over-reads it: Iran's
+# permission-and-vetting regime, crews refusing to sail, and the period
+# when P&I cover was unavailable at any price. See DATA_NOTES M11 (d).
+WAR_RISK_RATE = 0.03            # of hull value, per transit, severity 1.0
+WAR_RISK_HULL_USD = {           # representative vessel per commodity
+    "crude_oil": 100e6,         # VLCC        (yahoo_pandi, triangulated)
+    "lng":       250e6,         # LNG carrier (howden_hormuz avg of 200-300m)
+    "grain":     35e6,          # Kamsarmax   (martool_kmx newbuild low end)
+}
+WAR_RISK_CARGO_T = {            # tonnes of cargo per transit
+    "crude_oil": round(2.0e6 / BBL_PER_TONNE_CRUDE, 1),   # 2.0 M bbl VLCC
+    "lng":       72_000.0,      # ~170,000 m3 carrier, fully loaded
+    "grain":     65_000.0,      # Panamax, centre of USGC's 60-69 kt band
+}
+
+WAR_RISK = {
+    "note": "What a CONTESTED chokepoint charges per tonne moved through "
+            "it, per unit of scenario severity. Severity 1.0 is the 2Q26 "
+            "Hormuz rate of 3% of hull value per transit, hull cover only; "
+            "premium_per_tonne = rate x hull_value_usd / cargo_per_transit_t "
+            "with one model cost unit read as one US dollar per tonne. The "
+            "baseline is never contested; only a scenario's "
+            "contest_chokepoint op activates these numbers.",
+    "rate_of_hull_value": {
+        "value": WAR_RISK_RATE,
+        "src": "derived",
+        "note": "AWRP as a fraction of hull value per transit at severity "
+                "1.0. Chosen by the human (2026-08-25) from the sourced "
+                "2026 trajectory: 2Q26 indicative band 1-5% with worked "
+                "example at 2% (Fairway ETA, commercial blog), March 2-3% "
+                "and Lloyd's-CEO ~5% peak (howden_hormuz), July 3-10% "
+                "(Marsh via The National). 3% is the midpoint of the 2Q26 "
+                "band, the top of March and the bottom of July. Hull cover "
+                "only; cargo cover can roughly double it (howden_hormuz), "
+                "kept as a DATA_NOTES sensitivity.",
+    },
+    "hull_value_usd": {
+        "crude_oil": {
+            "value": WAR_RISK_HULL_USD["crude_oil"],
+            "src": "yahoo_pandi",
+            "note": "USD 100M VLCC, stated explicitly; the same figure is "
+                    "the worked example in howden_hormuz, Gulf News and "
+                    "Fairway ETA pieces read at M11.",
+        },
+        "lng": {
+            "value": WAR_RISK_HULL_USD["lng"],
+            "src": "howden_hormuz",
+            "note": "'average value of most tankers/LNG values are between "
+                    "USD 200-300m'; the document's own arithmetic assumes "
+                    "USD 250m. Cross-check: a ~170k m3 newbuild was "
+                    "USD 200-210m in 2015 (riviera_lng).",
+        },
+        "grain": {
+            "value": WAR_RISK_HULL_USD["grain"],
+            "src": "martool_kmx",
+            "note": "Kamsarmax newbuild USD 35-45M (2024), 5-year-old "
+                    "USD 25-38M; 35 is the newbuild low end, a fair fleet "
+                    "representative between the two bands.",
+        },
+    },
+    "cargo_per_transit_t": {
+        "crude_oil": {
+            "value": WAR_RISK_CARGO_T["crude_oil"],
+            "src": "derived",
+            "note": f"2.0 million barrels (centre of eia_tankers' 1.9-2.2 "
+                    f"M bbl VLCC range) / {BBL_PER_TONNE_CRUDE} bbl per "
+                    "tonne (jodi_conversion).",
+        },
+        "lng": {
+            "value": WAR_RISK_CARGO_T["lng"],
+            "src": "riviera_lng",
+            "note": "a fully loaded ~170,000 m3 carrier transports about "
+                    "72,000 tonnes of LNG.",
+        },
+        "grain": {
+            "value": WAR_RISK_CARGO_T["grain"],
+            "src": "usgc_vessels",
+            "note": "Panamax carries 60,000-69,000 t of corn/sorghum; 65 kt "
+                    "is the centre of the band.",
+        },
+    },
+    "premium_per_tonne": {
+        c: {
+            "value": round(WAR_RISK_RATE * WAR_RISK_HULL_USD[c]
+                           / WAR_RISK_CARGO_T[c], 4),
+            "src": "derived",
+            "note": f"{WAR_RISK_RATE} x {WAR_RISK_HULL_USD[c]:,.0f} / "
+                    f"{WAR_RISK_CARGO_T[c]:,.1f} t, in model cost units "
+                    "read as US$ per tonne. Applied per transit of a "
+                    "contested chokepoint, times the scenario's severity.",
+        }
+        for c in ("crude_oil", "lng", "grain")
     },
 }
 
@@ -1482,6 +1679,7 @@ def build():
         "built": "2026-08-24",
         "sources": SOURCES,
         "conversions": CONVERSIONS_NOTE,
+        "war_risk": WAR_RISK,
         "crude_demand_basis": {
             "value": round(CRUDE_DEMAND_BASIS, 4),
             "src": "derived",

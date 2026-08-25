@@ -448,6 +448,13 @@ REROUTE_EXPLAINER = (
 
 def _action_text(world, a):
     """One scenario action as a plain-English line for the console."""
+    if a["kind"] == "chokepoint_contest":
+        name = world.chokepoint(a["target"]).name
+        prem = ", ".join(
+            f"{COMMODITY_LABELS.get(c, c).lower()} +{v:,.1f}/t"
+            for c, v in a["premiums_per_tonne"].items())
+        return (f"{name}: CONTESTED — war-risk severity {a['value']:.2f} "
+                f"({prem})")
     if a["kind"] == "chokepoint_capacity":
         name = world.chokepoint(a["target"]).name
         tail = "CLOSED" if a["value"] <= EPS else f"{a['value']:,.1f} Mt/yr"

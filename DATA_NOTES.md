@@ -1782,3 +1782,93 @@ is now sharper than the kickoff could make it: reproduce the DIRECTION
 (LNG cut deeper than crude) and a substantial share of the magnitude — but
 the full −93.2% contains Ras Laffan burning, which no transit-cost
 mechanism should be tuned to absorb.
+
+---
+
+## M12 — the mechanism in the engine (2026-08-25)
+
+The model can now be afraid. A new scenario op, `contest_chokepoint`,
+marks a strait contested at a `severity`; every tonne moving through it
+then pays the dataset's war-risk premium for its commodity, times that
+severity, as a cost adder in the LP's objective. Nothing about capacity
+changes — fear is a price, not a wall — and the adder lands in the same
+cost vector the M3.5 canonical tie-break reuses for its ceiling, so both
+HiGHS calls see identical economics (probed against scipy 1.18.1 before
+any design leaned on it). Severities of stacked contests ADD, the way two
+capacity halvings compound: escalation, and the addition is what keeps
+every contest cost-monotone against the baseline, whose severity is
+always zero. Severity 0 is a bit-exact no-op, and that is a test.
+
+### Four decisions, made by the human (2026-08-25)
+
+1. **Severity 1.0 charges 3% of hull value per transit, hull cover
+   only.** From the M11 trajectory: 3% is the midpoint of 2Q26's
+   indicative 1–5% band, the top of `howden_hormuz`'s March 2–3% table,
+   and the bottom of July's 3–10%. Hull-only is the sourced floor;
+   `howden_hormuz`'s note that insured cargo can roughly double the bill
+   stays a sensitivity here: **doubling every premium is severity 2.0**,
+   so the cargo question is explorable on the dial without touching data.
+2. **The contest lives on the chokepoint** (`contested_severity`, default
+   0.0, scenario state like a throttled capacity — the M8 pattern), and
+   `solve()` applies the premium while building the LP. The alternative —
+   baking per-commodity costs onto edges — would have grown the edge
+   schema for all 109 edges for one feature; the probe showed the LP's
+   cost vector is already one entry per (edge, commodity, direction), so
+   the chokepoint representation reaches the identical arithmetic with no
+   schema surgery.
+3. **One model cost unit is read as one US dollar per tonne,** and the
+   argument is a measurement, not an assertion: the dataset's freight is
+   `COST_PER_1000KM = 1.0` per tonne per 1,000 km, and real seaborne
+   crude freight runs about $1.0–1.5 per tonne per 1,000 km. Honest to
+   within ~50%, which is inside the premium's own 1–5% rate band.
+4. **The monotonicity verdict now reads "restricts or taxes".** A contest
+   joins the monotone-safe ops by a different argument than a closure —
+   raising a cost coefficient cannot lower the optimum of a minimisation
+   — and the CLI and console wording now name both.
+
+### The premium, derived (all components in the M11 memo)
+
+| commodity | rate | hull | cargo/transit | premium at severity 1.0 |
+|---|---:|---:|---:|---:|
+| crude_oil | 3% | $100M (`yahoo_pandi`) | 272,851 t (2.0 M bbl ÷ 7.33) | **10.995/t** |
+| grain | 3% | $35M (`martool_kmx`) | 65,000 t (`usgc_vessels`) | **16.1538/t** |
+| lng | 3% | $250M (`howden_hormuz`) | 72,000 t (`riviera_lng`) | **104.1667/t** |
+
+LNG pays **9.5×** crude's fear per tonne. The schedule lives in
+`data/world.json` as a `war_risk` block with per-component provenance;
+the loader refuses a dataset without it and re-derives the product
+(premium = rate × hull ÷ cargo) the same way it checks a chokepoint's
+`capacity = capacity_real × modelled_share`. Census: +5 sourced, +5
+derived → **87 sourced / 224 derived / 156 computed / 42 recollection
+across 509 quantities**. The baseline solve is bit-identical —
+`tools/snapshot.py` against the M9.5 fixture: dataset CHANGED, solution
+ZERO differences — because the baseline is never contested.
+
+### First measurement: fear alone (`scenarios/hormuz_contested.json`)
+
+Hormuz fully open, severity 1.0, no capacity touched. The worked example
+the op ships with, and its report is worth reading:
+
+* **Total system cost +98.2%** (12,802 → 25,378) with **zero unmet
+  demand** — fear is expensive long before anything is impossible.
+* **Hormuz transit falls 939 → 517 Mt/yr (−45%) through an open
+  strait.** No ceiling did that; the premium alone did.
+* **The bypass pipelines activate on price**: `saudi_arabia → oman`
+  opens at 249.0 Mt/yr because the pipeline detour is cheaper than
+  11.0/t of fear. Iraq, with no bypass, strands 86.6 Mt (−61%).
+* **Qatari LNG barely moves (−6%)**: its buyers have no alternative
+  supplier with spare capacity, so they pay the 104.17/t rather than go
+  short — LNG demand is captive, which is exactly why the M14 backtest
+  needs the throttle AND the contest together.
+* **The hand-check validates the premium in the duals**: China's crude
+  dual moves 11.17 → 22.17/t and `cheapest_route()` — which now pays the
+  premium in its walk, so a contested gap is never misread as congestion
+  — lands on the same number to the digit.
+
+### What the number does not represent
+
+Unchanged from the M11 memo's (d): Iran's permission-and-vetting regime,
+crews refusing to sail at any premium, and the brief period when P&I
+cover was unavailable at any price. The premium is the PRICED part of the
+fear; M14 measures how much of 2026 that part explains, and the residual
+is a finding, not an error.

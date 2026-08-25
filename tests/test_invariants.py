@@ -675,3 +675,89 @@ def test_the_2026_backtest_direction_holds():
         f"only {stranded:.1f} Mt/yr of Gulf production is stranded by the "
         "2026 throttle (model at M10: 351). The backtest's central "
         "prediction — Gulf producers cannot sell — is gone.")
+
+
+# --------------------------------- (r) contested straits (M12)
+def _contest(world, shock, severity, chokepoint="hormuz"):
+    return shock.apply(world, {"name": f"contest {severity}",
+                               "modifications": [
+                                   {"op": "contest_chokepoint",
+                                    "chokepoint": chokepoint,
+                                    "severity": severity}]})
+
+
+def test_contest_severity_zero_is_a_bitexact_noop():
+    """Declared at M12: severity 0 must change NOTHING — not cost, not one
+    flow. The baseline is never contested, so the premium machinery being
+    inert at zero is what keeps every pre-M12 result exactly reproducible."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    base = solver.solve(world)
+    zero = solver.solve(_contest(world, shock, 0.0))
+    assert zero.total_cost == base.total_cost, (
+        f"a severity-0 contest moved total cost {base.total_cost!r} -> "
+        f"{zero.total_cost!r}. Zero fear must be zero change, bit for bit.")
+    assert zero.flows == base.flows, (
+        "a severity-0 contest changed the flow plan. Zero fear must be "
+        "zero change, bit for bit.")
+
+
+def test_a_contested_world_is_never_cheaper():
+    """The cost-side analogue of restriction monotonicity, declared at M12:
+    a contest RAISES cost coefficients, and raising a coefficient cannot
+    lower the optimum of a minimisation over non-negative variables. It
+    also cannot fall as severity rises. If either fires, the model is
+    broken, full stop — same standing as the restriction tripwire."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    base = solver.solve(world).total_cost
+    at_1 = solver.solve(_contest(world, shock, 1.0)).total_cost
+    at_2 = solver.solve(_contest(world, shock, 2.0)).total_cost
+    assert at_1 >= base - TOL, (
+        f"contesting Hormuz CUT total cost {base:,.1f} -> {at_1:,.1f}. "
+        "Raising a cost coefficient cannot lower the optimum.")
+    assert at_2 >= at_1 - TOL, (
+        f"raising severity 1.0 -> 2.0 CUT total cost {at_1:,.1f} -> "
+        f"{at_2:,.1f}. More fear cannot make the world cheaper.")
+
+
+def test_contest_leaves_the_given_world_untouched():
+    """apply() purity covers the new op: contesting a strait returns a NEW
+    world; the baseline's chokepoints stay at severity zero."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    shocked = _contest(world, shock, 1.5)
+    assert all(c.contested_severity == 0.0 for c in world.chokepoints), (
+        "apply() wrote a contest severity back onto the world it was given "
+        "— the baseline of every comparison just became the shocked world.")
+    assert any(c.contested_severity == 1.5 for c in shocked.chokepoints)
+
+
+def test_war_risk_premium_carries_provenance():
+    """Declared architecture (M12): the premium is DATA with a stated
+    derivation. Every quantity in the war_risk block carries a src tag, and
+    premium_per_tonne really is rate x hull / cargo — a stated derivation
+    that does not produce the stated number is a plausible-but-wrong figure
+    reaching the solver's objective."""
+    world = _world_or_skip()
+    wr = world.raw.get("war_risk")
+    assert isinstance(wr, dict), (
+        "data/world.json carries no war_risk block — the loader should "
+        "have refused it (M12)")
+    rate = wr["rate_of_hull_value"]["value"]
+    for c in sorted(world.commodities):
+        for part in ("hull_value_usd", "cargo_per_transit_t",
+                     "premium_per_tonne"):
+            q = wr[part][c]
+            assert q.get("src"), f"war_risk {part}[{c}] has no src tag"
+            assert q.get("note"), f"war_risk {part}[{c}] has no note"
+        derived = (rate * wr["hull_value_usd"][c]["value"]
+                   / wr["cargo_per_transit_t"][c]["value"])
+        stated = wr["premium_per_tonne"][c]["value"]
+        assert abs(stated - derived) <= 1e-3, (
+            f"war_risk premium_per_tonne[{c}] is {stated} but its own "
+            f"components derive {derived:.4f}")
+        # And the loader must expose exactly the stated number.
+        assert world.war_risk_premium[c] == stated

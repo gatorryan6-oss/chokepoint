@@ -505,10 +505,10 @@ function renderReport(r) {
   if (r.is_restriction) {
     html += r.monotonic_ok
       ? `<div class="verdict ok">monotonicity holds: this scenario only
-         restricts the network, and cost did not fall</div>`
+         restricts or taxes the network, and cost did not fall</div>`
       : `<div class="verdict fail">MONOTONICITY VIOLATED — a smaller
-         feasible set cannot hold a cheaper optimum. The model is broken;
-         trust nothing below.</div>`;
+         feasible set cannot hold a cheaper optimum, and raising a cost
+         cannot lower it. The model is broken; trust nothing below.</div>`;
   } else {
     html += `<p class="explainer">Not a pure restriction — it changes demand
       or adds capacity — so cost is free to move either way.</p>`;

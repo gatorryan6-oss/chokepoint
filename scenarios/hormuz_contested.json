@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "Hormuz contested (fear alone)",
+  "description": "Hormuz stays fully open but becomes a war zone: every tonne through it pays the 2Q26 war-risk premium (severity 1.0 = 3% of hull value per transit, hull cover only) - crude +11.0/t, grain +16.2/t, LNG +104.2/t. No capacity is touched.",
+  "notes": "The worked example for the contest_chokepoint op (M12), and a real question: what does FEAR do, with no physical throttle at all? The premium is derived from sourced components (rate x hull value / cargo per transit - see DATA_NOTES M11/M12), never tuned to an outcome. Severity scales it linearly: 0 is peacetime, 1.0 is the sourced 2Q26 Hormuz rate, and stacked contests ADD (escalations compound, like capacity halvings). Expected mechanics worth checking in the report: the Saudi East-West and UAE Fujairah bypass pipelines become attractive at crude +11.0/t of premium, since the pipeline detour costs less than the fear; LNG has no pipe out of the Gulf, so Qatari LNG must either pay +104.2/t or lose distant customers to closer suppliers. Compare scenarios/hormuz_2026_contested.json (arrives at M14), which stacks this fear on top of the observed physical throttle.",
+  "modifications": [
+    {"op": "contest_chokepoint", "chokepoint": "hormuz", "severity": 1.0}
+  ]
+}

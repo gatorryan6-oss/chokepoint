@@ -79,17 +79,22 @@ SCENARIO_DIR = ROOT / "scenarios"
 EPS = solver.EPS
 
 # The four operations kickoff §2 names, plus two shorthands for the ones a
-# human actually wants to write.
+# human actually wants to write, plus Phase 3's contested strait (M12).
 VALID_OPS = ("close_edge", "close_chokepoint", "close_node",
-             "scale_capacity", "scale_production", "scale_demand")
+             "scale_capacity", "scale_production", "scale_demand",
+             "contest_chokepoint")
 
-# Operations that can only SHRINK the feasible set. A scenario built purely
-# from these is a restriction, and the monotonicity invariant applies to it:
-# total system cost cannot fall. `scale_demand` is deliberately absent —
-# changing demand changes the problem rather than restricting it, and
-# cutting demand legitimately makes the world cheaper.
+# Operations that cannot CUT total system cost. A scenario built purely
+# from these carries the monotonicity guarantee, by one of two arguments:
+# the closures and down-scalings SHRINK the feasible set (a smaller
+# feasible set cannot hold a cheaper optimum), and a contest RAISES cost
+# coefficients (raising a coefficient cannot lower the optimum of a
+# minimisation over non-negative variables). `scale_demand` is deliberately
+# absent — changing demand changes the problem rather than restricting it,
+# and cutting demand legitimately makes the world cheaper.
 RESTRICTIVE_OPS = ("close_edge", "close_chokepoint", "close_node",
-                   "scale_capacity", "scale_production")
+                   "scale_capacity", "scale_production",
+                   "contest_chokepoint")
 
 
 class ScenarioError(Exception):
@@ -197,8 +202,12 @@ def plan(world, scenario):
 
     # Track the running value so stacked modifications report honestly:
     # halving Hormuz twice is a quarter, and the second action should say so.
+    # Contest severities ADD for the same reason the halvings compound —
+    # stacking means escalation, and addition is what keeps every contest
+    # cost-monotone against any starting world.
     edge_cap = {e.id: e.capacity for e in world.edges}
     cp_cap = {c.id: c.capacity for c in world.chokepoints}
+    cp_sev = {c.id: c.contested_severity for c in world.chokepoints}
     prod = {(n.id, c): n.production.get(c, 0.0)
             for n in world.nodes for c in world.commodities}
     dem = {(n.id, c): n.consumption.get(c, 0.0)
@@ -312,6 +321,49 @@ def plan(world, scenario):
                                 "was": was, "value": edge_cap[eid], "op": op,
                                 "factor": f})
 
+        # ---- contest_chokepoint (M12): fear, priced ---------------------
+        elif op == "contest_chokepoint":
+            cid = mod.get("chokepoint")
+            if cid not in cp_ids:
+                raise ScenarioError(
+                    f"{w}: no chokepoint {cid!r} in this world."
+                    + _did_you_mean(cid, sorted(cp_ids)))
+            sev = mod.get("severity", 1.0)
+            try:
+                sev = float(sev)
+            except (TypeError, ValueError):
+                raise ScenarioError(
+                    f"{w}: severity {sev!r} is not a number") from None
+            if sev < 0:
+                raise ScenarioError(
+                    f"{w}: severity {sev} is negative. Severity scales the "
+                    "war-risk premium a contested strait charges — 1.0 is "
+                    "the sourced 2Q26 Hormuz rate, 0 is peacetime, and a "
+                    "NEGATIVE premium would pay ships to sail into a war "
+                    "zone, which is a typo, not a scenario."
+                )
+            if not world.war_risk_premium:
+                raise ScenarioError(
+                    f"{w}: this world carries no war_risk premium schedule, "
+                    "so contesting a chokepoint would change nothing while "
+                    "looking like a finding. Hand-built worlds must set "
+                    "World.war_risk_premium before they can be contested."
+                )
+            was = cp_sev[cid]
+            cp_sev[cid] = was + sev
+            # The action carries the resulting per-tonne premiums so every
+            # consumer of the plan — the CLI report, the console panel —
+            # can show real numbers without re-deriving them from the world.
+            actions.append({
+                "kind": "chokepoint_contest", "target": cid,
+                "was": was, "value": cp_sev[cid], "op": op, "severity": sev,
+                "premiums_per_tonne": {
+                    c: round(world.war_risk_premium.get(c, 0.0) * cp_sev[cid],
+                             4)
+                    for c in sorted(world.commodities)
+                },
+            })
+
         # ---- scale_production / scale_demand ----------------------------
         else:
             f = _factor(mod, w)
@@ -358,6 +410,17 @@ def is_restriction(scenario):
                     return False
             except (TypeError, ValueError):
                 return False
+        if op == "contest_chokepoint":
+            # Severities are non-negative and stack ADDITIVELY, so any
+            # contest can only raise cost coefficients above the baseline's
+            # (which is never contested). A negative severity would break
+            # that argument; plan() refuses it too, but this function is
+            # syntactic and must not claim a guarantee it cannot see.
+            try:
+                if float(mod.get("severity", 1.0)) < 0.0:
+                    return False
+            except (TypeError, ValueError):
+                return False
     return True
 
 
@@ -374,12 +437,14 @@ def apply(world, scenario):
     """
     actions = plan(world, scenario)
 
-    edge_cap, cp_cap, prod, dem = {}, {}, {}, {}
+    edge_cap, cp_cap, cp_sev, prod, dem = {}, {}, {}, {}, {}
     for a in actions:
         if a["kind"] == "edge_capacity":
             edge_cap[a["target"]] = a["value"]
         elif a["kind"] == "chokepoint_capacity":
             cp_cap[a["target"]] = a["value"]
+        elif a["kind"] == "chokepoint_contest":
+            cp_sev[a["target"]] = a["value"]
         elif a["kind"] == "production":
             prod[(a["target"], a["commodity"])] = a["value"]
         else:
@@ -413,7 +478,9 @@ def apply(world, scenario):
                               capacity=cp_cap.get(c.id, c.capacity),
                               capacity_real=c.capacity_real,
                               modelled_share=c.modelled_share,
-                              capacity_basis=c.capacity_basis)
+                              capacity_basis=c.capacity_basis,
+                              contested_severity=cp_sev.get(
+                                  c.id, c.contested_severity))
                    for c in world.chokepoints]
 
     warnings = list(world.warnings)
@@ -427,9 +494,13 @@ def apply(world, scenario):
     # `raw` is shared by reference on purpose. It is the annotated source
     # document — read-only input that nothing in the engine mutates — and
     # deep-copying 400 provenance-tagged quantities per solve would be waste.
+    # The premium schedule rides through by reference, like `raw`: it is
+    # read-only data nothing in the engine mutates, and the contest op
+    # scales it by severity rather than editing it.
     return World(commodities=list(world.commodities), nodes=nodes,
                  edges=edges, chokepoints=chokepoints, raw=world.raw,
-                 warnings=warnings)
+                 warnings=warnings,
+                 war_risk_premium=world.war_risk_premium)
 
 
 # ===================================================================== #
@@ -720,6 +791,13 @@ def cheapest_route(world, destination, commodity, solution=None):
     """
     closed_cps = {c.id for c in world.chokepoints
                   if c.capacity is not None and c.capacity <= EPS}
+    # A CONTESTED chokepoint is open but charges its war-risk premium, so
+    # the hand-walk must pay it too — otherwise every contested-world dual
+    # would sit above this check by exactly the premium and the gap would
+    # be misread as congestion (M12).
+    sev = {c.id: c.contested_severity for c in world.chokepoints
+           if c.contested_severity > 0.0}
+    prem = world.war_risk_premium.get(commodity, 0.0)
     adj = {}
     for e in world.edges:
         if commodity not in e.commodities:
@@ -728,8 +806,9 @@ def cheapest_route(world, destination, commodity, solution=None):
             continue
         if closed_cps & set(e.chokepoints):
             continue
-        adj.setdefault(e.frm, []).append((e.to, e.cost))
-        adj.setdefault(e.to, []).append((e.frm, e.cost))
+        cost = e.cost + prem * sum(sev.get(cp, 0.0) for cp in e.chokepoints)
+        adj.setdefault(e.frm, []).append((e.to, cost))
+        adj.setdefault(e.to, []).append((e.frm, cost))
 
     if solution is None:
         spare = {n.id for n in world.nodes
@@ -834,6 +913,11 @@ def _z(x):
 def _describe(action):
     k, t = action["kind"], action["target"]
     was, now = action["was"], action["value"]
+    if k == "chokepoint_contest":
+        prem = ", ".join(f"{c} +{v:,.1f}/t"
+                         for c, v in action["premiums_per_tonne"].items())
+        return (f"{t:<26} CONTESTED severity {was:.2f} -> {now:.2f} "
+                f"(war-risk premium: {prem})")
     if k == "chokepoint_capacity":
         tail = "CLOSED" if now <= EPS else f"{now:,.1f} Mt/yr"
         return f"{t:<26} capacity {was:>10,.1f} -> {tail}"
@@ -873,11 +957,12 @@ def report(world, shocked, before, after, scenario, actions, top=10):
           f"({d.total_cost_pct:+.1%})")
     if is_restriction(scenario):
         ok = d.total_cost_delta >= -1e-6
-        print("  monotonicity check: this scenario only RESTRICTS the "
-              f"network, so cost cannot fall — {'OK' if ok else 'FAILED'}")
+        print("  monotonicity check: this scenario only RESTRICTS or TAXES "
+              f"the network, so cost cannot fall — {'OK' if ok else 'FAILED'}")
         if not ok:
             print("  *** the model is broken. A smaller feasible set cannot "
-                  "hold a cheaper optimum. ***")
+                  "hold a cheaper optimum, and raising a cost cannot lower "
+                  "it. ***")
     else:
         print("  (not a pure restriction — it changes demand or adds "
               "capacity — so cost is free to move either way)")
