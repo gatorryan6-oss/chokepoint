@@ -109,6 +109,46 @@ SOURCES = {
         "used_for": "wheat and corn production, consumption, exports and "
                     "imports by country, MY 2026/27 (August forecast)",
     },
+    "eia_ies": {
+        "title": "EIA International Energy Statistics — crude oil including "
+                 "lease condensate (production) and dry natural gas "
+                 "(imports), by country",
+        "url": "https://www.eia.gov/international/data/world",
+        "published": "series read 2026-08-25; crude to 2025, gas to 2024",
+        "retrieved": "2026-08-25",
+        "used_for": "crude-only production for the UAE, Canada and Brazil, "
+                    "retiring the total-liquids mismatch; and gas imports for "
+                    "Japan, South Korea and India, which have no import "
+                    "pipelines so their gas imports ARE their LNG imports. "
+                    "The page is JavaScript-driven (which is what blocked M6) "
+                    "and was read through its own unauthenticated JSON API, "
+                    "/international/api/series_data/data, in a real browser. "
+                    "This is the source eia_steo_3d's own footnote names for "
+                    "its historical data.",
+    },
+    "jodi_conversion": {
+        "title": "Conversion Factors (volume to mass and vice versa) — OPEC "
+                 "Secretariat presentation to the Joint APEC/JODI Training "
+                 "Workshop on Oil and Gas Statistics",
+        "url": "https://www.jodidata.org/_resources/files/events/joint-apec-"
+               "jodi-training-workshop-on-oil-and-gas-statistics/04.-"
+               "conversion-factors-volume-to-mass-and-vice-versa.pdf",
+        "published": "2019 (OPEC Secretariat)",
+        "retrieved": "2026-08-25",
+        "used_for": "the standard crude conversion of 7.33 barrels per metric "
+                    "tonne, plus the grade spread (Brent 7.52, Dubai 7.20)",
+    },
+    "doe_rglng_uprate": {
+        "title": "US DOE — RGLNG Entities Uprate Application (conversion "
+                 "factor for LNG mass to gas volume)",
+        "url": "https://www.energy.gov/sites/default/files/2025-12/RGLNG%20"
+               "Entities%20DOE%20Uprate%20Application.pdf",
+        "published": "December 2025",
+        "retrieved": "2026-08-25",
+        "used_for": "48.7 Bcf per million metric tons of natural gas, the "
+                    "factor applied to LNG. NOT 51.75, which the same "
+                    "document gives for DRY NATURAL GAS — see DATA_NOTES.",
+    },
     "sca_2023": {
         "title": "Suez Canal Authority — Suez Canal Statistics for 2023 "
                  "Compared to 2022 (Annual Navigation Report)",
@@ -162,27 +202,53 @@ SOURCES = {
 # node mixes measures for one commodity.
 
 # --------------------------------------------------------------------------
-# UNIT CONVERSIONS — tagged `recollection`, NOT retrieved this session.
+# UNIT CONVERSIONS — both verified against retrieved documents at M9.
 # --------------------------------------------------------------------------
-# Crude: ~7.33 barrels per tonne (world average gravity).
+# CRUDE: 7.33 barrels per metric tonne. `jodi_conversion` prints the standard
+# factor table verbatim (barrel 0.136 t; tonne 7.33 bbl; m3 6.289 bbl) and
+# gives the grade spread around it: Brent 7.52, Dubai 7.20 barrels per tonne.
+# M1 recalled 7.33 and the document says 7.33, so the VALUE does not move —
+# only its label, from `recollection` to a source. The +-2% grade spread is a
+# real uncertainty and Gulf crude sits nearer Dubai's 7.20; recorded in
+# DATA_NOTES rather than hidden.
 #   1 million b/d = 1e6 * 365 / 7.33 tonnes/yr = 49.8 Mt/yr
-MBD_TO_MTYR = 365.0 / 7.33
-# LNG: ~48.0 Bcf of natural gas per Mt of LNG.
-#   1 Bcf/d = 365 / 48.0 Mt/yr = 7.60 Mt/yr
-BCFD_TO_MTYR = 365.0 / 48.0
+BBL_PER_TONNE_CRUDE = 7.33
+MBD_TO_MTYR = 365.0 / BBL_PER_TONNE_CRUDE
+
+# LNG: 48.7 Bcf of natural gas per million tonnes of LNG, and CHOOSING THIS
+# NUMBER IS A MEASURE DECISION, not a lookup. `doe_rglng_uprate` states two
+# factors and they are not interchangeable:
+#   48.7  Bcf per million metric tons "of natural gas"  <- applied to LNG
+#   51.75 Bcf per million metric tons "of DRY NATURAL GAS" <- DOE's standard
+# A tonne of LNG carries heavier hydrocarbons than a tonne of dry gas, so it
+# regasifies to LESS volume: 48.7 < 51.75. Every LNG figure in this dataset
+# comes from EIA reporting LNG TRADE in Bcf/d, so the LNG factor is the one
+# that matches. M1 used 48.0 from recollection; the sourced figure is 48.7,
+# which moves every LNG quantity down by 1.44%.
+# Worth knowing before anyone "corrects" this: the DOE document is an
+# application asking DOE to apply 51.75 to LNG on heating-value grounds. It
+# is a request, not settled practice, and adopting it would move every LNG
+# figure by +6.3%. See DATA_NOTES.
+BCF_PER_MT_LNG = 48.7
+BCFD_TO_MTYR = 365.0 / BCF_PER_MT_LNG
 # Grain is already million tonnes per marketing year; USDA thousand tonnes.
 KT_TO_MT = 1.0 / 1000.0
 
 CONVERSIONS_NOTE = {
     "mbd_to_mtyr": {
         "value": round(MBD_TO_MTYR, 4),
-        "basis": "365 days / 7.33 barrels per tonne (world average crude)",
-        "src": "recollection",
+        "basis": f"365 days / {BBL_PER_TONNE_CRUDE} barrels per tonne, the "
+                 "standard crude factor. Grade spread: Brent 7.52, Dubai "
+                 "7.20 — Gulf crude sits nearer Dubai, so figures for Gulf "
+                 "producers carry roughly +2% of unstated uncertainty.",
+        "src": "jodi_conversion",
     },
     "bcfd_to_mtyr": {
         "value": round(BCFD_TO_MTYR, 4),
-        "basis": "365 days / 48.0 Bcf of natural gas per Mt LNG",
-        "src": "recollection",
+        "basis": f"365 days / {BCF_PER_MT_LNG} Bcf of natural gas per million "
+                 "tonnes of LNG. NOT DOE's 51.75, which converts DRY NATURAL "
+                 "GAS; the source data measures LNG trade.",
+        "src": "doe_rglng_uprate",
     },
 }
 
@@ -237,6 +303,32 @@ def grain(kt, src, note=None):
     return rec
 
 
+# M9 retired the crude-vs-total-liquids mismatch for the only three nodes
+# that carried it. Each note records the figure it replaced, so the size of
+# the correction stays visible in the data rather than only in DATA_NOTES.
+# M9's LNG import figures. EIA International Energy Statistics publishes
+# DRY NATURAL GAS imports, not LNG imports — so this is only usable where a
+# country's gas imports ARE its LNG imports, i.e. where it has no import
+# pipeline. Japan and South Korea are the clean cases (Japan is an island;
+# South Korea's only land border is closed). India has no operating import
+# pipeline either — TAPI and IPI were never completed.
+#
+# CHINA IS THE EXCLUDED CASE, and the data itself shows why: China's 2024 dry
+# gas imports were 6,307 Bcf/yr = 17.3 Bcf/d, against LNG imports near 10 —
+# the balance is Central Asian and Russian pipeline gas. Using the gas series
+# for China would have doubled its LNG demand. China's figure is derived from
+# eia_lng_2025 instead; see below.
+_LNG_IMPORT_NOTE = ("EIA International Energy Statistics dry natural gas "
+                    "imports, {} Bcf in 2024 / 365. This country has no "
+                    "operating gas import pipeline, so its gas imports are "
+                    "its LNG imports.")
+
+_CRUDE_NOTE = ("2025 crude oil including lease condensate. Replaces the 2023 "
+               "TOTAL LIQUIDS figure of {} million b/d that M1 had to use "
+               "because STEO 3d does not break this country out — the measure "
+               "mismatch the loader used to warn about.")
+
+
 # --------------------------------------------------------------------------
 # NODES
 # --------------------------------------------------------------------------
@@ -263,9 +355,8 @@ NODES = [
                           grain=grain(29909 + 331612, "usda_grain",
                                       "wheat 29,909 + corn 331,612"))),
     dict(id="canada", name="Canada", xy=(20, 26),
-         production=dict(crude_oil=oil(5.76, "eia_faq_709:total_liquids",
-                                       "2023 total liquids, not 2025 crude — "
-                                       "STEO 3d does not break Canada out"),
+         production=dict(crude_oil=oil(4.964, "eia_ies",
+                                       _CRUDE_NOTE.format(5.76)),
                          lng=lng(0.3, "eia_lng_2025",
                                  "first exports began June 2025"),
                          grain=grain(35000 + 16500, "usda_grain",
@@ -286,9 +377,8 @@ NODES = [
                                       "wheat 5,900 + corn 53,400"))),
     # ---- South America -----------------------------------------------
     dict(id="brazil", name="Brazil", xy=(33, 66),
-         production=dict(crude_oil=oil(4.28, "eia_faq_709:total_liquids",
-                                       "2023 total liquids; STEO 3d does not "
-                                       "break Brazil out"),
+         production=dict(crude_oil=oil(3.769, "eia_ies",
+                                       _CRUDE_NOTE.format(4.28)),
                          lng=lng(0.0, "derived"),
                          grain=grain(0 + 139000, "usda_grain", "corn 139,000")),
          consumption=dict(crude_oil=oil(3.03, "eia_faq_709:total_liquids",
@@ -422,9 +512,12 @@ NODES = [
                           lng=lng(0.0, "derived"),
                           grain=grain(1000, "recollection"))),
     dict(id="uae", name="United Arab Emirates", xy=(63, 44),
-         production=dict(crude_oil=oil(4.16, "eia_faq_709:total_liquids",
-                                       "2023 total liquids; the UAE is not "
-                                       "in STEO 3d's OPEC list"),
+         production=dict(crude_oil=oil(3.771, "eia_ies",
+                                       _CRUDE_NOTE.format(4.16)
+                                       + " The UAE is absent from STEO 3d "
+                                       "entirely: its itemised OPEC members "
+                                       "sum to exactly the stated OPEC total, "
+                                       "re-checked at M9."),
                          lng=lng(0.8, "recollection"),
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(1.0, "recollection"),
@@ -502,7 +595,8 @@ NODES = [
                                      "wheat 121,000 + corn 52,000")),
          consumption=dict(crude_oil=oil(5.05, "eia_faq_709:total_liquids",
                                         "2022 figure"),
-                          lng=lng(3.5, "recollection"),
+                          lng=lng(1289 / 365.0, "eia_ies",
+                                  _LNG_IMPORT_NOTE.format("1,289")),
                           grain=grain(111400 + 52000, "usda_grain",
                                       "wheat 111,400 + corn 52,000"))),
     dict(id="china", name="China", xy=(78, 38),
@@ -515,7 +609,7 @@ NODES = [
                          grain=grain(141000 + 307000, "usda_grain",
                                      "wheat 141,000 + corn 307,000")),
          consumption=dict(crude_oil=oil(16.58, "eia_steo_3a"),
-                          lng=lng(8.5, "recollection",
+                          lng=lng(8.5, "derived",
                                   "eia_lng_2025 reports a 1.5 Bcf/d fall "
                                   "(-15%) in 2025, implying ~8.5"),
                           grain=grain(148000 + 324000, "usda_grain",
@@ -525,7 +619,8 @@ NODES = [
                          lng=lng(0.0, "derived"),
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(3.07, "eia_steo_3a"),
-                          lng=lng(8.0, "recollection"),
+                          lng=lng(3107 / 365.0, "eia_ies",
+                                  _LNG_IMPORT_NOTE.format("3,107")),
                           grain=grain(5550 + 15500, "usda_grain",
                                       "wheat imports 5,550 + corn imports "
                                       "15,500"))),
@@ -535,7 +630,8 @@ NODES = [
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(2.55, "eia_faq_709:total_liquids",
                                         "2022 figure"),
-                          lng=lng(5.5, "recollection"),
+                          lng=lng(2228 / 365.0, "eia_ies",
+                                  _LNG_IMPORT_NOTE.format("2,228")),
                           grain=grain(4700 + 11500, "usda_grain",
                                       "wheat imports 4,700 + corn imports "
                                       "11,500"))),

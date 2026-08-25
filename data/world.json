@@ -55,6 +55,27 @@
       "retrieved": "2026-08-24",
       "used_for": "wheat and corn production, consumption, exports and imports by country, MY 2026/27 (August forecast)"
     },
+    "eia_ies": {
+      "title": "EIA International Energy Statistics — crude oil including lease condensate (production) and dry natural gas (imports), by country",
+      "url": "https://www.eia.gov/international/data/world",
+      "published": "series read 2026-08-25; crude to 2025, gas to 2024",
+      "retrieved": "2026-08-25",
+      "used_for": "crude-only production for the UAE, Canada and Brazil, retiring the total-liquids mismatch; and gas imports for Japan, South Korea and India, which have no import pipelines so their gas imports ARE their LNG imports. The page is JavaScript-driven (which is what blocked M6) and was read through its own unauthenticated JSON API, /international/api/series_data/data, in a real browser. This is the source eia_steo_3d's own footnote names for its historical data."
+    },
+    "jodi_conversion": {
+      "title": "Conversion Factors (volume to mass and vice versa) — OPEC Secretariat presentation to the Joint APEC/JODI Training Workshop on Oil and Gas Statistics",
+      "url": "https://www.jodidata.org/_resources/files/events/joint-apec-jodi-training-workshop-on-oil-and-gas-statistics/04.-conversion-factors-volume-to-mass-and-vice-versa.pdf",
+      "published": "2019 (OPEC Secretariat)",
+      "retrieved": "2026-08-25",
+      "used_for": "the standard crude conversion of 7.33 barrels per metric tonne, plus the grade spread (Brent 7.52, Dubai 7.20)"
+    },
+    "doe_rglng_uprate": {
+      "title": "US DOE — RGLNG Entities Uprate Application (conversion factor for LNG mass to gas volume)",
+      "url": "https://www.energy.gov/sites/default/files/2025-12/RGLNG%20Entities%20DOE%20Uprate%20Application.pdf",
+      "published": "December 2025",
+      "retrieved": "2026-08-25",
+      "used_for": "48.7 Bcf per million metric tons of natural gas, the factor applied to LNG. NOT 51.75, which the same document gives for DRY NATURAL GAS — see DATA_NOTES."
+    },
     "sca_2023": {
       "title": "Suez Canal Authority — Suez Canal Statistics for 2023 Compared to 2022 (Annual Navigation Report)",
       "url": "https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2023.pdf",
@@ -87,13 +108,13 @@
   "conversions": {
     "mbd_to_mtyr": {
       "value": 49.7954,
-      "basis": "365 days / 7.33 barrels per tonne (world average crude)",
-      "src": "recollection"
+      "basis": "365 days / 7.33 barrels per tonne, the standard crude factor. Grade spread: Brent 7.52, Dubai 7.20 — Gulf crude sits nearer Dubai, so figures for Gulf producers carry roughly +2% of unstated uncertainty.",
+      "src": "jodi_conversion"
     },
     "bcfd_to_mtyr": {
-      "value": 7.6042,
-      "basis": "365 days / 48.0 Bcf of natural gas per Mt LNG",
-      "src": "recollection"
+      "value": 7.4949,
+      "basis": "365 days / 48.7 Bcf of natural gas per million tonnes of LNG. NOT DOE's 51.75, which converts DRY NATURAL GAS; the source data measures LNG trade.",
+      "src": "doe_rglng_uprate"
     }
   },
   "crude_demand_basis": {
@@ -136,7 +157,7 @@
           }
         },
         "lng": {
-          "value": 114.8229,
+          "value": 113.1725,
           "src": "eia_lng_2025",
           "original": {
             "value": 15.1,
@@ -206,16 +227,16 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 286.8213,
-          "src": "eia_faq_709:total_liquids",
-          "note": "2023 total liquids, not 2025 crude — STEO 3d does not break Canada out",
+          "value": 247.1842,
+          "src": "eia_ies",
+          "note": "2025 crude oil including lease condensate. Replaces the 2023 TOTAL LIQUIDS figure of 5.76 million b/d that M1 had to use because STEO 3d does not break this country out — the measure mismatch the loader used to warn about.",
           "original": {
-            "value": 5.76,
+            "value": 4.964,
             "unit": "million_bbl_per_day"
           }
         },
         "lng": {
-          "value": 2.2812,
+          "value": 2.2485,
           "src": "eia_lng_2025",
           "note": "first exports began June 2025",
           "original": {
@@ -321,7 +342,7 @@
           }
         },
         "lng": {
-          "value": 1.5208,
+          "value": 1.499,
           "src": "recollection",
           "original": {
             "value": 0.2,
@@ -362,11 +383,11 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 213.1241,
-          "src": "eia_faq_709:total_liquids",
-          "note": "2023 total liquids; STEO 3d does not break Brazil out",
+          "value": 187.6787,
+          "src": "eia_ies",
+          "note": "2025 crude oil including lease condensate. Replaces the 2023 TOTAL LIQUIDS figure of 4.28 million b/d that M1 had to use because STEO 3d does not break this country out — the measure mismatch the loader used to warn about.",
           "original": {
-            "value": 4.28,
+            "value": 3.769,
             "unit": "million_bbl_per_day"
           }
         },
@@ -399,7 +420,7 @@
           }
         },
         "lng": {
-          "value": 1.5208,
+          "value": 1.499,
           "src": "recollection",
           "original": {
             "value": 0.2,
@@ -476,7 +497,7 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 0.7604,
+          "value": 0.7495,
           "src": "recollection",
           "original": {
             "value": 0.1,
@@ -629,7 +650,7 @@
           }
         },
         "lng": {
-          "value": 91.25,
+          "value": 89.9384,
           "src": "derived",
           "note": "Europe's 2025 LNG imports concentrate in NW terminals; Europe total was +29%",
           "original": {
@@ -706,7 +727,7 @@
           }
         },
         "lng": {
-          "value": 45.625,
+          "value": 44.9692,
           "src": "derived",
           "original": {
             "value": 6.0,
@@ -755,7 +776,7 @@
           }
         },
         "lng": {
-          "value": 4.5625,
+          "value": 4.4969,
           "src": "recollection",
           "original": {
             "value": 0.6,
@@ -858,7 +879,7 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 15.2083,
+          "value": 14.9897,
           "src": "recollection",
           "original": {
             "value": 2.0,
@@ -984,7 +1005,7 @@
           }
         },
         "lng": {
-          "value": 30.4167,
+          "value": 29.9795,
           "src": "eia_lng_2024",
           "note": "4.4 Bcf/d in 2024, less the 8% 2025 fall reported in eia_lng_2025",
           "original": {
@@ -1153,7 +1174,7 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 11.4062,
+          "value": 11.2423,
           "src": "recollection",
           "original": {
             "value": 1.5,
@@ -1497,16 +1518,16 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 207.1487,
-          "src": "eia_faq_709:total_liquids",
-          "note": "2023 total liquids; the UAE is not in STEO 3d's OPEC list",
+          "value": 187.7783,
+          "src": "eia_ies",
+          "note": "2025 crude oil including lease condensate. Replaces the 2023 TOTAL LIQUIDS figure of 4.16 million b/d that M1 had to use because STEO 3d does not break this country out — the measure mismatch the loader used to warn about. The UAE is absent from STEO 3d entirely: its itemised OPEC members sum to exactly the stated OPEC total, re-checked at M9.",
           "original": {
-            "value": 4.16,
+            "value": 3.771,
             "unit": "million_bbl_per_day"
           }
         },
         "lng": {
-          "value": 6.0833,
+          "value": 5.9959,
           "src": "recollection",
           "original": {
             "value": 0.8,
@@ -1581,7 +1602,7 @@
           }
         },
         "lng": {
-          "value": 80.6042,
+          "value": 79.4456,
           "src": "eia_lng_2025",
           "original": {
             "value": 10.6,
@@ -1656,7 +1677,7 @@
           }
         },
         "lng": {
-          "value": 10.6458,
+          "value": 10.4928,
           "src": "recollection",
           "original": {
             "value": 1.4,
@@ -1732,7 +1753,7 @@
           }
         },
         "lng": {
-          "value": 13.6875,
+          "value": 13.4908,
           "src": "recollection",
           "note": "Algerian LNG; Egypt was a net importer in 2025 per eia_lng_2025",
           "original": {
@@ -1761,7 +1782,7 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 9.125,
+          "value": 8.9938,
           "src": "eia_lng_2025",
           "note": "Egypt imported 1.2 Bcf/d in 2025",
           "original": {
@@ -1812,7 +1833,7 @@
           }
         },
         "lng": {
-          "value": 16.7292,
+          "value": 16.4887,
           "src": "recollection",
           "note": "Nigeria LNG",
           "original": {
@@ -2073,10 +2094,11 @@
           }
         },
         "lng": {
-          "value": 26.6146,
-          "src": "recollection",
+          "value": 26.4682,
+          "src": "eia_ies",
+          "note": "EIA International Energy Statistics dry natural gas imports, 1,289 Bcf in 2024 / 365. This country has no operating gas import pipeline, so its gas imports are its LNG imports.",
           "original": {
-            "value": 3.5,
+            "value": 3.5315,
             "unit": "bcf_per_day"
           }
         },
@@ -2151,8 +2173,8 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 64.6354,
-          "src": "recollection",
+          "value": 63.7064,
+          "src": "derived",
           "note": "eia_lng_2025 reports a 1.5 Bcf/d fall (-15%) in 2025, implying ~8.5",
           "original": {
             "value": 8.5,
@@ -2228,10 +2250,11 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 60.8333,
-          "src": "recollection",
+          "value": 63.7988,
+          "src": "eia_ies",
+          "note": "EIA International Energy Statistics dry natural gas imports, 3,107 Bcf in 2024 / 365. This country has no operating gas import pipeline, so its gas imports are its LNG imports.",
           "original": {
-            "value": 8.0,
+            "value": 8.5123,
             "unit": "bcf_per_day"
           }
         },
@@ -2304,10 +2327,11 @@
           }
         },
         "lng": {
-          "value": 41.8229,
-          "src": "recollection",
+          "value": 45.7495,
+          "src": "eia_ies",
+          "note": "EIA International Energy Statistics dry natural gas imports, 2,228 Bcf in 2024 / 365. This country has no operating gas import pipeline, so its gas imports are its LNG imports.",
           "original": {
-            "value": 5.5,
+            "value": 6.1041,
             "unit": "bcf_per_day"
           }
         },
@@ -2354,7 +2378,7 @@
           }
         },
         "lng": {
-          "value": 28.1354,
+          "value": 27.731,
           "src": "eia_lng_2024",
           "note": "Malaysia 3.7 Bcf/d in 2024",
           "original": {
@@ -2383,7 +2407,7 @@
           }
         },
         "lng": {
-          "value": 7.6042,
+          "value": 7.4949,
           "src": "recollection",
           "original": {
             "value": 1.0,
@@ -2432,7 +2456,7 @@
           }
         },
         "lng": {
-          "value": 74.5208,
+          "value": 73.4497,
           "src": "derived",
           "note": "eia_lng_2025 gives the top three exporters as 63% of 56.3 Bcf/d = 35.5; less US 15.1 and Qatar 10.6 leaves 9.8 for Australia",
           "original": {

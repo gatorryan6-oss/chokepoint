@@ -91,6 +91,16 @@ Every URL below was retrieved during the M1 build. Nothing else is cited.
 | `usda_grain` | [USDA FAS — Grain: World Markets and Trade](https://apps.fas.usda.gov/psdonline/circulars/grain.pdf) | Aug 2026 |
 | `eia_faq_709` | [EIA FAQ — top producers and consumers of oil](https://www.eia.gov/tools/faqs/faq.php?id=709&t=6) | updated 2024-04-11 |
 
+Later passes added more. **M6** added `sca_2023`, `sca_2025`, `acp_ops_2512`,
+`jodi_conversion`, `doe_rglng_uprate` and `pemp_passages` (table in the M6
+memo below). **M8** re-read `acp_ops_2512` and `pemp_passages`. **M9** added
+`eia_ies` and re-read `jodi_conversion`, `doe_rglng_uprate` and
+`eia_steo_3d`:
+
+| id | document | published | retrieved |
+|---|---|---|---|
+| `eia_ies` | [EIA International Energy Statistics](https://www.eia.gov/international/data/world) — crude oil incl. lease condensate (production), dry natural gas (imports) | crude to 2025, gas to 2024 | 2026-08-25 |
+
 ---
 
 ## The baseline year is 2025, and that was a decision
@@ -282,10 +292,33 @@ In priority order, if someone wants to harden this dataset:
    a systematic +4.4% bias that barely affects an LP comparing routes
    against each other. It also closed M2's short-hop relaying deferral and
    corrected three wrong chokepoint assignments. See the M7 section below.
-3. **The two unit conversion constants**, which are five minutes of work.
-4. **Country-level LNG import volumes** for the big Asian buyers.
-5. **UAE, Canada and Brazil crude-only production**, to retire the
-   total-liquids mismatch entirely.
+3. ~~**The two unit conversion constants**, which are five minutes of work.~~
+   **Done at M9.** Crude confirmed at 7.33 bbl/tonne (`jodi_conversion`) —
+   the value M1 recalled was right, only the label changed. LNG moved 48.0 →
+   **48.7** Bcf per million tonnes (`doe_rglng_uprate`), which is a measure
+   decision, not a lookup: the same document's 51.75 converts DRY GAS, not
+   LNG. See the M9 section.
+4. ~~**Country-level LNG import volumes** for the big Asian buyers.~~
+   **Done at M9.** Japan, South Korea and India sourced from EIA
+   International Energy Statistics; China derived from `eia_lng_2025`,
+   because its gas imports include Central Asian and Russian pipeline gas.
+5. ~~**UAE, Canada and Brazil crude-only production**, to retire the
+   total-liquids mismatch entirely.~~ **Done at M9.** All three moved to EIA
+   IES crude-including-lease-condensate; the loader now runs warning-free and
+   the `:total_liquids` tier is empty.
+
+**New, and now the most urgent item on this list:**
+
+8. **LNG SUPPLY IS UNDERSTATED AND THE BASELINE IS IN SHORTAGE.** M9 sourced
+   the LNG *demand* side and left *supply* on recollection, which broke a
+   global identity: world LNG supply is 377 Mt against 381 Mt of demand, so
+   the undisturbed baseline carries a 4.1 Mt shortage and **every LNG price
+   sits at roughly the shortage penalty and carries no information.** Model
+   supply is also 11% below the sourced global total of 422 Mt, and 14% of it
+   (51 Mt across five producers) is still `recollection`. **Deferred to M9.5
+   by decision.** Crude and grain are unaffected. See the M9 section for the
+   full diagnosis — the short version is that the model omits LNG exporters
+   *and* importers, those roughly cancelled, and the cancellation was luck.
 
 Two items promoted onto this list by the M3 backtest above, both about the
 model rather than the data — see `BUILDLOG.md` for their status:
@@ -1002,3 +1035,230 @@ this milestone that arrived in the model's own units, tagged `sca_2023`.
 **Recollection did not move**, which is correct — M8 replaced derived numbers
 with better-argued derived numbers and one sourced one. The recollection
 count falls at M9.
+
+---
+
+## M9 — the residual figures (2026-08-25)
+
+Three targets, all three hit, and **one of them broke the baseline in an
+instructive way.** Read the LNG section below before trusting any LNG number
+in this dataset.
+
+### The route M6 could not open, opened
+
+M6 recorded two hunts that failed for the same reason: EIA's International
+Energy Statistics browser is JavaScript-driven and "did not yield the table
+to a plain fetch." That is what blocked crude-only production for the UAE,
+Canada and Brazil, and it is what left the LNG import volumes unsourced.
+
+M9 opened it with a real browser. The page loads its data from its own
+unauthenticated JSON API, `/international/api/series_data/data`, keyed as
+`INTL.<product>-<activity>-<ISO3>-<unit>.A`. The product and activity codes
+came from `/international/api/products/data` and `/api/activities/data`
+rather than from memory: **product 57 is "crude oil including lease
+condensate"**, **product 26 is "dry natural gas"**, **activity 1 is
+production** and **activity 3 is imports**.
+
+The series were validated against figures the dataset already holds before
+anything was taken from them:
+
+| | EIA IES 2025 | STEO 3d 2025 | |
+|---|---:|---:|---|
+| United States | 13,586 kb/d | 13.59 | **matches** |
+| Saudi Arabia | 9,556 | 9.33 | +0.23 |
+| Iraq | 4,388 | 4.33 | +0.06 |
+| Russia | 9,885 | 9.12 | **+0.77** |
+
+**That disagreement is a finding, not noise.** The US matches exactly and the
+OPEC+ producers do not, which is what you would expect if STEO reports those
+countries on the OPEC+ quota basis — crude excluding condensate — while IES
+reports crude *including lease condensate*. Russia's ~0.77 M b/d gap is the
+right size for Russian condensate. This is inference from the pattern, not
+something either document states, and it is flagged here rather than asserted
+in the dataset.
+
+**Consequence, stated plainly:** the three nodes M9 fixed now sit on IES's
+crude-including-lease-condensate basis, while the Gulf producers and Russia
+remain on STEO's slightly narrower one. For Canada and Brazil that is no
+inconsistency at all — they are not OPEC+, so STEO would draw on IES for them
+anyway. It leaves exactly **one** node, the UAE, on a marginally broader crude
+measure than its OPEC neighbours. That is a far smaller mismatch than the one
+it replaced (crude vs *total liquids*), and it is now the residue rather than
+the problem.
+
+### (f) Crude-only production — the total-liquids mismatch is retired
+
+| node | was (2023 total liquids) | now (2025 crude + lease condensate) | change |
+|---|---:|---:|---:|
+| Canada | 5.76 M b/d → 286.8 Mt/yr | 4.964 → **247.2 Mt/yr** | −13.8% |
+| Brazil | 4.28 → 213.1 | 3.769 → **187.7** | −11.9% |
+| UAE | 4.16 → 207.1 | 3.771 → **187.8** | −9.4% |
+
+**The loader now runs warning-free**, and `eia_faq_709:total_liquids` has gone
+from 3 quantities to 0. `test_total_liquids_mismatch_is_warned_not_hidden`
+has flipped to `test_total_liquids_mismatch_is_retired` — and it does two
+things, because a test that only asserts the warning is absent would pass
+just as happily if someone deleted the check. It asserts the mismatch is gone
+**and** injects a synthetic `:total_liquids` tag to prove the detector still
+bites.
+
+M9 also re-read STEO 3d to re-check M6's claim that the UAE is simply absent
+from it. It is: **the itemised OPEC members sum to exactly 24.63, the stated
+OPEC total**, so the UAE is not inside that aggregate either.
+
+### (d) The two conversion constants — one confirmed, one moved
+
+**Crude: 7.33 barrels per tonne, and the value does not move.** The standard
+factor table in `jodi_conversion` reads barrel 0.136 t / tonne 7.33 bbl / m³
+6.289 bbl, with grade-specific values of **Brent 7.52** and **Dubai 7.20**.
+M1 recalled 7.33 and the document says 7.33, so only the label changed,
+`recollection` → sourced. Worth keeping in view: the ±2% grade spread is real,
+and Gulf crude sits nearer Dubai's 7.20 than the average — so Gulf tonnages
+carry about 2% of unstated uncertainty in the direction of being *understated*.
+
+*(A note on the citation: the document is an OPEC Secretariat presentation
+delivered at a Joint APEC/JODI workshop, hosted on jodidata.org. M6's table
+called it "JODI — Conversion Factors"; the authorship is OPEC's.)*
+
+**LNG: 48.0 → 48.7 Bcf per million tonnes, and choosing that number is a
+measure decision.** `doe_rglng_uprate` states two factors and they are not
+interchangeable:
+
+* **48.7** Bcf per million metric tons **"of natural gas"** — the factor the
+  2015 application derived from a terminal's rated output in MTPA of **LNG**.
+* **51.75** Bcf per million metric tons **"of dry natural gas"** — DOE's
+  standard factor, citing 82 Fed. Reg. 41,573.
+
+A tonne of LNG carries heavier hydrocarbons than a tonne of dry gas, so it
+regasifies to *less* volume — which is why 48.7 < 51.75. **Every LNG figure
+in this dataset comes from EIA reporting LNG trade in Bcf/d**, so 48.7 is the
+matching factor. It moves every LNG quantity down by 1.44%.
+
+**And the document itself is arguing the other way, which is worth knowing
+before someone "corrects" this.** The RGLNG filing is an *application asking
+DOE to apply 51.75 to LNG* on heating-value grounds. It is a request, not
+settled practice. Adopting it would move every LNG figure by +6.3%.
+
+### (e) LNG imports — three of the big four sourced, and why not the fourth
+
+EIA IES publishes **dry natural gas imports, not LNG imports.** That series
+is only usable where a country's gas imports *are* its LNG imports — i.e.
+where it has no import pipeline.
+
+| node | was (recollection) | now | source |
+|---|---:|---:|---|
+| Japan | 8.0 Bcf/d | **8.51** (3,107 Bcf in 2024 ÷ 365) | `eia_ies` |
+| South Korea | 5.5 | **6.10** (2,228 ÷ 365) | `eia_ies` |
+| India | 3.5 | **3.53** (1,289 ÷ 365) | `eia_ies` |
+| China | 8.5 | 8.5 (unchanged) | `derived` from `eia_lng_2025` |
+
+Japan is an island; South Korea's only land border is closed; India's import
+pipelines (TAPI, IPI) were never completed. **China is the excluded case, and
+the data shows why rather than being asserted:** China's 2024 dry gas imports
+were 6,307 Bcf/yr = **17.3 Bcf/d** against LNG imports near 10 — the balance
+is Central Asian and Russian pipeline gas. Using the gas series for China
+would have close to doubled its LNG demand.
+
+China's figure is instead arithmetic on a retrieved document: `eia_lng_2025`
+reports "a 15% (1.5 Bcf/d) reduction in imports to China", so 2024 was 10.0
+and 2025 was 8.5 Bcf/d. That confirms M1's recalled 8.5 exactly, and the tag
+moves `recollection` → `derived`.
+
+### THE FINDING: sourcing the demand side alone broke the LNG balance
+
+**World LNG went from +1.2% surplus to −1.1% deficit, and the baseline now
+carries a 4.1 Mt shortage.** Turkey goes short 3.36 Mt and Argentina 0.75 Mt,
+and because demand is inelastic, *every* LNG price in the world jumps to
+roughly the shortage penalty — from single digits per tonne to ~1,000.
+
+The cause is arithmetic and was confirmed rather than guessed. Reconstructing
+the pre-M9 world from the new one reproduces M1's documented +1.2% exactly:
+
+```
+pre-M9   production 382.5   consumption 377.9   (+1.2%)
+post-M9  production 377.0   consumption 381.1   (-1.1%)
+```
+
+The conversion change scales both sides equally and cannot move the balance.
+**The whole swing is the +8.6 Mt/yr that the corrected Japanese and Korean
+figures added to demand** — against a pre-existing surplus of only 4.6 Mt.
+
+**Why this was always going to happen, which is the part worth keeping.**
+Global LNG trade is an *identity*: every tonne imported was exported. But
+this model carries 31 nodes, not 190 countries, and its omissions run both
+ways. It has no Trinidad, Papua New Guinea, Mozambique or Peru on the export
+side (~25 Mt), and no Taiwan (~21 Mt), Thailand, Pakistan or Bangladesh on
+the import side. **Those roughly cancelled, and that cancellation is the only
+reason the LNG balance ever looked healthy.** It was luck, not structure.
+Sourcing three importers upward was enough to tip it.
+
+Two further measurements pin the diagnosis:
+
+* Model LNG supply is **377 Mt/yr against a sourced global total of 422**
+  (`eia_lng_2025`: 56.3 Bcf/d in 2025) — 11% low.
+* **14% of that supply (51 Mt) is still `recollection`** — west_africa 16.5,
+  north_africa 13.5, oman 10.5, uae 6.0, norway 4.5 — while the demand side
+  is now sourced for every large buyer.
+
+So the supply side is both the weaker-sourced and the likelier-understated
+half. **Deferred to M9.5 by the human's decision (2026-08-25):** hardening
+LNG supply. Not fixed inside M9, because closing a 45 Mt gap by inflating
+five recalled numbers until the shortage disappears is exactly the "quietly
+tune it until it stops happening" move this project forbids at chokepoints,
+and the same rule applies here.
+
+**Until M9.5, treat every LNG price in this dataset as unusable.** They are
+all pinned near `SHORTAGE_PENALTY` and carry no information about relative
+scarcity between regions. Crude and grain are unaffected and are strictly
+better than before M9.
+
+**`shock.verify_prices()` was run on this baseline and came back clean** —
+all prices verified by re-solving. The kink degeneracy that CLAUDE.md has
+carried as an inherent open risk since M3 got its first genuine chance to
+appear here, in a world where LNG supply is exactly exhausted, and did not.
+
+### What re-solving did
+
+Measured against `snapshots/current.json` (the M8 sign-off):
+
+* **Total system cost 12,773.88 → 17,049.90 (+33.5%)**, almost all of it the
+  shortage penalty on 4.1 Mt of unmet LNG demand rather than freight.
+* **32 flows changed, 13 determinate prices moved, 2 shortages opened.**
+* **The crude reroute is real and explainable.** Cutting 84.5 Mt of Canadian,
+  Brazilian and Emirati production out of the world forces Europe to buy from
+  elsewhere: `iraq → europe_med` crude rises 50.5 → 109.5 Mt,
+  `qatar → europe_med` closes entirely and that cargo goes to China instead,
+  and Russian crude swings 39.6 Mt from the China pipeline to the Europe
+  pipeline. Canada's own exports to Europe fall 122.3 → 82.7. Nobody told the
+  model that removing NGLs from three producers would make Iraq Europe's
+  marginal barrel; it worked that out from the graph.
+* **No chokepoint saturates in the baseline** — M8's tripwire still holds.
+
+### Census after M9
+
+| tier | after M8 | after M9 |
+|---|---|---|
+| sourced | 73 | **78** |
+| derived | 217 | 218 |
+| `computed:searoute@1.6.0` | 156 | 156 |
+| recollection | 53 | **47** |
+| total quantities | 499 | 499 |
+
+Six quantities left recollection: the two conversion constants and the four
+LNG import figures (three sourced, China derived). Five joined the sourced
+tier via `eia_ies`, `jodi_conversion` and `doe_rglng_uprate`; the
+`eia_faq_709:total_liquids` tier went from 3 to **0**.
+
+The Phase 2 spec projected recollection "well below 48" after M9. It is 47.
+The spec's own arithmetic assumed M7 would land at 48 and it landed at 53, so
+M9 removed the six it could and the shortfall is inherited, not new.
+
+The remaining 47 break down as **28 node production/consumption figures** and
+**19 edge quantities** — the 8 pipeline distances and 5 overland/landlocked
+lanes that a sea-routing tool cannot measure (both deliberate, see M7), plus
+**6 pipeline capacities** that no hunt has yet reached: the Russia–China,
+Russia–Europe, Russia–Ukraine, Canada–US and two Caspian lines. Those six are
+worth naming, because pipeline capacity is what decides how much Gulf and
+Russian crude can escape a closed strait — they are load-bearing in exactly
+the scenarios this project exists to run. Census expectations are stated, not
+gated, and this is the stated expectation meeting reality one more time.

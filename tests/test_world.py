@@ -189,13 +189,41 @@ def test_malformed_quantity_is_refused(tmp_path, raw):
 
 
 # ------------------------------------------------------- warnings
-def test_total_liquids_mismatch_is_warned_not_hidden():
-    """The crude-vs-total-liquids measure mismatch is deliberate and
-    documented, so it must surface as a warning naming the nodes — never be
-    silently swallowed."""
+def test_total_liquids_mismatch_is_retired(tmp_path, raw):
+    """FLIPPED AT M9. This test used to assert the crude-vs-total-liquids
+    mismatch was WARNED about; now it asserts the mismatch is GONE.
+
+    The UAE, Canada and Brazil carried 2023 TOTAL LIQUIDS production because
+    STEO 3d does not break them out. M9 replaced all three with EIA
+    International Energy Statistics crude-including-lease-condensate, so no
+    node mixes the two measures any more and the loader has nothing to warn
+    about.
+
+    The second half is the part that matters: the machinery that RAISES the
+    warning must still work, or this test would pass just as happily if
+    someone deleted the check. So a synthetic total-liquids tag is injected
+    and the warning must come back."""
     w = load(WORLD_FILE)
     joined = " ".join(w.warnings)
-    assert "TOTAL PETROLEUM LIQUIDS" in joined, (
-        "the known measure mismatch must be reported by the loader"
+    assert "TOTAL PETROLEUM LIQUIDS" not in joined, (
+        "M9 retired the crude-vs-total-liquids mismatch, but the loader is "
+        "still warning about it:\n  " + joined
     )
-    assert "uae" in joined
+    assert not any(
+        str(qty.get("src", "")).endswith(":total_liquids")
+        for n in w.raw["nodes"]
+        for label in ("production", "consumption")
+        for qty in (n.get(label) or {}).values()
+        if isinstance(qty, dict)
+    ), "a node still carries a :total_liquids tag"
+
+    # ...and the detector itself still bites.
+    data = copy.deepcopy(raw)
+    data["nodes"][0]["production"]["crude_oil"]["src"] = "eia_faq_709:total_liquids"
+    path = tmp_path / "mixed.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    reloaded = load(path)
+    assert "TOTAL PETROLEUM LIQUIDS" in " ".join(reloaded.warnings), (
+        "the mismatch detector no longer fires — retiring the mismatch must "
+        "not mean deleting the check that would catch it coming back"
+    )
