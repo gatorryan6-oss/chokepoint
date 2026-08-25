@@ -3,8 +3,7 @@
   "configurations": [
     {
       "name": "chokepoint",
-      "runtimeExecutable": ".venv\\Scripts\\python.exe",
-      "runtimeArgs": ["app.py"],
+      "url": "http://localhost:5087",
       "port": 5087
     }
   ]

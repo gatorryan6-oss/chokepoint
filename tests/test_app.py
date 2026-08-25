@@ -538,3 +538,65 @@ def test_the_shipped_contested_backtest_loads_from_the_picker(client):
         "LNG is crossing a contested, throttled Hormuz: "
         f"{[(l['commodity'], l['volume']) for l in lanes]}")
     assert any(l["commodity"] == "crude_oil" for l in lanes)
+
+
+# ===================================================== M21: shortage's face
+
+def _shock_2022(client):
+    got = client.get("/api/scenarios/europe_2022_gas").get_json()
+    r = client.post("/api/shock", json={"modifications": got["modifications"]})
+    assert r.status_code == 200
+    return r.get_json()["vm"]
+
+
+def test_the_2022_backtest_loads_from_the_picker(client):
+    """The M21 checkpoint's picker half: loading europe_2022_gas.json from
+    the console must reproduce M20's numbers to the digit."""
+    listed = client.get("/api/scenarios").get_json()
+    stems = {s["stem"] if isinstance(s, dict) else s
+             for s in (listed["scenarios"] if isinstance(listed, dict)
+                       else listed)}
+    assert "europe_2022_gas" in stems
+    vm = _shock_2022(client)
+    assert vm["report"]["bill"]["after"] == pytest.approx(21849.3, abs=0.1)
+    assert vm["report"]["shortage"]["after"] == pytest.approx(28.9, abs=0.1)
+
+
+def test_the_node_panel_carries_the_tranche_composition(client):
+    """M21: 'japan goes short 12.8 Mt' must decompose on the panel into
+    'the captive core was fed; the switchable slice went unserved' — every
+    number computed in mapview.py, where this test reads it."""
+    vm = _shock_2022(client)
+    lng = vm["panel"]["japan"]["commodities"]["lng"]
+    by_label = {t["tranche"]: t for t in lng["tranches"]}
+    assert set(by_label) == {"captive core", "switchable"}
+    core, switch = by_label["captive core"], by_label["switchable"]
+    assert core["unmet"] < 0.05
+    assert core["served"] == pytest.approx(core["demand"], abs=0.05)
+    assert switch["unmet"] == pytest.approx(12.8, abs=0.2)
+    assert switch["value"] < core["value"], (
+        "the panel's tranche rows must arrive in canonical descending-"
+        "value order — the captive core first")
+
+
+def test_the_report_names_the_unserved_tranches(client):
+    """M21: the who-goes-without table in the impact report carries the
+    tranche composition for every new shortage row."""
+    vm = _shock_2022(client)
+    rows = {s["node"]: s for s in vm["report"]["shortage"]["new"]}
+    assert "japan" in rows and "south_korea" in rows
+    jp = {t["tranche"]: t for t in rows["japan"]["tranches"]}
+    assert jp["switchable"]["unmet"] > 12.0
+    assert jp["captive core"]["unmet"] < 0.05
+
+
+def test_the_tranche_explainer_reaches_both_view_models(client):
+    """The wording that distinguishes tranche values (data) from duals is
+    load-bearing and lives in engine/solve.py so the CLI and the console
+    cannot drift — the M15 rule, applied to the M21 explainer."""
+    from engine.solve import TRANCHE_EXPLAINER
+    base = client.get("/api/map").get_json()
+    assert base["explainers"]["tranche"] == TRANCHE_EXPLAINER
+    vm = _shock_2022(client)
+    assert vm["report"]["explainers"]["tranche"] == TRANCHE_EXPLAINER
+    assert "DATA, not a dual" in TRANCHE_EXPLAINER

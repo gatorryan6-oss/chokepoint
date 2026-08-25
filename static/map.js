@@ -195,8 +195,11 @@ function priceHtml(c, label) {
     breakdown = `<div class="kv"><span class="k">…the sum of two duals</span>
       <span class="v">${fmt(p.dual, 2)} + ${fmt(p.shortage_bound_dual, 2)}</span></div>`;
   }
+  /* M21: with tranched demand a cut-off node prices at what its own
+     buyers would have paid, not at one flat penalty — so the pill states
+     the condition and lets the price speak. */
   const cut = p.cut_off
-    ? ` <span class="pill bad">cut off — paying the shortage penalty</span>` : "";
+    ? ` <span class="pill bad">cut off — nothing arrives</span>` : "";
   return `<div class="kv price-line"><span class="k">price proxy</span>
     <span class="v">${now}${cut}</span></div>` + breakdown;
 }
@@ -218,6 +221,7 @@ function selectNode(id) {
 
   let html = `<h2>${esc(d.name)}</h2>`;
   let showedDualNote = false;
+  let showedTrancheNote = false;
 
   for (const [cid, c] of Object.entries(d.commodities)) {
     const active = c.production_capacity > 0 || c.consumption > 0 ||
@@ -234,6 +238,19 @@ function selectNode(id) {
         ? ` (was ${fmt(c.change.shortage_before)})` : "";
       html += `<div class="kv"><span class="k">goes short</span>
         <span class="v bad">${fmt(c.shortage)} Mt${was}</span></div>`;
+      /* M21: who inside this nation goes without — the demand's value
+         structure, computed by the engine; this only formats it. */
+      if (c.tranches && c.tranches.length > 1) {
+        showedTrancheNote = true;
+        for (const t of c.tranches) {
+          const state = t.unmet > 0
+            ? `<span class="bad">unmet ${fmt(t.unmet)} of ${fmt(t.demand)} Mt</span>`
+            : `served in full (${fmt(t.demand)} Mt)`;
+          html += `<div class="kv tranche-row"><span class="k">&nbsp;&nbsp;↳ ${esc(t.tranche)}
+            <em>(worth ${fmt(t.value, 0)}/t)</em></span>
+            <span class="v">${state}</span></div>`;
+        }
+      }
     }
     if (c.consumption > 0 && c.price && c.price.determinate) showedDualNote = true;
     html += priceHtml(c, c.label);
@@ -241,6 +258,9 @@ function selectNode(id) {
     html += routesTable(c.exports, "to");
   }
 
+  if (showedTrancheNote) {
+    html += `<p class="explainer">${esc(cur().explainers.tranche)}</p>`;
+  }
   if (showedDualNote) {
     html += `<p class="explainer">${esc(cur().explainers.dual)}</p>`;
   }
@@ -564,11 +584,31 @@ function renderReport(r) {
 
   html += `<h3>unmet demand</h3>`;
   if (r.shortage.new.length) {
-    const tr = r.shortage.new.map(s =>
-      `<tr><td>${esc(s.name)}${s.is_new ? ' <span class="pill bad">new</span>' : ""}</td>
+    /* M21: the tranche composition rides along — WHO inside a nation goes
+       without. The rows come fully computed from the engine; this only
+       formats them. */
+    let sawTranches = false;
+    const tr = r.shortage.new.map(s => {
+      let rows = `<tr><td>${esc(s.name)}${s.is_new ? ' <span class="pill bad">new</span>' : ""}</td>
        <td class="via">${esc(s.commodity_label)}</td>
-       <td class="num before-after">${fmt(s.before)} → ${fmt(s.after)}</td></tr>`).join("");
+       <td class="num before-after">${fmt(s.before)} → ${fmt(s.after)}</td></tr>`;
+      if (s.tranches && s.tranches.length > 1) {
+        sawTranches = true;
+        rows += s.tranches.map(t => {
+          const state = t.unmet > 0
+            ? `<span class="bad">unmet ${fmt(t.unmet)}</span> of ${fmt(t.demand)}`
+            : `served in full (${fmt(t.demand)})`;
+          return `<tr class="tranche-row"><td class="via">&nbsp;&nbsp;↳ ${esc(t.tranche)}</td>
+            <td class="via">worth ${fmt(t.value, 0)}/t</td>
+            <td class="num via">${state}</td></tr>`;
+        }).join("");
+      }
+      return rows;
+    }).join("");
     html += `<table>${tr}</table>`;
+    if (sawTranches) {
+      html += `<p class="explainer">${esc(r.explainers.tranche)}</p>`;
+    }
   } else if (r.shortage.after > 0) {
     html += `<p class="explainer">Unchanged at ${fmt(r.shortage.after)} Mt/yr.</p>`;
   } else {

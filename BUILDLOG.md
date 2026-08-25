@@ -41,11 +41,30 @@ Entry format:
   with sourced willingness-to-pay values so the LP can say "some paid,
   most did not" — scored against BOTH contested-Hormuz 2026 and the 2022
   Europe-outbids-Asia crisis, with tranche values anchored independently
-  of both events, never tuned. **M16–M19.5 ARE COMMITTED. At the M19
-  stop the human chose to source a crude willingness-to-pay (M19.5)
-  before continuing; that is done, the verdict firmed up
-  values-vs-values, and the build proceeds to M20 (the 2022 backtest)
-  and M21 (the console).**
+  of both events, never tuned. **PHASE 4 IS COMPLETE (M16, M17, M18, M19,
+  M19.5, M20, M21 all committed), stopped on 2026-08-25 for the human's
+  confirmation before Phase 5.** At the M19 stop the human chose to
+  source a crude willingness-to-pay (M19.5) before continuing.
+- **THE PHASE 4 RESULT, in one paragraph.** The model can now say "some
+  paid, most did not": demand carries sourced willingness-to-pay
+  tranches (LNG cores at oil parity over switchable slices; a global
+  crude core over a 7% elastic margin), the LP drops the
+  cheapest-to-lose buyers first, and the console names who went without.
+  Scored against two events: the 2022 Europe-outbids-Asia backtest
+  emerges at the mechanism level (Europe served, every captive core
+  held, 100% of the 28.9 Mt shed on price-sensitive tranches — geography
+  half-wrong because one global recollection stop-price leaves freight
+  to pick the shedders, and ±20% on that one number reproduces the
+  observed geography); the contested-Hormuz overshoot STANDS at −100%
+  vs observed −93.2%, values-vs-values, robust to 24/24 sensitivity
+  perturbations — insurance cannot push Gulf LNG past crude and grain
+  at any severity, so reality's 6 Mt lived in a WTP tail above oil
+  parity that two tranches cannot see. Unplanned wins: M14's
+  known-wrong grain row fixed itself (grain keeps flowing through the
+  contested strait, as reality did), crude through Hormuz landed at
+  −74.3% vs observed −77.3% (closest ever), and the bills stopped
+  pricing every disappointed buyer as a captive Japanese power plant.
+  Full record: `DATA_NOTES.md` M16 through M20.
 - **THE M19 RESULT, in one paragraph.** The mechanism works where the
   data allows it — captive cores fed while switchable slices absorb the
   deficit, a fear-peel ladder stepping exactly at the switchable
@@ -325,6 +344,55 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M21: The console — shortage with a face (PHASE 4 COMPLETE)
+
+- Shipped: **who goes without, on screen.** The node panel's shortage row
+  decomposes by tranche — "captive core (worth 614/t): served in full
+  (51 Mt); switchable (worth 303/t): unmet 12.8 of 12.8" — and the impact
+  report's unmet-demand table carries the same composition per row, every
+  number computed in `mapview.py` (`_node_panel` tranche block, `_report`
+  gaining `shocked_sol`) where four new tests read it — the M4 rule,
+  unchanged. `TRANCHE_EXPLAINER` is new in `engine/solve.py` beside the
+  other two, printed by the shock CLI's unmet section and served in both
+  view models so the CLI and console cannot drift: a tranche value is
+  DATA, not a dual, and a node that goes short prices at its marginal
+  unserved buyer. The cut-off pill stopped claiming "paying the shortage
+  penalty" (no longer always true) and states the condition instead. One
+  CSS rule (`.tranche-row`, existing tokens); nothing else restyled — the
+  deferred redesign stays deferred. `.claude/launch.json` added so the
+  browser pane can attach to the running server.
+  **Checkpoint met, driven in the live browser** (zero console errors):
+  loading `europe_2022_gas.json` from the picker reproduces M20 to the
+  digit — bill **21,849.3 (+68.0%)**, unmet **28.9 Mt/yr** — and japan's
+  panel shows the core fed / switchable unserved split with the price
+  landing on 303.28 (the marginal unserved buyer, as the explainer under
+  it says); loading `hormuz_2026_contested.json` reproduces M19.5 — bill
+  **191,553.1**, unmet **273.3**, crude's inelastic cores served in full
+  while elastic margins absorb (US 54.5, China 43.9, Europe NW 21.3);
+  `verify.py --restart` PASS; **235 passed, 2 skipped**.
+
+- Deferred: nothing new. **PHASE 4 IS COMPLETE (M16–M21 plus the decimal
+  M19.5). Stopped for the human's confirmation before Phase 5, per the
+  spec.** Standing items for a future phase, all logged where they arose:
+  per-buyer switchable stop-prices (the coal-parity hunt, twice failed —
+  the one number that would fix the 2022 geography); the six recollection
+  pipeline capacities; the uncapped overland lanes (fix-list item 9);
+  the visual redesign (deferred since M5, untouched on principle).
+
+- Open bugs: none.
+
+- Decisions:
+  * **The pill wording change is the honest minimum**: "cut off — paying
+    the shortage penalty" was a true statement about the uniform-penalty
+    model and a false one about a tranched node, whose price is the
+    share-weighted average of what ITS buyers would have paid. The pill
+    now states the condition ("nothing arrives") and the price line plus
+    the tranche rows say what it costs, traceably.
+  * **Tranche rows render only where there is shortage** (panel) or in
+    the unmet table (report) — a fully-fed tranched node's panel stays
+    as quiet as it always was. The composition is the story of the pain,
+    not furniture.
 
 ## 2026-08-25 — M20: The 2022 backtest — Europe outbids Asia
 

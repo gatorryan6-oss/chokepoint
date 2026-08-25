@@ -50,6 +50,17 @@ PREMIUM_EXPLAINER = (
     "rent above is what SCARCITY costs and the solver discovers it; this is "
     "what FEAR costs and the solver is told it."
 )
+# M21. Where demand carries a value structure, the number at a node that
+# goes short stops being a flat penalty and becomes a statement about WHO
+# went without. One sentence, shared by the CLI and the console so the two
+# cannot drift — the same reason the other explainers live here.
+TRANCHE_EXPLAINER = (
+    "A tranche value is DATA, not a dual: what an unserved tonne costs "
+    "that slice of a region's demand — its buyers' willingness to pay, "
+    "curated with provenance. The solver drops the cheapest-to-lose "
+    "buyers first, so a node that goes short prices at the value of its "
+    "marginal unserved buyer, not at a flat penalty."
+)
 
 
 def _bar(fraction, width=28):

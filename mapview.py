@@ -30,7 +30,7 @@ Geometry decisions, in plain English:
 import math
 
 from engine.solve import (DUAL_EXPLAINER, PREMIUM_EXPLAINER,
-                          RENT_EXPLAINER)
+                          RENT_EXPLAINER, TRANCHE_EXPLAINER)
 
 CANVAS_W, CANVAS_H = 1240, 700
 MARGIN_X, MARGIN_Y = 50, 40
@@ -259,6 +259,19 @@ def _node_panel(world, sol, node):
             },
             "imports": imports,
             "exports": exports,
+            # M21: the demand's value structure, and who inside it went
+            # without. Empty for untranched demand that is fully served;
+            # the engine emits all rows (served included) for explicitly
+            # tranched demand, so "the captive core was fed" is on the
+            # panel, not inferred by the JS.
+            "tranches": [
+                {"tranche": t["tranche"],
+                 "share": round(t["share"], 4),
+                 "value": round(t["value"], 2),
+                 "demand": round(t["demand"], 2),
+                 "served": round(t["served"], 2),
+                 "unmet": round(t["unmet"], 2)}
+                for t in sol.shortage_detail_at(node.id, c)],
         }
     return {"id": node.id, "name": node.name, "commodities": commodities}
 
@@ -473,6 +486,7 @@ def view_model(world, sol, solve_ms=None, vmax=None):
             "dual": DUAL_EXPLAINER,
             "rent": RENT_EXPLAINER,
             "premium": PREMIUM_EXPLAINER,
+            "tranche": TRANCHE_EXPLAINER,
             "width": ("Arc width grows with the square root of volume — "
                       "linear widths would make most of the world's "
                       "plumbing invisible next to the biggest lanes."),
@@ -574,9 +588,11 @@ def _delta_arcs(world, d, base_sol, shocked_sol):
     return arcs
 
 
-def _report(world, d, actions, scenario, restriction):
+def _report(world, d, actions, scenario, restriction, shocked_sol=None):
     """The impact report as data — the same content as the M3 CLI report,
-    for the right-hand panel to format."""
+    for the right-hand panel to format. `shocked_sol` supplies the
+    per-tranche shortage composition (M21); None keeps the report usable
+    without it."""
     new_short = sorted((s for s in d.shortage_changes if s["delta"] > EPS),
                        key=lambda s: -s["delta"])
     stranded = sorted((q for q in d.production_changes if q["delta"] < -EPS),
@@ -628,7 +644,19 @@ def _report(world, d, actions, scenario, restriction):
                      "commodity_label": COMMODITY_LABELS.get(s["commodity"]),
                      "before": round(s["before"], 1),
                      "after": round(s["after"], 1),
-                     "is_new": s["new"]} for s in new_short[:10]],
+                     "is_new": s["new"],
+                     # M21: WHO inside this nation goes without — the
+                     # tranche composition, from the engine's own records.
+                     "tranches": ([
+                         {"tranche": t["tranche"],
+                          "value": round(t["value"], 2),
+                          "demand": round(t["demand"], 2),
+                          "served": round(t["served"], 2),
+                          "unmet": round(t["unmet"], 2)}
+                         for t in shocked_sol.shortage_detail_at(
+                             s["node"], s["commodity"])]
+                         if shocked_sol is not None else []),
+                     } for s in new_short[:10]],
         },
         "stranded": [{"node": q["node"],
                       "name": names.get(q["node"], q["node"]),
@@ -659,6 +687,7 @@ def _report(world, d, actions, scenario, restriction):
             "dual": DUAL_EXPLAINER,
             "rent": RENT_EXPLAINER,
             "premium": PREMIUM_EXPLAINER,
+            "tranche": TRANCHE_EXPLAINER,
         },
     }
 
@@ -720,5 +749,6 @@ def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
             }
 
     vm["delta_arcs"] = _delta_arcs(world, d, base_sol, shocked_sol)
-    vm["report"] = _report(world, d, actions, scenario, restriction)
+    vm["report"] = _report(world, d, actions, scenario, restriction,
+                           shocked_sol=shocked_sol)
     return vm

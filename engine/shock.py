@@ -64,7 +64,7 @@ from heapq import heappop, heappush
 from pathlib import Path
 
 from engine import solver
-from engine.solve import DUAL_EXPLAINER, RENT_EXPLAINER
+from engine.solve import DUAL_EXPLAINER, RENT_EXPLAINER, TRANCHE_EXPLAINER
 from engine.world import (Chokepoint, Edge, Node, World, WorldIntegrityError,
                           load)
 
@@ -1047,6 +1047,7 @@ def report(world, shocked, before, after, scenario, actions, top=10):
     # ---- unmet demand -----------------------------------------------------
     print()
     new_short = [s for s in d.shortage_changes if s["delta"] > EPS]
+    showed_tranches = False
     if new_short:
         total = sum(s["delta"] for s in new_short)
         print(f"UNMET DEMAND — {total:,.1f} Mt/yr of demand can no longer be "
@@ -1060,6 +1061,7 @@ def report(world, shocked, before, after, scenario, actions, top=10):
             # composition, not the total.
             detail = after.shortage_detail_at(s["node"], s["commodity"])
             if len(detail) > 1:
+                showed_tranches = True
                 for t in detail:
                     if t["unmet"] > EPS:
                         state = (f"unmet {t['unmet']:,.1f} of "
@@ -1070,6 +1072,8 @@ def report(world, shocked, before, after, scenario, actions, top=10):
                           f"(worth {t['value']:,.0f}/t to this buyer)")
         if len(new_short) > top:
             print(f"  ... and {len(new_short) - top} more")
+        if showed_tranches:
+            print(f"  {TRANCHE_EXPLAINER}")
     elif d.shortage_after > EPS:
         print(f"UNMET DEMAND — unchanged at {d.shortage_after:,.1f} Mt/yr")
     else:
