@@ -25,6 +25,27 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
+- **PHASE 5 IS SCOPED (2026-08-25): dynamics over time — the world gets
+  a clock. THE BUILD HAS NOT STARTED — awaiting the human's go on the
+  spec.** The human confirmed Phase 4 by launching Phase 5 scoping and
+  chose **dynamics over time** over three alternatives (the visual
+  redesign, data hardening round 3, a crisis/classroom layer). Four
+  scoping decisions, all confirmed: ONE LP with known duration (perfect
+  foresight inside the horizon, stated on screen), a monthly 12-period
+  grid, storage on all three commodities with per-commodity honesty
+  (crude tanks + SPR sourced, USDA grain carryover, LNG near-nil via
+  boil-off), scored against BOTH the 2022 US SPR release and Hormuz
+  2026 re-cast with its real duration. The spec is
+  `chokepoint_phase5_kickoff_r2.md` (M22–M27) — **build from the r2**,
+  which survived an adversarial review pass (kickoff-spec-reviewer,
+  2026-08-25; 13 fixes, the biggest three: the dataset stays ANNUAL and
+  dividing by T is the solver's job; lossy stores open empty or the
+  stationary baseline dies of forced make-up purchases; whole-horizon
+  shocks must reproduce their static answers exactly because the
+  closing-≥-opening boundary neutralizes storage — all ten shipped
+  scenarios become a consistency check, not a drift hunt). The plain
+  `chokepoint_phase5_kickoff.md` is the pre-review draft, kept for the
+  record.
 - **PHASE 2 IS COMPLETE (M6–M10 committed), and the human confirmed it on
   2026-08-25.** The human chose **data hardening** over the three
   alternatives (dynamics over time, the visual redesign, a crisis/classroom
