@@ -283,3 +283,216 @@ model rather than the data — see `BUILDLOG.md` for their status:
    by breaking ties canonically in the solver: the same probe that showed
    73.7 Mt of phantom rerouting now shows 7.8e-11 Mt. Measured distances are
    still worth having (item 2), but no longer for this reason.
+
+---
+
+## M6 findings memo — Phase 2 sourcing pass (2026-08-24)
+
+The Phase 2 spec sent this pass after six targets. Every one is accounted
+for below with either a source id or an explicit not-found and the fallback
+it triggers. **No data changed in M6** — the census is untouched; this
+records what the later milestones get to use.
+
+The rule from the working agreement applies at full strength here: the
+sources table below lists only documents actually retrieved AND read this
+session. Several figures that appeared in search-engine summaries are
+deliberately NOT recorded as sourced, and are named as such.
+
+### Sources added by this pass
+
+| id | document | published | read how |
+|---|---|---|---|
+| `sca_2025` | [Suez Canal Authority — Suez Canal Statistics for 2025 Compared to 2024](https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2025.pdf) | for CY2025 | PDF, text extracted |
+| `sca_2023` | [Suez Canal Authority — Suez Canal Statistics for 2023 Compared to 2022](https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2023.pdf) | for CY2023 | PDF, text extracted |
+| `acp_ops_2512` | [Panama Canal Authority — Advisory to Shipping A-01-2026, Monthly Canal Operations Summary, December 2025](https://pancanal.com/wp-content/uploads/2026/01/ADV-01-2026-Monthly-Canal-Operations-Summary-December-2025.pdf) | 2026-01-08 | PDF, text extracted |
+| `jodi_conversion` | [JODI — Conversion Factors (volume to mass and vice versa)](https://www.jodidata.org/_resources/files/events/joint-apec-jodi-training-workshop-on-oil-and-gas-statistics/04.-conversion-factors-volume-to-mass-and-vice-versa.pdf) | APEC/JODI training | PDF, text extracted |
+| `doe_rglng_uprate` | [US DOE — RGLNG Entities Uprate Application](https://www.energy.gov/sites/default/files/2025-12/RGLNG%20Entities%20DOE%20Uprate%20Application.pdf) | Dec 2025 | PDF, text extracted |
+| `pemp_passages` | [Port Economics, Management and Policy (Notteboom, Pallis, Rodrigue) — Capacity of Key Strategic Passages](https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/capacity-key-strategic-passages/) | 2nd ed., 2026 | web page |
+
+`eia_steo_3d` was re-consulted rather than added; see target (f).
+
+### The measure trap, for the third time in this project
+
+**Suez Canal "net tonnage" is not tonnes of cargo.** SCNT is a volumetric
+measure of a ship's earning capacity. The SCA reports it and cargo tonnage
+as two different tables, and they are different numbers:
+
+| year | transits | net tonnage (1000) | **cargo tonnage (1000 t)** |
+|---|---|---|---|
+| 2022 | 23,851 | 1,409,882 | 1,177,430 |
+| 2023 | 26,434 | 1,568,257 | **1,322,733** |
+| 2024 | 13,213 | 524,527 | 457,803 |
+| 2025 | 12,758 | 522,084 | 464,440 |
+
+Building a capacity from "522 million tons" would have silently used a
+volume measure as a mass, on top of the crude-vs-total-liquids trap M1
+caught twice. **Only the cargo column is in the same units as this model.**
+
+**And 2024–25 are crisis years, not capacity.** Suez cargo fell from
+1,322.7 Mt (2023) to 464.4 Mt (2025) — the Red Sea disruption. Using a
+2025 figure as a ceiling would bake that collapse into the baseline world,
+exactly the mistake M1 avoided by choosing 2025 over 2026 for production.
+**M8 must use the 2023 column.**
+
+### (a) Canal authority capacities — FOUND, both, but they are not the same kind of number
+
+**Panama is a genuine engineering capacity statement**, printed by the
+authority itself (`acp_ops_2512`, verbatim):
+
+> The normal transit capacity of the Panamax locks is 34-36 vessels per day,
+> and in the Neopanamax locks is 9-11 vessels per day, depending on vessel
+> mix, transit restrictions, and other factors. The maximum sustainable
+> capacity of the Panama Canal (Panamax and Neopanamax locks) is
+> approximately 36-38 vessels per day.
+
+That is `capacity_basis: authority`. December 2025 actuals for scale: 1,075
+oceangoing transits, 34.68/day average. `pemp_passages` independently puts
+Panama at "about 45 transits per day" — noted as a cross-check, and the
+disagreement is itself informative: the ACP figure is water-constrained and
+current, the textbook figure is a design maximum.
+
+**Suez is observed traffic, not an engineering ceiling.** The SCA publishes
+what passed, not what could. `pemp_passages` gives "about 100 [transits] per
+day (78 before the expansion)", which is a capacity claim from a reputable
+academic text — `capacity_basis: study` at best. So Suez's honest basis is
+`observed_peak` on the 2023 cargo figure unless M8 prefers the textbook
+figure, which then needs a tonnes-per-transit assumption of its own.
+
+### A sourced basis for `modelled_share`, which the review flagged as load-bearing
+
+The SCA breaks traffic down by ship type. This model carries crude oil
+(tankers), LNG (LNG ships) and grain (bulk carriers). Net tonnage share,
+2023 (`sca_2023`):
+
+| ship type | net ton (1000) | share |
+|---|---|---|
+| Tankers | 416,368 | 26.6% |
+| LNG ships | 91,850 | 5.9% |
+| Bulk carriers | 295,127 | 18.8% |
+| **subtotal — the three this model carries** | **803,345** | **51.2%** |
+| Container ships | 657,033 | 41.9% |
+| everything else | 107,879 | 6.9% |
+
+**51.2% is an UPPER bound, not the answer.** Tankers carry refined products
+as well as crude, and bulk carriers carry iron ore and coal as well as
+grain. M8 must argue the number down from here and write the reasoning
+down; this pass supplies the sourced starting point, not the conclusion.
+
+Sanity check for M8, so the restructure is not a surprise: 1,322.7 Mt ×
+0.512 ≈ 677 Mt/yr against the current derived Suez ceiling of 540.58.
+Same order of magnitude — the change is a correction, not an explosion.
+
+### (b) Strait navigational-capacity studies — PARTIAL
+
+* **Malacca**: `pemp_passages` gives "about 210 commercial ships are
+  transiting each day". Usable as `capacity_basis: study`, still needing a
+  tonnes-per-transit assumption.
+* A Maritime Institute of Malaysia (MIMA) study putting Malacca's maximum
+  carrying capacity at 122,640 vessels appeared in a **search summary
+  only**. The study itself was not retrieved, so it is **not** a source and
+  must not be cited as one. Worth a targeted hunt later.
+* **Hormuz, Bab-el-Mandeb, Bosphorus: NOT FOUND this session.** No
+  navigational-capacity study was located for any of the three. **Fallback:
+  they keep their current derived peak-transit ceilings, relabelled
+  `capacity_basis: observed_peak` at M8.** This is the honest outcome, and
+  it means the project's single weakest number stays weak at its three most
+  geopolitically loaded chokepoints — so say so on screen.
+
+### (c) Port-to-port distance tables — STANDARD IDENTIFIED, NOT OBTAINED
+
+**NGA Pub. 151, "Distances Between Ports"**, is the authoritative reference
+and is what M7's spot-check should measure against. The official NGA
+download (`msi.nga.mil`) returns **403 to automated fetch**, and a mirror at
+`maritimesafetyinnovationlab.org` does the same, so **the document was not
+read this session**.
+
+A third-party JSON transcription exists at `github.com/kaklin/sea-routes`
+(raw `PUB151_raw.txt` plus a Python parser). Its README states it is a
+reformatting, not an official product, carries **no licence**, and has
+**unapplied special-case corrections**. It is a convenience, not a source:
+any distance taken from it is `recollection`-grade until checked against
+Pub. 151 itself.
+
+**Consequence for M7, which needs deciding before that milestone starts:**
+the spot-check standard is not currently in hand. Either obtain Pub. 151 by
+some route a browser can follow, or M7's spot-check compares the routing
+package against a handful of independently published distances instead —
+in which case say so, and do not call it a Pub. 151 check.
+
+### (d) The two unit conversion constants — BOTH FOUND, both with a nuance
+
+**Crude, barrels per tonne** (`jodi_conversion`). The standard table:
+
+| | Barrels | Metric tonne | Cubic metres |
+|---|---|---|---|
+| Barrels | 1 | 0.136 | 0.159 |
+| Metric tonne | **7.33** | 1 | 1.165 |
+| Cubic metres | 6.289 | 0.858 | 1 |
+
+with grade-specific values given as Brent 7.52 and Dubai 7.20 barrels per
+tonne. JODI states explicitly that 7.33 is what is applied when a country
+does not submit its own factor. So **7.33 is a defensible sourced default,
+and the ±2% grade spread is a real uncertainty** worth recording rather
+than hiding — Gulf crude sits nearer Dubai's 7.20 than the average.
+
+**LNG, Bcf per million tonnes** (`doe_rglng_uprate`) — and this is a measure
+trap in miniature. The document is an application to *change* the factor,
+so it states both:
+
+* **48.7 Bcf per million metric tons** — the 2015 basis, applied to LNG.
+* **51.75 Bcf per million metric tons of dry natural gas** — DOE/FECM's
+  current standard, citing 82 Fed. Reg. 41,573 (2017-09-01).
+
+Both check out inside the document: 27 MTPA × 48.7 ≈ 1,318 Bcf/y (the
+originally authorised volume) and 27 × 51.75 = 1,397.25 Bcf/y (the figure
+printed in the application). **They are not interchangeable** — one converts
+LNG, the other dry gas. M9 must pick the one matching what the source data
+measures and record which, or it will move every LNG figure by 6%.
+
+### (e) Country-level LNG imports for the big Asian buyers — NOT OBTAINED
+
+The **IGU World LNG Report 2025** is the right source and its PDF URL is
+known, but the file **exceeds the fetch size limit and was not read**.
+Import volumes for Japan, South Korea, China and India did appear in a
+search summary; they are **not recorded here and must not be cited**,
+because a summary is not a consulted source.
+
+**Fallback: the current figures stay as they are, tagged as they are.**
+Fix #4 remains open. Route for next time: obtain the IGU report by a means
+that can handle a large PDF, or use GIIGNL's annual report instead.
+
+### (f) UAE, Canada and Brazil crude-only production — DIAGNOSIS CONFIRMED, FIGURES NOT OBTAINED
+
+`eia_steo_3d` was re-read to test M1's claim that these three are simply
+absent. **They are.** Table 3d's OPEC list is Algeria, Congo (Brazzaville),
+Equatorial Guinea, Gabon, Iran, Iraq, Kuwait, Libya, Nigeria, Saudi Arabia
+and Venezuela; its OPEC+ others are Azerbaijan, Bahrain, Brunei, Kazakhstan,
+Malaysia, Mexico, Oman, Russia, South Sudan and Sudan. The UAE appears in
+neither, and neither do Canada or Brazil. M1 read the table correctly.
+
+Table 3d's own footnote names the route: historical data comes from **EIA
+International Energy Statistics** (`eia.gov/international/data/world`). That
+browser is JavaScript-driven and did not yield the table to a plain fetch.
+
+**Fallback: the three keep their `eia_faq_709:total_liquids` tags and the
+loader keeps warning about them.** Fix #5 remains open, and the
+`crude_demand_basis` reconciliation stays in force.
+
+Worth noting for whoever picks this up: Table 3d carries its own caveat,
+verbatim — *"Differences in the reported historical production data across
+countries could result in some inconsistencies in the delineation between
+crude oil and other liquid fuels."* Even the fix will be fuzzy at the edges.
+
+### Where this leaves the fix list
+
+| fix | status after M6 |
+|---|---|
+| 1. Chokepoint capacities | **Panama sourced** (authority). **Suez sourced** as 2023 cargo tonnage (observed traffic, not a ceiling). **Malacca** has a study figure. **Hormuz, Bab-el-Mandeb, Bosphorus: no source found** — they stay derived and get relabelled. |
+| 2. Measured distances | Standard identified (Pub. 151), **not obtained**. M7 needs a decision on its spot-check standard. |
+| 3. Conversion constants | **Both sourced**, each with a documented nuance to resolve at M9. |
+| 4. LNG imports by country | **Not obtained** — source identified, file too large to read. |
+| 5. UAE/Canada/Brazil crude-only | **Not obtained** — diagnosis confirmed, route identified. |
+
+Three of the six targets came back with usable sources, one partially, and
+two empty. That is a normal result for a sourcing pass, and it is recorded
+here so the next person does not repeat the same six hunts.

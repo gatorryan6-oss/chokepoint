@@ -25,7 +25,7 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
-- **PHASE 2 IS SPECCED BUT NOT STARTED. Next milestone: M6.** The human
+- **PHASE 2 IS UNDER WAY. M6 is committed; next milestone: M7.** The human
   chose **data hardening** over the three alternatives (dynamics over time,
   the visual redesign, a crisis/classroom layer). The spec is
   `chokepoint_phase2_kickoff.md` — M6 through M10, committed after an
@@ -34,6 +34,20 @@ Entry format:
   the 2026 Hormuz backtest that scores them. No new features and no model
   changes — DATA_NOTES fix #6 (how a contested chokepoint rations capacity)
   is a *model* question and is deferred to Phase 3 by decision.
+- **The Phase 1 baseline is frozen** at `snapshots/phase1_baseline.json`
+  (M6): total cost 12,185.0430, 78 flows, 93 prices, 427 quantities, world
+  sha 9478568136c0. `python tools/snapshot.py` diffs the current world
+  against it and is how every M7-M10 "document the diff" step is produced.
+  A non-zero diff during Phase 2 is not a bug — it is the milestone's own
+  documentation.
+- **M6's sourcing pass came back three-of-six.** Panama has a real authority
+  capacity figure; Suez has sourced 2023 cargo tonnage plus a ship-type
+  split that gives `modelled_share` a starting point; both conversion
+  constants are sourced. Not found: navigational-capacity studies for
+  Hormuz, Bab-el-Mandeb and Bosphorus (they stay derived), NGA Pub. 151
+  (so **M7 needs a decision on its spot-check standard before it starts**),
+  country LNG imports, and UAE/Canada/Brazil crude-only production. The
+  full memo is in `DATA_NOTES.md`.
   Three things from that spec that are easy to get wrong and expensive to
   get wrong late:
   * **A chokepoint ceiling is `capacity_real × modelled_share`,** not a raw
@@ -97,8 +111,11 @@ Entry format:
 - **Dataset:** `data/world.json` — 31 nodes, 109 edges, 6 chokepoints, three
   commodities, baseline year 2025, everything in Mt/yr. Regenerate with
   `python tools/build_world.py`. Provenance is attached to every one of its
-  400 quantities: **72 sourced, 193 derived, 135 unverified recollection**
+  427 quantities: **72 sourced, 206 derived, 149 unverified recollection**
   (`python -m engine sources` prints the census from the data itself).
+  *(Corrected at M6 — this line still read 400/72/193/135, the M1 figures,
+  after M2 added 13 lanes. `DATA_NOTES.md` carries the same stale counts and
+  is fixed at M10 per the Phase 2 spec.)*
 - **Solves are two HiGHS calls, not one** (M3.5). The second picks a
   canonical plan among the equally cheap ones so a diff shows cargo that
   moved rather than cargo the solver was indifferent about. ~45 ms for the
@@ -155,6 +172,114 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-24 — M6: Sourcing pass 2, and freeze the baseline
+
+- Shipped: `tools/snapshot.py` (freeze a solved world, diff any two freezes),
+  `snapshots/phase1_baseline.json` (the Phase 1 world frozen before any
+  number moves — total cost 12,185.0430, 78 flows, 93 prices, 427
+  quantities, world sha 9478568136c0), `tests/test_snapshot.py` (19 cases),
+  and the **M6 findings memo** appended to `DATA_NOTES.md` with six new
+  sources. **Checkpoint met:** `python tools/snapshot.py` writes the fixture
+  and re-running against the unchanged world reports **ZERO differences**;
+  the memo accounts for all six hunt targets by name; every new sources-table
+  entry names a document actually retrieved and read; the suite is untouched
+  at **159 passed, 1 skipped** (up from 140 — all 19 new are the snapshot
+  tool's). `verify.py` PASS. No data changed: the census is still
+  72 sourced / 206 derived / 149 recollection.
+
+- Deferred:
+  * **Fix #4 (LNG imports by country) and fix #5 (UAE/Canada/Brazil
+    crude-only) stay open.** Both sources were identified but neither was
+    obtained — see the memo. They were M9's inputs, so **M9 shrinks to the
+    conversion constants** unless someone retrieves them first.
+  * **Hormuz, Bab-el-Mandeb and Bosphorus keep derived ceilings.** No
+    navigational-capacity study was found for any of the three. M8 relabels
+    them `observed_peak` rather than upgrading them.
+
+- Open bugs: none new. (The kink degeneracy is unchanged and still
+  occurs zero times on the real dataset.)
+
+- Decisions:
+  * **Snapshots live at repo root, not `data/`.** `verify.py` globs
+    `data/**/*.json` because the dataset is input the server loads at
+    startup; a snapshot is an OUTPUT the app never reads, so filing it there
+    would mark the server stale on every freeze and cost a restart for
+    nothing. Same reasoning M0 used to keep `scenarios/` out of that list.
+  * **Snapshot tolerance is 1e-9, and both sides of the line are tested.**
+    M3.5's canonical second solve drifts 1e-12 to 1e-10; reporting that as
+    change would bury real signal. 1e-11 is silence, 1e-8 is a difference.
+  * **Indeterminate prices are excluded from diffs and counted out loud** —
+    20 of the 93. A dual at a node with no demand is an arbitrary point in a
+    range, so a "change" in one is meaningless.
+  * **The census is reported but does not count as a solution change.**
+    Relabelling provenance is what Phase 2 *does*; if it counted, every
+    milestone would read as a regression.
+  * **The instrument was checked in both directions before being trusted.**
+    Halving Ukraine's grain moves the north_africa lane by exactly the 28.6
+    Mt lost, Brazil and Russia backfill, every grain price rises 0.20/t, the
+    Bosphorus empties as Suez picks up, and cost rises. Encoded as a test
+    beside its opposite.
+  * **`cryptography` added to the venv as a BUILD-TIME tool**, not to
+    `requirements.txt` — pypdf needs it for AES-encrypted PDFs, and every
+    source this pass retrieved was one. Same status M1 gave pypdf.
+
+- **The measure trap, caught a third time.** Suez Canal "net tonnage" is
+  SCNT, a volumetric measure of a ship's earning capacity — NOT tonnes of
+  cargo. The SCA publishes both, as separate tables, and they differ:
+  2025 was 522.1 M net tons but 464.4 Mt of cargo. Building a ceiling from
+  the headline "522 million tons" would have used a volume as a mass, on
+  top of M1's crude-vs-total-liquids trap. **Only the cargo column is in
+  this model's units.**
+
+- **And the year matters as much as the measure.** Suez cargo was 1,322.7 Mt
+  in 2023 and 464.4 Mt in 2025 — the Red Sea disruption. Using a 2025 figure
+  as *capacity* would bake that collapse into the baseline, exactly the
+  mistake M1 avoided by picking 2025 over 2026 for production. **M8 must use
+  the 2023 column.**
+
+- **The review's M8 finding is now confirmed with a real number.** The
+  current derived Suez ceiling is 540.58 Mt/yr; actual 2023 cargo was
+  1,322.7 Mt — about 2.4x. Swapping one for the other unmodified would have
+  meant Suez could never saturate again.
+
+- **`modelled_share` has a sourced starting point.** The SCA's ship-type
+  breakdown gives tankers 26.6% + LNG 5.9% + bulk carriers 18.8% =
+  **51.2%** of 2023 net tonnage for the three types this model carries.
+  That is an UPPER bound, not the answer — tankers carry refined products
+  too, bulk carriers carry ore and coal — and M8 must argue it down and
+  write the reasoning. Sanity check: 1,322.7 x 0.512 = ~677 Mt/yr against
+  today's 540.58, so the restructure is a correction, not an explosion.
+
+- **Panama gave the only true authority capacity figure of the pass**, in
+  the ACP's own words: normal capacity 34-36 vessels/day (Panamax) and
+  9-11 (Neopanamax), "maximum sustainable capacity ... approximately 36-38
+  vessels per day". That is `capacity_basis: authority`. Suez, by contrast,
+  publishes what passed, not what could — so it is `observed_peak` on a
+  sourced number.
+
+- **Both conversion constants found, both with a nuance that could move
+  numbers silently.** Crude: JODI's standard 7.33 barrels/tonne, with a real
+  ±2% grade spread (Brent 7.52, Dubai 7.20 — Gulf crude sits nearer Dubai).
+  LNG: the DOE filing states 48.7 Bcf per million tonnes of LNG *and* DOE's
+  current standard of 51.75 Bcf per million tonnes of *dry natural gas*, and
+  the document is an application to switch between them. They measure
+  different things and are not interchangeable; picking wrong moves every
+  LNG figure by 6%. **M9 must record which it used and why.**
+
+- **M7's spot-check standard is not in hand.** NGA Pub. 151 is the right
+  reference, but the official download and its mirror both return 403 to an
+  automated fetch, so it was not read. A third-party JSON transcription
+  exists with no licence and unapplied corrections — a convenience, not a
+  source. **M7 needs a decision before it starts:** obtain Pub. 151 some
+  other way, or spot-check against a handful of independently published
+  distances and stop calling it a Pub. 151 check.
+
+- **Nothing from a search summary was recorded as sourced.** A MIMA study on
+  Malacca's carrying capacity and the IGU's country LNG import volumes both
+  appeared in search results and are deliberately absent from the sources
+  table, because a summary is not a consulted document. They are named in
+  the memo as leads, not citations.
 
 ## 2026-08-24 — M5: The shock console (Phase 1 complete)
 
