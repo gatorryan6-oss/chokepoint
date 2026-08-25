@@ -1,0 +1,247 @@
+"""Unit tests for tools/snapshot.py — the Phase 2 before/after instrument.
+
+Every data milestone in Phase 2 ends with "document the diff", and this tool
+is what produces those diffs. So it needs the same scepticism as the engine:
+a tool that reports "no change" is worthless unless it is proven to notice a
+change, and a tool that reports change is dangerous unless it is proven to
+stay quiet when nothing moved.
+
+The load-bearing pair here:
+  * test_unchanged_world_reports_zero_differences  (it stays quiet)
+  * test_a_real_perturbation_is_detected           (it notices)
+
+Run: python -m pytest tests/test_snapshot.py -q
+"""
+import copy
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from tools import snapshot  # noqa: E402
+
+WORLD_FILE = ROOT / "data" / "world.json"
+FIXTURE = ROOT / "snapshots" / "phase1_baseline.json"
+
+
+@pytest.fixture(scope="module")
+def base():
+    """One snapshot of the real world, reused — each take() is a full solve."""
+    return snapshot.take(str(WORLD_FILE), "base")
+
+
+def _perturbed_world(tmp_path, mutate):
+    """Write a copy of the real world with one figure changed."""
+    raw = json.loads(WORLD_FILE.read_text(encoding="utf-8"))
+    mutate(raw)
+    p = tmp_path / "perturbed.json"
+    p.write_text(json.dumps(raw, indent=2), encoding="utf-8")
+    return str(p)
+
+
+# ------------------------------------------------------------------- shape
+def test_snapshot_carries_every_part_of_the_solution(base):
+    """A snapshot the later milestones diff against must not be missing a
+    section, or that section's changes become invisible rather than zero."""
+    for key in ("meta", "total_cost", "flows", "prices", "shortages",
+                "production_used", "utilizations", "census"):
+        assert key in base, f"snapshot is missing {key!r}"
+    assert base["flows"], "no flows captured"
+    assert base["prices"], "no prices captured"
+    assert base["utilizations"], "no utilizations captured"
+    assert base["census"], "no provenance census captured"
+
+
+def test_snapshot_is_json_serialisable(base):
+    """It is written to disk and committed, so it must round-trip exactly."""
+    assert json.loads(json.dumps(base)) == base
+
+
+def test_meta_records_which_dataset_was_solved(base):
+    assert base["meta"]["world_sha256"]
+    assert len(base["meta"]["world_sha256"]) == 64
+    assert base["meta"]["edges"] == 109
+    assert base["meta"]["chokepoints"] == 6
+
+
+def test_price_records_keep_the_determinate_flag(base):
+    """Phase 1 fought hard for that flag; a snapshot that dropped it would let
+    an indeterminate dual back into a diff as if it were a price."""
+    assert all("determinate" in p for p in base["prices"].values())
+    assert any(p["determinate"] for p in base["prices"].values())
+
+
+# ------------------------------------------------------- it stays quiet
+def test_unchanged_world_reports_zero_differences(base):
+    """The solve is deterministic (M3.5 canonicalised it), so two takes of the
+    same file must differ by nothing above tolerance."""
+    again = snapshot.take(str(WORLD_FILE), "again")
+    d = snapshot.compare(base, again)
+    assert d["same_dataset"] is True
+    assert snapshot.total_changes(d) == 0, snapshot.report(base, again, d)
+
+
+def test_committed_fixture_still_matches_the_current_world():
+    """The frozen Phase 1 baseline must keep describing the world in the repo.
+    When this fails during Phase 2 it is NOT a bug — it means a milestone
+    changed the data, which is the whole point. Read the diff, and if it is
+    the intended change, that diff is the milestone's documentation."""
+    if not FIXTURE.exists():
+        pytest.skip("no fixture frozen yet; run python tools/snapshot.py")
+    before = snapshot.read(str(FIXTURE))
+    after = snapshot.take(str(WORLD_FILE), "current")
+    d = snapshot.compare(before, after)
+    assert snapshot.total_changes(d) == 0, (
+        "the world no longer matches the frozen Phase 1 baseline:\n"
+        + snapshot.report(before, after, d))
+
+
+def test_tolerance_swallows_tie_break_drift(base):
+    """M3.5's canonical second solve drifts 1e-12..1e-10. Noise at that scale
+    must not be reported, or every diff arrives buried in it."""
+    nudged = copy.deepcopy(base)
+    for k in nudged["flows"]:
+        nudged["flows"][k] += 1e-11
+    d = snapshot.compare(base, nudged)
+    assert snapshot.total_changes(d) == 0
+
+
+def test_a_change_just_above_tolerance_is_reported(base):
+    """The other side of the same line: 1e-8 is data moving, not noise."""
+    nudged = copy.deepcopy(base)
+    first = sorted(nudged["flows"])[0]
+    nudged["flows"][first] += 1e-8
+    d = snapshot.compare(base, nudged)
+    assert snapshot.total_changes(d) == 1
+
+
+# ------------------------------------------------------------ it notices
+def test_a_real_perturbation_is_detected(tmp_path, base):
+    """Halve Ukraine's grain harvest: the tool must see the lane shrink, the
+    production fall, prices move and the dataset hash change."""
+    def halve_ukraine_grain(raw):
+        for n in raw["nodes"]:
+            if n["id"] == "ukraine":
+                n["production"]["grain"]["value"] /= 2.0
+
+    path = _perturbed_world(tmp_path, halve_ukraine_grain)
+    after = snapshot.take(path, "ukraine-halved")
+    d = snapshot.compare(base, after)
+
+    assert d["same_dataset"] is False, "a changed dataset must not look identical"
+    assert snapshot.total_changes(d) > 0
+    assert d["total_cost"]["delta"] > 0, "losing supply cannot make the world cheaper"
+
+    moved = {r["key"] for r in d["flows"]["changed"]}
+    assert "ukraine__north_africa|grain" in moved
+    prod = {r["key"]: r for r in d["production_used"]["changed"]}
+    assert prod["ukraine|grain"]["delta"] < 0
+    assert d["prices"]["changed"], "a supply shock must move some price"
+
+
+def test_a_closed_lane_reads_as_a_drop_to_zero_not_a_vanished_row(base):
+    """Same convention scenarios use for a closed edge: the row survives at
+    zero. A vanished row would silently shrink the diff instead of reporting
+    the largest change in it."""
+    after = copy.deepcopy(base)
+    biggest = max(after["flows"], key=lambda k: after["flows"][k])
+    volume = after["flows"].pop(biggest)
+    d = snapshot.compare(base, after)
+    removed = {r["key"]: r for r in d["flows"]["removed"]}
+    assert biggest in removed
+    assert removed[biggest]["delta"] == pytest.approx(-volume)
+
+
+# ------------------------------------------------- honesty about prices
+def test_indeterminate_prices_are_skipped_and_counted(base):
+    """An indeterminate dual is an arbitrary point in a range, so a change in
+    one is meaningless. It must be excluded AND named, never silently kept."""
+    after = copy.deepcopy(base)
+    victim = next(k for k, v in after["prices"].items() if not v["determinate"])
+    after["prices"][victim]["price"] += 500.0
+    d = snapshot.compare(base, after)
+    assert victim in d["prices_skipped"]
+    assert not any(r["key"] == victim for r in d["prices"]["changed"])
+
+
+def test_a_determinate_price_change_is_reported(base):
+    after = copy.deepcopy(base)
+    victim = next(k for k, v in after["prices"].items() if v["determinate"])
+    after["prices"][victim]["price"] += 1.0
+    d = snapshot.compare(base, after)
+    assert any(r["key"] == victim for r in d["prices"]["changed"])
+
+
+# ------------------------------------------------------------- census
+def test_census_change_is_reported_but_is_not_a_solution_change(base):
+    """Relabelling a figure's provenance is exactly what Phase 2 does, and it
+    changes no answer. It must show up in the report but must not count as a
+    difference in the solved world, or every milestone looks like a regression."""
+    after = copy.deepcopy(base)
+    after["census"]["recollection"] = after["census"].get("recollection", 0) - 10
+    after["census"]["computed:probe@1"] = 10
+    d = snapshot.compare(base, after)
+    assert snapshot.total_changes(d) == 0
+    assert snapshot._count(d["census"]) > 0
+    assert "provenance census:" in snapshot.report(base, after, d)
+
+
+# ---------------------------------------------------------------- report
+def test_report_states_the_verdict_in_words(base):
+    again = snapshot.take(str(WORLD_FILE), "again")
+    text = snapshot.report(base, again, snapshot.compare(base, again))
+    assert "ZERO differences" in text
+    assert "IDENTICAL" in text
+
+
+def test_report_names_the_tolerance_it_used(base):
+    """A reader must be able to tell what counted as 'no change'."""
+    again = snapshot.take(str(WORLD_FILE), "again")
+    text = snapshot.report(base, again, snapshot.compare(base, again))
+    assert "1e-09" in text
+
+
+# ------------------------------------------------------------------- CLI
+def test_freeze_refuses_to_overwrite_without_force(tmp_path, base):
+    """The fixture is the reference every later milestone diffs against;
+    clobbering it silently would destroy the baseline it exists to preserve."""
+    target = tmp_path / "fx.json"
+    snapshot.write(base, str(target))
+    with pytest.raises(SystemExit):
+        snapshot.main(["--fixture", str(target), "freeze"])
+
+
+def test_freeze_then_diff_round_trips(tmp_path, capsys):
+    target = tmp_path / "fx.json"
+    assert snapshot.main(["--world", str(WORLD_FILE), "--fixture", str(target),
+                          "freeze", "--label", "rt"]) == 0
+    assert target.exists()
+    rc = snapshot.main(["--world", str(WORLD_FILE), "--fixture", str(target),
+                        "--exit-code", "diff"])
+    assert rc == 0
+    assert "ZERO differences" in capsys.readouterr().out
+
+
+def test_diff_without_a_fixture_says_how_to_make_one(tmp_path):
+    with pytest.raises(SystemExit) as e:
+        snapshot.main(["--fixture", str(tmp_path / "nope.json"), "diff"])
+    assert "freeze" in str(e.value)
+
+
+def test_exit_code_flags_a_difference(tmp_path):
+    """So a script or a later test can gate on 'did anything move'."""
+    def halve_ukraine_grain(raw):
+        for n in raw["nodes"]:
+            if n["id"] == "ukraine":
+                n["production"]["grain"]["value"] /= 2.0
+
+    fx = tmp_path / "fx.json"
+    snapshot.main(["--world", str(WORLD_FILE), "--fixture", str(fx),
+                   "freeze", "--label", "rt"])
+    path = _perturbed_world(tmp_path, halve_ukraine_grain)
+    assert snapshot.main(["--world", path, "--fixture", str(fx),
+                          "--exit-code", "diff"]) == 1
