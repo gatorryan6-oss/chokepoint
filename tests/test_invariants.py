@@ -398,3 +398,49 @@ def test_map_has_no_external_dependencies():
         "external URLs found — the map must be fully offline:\n"
         + "\n".join(offenders[:10])
     )
+
+
+# ------------------------------------------- (n) sea distances are measured
+def test_no_sea_lane_distance_is_recalled():
+    """M7: every sea lane's distance is measured by a routing tool, not read
+    off a world map.
+
+    THE 8 PIPELINES ARE DELIBERATELY OUTSIDE THIS CHECK — a pipeline is not a
+    sea route, and a sea-routing tool cannot measure one. So are the five
+    lanes the dataset itself describes as overland or landlocked (the three
+    Caspian lanes, russia->china 'overland rail and road', and
+    canada->united_states 'pipeline and rail'). Those keeping `recollection`
+    is the honest outcome, not a gap to close by inventing numbers.
+    """
+    allowed = {
+        "caspian__china", "caspian__europe_med", "caspian__turkey",
+        "russia__china", "canada__united_states",
+    }
+    world = _world_or_skip()
+    offenders = []
+    # Read from the raw dataset, so this checks what is actually on disk.
+    for e in world.raw["edges"]:
+        if e.get("mode") != "sea" or e["id"] in allowed:
+            continue
+        src = e["distance_km"].get("src", "")
+        if src == "recollection":
+            offenders.append(e["id"])
+    assert not offenders, (
+        "these sea lanes still carry a recalled distance:\n  "
+        + "\n  ".join(offenders)
+        + "\nEither measure them, or add them to `allowed` WITH a written "
+          "reason in DATA_NOTES for why a routing tool cannot measure them."
+    )
+
+
+def test_measured_distances_name_the_tool_and_version():
+    """A `computed` tag must say what computed it, so the number is
+    reproducible and cannot be confused with arithmetic on sourced figures."""
+    world = _world_or_skip()
+    computed = [e for e in world.raw["edges"]
+                if e["distance_km"].get("src", "").startswith("computed:")]
+    assert computed, "M7 measured the sea lanes; none are tagged computed"
+    for e in computed:
+        src = e["distance_km"]["src"]
+        assert re.match(r"^computed:[a-z0-9_.-]+@[0-9]+\.[0-9]+", src), (
+            f"{e['id']} has a computed tag without tool@version: {src!r}")

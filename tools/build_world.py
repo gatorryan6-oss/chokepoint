@@ -638,6 +638,124 @@ PIPELINES = [
      "Druzhba transit crude — the reason Ukraine has refineries at all"),
 ]
 
+# --------------------------------------------------------------------------
+# PORTS — where each node's cargo actually enters the water (M7).
+# --------------------------------------------------------------------------
+# Read from the installed package rather than hard-coded, so the provenance
+# tag can never drift from the version that actually produced the numbers.
+try:
+    import searoute as _searoute
+    SEAROUTE_VERSION = _searoute.__version__
+except ImportError:                                    # pragma: no cover
+    SEAROUTE_VERSION = None
+# A node is a country or region; a sea route needs a point. Each node gets one
+# REPRESENTATIVE PORT, chosen by hand (that choice is judgement, and it is
+# documented in DATA_NOTES) but with COORDINATES TAKEN FROM searoute's bundled
+# port database, so the numbers are the tool's rather than recalled.
+#
+# Two choices here are load-bearing and must not be "tidied":
+#   * UAE is Das Island and Qatar is Ras Laffan — both INSIDE the Gulf. Using
+#     Fujairah for the UAE would route its crude around Hormuz, quietly
+#     deleting the single most important chokepoint story in the project.
+#   * Oman is Sohar, OUTSIDE Hormuz, which is exactly why the Saudi and UAE
+#     bypass pipelines terminate there.
+#
+# Format: node -> (LOCODE, port name, lon, lat)
+PORTS = {
+    "united_states":  ("USHOU", "Houston",        -95.287,  29.746),
+    "canada":         ("CAVAN", "Vancouver",     -123.149,  49.308),
+    "mexico":         ("MXCOA", "Coatzacoalcos",  -94.416,  18.153),
+    "brazil":         ("BRSSZ", "Santos",         -46.321, -23.974),
+    "argentina":      ("ARROS", "Rosario",        -60.628, -32.963),
+    "venezuela":      ("VEAMY", "Amuay",          -70.242,  11.815),
+    "europe_nw":      ("NLRTM", "Rotterdam",        4.442,  51.904),
+    "europe_med":     ("FRMRS", "Marseille",        5.355,  43.292),
+    "norway":         ("NOMON", "Mongstad",         5.033,  60.817),
+    "united_kingdom": ("GBIMM", "Immingham",       -0.174,  53.622),
+    "ukraine":        ("UAODS", "Odessa",          30.731,  46.500),
+    "russia":         ("RUNVS", "Novorossiysk",    37.782,  44.742),
+    "turkey":         ("TRMER", "Mersin",          34.617,  36.793),
+    "saudi_arabia":   ("SARTA", "Ras Tanura",      50.070,  26.709),
+    "iraq":           ("IQUQR", "Umm Qasr",        47.950,  30.017),
+    "iran":           ("IRBND", "Bandar Abbas",    56.283,  27.183),
+    "kuwait":         ("KWMAA", "Mena Al Ahmadi",  48.144,  29.095),
+    "uae":            ("AEDAS", "Das Island",      52.877,  25.148),
+    "qatar":          ("QARLF", "Ras Laffan",      51.574,  25.915),
+    "oman":           ("OMSOH", "Sohar",           56.750,  24.333),
+    "north_africa":   ("EGALY", "Alexandria",      29.895,  31.199),
+    "west_africa":    ("NGBON", "Bonny",            7.158,   4.434),
+    "east_africa":    ("KEMBA", "Mombasa",         39.666,  -4.068),
+    "south_africa":   ("ZADUR", "Durban",          31.017, -29.867),
+    "india":          ("INSIK", "Sikka",           69.907,  22.476),
+    "china":          ("CNNGB", "Ningbo",         121.559,  29.872),
+    "japan":          ("JPYOK", "Yokohama",       139.635,  35.458),
+    "south_korea":    ("KRUSN", "Ulsan",          129.430,  35.497),
+    "southeast_asia": ("SGSIN", "Singapore",      103.832,   1.239),
+    "australia":      ("AUDAM", "Dampier",        116.727, -20.662),
+    # caspian has no port: the Caspian Sea does not reach the ocean. See NOT_SEA.
+}
+
+# A country with more than one coast cannot be one point. Russia ships from
+# the Black Sea, the Baltic AND the Pacific, and Canada from both seaboards;
+# the dataset's own edge notes say which coast each lane leaves from, so the
+# port follows the note rather than the country.
+LANE_PORTS = {
+    ("russia", "europe_nw"): {"russia": ("RUPRI", "Primorsk", 28.739, 60.333)},
+    ("russia", "japan"):     {"russia": ("RUNJK", "Nakhodka", 132.883, 42.800)},
+    ("canada", "europe_nw"): {"canada": ("CAHAL", "Halifax", -63.574, 44.626)},
+}
+
+# Lanes that are NOT sea routes, by the dataset's own description. A
+# sea-routing tool cannot measure them, so they keep their hand estimates and
+# stay `recollection` — the same honest outcome as the eight pipelines. This
+# is the expected result, not a gap to be closed by inventing numbers.
+NOT_SEA = {
+    "caspian__china":        "the Caspian is landlocked; this is pipeline and rail",
+    "caspian__europe_med":   "the Caspian is landlocked; pipeline plus a short sea leg",
+    "caspian__turkey":       "the Caspian is landlocked; the BTC pipeline corridor",
+    "russia__china":         "the M1 note says 'overland rail and road'",
+    "canada__united_states": "the M1 note says 'pipeline and rail'",
+}
+
+# searoute's passage names -> this project's chokepoint ids. searoute also
+# reports 'gibraltar' and 'northwest'; this model carries neither, so they are
+# ignored rather than treated as a disagreement.
+PASSAGE_MAP = {"ormuz": "hormuz", "malacca": "malacca", "suez": "suez",
+               "babalmandab": "bab_el_mandeb", "panama": "panama",
+               "bosporus": "bosphorus"}
+
+# CANALS ARE A CHOICE; STRAITS ARE GEOGRAPHY. Where a lane's chokepoint list
+# omits Suez or Panama that is DELIBERATE — those lanes exist precisely so
+# that closing the canal has an alternative, and several say "around the Cape"
+# in their note. So the canal is restricted when computing them, and the
+# result is the route the lane actually means. Leaving this out let searoute
+# send the Cape lanes through Suez, which collapsed them onto the canal routes
+# and would have quietly deleted the Cape alternative from the model.
+CANALS = {"suez": "suez", "panama": "panama"}
+
+
+def sea_distance_km(frm, to, chokepoints):
+    """Measured sea distance and the passages actually traversed.
+
+    Returns (km, [chokepoint ids], from_port, to_port, [restrictions]).
+    Raises if searoute is missing — a silent fall back to the old estimates
+    would leave the dataset claiming `computed` for a recalled number.
+    """
+    import searoute  # build-time only; never imported by engine/
+
+    ov = LANE_PORTS.get((frm, to), {})
+    pa = ov.get(frm, PORTS[frm])
+    pb = ov.get(to, PORTS[to])
+    restrict = ["northwest"] + [sr_name for sr_name, ours in CANALS.items()
+                                if ours not in set(chokepoints)]
+    r = searoute.searoute([pa[2], pa[3]], [pb[2], pb[3]], units="km",
+                          restrictions=restrict, return_passages=True)
+    km = r["properties"]["length"]
+    passages = r["properties"].get("traversed_passages") or []
+    got = sorted({PASSAGE_MAP[p] for p in passages if p in PASSAGE_MAP})
+    return km, got, pa, pb, [x for x in restrict if x != "northwest"]
+
+
 EDGES = [
     # --- Persian Gulf outbound: everything squeezes through Hormuz -----
     ("saudi_arabia", "india", 2600, ["hormuz"], ALL, None),
@@ -688,10 +806,16 @@ EDGES = [
     # exist to avoid, so modelling them as sea lanes would erase the point.
     # --- Russia and the Caspian ---------------------------------------
     ("russia", "china", 5800, [], ALL, "overland rail and road"),
-    ("russia", "india", 12000, ["suez", "bab_el_mandeb"], ALL, None),
+    # M7: bosphorus added. Russia's Black Sea port is Novorossiysk, so this
+    # lane physically transits the Bosphorus before Suez. searoute reports
+    # the passage; the M1 list simply missed it.
+    ("russia", "india", 12000, ["bosphorus", "suez", "bab_el_mandeb"], ALL, None),
     ("russia", "europe_nw", 2000, [], ALL, "Baltic and pipeline"),
     ("russia", "turkey", 1100, ["bosphorus"], ALL, None),
-    ("russia", "north_africa", 3000, ["bosphorus", "suez"], ALL, None),
+    # M7: suez removed. Novorossiysk -> Alexandria is Black Sea to
+    # Mediterranean: through the Bosphorus, then done. Suez leads the wrong
+    # way, to the Red Sea. The M1 list over-assigned it.
+    ("russia", "north_africa", 3000, ["bosphorus"], ALL, None),
     ("russia", "japan", 2500, [], LIQUID, "Sakhalin, Pacific-facing"),
     ("caspian", "china", 4500, [], ALL, "overland pipeline"),
     ("caspian", "europe_med", 3500, ["bosphorus"], ALL, None),
@@ -749,7 +873,11 @@ EDGES = [
     ("australia", "china", 8000, [], ALL, None),
     ("australia", "japan", 7000, [], ALL, None),
     ("australia", "south_korea", 7500, [], ALL, None),
-    ("australia", "india", 8500, ["malacca"], ALL, None),
+    # M7: malacca removed. North-west Australia (Dampier) to north-west
+    # India (Sikka) crosses the open Indian Ocean; Malacca is thousands of km
+    # off that track. The M1 list over-assigned it, which overstated Malacca's
+    # utilization and would have wrongly stranded this lane in a closure.
+    ("australia", "india", 8500, [], ALL, None),
     ("australia", "southeast_asia", 5000, [], ALL, None),
     ("southeast_asia", "china", 3500, [], ALL, None),
     ("southeast_asia", "japan", 5000, [], ALL, None),
@@ -798,14 +926,32 @@ def build():
             assert c in cp_ids, f"edge {frm}->{to} names unknown chokepoint {c}"
         is_pipeline = False
         factor = 1.0
+        eid = f"{frm}__{to}"
+
+        # M7: measure the lane instead of estimating it, unless it is one of
+        # the five the dataset itself says is not a sea route.
+        if eid in NOT_SEA:
+            dist = q(km, "recollection",
+                     "kept as a map estimate: " + NOT_SEA[eid]
+                     + " — a sea-routing tool cannot measure it")
+        else:
+            measured, got, pa, pb, restrict = sea_distance_km(frm, to, cps)
+            disagree = sorted(set(cps) ^ set(got))
+            note = (f"{pa[1]} ({pa[0]}) to {pb[1]} ({pb[0]}), "
+                    f"searoute {SEAROUTE_VERSION}"
+                    + (f", avoiding {'/'.join(restrict)}" if restrict else "")
+                    + f"; map estimate was {km} km")
+            if disagree:
+                note += f"; passage disagreement on {disagree}"
+            dist = q(measured, f"computed:searoute@{SEAROUTE_VERSION}", note)
+            km = measured          # cost follows the measured distance
+
         cost = km / 1000.0 * COST_PER_1000KM * factor
         edge = {
-            "id": f"{frm}__{to}",
+            "id": eid,
             "from": frm,
             "to": to,
-            "distance_km": q(km, "recollection",
-                             "sea-route distance estimated from a world map, "
-                             "not measured from a routing service"),
+            "distance_km": dist,
             "cost": q(cost, "derived",
                       f"{km} km / 1000 * {COST_PER_1000KM}"
                       + (f" * {PIPELINE_COST_FACTOR} (pipeline)"
@@ -860,13 +1006,31 @@ def build():
               f"consumption {WORLD_LIQUIDS_CONSUMPTION_MBD} (eia_steo_3a)"
         )
         cons["crude_oil"] = crude
-        nodes_out.append({
+        rec = {
             "id": n["id"],
             "name": n["name"],
             "xy": list(n["xy"]),
             "production": n["production"],
             "consumption": cons,
-        })
+        }
+        # M7: the representative port every sea distance was measured from.
+        # Stored rather than left in the build script, because a later phase
+        # that wants real geography needs it and should not have to re-derive
+        # it. `xy` stays what it always was — schematic map position, not
+        # geography — and the two must not be confused.
+        p = PORTS.get(n["id"])
+        if p:
+            rec["port"] = {
+                "locode": p[0], "name": p[1],
+                "lon": q(p[2], f"computed:searoute@{SEAROUTE_VERSION}",
+                         f"{p[1]} ({p[0]}) from searoute's bundled port "
+                         f"database; which port represents this node is a "
+                         f"documented judgement, the coordinates are not"),
+                "lat": q(p[3], f"computed:searoute@{SEAROUTE_VERSION}",
+                         f"{p[1]} ({p[0]}) from searoute's bundled port "
+                         f"database"),
+            }
+        nodes_out.append(rec)
 
     world = {
         "schema_version": 1,

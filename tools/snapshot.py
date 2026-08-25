@@ -73,7 +73,18 @@ DEFAULT_WORLD = os.path.join(ROOT, "data", "world.json")
 # milestone froze one and cost a restart for nothing. Same reasoning M0 used
 # to keep scenarios/ out of that list, and the same place in the tree.
 SNAP_DIR = os.path.join(ROOT, "snapshots")
+
+# TWO FIXTURES, DOING TWO DIFFERENT JOBS (the second added at M7).
+#   phase1_baseline.json — frozen once, before Phase 2 touched a number, and
+#       never rewritten. Diffing against it answers "what has this whole
+#       phase done so far", which is the question DATA_NOTES documents.
+#   current.json — re-frozen at the END of each milestone. Diffing against it
+#       answers "has anything moved since the last milestone signed off",
+#       which is the question a regression test should ask.
+# M6 had only the first and used it for both jobs, so the regression test was
+# guaranteed to fail the moment M7 legitimately changed the data.
 DEFAULT_FIXTURE = os.path.join(SNAP_DIR, "phase1_baseline.json")
+CURRENT_FIXTURE = os.path.join(SNAP_DIR, "current.json")
 
 TOL = 1e-9
 

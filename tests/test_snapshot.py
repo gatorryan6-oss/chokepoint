@@ -26,6 +26,7 @@ from tools import snapshot  # noqa: E402
 
 WORLD_FILE = ROOT / "data" / "world.json"
 FIXTURE = ROOT / "snapshots" / "phase1_baseline.json"
+CURRENT = ROOT / "snapshots" / "current.json"
 
 
 @pytest.fixture(scope="module")
@@ -86,18 +87,38 @@ def test_unchanged_world_reports_zero_differences(base):
 
 
 def test_committed_fixture_still_matches_the_current_world():
-    """The frozen Phase 1 baseline must keep describing the world in the repo.
-    When this fails during Phase 2 it is NOT a bug — it means a milestone
-    changed the data, which is the whole point. Read the diff, and if it is
-    the intended change, that diff is the milestone's documentation."""
-    if not FIXTURE.exists():
-        pytest.skip("no fixture frozen yet; run python tools/snapshot.py")
-    before = snapshot.read(str(FIXTURE))
+    """The world must match the snapshot the LAST milestone signed off on.
+
+    When this fails it means the data moved since then. During a data phase
+    that is often intended — read the diff, and if it is the change the
+    milestone meant to make, re-freeze:
+
+        python tools/snapshot.py --fixture snapshots/current.json freeze --force
+
+    and put the diff in DATA_NOTES. It compares against `current.json`, not
+    `phase1_baseline.json`: the baseline is deliberately never rewritten, so
+    testing against it would fail permanently from the first data change on.
+    """
+    if not CURRENT.exists():
+        pytest.skip("no current fixture yet; run tools/snapshot.py freeze")
+    before = snapshot.read(str(CURRENT))
     after = snapshot.take(str(WORLD_FILE), "current")
     d = snapshot.compare(before, after)
     assert snapshot.total_changes(d) == 0, (
-        "the world no longer matches the frozen Phase 1 baseline:\n"
-        + snapshot.report(before, after, d))
+        "the world no longer matches the snapshot the last milestone signed "
+        "off on:\n" + snapshot.report(before, after, d))
+
+
+def test_the_phase1_baseline_fixture_is_still_present_and_readable():
+    """The phase-wide reference. It is never rewritten, so it does not get a
+    'still matches' test — only a guarantee that it survives and can be read,
+    because every Phase 2 milestone's headline diff is measured against it."""
+    if not FIXTURE.exists():
+        pytest.skip("no phase 1 baseline frozen")
+    snap = snapshot.read(str(FIXTURE))
+    assert snap["meta"]["label"] == "phase1-baseline"
+    assert snap["total_cost"] == pytest.approx(12185.0430, abs=1e-3), (
+        "the frozen Phase 1 baseline changed; it is meant to be immutable")
 
 
 def test_tolerance_swallows_tie_break_drift(base):

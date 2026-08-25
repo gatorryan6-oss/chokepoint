@@ -106,7 +106,20 @@ SHORTAGE_PENALTY = 1000.0
 TRANSSHIPMENT_COST = 1.0
 
 # Anything below this is solver noise, not a shipment.
-EPS = 1e-9
+#
+# RAISED 1e-9 -> 1e-6 AT M7, by the human's decision. This is a REPORTING
+# threshold, not part of the LP: the optimum, the duals and the total cost are
+# untouched — it only decides what is small enough to be called nothing.
+#
+# 1e-9 Mt is one kilogram, and M7's measured distances made the LP return a
+# uae->india crude flow of 5.97e-08 Mt — 60 kg a year. That is residue from
+# the simplex, not cargo, and it reached solution.flows, the CLI and the map,
+# where it drew an arc whose volume rounded to 0.0.
+#
+# 1e-6 Mt is one tonne per year, still 100x finer than the 4-decimal
+# precision the dataset itself stores (1e-4 Mt = 100 t), so no quantity the
+# data can express is at risk of being dropped.
+EPS = 1e-6
 
 # How far the canonical plan is allowed to drift from the true optimum
 # before we treat it as a real problem rather than floating-point dust.

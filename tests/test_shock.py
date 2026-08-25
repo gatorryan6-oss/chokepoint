@@ -579,9 +579,17 @@ def test_the_real_world_case_the_m3_5_price_fix_was_built_for():
     rec = next(p for p in sol.prices
                if p["node"] == "south_africa" and p["commodity"] == "crude_oil")
     assert rec["cut_off"] is True
-    assert rec["dual"] == pytest.approx(1003.50, abs=1e-6)
-    assert rec["shortage_bound_dual"] == pytest.approx(-3.50, abs=1e-6)
-    assert rec["price"] == pytest.approx(1000.0, abs=1e-6)
+    # THE CLAIM M3.5 PROVED, which is about the relationship and holds for any
+    # data: at a cut-off node the two duals sum to exactly the penalty. Assert
+    # that first, because it is the part that must never break.
+    assert rec["dual"] + rec["shortage_bound_dual"] == pytest.approx(
+        solver.SHORTAGE_PENALTY, abs=1e-6)
+    assert rec["price"] == pytest.approx(solver.SHORTAGE_PENALTY, abs=1e-6)
+    # The split between them is the freight to reach south_africa, so these
+    # two DO move when distances do. Updated at M7 (measured distances);
+    # they were 1003.50 / -3.50 on M1's map estimates.
+    assert rec["dual"] == pytest.approx(1001.3055, abs=1e-4)
+    assert rec["shortage_bound_dual"] == pytest.approx(-1.3055, abs=1e-4)
 
 
 # ==================================== the scenarios that ship with the repo

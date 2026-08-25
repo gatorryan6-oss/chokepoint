@@ -263,7 +263,15 @@ In priority order, if someone wants to harden this dataset:
 
 1. **Real chokepoint engineering capacities.** Everything about saturation
    depends on them and they are currently derived from transit volumes.
-2. **Measured sea distances** for the 96 lanes, replacing map estimates.
+2. ~~**Measured sea distances** for the 96 lanes, replacing map estimates.~~
+   **Done at M7.** 96 of the 101 sea lanes are measured by searoute 1.6.0
+   and tagged `computed:searoute@1.6.0`; the other five are not sea routes
+   (three landlocked Caspian lanes, plus two the M1 notes themselves call
+   overland) and honestly keep their estimates. Spot-checked on 22 pairs
+   against a transcription of NGA Pub. 151: median 4.4% out, max 8.9%, with
+   a systematic +4.4% bias that barely affects an LP comparing routes
+   against each other. It also closed M2's short-hop relaying deferral and
+   corrected three wrong chokepoint assignments. See the M7 section below.
 3. **The two unit conversion constants**, which are five minutes of work.
 4. **Country-level LNG import volumes** for the big Asian buyers.
 5. **UAE, Canada and Brazil crude-only production**, to retire the
@@ -496,3 +504,223 @@ crude oil and other liquid fuels."* Even the fix will be fuzzy at the edges.
 Three of the six targets came back with usable sources, one partially, and
 two empty. That is a normal result for a sourcing pass, and it is recorded
 here so the next person does not repeat the same six hunts.
+
+---
+
+## M7 — measured sea distances (2026-08-25)
+
+Fix #2 is done. All 96 genuine sea lanes are now measured by a routing tool
+instead of read off a world map; 5 "sea" lanes and all 8 pipelines keep their
+estimates, for reasons given below. Every one of the 109 cost coefficients
+moved, because each is `derived` from a distance.
+
+### The tool, and the probe that came before it
+
+`searoute` 1.6.0, installed into the venv as a **build-time tool only** —
+it is not in `requirements.txt`, exactly like `pypdf`. `engine/` never
+imports it; `tools/build_world.py` does, when regenerating the dataset.
+
+Per the working agreement's hard rule, its API was probed against the
+installed version before a line was written against it. That probe earned its
+keep immediately: the property holding traversed passages is
+`traversed_passages`, not `passages`, and a guess at the latter returns
+`None` silently rather than raising. Benchmarks, all physically correct:
+
+| route | searoute | passages reported |
+|---|---|---|
+| Rotterdam → Singapore | 8,364.7 nmi | babalmandab, gibraltar, suez, malacca |
+| Houston → Yokohama | 9,353.7 nmi | panama |
+| Ras Tanura → Yokohama | 6,690.0 nmi | malacca, ormuz |
+| Ras Tanura → Rotterdam | 6,515.1 nmi | ormuz, babalmandab, suez, gibraltar |
+
+Rotterdam–Singapore is the canonical Suez benchmark; published figures put it
+at 8,288 and 8,440 nmi, so 8,364.7 sits between them.
+
+### Ports: chosen by hand, positioned by the tool
+
+A node is a region; a route needs a point. Each node gets one representative
+port. **Which port represents a node is a judgement** — that is recorded here
+and in `tools/build_world.py`. **The coordinates are not**: they come from
+searoute's bundled database of 3,955 ports, so they are tagged
+`computed:searoute@1.6.0` rather than recalled, and are stored on the node as
+`port` so a later phase does not have to re-derive them. A node's `xy` is
+still the schematic map position and has nothing to do with geography — the
+two must not be confused.
+
+Two choices are load-bearing and must not be "tidied":
+
+* **UAE is Das Island and Qatar is Ras Laffan, both INSIDE the Gulf.** Using
+  Fujairah for the UAE — the obvious pick, since it is the famous oil
+  terminal — would route Emirati crude around Hormuz and quietly delete the
+  most important chokepoint story in the project.
+* **Oman is Sohar, OUTSIDE Hormuz**, which is precisely why the Saudi and UAE
+  bypass pipelines terminate there.
+
+Three countries have more than one coast and cannot be one point. The
+dataset's own edge notes say which coast each lane leaves from, so the port
+follows the note: Russia is Novorossiysk (Black Sea) by default, Primorsk for
+the Baltic lane to north-west Europe, and Nakhodka for the Pacific lane to
+Japan; Canada is Vancouver by default and Halifax for the Atlantic crossing.
+
+### The rule that saved the Cape routes
+
+**Canals are a choice; straits are geography.** Several lanes exist precisely
+so that closing a canal has an alternative, and say so in their notes —
+`saudi_arabia→europe_nw` is annotated *"around the Cape of Good Hope — the
+long way, no canal"*. Left to itself the router sent those lanes through
+Suez, because Suez is shorter. That would have collapsed them onto the canal
+routes and **removed the Cape alternative from the model entirely** — the
+single worst thing this milestone could have done.
+
+So a lane is computed with any canal its chokepoint list omits *restricted*,
+and the result is the route the lane actually means. Straits are never
+restricted: you cannot leave the Gulf without passing Hormuz, so where the
+router reports a strait, geography wins.
+
+This exposed a significant Phase 1 error. The Cape lanes were priced at
+roughly their *Suez* distance:
+
+| lane | M1 estimate | measured (Cape) | via Suez, for comparison |
+|---|---|---|---|
+| `saudi_arabia__europe_nw` | 11,500 km | **20,954 km** | ~12,065 km |
+| `qatar__europe_nw` | 11,300 km | **20,780 km** | — |
+| `united_states__india` | 14,000 km | **22,846 km** | — |
+
+The Cape was therefore about 75% too cheap in Phase 1, which made closing
+Suez far less painful than it should have been. **Every Suez result before
+M7 understated the damage.**
+
+### Five "sea" lanes that are not sea routes
+
+These keep their map estimates and stay `recollection`. That is the honest
+outcome, not a gap to close by inventing numbers, and the M7 invariant
+excludes them by name with this list as the written reason:
+
+| lane | why a routing tool cannot measure it |
+|---|---|
+| `caspian__china` | the Caspian is landlocked; pipeline and rail |
+| `caspian__europe_med` | landlocked; pipeline plus a short sea leg |
+| `caspian__turkey` | landlocked; the BTC pipeline corridor |
+| `russia__china` | the M1 note itself says "overland rail and road" |
+| `canada__united_states` | the M1 note itself says "pipeline and rail" |
+
+Finding that two of these were already labelled overland *by M1's own notes*
+while carrying a `mode: sea` edge is worth flagging: the dataset has always
+modelled some overland trade as shipping. That is a modelling question, not a
+distance one, and it is not fixed here.
+
+### The routing tool checked the dataset back
+
+searoute reports which passages each route traverses, so the hand-assigned
+chokepoint lists could be checked against measurement for the first time.
+**93 of 96 agreed exactly.** The three that did not were all dataset errors,
+and all three are corrected in this milestone:
+
+| lane | M1 said | measured | correction |
+|---|---|---|---|
+| `russia__india` | suez, bab_el_mandeb | + **bosphorus** | Novorossiysk is in the Black Sea; the lane must transit the Bosphorus first. M1 missed it. |
+| `russia__north_africa` | bosphorus, **suez** | bosphorus only | Novorossiysk → Alexandria is Black Sea to Mediterranean. Suez leads the other way, to the Red Sea. Over-assigned. |
+| `australia__india` | **malacca** | none | Dampier → Sikka crosses the open Indian Ocean. Malacca is thousands of km off that track. Over-assigned, which overstated Malacca's utilization and would have wrongly stranded this lane in a closure. |
+
+These are topology changes, not distance changes, so they are called out
+separately in `BUILDLOG.md` rather than folded into the distance story.
+
+### Spot-check against NGA Pub. 151 — 22 pairs
+
+**Provenance, stated plainly.** The official NGA download returns 403 to an
+automated fetch, so Pub. 151 itself was not obtained. The figures below were
+read on 2026-08-25 from a **third-party transcription**
+(`github.com/kaklin/sea-routes`, `PUB151_raw.txt`), which its own README
+describes as a reformatting, not an official product, with no licence and
+unapplied corrections. **It is used only to check searoute. No figure from it
+enters `world.json`.** This is the M6 memo's documented fallback, and it is
+not a Pub. 151 check in the strict sense — call it what it is.
+
+Distances in nautical miles. Discrepancies over 5% are flagged, as the
+milestone requires:
+
+| from | to | Pub. 151 | searoute | diff |
+|---|---|---|---|---|
+| Bandar Abbas | Singapore | 3,381 | 3,430 | +1.5% |
+| Aden | Penang | 3,344 | 3,401 | +1.7% |
+| Abu Dhabi | Penang | 3,221 | 3,278 | +1.8% |
+| Abu Dhabi | Singapore | 3,517 | 3,592 | +2.1% |
+| Aden | Singapore | 3,631 | 3,716 | +2.3% |
+| Abu Dhabi | Belawan | 3,188 | 3,264 | +2.4% |
+| Aden | Port Sudan | 658 | 677 | +2.9% |
+| Aden | Djibouti | 133 | 128 | −3.4% |
+| Aden | Mumbai | 1,657 | 1,713 | +3.4% |
+| Abu Dhabi | Fremantle | 5,045 | 5,255 | +4.2% |
+| Aden | Maputo | 2,953 | 3,084 | +4.4% |
+| Bandar Abbas | Karachi | 643 | 671 | +4.4% |
+| Aden | Karachi | 1,472 | 1,539 | +4.5% |
+| Aden | Beira | 2,610 | 2,727 | +4.5% |
+| Aden | Port Louis | 2,341 | 2,456 | +4.9% |
+| **Aden** | **Ras Tanura** | **1,773** | **1,866** | **+5.2%** |
+| **Aden** | **Mina Al Ahmadi** | **1,897** | **2,007** | **+5.8%** |
+| **Abu Dhabi** | **Mumbai** | **1,187** | **1,260** | **+6.1%** |
+| **Aden** | **Bandar Abbas** | **1,453** | **1,541** | **+6.1%** |
+| **Abu Dhabi** | **Aden** | **1,593** | **1,703** | **+6.9%** |
+| **Aden** | **Mombasa** | **1,602** | **1,744** | **+8.8%** |
+| **Aden** | **Dar Es Salaam** | **1,740** | **1,895** | **+8.9%** |
+
+**Median |difference| 4.4%, maximum 8.9%, and a mean bias of +4.4%.** Seven
+of the 22 exceed 5%; all seven are on the high side.
+
+The bias is systematic, not random: searoute walks a discrete maritime graph,
+so its paths are slightly longer than the optimal tracks Pub. 151 records.
+**That matters far less than the raw number suggests**, because the LP
+compares routes against each other. A near-uniform +4% on every lane scales
+all freight costs together and changes no routing decision; only the *spread*
+can, and at 1.5–8.9% it is tight. The error that was replaced was not 4% —
+the Cape lanes were out by 75%.
+
+A separate check, deliberately excluded from the table: very short
+coastal hops are where this tool is weakest. Amsterdam → Rotterdam is 67 nmi
+in Pub. 151 and 144 from searoute (+115%), because it routes around by sea
+rather than through inland waterways. **No lane in this dataset is a short
+coastal hop**, so it does not bite here — but anyone adding one should know.
+
+### What re-solving did
+
+Measured against the frozen Phase 1 baseline (`tools/snapshot.py`):
+
+* **Total system cost 12,185.04 → 12,773.88 (+4.83%).** Distances rose on
+  balance (median lane +14.3%), so the world's freight bill rose with them.
+* **69 flows changed, 67 determinate prices moved, no new shortages.**
+* **Chokepoint utilization:** Bab-el-Mandeb 0.576 → 0.423, Suez 0.503 →
+  0.363, Bosphorus 0.205 → 0.228, Hormuz 0.592 → 0.589, Malacca 0.271 →
+  0.272. Nothing saturates; the baseline stays undisturbed.
+
+**The M2 short-hop relaying deferral is settled, and it settled itself.**
+M2 logged that `southeast_asia → china` and `japan → south_korea` carried
+crude the destination could import directly, and said measured distances
+would decide it. They did: `southeast_asia__china` crude went **278.5 Mt →
+0**, and `saudi_arabia__southeast_asia` **275.1 → 0**, replaced by
+`saudi_arabia__china` 0 → 128.7 and `uae__china` 0 → 161.8. With real
+distances the relay is no longer cheaper than sailing direct. Fix #2 has
+therefore also closed an M2 deferral.
+
+**One distortion introduced, and worth watching.** `canada__united_states`
+keeps its 1,500 km estimate because it is overland, while every sea lane
+around it grew. That made it relatively cheaper, and LNG on it rose 21.3 →
+111.0 Mt. A 1,500 km rail lane moving 111 Mt of LNG a year is not physical.
+The root cause is older than M7 — M1 gave that overland edge `mode: sea` and
+all three commodities — but M7 made it more attractive. Candidate fix for a
+later milestone; noted rather than quietly patched.
+
+### Census after M7
+
+| tier | before | after |
+|---|---|---|
+| sourced | 72 | 72 |
+| derived | 206 | 206 |
+| `computed:searoute@1.6.0` | 0 | **156** |
+| recollection | **149** | **53** |
+| total quantities | 427 | 487 |
+
+The 156 computed are 96 lane distances plus 60 port coordinates (30 ports ×
+lon/lat). The Phase 2 spec predicted recollection would land near 48; it is
+53, because five lanes turned out not to be sea routes and honestly kept
+their estimates. The spec said census expectations are stated, not gated —
+this is the stated expectation meeting reality, and reality is 5 higher.

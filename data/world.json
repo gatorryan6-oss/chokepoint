@@ -160,6 +160,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "USHOU",
+        "name": "Houston",
+        "lon": {
+          "value": -95.287,
+          "src": "computed:searoute@1.6.0",
+          "note": "Houston (USHOU) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 29.746,
+          "src": "computed:searoute@1.6.0",
+          "note": "Houston (USHOU) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -225,6 +239,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "CAVAN",
+        "name": "Vancouver",
+        "lon": {
+          "value": -123.149,
+          "src": "computed:searoute@1.6.0",
+          "note": "Vancouver (CAVAN) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 49.308,
+          "src": "computed:searoute@1.6.0",
+          "note": "Vancouver (CAVAN) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -287,6 +315,20 @@
             "value": 59300.0,
             "unit": "thousand_tonnes"
           }
+        }
+      },
+      "port": {
+        "locode": "MXCOA",
+        "name": "Coatzacoalcos",
+        "lon": {
+          "value": -94.416,
+          "src": "computed:searoute@1.6.0",
+          "note": "Coatzacoalcos (MXCOA) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 18.153,
+          "src": "computed:searoute@1.6.0",
+          "note": "Coatzacoalcos (MXCOA) from searoute's bundled port database"
         }
       }
     },
@@ -352,6 +394,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "BRSSZ",
+        "name": "Santos",
+        "lon": {
+          "value": -46.321,
+          "src": "computed:searoute@1.6.0",
+          "note": "Santos (BRSSZ) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": -23.974,
+          "src": "computed:searoute@1.6.0",
+          "note": "Santos (BRSSZ) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -415,6 +471,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "ARROS",
+        "name": "Rosario",
+        "lon": {
+          "value": -60.628,
+          "src": "computed:searoute@1.6.0",
+          "note": "Rosario (ARROS) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": -32.963,
+          "src": "computed:searoute@1.6.0",
+          "note": "Rosario (ARROS) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -475,6 +545,20 @@
             "value": 2000.0,
             "unit": "thousand_tonnes"
           }
+        }
+      },
+      "port": {
+        "locode": "VEAMY",
+        "name": "Amuay",
+        "lon": {
+          "value": -70.242,
+          "src": "computed:searoute@1.6.0",
+          "note": "Amuay (VEAMY) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 11.815,
+          "src": "computed:searoute@1.6.0",
+          "note": "Amuay (VEAMY) from searoute's bundled port database"
         }
       }
     },
@@ -540,6 +624,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "NLRTM",
+        "name": "Rotterdam",
+        "lon": {
+          "value": 4.442,
+          "src": "computed:searoute@1.6.0",
+          "note": "Rotterdam (NLRTM) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 51.904,
+          "src": "computed:searoute@1.6.0",
+          "note": "Rotterdam (NLRTM) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -603,6 +701,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "FRMRS",
+        "name": "Marseille",
+        "lon": {
+          "value": 5.355,
+          "src": "computed:searoute@1.6.0",
+          "note": "Marseille (FRMRS) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 43.292,
+          "src": "computed:searoute@1.6.0",
+          "note": "Marseille (FRMRS) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -663,6 +775,20 @@
             "value": 0.0,
             "unit": "thousand_tonnes"
           }
+        }
+      },
+      "port": {
+        "locode": "NOMON",
+        "name": "Mongstad",
+        "lon": {
+          "value": 5.033,
+          "src": "computed:searoute@1.6.0",
+          "note": "Mongstad (NOMON) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 60.817,
+          "src": "computed:searoute@1.6.0",
+          "note": "Mongstad (NOMON) from searoute's bundled port database"
         }
       }
     },
@@ -727,6 +853,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "GBIMM",
+        "name": "Immingham",
+        "lon": {
+          "value": -0.174,
+          "src": "computed:searoute@1.6.0",
+          "note": "Immingham (GBIMM) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 53.622,
+          "src": "computed:searoute@1.6.0",
+          "note": "Immingham (GBIMM) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -789,6 +929,20 @@
             "value": 9200.0,
             "unit": "thousand_tonnes"
           }
+        }
+      },
+      "port": {
+        "locode": "UAODS",
+        "name": "Odessa",
+        "lon": {
+          "value": 30.731,
+          "src": "computed:searoute@1.6.0",
+          "note": "Odessa (UAODS) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 46.5,
+          "src": "computed:searoute@1.6.0",
+          "note": "Odessa (UAODS) from searoute's bundled port database"
         }
       }
     },
@@ -853,6 +1007,20 @@
             "value": 53900.0,
             "unit": "thousand_tonnes"
           }
+        }
+      },
+      "port": {
+        "locode": "RUNVS",
+        "name": "Novorossiysk",
+        "lon": {
+          "value": 37.782,
+          "src": "computed:searoute@1.6.0",
+          "note": "Novorossiysk (RUNVS) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 44.742,
+          "src": "computed:searoute@1.6.0",
+          "note": "Novorossiysk (RUNVS) from searoute's bundled port database"
         }
       }
     },
@@ -980,6 +1148,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "TRMER",
+        "name": "Mersin",
+        "lon": {
+          "value": 34.617,
+          "src": "computed:searoute@1.6.0",
+          "note": "Mersin (TRMER) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 36.793,
+          "src": "computed:searoute@1.6.0",
+          "note": "Mersin (TRMER) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -1042,6 +1224,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "SARTA",
+        "name": "Ras Tanura",
+        "lon": {
+          "value": 50.07,
+          "src": "computed:searoute@1.6.0",
+          "note": "Ras Tanura (SARTA) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 26.709,
+          "src": "computed:searoute@1.6.0",
+          "note": "Ras Tanura (SARTA) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -1102,6 +1298,20 @@
             "value": 5000.0,
             "unit": "thousand_tonnes"
           }
+        }
+      },
+      "port": {
+        "locode": "IQUQR",
+        "name": "Umm Qasr",
+        "lon": {
+          "value": 47.95,
+          "src": "computed:searoute@1.6.0",
+          "note": "Umm Qasr (IQUQR) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 30.017,
+          "src": "computed:searoute@1.6.0",
+          "note": "Umm Qasr (IQUQR) from searoute's bundled port database"
         }
       }
     },
@@ -1166,6 +1376,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "IRBND",
+        "name": "Bandar Abbas",
+        "lon": {
+          "value": 56.283,
+          "src": "computed:searoute@1.6.0",
+          "note": "Bandar Abbas (IRBND) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 27.183,
+          "src": "computed:searoute@1.6.0",
+          "note": "Bandar Abbas (IRBND) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -1226,6 +1450,20 @@
             "value": 1000.0,
             "unit": "thousand_tonnes"
           }
+        }
+      },
+      "port": {
+        "locode": "KWMAA",
+        "name": "Mena Al Ahmadi",
+        "lon": {
+          "value": 48.144,
+          "src": "computed:searoute@1.6.0",
+          "note": "Mena Al Ahmadi (KWMAA) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 29.095,
+          "src": "computed:searoute@1.6.0",
+          "note": "Mena Al Ahmadi (KWMAA) from searoute's bundled port database"
         }
       }
     },
@@ -1289,6 +1527,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "AEDAS",
+        "name": "Das Island",
+        "lon": {
+          "value": 52.877,
+          "src": "computed:searoute@1.6.0",
+          "note": "Das Island (AEDAS) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 25.148,
+          "src": "computed:searoute@1.6.0",
+          "note": "Das Island (AEDAS) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -1350,6 +1602,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "QARLF",
+        "name": "Ras Laffan",
+        "lon": {
+          "value": 51.574,
+          "src": "computed:searoute@1.6.0",
+          "note": "Ras Laffan (QARLF) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 25.915,
+          "src": "computed:searoute@1.6.0",
+          "note": "Ras Laffan (QARLF) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -1410,6 +1676,20 @@
             "value": 1000.0,
             "unit": "thousand_tonnes"
           }
+        }
+      },
+      "port": {
+        "locode": "OMSOH",
+        "name": "Sohar",
+        "lon": {
+          "value": 56.75,
+          "src": "computed:searoute@1.6.0",
+          "note": "Sohar (OMSOH) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 24.333,
+          "src": "computed:searoute@1.6.0",
+          "note": "Sohar (OMSOH) from searoute's bundled port database"
         }
       }
     },
@@ -1477,6 +1757,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "EGALY",
+        "name": "Alexandria",
+        "lon": {
+          "value": 29.895,
+          "src": "computed:searoute@1.6.0",
+          "note": "Alexandria (EGALY) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 31.199,
+          "src": "computed:searoute@1.6.0",
+          "note": "Alexandria (EGALY) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -1542,6 +1836,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "NGBON",
+        "name": "Bonny",
+        "lon": {
+          "value": 7.158,
+          "src": "computed:searoute@1.6.0",
+          "note": "Bonny (NGBON) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 4.434,
+          "src": "computed:searoute@1.6.0",
+          "note": "Bonny (NGBON) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -1606,6 +1914,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "KEMBA",
+        "name": "Mombasa",
+        "lon": {
+          "value": 39.666,
+          "src": "computed:searoute@1.6.0",
+          "note": "Mombasa (KEMBA) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": -4.068,
+          "src": "computed:searoute@1.6.0",
+          "note": "Mombasa (KEMBA) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -1669,6 +1991,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "ZADUR",
+        "name": "Durban",
+        "lon": {
+          "value": 31.017,
+          "src": "computed:searoute@1.6.0",
+          "note": "Durban (ZADUR) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": -29.867,
+          "src": "computed:searoute@1.6.0",
+          "note": "Durban (ZADUR) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -1731,6 +2067,20 @@
             "value": 163400.0,
             "unit": "thousand_tonnes"
           }
+        }
+      },
+      "port": {
+        "locode": "INSIK",
+        "name": "Sikka",
+        "lon": {
+          "value": 69.907,
+          "src": "computed:searoute@1.6.0",
+          "note": "Sikka (INSIK) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 22.476,
+          "src": "computed:searoute@1.6.0",
+          "note": "Sikka (INSIK) from searoute's bundled port database"
         }
       }
     },
@@ -1797,6 +2147,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "CNNGB",
+        "name": "Ningbo",
+        "lon": {
+          "value": 121.559,
+          "src": "computed:searoute@1.6.0",
+          "note": "Ningbo (CNNGB) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 29.872,
+          "src": "computed:searoute@1.6.0",
+          "note": "Ningbo (CNNGB) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -1859,6 +2223,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "JPYOK",
+        "name": "Yokohama",
+        "lon": {
+          "value": 139.635,
+          "src": "computed:searoute@1.6.0",
+          "note": "Yokohama (JPYOK) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 35.458,
+          "src": "computed:searoute@1.6.0",
+          "note": "Yokohama (JPYOK) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -1920,6 +2298,20 @@
             "value": 16200.0,
             "unit": "thousand_tonnes"
           }
+        }
+      },
+      "port": {
+        "locode": "KRUSN",
+        "name": "Ulsan",
+        "lon": {
+          "value": 129.43,
+          "src": "computed:searoute@1.6.0",
+          "note": "Ulsan (KRUSN) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 35.497,
+          "src": "computed:searoute@1.6.0",
+          "note": "Ulsan (KRUSN) from searoute's bundled port database"
         }
       }
     },
@@ -1986,6 +2378,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "SGSIN",
+        "name": "Singapore",
+        "lon": {
+          "value": 103.832,
+          "src": "computed:searoute@1.6.0",
+          "note": "Singapore (SGSIN) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": 1.239,
+          "src": "computed:searoute@1.6.0",
+          "note": "Singapore (SGSIN) from searoute's bundled port database"
+        }
       }
     },
     {
@@ -2049,6 +2455,20 @@
             "unit": "thousand_tonnes"
           }
         }
+      },
+      "port": {
+        "locode": "AUDAM",
+        "name": "Dampier",
+        "lon": {
+          "value": 116.727,
+          "src": "computed:searoute@1.6.0",
+          "note": "Dampier (AUDAM) from searoute's bundled port database; which port represents this node is a documented judgement, the coordinates are not"
+        },
+        "lat": {
+          "value": -20.662,
+          "src": "computed:searoute@1.6.0",
+          "note": "Dampier (AUDAM) from searoute's bundled port database"
+        }
       }
     }
   ],
@@ -2058,14 +2478,14 @@
       "from": "saudi_arabia",
       "to": "india",
       "distance_km": {
-        "value": 2600.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 2141.0379,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Tanura (SARTA) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2600 km"
       },
       "cost": {
-        "value": 2.6,
+        "value": 2.141,
         "src": "derived",
-        "note": "2600 km / 1000 * 1.0"
+        "note": "2141.0378718582456 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz"
@@ -2076,21 +2496,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Ras Tanura (SARTA) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2600 km"
     },
     {
       "id": "saudi_arabia__china",
       "from": "saudi_arabia",
       "to": "china",
       "distance_km": {
-        "value": 11000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 10831.8859,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Tanura (SARTA) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11000 km"
       },
       "cost": {
-        "value": 11.0,
+        "value": 10.8319,
         "src": "derived",
-        "note": "11000 km / 1000 * 1.0"
+        "note": "10831.885879947025 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2102,21 +2523,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Ras Tanura (SARTA) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11000 km"
     },
     {
       "id": "saudi_arabia__japan",
       "from": "saudi_arabia",
       "to": "japan",
       "distance_km": {
-        "value": 12500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 12389.9183,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Tanura (SARTA) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12500 km"
       },
       "cost": {
-        "value": 12.5,
+        "value": 12.3899,
         "src": "derived",
-        "note": "12500 km / 1000 * 1.0"
+        "note": "12389.918327146339 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2128,21 +2550,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Ras Tanura (SARTA) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12500 km"
     },
     {
       "id": "saudi_arabia__south_korea",
       "from": "saudi_arabia",
       "to": "south_korea",
       "distance_km": {
-        "value": 12000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 11720.3428,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Tanura (SARTA) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 12000 km"
       },
       "cost": {
-        "value": 12.0,
+        "value": 11.7203,
         "src": "derived",
-        "note": "12000 km / 1000 * 1.0"
+        "note": "11720.342783907532 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2154,21 +2577,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Ras Tanura (SARTA) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 12000 km"
     },
     {
       "id": "saudi_arabia__europe_med",
       "from": "saudi_arabia",
       "to": "europe_med",
       "distance_km": {
-        "value": 6400.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 8822.7258,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Tanura (SARTA) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 6400 km"
       },
       "cost": {
-        "value": 6.4,
+        "value": 8.8227,
         "src": "derived",
-        "note": "6400 km / 1000 * 1.0"
+        "note": "8822.72579463854 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2181,21 +2605,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Ras Tanura (SARTA) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 6400 km"
     },
     {
       "id": "saudi_arabia__europe_nw",
       "from": "saudi_arabia",
       "to": "europe_nw",
       "distance_km": {
-        "value": 11500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 20954.0174,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Tanura (SARTA) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 11500 km"
       },
       "cost": {
-        "value": 11.5,
+        "value": 20.954,
         "src": "derived",
-        "note": "11500 km / 1000 * 1.0"
+        "note": "20954.017438256786 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz"
@@ -2207,21 +2632,21 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "around the Cape of Good Hope — the long way, no canal"
+      "note": "Ras Tanura (SARTA) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 11500 km"
     },
     {
       "id": "saudi_arabia__united_states",
       "from": "saudi_arabia",
       "to": "united_states",
       "distance_km": {
-        "value": 15000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 23348.5905,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Tanura (SARTA) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 15000 km"
       },
       "cost": {
-        "value": 15.0,
+        "value": 23.3486,
         "src": "derived",
-        "note": "15000 km / 1000 * 1.0"
+        "note": "23348.59052319072 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz"
@@ -2232,21 +2657,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Ras Tanura (SARTA) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 15000 km"
     },
     {
       "id": "iraq__india",
       "from": "iraq",
       "to": "india",
       "distance_km": {
-        "value": 2900.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 2481.1617,
+        "src": "computed:searoute@1.6.0",
+        "note": "Umm Qasr (IQUQR) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2900 km"
       },
       "cost": {
-        "value": 2.9,
+        "value": 2.4812,
         "src": "derived",
-        "note": "2900 km / 1000 * 1.0"
+        "note": "2481.1617470753777 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz"
@@ -2257,21 +2683,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Umm Qasr (IQUQR) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2900 km"
     },
     {
       "id": "iraq__china",
       "from": "iraq",
       "to": "china",
       "distance_km": {
-        "value": 11300.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 11172.0098,
+        "src": "computed:searoute@1.6.0",
+        "note": "Umm Qasr (IQUQR) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11300 km"
       },
       "cost": {
-        "value": 11.3,
+        "value": 11.172,
         "src": "derived",
-        "note": "11300 km / 1000 * 1.0"
+        "note": "11172.009755164157 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2283,21 +2710,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Umm Qasr (IQUQR) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11300 km"
     },
     {
       "id": "iraq__europe_med",
       "from": "iraq",
       "to": "europe_med",
       "distance_km": {
-        "value": 6100.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 9162.8497,
+        "src": "computed:searoute@1.6.0",
+        "note": "Umm Qasr (IQUQR) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 6100 km"
       },
       "cost": {
-        "value": 6.1,
+        "value": 9.1628,
         "src": "derived",
-        "note": "6100 km / 1000 * 1.0"
+        "note": "9162.849669855674 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2310,21 +2738,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Umm Qasr (IQUQR) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 6100 km"
     },
     {
       "id": "iran__china",
       "from": "iran",
       "to": "china",
       "distance_km": {
-        "value": 10800.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 10230.7784,
+        "src": "computed:searoute@1.6.0",
+        "note": "Bandar Abbas (IRBND) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10800 km"
       },
       "cost": {
-        "value": 10.8,
+        "value": 10.2308,
         "src": "derived",
-        "note": "10800 km / 1000 * 1.0"
+        "note": "10230.778428971911 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2336,278 +2765,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Bandar Abbas (IRBND) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10800 km"
     },
     {
       "id": "iran__india",
       "from": "iran",
       "to": "india",
       "distance_km": {
-        "value": 2400.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 1539.9304,
+        "src": "computed:searoute@1.6.0",
+        "note": "Bandar Abbas (IRBND) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2400 km"
       },
       "cost": {
-        "value": 2.4,
+        "value": 1.5399,
         "src": "derived",
-        "note": "2400 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "hormuz"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "kuwait__china",
-      "from": "kuwait",
-      "to": "china",
-      "distance_km": {
-        "value": 11200.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 11.2,
-        "src": "derived",
-        "note": "11200 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "hormuz",
-        "malacca"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "kuwait__japan",
-      "from": "kuwait",
-      "to": "japan",
-      "distance_km": {
-        "value": 12700.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 12.7,
-        "src": "derived",
-        "note": "12700 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "hormuz",
-        "malacca"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "uae__china",
-      "from": "uae",
-      "to": "china",
-      "distance_km": {
-        "value": 10500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 10.5,
-        "src": "derived",
-        "note": "10500 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "hormuz",
-        "malacca"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "uae__japan",
-      "from": "uae",
-      "to": "japan",
-      "distance_km": {
-        "value": 12000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 12.0,
-        "src": "derived",
-        "note": "12000 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "hormuz",
-        "malacca"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "uae__india",
-      "from": "uae",
-      "to": "india",
-      "distance_km": {
-        "value": 2000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 2.0,
-        "src": "derived",
-        "note": "2000 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "hormuz"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "qatar__india",
-      "from": "qatar",
-      "to": "india",
-      "distance_km": {
-        "value": 2300.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 2.3,
-        "src": "derived",
-        "note": "2300 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "hormuz"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "qatar__china",
-      "from": "qatar",
-      "to": "china",
-      "distance_km": {
-        "value": 10700.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 10.7,
-        "src": "derived",
-        "note": "10700 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "hormuz",
-        "malacca"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "qatar__japan",
-      "from": "qatar",
-      "to": "japan",
-      "distance_km": {
-        "value": 12200.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 12.2,
-        "src": "derived",
-        "note": "12200 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "hormuz",
-        "malacca"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "qatar__south_korea",
-      "from": "qatar",
-      "to": "south_korea",
-      "distance_km": {
-        "value": 11700.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 11.7,
-        "src": "derived",
-        "note": "11700 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "hormuz",
-        "malacca"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "qatar__europe_nw",
-      "from": "qatar",
-      "to": "europe_nw",
-      "distance_km": {
-        "value": 11300.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 11.3,
-        "src": "derived",
-        "note": "11300 km / 1000 * 1.0"
+        "note": "1539.9304208831315 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz"
@@ -2619,21 +2792,288 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "via the Cape"
+      "note": "Bandar Abbas (IRBND) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2400 km"
+    },
+    {
+      "id": "kuwait__china",
+      "from": "kuwait",
+      "to": "china",
+      "distance_km": {
+        "value": 11092.6657,
+        "src": "computed:searoute@1.6.0",
+        "note": "Mena Al Ahmadi (KWMAA) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11200 km"
+      },
+      "cost": {
+        "value": 11.0927,
+        "src": "derived",
+        "note": "11092.66574395831 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Mena Al Ahmadi (KWMAA) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11200 km"
+    },
+    {
+      "id": "kuwait__japan",
+      "from": "kuwait",
+      "to": "japan",
+      "distance_km": {
+        "value": 12650.6982,
+        "src": "computed:searoute@1.6.0",
+        "note": "Mena Al Ahmadi (KWMAA) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12700 km"
+      },
+      "cost": {
+        "value": 12.6507,
+        "src": "derived",
+        "note": "12650.698191157624 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Mena Al Ahmadi (KWMAA) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12700 km"
+    },
+    {
+      "id": "uae__china",
+      "from": "uae",
+      "to": "china",
+      "distance_km": {
+        "value": 10592.5986,
+        "src": "computed:searoute@1.6.0",
+        "note": "Das Island (AEDAS) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10500 km"
+      },
+      "cost": {
+        "value": 10.5926,
+        "src": "derived",
+        "note": "10592.598606566613 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Das Island (AEDAS) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10500 km"
+    },
+    {
+      "id": "uae__japan",
+      "from": "uae",
+      "to": "japan",
+      "distance_km": {
+        "value": 12150.6311,
+        "src": "computed:searoute@1.6.0",
+        "note": "Das Island (AEDAS) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12000 km"
+      },
+      "cost": {
+        "value": 12.1506,
+        "src": "derived",
+        "note": "12150.631053765928 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Das Island (AEDAS) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12000 km"
+    },
+    {
+      "id": "uae__india",
+      "from": "uae",
+      "to": "india",
+      "distance_km": {
+        "value": 1901.7506,
+        "src": "computed:searoute@1.6.0",
+        "note": "Das Island (AEDAS) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
+      },
+      "cost": {
+        "value": 1.9018,
+        "src": "derived",
+        "note": "1901.7505984778338 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Das Island (AEDAS) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
+    },
+    {
+      "id": "qatar__india",
+      "from": "qatar",
+      "to": "india",
+      "distance_km": {
+        "value": 1966.7554,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Laffan (QARLF) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2300 km"
+      },
+      "cost": {
+        "value": 1.9668,
+        "src": "derived",
+        "note": "1966.7554026722185 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Ras Laffan (QARLF) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2300 km"
+    },
+    {
+      "id": "qatar__china",
+      "from": "qatar",
+      "to": "china",
+      "distance_km": {
+        "value": 10657.6034,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Laffan (QARLF) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10700 km"
+      },
+      "cost": {
+        "value": 10.6576,
+        "src": "derived",
+        "note": "10657.603410760998 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Ras Laffan (QARLF) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10700 km"
+    },
+    {
+      "id": "qatar__japan",
+      "from": "qatar",
+      "to": "japan",
+      "distance_km": {
+        "value": 12215.6359,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Laffan (QARLF) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12200 km"
+      },
+      "cost": {
+        "value": 12.2156,
+        "src": "derived",
+        "note": "12215.635857960313 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Ras Laffan (QARLF) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12200 km"
+    },
+    {
+      "id": "qatar__south_korea",
+      "from": "qatar",
+      "to": "south_korea",
+      "distance_km": {
+        "value": 11546.0603,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Laffan (QARLF) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 11700 km"
+      },
+      "cost": {
+        "value": 11.5461,
+        "src": "derived",
+        "note": "11546.060314721504 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Ras Laffan (QARLF) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 11700 km"
+    },
+    {
+      "id": "qatar__europe_nw",
+      "from": "qatar",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 20779.735,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Laffan (QARLF) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 11300 km"
+      },
+      "cost": {
+        "value": 20.7797,
+        "src": "derived",
+        "note": "20779.73496907076 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "hormuz"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Ras Laffan (QARLF) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 11300 km"
     },
     {
       "id": "qatar__europe_med",
       "from": "qatar",
       "to": "europe_med",
       "distance_km": {
-        "value": 6300.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 8648.4433,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Laffan (QARLF) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 6300 km"
       },
       "cost": {
-        "value": 6.3,
+        "value": 8.6484,
         "src": "derived",
-        "note": "6300 km / 1000 * 1.0"
+        "note": "8648.443325452517 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2646,21 +3086,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Ras Laffan (QARLF) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 6300 km"
     },
     {
       "id": "saudi_arabia__southeast_asia",
       "from": "saudi_arabia",
       "to": "southeast_asia",
       "distance_km": {
-        "value": 6400.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 6954.1572,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Tanura (SARTA) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6400 km"
       },
       "cost": {
-        "value": 6.4,
+        "value": 6.9542,
         "src": "derived",
-        "note": "6400 km / 1000 * 1.0"
+        "note": "6954.1571756819485 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2672,21 +3113,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Ras Tanura (SARTA) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6400 km"
     },
     {
       "id": "iraq__southeast_asia",
       "from": "iraq",
       "to": "southeast_asia",
       "distance_km": {
-        "value": 6700.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 7294.2811,
+        "src": "computed:searoute@1.6.0",
+        "note": "Umm Qasr (IQUQR) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6700 km"
       },
       "cost": {
-        "value": 6.7,
+        "value": 7.2943,
         "src": "derived",
-        "note": "6700 km / 1000 * 1.0"
+        "note": "7294.281050899081 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2698,21 +3140,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Umm Qasr (IQUQR) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6700 km"
     },
     {
       "id": "iran__southeast_asia",
       "from": "iran",
       "to": "southeast_asia",
       "distance_km": {
-        "value": 6200.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 6353.0497,
+        "src": "computed:searoute@1.6.0",
+        "note": "Bandar Abbas (IRBND) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6200 km"
       },
       "cost": {
-        "value": 6.2,
+        "value": 6.353,
         "src": "derived",
-        "note": "6200 km / 1000 * 1.0"
+        "note": "6353.049724706834 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2724,21 +3167,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Bandar Abbas (IRBND) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6200 km"
     },
     {
       "id": "kuwait__southeast_asia",
       "from": "kuwait",
       "to": "southeast_asia",
       "distance_km": {
-        "value": 6600.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 7214.937,
+        "src": "computed:searoute@1.6.0",
+        "note": "Mena Al Ahmadi (KWMAA) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6600 km"
       },
       "cost": {
-        "value": 6.6,
+        "value": 7.2149,
         "src": "derived",
-        "note": "6600 km / 1000 * 1.0"
+        "note": "7214.937039693234 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2750,21 +3194,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Mena Al Ahmadi (KWMAA) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6600 km"
     },
     {
       "id": "uae__southeast_asia",
       "from": "uae",
       "to": "southeast_asia",
       "distance_km": {
-        "value": 5900.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 6714.8699,
+        "src": "computed:searoute@1.6.0",
+        "note": "Das Island (AEDAS) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 5900 km"
       },
       "cost": {
-        "value": 5.9,
+        "value": 6.7149,
         "src": "derived",
-        "note": "5900 km / 1000 * 1.0"
+        "note": "6714.869902301536 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2776,21 +3221,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Das Island (AEDAS) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 5900 km"
     },
     {
       "id": "qatar__southeast_asia",
       "from": "qatar",
       "to": "southeast_asia",
       "distance_km": {
-        "value": 6100.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 6779.8747,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ras Laffan (QARLF) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6100 km"
       },
       "cost": {
-        "value": 6.1,
+        "value": 6.7799,
         "src": "derived",
-        "note": "6100 km / 1000 * 1.0"
+        "note": "6779.874706495921 km / 1000 * 1.0"
       },
       "chokepoints": [
         "hormuz",
@@ -2802,21 +3248,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Ras Laffan (QARLF) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6100 km"
     },
     {
       "id": "oman__southeast_asia",
       "from": "oman",
       "to": "southeast_asia",
       "distance_km": {
-        "value": 5500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 6227.9753,
+        "src": "computed:searoute@1.6.0",
+        "note": "Sohar (OMSOH) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 5500 km"
       },
       "cost": {
-        "value": 5.5,
+        "value": 6.228,
         "src": "derived",
-        "note": "5500 km / 1000 * 1.0"
+        "note": "6227.975317330536 km / 1000 * 1.0"
       },
       "chokepoints": [
         "malacca"
@@ -2828,21 +3275,21 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "outside Hormuz by geography"
+      "note": "Sohar (OMSOH) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 5500 km"
     },
     {
       "id": "oman__india",
       "from": "oman",
       "to": "india",
       "distance_km": {
-        "value": 1900.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 1414.856,
+        "src": "computed:searoute@1.6.0",
+        "note": "Sohar (OMSOH) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 1900 km"
       },
       "cost": {
-        "value": 1.9,
+        "value": 1.4149,
         "src": "derived",
-        "note": "1900 km / 1000 * 1.0"
+        "note": "1414.8560135068349 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -2852,21 +3299,21 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "outside the strait by geography"
+      "note": "Sohar (OMSOH) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 1900 km"
     },
     {
       "id": "oman__china",
       "from": "oman",
       "to": "china",
       "distance_km": {
-        "value": 10200.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 10105.704,
+        "src": "computed:searoute@1.6.0",
+        "note": "Sohar (OMSOH) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10200 km"
       },
       "cost": {
-        "value": 10.2,
+        "value": 10.1057,
         "src": "derived",
-        "note": "10200 km / 1000 * 1.0"
+        "note": "10105.704021595613 km / 1000 * 1.0"
       },
       "chokepoints": [
         "malacca"
@@ -2877,21 +3324,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Sohar (OMSOH) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10200 km"
     },
     {
       "id": "oman__europe_med",
       "from": "oman",
       "to": "europe_med",
       "distance_km": {
-        "value": 5900.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 8096.5439,
+        "src": "computed:searoute@1.6.0",
+        "note": "Sohar (OMSOH) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 5900 km"
       },
       "cost": {
-        "value": 5.9,
+        "value": 8.0965,
         "src": "derived",
-        "note": "5900 km / 1000 * 1.0"
+        "note": "8096.543936287131 km / 1000 * 1.0"
       },
       "chokepoints": [
         "bab_el_mandeb",
@@ -2903,7 +3351,8 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Sohar (OMSOH) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 5900 km"
     },
     {
       "id": "russia__china",
@@ -2912,7 +3361,7 @@
       "distance_km": {
         "value": 5800.0,
         "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "note": "kept as a map estimate: the M1 note says 'overland rail and road' — a sea-routing tool cannot measure it"
       },
       "cost": {
         "value": 5.8,
@@ -2934,16 +3383,17 @@
       "from": "russia",
       "to": "india",
       "distance_km": {
-        "value": 12000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 7949.4248,
+        "src": "computed:searoute@1.6.0",
+        "note": "Novorossiysk (RUNVS) to Sikka (INSIK), searoute 1.6.0, avoiding panama; map estimate was 12000 km"
       },
       "cost": {
-        "value": 12.0,
+        "value": 7.9494,
         "src": "derived",
-        "note": "12000 km / 1000 * 1.0"
+        "note": "7949.424805320869 km / 1000 * 1.0"
       },
       "chokepoints": [
+        "bosphorus",
         "suez",
         "bab_el_mandeb"
       ],
@@ -2953,21 +3403,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Novorossiysk (RUNVS) to Sikka (INSIK), searoute 1.6.0, avoiding panama; map estimate was 12000 km"
     },
     {
       "id": "russia__europe_nw",
       "from": "russia",
       "to": "europe_nw",
       "distance_km": {
-        "value": 2000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 2339.364,
+        "src": "computed:searoute@1.6.0",
+        "note": "Primorsk (RUPRI) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
       },
       "cost": {
-        "value": 2.0,
+        "value": 2.3394,
         "src": "derived",
-        "note": "2000 km / 1000 * 1.0"
+        "note": "2339.36403617451 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -2977,21 +3428,21 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "Baltic and pipeline"
+      "note": "Primorsk (RUPRI) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
     },
     {
       "id": "russia__turkey",
       "from": "russia",
       "to": "turkey",
       "distance_km": {
-        "value": 1100.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 2248.0756,
+        "src": "computed:searoute@1.6.0",
+        "note": "Novorossiysk (RUNVS) to Mersin (TRMER), searoute 1.6.0, avoiding suez/panama; map estimate was 1100 km"
       },
       "cost": {
-        "value": 1.1,
+        "value": 2.2481,
         "src": "derived",
-        "note": "1100 km / 1000 * 1.0"
+        "note": "2248.0756058950665 km / 1000 * 1.0"
       },
       "chokepoints": [
         "bosphorus"
@@ -3002,25 +3453,25 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Novorossiysk (RUNVS) to Mersin (TRMER), searoute 1.6.0, avoiding suez/panama; map estimate was 1100 km"
     },
     {
       "id": "russia__north_africa",
       "from": "russia",
       "to": "north_africa",
       "distance_km": {
-        "value": 3000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 2172.2243,
+        "src": "computed:searoute@1.6.0",
+        "note": "Novorossiysk (RUNVS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 3000 km"
       },
       "cost": {
-        "value": 3.0,
+        "value": 2.1722,
         "src": "derived",
-        "note": "3000 km / 1000 * 1.0"
+        "note": "2172.224279260145 km / 1000 * 1.0"
       },
       "chokepoints": [
-        "bosphorus",
-        "suez"
+        "bosphorus"
       ],
       "commodities": [
         "crude_oil",
@@ -3028,21 +3479,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Novorossiysk (RUNVS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 3000 km"
     },
     {
       "id": "russia__japan",
       "from": "russia",
       "to": "japan",
       "distance_km": {
-        "value": 2500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 1580.5621,
+        "src": "computed:searoute@1.6.0",
+        "note": "Nakhodka (RUNJK) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 2500 km"
       },
       "cost": {
-        "value": 2.5,
+        "value": 1.5806,
         "src": "derived",
-        "note": "2500 km / 1000 * 1.0"
+        "note": "1580.5621229604428 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3051,7 +3503,7 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "Sakhalin, Pacific-facing"
+      "note": "Nakhodka (RUNJK) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 2500 km"
     },
     {
       "id": "caspian__china",
@@ -3060,7 +3512,7 @@
       "distance_km": {
         "value": 4500.0,
         "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "note": "kept as a map estimate: the Caspian is landlocked; this is pipeline and rail — a sea-routing tool cannot measure it"
       },
       "cost": {
         "value": 4.5,
@@ -3084,7 +3536,7 @@
       "distance_km": {
         "value": 3500.0,
         "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "note": "kept as a map estimate: the Caspian is landlocked; pipeline plus a short sea leg — a sea-routing tool cannot measure it"
       },
       "cost": {
         "value": 3.5,
@@ -3109,7 +3561,7 @@
       "distance_km": {
         "value": 1800.0,
         "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "note": "kept as a map estimate: the Caspian is landlocked; the BTC pipeline corridor — a sea-routing tool cannot measure it"
       },
       "cost": {
         "value": 1.8,
@@ -3131,14 +3583,14 @@
       "from": "ukraine",
       "to": "north_africa",
       "distance_km": {
-        "value": 2200.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 1978.0186,
+        "src": "computed:searoute@1.6.0",
+        "note": "Odessa (UAODS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 2200 km"
       },
       "cost": {
-        "value": 2.2,
+        "value": 1.978,
         "src": "derived",
-        "note": "2200 km / 1000 * 1.0"
+        "note": "1978.0186378953506 km / 1000 * 1.0"
       },
       "chokepoints": [
         "bosphorus"
@@ -3147,21 +3599,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Odessa (UAODS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 2200 km"
     },
     {
       "id": "ukraine__europe_med",
       "from": "ukraine",
       "to": "europe_med",
       "distance_km": {
-        "value": 2000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 3149.3328,
+        "src": "computed:searoute@1.6.0",
+        "note": "Odessa (UAODS) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
       },
       "cost": {
-        "value": 2.0,
+        "value": 3.1493,
         "src": "derived",
-        "note": "2000 km / 1000 * 1.0"
+        "note": "3149.3328419133386 km / 1000 * 1.0"
       },
       "chokepoints": [
         "bosphorus"
@@ -3173,21 +3626,21 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "Black Sea shipping carries oil products as well as grain"
+      "note": "Odessa (UAODS) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
     },
     {
       "id": "ukraine__southeast_asia",
       "from": "ukraine",
       "to": "southeast_asia",
       "distance_km": {
-        "value": 11000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 11489.7636,
+        "src": "computed:searoute@1.6.0",
+        "note": "Odessa (UAODS) to Singapore (SGSIN), searoute 1.6.0, avoiding panama; map estimate was 11000 km"
       },
       "cost": {
-        "value": 11.0,
+        "value": 11.4898,
         "src": "derived",
-        "note": "11000 km / 1000 * 1.0"
+        "note": "11489.763631593552 km / 1000 * 1.0"
       },
       "chokepoints": [
         "bosphorus",
@@ -3199,21 +3652,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Odessa (UAODS) to Singapore (SGSIN), searoute 1.6.0, avoiding panama; map estimate was 11000 km"
     },
     {
       "id": "ukraine__china",
       "from": "ukraine",
       "to": "china",
       "distance_km": {
-        "value": 12000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 15367.4923,
+        "src": "computed:searoute@1.6.0",
+        "note": "Odessa (UAODS) to Ningbo (CNNGB), searoute 1.6.0, avoiding panama; map estimate was 12000 km"
       },
       "cost": {
-        "value": 12.0,
+        "value": 15.3675,
         "src": "derived",
-        "note": "12000 km / 1000 * 1.0"
+        "note": "15367.492335858627 km / 1000 * 1.0"
       },
       "chokepoints": [
         "bosphorus",
@@ -3225,142 +3679,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Odessa (UAODS) to Ningbo (CNNGB), searoute 1.6.0, avoiding panama; map estimate was 12000 km"
     },
     {
       "id": "united_states__europe_nw",
       "from": "united_states",
       "to": "europe_nw",
       "distance_km": {
-        "value": 6500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 9375.5904,
+        "src": "computed:searoute@1.6.0",
+        "note": "Houston (USHOU) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 6500 km"
       },
       "cost": {
-        "value": 6.5,
+        "value": 9.3756,
         "src": "derived",
-        "note": "6500 km / 1000 * 1.0"
-      },
-      "chokepoints": [],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "united_states__europe_med",
-      "from": "united_states",
-      "to": "europe_med",
-      "distance_km": {
-        "value": 7500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 7.5,
-        "src": "derived",
-        "note": "7500 km / 1000 * 1.0"
-      },
-      "chokepoints": [],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "united_states__japan",
-      "from": "united_states",
-      "to": "japan",
-      "distance_km": {
-        "value": 16000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 16.0,
-        "src": "derived",
-        "note": "16000 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "panama"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "united_states__china",
-      "from": "united_states",
-      "to": "china",
-      "distance_km": {
-        "value": 16500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 16.5,
-        "src": "derived",
-        "note": "16500 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "panama"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "united_states__south_korea",
-      "from": "united_states",
-      "to": "south_korea",
-      "distance_km": {
-        "value": 16200.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 16.2,
-        "src": "derived",
-        "note": "16200 km / 1000 * 1.0"
-      },
-      "chokepoints": [
-        "panama"
-      ],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "united_states__india",
-      "from": "united_states",
-      "to": "india",
-      "distance_km": {
-        "value": 14000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 14.0,
-        "src": "derived",
-        "note": "14000 km / 1000 * 1.0"
+        "note": "9375.590443090092 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3370,21 +3704,21 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "via the Cape or Suez-free"
+      "note": "Houston (USHOU) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 6500 km"
     },
     {
-      "id": "united_states__mexico",
+      "id": "united_states__europe_med",
       "from": "united_states",
-      "to": "mexico",
+      "to": "europe_med",
       "distance_km": {
-        "value": 2000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 10145.8817,
+        "src": "computed:searoute@1.6.0",
+        "note": "Houston (USHOU) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
       },
       "cost": {
-        "value": 2.0,
+        "value": 10.1459,
         "src": "derived",
-        "note": "2000 km / 1000 * 1.0"
+        "note": "10145.881674582532 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3393,44 +3727,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Houston (USHOU) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
     },
     {
-      "id": "united_states__north_africa",
+      "id": "united_states__japan",
       "from": "united_states",
-      "to": "north_africa",
+      "to": "japan",
       "distance_km": {
-        "value": 8000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 17338.8281,
+        "src": "computed:searoute@1.6.0",
+        "note": "Houston (USHOU) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez; map estimate was 16000 km"
       },
       "cost": {
-        "value": 8.0,
+        "value": 17.3388,
         "src": "derived",
-        "note": "8000 km / 1000 * 1.0"
-      },
-      "chokepoints": [],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "united_states__southeast_asia",
-      "from": "united_states",
-      "to": "southeast_asia",
-      "distance_km": {
-        "value": 17000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 17.0,
-        "src": "derived",
-        "note": "17000 km / 1000 * 1.0"
+        "note": "17338.828081522002 km / 1000 * 1.0"
       },
       "chokepoints": [
         "panama"
@@ -3441,7 +3753,158 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Houston (USHOU) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez; map estimate was 16000 km"
+    },
+    {
+      "id": "united_states__china",
+      "from": "united_states",
+      "to": "china",
+      "distance_km": {
+        "value": 18999.595,
+        "src": "computed:searoute@1.6.0",
+        "note": "Houston (USHOU) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez; map estimate was 16500 km"
+      },
+      "cost": {
+        "value": 18.9996,
+        "src": "derived",
+        "note": "18999.595041588425 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "panama"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Houston (USHOU) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez; map estimate was 16500 km"
+    },
+    {
+      "id": "united_states__south_korea",
+      "from": "united_states",
+      "to": "south_korea",
+      "distance_km": {
+        "value": 17992.692,
+        "src": "computed:searoute@1.6.0",
+        "note": "Houston (USHOU) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez; map estimate was 16200 km"
+      },
+      "cost": {
+        "value": 17.9927,
+        "src": "derived",
+        "note": "17992.69203771844 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "panama"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Houston (USHOU) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez; map estimate was 16200 km"
+    },
+    {
+      "id": "united_states__india",
+      "from": "united_states",
+      "to": "india",
+      "distance_km": {
+        "value": 22846.5024,
+        "src": "computed:searoute@1.6.0",
+        "note": "Houston (USHOU) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 14000 km"
+      },
+      "cost": {
+        "value": 22.8465,
+        "src": "derived",
+        "note": "22846.502417513133 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Houston (USHOU) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 14000 km"
+    },
+    {
+      "id": "united_states__mexico",
+      "from": "united_states",
+      "to": "mexico",
+      "distance_km": {
+        "value": 1329.1441,
+        "src": "computed:searoute@1.6.0",
+        "note": "Houston (USHOU) to Coatzacoalcos (MXCOA), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
+      },
+      "cost": {
+        "value": 1.3291,
+        "src": "derived",
+        "note": "1329.144060691105 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Houston (USHOU) to Coatzacoalcos (MXCOA), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
+    },
+    {
+      "id": "united_states__north_africa",
+      "from": "united_states",
+      "to": "north_africa",
+      "distance_km": {
+        "value": 12182.5988,
+        "src": "computed:searoute@1.6.0",
+        "note": "Houston (USHOU) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
+      },
+      "cost": {
+        "value": 12.1826,
+        "src": "derived",
+        "note": "12182.598845734568 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Houston (USHOU) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
+    },
+    {
+      "id": "united_states__southeast_asia",
+      "from": "united_states",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 22634.624,
+        "src": "computed:searoute@1.6.0",
+        "note": "Houston (USHOU) to Singapore (SGSIN), searoute 1.6.0, avoiding suez; map estimate was 17000 km"
+      },
+      "cost": {
+        "value": 22.6346,
+        "src": "derived",
+        "note": "22634.62395456371 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "panama"
+      ],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Houston (USHOU) to Singapore (SGSIN), searoute 1.6.0, avoiding suez; map estimate was 17000 km"
     },
     {
       "id": "canada__united_states",
@@ -3450,7 +3913,7 @@
       "distance_km": {
         "value": 1500.0,
         "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "note": "kept as a map estimate: the M1 note says 'pipeline and rail' — a sea-routing tool cannot measure it"
       },
       "cost": {
         "value": 1.5,
@@ -3472,14 +3935,14 @@
       "from": "canada",
       "to": "japan",
       "distance_km": {
-        "value": 8000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 8002.9247,
+        "src": "computed:searoute@1.6.0",
+        "note": "Vancouver (CAVAN) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
       },
       "cost": {
-        "value": 8.0,
+        "value": 8.0029,
         "src": "derived",
-        "note": "8000 km / 1000 * 1.0"
+        "note": "8002.924705774317 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3489,67 +3952,21 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "Pacific coast"
+      "note": "Vancouver (CAVAN) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
     },
     {
       "id": "canada__china",
       "from": "canada",
       "to": "china",
       "distance_km": {
-        "value": 9000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 9663.6917,
+        "src": "computed:searoute@1.6.0",
+        "note": "Vancouver (CAVAN) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 9000 km"
       },
       "cost": {
-        "value": 9.0,
+        "value": 9.6637,
         "src": "derived",
-        "note": "9000 km / 1000 * 1.0"
-      },
-      "chokepoints": [],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "canada__europe_nw",
-      "from": "canada",
-      "to": "europe_nw",
-      "distance_km": {
-        "value": 5500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 5.5,
-        "src": "derived",
-        "note": "5500 km / 1000 * 1.0"
-      },
-      "chokepoints": [],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "brazil__china",
-      "from": "brazil",
-      "to": "china",
-      "distance_km": {
-        "value": 19000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 19.0,
-        "src": "derived",
-        "note": "19000 km / 1000 * 1.0"
+        "note": "9663.691665840744 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3559,21 +3976,69 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "around the Cape"
+      "note": "Vancouver (CAVAN) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 9000 km"
+    },
+    {
+      "id": "canada__europe_nw",
+      "from": "canada",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 5159.0423,
+        "src": "computed:searoute@1.6.0",
+        "note": "Halifax (CAHAL) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 5500 km"
+      },
+      "cost": {
+        "value": 5.159,
+        "src": "derived",
+        "note": "5159.04230254591 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Halifax (CAHAL) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 5500 km"
+    },
+    {
+      "id": "brazil__china",
+      "from": "brazil",
+      "to": "china",
+      "distance_km": {
+        "value": 20345.9619,
+        "src": "computed:searoute@1.6.0",
+        "note": "Santos (BRSSZ) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 19000 km"
+      },
+      "cost": {
+        "value": 20.346,
+        "src": "derived",
+        "note": "20345.961904750628 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Santos (BRSSZ) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 19000 km"
     },
     {
       "id": "brazil__europe_nw",
       "from": "brazil",
       "to": "europe_nw",
       "distance_km": {
-        "value": 9000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 10180.5862,
+        "src": "computed:searoute@1.6.0",
+        "note": "Santos (BRSSZ) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 9000 km"
       },
       "cost": {
-        "value": 9.0,
+        "value": 10.1806,
         "src": "derived",
-        "note": "9000 km / 1000 * 1.0"
+        "note": "10180.586197782004 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3582,21 +4047,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Santos (BRSSZ) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 9000 km"
     },
     {
       "id": "brazil__united_states",
       "from": "brazil",
       "to": "united_states",
       "distance_km": {
-        "value": 7000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 10409.0407,
+        "src": "computed:searoute@1.6.0",
+        "note": "Santos (BRSSZ) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 7000 km"
       },
       "cost": {
-        "value": 7.0,
+        "value": 10.409,
         "src": "derived",
-        "note": "7000 km / 1000 * 1.0"
+        "note": "10409.040726535417 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3605,21 +4071,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Santos (BRSSZ) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 7000 km"
     },
     {
       "id": "brazil__north_africa",
       "from": "brazil",
       "to": "north_africa",
       "distance_km": {
-        "value": 7500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 11619.0533,
+        "src": "computed:searoute@1.6.0",
+        "note": "Santos (BRSSZ) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
       },
       "cost": {
-        "value": 7.5,
+        "value": 11.6191,
         "src": "derived",
-        "note": "7500 km / 1000 * 1.0"
+        "note": "11619.053341991415 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3628,21 +4095,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Santos (BRSSZ) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
     },
     {
       "id": "brazil__southeast_asia",
       "from": "brazil",
       "to": "southeast_asia",
       "distance_km": {
-        "value": 17000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 16779.8447,
+        "src": "computed:searoute@1.6.0",
+        "note": "Santos (BRSSZ) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 17000 km"
       },
       "cost": {
-        "value": 17.0,
+        "value": 16.7798,
         "src": "derived",
-        "note": "17000 km / 1000 * 1.0"
+        "note": "16779.844692887 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3651,21 +4119,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Santos (BRSSZ) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 17000 km"
     },
     {
       "id": "argentina__brazil",
       "from": "argentina",
       "to": "brazil",
       "distance_km": {
-        "value": 2000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 2193.4971,
+        "src": "computed:searoute@1.6.0",
+        "note": "Rosario (ARROS) to Santos (BRSSZ), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
       },
       "cost": {
-        "value": 2.0,
+        "value": 2.1935,
         "src": "derived",
-        "note": "2000 km / 1000 * 1.0"
+        "note": "2193.4971064940673 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3674,21 +4143,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Rosario (ARROS) to Santos (BRSSZ), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
     },
     {
       "id": "argentina__china",
       "from": "argentina",
       "to": "china",
       "distance_km": {
-        "value": 19500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 20974.13,
+        "src": "computed:searoute@1.6.0",
+        "note": "Rosario (ARROS) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 19500 km"
       },
       "cost": {
-        "value": 19.5,
+        "value": 20.9741,
         "src": "derived",
-        "note": "19500 km / 1000 * 1.0"
+        "note": "20974.13002891682 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3697,21 +4167,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Rosario (ARROS) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 19500 km"
     },
     {
       "id": "argentina__north_africa",
       "from": "argentina",
       "to": "north_africa",
       "distance_km": {
-        "value": 9500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 13518.3676,
+        "src": "computed:searoute@1.6.0",
+        "note": "Rosario (ARROS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 9500 km"
       },
       "cost": {
-        "value": 9.5,
+        "value": 13.5184,
         "src": "derived",
-        "note": "9500 km / 1000 * 1.0"
+        "note": "13518.367635855215 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3720,21 +4191,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Rosario (ARROS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 9500 km"
     },
     {
       "id": "argentina__southeast_asia",
       "from": "argentina",
       "to": "southeast_asia",
       "distance_km": {
-        "value": 17500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 17408.0128,
+        "src": "computed:searoute@1.6.0",
+        "note": "Rosario (ARROS) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 17500 km"
       },
       "cost": {
-        "value": 17.5,
+        "value": 17.408,
         "src": "derived",
-        "note": "17500 km / 1000 * 1.0"
+        "note": "17408.012817053193 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3743,21 +4215,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Rosario (ARROS) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 17500 km"
     },
     {
       "id": "venezuela__united_states",
       "from": "venezuela",
       "to": "united_states",
       "distance_km": {
-        "value": 3000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 3477.4066,
+        "src": "computed:searoute@1.6.0",
+        "note": "Amuay (VEAMY) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 3000 km"
       },
       "cost": {
-        "value": 3.0,
+        "value": 3.4774,
         "src": "derived",
-        "note": "3000 km / 1000 * 1.0"
+        "note": "3477.406613725614 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3766,21 +4239,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Amuay (VEAMY) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 3000 km"
     },
     {
       "id": "venezuela__china",
       "from": "venezuela",
       "to": "china",
       "distance_km": {
-        "value": 17000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 17453.5633,
+        "src": "computed:searoute@1.6.0",
+        "note": "Amuay (VEAMY) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez; map estimate was 17000 km"
       },
       "cost": {
-        "value": 17.0,
+        "value": 17.4536,
         "src": "derived",
-        "note": "17000 km / 1000 * 1.0"
+        "note": "17453.563328123837 km / 1000 * 1.0"
       },
       "chokepoints": [
         "panama"
@@ -3791,21 +4265,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Amuay (VEAMY) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez; map estimate was 17000 km"
     },
     {
       "id": "venezuela__europe_nw",
       "from": "venezuela",
       "to": "europe_nw",
       "distance_km": {
-        "value": 7500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 8143.7659,
+        "src": "computed:searoute@1.6.0",
+        "note": "Amuay (VEAMY) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
       },
       "cost": {
-        "value": 7.5,
+        "value": 8.1438,
         "src": "derived",
-        "note": "7500 km / 1000 * 1.0"
+        "note": "8143.7658550150845 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3814,21 +4289,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Amuay (VEAMY) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
     },
     {
       "id": "west_africa__europe_nw",
       "from": "west_africa",
       "to": "europe_nw",
       "distance_km": {
-        "value": 6000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 8272.0209,
+        "src": "computed:searoute@1.6.0",
+        "note": "Bonny (NGBON) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 6000 km"
       },
       "cost": {
-        "value": 6.0,
+        "value": 8.272,
         "src": "derived",
-        "note": "6000 km / 1000 * 1.0"
+        "note": "8272.020874196705 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3837,21 +4313,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Bonny (NGBON) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 6000 km"
     },
     {
       "id": "west_africa__china",
       "from": "west_africa",
       "to": "china",
       "distance_km": {
-        "value": 15000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 18719.2497,
+        "src": "computed:searoute@1.6.0",
+        "note": "Bonny (NGBON) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 15000 km"
       },
       "cost": {
-        "value": 15.0,
+        "value": 18.7192,
         "src": "derived",
-        "note": "15000 km / 1000 * 1.0"
+        "note": "18719.249729902436 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3861,67 +4338,21 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "around the Cape"
+      "note": "Bonny (NGBON) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 15000 km"
     },
     {
       "id": "west_africa__india",
       "from": "west_africa",
       "to": "india",
       "distance_km": {
-        "value": 11000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 13623.5702,
+        "src": "computed:searoute@1.6.0",
+        "note": "Bonny (NGBON) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 11000 km"
       },
       "cost": {
-        "value": 11.0,
+        "value": 13.6236,
         "src": "derived",
-        "note": "11000 km / 1000 * 1.0"
-      },
-      "chokepoints": [],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "west_africa__united_states",
-      "from": "west_africa",
-      "to": "united_states",
-      "distance_km": {
-        "value": 8500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 8.5,
-        "src": "derived",
-        "note": "8500 km / 1000 * 1.0"
-      },
-      "chokepoints": [],
-      "commodities": [
-        "crude_oil",
-        "lng",
-        "grain"
-      ],
-      "mode": "sea",
-      "capacity": null
-    },
-    {
-      "id": "north_africa__europe_med",
-      "from": "north_africa",
-      "to": "europe_med",
-      "distance_km": {
-        "value": 1500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
-      },
-      "cost": {
-        "value": 1.5,
-        "src": "derived",
-        "note": "1500 km / 1000 * 1.0"
+        "note": "13623.570197974108 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3931,21 +4362,69 @@
       ],
       "mode": "sea",
       "capacity": null,
-      "note": "short Mediterranean hop"
+      "note": "Bonny (NGBON) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 11000 km"
+    },
+    {
+      "id": "west_africa__united_states",
+      "from": "west_africa",
+      "to": "united_states",
+      "distance_km": {
+        "value": 11729.2272,
+        "src": "computed:searoute@1.6.0",
+        "note": "Bonny (NGBON) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 8500 km"
+      },
+      "cost": {
+        "value": 11.7292,
+        "src": "derived",
+        "note": "11729.227193832225 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Bonny (NGBON) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 8500 km"
+    },
+    {
+      "id": "north_africa__europe_med",
+      "from": "north_africa",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 2667.042,
+        "src": "computed:searoute@1.6.0",
+        "note": "Alexandria (EGALY) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 1500 km"
+      },
+      "cost": {
+        "value": 2.667,
+        "src": "derived",
+        "note": "2667.0420443711637 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil",
+        "lng",
+        "grain"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Alexandria (EGALY) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 1500 km"
     },
     {
       "id": "north_africa__europe_nw",
       "from": "north_africa",
       "to": "europe_nw",
       "distance_km": {
-        "value": 3000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 5914.3135,
+        "src": "computed:searoute@1.6.0",
+        "note": "Alexandria (EGALY) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 3000 km"
       },
       "cost": {
-        "value": 3.0,
+        "value": 5.9143,
         "src": "derived",
-        "note": "3000 km / 1000 * 1.0"
+        "note": "5914.313524976742 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3954,21 +4433,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Alexandria (EGALY) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 3000 km"
     },
     {
       "id": "east_africa__india",
       "from": "east_africa",
       "to": "india",
       "distance_km": {
-        "value": 4500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 4729.9853,
+        "src": "computed:searoute@1.6.0",
+        "note": "Mombasa (KEMBA) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 4500 km"
       },
       "cost": {
-        "value": 4.5,
+        "value": 4.73,
         "src": "derived",
-        "note": "4500 km / 1000 * 1.0"
+        "note": "4729.9853122400555 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -3977,21 +4457,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Mombasa (KEMBA) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 4500 km"
     },
     {
       "id": "east_africa__north_africa",
       "from": "east_africa",
       "to": "north_africa",
       "distance_km": {
-        "value": 3000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 6048.4516,
+        "src": "computed:searoute@1.6.0",
+        "note": "Mombasa (KEMBA) to Alexandria (EGALY), searoute 1.6.0, avoiding panama; map estimate was 3000 km"
       },
       "cost": {
-        "value": 3.0,
+        "value": 6.0485,
         "src": "derived",
-        "note": "3000 km / 1000 * 1.0"
+        "note": "6048.451626275199 km / 1000 * 1.0"
       },
       "chokepoints": [
         "bab_el_mandeb",
@@ -4003,21 +4484,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Mombasa (KEMBA) to Alexandria (EGALY), searoute 1.6.0, avoiding panama; map estimate was 3000 km"
     },
     {
       "id": "south_africa__east_africa",
       "from": "south_africa",
       "to": "east_africa",
       "distance_km": {
-        "value": 4000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 3257.1205,
+        "src": "computed:searoute@1.6.0",
+        "note": "Durban (ZADUR) to Mombasa (KEMBA), searoute 1.6.0, avoiding suez/panama; map estimate was 4000 km"
       },
       "cost": {
-        "value": 4.0,
+        "value": 3.2571,
         "src": "derived",
-        "note": "4000 km / 1000 * 1.0"
+        "note": "3257.1204628731552 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4026,21 +4508,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Durban (ZADUR) to Mombasa (KEMBA), searoute 1.6.0, avoiding suez/panama; map estimate was 4000 km"
     },
     {
       "id": "south_africa__china",
       "from": "south_africa",
       "to": "china",
       "distance_km": {
-        "value": 12000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 12809.4597,
+        "src": "computed:searoute@1.6.0",
+        "note": "Durban (ZADUR) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 12000 km"
       },
       "cost": {
-        "value": 12.0,
+        "value": 12.8095,
         "src": "derived",
-        "note": "12000 km / 1000 * 1.0"
+        "note": "12809.45972827367 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4049,21 +4532,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Durban (ZADUR) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 12000 km"
     },
     {
       "id": "norway__europe_nw",
       "from": "norway",
       "to": "europe_nw",
       "distance_km": {
-        "value": 1200.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 1106.8014,
+        "src": "computed:searoute@1.6.0",
+        "note": "Mongstad (NOMON) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 1200 km"
       },
       "cost": {
-        "value": 1.2,
+        "value": 1.1068,
         "src": "derived",
-        "note": "1200 km / 1000 * 1.0"
+        "note": "1106.8014241170063 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4072,21 +4556,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Mongstad (NOMON) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 1200 km"
     },
     {
       "id": "norway__united_kingdom",
       "from": "norway",
       "to": "united_kingdom",
       "distance_km": {
-        "value": 900.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 968.431,
+        "src": "computed:searoute@1.6.0",
+        "note": "Mongstad (NOMON) to Immingham (GBIMM), searoute 1.6.0, avoiding suez/panama; map estimate was 900 km"
       },
       "cost": {
-        "value": 0.9,
+        "value": 0.9684,
         "src": "derived",
-        "note": "900 km / 1000 * 1.0"
+        "note": "968.4310147411499 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4095,21 +4580,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Mongstad (NOMON) to Immingham (GBIMM), searoute 1.6.0, avoiding suez/panama; map estimate was 900 km"
     },
     {
       "id": "united_kingdom__europe_nw",
       "from": "united_kingdom",
       "to": "europe_nw",
       "distance_km": {
-        "value": 600.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 360.7674,
+        "src": "computed:searoute@1.6.0",
+        "note": "Immingham (GBIMM) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 600 km"
       },
       "cost": {
-        "value": 0.6,
+        "value": 0.3608,
         "src": "derived",
-        "note": "600 km / 1000 * 1.0"
+        "note": "360.7674138248855 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4118,21 +4604,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Immingham (GBIMM) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 600 km"
     },
     {
       "id": "europe_nw__europe_med",
       "from": "europe_nw",
       "to": "europe_med",
       "distance_km": {
-        "value": 2500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 3877.5964,
+        "src": "computed:searoute@1.6.0",
+        "note": "Rotterdam (NLRTM) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 2500 km"
       },
       "cost": {
-        "value": 2.5,
+        "value": 3.8776,
         "src": "derived",
-        "note": "2500 km / 1000 * 1.0"
+        "note": "3877.5963538247092 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4141,21 +4628,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Rotterdam (NLRTM) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 2500 km"
     },
     {
       "id": "europe_nw__turkey",
       "from": "europe_nw",
       "to": "turkey",
       "distance_km": {
-        "value": 4000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 6238.0251,
+        "src": "computed:searoute@1.6.0",
+        "note": "Rotterdam (NLRTM) to Mersin (TRMER), searoute 1.6.0, avoiding suez/panama; map estimate was 4000 km"
       },
       "cost": {
-        "value": 4.0,
+        "value": 6.238,
         "src": "derived",
-        "note": "4000 km / 1000 * 1.0"
+        "note": "6238.0251039595 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4164,21 +4652,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Rotterdam (NLRTM) to Mersin (TRMER), searoute 1.6.0, avoiding suez/panama; map estimate was 4000 km"
     },
     {
       "id": "europe_med__turkey",
       "from": "europe_med",
       "to": "turkey",
       "distance_km": {
-        "value": 1500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 2918.9729,
+        "src": "computed:searoute@1.6.0",
+        "note": "Marseille (FRMRS) to Mersin (TRMER), searoute 1.6.0, avoiding suez/panama; map estimate was 1500 km"
       },
       "cost": {
-        "value": 1.5,
+        "value": 2.919,
         "src": "derived",
-        "note": "1500 km / 1000 * 1.0"
+        "note": "2918.9729270793387 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4187,21 +4676,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Marseille (FRMRS) to Mersin (TRMER), searoute 1.6.0, avoiding suez/panama; map estimate was 1500 km"
     },
     {
       "id": "europe_med__north_africa",
       "from": "europe_med",
       "to": "north_africa",
       "distance_km": {
-        "value": 1400.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 2667.042,
+        "src": "computed:searoute@1.6.0",
+        "note": "Marseille (FRMRS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 1400 km"
       },
       "cost": {
-        "value": 1.4,
+        "value": 2.667,
         "src": "derived",
-        "note": "1400 km / 1000 * 1.0"
+        "note": "2667.0420443711637 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4210,21 +4700,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Marseille (FRMRS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 1400 km"
     },
     {
       "id": "australia__china",
       "from": "australia",
       "to": "china",
       "distance_km": {
-        "value": 8000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 5913.9094,
+        "src": "computed:searoute@1.6.0",
+        "note": "Dampier (AUDAM) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
       },
       "cost": {
-        "value": 8.0,
+        "value": 5.9139,
         "src": "derived",
-        "note": "8000 km / 1000 * 1.0"
+        "note": "5913.909355910744 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4233,21 +4724,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Dampier (AUDAM) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
     },
     {
       "id": "australia__japan",
       "from": "australia",
       "to": "japan",
       "distance_km": {
-        "value": 7000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 7135.1037,
+        "src": "computed:searoute@1.6.0",
+        "note": "Dampier (AUDAM) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 7000 km"
       },
       "cost": {
-        "value": 7.0,
+        "value": 7.1351,
         "src": "derived",
-        "note": "7000 km / 1000 * 1.0"
+        "note": "7135.103662262922 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4256,21 +4748,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Dampier (AUDAM) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 7000 km"
     },
     {
       "id": "australia__south_korea",
       "from": "australia",
       "to": "south_korea",
       "distance_km": {
-        "value": 7500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 6802.3663,
+        "src": "computed:searoute@1.6.0",
+        "note": "Dampier (AUDAM) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
       },
       "cost": {
-        "value": 7.5,
+        "value": 6.8024,
         "src": "derived",
-        "note": "7500 km / 1000 * 1.0"
+        "note": "6802.366259871252 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4279,46 +4772,46 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Dampier (AUDAM) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
     },
     {
       "id": "australia__india",
       "from": "australia",
       "to": "india",
       "distance_km": {
-        "value": 8500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 7792.3735,
+        "src": "computed:searoute@1.6.0",
+        "note": "Dampier (AUDAM) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 8500 km"
       },
       "cost": {
-        "value": 8.5,
+        "value": 7.7924,
         "src": "derived",
-        "note": "8500 km / 1000 * 1.0"
+        "note": "7792.373534304929 km / 1000 * 1.0"
       },
-      "chokepoints": [
-        "malacca"
-      ],
+      "chokepoints": [],
       "commodities": [
         "crude_oil",
         "lng",
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Dampier (AUDAM) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 8500 km"
     },
     {
       "id": "australia__southeast_asia",
       "from": "australia",
       "to": "southeast_asia",
       "distance_km": {
-        "value": 5000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 3201.311,
+        "src": "computed:searoute@1.6.0",
+        "note": "Dampier (AUDAM) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 5000 km"
       },
       "cost": {
-        "value": 5.0,
+        "value": 3.2013,
         "src": "derived",
-        "note": "5000 km / 1000 * 1.0"
+        "note": "3201.3109864344733 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4327,21 +4820,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Dampier (AUDAM) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 5000 km"
     },
     {
       "id": "southeast_asia__china",
       "from": "southeast_asia",
       "to": "china",
       "distance_km": {
-        "value": 3500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 3888.5294,
+        "src": "computed:searoute@1.6.0",
+        "note": "Singapore (SGSIN) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 3500 km"
       },
       "cost": {
-        "value": 3.5,
+        "value": 3.8885,
         "src": "derived",
-        "note": "3500 km / 1000 * 1.0"
+        "note": "3888.529362343833 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4350,21 +4844,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Singapore (SGSIN) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 3500 km"
     },
     {
       "id": "southeast_asia__japan",
       "from": "southeast_asia",
       "to": "japan",
       "distance_km": {
-        "value": 5000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 5446.5618,
+        "src": "computed:searoute@1.6.0",
+        "note": "Singapore (SGSIN) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 5000 km"
       },
       "cost": {
-        "value": 5.0,
+        "value": 5.4466,
         "src": "derived",
-        "note": "5000 km / 1000 * 1.0"
+        "note": "5446.561809543154 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4373,21 +4868,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Singapore (SGSIN) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 5000 km"
     },
     {
       "id": "southeast_asia__south_korea",
       "from": "southeast_asia",
       "to": "south_korea",
       "distance_km": {
-        "value": 4500.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 4776.9863,
+        "src": "computed:searoute@1.6.0",
+        "note": "Singapore (SGSIN) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 4500 km"
       },
       "cost": {
-        "value": 4.5,
+        "value": 4.777,
         "src": "derived",
-        "note": "4500 km / 1000 * 1.0"
+        "note": "4776.9862663043405 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4396,21 +4892,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Singapore (SGSIN) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 4500 km"
     },
     {
       "id": "southeast_asia__india",
       "from": "southeast_asia",
       "to": "india",
       "distance_km": {
-        "value": 3800.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 5268.7845,
+        "src": "computed:searoute@1.6.0",
+        "note": "Singapore (SGSIN) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 3800 km"
       },
       "cost": {
-        "value": 3.8,
+        "value": 5.2688,
         "src": "derived",
-        "note": "3800 km / 1000 * 1.0"
+        "note": "5268.784504221004 km / 1000 * 1.0"
       },
       "chokepoints": [
         "malacca"
@@ -4421,21 +4918,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Singapore (SGSIN) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 3800 km"
     },
     {
       "id": "india__china",
       "from": "india",
       "to": "china",
       "distance_km": {
-        "value": 8000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 9146.5132,
+        "src": "computed:searoute@1.6.0",
+        "note": "Sikka (INSIK) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
       },
       "cost": {
-        "value": 8.0,
+        "value": 9.1465,
         "src": "derived",
-        "note": "8000 km / 1000 * 1.0"
+        "note": "9146.51320848608 km / 1000 * 1.0"
       },
       "chokepoints": [
         "malacca"
@@ -4446,21 +4944,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Sikka (INSIK) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
     },
     {
       "id": "china__japan",
       "from": "china",
       "to": "japan",
       "distance_km": {
-        "value": 2000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 1969.8429,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ningbo (CNNGB) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
       },
       "cost": {
-        "value": 2.0,
+        "value": 1.9698,
         "src": "derived",
-        "note": "2000 km / 1000 * 1.0"
+        "note": "1969.8429017869191 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4469,21 +4968,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Ningbo (CNNGB) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
     },
     {
       "id": "china__south_korea",
       "from": "china",
       "to": "south_korea",
       "distance_km": {
-        "value": 1000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 1045.0369,
+        "src": "computed:searoute@1.6.0",
+        "note": "Ningbo (CNNGB) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 1000 km"
       },
       "cost": {
-        "value": 1.0,
+        "value": 1.045,
         "src": "derived",
-        "note": "1000 km / 1000 * 1.0"
+        "note": "1045.036867949747 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4492,21 +4992,22 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Ningbo (CNNGB) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 1000 km"
     },
     {
       "id": "japan__south_korea",
       "from": "japan",
       "to": "south_korea",
       "distance_km": {
-        "value": 1000.0,
-        "src": "recollection",
-        "note": "sea-route distance estimated from a world map, not measured from a routing service"
+        "value": 1248.1614,
+        "src": "computed:searoute@1.6.0",
+        "note": "Yokohama (JPYOK) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 1000 km"
       },
       "cost": {
-        "value": 1.0,
+        "value": 1.2482,
         "src": "derived",
-        "note": "1000 km / 1000 * 1.0"
+        "note": "1248.1613675498172 km / 1000 * 1.0"
       },
       "chokepoints": [],
       "commodities": [
@@ -4515,7 +5016,8 @@
         "grain"
       ],
       "mode": "sea",
-      "capacity": null
+      "capacity": null,
+      "note": "Yokohama (JPYOK) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 1000 km"
     },
     {
       "id": "saudi_arabia__oman__pipe",

@@ -25,7 +25,7 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
-- **PHASE 2 IS UNDER WAY. M6 is committed; next milestone: M7.** The human
+- **PHASE 2 IS UNDER WAY. M6 and M7 are committed; next milestone: M8.** The human
   chose **data hardening** over the three alternatives (dynamics over time,
   the visual redesign, a crisis/classroom layer). The spec is
   `chokepoint_phase2_kickoff.md` — M6 through M10, committed after an
@@ -40,14 +40,32 @@ Entry format:
   against it and is how every M7-M10 "document the diff" step is produced.
   A non-zero diff during Phase 2 is not a bug — it is the milestone's own
   documentation.
+- **TWO snapshot fixtures, doing two jobs.** `snapshots/phase1_baseline.json`
+  is frozen forever and answers "what has Phase 2 done so far" (this is the
+  diff each milestone documents). `snapshots/current.json` is re-frozen at
+  the end of every milestone and answers "has anything moved since sign-off"
+  — that is what `tests/test_snapshot.py` guards. Re-freeze with
+  `python tools/snapshot.py --fixture snapshots/current.json freeze --force`.
+- **M7 measured the sea lanes, and the biggest thing it found was a Phase 1
+  pricing error.** The lanes annotated "around the Cape of Good Hope" were
+  priced at roughly their SUEZ distance — `saudi_arabia__europe_nw` was
+  11,500 km against a true Cape distance of 20,954. The Cape was ~75% too
+  cheap, so **every Suez result before M7 understated the damage.** Total
+  cost 12,185.04 → 12,773.88. It also settled M2's short-hop relaying
+  deferral (the SE-Asia crude relay went to zero) and corrected three wrong
+  chokepoint assignments. Watch `canada__united_states`: it keeps an
+  overland estimate while sea lanes grew, and now implausibly carries 111 Mt
+  of LNG.
 - **M6's sourcing pass came back three-of-six.** Panama has a real authority
   capacity figure; Suez has sourced 2023 cargo tonnage plus a ship-type
   split that gives `modelled_share` a starting point; both conversion
   constants are sourced. Not found: navigational-capacity studies for
-  Hormuz, Bab-el-Mandeb and Bosphorus (they stay derived), NGA Pub. 151
-  (so **M7 needs a decision on its spot-check standard before it starts**),
+  Hormuz, Bab-el-Mandeb and Bosphorus (they stay derived), NGA Pub. 151,
   country LNG imports, and UAE/Canada/Brazil crude-only production. The
-  full memo is in `DATA_NOTES.md`.
+  full memo is in `DATA_NOTES.md`. *(The Pub. 151 gap was resolved at M7 by
+  the memo's own documented fallback: a third-party transcription, read and
+  used only to spot-check searoute, with nothing from it entering the
+  dataset. It is not a Pub. 151 check in the strict sense and M7 says so.)*
   Three things from that spec that are easy to get wrong and expensive to
   get wrong late:
   * **A chokepoint ceiling is `capacity_real × modelled_share`,** not a raw
@@ -105,17 +123,19 @@ Entry format:
   `python -m engine.shock --list` names them.
 - **The solver:** `engine/solver.py`. One joint multi-commodity min-cost
   flow through scipy/HiGHS, solving in 14–38 ms. `engine/solve.py` is the
-  report. Baseline total system cost **12,185.0**, no unmet demand, busiest
-  chokepoint Hormuz at 59.2%. No chokepoint binds in the baseline, so every
+  report. Baseline total system cost **12,773.9** after M7's measured
+  distances (12,185.0 through Phase 1), no unmet demand, busiest chokepoint
+  Hormuz at 58.9%. No chokepoint binds in the baseline, so every
   congestion rent is legitimately zero — they arrive with the shocks.
 - **Dataset:** `data/world.json` — 31 nodes, 109 edges, 6 chokepoints, three
   commodities, baseline year 2025, everything in Mt/yr. Regenerate with
   `python tools/build_world.py`. Provenance is attached to every one of its
-  427 quantities: **72 sourced, 206 derived, 149 unverified recollection**
-  (`python -m engine sources` prints the census from the data itself).
-  *(Corrected at M6 — this line still read 400/72/193/135, the M1 figures,
-  after M2 added 13 lanes. `DATA_NOTES.md` carries the same stale counts and
-  is fixed at M10 per the Phase 2 spec.)*
+  487 quantities: **72 sourced, 206 derived, 156 computed:searoute@1.6.0,
+  53 unverified recollection** (`python -m engine sources` prints the census
+  from the data itself). Recollection fell 149 → 53 at M7.
+  *(The count was corrected at M6 — this line still read 400/72/193/135, the
+  M1 figures, after M2 added 13 lanes. `DATA_NOTES.md` carries the same stale
+  counts and is fixed at M10 per the Phase 2 spec.)*
 - **Solves are two HiGHS calls, not one** (M3.5). The second picks a
   canonical plan among the equally cheap ones so a diff shows cargo that
   moved rather than cargo the solver was indifferent about. ~45 ms for the
@@ -172,6 +192,127 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M7: Measured distances
+
+- Shipped: `PORTS`/`LANE_PORTS`/`NOT_SEA` and `sea_distance_km()` in
+  `tools/build_world.py`, a regenerated `data/world.json` with **96 of 101
+  sea lanes measured by searoute 1.6.0**, each node's representative port
+  stored as data, two new invariants in `tests/test_invariants.py`, a second
+  snapshot fixture (`snapshots/current.json`), and the M7 section of
+  `DATA_NOTES.md` with the 22-pair spot-check table.
+  **Checkpoint met:** `python -m engine sources` shows recollection **149 →
+  53**; the spot-check table is in `DATA_NOTES.md`; the snapshot diff shows a
+  world that still looks like the real one (nothing saturates, no new
+  shortages); tests **162 passed, 1 skipped**; `verify.py --restart` PASS.
+  Total system cost 12,185.04 → **12,773.88 (+4.83%)**.
+
+- Deferred:
+  * **`canada__united_states` is now a distortion.** It keeps its 1,500 km
+    estimate because it is overland, while every sea lane around it grew, so
+    it became relatively cheaper and LNG on it rose 21.3 → 111.0 Mt. A
+    1,500 km rail lane moving 111 Mt of LNG a year is not physical. Root
+    cause is older than M7 — M1 gave that overland edge `mode: sea` and all
+    three commodities — but M7 made it more attractive. Not patched here;
+    it is a modelling question, not a distance one.
+  * **Some overland trade is modelled as shipping.** Two of the five lanes
+    excluded from measurement are described as overland *by M1's own notes*
+    while carrying `mode: sea`. Same class of issue as above.
+
+- Open bugs: none. (The kink degeneracy remains inherent and still occurs
+  zero times on the real dataset.)
+
+- **Scope note — three chokepoint assignments were corrected, which is a
+  topology change, not a distance change.** searoute reports which passages
+  a route traverses, so the hand-assigned lists could be checked against
+  measurement for the first time: **93 of 96 agreed exactly**. The three
+  that did not were all dataset errors and all three are fixed:
+  * `russia__india` **gained bosphorus** — Novorossiysk is in the Black Sea,
+    so the lane must transit the Bosphorus before Suez. M1 missed it.
+  * `russia__north_africa` **lost suez** — Novorossiysk → Alexandria is
+    Black Sea to Mediterranean; Suez leads the other way, to the Red Sea.
+  * `australia__india` **lost malacca** — Dampier → Sikka crosses the open
+    Indian Ocean. This one mattered: it overstated Malacca's utilization and
+    would have wrongly stranded the lane in a Malacca closure.
+  Leaving them would have shipped a dataset whose distances and chokepoint
+  lists contradicted each other, which is worse than either alone.
+
+- Decisions:
+  * **CANALS ARE A CHOICE; STRAITS ARE GEOGRAPHY — the rule that saved the
+    Cape routes.** Left to itself the router sent the Cape lanes through
+    Suez, because Suez is shorter. That would have collapsed them onto the
+    canal routes and **deleted the Cape alternative from the model** — the
+    worst thing this milestone could have done. So a lane is computed with
+    any canal its chokepoint list omits *restricted*; straits never are,
+    because you cannot leave the Gulf without passing Hormuz.
+  * **This exposed a real Phase 1 error: the Cape lanes were priced at
+    roughly their Suez distance.** `saudi_arabia__europe_nw` was 11,500 km;
+    measured round the Cape it is 20,954, while via Suez it is ~12,065. The
+    Cape was about 75% too cheap, so **every Suez result before M7
+    understated the damage.**
+  * **Ports are chosen by hand, positioned by the tool.** Which port
+    represents a region is judgement and is documented; the coordinates come
+    from searoute's 3,955-port database and are tagged
+    `computed:searoute@1.6.0`, not recalled. Stored on the node as `port`.
+    `xy` remains schematic map position and must not be confused with it.
+  * **UAE is Das Island and Qatar is Ras Laffan — both INSIDE the Gulf.**
+    Fujairah is the obvious pick for the UAE and would have routed Emirati
+    crude *around* Hormuz, quietly deleting the project's central story.
+    Oman is Sohar, outside Hormuz, which is why the bypass pipelines end
+    there. Do not "tidy" these.
+  * **Three countries get per-lane ports** because they have more than one
+    coast: Russia (Novorossiysk / Primorsk for the Baltic lane / Nakhodka
+    for the Pacific lane) and Canada (Vancouver / Halifax for the Atlantic).
+    The dataset's own edge notes decide which.
+  * **Five "sea" lanes keep their estimates and stay `recollection`** — the
+    three landlocked Caspian lanes plus the two M1 itself calls overland.
+    The M7 invariant excludes them **by name**, with the written reason in
+    `DATA_NOTES.md`, rather than by a blanket exemption.
+  * **`searoute` is a build-time tool, not a runtime dependency** — out of
+    `requirements.txt`, exactly like `pypdf`. `engine/` never imports it.
+  * **The probe earned its keep on the first call.** The property holding
+    traversed passages is `traversed_passages`, not `passages`; guessing the
+    latter returns `None` silently rather than raising. Verified against the
+    installed version before any code was written against it.
+  * **`solver.EPS` raised 1e-9 → 1e-6, by the human's decision.** M7's
+    distances made the LP return a `uae__india` crude flow of 5.97e-08 Mt —
+    60 kg a year — which reached `solution.flows` and drew a map arc whose
+    volume rounded to 0.0. This is a REPORTING threshold, not the LP:
+    re-solving after the change moved total cost by 0.0000 and no price or
+    production at all; it only dropped that one residue flow. 1e-6 Mt is one
+    tonne, still 100x finer than the 4-decimal precision the dataset stores.
+    Raised only after asking, because it is M2's code.
+  * **A second snapshot fixture, `snapshots/current.json`.** M6 shipped one
+    fixture doing two jobs, so its regression test was guaranteed to fail
+    the moment M7 legitimately changed data. Now `phase1_baseline.json` is
+    never rewritten and answers "what has the whole phase done", while
+    `current.json` is re-frozen each milestone and answers "has anything
+    moved since sign-off".
+  * **The M3.5 price test now asserts the relationship first.** It pinned
+    dual 1003.50 / bound −3.50, both of which are freight and legitimately
+    moved with the distances (now 1001.3055 / −1.3055). The claim M3.5
+    actually proved — that the two sum to exactly `SHORTAGE_PENALTY` at a
+    cut-off node — is asserted first and holds unchanged; the split is still
+    pinned, but labelled as data-dependent.
+
+- **M2's short-hop relaying deferral is settled, and it settled itself.**
+  M2 logged that `southeast_asia → china` and `japan → south_korea` carried
+  crude the destination could import directly, and predicted measured
+  distances would decide it. They did: `southeast_asia__china` crude went
+  **278.5 Mt → 0** and `saudi_arabia__southeast_asia` **275.1 → 0**,
+  replaced by `saudi_arabia__china` 0 → 128.7 and `uae__china` 0 → 161.8.
+  With real distances the relay stopped being cheaper than sailing direct.
+
+- **Spot-check honesty.** NGA Pub. 151 itself could not be obtained (403 to
+  automated fetch, both official and mirror), so the 22 comparison pairs come
+  from a **third-party transcription** read on 2026-08-25, used only to check
+  searoute — no figure from it enters `world.json`. This is the M6 memo's
+  documented fallback, and it is not a Pub. 151 check in the strict sense.
+  Result: median 4.4% out, max 8.9%, mean bias **+4.4%**, 7 of 22 over 5%.
+  The bias is systematic (a discrete maritime graph walks slightly longer
+  than an optimal track) and largely harmless to an LP that compares routes
+  against each other — a near-uniform scaling changes no routing decision.
+  For contrast, the error it replaced on the Cape lanes was ~75%.
 
 ## 2026-08-24 — M6: Sourcing pass 2, and freeze the baseline
 
