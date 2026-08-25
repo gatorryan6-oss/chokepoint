@@ -2932,3 +2932,263 @@ why the geography is deliberately NOT asserted. The sensitivity file
 (`snapshots/tranche_sensitivity.json`, regenerated) now scores BOTH
 backtests under all 24 perturbations: **24/24 hold every conclusion on
 both**, with the shed-geography column stored per case as the diagnosis.
+
+---
+
+## M22 findings memo — Phase 5 sourcing pass (2026-08-25)
+
+The hunt: what the world holds in its tanks, and the clocks of the two
+scored events. Seven targets from the Phase 5 kickoff (r2) — **(a)** the
+US strategic reserve, **(b)** commercial and world strategic stocks,
+**(c)** grain carryover, **(d)** LNG storage honesty, **(e)** carrying
+costs, **(f)** the 2026 clock, **(g)** the 2022 timeline. All seven came
+back accounted for; five with retrieved primary documents end to end, two
+with labelled gaps ((d)'s boil-off rate and part of (e), below). **No
+data changed this milestone** — everything here is input to M24's
+curation, recorded first.
+
+**The circularity split, restated where the numbers live** (the r2's
+adaptation of the standing rule): a policy INPUT is fair data — an
+authorization volume the government announced, a window's duration, a
+capacity — because reality published it in advance of the behaviour. The
+observed BEHAVIOUR — the monthly drawdown curve, monthly transit — is
+scorecard, and may anchor nothing. Both scored events have both kinds of
+number below, and each is labelled which side it is on.
+
+### New sources (all retrieved and read 2026-08-25)
+
+| id | document | published | retrieved |
+|---|---|---|---|
+| `eia_spr_monthly` | [EIA petroleum data — U.S. Ending Stocks of Crude Oil in SPR, monthly (series MCSSTUS1)](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCSSTUS1&f=M) | data to Dec 2025 | 2026-08-25 |
+| `eia_crude_stocks_monthly` | [EIA petroleum data — U.S. Ending Stocks excluding SPR of Crude Oil, monthly (series MCESTUS1)](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCESTUS1&f=M) | data to Dec 2025, release 2026-08-31 | 2026-08-25 |
+| `doe_spr_ceser` | [DOE CESER — Strategic Petroleum Reserve program page](https://www.energy.gov/ceser/strategic-petroleum-reserve) | current | 2026-08-25 |
+| `doe_spr_history` | [DOE — History of SPR Releases](https://www.energy.gov/hgeo/opr/history-spr-releases) | updated 2025-09-15 | 2026-08-25 |
+| `doe_spr_2026` | [DOE — United States to Release 172 Million Barrels of Oil From the Strategic Petroleum Reserve](https://www.energy.gov/articles/united-states-release-172-million-barrels-oil-strategic-petroleum-reserve) | 2026-03-11 | 2026-08-25 |
+| `eia_tie_54359` | [EIA Today in Energy — As much as 15 million barrels of crude oil sold from the U.S. Strategic Petroleum Reserve](https://www.eia.gov/todayinenergy/detail.php?id=54359) | 2022-10-24 | 2026-08-25 |
+| `eia_tie_67504` | [EIA Today in Energy — China, the United States, and Japan hold most strategic oil inventories in 2025](https://www.eia.gov/todayinenergy/detail.php?id=67504) | 2026-04-20 | 2026-08-25 |
+| `eia_tie_67865` | [EIA Today in Energy — Petroleum markets responded to disruptions in the Middle East in the second quarter](https://www.eia.gov/todayinenergy/detail.php?id=67865) | 2026-07-15 | 2026-08-25 |
+| `eia_press589` | [EIA press release — EIA expects a drop in global oil demand will limit price increases from Hormuz disruptions](https://www.eia.gov/pressroom/releases/press589.php) | 2026-06-09 | 2026-08-25 |
+| `eia_steo_global_oil` | [EIA STEO — global oil markets](https://www.eia.gov/outlooks/steo/report/global_oil.php) | Aug 2026 STEO | 2026-08-25 |
+| `eia_tie_56400` | [EIA Today in Energy — Europe ended winter 2022–23 with the most natural gas in storage on record](https://www.eia.gov/todayinenergy/detail.php?id=56400) | 2023-05-08 | 2026-08-25 |
+| `farmdoc_2024` | [farmdoc daily (Univ. of Illinois) — Post-Harvest Grain Marketing in a Low-Price Environment](https://farmdocdaily.illinois.edu/2024/09/post-harvest-grain-marketing-in-a-low-price-environment.html) | 2024-09-09 | 2026-08-25 |
+| `okenergy_cushing` | [Oklahoma Energy Today — Interest surges in Cushing's long-term oil storage](http://okenergytoday.com/2020/03/interest-grows-in-cushings-long-term-oil-storage/) — trade press reprinting Reuters, labelled accordingly | 2020-03-17 | 2026-08-25 |
+| `ec_sanctions_energy` | [European Commission — EU sanctions against Russia: energy](https://commission.europa.eu/topics/eu-solidarity-ukraine/eu-sanctions-against-russia-following-invasion-ukraine/sanctions-energy_en) | current | 2026-08-25 |
+| `csis_russia_ban` | [CSIS — European Union Imposes Partial Ban on Russian Oil](https://www.csis.org/analysis/european-union-imposes-partial-ban-russian-oil) — think-tank analysis, labelled accordingly | 2022-06-08 | 2026-08-25 |
+
+Re-read this pass: `eia_steo_3a` (the OECD commercial inventory rows),
+`eia_steo_chokepoints` (the quarterly Hormuz trajectory), `usda_grain`
+(the Aug 2026 circular's ending-stocks tables — a fresh retrieval of a
+standing source id).
+
+**Not obtained, recorded so the hunts are not repeated:** Iowa State
+AgDM file A2-33 *Cost of Storing Grain* and C2-24 both refuse automated
+fetch (403) — `farmdoc_2024` covers the same ground from a peer
+institution. The MDPI *Energies* paper on full-containment boil-off
+(1996-1073/13/21/5578) returns 403, its DOAJ record also 403, and the
+CME Group storage article timed out twice — so **no boil-off rate and no
+exchange-listed storage-rate series was actually read this session**;
+both fall back to `recollection` labels below. The GIIGNL 2024 annual
+report mirror 404'd (global LNG tank capacity stays unretrieved).
+Search-result snippets quoting a 0.03–0.05%/day design boil-off and CME
+LOOP futures at $0.07→$0.55/bbl-month are leads, NOT citations — nothing
+from a snippet enters this memo's sourced claims (the M6 rule).
+
+### (a) The US strategic reserve — FOUND, end to end
+
+* **The monthly stock series is retrieved whole** (`eia_spr_monthly`,
+  thousand barrels, crude only — the series name says so, no measure
+  trap): Dec 2021 **593,682**; then 2022 monthly: 588,317 / 578,872 /
+  566,061 / 547,866 / 523,109 / 493,324 / 468,006 / 445,057 / 416,393 /
+  398,569 / 388,419 / **372,030** (Dec 2022); Jan 2023 371,579 — the
+  draw stops. **Net calendar-2022 draw: 221.7 million barrels ≈ 30.2 Mt**
+  at the sourced 7.33 bbl/t. The shape: mild Jan–Feb (−5.4, −9.4 Mbbl),
+  accelerating Mar–Apr (−12.8, −18.2), heavy May–Sep (−24.8 to −29.8
+  each month — the June peak is ~0.98 M b/d ≈ 4.1 Mt/month), tapering
+  Oct–Dec. **This curve is the M25 scorecard and may anchor nothing.**
+* **The authorizations, all input-side** (`doe_spr_history`): the 2022
+  IEA-coordinated release — **180.0 Mbbl** (initial 60 Mbbl commitment
+  with 30 countries announced Mar 1, 2022; second notice Apr 1; "largest
+  oil release in history" announced Apr 7) — plus **FY2022
+  congressionally-mandated sales 38.0 Mbbl** and a 1.8 Mbbl Keystone
+  exchange. Programmed total ≈ **219.8 Mbbl vs 221.7 observed — the
+  ledger ties out within 0.9%**, an identity check nobody fitted.
+  `eia_tie_54359` closes the program: the final 15 Mbbl notice of sale
+  Oct 18, 2022, delivery December 2022; SPR at 405 Mbbl on Oct 14, 2022
+  was "the lowest inventory level the SPR has held since June 1984."
+* **Capacity and the 2025 opening stock**: authorized storage capacity
+  **714 Mbbl ≈ 97.4 Mt** (`doe_spr_ceser`). Dec 2025 stock **413,464
+  kbbl ≈ 56.4 Mt** (`eia_spr_monthly`) — the M24 opening stock, cross-
+  checked against `eia_tie_67504`'s independent "413 million barrels."
+  The 2025 refill is visible in the series: +19.9 Mbbl over calendar
+  2025 (~+2.7 Mt/yr), a trickle next to the 2022 draw rate.
+
+### (b) Commercial and world strategic stocks — FOUND, with the measure trap named
+
+* **World strategic inventories as of December 2025 — the baseline
+  year — in one sourced table** (`eia_tie_67504`, covering ~70% of
+  global totals): China **~1.4 billion bbl ≈ 191 Mt** (government ~360
+  Mbbl ≈ 49 Mt; commercial ~1,000 Mbbl ≈ 136 Mt — China does not report,
+  these are EIA's third-party-method estimates and keep that label);
+  US SPR 413 Mbbl ≈ 56.4 Mt; Japan **263 Mbbl ≈ 35.9 Mt** (government);
+  OECD Europe 179 Mbbl ≈ 24.4 Mt; South Korea 79 ≈ 10.8 Mt; Saudi
+  Arabia 82 ≈ 11.2 Mt (on-land); UAE 34 ≈ 4.6 Mt; Iran 71 ≈ 9.7 Mt;
+  India 21.4 ≈ 2.9 Mt (Mar 2025). China added ~1.1 M b/d to inventories
+  through 2025 — the build is recent and fast.
+* **US commercial crude, monthly, crude-only** (`eia_crude_stocks_monthly`):
+  Dec 2025 **411,237 kbbl ≈ 56.1 Mt** — almost exactly the SPR's size.
+  And a scorecard-side fact for M25: **through the 2022 drawdown,
+  commercial crude stocks barely moved** (408–440 Mbbl band all year,
+  Dec 2021 421.2 → Dec 2022 430.1, a net BUILD of 8.9 Mbbl) — reality's
+  2022 net draw came out of the SPR, not commercial tanks. A model that
+  drains commercial storage instead has gotten it wrong.
+* **THE MEASURE TRAP, sixth appearance**: `eia_steo_3a`'s inventory rows
+  are "commercial crude oil **and other liquids**" — products included,
+  NOT crude-only, and not comparable to this model's crude commodity
+  without saying so. On that basis OECD commercial inventories run
+  2,829 Mbbl end-2025, drawn to a forecast 2,477 by end-2026 (quarterly:
+  2,798 / 2,644 / 2,527 / 2,477) and rebuilt to 2,905 through 2027. Use
+  for trajectory shape and OECD scale ONLY; the crude-only store sizes
+  come from the series above.
+
+### (c) Grain carryover — FOUND, and half of it is in China
+
+* From the Aug 2026 `usda_grain` circular (2025/26 marketing year,
+  ending stocks, Mt): **wheat world 280.2** — China 122.2 (44%), US
+  25.0, India 21.8, EU 19.1, Russia 12.0; **coarse grains world 330.5**
+  — China 178.1 (54%), US 52.3, EU 15.6, Brazil 14.2. The model's grain
+  is wheat+corn; country coarse-grain stocks stand in for corn with the
+  overstatement (barley, sorghum, oats included) on its face. Combined:
+  **~611 Mt of world carryover, ~300 Mt of it Chinese** — grain's
+  stocks-to-use is ~25% of a year (wheat 34%, coarse 20%), an order of
+  magnitude deeper than oil's strategic cover, and the deepest single
+  store in the model will be Chinese grain.
+* **The column-order trap bit BOTH WAYS this time, and both were caught
+  by anchor-checking before any figure was read off** (the M1 rule): the
+  circular's summary table (p.16) extracts oldest→newest while the
+  world S&D tables (pp.18, 24) extract newest→oldest. Verified against
+  two independent anchors each way (US corn 2024/25 ≈ 378 Mt; world
+  wheat 2024/25 ≈ 799 Mt; US coarse 2025/26 ≈ 448 = record corn crop +
+  minors; cross-table agreement of 2025/26 wheat 280.2 on both pages).
+  Every number above survives both checks.
+
+### (d) LNG storage — the physics labelled, the counterexample recorded
+
+* **The boil-off rate was NOT retrieved** — three documents refused
+  (ledger above) — so the M24 `loss_rate` will carry `recollection` on
+  its face: full-containment terminal tanks are designed to hold
+  boil-off to roughly **0.03–0.05% of contents per day (~1–1.5% per
+  month)**; LNG carriers run higher (~0.10–0.15%/day). The label is the
+  finding, exactly as the coal-parity hunt twice was. Global terminal
+  tank capacity likewise unretrieved (GIIGNL 404) → `recollection`,
+  order tens of Mt worldwide — small against a 400+ Mt/yr trade.
+* **The honest counterexample, sourced and recorded rather than
+  smoothed** (`eia_tie_56400`): Europe's UNDERGROUND gas storage held
+  2.02 Tcf on Apr 1, 2023 at 56% full — implying ~3.6 Tcf ≈ **74 Mt of
+  LNG-equivalent capacity** — was 95% full entering winter 2022, and
+  was filled partly by record LNG imports (14.9 Bcf/d, +65% on 2021).
+  Reality's 2022 bridge was storage-shaped. The phase's locked decision
+  (LNG stores near-nil, boil-off physics) stands — underground storage
+  is pipeline-gas infrastructure, the same product-boundary M13 drew
+  for overland lanes, and the model's LNG is cargo — but the evidence
+  is on the record: **a future winter-gas backtest would need this
+  store, and adding it is kickoff-amendment territory, not a quiet
+  commit.**
+
+### (e) Carrying costs — both found as bands, tiers labelled
+
+* **Crude tank storage**: Cushing rates "doubled over the past month"
+  to "as high as about 50 cents per barrel per month" in the March 2020
+  squeeze, with a real 540,000-bbl sublease offered at 50 ¢/bbl-month
+  (`okenergy_cushing`, trade press reprinting Reuters — the weakest
+  sourced tier, labelled). Reading the doubling backwards gives a
+  normal-times ~25 ¢. Band: **~$0.25–0.50/bbl-month ≈ $1.8–3.7/t-month**
+  at 7.33 bbl/t. A wide sourced band, which the kickoff said beats a
+  precise recollection.
+* **Grain storage**: "four cents per bushel per month, which roughly
+  approximates the current price charged to farmers by commercial
+  elevators for storage in the Corn Belt" (`farmdoc_2024`, Univ. of
+  Illinois). At corn's standard 56 lb bushel (39.37 bu/t — the bushel
+  weight itself is a standard constant recalled, labelled when it
+  enters the dataset): **≈ $1.6/t-month**. Same order as crude —
+  storage costs a dollar-and-change per tonne-month in both markets,
+  against commodity values of hundreds per tonne. Carry is real but
+  thin, which is what makes multi-month bridging affordable and the
+  LP's draw-vs-hold choice non-trivial rather than foregone.
+* LNG's carrying cost is dominated by the boil-off loss itself (~1–1.5%
+  of a $600+ tonne per month ≈ $6–9/t-month before any tank fee) — the
+  physics prices LNG storage out without any hand on the scale.
+
+### (f) The 2026 clock — FOUND, with a sourced stock response
+
+The timeline, assembled entirely from retrieved documents:
+
+| date | event | source |
+|---|---|---|
+| 4Q25 | Hormuz baseline: oil 21.6 M b/d, LNG 10.5 Bcf/d | `eia_steo_chokepoints` |
+| end-Feb 2026 | AIS transit data "especially unreliable" — the escalation marker | `eia_steo_chokepoints` |
+| 1Q26 | oil 14.9 M b/d, LNG 7.4 Bcf/d — the slide is already on | `eia_steo_chokepoints` |
+| **2026-03-11** | **US authorizes 172 Mbbl SPR release (~120 days); IEA-coordinated 400 Mbbl across 32 members** | `doe_spr_2026` |
+| 2026-04-29 | Brent peaks at $118/b | `eia_tie_67865` |
+| 2Q26 | oil 4.9 M b/d, LNG 0.8 Bcf/d — the scored quarter; global draws ~4.2 M b/d (est.) | `eia_steo_chokepoints`, `eia_steo_global_oil` |
+| 2026-06-09 | EIA: strait "effectively closed in the near term"; OECD inventories lowest since 2003; 2026 demand −1.1 M b/d | `eia_press589` |
+| 2026-06-17 | an MOU is signed; prices fall ~$1/b/day after mid-May | `eia_tie_67865` |
+| 2026-06-26 | Brent at $72/b | `eia_tie_67865` |
+| 3Q26 | draws forecast 3.8 M b/d — still drawing, easing | `eia_steo_global_oil` |
+| early 2027 | production and trade patterns "generally return to pre-conflict status" (forecast) | `eia_steo_global_oil` |
+
+* **Input side for M26**: the acute window is roughly **March–June
+  2026** (escalation marker to MOU, four months), with a long partial
+  tail — the scenario argues its months from this table, and the ±2
+  month window sensitivity covers the reading. The **172 Mbbl ≈ 23.5 Mt
+  US / 400 Mbbl ≈ 54.6 Mt IEA authorization** is the sourced
+  `authorize_drawdown` input, exactly parallel to 2022's 180.
+* **Scorecard side**: quarterly transit (`eia_steo_chokepoints`),
+  global draw rates and their easing (4.2 → 3.8 M b/d), OECD-lowest-
+  since-2003, the price round-trip $118 → $72. Monthly-resolution
+  transit was NOT found — quarterly is what exists, and M26 scores at
+  the resolution the data has.
+* One number to keep in view: global draws of 4.2 M b/d for a quarter
+  ≈ **52 Mt pulled from storage in 2Q26 alone** — reality bridged this
+  event with stocks at exactly the scale the model's new stores now
+  carry, which is the entire bet of the phase in one sourced figure.
+
+### (g) The 2022 timeline — FOUND
+
+* **The disruption's calendar** (`csis_russia_ban`, `ec_sanctions_energy`):
+  sixth sanctions package adopted **Jun 3, 2022**; seaborne crude
+  import ban effective **Dec 5, 2022**; refined products **Feb 5,
+  2023**; Druzhba pipeline exempt (Hungary/Slovakia/Czechia), Germany
+  and Poland halting pipeline imports voluntarily — the package covers
+  ~90% of EU imports from Russia. Pre-war flow for scale: ~3.1 M b/d of
+  Russian crude+products to Europe, ~0.75 via pipeline. So 2022's
+  supply shock RAMPED across the year (self-sanctioning, then the
+  announced-in-June, binding-in-December ban) rather than arriving in
+  one month — M25's scenario months lean on this shape, and its notes
+  must say the ramp is stylized.
+* **The response's calendar** is (a)'s: IEA coordination Mar 1, the 180
+  Mbbl program announced Mar 31/Apr 7, heavy drawdown May–Sep at ~1 M
+  b/d, final notice Oct 18, delivery through December, draw stops flat
+  in Jan 2023. Input: the authorizations and their dates. Scorecard:
+  the monthly curve.
+
+### What this means for M23–M27, in one paragraph
+
+The stores M24 curates now have sourced shapes: a US `spr` store (56.4
+Mt opening, 97.4 Mt capacity) beside a US `commercial` store (56.1 Mt);
+strategic stores for china (191 Mt on EIA's estimate, label carried),
+japan (35.9), OECD-Europe nodes (24.4 to split), south_korea (10.8), and
+Gulf on-land stocks; grain carryover concentrated exactly where the
+circular puts it (china ~300 Mt, US 74, EU 35); LNG stores near-nil with
+a `recollection` boil-off doing the banning and the European
+counterexample on the record. Carry costs enter as sourced bands
+($1.8–3.7/t-month crude, ~$1.6 grain), thin enough that bridging is
+affordable and the draw decision is genuinely the LP's. Both backtests
+have their input/scorecard split written down: M25 gets the 180 Mbbl
+authorization against the retrieved monthly curve and the
+commercial-stocks-flat fact; M26 gets the 172/400 Mbbl authorization
+and a March–June acute window against quarterly transit, draw rates,
+and the $118→$72 round trip. The clean surprise of the pass: **both
+scored events come with their own sourced authorization**, so
+`authorize_drawdown` is exercised twice with zero invented volumes —
+and the 2022 ledger (219.8 authorized+mandated vs 221.7 drawn) already
+ties out before the engine exists.

@@ -25,9 +25,10 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
-- **PHASE 5 IS SCOPED (2026-08-25): dynamics over time — the world gets
-  a clock. THE BUILD HAS NOT STARTED — awaiting the human's go on the
-  spec.** The human confirmed Phase 4 by launching Phase 5 scoping and
+- **PHASE 5 IS UNDERWAY (2026-08-25, confirmed by the human): dynamics
+  over time — the world gets a clock. M22 (sourcing pass 5) is
+  committed; next is M23, the engine milestone (probe first).** The
+  human confirmed Phase 4 by launching Phase 5 scoping and
   chose **dynamics over time** over three alternatives (the visual
   redesign, data hardening round 3, a crisis/classroom layer). Four
   scoping decisions, all confirmed: ONE LP with known duration (perfect
@@ -365,6 +366,87 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M22: Sourcing pass 5 — what the world holds in its tanks
+
+- Shipped: the M22 findings memo in `DATA_NOTES.md`, accounting for all
+  seven hunt targets (a)–(g) by name, with **15 new sources actually
+  retrieved and read** plus three re-reads (`eia_steo_3a`,
+  `eia_steo_chokepoints`, and `usda_grain` — the Aug 2026 circular
+  pulled fresh and its ending-stocks tables extracted with pypdf, the
+  M1 pattern, **with the column-order trap caught running BOTH
+  directions in one document** and every figure anchor-checked before
+  being read off). **(a) FOUND end to end**: the SPR's monthly 2022
+  drawdown curve retrieved whole (593.7 → 372.0 Mbbl; net −221.7 Mbbl
+  ≈ 30.2 Mt), capacity 714 Mbbl ≈ 97.4 Mt, the Dec 2025 opening stock
+  413.5 Mbbl ≈ 56.4 Mt, and the authorization ledger — 180
+  (IEA-coordinated program) + 38 (FY22 mandated) + 1.8 (exchange) =
+  219.8 vs 221.7 drawn, **tying out within 0.9% before the engine
+  exists**. **(b) FOUND**: world strategic inventories as of Dec 2025 —
+  the baseline year — in one EIA document (China ~1.4 Gbbl as EIA's
+  labelled estimate, Japan 263 Mbbl, OECD Europe 179, Korea 79, Gulf
+  on-land stocks); the US commercial crude monthly series (Dec 2025
+  411 Mbbl); and the scorecard fact that **2022's commercial stocks
+  ended the year FLAT (+8.9 Mbbl) — the SPR did the work**. The
+  measure trap named a sixth time: STEO's OECD inventory rows are
+  crude AND OTHER LIQUIDS, trajectory-shape only. **(c) FOUND**:
+  2025/26 world carryover — wheat 280.2 Mt, coarse grains 330.5 Mt,
+  **~half of it Chinese** (122.2 + 178.1). **(d) LABELLED**: the
+  boil-off rate refused retrieval three ways → `recollection`
+  0.03–0.05%/day, the label is the finding (the coal-parity pattern);
+  the European underground-storage counterexample (≈74 Mt
+  LNG-equivalent, 95% full entering winter 2022, filled partly by
+  record LNG imports) sourced and recorded WITHOUT relitigating the
+  locked near-nil decision — adding that store is kickoff-amendment
+  territory, says the memo. **(e) FOUND as bands**: crude
+  ~$0.25–0.50/bbl-month (the 2020 Cushing squeeze, trade-press tier
+  labelled), grain 4¢/bu-month ≈ $1.6/t-month (Univ. of Illinois) —
+  carry is thin against commodity values, so bridging is affordable
+  and the draw decision genuinely the LP's. **(f) FOUND, with a
+  sourced stock response**: the 2026 clock — AIS marker end-Feb, **US
+  172 Mbbl / IEA 400 Mbbl authorized Mar 11, 2026 (~120 days)**, Brent
+  $118 Apr 29 → MOU Jun 17 → $72 Jun 26, global draws 4.2 → 3.8 M b/d
+  easing, recovery "early 2027" — the acute window reads March–June,
+  and 2Q26's draws alone are ~52 Mt from storage: reality bridged this
+  event at exactly the scale the model's new stores carry. **(g)
+  FOUND**: the 2022 ramp (sixth package adopted Jun 3, seaborne ban
+  effective Dec 5, pipeline exempt) and the response calendar (Mar 1 /
+  Mar 31–Apr 7 / Oct 18 / December). The pass's clean surprise: **both
+  scored events carry their own sourced authorization volume, so
+  `authorize_drawdown` is exercised twice with zero invented
+  numbers.** No data changed.
+  **Checkpoint met:** the memo accounts for (a)–(g) by name; every new
+  sources-table entry names a document actually retrieved and read
+  this session (search snippets recorded as leads, never citations —
+  the failed fetches are in the memo's not-obtained ledger); suite
+  untouched at **235 passed, 2 skipped**; `verify.py` PASS (no
+  `--restart` — M22 changed no served source).
+
+- Deferred:
+  * **The boil-off rate and global LNG tank capacity** — MDPI 403,
+    DOAJ 403, CME timeout ×2, GIIGNL mirror 404, Iowa State AgDM
+    A2-33/C2-24 403; all recorded so the hunts are not repeated. M24
+    labels both `recollection`.
+  * (M23: the mechanism in the engine, probed before designed.)
+
+- Open bugs: none.
+
+- Decisions:
+  * **The input/scorecard split got its working form**: authorizations,
+    durations and capacities are inputs — reality published them in
+    advance of the behaviour; drawdown curves and transit volumes are
+    scorecard and may anchor nothing. Every number in the memo is
+    labelled which side it sits on.
+  * **China's strategic figure enters as EIA's third-party estimate
+    and keeps that label** — China does not report; 191 Mt with the
+    provenance on its face beats omitting the largest store on earth.
+  * **Coarse-grain country stocks stand in for corn**, overstatement
+    (barley/sorghum/oats) stated — the circular publishes no corn-only
+    country stocks table.
+  * **The 2022 commercial-flat fact is a scorecard row M25 must not
+    forget**: a model that bridges 2022 by draining commercial tanks
+    instead of the authorized SPR has reproduced the volume and missed
+    the mechanism.
 
 ## 2026-08-25 — M21: The console — shortage with a face (PHASE 4 COMPLETE)
 
