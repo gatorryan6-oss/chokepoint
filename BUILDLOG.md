@@ -25,16 +25,30 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
-- **PHASE 2 IS UNDER WAY. M6-M9.5 are committed; next milestone: M10**, the
-  payoff milestone that re-runs the 2026 Hormuz backtest. The human
+- **PHASE 2 IS COMPLETE (M6–M10 committed). STOPPED, awaiting the human's
+  confirmation before Phase 3 — the spec's own instruction.** The human
   chose **data hardening** over the three alternatives (dynamics over time,
   the visual redesign, a crisis/classroom layer). The spec is
   `chokepoint_phase2_kickoff.md` — M6 through M10, committed after an
-  adversarial review pass; read it before touching data. In one line: replace
-  the dataset's weakest numbers with sourced or measured ones, then re-run
-  the 2026 Hormuz backtest that scores them. No new features and no model
-  changes — DATA_NOTES fix #6 (how a contested chokepoint rations capacity)
-  is a *model* question and is deferred to Phase 3 by decision.
+  adversarial review pass. In one line: replace the dataset's weakest
+  numbers with sourced or measured ones, then re-run the 2026 Hormuz
+  backtest that scores them. No new features and no model changes —
+  DATA_NOTES fix #6 (how a contested chokepoint rations capacity) is a
+  *model* question and is deferred to Phase 3 by decision, **and M10
+  produced the strongest evidence yet that the deferral was right** (the
+  LNG miss is byte-identical under either throttle factor).
+- **The 2026 backtest is re-run on hardened data, and hardening moved the
+  model toward reality (M10).** The throttle factor was re-derived honestly
+  — 0.227 was the transit ratio 4.9/21.6 applied to a ceiling that is NOT
+  21.6 M b/d, letting 351 Mt/yr through when reality observed 244; it is
+  now `0.1578 = 244.0 / 1546.1`. Result: the ordering of who gets hurt is
+  right for the first time (Saudi −16.7% via the sourced East-West bypass,
+  Iraq −78.7%, Kuwait −87.8%, vs observed −26.6/−55.3/−61.8 — M3 had
+  Kuwait at 0.0% and Iran worst), crude through Hormuz lands at −78.6% vs
+  observed −77.3%, and the LNG structural miss is unchanged (−31.6% vs
+  observed −93.2%) — fix #6's problem, now the dominant backtest error.
+  The full before/after table is the M10 section of `DATA_NOTES.md`, and
+  `test_the_2026_backtest_direction_holds` now fires if the mechanism dies.
 - **The world LNG balance is reconciled against a sourced global total
   (M9.5), and that check is new.** Every tonne of LNG imported was exported,
   so both sides of the model must tie out to `eia_lng_2025`'s 56.3 Bcf/d once
@@ -152,8 +166,8 @@ Entry format:
   that no hunt has reached, and which are now the most load-bearing recalled
   numbers in the dataset.
   *(The count was corrected at M6 — this line still read 400/72/193/135, the
-  M1 figures, after M2 added 13 lanes. `DATA_NOTES.md` carries the same stale
-  counts and is fixed at M10 per the Phase 2 spec.)*
+  M1 figures, after M2 added 13 lanes. `DATA_NOTES.md`'s stale counts and
+  its three born-at-M1 caveats were brought up to date at M10.)*
 - **Solves are two HiGHS calls, not one** (M3.5). The second picks a
   canonical plan among the equally cheap ones so a diff shows cargo that
   moved rather than cargo the solver was indifferent about. ~45 ms for the
@@ -222,6 +236,88 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M10: Re-baseline and re-run the backtest (Phase 2 complete)
+
+- Shipped: the payoff. **The Hormuz 2026 throttle factor is re-derived
+  honestly** — `0.1578 = 244.0 Mt/yr ÷ 1,546.1` (observed 2Q26 oil transit
+  at the sourced 7.33 bbl/tonne, over the actual three-commodity ceiling) —
+  replacing 0.227, which was the transit *ratio* 4.9/21.6 applied to a
+  ceiling that is not 21.6 M b/d and so let 351 Mt/yr through when reality
+  observed 244. **The backtest re-ran on hardened data and moved toward
+  2026 reality**: who-gets-hurt ordering right for the first time (Saudi
+  −16.7% held up by the sourced East-West bypass pipeline, Iraq −78.7%,
+  Kuwait −87.8%, against observed −26.6/−55.3/−61.8; M3 had Kuwait 0.0%
+  and Iran worst), crude through Hormuz −78.6% vs observed −77.3%, LNG
+  miss unchanged by design of the world (−31.6% vs −93.2%, fix #6). Full
+  table + attribution columns in `DATA_NOTES.md`'s M10 section. **The
+  backtest is now a test**: `test_the_2026_backtest_direction_holds` —
+  Hormuz binds, Saudi and Iraqi crude sold fall (rough bands), LNG through
+  Hormuz falls, ≥100 Mt/yr of Gulf production stranded. `verify_prices()`
+  on the baseline and all seven scenarios: **584 prices measured, zero
+  kinks, zero disagreements**. All seven scenarios re-ran non-degenerate
+  (canonical ties, monotone restrictions). Stale bookkeeping fixed:
+  `DATA_NOTES.md`'s census (400 → the measured 499: 82/219/156/42), its
+  three M1 caveats, its units table (constants sourced at M9, LNG factor
+  ×7.49), and `BUILDLOG.md` Current state.
+  **Checkpoint met:** backtest before/after table in `DATA_NOTES.md` and
+  readable; the suite now fails if the mechanism breaks; `verify_prices`
+  clean; `verify.py` PASS (no `--restart` needed — M10 changed no served
+  source, scenario files being read per request by M5's design); the live
+  app driven end to end (`/api/scenarios` serves factor 0.1578 and `POST
+  /api/shock` on it reproduces the backtest — bill +2,115%, Hormuz 244.0
+  Mt/yr at 100% with basis `observed_peak` on the panel, 35 ms); 168
+  passed, 1 skipped; Current state tells the truth again. **PHASE 2
+  COMPLETE — stopped for the human's confirmation before Phase 3, per the
+  spec.**
+
+- Deferred:
+  * **Fix #6 (contested-chokepoint rationing) to Phase 3**, per the spec —
+    and M10 measured the strongest evidence yet that it is a model question:
+    LNG through Hormuz is byte-identical under either throttle factor, so
+    no data edit can move it. With the crude rows closing, it is now the
+    dominant remaining error in the backtest.
+  * **6 pipeline capacities remain `recollection`** (unchanged from M9.5) —
+    still the most load-bearing recalled numbers in the dataset, and Saudi's
+    bypass pipeline being *sourced* is exactly what made the backtest's
+    ordering come out right, which shows what the recalled six could distort.
+
+- Open bugs: none. The kink degeneracy stayed absent through its best
+  chance yet — 584 measured prices across eight worlds on fully hardened
+  supply and cost numbers.
+
+- Decisions:
+  * **The old factor was wrong twice over, and saying so matters more than
+    the fix.** 0.227 was honest arithmetic on dishonest units: a ratio of
+    observed transits applied to a ceiling that also carries a 1.25 non-oil
+    factor and 1.15 headroom. Part of M3's "magnitudes too small" verdict
+    was this — the throttle was 44% looser than reality.
+  * **The target is oil-only (the spec's formula), and the alternative is
+    recorded, run, and immaterial.** Adding observed 2Q26 LNG transit (0.8
+    Bcf/d = 6.0 Mt/yr) gives factor 0.1617; every table row is identical to
+    one decimal except total cost. Written into the scenario file's notes
+    so nobody re-litigates it.
+  * **Per-producer splits inside a binding strait are soft, and the M10
+    section says why.** Every averted shortage tonne saves the same
+    ~1,000/t penalty, so which flag rides the surviving capacity is decided
+    by freight differences of a few per mille (plus the canonical
+    tie-break) — Iran keeping its full 96.5 Mt export while Iraq loses all
+    exports is that arithmetic, not a geopolitical claim. The robust
+    outputs are the aggregate stranded volume and the bypass/no-bypass
+    distinction; the test asserts those.
+  * **The tripwire's LNG assertion has NO floor, on purpose.** Asserting
+    the model KEEPS LNG flowing through a contested Hormuz would enshrine
+    the fix #6 miss as correct behavior. If fix #6 lands in Phase 3 and
+    LNG through Hormuz collapses, `test_the_2026_backtest_direction_holds`
+    must keep passing — only the *fall* is asserted.
+  * **Bands are loose by design** — the test catches the mechanism dying
+    (bypass gone, strait not binding, Gulf unstranded), never a data edit
+    moving Saudi from −17% to −12%. That is a diff to read, not a failure.
+  * **No re-freeze of `snapshots/current.json`.** M10 changed a scenario
+    file, a test, and documentation — zero dataset quantities — and the
+    snapshot diff against the M9.5 sign-off confirms zero differences. A
+    re-freeze would have rewritten the fixture's metadata to say M10
+    changed something when nothing did.
 
 ## 2026-08-25 — M9.5: The LNG balance, reconciled
 

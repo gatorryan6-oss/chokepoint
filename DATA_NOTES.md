@@ -22,32 +22,39 @@ from. That file is the primary document; this one explains it.
 
 ## Read this before you trust a result
 
-Three caveats matter more than everything else here.
+Three caveats led this file from M1. Phase 2 (M6–M10) retired two of them
+and half of the third; this is their current state, refreshed at M10.
 
-**1. Chokepoint capacities are derived, not engineering figures.** This is
-the single weakest number in the dataset, and it is load-bearing — the whole
-project is about what happens when a chokepoint saturates. EIA publishes
-*observed transit volumes*, not capacity. A canal's real ceiling is set by
-lock cycles, draft, beam and traffic management, and none of the sources
-retrieved state one. So each capacity is: the highest observed quarterly oil
-transit in 2025, converted to Mt/yr, multiplied by a factor for the non-oil
-cargo sharing the same water, times 1.15 headroom. **Replace these with real
-engineering capacities before believing any specific saturation claim.** The
-model's *structure* is sound; these particular ceilings are assumptions.
+**1. Half the chokepoint ceilings are still derived, and they are the
+loaded half (M8).** Still the number to distrust first. A ceiling is now
+`capacity_real × modelled_share` with a `capacity_basis` naming what kind of
+ceiling it is: **Panama** has the canal authority's own maximum-sustainable
+capacity (`authority`), **Malacca** a study figure (`study`), **Suez** the
+SCA's record-year cargo tonnage (`observed_peak` — observed traffic, not an
+engineering limit). But **Hormuz, Bab el-Mandeb and the Bosphorus have no
+published capacity at all**: theirs is still the M1 derivation — highest
+observed quarterly oil transit, converted to Mt/yr, × a non-oil cargo
+factor × 1.15 headroom — relabelled `observed_peak`, and the panel says so
+on screen. Replace those three with real navigational-capacity studies
+before believing a specific saturation claim about them. The model's
+*structure* is sound; those three ceilings are assumptions.
 
-**2. Route distances are unverified recollection.** All 96 lane distances
-were estimated from a world map, not measured with a routing service. They
-are good enough to get the *ordering* of routes right — Gulf-to-Asia via
-Malacca really is shorter than via the Cape — which is what drives routing.
-They are not good enough to quote.
+**2. ~~Route distances are unverified recollection.~~ Measured at M7.** 96
+of the 101 sea lanes are computed port-to-port by searoute 1.6.0 and tagged
+`computed:searoute@1.6.0`, spot-checked on 22 pairs against a transcription
+of NGA Pub. 151 (median 4.4% out, max 8.9%, systematic +4.4% bias — see the
+M7 section). The five "sea" lanes that are not actually sea routes (three
+Caspian, two overland) and the 8 pipeline distances keep their estimates
+and honestly stay `recollection`.
 
-**3. Two different measures of "oil" appear in the sources.** EIA STEO Table
-3d reports **crude oil only** (78.89 million b/d worldwide, 2025). The EIA
-FAQ reports **total petroleum and other liquids** (US 21.91 in 2023). These
-are different quantities. Where a country appears only in the FAQ (Canada,
-Brazil, UAE), its figure is tagged `eia_faq_709:total_liquids` and the
-loader raises a warning naming those nodes. Do not compare them with
-crude-only nodes as though they were the same measure.
+**3. ~~Two different measures of "oil" appear in the sources.~~ Retired at
+M9.** The UAE, Canada and Brazil now carry crude-only production from EIA
+IES, the `:total_liquids` tier is empty, and the loader runs warning-free.
+The trap itself is worth remembering for any future sourcing pass, because
+this project has now hit four versions of it: crude vs total liquids (M1),
+net tonnage vs cargo tonnage (M6/M8), LNG vs dry-gas conversion (M9), and
+dry-gas trade standing in for LNG trade (M9/M9.5). They all look like "the
+same statistic" until a balance breaks.
 
 ---
 
@@ -58,21 +65,31 @@ agreement's rule about never fabricating provenance, made mechanical:
 
 | Tier | Meaning |
 |---|---|
-| a source id (e.g. `eia_steo_3d`) | Taken from a document **actually retrieved on 2026-08-24**, listed below. |
+| a source id (e.g. `eia_steo_3d`) | Taken from a document **actually retrieved and read** during a build session; every id and its retrieval date is in the tables below. |
 | `derived` | Arithmetic on sourced figures — unit conversions, residuals, regional splits. Traceable, but no source states this number. |
-| `recollection` | From model training. **NOT verified this session.** Treat as a placeholder with roughly the right magnitude. |
+| `computed:<tool>@<version>` | Measured by a build-time tool, which the tag names with its version — today that is `computed:searoute@1.6.0` (M7). |
+| `recollection` | From model training. **NOT verified.** Treat as a placeholder with roughly the right magnitude. |
 
-As built, the 400 quantities in the dataset break down as:
+As of M10, the 499 quantities in the dataset break down as:
 
-- **72 sourced** — the spine: oil production by country, chokepoint transit
-  volumes, LNG exporter volumes, and the entire grain table.
-- **193 derived** — mostly per-lane costs (computed from distance) and the
-  crude demand reconciliation.
-- **135 unverified recollection** — mostly the 96 lane distances, plus
-  smaller producer/consumer figures for countries the sources aggregate away.
+- **82 sourced** — the spine: oil production by country, chokepoint transit
+  volumes, LNG trade, the entire grain table, both unit conversion
+  constants, and the Panama / Suez / Malacca ceiling inputs.
+- **219 derived** — per-lane costs (computed from distance), regional
+  splits, the crude demand reconciliation, and each chokepoint's
+  `capacity = capacity_real × modelled_share` product.
+- **156 computed:searoute@1.6.0** — the measured sea-lane distances and the
+  representative-port coordinates behind them (M7).
+- **42 unverified recollection** — 23 node figures the sources aggregate
+  away, the 8 pipeline and 5 overland distances kept deliberately (see M7),
+  and **6 pipeline capacities** — Russia–China, Russia–Europe,
+  Russia–Ukraine, Canada–US and two Caspian lines — now the most
+  load-bearing recalled numbers left in the dataset.
 
 Run `python -m engine sources` to print this census from the data itself
-rather than trusting this document to stay current.
+rather than trusting this document to stay current. (This paragraph said
+"400 quantities" from M1 until M10 while the dataset had grown to 499 —
+which is exactly why the command exists.)
 
 ---
 
@@ -129,6 +146,11 @@ is a genuine backtest against observed data, not a toy.
 ---
 
 ## The 2026 backtest, run (M3)
+
+*Superseded at M10: the throttle factor below was re-derived against the
+real ceiling and the backtest re-run on the hardened dataset — see the M10
+section at the end of this file. This section records the M3 run as it
+stood, because the M10 comparison is scored against it.*
 
 The promise above was kept. `scenarios/hormuz_2026.json` throttles Hormuz to
 **22.7%** of its baseline ceiling — the factor is 4.9 / 21.6, both figures
@@ -191,13 +213,14 @@ denominator for a ship.
 
 | from | to | factor | provenance |
 |---|---|---|---|
-| million barrels/day (crude) | Mt/yr | × 49.80 | `recollection` — 365 days ÷ 7.33 barrels per tonne |
-| Bcf/day (LNG) | Mt/yr | × 7.60 | `recollection` — 365 days ÷ 48.0 Bcf per Mt LNG |
+| million barrels/day (crude) | Mt/yr | × 49.80 | `derived` — 365 days ÷ 7.33 barrels per tonne, `jodi_conversion` (sourced at M9; M1's recalled value was right) |
+| Bcf/day (LNG) | Mt/yr | × 7.49 | `derived` — 365 days ÷ 48.7 Bcf per Mt LNG, `doe_rglng_uprate` (sourced at M9, moved from the recalled 48.0) |
 | thousand tonnes (grain) | Mt/yr | ÷ 1,000 | exact |
 
-The two conversion constants are standard industry figures but were **not
-retrieved this session**, so they are tagged `recollection`. They are worth
-five minutes of verification before publication.
+Both constants were verified at M9 — see that section, including why the
+LNG factor is 48.7 and **not** the same document's 51.75, which converts
+*dry natural gas* rather than LNG. Picking the wrong one moves every LNG
+figure by 6%.
 
 ---
 
@@ -334,7 +357,11 @@ model rather than the data — see `BUILDLOG.md` for their status:
    allocates it to the highest-value cargo. The 2026 data says reality
    allocated it by war-risk insurance and willingness to sail, which cut
    LNG first. Per-commodity chokepoint claims are not trustworthy until
-   this is represented.
+   this is represented. *M10 re-ran the backtest on the hardened dataset
+   and this miss is byte-identical under either throttle factor (model LNG
+   −31.6% vs observed −93.2%) — proof it is a model question, not a data
+   one, and with the crude rows now closing it is the dominant remaining
+   error in the backtest. Deferred to Phase 3 by decision.*
 7. ~~**Distances that do not satisfy the triangle inequality** create exact
    cost ties, and the solver breaks a tie arbitrarily, so a diff shows lanes
    "rerouting" that were never affected by the shock.~~ **Handled at M3.5**
@@ -1443,3 +1470,143 @@ M7), and **6 pipeline capacities** — Russia–China, Russia–Europe,
 Russia–Ukraine, Canada–US and two Caspian lines — which decide how much crude
 escapes a closed strait and are the most load-bearing recalled numbers left
 in the dataset.
+
+---
+
+## M10 — the 2026 backtest, re-run on hardened data (2026-08-25)
+
+The payoff milestone. Phase 2 existed to answer one question: **does
+replacing the dataset's weakest numbers with sourced or measured ones move
+the model toward what 2026 actually did?** This section is that answer.
+
+### First, the throttle factor had to be re-derived, because the old one was quietly wrong
+
+M3's scenario throttled Hormuz to `factor 0.227 = 4.9 / 21.6` — the
+observed collapse in oil transit (`eia_steo_chokepoints`: 21.6 million b/d
+in 4Q25 → 4.9 in 2Q26), applied as a ratio to the model's ceiling. But the
+ceiling is **not** 21.6 million b/d. It is peak oil transit × 1.25 non-oil
+cargo × 1.15 headroom = 1,546.1 Mt/yr, so 22.7% of it is **351 Mt/yr — 44%
+more than reality observed**. The scenario claimed "Hormuz passes what it
+observably passed in 2Q26" and then let half again as much through. Part of
+M3's "magnitudes too small" verdict was this arithmetic, not the model.
+
+The honest derivation, now in the scenario file:
+
+```
+target = 4.9 million b/d × 365 ÷ 7.33 bbl/tonne   = 244.0 Mt/yr   (jodi_conversion, sourced)
+factor = 244.0 ÷ 1,546.1                           = 0.1578
+```
+
+**Sensitivity, so nobody re-litigates it:** the observed 2Q26 LNG transit
+(0.8 Bcf/d = 6.0 Mt/yr at the sourced 48.7 Bcf/Mt) arguably belongs in the
+target too, giving `factor 0.1617`. Both were run: every table row below is
+identical to one decimal except total cost (+2,068% instead of +2,115%),
+because the extra 6 Mt of strait capacity goes to crude and shaves the
+shortage. The spec's oil-only formula is what shipped; the alternative
+changes no conclusion.
+
+### The re-run, scored against 2026
+
+Model figures are per-producer **crude sold** (`production_used`, the
+number `Diff.production_changes` reports) and LNG volume through Hormuz.
+"M3 model" is the old dataset under the old factor, from the M3 section
+above. "Hardened, 0.227" isolates what the data alone changed; "hardened,
+0.1578" is the shipped backtest — data and factor both honest.
+
+| | M3 model | hardened, 0.227 | **hardened, 0.1578** | observed | observed figures |
+|---|---:|---:|---:|---:|---|
+| Saudi crude sold | −12.5% | −0.2% | **−16.7%** | **−26.6%** | 9.17 → 6.73 M b/d, `eia_steo_3d` |
+| Iraqi crude sold | −21.1% | −78.7% | **−78.7%** | **−55.3%** | 3.40 → 1.52 M b/d, `eia_steo_3d` |
+| Kuwaiti crude sold | 0.0% | −87.8% | **−87.8%** | **−61.8%** | 2.07 → 0.79 M b/d, `eia_steo_3d` |
+| Iranian crude sold | −55.1% | 0.0% | **0.0%** | — | not quoted in the retrieved tables |
+| crude through Hormuz | — | −65.8% | **−78.6%** | **−77.3%** | oil transit 21.6 → 4.9 M b/d |
+| LNG through Hormuz | −21.9% | −31.6% | **−31.6%** | **−93.2%** | 11.7 → 0.8 Bcf/d, `eia_steo_chokepoints` |
+
+Headline numbers of the shipped run: total system cost 12,802 → 283,575
+(+2,115%), 273.3 Mt/yr of demand unmet (China crude 222.6, South Africa
+crude 19.5, South Korea LNG 17.9), **363.7 Mt/yr of production stranded, of
+which 351.0 is Gulf**, Hormuz binding at 100.0% with a congestion rent of
+989.34/t.
+
+### What hardening fixed
+
+* **The ordering of who gets hurt is now RIGHT, and for the right reason.**
+  Reality's ranking was Saudi least hurt (−26.6%), Iraq and Kuwait worst
+  (−55.3%, −61.8%). M3's model had Kuwait untouched at 0.0% and Iran hit
+  hardest — the wrong shape entirely. The hardened model produces Saudi
+  −16.7% / Iraq −78.7% / Kuwait −87.8%, and the mechanism is visible in the
+  reroute list: `saudi_arabia → oman` opens at 249.0 Mt/yr — the sourced
+  East-West bypass pipeline (`eia_hormuz`, 5.0 million b/d) — and Oman
+  re-exports outside the strait, exactly what the pipeline exists for and
+  exactly what reality used it for. Iraq and Kuwait have no bypass, so the
+  throttle amputates them. That distinction was in the dataset since M1;
+  the honest factor is deep enough to expose it.
+* **Saudi crude closed a third of its gap** (−12.5% → −16.7% against
+  −26.6%), all of it attributable to the factor column: with the old loose
+  0.227 on hardened data Saudi barely moves (−0.2%), because the bypass
+  covers a 351 Mt strait almost entirely.
+* **Aggregate transit is nearly exact** — crude through Hormuz −78.6%
+  against the observed −77.3%. Partly by construction (the ceiling IS the
+  observed transit — the M3 method caveat, unchanged and restated below),
+  but M3's version of the same construction landed at −65.8%: honest
+  arithmetic is what closed it.
+
+### What hardening did not fix, and what that means
+
+* **Iraq and Kuwait now OVERSHOOT** (−78.7 / −87.8 vs −55.3 / −61.8). The
+  scenario imposes a transit constraint and nothing else, while the real
+  2026 was a shooting conflict with 10.57 million b/d of OPEC unplanned
+  outages — supply destruction hit Saudi too (which is why observed Saudi
+  is twice the model's cut), and quota politics spread the remaining sales
+  across members. An LP has no politics: it amputates the producers whose
+  barrels save the least freight and keeps the rest whole. Directionally
+  right, distributionally too clean.
+* **Per-producer splits inside a binding strait are soft, and now we know
+  why.** Every averted shortage tonne saves the same ~1,000/t penalty, so
+  which flag rides the surviving 244 Mt is decided by freight differences
+  of a few per mille of the penalty (plus the canonical tie-break). Iran
+  keeping its full 96.5 Mt export to Southeast Asia while Iraq loses
+  everything is that arithmetic, not a geopolitical claim. Read the
+  aggregate (351 Mt Gulf production stranded) and the bypass/no-bypass
+  distinction as robust; read individual Gulf market shares as indicative.
+* **The LNG structural miss is unchanged, which is what the deferral
+  predicted.** The model still hands surviving capacity to LNG (−31.6%)
+  while reality cut LNG first and hardest (−93.2%): the LP rations a
+  contested strait by cargo value, reality rationed it by war-risk
+  insurance and willingness to sail. No data edit moved it — LNG through
+  Hormuz is byte-identical under both factors — because it is not a data
+  problem. **That is evidence the fix #6 deferral was right**, and with the
+  crude rows now closing, this structural miss is the dominant remaining
+  error in the backtest.
+
+### The backtest is now a tripwire, not prose
+
+`test_the_2026_backtest_direction_holds` in `tests/test_invariants.py`
+loads the real scenario file, re-solves, and asserts the DIRECTIONS with
+rough bands: Hormuz binds, Saudi crude sold falls (band −5% to −60%), Iraqi
+crude sold falls at least 30%, LNG through Hormuz falls at least 10%, and
+at least 100 Mt/yr of Gulf production is stranded. The observed 2026
+figures sit in the test as documentation. Bands are deliberately loose —
+the test exists to catch the mechanism dying, never to freeze today's
+arithmetic — and the LNG assertion has **no floor on purpose**: asserting
+the model KEEPS LNG flowing would enshrine the miss, and if fix #6 ever
+lands and LNG collapses, the test must keep passing.
+
+### Phase-2 exit checks
+
+* **`shock.verify_prices()` on the hardened baseline and all seven shipped
+  scenarios: CLEAN.** 73 determinate prices measured per world, 584 total,
+  zero kinks, zero disagreements. Phase 2 changed supply and cost numbers,
+  so this was the kink degeneracy's first real chance on hardened data; it
+  still has never appeared outside a hand-built toy world.
+* **All seven scenarios re-ran without degenerating**: canonical tie-break
+  holds everywhere, every pure restriction raises cost (monotonicity),
+  shortages appear only where a shock puts them — china_demand_surge
+  +15.0%, hormuz_2026 +2,115%, hormuz_closed +4,004%, iran_blockaded
+  +82.2%, russia_sanctioned +1.1%, suez_closed +4.5%,
+  ukraine_harvest_halved +1.4%.
+* **The method caveat from M3 stands.** The throttle target is an observed
+  *outcome*, not a measured capacity, so total Hormuz throughput lands on
+  it by construction. What the backtest genuinely tests is the
+  distribution — who gets cut, who reroutes, who pays — and that is where
+  hardening moved the model toward reality.

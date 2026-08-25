@@ -581,3 +581,97 @@ def test_no_shortage_in_the_baseline():
           "see the M9.5 section of DATA_NOTES.md — rather than inflating a "
           "figure until the shortage goes away."
     )
+
+
+# --------------------------------- (q) the 2026 backtest direction (M10)
+def test_the_2026_backtest_direction_holds():
+    """THE BACKTEST, AS A TRIPWIRE rather than prose.
+
+    Until M10 the 2026 Hormuz backtest lived only in DATA_NOTES.md — it
+    scored the dataset but guarded nothing. This encodes its DIRECTIONS:
+    throttle Hormuz to what it observably passed in 2Q26 and the model must
+    strand Gulf production, sell Saudi and Iraqi crude down, and cut LNG
+    through the strait. Any data or model change that breaks that mechanism
+    fires here immediately.
+
+    Bands are deliberately rough. The point is to catch the mechanism dying,
+    never to freeze today's arithmetic — a data edit that moves Saudi's cut
+    from -17% to -12% is a diff to read, not a failure. Observed 2026, from
+    eia_steo_3d / eia_steo_chokepoints (all quoted in the scenario file):
+    Saudi crude 9.17 -> 6.73 million b/d (-26.6%), Iraq 3.40 -> 1.52
+    (-55.3%), Kuwait 2.07 -> 0.79 (-61.8%), LNG through Hormuz 11.7 -> 0.8
+    Bcf/d (-93.2%). Model at M10: Saudi -16.7%, Iraq -78.7%, LNG through
+    Hormuz -31.6%, 351 Mt/yr of Gulf production stranded.
+
+    The LNG band is wide open downward ON PURPOSE: the model cuts LNG far
+    less than reality did (the fix #6 structural miss — the LP rations a
+    contested strait by cargo value, reality rationed it by war-risk
+    insurance). Asserting the model KEEPS LNG flowing would enshrine the
+    miss; if fix #6 ever lands and LNG through Hormuz collapses, this test
+    must keep passing.
+    """
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    scn_file = ROOT / "scenarios" / "hormuz_2026.json"
+    if not scn_file.exists():
+        pytest.skip("scenarios/hormuz_2026.json doesn't exist yet "
+                    "(arrives at M3) — this invariant arms itself when it does")
+    scenario = shock.load_scenario(scn_file)
+    before = solver.solve(world)
+    after = solver.solve(shock.apply(world, scenario))
+    d = shock.diff(before, after)
+
+    # The mechanism's precondition: the throttled strait actually binds.
+    hz = d.chokepoint_change("hormuz")
+    assert hz["utilization_after"] >= 0.99, (
+        f"Hormuz is at {hz['utilization_after']:.1%} under the 2026 backtest "
+        "scenario — the throttle no longer binds, so the backtest is not "
+        "testing anything. Was the scenario factor or the ceiling changed?")
+    assert hz["rent_after"] > TOL, (
+        "Hormuz carries no congestion rent under the 2026 throttle — the "
+        "constraint the whole backtest turns on is not constraining.")
+
+    prod = {(p["node"], p["commodity"]): p for p in d.production_changes}
+
+    # Saudi crude sold DOWN — observed -26.6%. Held up (rightly) by the
+    # sourced East-West bypass pipeline, so the band sits below Iraq's.
+    saudi = prod.get(("saudi_arabia", "crude_oil"))
+    assert saudi is not None and saudi["delta"] < 0, (
+        "Saudi crude sold did not fall under the 2026 Hormuz throttle. "
+        "Observed 2026: 9.17 -> 6.73 million b/d.")
+    assert -0.60 <= saudi["pct"] <= -0.05, (
+        f"Saudi crude sold moved {saudi['pct']:+.1%} — outside the rough "
+        "band [-60%, -5%] around the mechanism (bypass pipeline holds most "
+        "exports, the rest is cut). Read the diff before touching this band.")
+
+    # Iraqi crude sold DOWN, hard — observed -55.3%, and Iraq has no bypass.
+    iraq = prod.get(("iraq", "crude_oil"))
+    assert iraq is not None and iraq["delta"] < 0, (
+        "Iraqi crude sold did not fall under the 2026 Hormuz throttle. "
+        "Observed 2026: 3.40 -> 1.52 million b/d.")
+    assert iraq["pct"] <= -0.30, (
+        f"Iraqi crude sold moved only {iraq['pct']:+.1%}. Iraq has no "
+        "Hormuz bypass, so a throttle this deep must cut it hard "
+        "(observed 2026: -55.3%; model at M10: -78.7%).")
+
+    # LNG through Hormuz DOWN — observed -93.2%. See the docstring for why
+    # there is deliberately no floor under this one.
+    def lng_thru_hormuz(sol):
+        return sum(f["volume"] for f in sol.flows
+                   if f["commodity"] == "lng" and "hormuz" in f["chokepoints"])
+    lng_b, lng_a = lng_thru_hormuz(before), lng_thru_hormuz(after)
+    assert lng_b > TOL, "no LNG transits Hormuz in the BASELINE — Qatar fell out of the model?"
+    assert lng_a < lng_b * 0.90, (
+        f"LNG through Hormuz moved {lng_b:.1f} -> {lng_a:.1f} Mt/yr — not "
+        "even a 10% cut under a throttle to 2Q26 transit. Observed 2026: "
+        "11.7 -> 0.8 Bcf/d.")
+
+    # Gulf production stranded — wells fine, buyers fine, barrels stuck.
+    GULF = {"saudi_arabia", "iraq", "kuwait", "iran", "uae", "qatar"}
+    stranded = sum(-p["delta"] for p in d.production_changes
+                   if p["delta"] < 0 and p["node"] in GULF)
+    assert stranded >= 100.0, (
+        f"only {stranded:.1f} Mt/yr of Gulf production is stranded by the "
+        "2026 throttle (model at M10: 351). The backtest's central "
+        "prediction — Gulf producers cannot sell — is gone.")
