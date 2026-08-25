@@ -281,6 +281,27 @@ function selectChokepoint(id) {
     <span class="v${d.congestion_rent > 0 ? " bad" : ""}">${fmt(d.congestion_rent, 2)} / t</span></div>`;
   html += `<p class="explainer">${esc(vm.explainers.rent)}</p>`;
 
+  /* M15: a contested strait, and what a tonne actually pays to cross it.
+     The two columns are different KINDS of number — the rent is the
+     solver's dual (scarcity, discovered) and the premium is curated data
+     (fear, supplied) — so they are shown side by side and added, never
+     merged into one figure. Every value here is computed in mapview.py. */
+  if (d.contested) {
+    html += `<div class="verdict warn">CONTESTED at severity
+      ${fmt(d.contested_severity, 2)} — the water is open and it costs</div>`;
+    const rows = d.cost_of_passage.map(r =>
+      `<tr><td>${esc(r.commodity_label)}</td>
+       <td class="num">${fmt(r.rent, 2)}</td>
+       <td class="num">${fmt(r.premium, 2)}</td>
+       <td class="num">${fmt(r.total, 2)}</td></tr>`).join("");
+    html += `<h3>the cost of passage, per tonne</h3>
+      <table><tr><th></th><th class="num">rent<br><span class="via">scarcity
+      · a dual</span></th><th class="num">war risk<br><span class="via">fear
+      · data</span></th><th class="num">total</th></tr>${rows}</table>`;
+    html += `<p class="explainer">${esc(vm.explainers.premium)}</p>`;
+    html += `<p class="explainer">${esc(d.contest_note)}</p>`;
+  }
+
   /* The ceiling, taken apart into the two halves it is made of (M8). Every
      number below exists in mapview.py first — this formats and reveals. */
   const ceilingKey = d.ceiling_is_scenario_modified
@@ -336,6 +357,10 @@ function modLabel(m) {
       return `${nodeNames[m.node] || m.node} ${m.commodity === undefined || m.commodity === "all" ? "" : m.commodity + " "}production${pc}`;
     case "scale_demand":
       return `${nodeNames[m.node] || m.node} ${m.commodity === undefined || m.commodity === "all" ? "" : m.commodity + " "}demand${pc}`;
+    case "contest_chokepoint":
+      /* "contest" never "close": the strait stays open and charges. */
+      return `contest ${cpNames[m.chokepoint] || m.chokepoint} @ ${
+        m.severity === undefined ? 1 : m.severity}`;
     default: return JSON.stringify(m);
   }
 }
@@ -392,6 +417,25 @@ document.getElementById("scale-add").addEventListener("click", () => {
   const commodity = document.getElementById("scale-commodity").value;
   if (commodity !== "all") mod.commodity = commodity;
   state.mods.push(mod);
+  applyMods();
+});
+
+document.getElementById("contest-add").addEventListener("click", () => {
+  const severity = Number(document.getElementById("contest-severity").value);
+  if (!isFinite(severity) || severity < 0) {
+    setStatus("severity must be a number ≥ 0 — a negative premium would pay "
+              + "ships to sail into a war zone", true);
+    return;
+  }
+  /* Severities STACK BY ADDITION in the engine (escalations compound), so
+     the console does not merge or replace an existing contest on the same
+     strait — it appends, and the engine's own arithmetic decides. Same
+     rule as every other chip: this list is the whole state. */
+  state.mods.push({
+    op: "contest_chokepoint",
+    chokepoint: document.getElementById("contest-cp").value,
+    severity: severity,
+  });
   applyMods();
 });
 

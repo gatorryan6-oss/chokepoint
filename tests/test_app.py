@@ -397,3 +397,137 @@ def test_mapview_is_flask_free():
     assert not re.search(r"^\s*(import|from)\s+flask", src, re.M), (
         "mapview.py must not import Flask"
     )
+
+
+# ===================================================================== #
+#  M15 — the console reaches the contest, and the panel decomposes it
+# ===================================================================== #
+
+CONTESTED = {"modifications": [
+    {"op": "scale_capacity", "chokepoint": "hormuz", "factor": 0.1578},
+    {"op": "contest_chokepoint", "chokepoint": "hormuz", "severity": 1.0}]}
+
+
+@pytest.fixture(scope="module")
+def contested_response(client):
+    r = client.post("/api/shock", json=CONTESTED)
+    assert r.status_code == 200, r.get_data(as_text=True)
+    return r.get_json()
+
+
+def test_the_console_pipe_reproduces_the_cli_for_a_contest(contested_response,
+                                                           world, solution):
+    """The console is a CLIENT of the engine, never a second implementation
+    (M5). A contest goes through the same plan -> apply -> solve -> diff, so
+    the browser's bill must equal what engine.shock computes directly — the
+    M14 backtest numbers, to the digit."""
+    scenario = dict(CONTESTED, name="contested backtest")
+    shocked = shock.apply(world, scenario)
+    d = shock.diff(solution, solver.solve(shocked))
+    bill = contested_response["vm"]["report"]["bill"]
+    assert bill["after"] == pytest.approx(d.total_cost_after, abs=0.05)
+    assert bill["before"] == pytest.approx(d.total_cost_before, abs=0.05)
+
+
+def test_the_contested_panel_decomposes_rent_from_premium(contested_response):
+    """THE M15 REQUIREMENT. The cost of passage is two different KINDS of
+    number and the panel must keep them apart: the congestion rent is the
+    solver's dual (scarcity, discovered by solving) and the war-risk premium
+    is curated data (fear, handed to the solver). Shown as one figure they
+    would be untraceable.
+
+    Every number checked here is computed in mapview.py — the browser
+    formats and reveals, it never does the arithmetic (the M4 rule)."""
+    panel = contested_response["vm"]["chokepoint_panel"]["hormuz"]
+    assert panel["contested"] is True
+    assert panel["contested_severity"] == pytest.approx(1.0)
+    assert panel["contest_note"], "a contested panel must name the mechanism"
+
+    rows = {r["commodity"]: r for r in panel["cost_of_passage"]}
+    assert set(rows) == {"crude_oil", "lng", "grain"}
+    world_premium = load(ROOT / "data" / "world.json").war_risk_premium
+    for c, row in rows.items():
+        # the premium is the DATA, at this severity
+        assert row["premium"] == pytest.approx(world_premium[c], abs=1e-3)
+        # the rent is the DUAL, and it is the same queue for every commodity
+        assert row["rent"] == pytest.approx(panel["congestion_rent"], abs=1e-6)
+        # and the decomposition adds up, computed in mapview not in JS
+        assert row["total"] == pytest.approx(row["rent"] + row["premium"],
+                                             abs=1e-3)
+    # LNG pays far more than crude to cross — the asymmetry the whole phase
+    # turns on, visible on the panel.
+    assert rows["lng"]["premium"] > 5 * rows["crude_oil"]["premium"]
+
+
+def test_an_uncontested_chokepoint_panel_is_unchanged(vm, contested_response):
+    """The baseline is never contested, so M15 must add nothing to it —
+    and a contest on one strait must not decorate another."""
+    for panel in vm["chokepoint_panel"].values():
+        assert panel["contested"] is False
+        assert "cost_of_passage" not in panel
+    suez = contested_response["vm"]["chokepoint_panel"]["suez"]
+    assert suez["contested"] is False
+
+
+def test_the_premium_explainer_reaches_the_view_model(vm):
+    """The wording lives in engine/solve.py so the CLI and the console
+    cannot drift apart, and it must say which number is a dual and which is
+    data — that distinction IS the panel's job."""
+    from engine.solve import PREMIUM_EXPLAINER
+    assert vm["explainers"]["premium"] == PREMIUM_EXPLAINER
+    assert "not a dual" in PREMIUM_EXPLAINER
+
+
+def test_the_report_action_names_the_premium(contested_response):
+    """The 'what changed' block must show the premium the scenario applied,
+    not just say the strait was contested."""
+    actions = contested_response["vm"]["report"]["actions"]
+    contest = [a for a in actions if "CONTESTED" in a]
+    assert contest, f"no contest action in the report: {actions}"
+    assert "104" in contest[0], (
+        f"the action line does not carry the LNG premium: {contest[0]}")
+
+
+def test_a_contest_scenario_round_trips_through_save_and_load(client):
+    """M15: save validates through plan() as always, and the saved file must
+    be one the engine itself can read back — the new op included."""
+    stem = "test_console_contest"
+    path = ROOT / "scenarios" / f"{stem}.json"
+    try:
+        body = {"name": "console contest", "modifications":
+                CONTESTED["modifications"]}
+        r = client.post(f"/api/scenarios/{stem}", json=body)
+        assert r.status_code == 200 and path.exists()
+        s = shock.load_scenario(path)
+        world = load(ROOT / "data" / "world.json")
+        actions = shock.plan(world, s)
+        kinds = {a["kind"] for a in actions}
+        assert "chokepoint_contest" in kinds, (
+            f"the saved contest did not survive the round trip: {kinds}")
+        # and loading it back through the API returns the same modifications
+        got = client.get(f"/api/scenarios/{stem}").get_json()
+        assert got["modifications"] == CONTESTED["modifications"]
+    finally:
+        if path.exists():
+            path.unlink()
+
+
+def test_the_shipped_contested_backtest_loads_from_the_picker(client):
+    """The M15 checkpoint: loading hormuz_2026_contested.json from the
+    console's scenario picker must reproduce M14's numbers."""
+    listed = client.get("/api/scenarios").get_json()
+    stems = {s["stem"] if isinstance(s, dict) else s
+             for s in (listed["scenarios"] if isinstance(listed, dict)
+                       else listed)}
+    assert "hormuz_2026_contested" in stems, (
+        f"the contested backtest is not in the picker: {sorted(stems)}")
+    got = client.get("/api/scenarios/hormuz_2026_contested").get_json()
+    r = client.post("/api/shock", json={"modifications": got["modifications"]})
+    assert r.status_code == 200
+    vm = r.get_json()["vm"]
+    assert vm["chokepoint_panel"]["hormuz"]["contested"] is True
+    # M14: LNG stops crossing entirely, crude takes the whole ceiling.
+    lanes = vm["chokepoint_panel"]["hormuz"]["lanes"]
+    assert all(l["commodity"] == "crude_oil" for l in lanes), (
+        "something other than crude is still crossing a contested, throttled "
+        f"Hormuz: {[(l['commodity'], l['volume']) for l in lanes]}")

@@ -36,6 +36,20 @@ RENT_EXPLAINER = (
     "world would save if that chokepoint could pass one more tonne. Zero "
     "means it is not the binding constraint — nobody is queuing."
 )
+# M15. The two halves of what a tonne pays to cross a contested strait are
+# different KINDS of number, and the panel has to say so or they read as one
+# figure split in two. The rent is an output — the solver's dual, discovered
+# by solving. The premium is an input — a curated figure with provenance,
+# handed to the solver before it starts. Confusing them would undo the
+# project's central claim that a price on screen is traceable to what
+# produced it.
+PREMIUM_EXPLAINER = (
+    "A war-risk premium is DATA, not a dual: the insurance a hull pays to "
+    "cross a contested strait, derived from sourced components (rate x hull "
+    "value / cargo per transit) and scaled by the scenario's severity. The "
+    "rent above is what SCARCITY costs and the solver discovers it; this is "
+    "what FEAR costs and the solver is told it."
+)
 
 
 def _bar(fraction, width=28):

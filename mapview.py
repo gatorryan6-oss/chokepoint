@@ -29,7 +29,8 @@ Geometry decisions, in plain English:
 """
 import math
 
-from engine.solve import DUAL_EXPLAINER, RENT_EXPLAINER
+from engine.solve import (DUAL_EXPLAINER, PREMIUM_EXPLAINER,
+                          RENT_EXPLAINER)
 
 CANVAS_W, CANVAS_H = 1240, 700
 MARGIN_X, MARGIN_Y = 50, 40
@@ -305,6 +306,63 @@ def _chokepoint_panel(world, sol, cp, util_rec):
             util_rec["capacity"] - cp.capacity_real * cp.modelled_share) > 1e-3,
         "lanes": lanes,
         "note": IDLE_NOTE if util_rec["used"] <= EPS else None,
+        # M15: the contest, and the decomposition of what a tonne pays to
+        # cross. Computed HERE, like every other number on the panel — the
+        # browser formats and reveals, it never does the arithmetic.
+        **_contest_panel(world, cp, util_rec),
+    }
+
+
+def _contest_panel(world, cp, util_rec):
+    """What a CONTESTED chokepoint adds to its panel (M15).
+
+    THE COST OF PASSAGE IS TWO DIFFERENT KINDS OF NUMBER, and the panel's
+    job is to keep them apart:
+
+      * the congestion rent is an OUTPUT — the dual on this chokepoint's
+        capacity, discovered by solving. It is the same for every commodity,
+        because the ceiling is one queue they all stand in.
+      * the war-risk premium is an INPUT — a curated per-tonne figure with
+        provenance, handed to the solver before it starts, and it differs by
+        commodity because a hull's value and its cargo differ.
+
+    Added together they are what one more tonne of that commodity pays to
+    cross. Presented as one number they would be untraceable, which is the
+    thing this project keeps refusing to do.
+
+    An uncontested chokepoint gets `contested: False` and nothing else, so
+    the baseline panel is exactly what it was before M15.
+    """
+    severity = getattr(cp, "contested_severity", 0.0) or 0.0
+    if severity <= 0:
+        return {"contested": False}
+
+    rent = util_rec["congestion_rent"]
+    schedule = world.war_risk_premium or {}
+    passage = []
+    for c in sorted(world.commodities):
+        premium = schedule.get(c, 0.0) * severity
+        passage.append({
+            "commodity": c,
+            "commodity_label": COMMODITY_LABELS.get(c, c),
+            "premium": round(premium, 4),
+            "premium_at_severity_1": round(schedule.get(c, 0.0), 4),
+            "rent": round(rent, 4),
+            "total": round(rent + premium, 4),
+        })
+    return {
+        "contested": True,
+        "contested_severity": round(severity, 4),
+        "cost_of_passage": passage,
+        # The one sentence that names the mechanism, so a reader who opens
+        # this panel cold knows what they are looking at.
+        "contest_note": (
+            f"A contest does not narrow this strait — it charges for "
+            f"crossing it. The water is passable and every tonne through "
+            f"pays a war-risk premium at severity {severity:.2f}; severity "
+            f"1.00 is the sourced 2Q26 Hormuz rate, 3% of hull value per "
+            f"transit. Any change to the ceiling above came from a "
+            f"different modification."),
     }
 
 
@@ -414,6 +472,7 @@ def view_model(world, sol, solve_ms=None, vmax=None):
         "explainers": {
             "dual": DUAL_EXPLAINER,
             "rent": RENT_EXPLAINER,
+            "premium": PREMIUM_EXPLAINER,
             "width": ("Arc width grows with the square root of volume — "
                       "linear widths would make most of the world's "
                       "plumbing invisible next to the biggest lanes."),
@@ -599,6 +658,7 @@ def _report(world, d, actions, scenario, restriction):
             "reroute": REROUTE_EXPLAINER,
             "dual": DUAL_EXPLAINER,
             "rent": RENT_EXPLAINER,
+            "premium": PREMIUM_EXPLAINER,
         },
     }
 

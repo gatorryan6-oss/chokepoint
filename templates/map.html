@@ -74,6 +74,24 @@
       <button id="scale-add">add</button>
     </div>
 
+    {# M15: contest a strait. Deliberately NOT a cp-toggle beside "close a
+       chokepoint": closing and contesting are different physical claims —
+       one narrows the water, the other prices it — and putting them on the
+       same control would invite reading a contest as a closure. It takes a
+       severity for the same reason `scale` takes a factor. #}
+    <div class="contest-form">
+      <span class="console-label">contest:</span>
+      <select id="contest-cp">
+        {% for cp in vm.chokepoints %}
+        <option value="{{ cp.id }}">{{ cp.label }}</option>
+        {% endfor %}
+      </select>
+      <input id="contest-severity" type="number" value="1" min="0" max="10"
+             step="0.25" title="severity 1.0 is the sourced 2Q26 Hormuz war-risk rate">
+      <span class="console-label">severity</span>
+      <button id="contest-add" title="the strait stays open and every tonne through it pays a war-risk premium">add</button>
+    </div>
+
     <div class="scenario-io">
       <select id="scenario-select"><option value="">saved scenarios…</option></select>
       <button id="scenario-load" title="replace the current shocks with this file">load</button>

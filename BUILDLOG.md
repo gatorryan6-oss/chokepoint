@@ -32,10 +32,9 @@ Entry format:
   the dataset's weakest numbers with sourced or measured ones, then re-run
   the 2026 Hormuz backtest that scores them — and M10 did, with the results
   two bullets down.
-- **PHASE 3 IS UNDER WAY: contested-strait rationing (DATA_NOTES fix #6),
-  chosen by the human on 2026-08-25. M11–M14 are committed; next
-  milestone: M15 (the console control and the rent-vs-fear panel
-  decomposition), the LAST of the phase.** The
+- **PHASE 3 IS COMPLETE (M11–M15 committed), stopped on 2026-08-25 for
+  the human's confirmation before Phase 4.** It was contested-strait
+  rationing (DATA_NOTES fix #6), chosen by the human on 2026-08-25. The
   spec is `chokepoint_phase3_kickoff.md` — M11 through M15,
   committed after an adversarial review pass (kickoff-spec-reviewer,
   2026-08-25); read it before touching the engine. In one line: price a
@@ -145,6 +144,18 @@ Entry format:
     `world.json` makes a running server stale and verify refuses rather than
     return a false green. Use `python verify.py --restart`. That refusal is
     the check working.
+- **The console reaches the contest (M15), and the chokepoint panel
+  decomposes the cost of passage.** A `contest:` control (chokepoint +
+  severity) pushes `contest_chokepoint` onto the same modification list
+  every other shock uses; the panel of a contested chokepoint shows
+  `rent / scarcity · a dual` beside `war risk / fear · data` and their
+  total, per commodity, because they are different KINDS of number and one
+  merged figure would be untraceable. Driven live: fear-only bill 25,610.7
+  and the contested backtest 286,624.5, both matching the CLI to the digit;
+  the panel shows crude 978.17 + 11.00 = 989.17, LNG 978.17 + 104.17 =
+  1,082.34. Every number is computed in `mapview.py` (`_contest_panel`),
+  where tests read it. `PREMIUM_EXPLAINER` lives in `engine/solve.py`
+  beside `RENT_EXPLAINER` so CLI and console cannot drift.
 - **The app:** `app.py` (the only file that imports Flask) loads the world
   and solves the baseline once at startup, then serves the map page plus
   `/api/solution`, `/api/map`, `POST /api/shock` (plan -> apply -> solve ->
@@ -281,6 +292,79 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M15: The console — rent beside fear (PHASE 3 COMPLETE)
+
+- Shipped: **the contest reaches the browser, and the chokepoint panel
+  decomposes what a tonne pays to cross.** A `contest:` control in the
+  console bar (chokepoint select + severity, default 1.0, step 0.25) that
+  pushes `contest_chokepoint` onto the same modification list every other
+  shock uses and POSTs the whole list to `/api/shock` — the console stays a
+  client of the engine, never a second implementation. Chip label reads
+  "contest Hormuz @ 1", never "close". **The panel's new block is the
+  point of the milestone:** a `cost of passage, per tonne` table with
+  `rent / scarcity · a dual` beside `war risk / fear · data` and their
+  total, one row per commodity, plus `PREMIUM_EXPLAINER` (new, in
+  `engine/solve.py` so the CLI and console cannot drift) and a sentence
+  naming the mechanism. Every number is computed in `mapview.py`
+  (`_contest_panel`), where six new tests read it — the M4 rule, unchanged.
+  7 new tests; 210 passed, 1 skipped.
+  **Checkpoint met, driven in the live browser:** one click contests
+  Hormuz, re-solve in 38 ms, bill **25,610.7** — the CLI's figure to the
+  digit; loading `hormuz_2026_contested.json` from the picker reproduces
+  M14 exactly (**286,624.5, +2,103.4%**, unmet 273.3 Mt, Hormuz 244 of 244
+  at 100%) and the panel shows **crude 978.17 + 11.00 = 989.17, grain
+  978.17 + 16.15 = 994.33, LNG 978.17 + 104.17 = 1,082.34**; save → clear →
+  reload from the picker round-trips the new op and returns the same bill;
+  zero console errors; `verify.py --restart` PASS.
+
+- Deferred: nothing new. **The visual redesign stays deferred** — M15 added
+  one CSS rule (`.verdict.warn`, using the existing `--amber` token) and
+  one selector to an existing flex rule. Nothing was restyled.
+
+- Open bugs: none. **PHASE 3 IS COMPLETE (M11–M15). Stopped for the
+  human's confirmation before Phase 4, per the spec.**
+
+- Decisions:
+  * **Contest is NOT a cp-toggle beside "close a chokepoint".** Closing and
+    contesting are different physical claims — one narrows the water, the
+    other prices it — and sharing a control would invite reading a contest
+    as a closure. It takes a severity for the same reason `scale` takes a
+    factor, and it sits in its own `.contest-form` group.
+  * **The console appends contests; it does not merge them.** Severities
+    stack by ADDITION in the engine (M12), so two chips on the same strait
+    are an escalation and the engine's own arithmetic decides. The console
+    merging them would be a second implementation of that rule.
+  * **The panel shows rent and premium as two columns, never one number.**
+    They are different KINDS of number: the rent is an OUTPUT, the dual on
+    the ceiling, discovered by solving, and identical for every commodity
+    because the ceiling is one queue they all stand in; the premium is an
+    INPUT, curated data with provenance, differing by commodity because
+    hull values and cargoes differ. Merging them would produce an
+    untraceable figure — precisely what this project keeps refusing to do.
+    The column headers say `scarcity · a dual` and `fear · data`.
+  * **A fear-only contest is the honest demonstration of the split.**
+    Contesting Hormuz without throttling it leaves the rent at 0.00 and the
+    war-risk column carrying the whole cost of passage — nobody is queuing,
+    and every unit of cost is fear. Under the contested backtest both
+    columns are non-zero. The same table tells both stories.
+  * **`PREMIUM_EXPLAINER` lives in `engine/solve.py`, beside
+    `RENT_EXPLAINER`.** The wording that distinguishes a dual from data is
+    load-bearing, and two copies would drift.
+  * **Contested is amber, not red.** `.verdict.warn` uses the existing
+    `--amber` token: a red badge says the strait is shut, and the whole
+    point of the op is that it is open and expensive.
+  * **The panel's contest note says the ceiling above came from a different
+    modification.** The contested backtest throttles AND contests, so a
+    reader seeing a changed ceiling on a contested panel must not conclude
+    that contesting narrowed it.
+  * **M14's hand-check is now on screen.** Crude's total cost of passage
+    under the contested backtest is 989.17/t, which is exactly the
+    throttle-only congestion rent — the contest moved 10.995 of it out of
+    the rent column and into the war-risk column, because crude is the
+    marginal cargo. The panel makes that visible without anyone computing
+    it in JS.
+
 
 ## 2026-08-25 — M14: The backtest, contested — and M13 got there first
 

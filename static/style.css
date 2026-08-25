@@ -96,7 +96,7 @@ h1 .dim { color: var(--ink-dim); font-weight: 400; }
 #console button:hover { border-color: var(--ink-dim); }
 #console input[type="number"] { width: 62px; text-align: right; }
 #console input[type="text"] { width: 110px; }
-.cp-toggles, .scale-form, .scenario-io, .view-modes {
+.cp-toggles, .scale-form, .contest-form, .scenario-io, .view-modes {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
 }
 .scenario-io { margin-left: auto; }
@@ -281,6 +281,11 @@ main { flex: 1; display: flex; min-height: 0; }
 }
 .verdict.ok { border-color: var(--good); color: var(--good); }
 .verdict.fail { border-color: var(--bad); color: var(--bad); }
+/* M15: contested is its own state, not a mild closure. It uses the existing
+   --amber token rather than --bad on purpose — a red badge would say the
+   strait is shut, and the whole point of the contest op is that it is open
+   and expensive. No other rule changes; the deferred redesign stays deferred. */
+.verdict.warn { border-color: var(--amber); color: var(--amber); }
 .report-action { color: var(--ink-dim); font-size: 12.5px; padding: 1px 0; }
 .rank { color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 .before-after { white-space: nowrap; font-variant-numeric: tabular-nums; }
