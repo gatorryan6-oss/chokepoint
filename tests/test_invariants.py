@@ -994,3 +994,75 @@ def test_pricing_the_contest_does_not_change_how_much_gets_through():
     assert by_key(throttled) != by_key(contested), (
         "the contested backtest produced an identical shortage composition "
         "to the throttle-only one, so the premium changed nothing at all.")
+
+
+# --------------------------------------------------------------------- #
+#  (r) M17 — tranched demand: the two architecture pins
+# --------------------------------------------------------------------- #
+
+def test_absent_tranches_is_the_uniform_penalty_bit_exact():
+    """Demand without a tranche block must solve EXACTLY as it did before
+    M17 — one implicit tranche covering all demand at SHORTAGE_PENALTY.
+    Not approximately: the untranched world's LP must be the identical LP,
+    so the totals, flows and prices are equal to the last bit. This is
+    what let the mechanism land with zero data change (the M12 pattern:
+    dataset unchanged, solution ZERO differences)."""
+    solver = _module_or_skip("engine.solver", "M2")
+    from engine.world import Edge, Node, World
+
+    def build(tranches):
+        a = Node(id="A", name="A", xy=(0, 0),
+                 production={"crude_oil": 3.0},
+                 consumption={"crude_oil": 0.0})
+        c = Node(id="C", name="C", xy=(0, 0),
+                 production={"crude_oil": 0.0},
+                 consumption={"crude_oil": 10.0},
+                 tranches=tranches)
+        e = Edge(id="AC", frm="A", to="C", cost=5.0, capacity=None,
+                 chokepoints=[], commodities=["crude_oil"], mode="sea",
+                 distance_km=5000)
+        return World(commodities=["crude_oil"], nodes=[a, c], edges=[e],
+                     chokepoints=[], raw={})
+
+    implicit = solver.solve(build({}))
+    explicit = solver.solve(build({"crude_oil": [
+        {"label": "demand", "share": 1.0,
+         "value": solver.SHORTAGE_PENALTY}]}))
+    assert implicit.total_cost == explicit.total_cost
+    assert implicit.flows == explicit.flows
+    assert implicit.prices == explicit.prices
+    assert implicit.shortages == explicit.shortages
+
+
+def test_aggregate_shortage_is_the_sum_of_its_tranches():
+    """`solution.shortages` keeps its locked M0 shape — the sum over
+    tranches — so every pre-M17 consumer reads what it always read, and
+    the detail must reconcile to it exactly. Checked on the real world
+    under a closure (untranched today, tranched after M18: the identity
+    must hold either way) and on a hand-tranched toy."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+
+    shocked = shock.apply(world, {"name": "shut hormuz", "modifications": [
+        {"op": "close_chokepoint", "chokepoint": "hormuz"}]})
+    sol = solver.solve(shocked)
+    assert sol.shortages, "closing Hormuz must strand someone"
+
+    detail = {}
+    for t in sol.shortage_detail:
+        key = (t["node"], t["commodity"])
+        detail[key] = detail.get(key, 0.0) + t["unmet"]
+    for s in sol.shortages:
+        key = (s["node"], s["commodity"])
+        assert s["volume"] == pytest.approx(detail.get(key, 0.0),
+                                            abs=1e-9), (
+            f"aggregate shortage at {key} does not equal the sum of its "
+            "tranche detail — the two views of one number have drifted")
+    # and no detail row claims shortage the aggregate does not know about
+    agg = {(s["node"], s["commodity"]): s["volume"] for s in sol.shortages}
+    for key, v in detail.items():
+        if v > TOL:
+            assert key in agg, (
+                f"tranche detail reports unmet demand at {key} that the "
+                "aggregate list omits")

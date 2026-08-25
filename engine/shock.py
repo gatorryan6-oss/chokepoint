@@ -495,8 +495,13 @@ def apply(world, scenario):
                 p[comm] = prod[(n.id, comm)]
             if (n.id, comm) in dem:
                 c[comm] = dem[(n.id, comm)]
+        # Tranches ride through by reference, like `raw`: read-only data
+        # nothing in the engine mutates. They are SHARES of demand, so a
+        # scaled demand scales every tranche with it and no op needs to
+        # touch them — a bigger appetite, the same willingness to pay (M17).
         nodes.append(Node(id=n.id, name=n.name, xy=tuple(n.xy),
-                          production=p, consumption=c))
+                          production=p, consumption=c,
+                          tranches=n.tranches))
 
     # A banned commodity is REMOVED from the lane's list, which is exactly
     # what the solver reads: `build_columns` skips any commodity a lane does
@@ -562,6 +567,10 @@ class Diff:
     flow_changes: list = field(default_factory=list)
     price_changes: list = field(default_factory=list)
     shortage_changes: list = field(default_factory=list)
+    # M17: the per-tranche view of the shortage delta, ADDED beside the
+    # aggregate `shortage_changes` (which keeps its shape — the sum over
+    # tranches — so every existing consumer survives).
+    shortage_detail_changes: list = field(default_factory=list)
     chokepoint_changes: list = field(default_factory=list)
     production_changes: list = field(default_factory=list)
     impact: list = field(default_factory=list)
@@ -605,6 +614,7 @@ class Diff:
             "flow_changes": self.flow_changes,
             "price_changes": self.price_changes,
             "shortage_changes": self.shortage_changes,
+            "shortage_detail_changes": self.shortage_detail_changes,
             "chokepoint_changes": self.chokepoint_changes,
             "production_changes": self.production_changes,
             "impact": self.impact,
@@ -693,6 +703,24 @@ def diff(before, after):
     short_a = {(s["node"], s["commodity"]): s["after"]
                for s in d.shortage_changes}
 
+    # ---- shortage detail (M17): which TRANCHE went unserved -------------
+    db = {(s["node"], s["commodity"], s["tranche"]): s
+          for s in before.shortage_detail}
+    da = {(s["node"], s["commodity"], s["tranche"]): s
+          for s in after.shortage_detail}
+    for key in sorted(set(db) | set(da)):
+        b, a = db.get(key), da.get(key)
+        vb = b["unmet"] if b else 0.0
+        va = a["unmet"] if a else 0.0
+        rec = a or b
+        d.shortage_detail_changes.append({
+            "node": key[0], "commodity": key[1], "tranche": key[2],
+            "share": rec["share"], "value": rec["value"],
+            "before": vb, "after": va, "delta": va - vb,
+            "demand_after": a["demand"] if a else 0.0,
+            "served_after": a["served"] if a else 0.0,
+        })
+
     # ---- prices ----------------------------------------------------------
     # A price is only comparable where BOTH solves gave a determinate one.
     # At a node with no demand for a commodity the dual is pinned to a range
@@ -763,9 +791,12 @@ def diff(before, after):
     # ---- who got hurt -----------------------------------------------------
     # extra cost = what this region's CURRENT needs cost it extra, priced at
     # the marginal delivered cost the solver returned. Shortage needs no
-    # special case: a node that goes short has a dual of exactly
-    # SHORTAGE_PENALTY, so going short shows up here as a very large number,
-    # which is right — it is the worst thing that can happen to you.
+    # special case: a node that goes short prices at what its marginal
+    # unserved buyer would have paid — the uniform SHORTAGE_PENALTY for
+    # untranched demand, the share-weighted tranche values where the demand
+    # carries a value structure (M17) — so going short shows up here as a
+    # very large number, which is right: it is the worst thing that can
+    # happen to you.
     by_node = {}
     for rec in d.price_changes:
         nid, comm = rec["node"], rec["commodity"]
@@ -1024,6 +1055,19 @@ def report(world, shocked, before, after, scenario, actions, top=10):
             tag = "  <- new" if s["new"] else ""
             print(f"  {s['after']:>9,.1f} Mt  {s['node']:<18} "
                   f"{s['commodity']:<10} (was {s['before']:,.1f}){tag}")
+            # M17: where this demand has a value structure, say WHICH
+            # buyers went unserved — "some paid, most did not" is the
+            # composition, not the total.
+            detail = after.shortage_detail_at(s["node"], s["commodity"])
+            if len(detail) > 1:
+                for t in detail:
+                    if t["unmet"] > EPS:
+                        state = (f"unmet {t['unmet']:,.1f} of "
+                                 f"{t['demand']:,.1f} Mt")
+                    else:
+                        state = f"served in full ({t['demand']:,.1f} Mt)"
+                    print(f"      {'':<9}  {t['tranche']:<18} {state}  "
+                          f"(worth {t['value']:,.0f}/t to this buyer)")
         if len(new_short) > top:
             print(f"  ... and {len(new_short) - top} more")
     elif d.shortage_after > EPS:

@@ -37,6 +37,17 @@ class Node:
     xy: tuple
     production: dict          # commodity id -> Mt/yr (float)
     consumption: dict         # commodity id -> Mt/yr (float)
+    # M17: the demand-side value structure. commodity id -> list of
+    # {"label": str, "share": float, "value": float}, canonically ordered by
+    # DESCENDING value (the loader refuses any other order, so the LP's
+    # column layout is deterministic). A tranche's volume is share x this
+    # node's consumption of that commodity — shares, not tonnes, so
+    # scale_demand scales every tranche with the demand it belongs to and
+    # needs no special case. ABSENT means the M2 behaviour exactly: one
+    # implicit tranche covering all demand at SHORTAGE_PENALTY (bit-exact,
+    # test-pinned). Empty dict is the default so every hand-built toy world
+    # keeps working unchanged.
+    tranches: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -252,9 +263,89 @@ def load(path):
                 "commodity, even if it is zero, so a gap can never be "
                 "mistaken for a zero"
             )
+
+        # ---- M17: demand tranches ------------------------------------
+        # Optional. Where present, this is the node's willingness-to-pay
+        # structure: what each slice of its demand is worth to the buyer
+        # who would go without. The loader validates the SHAPE here; the
+        # revealed-preference floor (every value above the node's baseline
+        # delivered price) needs a solve, so it lives in the invariants
+        # suite, not in the loader.
+        tranches = {}
+        for c, tlist in (n.get("tranches") or {}).items():
+            twhere = f"node {nid!r} tranches[{c!r}]"
+            if c not in commodities:
+                problems.append(f"{twhere}: unknown commodity {c!r}")
+                continue
+            if cons.get(c, 0.0) <= 0.0:
+                problems.append(
+                    f"{twhere}: this node consumes no {c}, so splitting its "
+                    "demand into tranches would be a value structure on "
+                    "nothing — either the demand figure or the tranche "
+                    "block is wrong."
+                )
+                continue
+            if not isinstance(tlist, list) or not tlist:
+                problems.append(
+                    f"{twhere}: must be a non-empty list of tranches, got "
+                    f"{tlist!r}"
+                )
+                continue
+            parsed, labels = [], set()
+            for j, t in enumerate(tlist, 1):
+                label = (t or {}).get("label")
+                if not label or not isinstance(label, str):
+                    problems.append(
+                        f"{twhere} #{j}: every tranche needs a 'label' — the "
+                        "panel and the report name who went unserved by it."
+                    )
+                    label = f"#{j}"
+                if label in labels:
+                    problems.append(f"{twhere}: duplicate label {label!r}")
+                labels.add(label)
+                share = _value((t or {}).get("share"),
+                               f"{twhere} #{j} share")
+                value = _value((t or {}).get("value"),
+                               f"{twhere} #{j} value")
+                if share is None or not (0.0 < share <= 1.0):
+                    problems.append(
+                        f"{twhere} #{j}: share {share!r} must be a fraction "
+                        "of this node's demand in (0, 1]."
+                    )
+                    share = 0.0
+                if value is None or value <= 0.0:
+                    problems.append(
+                        f"{twhere} #{j}: value {value!r} must be positive — "
+                        "it is what an unserved tonne costs this tranche's "
+                        "buyer, and zero would mean demand nobody minds "
+                        "losing, which is not demand."
+                    )
+                    value = 0.0
+                parsed.append({"label": label, "share": share,
+                               "value": value})
+            total = sum(t["share"] for t in parsed)
+            if abs(total - 1.0) > 1e-6:
+                problems.append(
+                    f"{twhere}: shares sum to {total:.6f}, not 1. The "
+                    "tranches partition this node's demand; a gap would be "
+                    "demand with no value and an overlap would be demand "
+                    "counted twice."
+                )
+            values = [t["value"] for t in parsed]
+            if any(a <= b for a, b in zip(values, values[1:])):
+                problems.append(
+                    f"{twhere}: values must be strictly DESCENDING "
+                    f"(got {values}). The order is canonical — the captive "
+                    "core first — so the LP's column layout is deterministic "
+                    "and two datasets stating the same structure produce the "
+                    "same plan."
+                )
+            tranches[c] = parsed
+
         nodes.append(Node(id=nid, name=n.get("name", nid),
                           xy=tuple(n.get("xy", (0, 0))),
-                          production=prod, consumption=cons))
+                          production=prod, consumption=cons,
+                          tranches=tranches))
 
     # ---- chokepoints -------------------------------------------------
     chokepoints = []

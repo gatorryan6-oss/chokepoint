@@ -72,6 +72,16 @@ def report(world, sol, commodity=None, top=12):
         print(f"UNMET DEMAND — {total:,.1f} Mt/yr goes short")
         for s in sorted(sol.shortages, key=lambda s: -s["volume"]):
             print(f"  {s['volume']:>9,.1f} Mt  {s['node']:<20} {s['commodity']}")
+            # M17: where the demand carries a value structure, name which
+            # tranche of buyers went unserved rather than only the total.
+            detail = sol.shortage_detail_at(s["node"], s["commodity"])
+            if len(detail) > 1:
+                for t in detail:
+                    state = (f"unmet {t['unmet']:,.1f} of {t['demand']:,.1f}"
+                             if t["unmet"] > 1e-9
+                             else f"served in full ({t['demand']:,.1f} Mt)")
+                    print(f"      {'':<5}  {t['tranche']:<18} {state}  "
+                          f"(worth {t['value']:,.0f}/t)")
     else:
         print("UNMET DEMAND — none. Every region's demand is met in full.")
 
@@ -164,6 +174,7 @@ def main(argv=None):
             "total_cost": sol.total_cost,
             "flows": sol.flows,
             "shortages": sol.shortages,
+            "shortage_detail": sol.shortage_detail,
             "prices": sol.prices,
             "duals": sol.duals,
             "utilizations": sol.utilizations,

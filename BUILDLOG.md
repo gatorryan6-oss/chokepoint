@@ -305,6 +305,67 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-25 — M17: The mechanism in the engine — shortage with a value structure
+
+- Shipped: **tranched demand, probed before designed.** The probe (scipy
+  1.18.1, scratchpad, before any engine code) re-derived the M3.5 price
+  identity for the tranched case in all five regimes — slack, interior,
+  at-bound, cut-off, exactly-at-a-boundary — and every one agreed with
+  perturb-and-resolve to 1e-6: **price = IN-row dual + Σ share_k ×
+  tranche-bound dual_k**, reducing exactly to M3.5 for one tranche. Then
+  the engine: `tranches` on `Node` (shares of demand + per-tonne values,
+  loader-validated: shares sum to 1, values positive and strictly
+  descending, labels unique, no tranching zero demand); one shortage
+  column per tranche in `_index` (untranched demand emits the pre-M17
+  column in the pre-M17 position — **bit-exact, test-pinned**);
+  `solution.shortages` unchanged as the aggregate with
+  `solution.shortage_detail` new beside it (served rows included for
+  tranched demand); `Diff.shortage_detail_changes`; tranche lines in both
+  CLI reports. `scale_demand` and `verify_prices` needed **zero changes**
+  — tranches are shares, so both already do the pro-rata thing the
+  identity prices. 16 new tests (8 toy-world tranche tests, 6 loader
+  refusals, 2 architecture pins in the invariants suite).
+  **Checkpoint met:** the toy pins partial rationing both ways round AND
+  the headline ("a premium prices out the switchable tranche but not the
+  core" — fear rations by willingness to pay through a wide-open strait);
+  probe findings written into `CLAUDE.md` the way M0's and M3.5's were;
+  baseline byte-identical (`tools/snapshot.py --fixture
+  snapshots/current.json`: **ZERO differences above 1e-09**, dataset
+  untouched, no re-freeze needed); **226 passed, 1 skipped**;
+  `verify.py --restart` PASS.
+
+- Deferred: nothing new. (M18: the curated tranches into `world.json`;
+  the revealed-preference floor test arms there; the M14 sweep's two
+  live-agreement tests get deliberately retired there, per the spec.)
+
+- Open bugs: none.
+
+- Decisions:
+  * **The reported price answers the PRO-RATA question, and that is now
+    written down.** "One more tonne of demand" raises every tranche's
+    bound by its share, so the price is the share-weighted marginal cost —
+    at a cut-off tranched node, the demand-weighted average of its tranche
+    values, not a flat penalty. This is also exactly what `verify_prices`
+    measures (it perturbs via `scale_demand`), so the referee and the
+    report ask the same question by construction.
+  * **`shortage_bound_dual` keeps its name and shape** — it becomes the
+    weighted SUM of the tranche bound duals, so every M3.5 consumer
+    (tests, mapview, the price-identity check) is untouched; the
+    per-tranche split lives in `shortage_detail` where it can be taken
+    apart.
+  * **The probe's kink surprise:** the engineered tranche-boundary case is
+    NOT a kink for the pro-rata question, because the bounds move WITH
+    demand. The old kink kinds are unchanged; `verify_prices` stays the
+    referee, and the toy contest world measures clean.
+  * **Values are canonically DESCENDING and the loader refuses any other
+    order** — the layout must be deterministic or two datasets stating the
+    same structure would produce different canonical plans.
+  * **Layout warning recorded for M18** (in `CLAUDE.md`): adding tranches
+    shifts column indices, so the M3.5 squared-index tie-break may
+    re-break exact ties into a different equally-cheap plan. Expected,
+    freight_delta 0; a flow change with a REAL freight delta means a
+    value or the floor is wrong.
+
 ## 2026-08-25 — M16: Sourcing pass 4 — what a tonne is worth
 
 - Shipped: the M16 findings memo in `DATA_NOTES.md`, accounting for all

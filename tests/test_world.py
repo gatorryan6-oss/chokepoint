@@ -258,3 +258,70 @@ def test_loader_exposes_the_premium_schedule():
     # The asymmetry that IS the mechanism: LNG pays far more fear per tonne
     # than crude, because the hull is dearer and the cargo lighter.
     assert w.war_risk_premium["lng"] > 5 * w.war_risk_premium["crude_oil"]
+
+
+# ------------------------------------------------- M17: demand tranches
+def _with_tranches(raw, node_id, commodity, tranches):
+    data = copy.deepcopy(raw)
+    node = next(n for n in data["nodes"] if n["id"] == node_id)
+    node["tranches"] = {commodity: tranches}
+    return data
+
+
+GOOD_TRANCHES = [
+    {"label": "captive core", "share": {"value": 0.3, "src": "test"},
+     "value": {"value": 900.0, "src": "test"}},
+    {"label": "switchable", "share": {"value": 0.7, "src": "test"},
+     "value": {"value": 600.0, "src": "test"}},
+]
+
+
+def test_valid_tranches_load_as_plain_floats(tmp_path, raw):
+    """The happy path: annotated tranche quantities arrive on the Node as
+    plain floats in the dataset's canonical order, and the annotated
+    original survives on raw — same contract as every other quantity."""
+    data = _with_tranches(raw, "japan", "lng", GOOD_TRANCHES)
+    w = write_and_load(tmp_path, data)
+    ts = w.node("japan").tranches["lng"]
+    assert [t["label"] for t in ts] == ["captive core", "switchable"]
+    assert ts[0]["share"] == 0.3 and isinstance(ts[0]["share"], float)
+    assert ts[0]["value"] == 900.0 and isinstance(ts[0]["value"], float)
+    assert w.node("saudi_arabia").tranches == {}, (
+        "nodes without a tranche block stay untranched")
+
+
+def test_tranche_shares_must_sum_to_one(tmp_path, raw):
+    bad = copy.deepcopy(GOOD_TRANCHES)
+    bad[1]["share"]["value"] = 0.6
+    data = _with_tranches(raw, "japan", "lng", bad)
+    expect_refusal(tmp_path, data, "shares sum to", "partition")
+
+
+def test_tranche_values_must_strictly_descend(tmp_path, raw):
+    bad = copy.deepcopy(GOOD_TRANCHES)
+    bad[1]["value"]["value"] = 900.0
+    data = _with_tranches(raw, "japan", "lng", bad)
+    expect_refusal(tmp_path, data, "DESCENDING", "canonical")
+
+
+def test_tranche_values_must_be_positive(tmp_path, raw):
+    bad = copy.deepcopy(GOOD_TRANCHES)
+    bad[1]["value"]["value"] = 0.0
+    data = _with_tranches(raw, "japan", "lng", bad)
+    expect_refusal(tmp_path, data, "must be positive")
+
+
+def test_tranches_on_zero_demand_are_refused(tmp_path, raw):
+    """A value structure on demand that does not exist is a contradiction
+    in the dataset, not a modelling choice."""
+    data = _with_tranches(raw, "saudi_arabia", "lng", GOOD_TRANCHES)
+    node = next(n for n in data["nodes"] if n["id"] == "saudi_arabia")
+    node["consumption"]["lng"] = {"value": 0.0, "src": "test"}
+    expect_refusal(tmp_path, data, "consumes no", "tranches")
+
+
+def test_tranche_labels_are_required_and_unique(tmp_path, raw):
+    bad = copy.deepcopy(GOOD_TRANCHES)
+    bad[1]["label"] = "captive core"
+    data = _with_tranches(raw, "japan", "lng", bad)
+    expect_refusal(tmp_path, data, "duplicate label")

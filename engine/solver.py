@@ -73,6 +73,34 @@ invented calculation still holds; the Solution carries `dual` and
 `shortage_bound_dual` on every price record so the sum can be checked.
 Congestion rents on the chokepoints come from `res.ineqlin.marginals` the
 same way: HiGHS reports them negative, so the rent is the magnitude.
+
+TRANCHED DEMAND (M17) — the same identity, generalised, and re-probed
+A node's demand may carry a value structure: tranches, each a SHARE of the
+demand with a per-tonne VALUE — what an unserved tonne costs that slice's
+buyer. Each tranche gets its own shortage column, bounded by share x demand
+and costed at its value, so the LP drops the cheapest-to-lose buyers first
+and "some paid, most did not" is something it can choose. Demand absent a
+tranche block gets ONE implicit tranche at SHORTAGE_PENALTY — bit-exact the
+pre-M17 LP, test-pinned.
+
+The price identity becomes (probed at M17 against scipy 1.18.1, all five
+regimes — slack, interior, at-bound, cut-off, exactly-at-a-boundary —
+agreeing with perturb-and-resolve to 1e-6):
+
+    price = dual(IN row) + sum_k share_k * upper_dual(tranche_k)
+
+because demand's second appearance is now SEVERAL bounds, and one more
+tonne of demand raises each by its share. That pro-rata tonne is exactly
+the question `shock.verify_prices` already asks (it perturbs via
+scale_demand, which scales every tranche with the demand), so the referee
+needed no change. `shortage_bound_dual` on a price record is the weighted
+SUM, keeping the M3.5 record shape; the per-tranche duals are in
+`shortage_detail`. At a cut-off tranched node the price lands on
+sum_k share_k * value_k — the demand-weighted average of what its buyers
+would have paid — instead of a flat penalty. The probe also found the
+engineered tranche-boundary case is NOT a kink for the pro-rata question
+(the bounds move WITH demand); the old kinds of kink are unchanged and
+verify_prices remains the referee.
 """
 from dataclasses import dataclass, field
 
@@ -129,6 +157,18 @@ TIE_BREAK_TOL = 1e-6
 FORWARD, BACKWARD = 0, 1
 
 
+def tranches_of(node, commodity):
+    """The demand tranches of (node, commodity) — explicit if the dataset
+    states them, otherwise ONE implicit tranche covering all demand at
+    SHORTAGE_PENALTY, which is exactly the pre-M17 model. Every consumer of
+    tranche structure goes through here so the default lives in one place.
+    """
+    explicit = node.tranches.get(commodity) if node.tranches else None
+    if explicit:
+        return explicit
+    return [{"label": "demand", "share": 1.0, "value": SHORTAGE_PENALTY}]
+
+
 @dataclass
 class Solution:
     """Everything the solve produced, as data. Never a drawing."""
@@ -139,6 +179,11 @@ class Solution:
     duals: list = field(default_factory=list)
     utilizations: list = field(default_factory=list)
     production_used: list = field(default_factory=list)
+    # M17: per-tranche shortage records, ADDED beside the aggregate —
+    # `shortages` keeps its locked M0 shape (the sum over tranches) so every
+    # existing consumer survives; this carries the composition. A test pins
+    # aggregate == sum of detail.
+    shortage_detail: list = field(default_factory=list)
     status: str = ""
     tie_broken: bool = True
 
@@ -159,6 +204,13 @@ class Solution:
             if s["node"] == node_id and s["commodity"] == commodity:
                 return s["volume"]
         return 0.0
+
+    def shortage_detail_at(self, node_id, commodity):
+        """The per-tranche records for (node, commodity), in canonical
+        (descending-value) order. Empty for untranched demand that is fully
+        served — the aggregate is the record there."""
+        return [s for s in self.shortage_detail
+                if s["node"] == node_id and s["commodity"] == commodity]
 
     def utilization_of(self, chokepoint_id):
         for u in self.utilizations:
@@ -267,10 +319,19 @@ def _index(world):
         for c in commodities:
             prod_cols[(n.id, c)] = col
             col += 1
+    # M17: one shortage column PER TRANCHE, in the dataset's canonical
+    # (descending-value) order. Untranched demand emits exactly one column
+    # here, in exactly the pre-M17 position — which is what makes the
+    # absent-tranches world bit-identical, and it is test-pinned. Note the
+    # layout SHIFTS when tranches are added: the M3.5 tie-break weighs
+    # columns by index, so exact ties may re-break into a different equally
+    # cheap plan when data gains tranches. That is expected and harmless
+    # (freight_delta 0); the M18 write-up says so.
     for n in nodes:
         for c in commodities:
-            short_cols[(n.id, c)] = col
-            col += 1
+            short_cols[(n.id, c)] = [col + k
+                                     for k in range(len(tranches_of(n, c)))]
+            col += len(tranches_of(n, c))
     for n in nodes:
         for c in commodities:
             transit_cols[(n.id, c)] = col
@@ -302,8 +363,12 @@ def solve(world):
         cost[col] = edge_by_id[eid].cost
     # Production itself is free here: the dataset carries transport costs,
     # not wellhead costs, so "delivered cost" means the cost of moving it.
-    for col in short_cols.values():
-        cost[col] = SHORTAGE_PENALTY
+    # M17: an unserved tonne costs its TRANCHE's value — the willingness to
+    # pay of the buyer who goes without. Untranched demand pays the uniform
+    # SHORTAGE_PENALTY via the implicit single tranche, unchanged.
+    for (nid, c), cols in short_cols.items():
+        for t, col in zip(tranches_of(node_by_id[nid], c), cols):
+            cost[col] = t["value"]
     for col in transit_cols.values():
         cost[col] = TRANSSHIPMENT_COST
 
@@ -343,7 +408,12 @@ def solve(world):
             # keeping the number meaningful, this bound closes a loophole:
             # a node with no demand gets shortage forced to zero, so unmet
             # demand can never be laundered into exportable supply.
-            bounds[short_cols[(n.id, c)]] = (0.0, n.consumption.get(c, 0.0))
+            # M17: each tranche is bounded by ITS slice, share x demand —
+            # shares of demand, so a scaled demand scales every tranche and
+            # the bounds still sum to the whole demand.
+            dem = n.consumption.get(c, 0.0)
+            for t, col in zip(tranches_of(n, c), short_cols[(n.id, c)]):
+                bounds[col] = (0.0, t["share"] * dem)
 
     # ---- balance equalities, TWO rows per (node, commodity) ----------
     # The node is split so that passing THROUGH it costs something, while
@@ -384,8 +454,9 @@ def solve(world):
         r.append(in_of[(arrives, c)]);  cix.append(col); val.append(+1.0)
     for (nid, c), col in prod_cols.items():
         r.append(out_of[(nid, c)]); cix.append(col); val.append(+1.0)
-    for (nid, c), col in short_cols.items():
-        r.append(in_of[(nid, c)]); cix.append(col); val.append(+1.0)
+    for (nid, c), cols in short_cols.items():
+        for col in cols:
+            r.append(in_of[(nid, c)]); cix.append(col); val.append(+1.0)
     for (nid, c), col in transit_cols.items():
         r.append(in_of[(nid, c)]);  cix.append(col); val.append(-1.0)
         r.append(out_of[(nid, c)]); cix.append(col); val.append(+1.0)
@@ -481,11 +552,39 @@ def solve(world):
             "cost": (e.cost + war_extra.get((eid, c), 0.0)) * v,
         })
 
+    # Aggregate shortages keep their locked M0 shape — the sum over
+    # tranches — so every existing consumer reads exactly what it always
+    # read. The composition lives in shortage_detail beside it.
     shortages = [
-        {"node": nid, "commodity": c, "volume": float(x[col])}
-        for (nid, c), col in sorted(short_cols.items())
-        if x[col] > EPS
+        {"node": nid, "commodity": c,
+         "volume": float(sum(x[col] for col in cols))}
+        for (nid, c), cols in sorted(short_cols.items())
+        if sum(x[col] for col in cols) > EPS
     ]
+
+    # M17: the per-tranche story. Every EXPLICITLY tranched demand gets all
+    # its tranche rows (served rows included — "the captive core was fed" is
+    # half the story); untranched demand appears only where it actually goes
+    # short, mirroring the aggregate list's economy.
+    bound_marginals_all = np.asarray(res.upper.marginals, dtype=float)
+    shortage_detail = []
+    for (nid, c), cols in sorted(short_cols.items()):
+        node = node_by_id[nid]
+        ts = tranches_of(node, c)
+        explicit = bool(node.tranches.get(c)) if node.tranches else False
+        dem = node.consumption.get(c, 0.0)
+        for t, col in zip(ts, cols):
+            unmet = float(x[col])
+            if not explicit and unmet <= EPS:
+                continue
+            bound = t["share"] * dem
+            shortage_detail.append({
+                "node": nid, "commodity": c, "tranche": t["label"],
+                "share": t["share"], "value": t["value"],
+                "demand": bound, "unmet": unmet,
+                "served": max(0.0, bound - unmet),
+                "bound_dual": float(bound_marginals_all[col]),
+            })
     production_used = [
         {"node": nid, "commodity": c, "volume": float(x[col]),
          "capacity": node_by_id[nid].production.get(c, 0.0)}
@@ -527,14 +626,23 @@ def solve(world):
     # as the price; perturbing demand and re-solving says the true figure is
     # 1,000.00. Both numbers are still the solver's own duals — this is not
     # a separate invented calculation, it is the same calculation finished.
+    # M17: demand's second appearance is now SEVERAL bounds — one per
+    # tranche — and one more tonne of demand raises each by its share, so
+    # the second term is the SHARE-WEIGHTED SUM of the tranche bound duals.
+    # With one implicit tranche (share 1.0) this is literally the M3.5
+    # number, so the record shape and its consumers are unchanged. Probed
+    # at M17 against perturb-and-resolve in every regime; the per-tranche
+    # duals are in shortage_detail so this sum can be taken apart.
     marginals = np.asarray(res.eqlin.marginals, dtype=float)
-    bound_marginals = np.asarray(res.upper.marginals, dtype=float)
     duals, prices = [], []
     for i, (nid, c) in enumerate(in_rows):
         value = float(marginals[i])
-        bound = float(bound_marginals[short_cols[(nid, c)]])
-        demand = node_by_id[nid].consumption.get(c, 0.0)
-        short = float(x[short_cols[(nid, c)]])
+        node = node_by_id[nid]
+        bound = float(sum(
+            t["share"] * bound_marginals_all[col]
+            for t, col in zip(tranches_of(node, c), short_cols[(nid, c)])))
+        demand = node.consumption.get(c, 0.0)
+        short = float(sum(x[col] for col in short_cols[(nid, c)]))
         duals.append({"node": nid, "commodity": c, "value": value,
                       "shortage_bound": bound})
         prices.append({"node": nid, "commodity": c, "price": value + bound,
@@ -570,6 +678,7 @@ def solve(world):
         duals=duals,
         utilizations=utilizations,
         production_used=production_used,
+        shortage_detail=shortage_detail,
         status=str(res.message),
         tie_broken=tie_broken,
     )

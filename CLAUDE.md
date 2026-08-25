@@ -50,8 +50,17 @@ something you're trying to do, the test is right until the human says otherwise.
   deferred — adding a fourth needs a kickoff amendment, not a commit.
 - **Single-period static.** One solve = one snapshot of the world in balance.
   `solve()` takes no time/period/step argument (enforced by test).
-- **Demand is inelastic; shortage is explicit.** Unmet demand is a reported
-  number at `SHORTAGE_PENALTY`, never absorbed by a fudge.
+- **Demand volume is fixed; shortage is explicit, and its PRICE is
+  structured data** (amended at M17, deliberately, per the Phase 4 spec).
+  Unmet demand is a reported number, never absorbed by a fudge — that part
+  is unchanged. What changed: a demand may carry TRANCHES (shares of the
+  demand with per-tonne values, sourced willingness to pay), and an
+  unserved tonne costs its tranche's value; `SHORTAGE_PENALTY` is the
+  default value of untranched demand, no longer the universal price of
+  failure. Total demand never responds to price — whether the last tranche
+  is worth serving is what became a priced question. Absent tranches ≡ one
+  tranche at the penalty, BIT-EXACT (test-pinned), which is how M17 landed
+  with zero data change.
 - **But the BASELINE must feed itself** (M9.5, enforced by
   `test_no_shortage_in_the_baseline`). Shortage belongs to shocked worlds;
   unmet demand with no shock applied means the curated supply and demand
@@ -249,6 +258,59 @@ Mt. Squaring kills it: a swap would need `a + d == b + c` and
 
 **The regression test is the probe that found the bug**: close every lane
 that carries nothing, and nothing may move.
+
+## What M17 added (tranched demand, probed before designed)
+
+**The mechanism.** Each (node, commodity) demand may split into tranches —
+`{label, share, value}`, shares summing to 1, values strictly DESCENDING
+(canonical order, loader-enforced). Each tranche gets its own shortage
+column: bounded by `share x demand`, costed at `value`. The LP drops the
+cheapest-to-lose buyers first, so "some paid, most did not" is something
+it can choose — the fix for M14's bang-bang overshoot. Tranches are
+SHARES, not tonnes, so `scale_demand` scales every tranche with the demand
+and needed no change; `apply()` passes tranches through by reference like
+`raw`.
+
+**The price identity, re-derived by probe (scipy 1.18.1, 2026-08-25)
+BEFORE the engine was touched.** Demand's second appearance in the LP is
+now SEVERAL bounds, and one more tonne of demand raises each by its share:
+
+    price = dual(IN row) + sum_k share_k x upper_dual(tranche_k)
+
+Probed in all five regimes — slack, interior shortage, tranche at bound,
+full cut-off, exactly-at-a-boundary — agreeing with perturb-and-resolve to
+1e-6 every time, and reducing exactly to M3.5's identity for one tranche.
+`shortage_bound_dual` on a price record is now that weighted sum (same
+record shape, all M3.5 consumers unchanged); the per-tranche bound duals
+are in `solution.shortage_detail`. At a cut-off tranched node the price is
+`sum share_k x value_k` — the demand-weighted average of what its buyers
+would have paid — NOT the flat penalty. Tests asserting "cut-off price ==
+SHORTAGE_PENALTY" are true only for untranched demand.
+
+**Two probe surprises worth keeping.** (1) `verify_prices` needed ZERO
+changes: it perturbs via `scale_demand`, which scales every tranche bound
+with the demand — exactly the pro-rata question the reported price
+answers. The referee and the report were already asking the same question.
+(2) The engineered tranche-boundary case is NOT a kink for that pro-rata
+question, because the bounds move WITH the demand; the old kink kinds
+(supply exactly exhausted) are unchanged and verify_prices remains the
+referee.
+
+**Shapes: detail is added, never substituted.** `solution.shortages` keeps
+its locked M0 shape (the sum over tranches; invariant-pinned as
+aggregate == sum of detail). `solution.shortage_detail` is new:
+`{node, commodity, tranche, share, value, demand, unmet, served,
+bound_dual}` — explicitly tranched demand reports ALL its rows (served
+included: "the captive core was fed" is half the story), untranched
+demand only where it goes short. `Diff.shortage_detail_changes` mirrors
+it.
+
+**A layout warning for M18.** Tranche columns shift `_index`'s column
+layout, and the M3.5 tie-break weighs columns by index — so when the
+DATASET gains tranches, exact ties may legitimately re-break into a
+different equally-cheap plan (freight_delta 0). Expected, not a bug; a
+flow change with a REAL freight delta means a tranche value or the
+revealed-preference floor is wrong.
 
 ## What M4 added (the map, and two traps)
 
