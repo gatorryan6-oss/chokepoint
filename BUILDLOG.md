@@ -33,8 +33,8 @@ Entry format:
   the 2026 Hormuz backtest that scores them — and M10 did, with the results
   two bullets down.
 - **PHASE 3 IS UNDER WAY: contested-strait rationing (DATA_NOTES fix #6),
-  chosen by the human on 2026-08-25. Next milestone: M11 (sourcing pass
-  3).** The spec is `chokepoint_phase3_kickoff.md` — M11 through M15,
+  chosen by the human on 2026-08-25. M11 is committed; next milestone:
+  M12 (the mechanism in the engine).** The spec is `chokepoint_phase3_kickoff.md` — M11 through M15,
   committed after an adversarial review pass (kickoff-spec-reviewer,
   2026-08-25); read it before touching the engine. In one line: price a
   contested strait's war-risk per tonne from sourced components
@@ -242,6 +242,64 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M11: Sourcing pass 3 — the price of a contested strait
+
+- Shipped: the M11 findings memo in `DATA_NOTES.md`, accounting for all
+  four hunt targets by name, with **11 new sources actually retrieved and
+  read** (two of them PDFs — the 19-page Howden Re Hormuz report and the
+  US Grains Council vessel sheet — pulled by WebFetch and extracted with
+  pypdf, the M1/M6 pattern). **(a) FOUND:** the war-risk premium is an
+  AWRP, % of hull value **per transit** — a full trajectory from calm-2025
+  ~0.10–0.125% through 4Q25's 0.5%, pre-war 0.25%, March 2–3%, a ~5% peak
+  (Lloyd's CEO, Mar 19), a 2Q26 indicative band of 1–5% (worked example
+  2%), to July's 3–10%. **(b) FOUND:** VLCC ~$100M (triangulated across
+  three documents), LNG carrier $200–300M avg ~$250M (Howden), Kamsarmax
+  bulker $35–45M. **(c) FOUND:** VLCC 1.9–2.2 M bbl ≈ 273 kt (EIA), LNG
+  ~72 kt per 170k m³ (Riviera), Panamax grain 60–69 kt (USGC).
+  **(d) FOUND, and it bounds M14:** Iran ran a permission-and-vetting
+  regime (no premium models a veto); P&I cover vanished for a period then
+  reinstated at price; traffic stayed ~95% down THROUGH a ceasefire
+  (2Q26); and **~37% of Qatar's LNG capacity was physically offline after
+  the Ras Laffan strikes — so the observed −93.2% LNG collapse partly IS
+  supply destruction the backtest deliberately does not impose, and M14
+  must not chase the full figure.** Implied asymmetry preview at 2%:
+  crude ~$7.3/t, grain ~$10.8/t, LNG ~$69/t — the kickoff's
+  order-of-magnitude recollection survives sourcing at ~9×. No data
+  changed. **Checkpoint met:** memo accounts for (a)–(d) by name; every
+  new sources-table entry was retrieved and read this session; suite
+  untouched at 168 passed, 1 skipped; `verify.py` PASS.
+
+- Deferred:
+  * **Five documents refused automated fetch (403)** — both S&P/Marsh
+    articles, Strauss Center, PropertyCasualty360, CNBC's Frontline
+    interview — recorded in the memo so the hunt is not repeated.
+    Lloyd's List Intelligence's weekly Hormuz transit briefs are a lead
+    for extending (d), 3Q26 scope.
+  * **Three argued choices deliberately left for M12**, listed at the end
+    of the memo: the severity-1.0 rate (band 1–5%, candidate central
+    2–3%), hull-only vs hull+cargo premium, and the stylized-cost-unit
+    mapping ($/t vs model freight units — the asymmetry is unaffected
+    either way, the absolute bite is not).
+
+- Open bugs: none.
+
+- Decisions:
+  * **Conflicting pre-war baselines are recorded, not smoothed.** Howden's
+    own table says ~0.10–0.125% while its prose (and three other sources)
+    say 0.25% — likely calm-2025 vs eve-of-war bases. Both are in the
+    trajectory table; M12 argues from the table, not from a tidied number.
+  * **Source credibility is labelled in the table itself.** Fairway ETA
+    and Martool are commercial reference pages and say so; the 2Q26 rate
+    anchor happens to come from the weakest tier, which is exactly the
+    kind of thing the label exists to surface.
+  * **The (d) evidence reshapes M14's success criterion** — direction plus
+    a substantial share of magnitude, never the full −93.2%, because Ras
+    Laffan burning is inside that number. Written into the memo as the
+    milestone's most consequential finding.
+  * **Iran's own per-transit fee (~$2M/vessel, some paid in yuan) is
+    recorded as supporting the cost-adder shape** — roughly $7/t on a
+    VLCC cargo, the same order as the implied crude insurance premium.
 
 ## 2026-08-25 — M10: Re-baseline and re-run the backtest (Phase 2 complete)
 

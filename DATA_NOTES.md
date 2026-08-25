@@ -1610,3 +1610,175 @@ lands and LNG collapses, the test must keep passing.
   it by construction. What the backtest genuinely tests is the
   distribution — who gets cut, who reroutes, who pays — and that is where
   hardening moved the model toward reality.
+
+---
+
+## M11 findings memo — Phase 3 sourcing pass (2026-08-25)
+
+The hunt: price a contested strait. Four targets from the Phase 3 kickoff —
+**(a)** war-risk premium rates for Hormuz through the 2026 disruption,
+**(b)** representative hull values, **(c)** cargo per transit, **(d)**
+evidence of the NON-price rationing a premium cannot represent. All four
+came back with retrieved documents. **No data changed this milestone** —
+everything below is input to M12's derivation, recorded here first.
+
+### New sources (all retrieved and read 2026-08-25)
+
+| id | document | published | retrieved |
+|---|---|---|---|
+| `howden_hormuz` | [Howden Re Business Intelligence — Strait of Hormuz: (Re)insurance impact from recent events in the Middle East](https://www.howdenre.com/sites/howdenre.howdenprod.com/files/2026-03/HowdenRe_Strait_of_Hormuz_report_March272026.pdf) — 19-page PDF, text extracted with pypdf | 2026-03-26 | 2026-08-25 |
+| `fairway_wri` | [Fairway ETA — War Risk Insurance 2026: The Hidden Cost of Shipping](https://www.fairwayeta.com/insights/war-risk-insurance-2026-hidden-cost-shipping) — commercial industry blog, labelled accordingly | May 2026 | 2026-08-25 |
+| `national_wri` | [The National — Shipping insurance surges again as attacks intensify over Strait of Hormuz](https://www.thenationalnews.com/business/2026/07/17/war-risk-shipping-premium-surges-again-as-tensions-escalate-at-strait-of-hormuz/) | 2026-07-17 | 2026-08-25 |
+| `khaleej_wri` | [Khaleej Times — Strait of Hormuz reopening won't mean cheaper shipping as insurance premiums surge](https://www.khaleejtimes.com/world/strait-hormuz-reopening-shipping-costs-insurance-premiums) | 2026 | 2026-08-25 |
+| `gulfnews_1225` | [Gulf News — Global shipping rates surge to multi-year highs, raising costs for oil, LNG](https://gulfnews.com/business/energy/global-shipping-rates-surge-to-multi-year-highs-raising-costs-for-oil-lng-1.500377094) | 2025-12-14 | 2026-08-25 |
+| `yahoo_pandi` | [Yahoo Finance — Shipping Costs Surge as Insurers Drop War Risk Protection in Gulf](https://finance.yahoo.com/news/shipping-costs-surge-insurers-drop-143000136.html) | March 2026 | 2026-08-25 |
+| `newsonair_0410` | [NewsOnAir (All India Radio) — Maritime traffic through Strait of Hormuz remains restricted despite two-week ceasefire](https://www.newsonair.gov.in/maritime-traffic-through-strait-of-hormuz-remains-restricted-despite-two-week-ceasefire-between-tehran-washington) | 2026-04-10 | 2026-08-25 |
+| `eia_tankers` | [EIA Today in Energy — Oil tanker sizes range from general purpose to ultra-large crude carriers on AFRA scale](https://www.eia.gov/todayinenergy/detail.php?id=17991) | 2014-09-16 | 2026-08-25 |
+| `riviera_lng` | [Riviera Maritime Media — LNG shipping by numbers](https://www.rivieramm.com/opinion/opinion/lng-shipping-by-numbers-36027) | 2015-08-21 | 2026-08-25 |
+| `usgc_vessels` | [US Grains Council — Common Grain Vessel Sizes](https://grains.org/mexico/wp-content/uploads/sites/7/2018/02/USGC-Grain-Vessels-12-13-17.pdf) — 1-page PDF, text extracted with pypdf | 2017-12-13 | 2026-08-25 |
+| `martool_kmx` | [Martool — Kamsarmax Bulk Carrier: Size, Cargo, Rates and BPI](https://martool.com/markets/vessels/bulk-carriers/kamsarmax) — commercial reference page, labelled accordingly | 2024 figures | 2026-08-25 |
+
+**Not retrievable by automated fetch (403), recorded so the next hunt does
+not repeat it:** S&P Global Commodity Insights (two Marsh-quoting articles,
+2026-03-30 and 2026-07-22), Strauss Center's Hormuz insurance-market page,
+PropertyCasualty360 (2026-03-18), CNBC's Frontline interview (2026-06-11),
+Natural Gas Intelligence. Lloyd's List Intelligence publishes weekly
+"Strait of Hormuz Brief" transit counts — found late, 3Q26 scope, a lead
+for anyone extending (d). Nothing from any of these enters the record.
+
+### (a) War-risk premium rates — FOUND, with a full trajectory
+
+The premium is an **Additional War Risk Premium (AWRP), quoted as a
+percentage of hull (vessel) value, charged PER TRANSIT** of the listed
+area (`howden_hormuz` states the basis explicitly in its rate table;
+`khaleej_wri` and `fairway_wri` agree). That is exactly the shape the
+Phase 3 mechanism needs. The trajectory, each point from a retrieved
+document:
+
+| period | rate (% of hull value, per transit) | source |
+|---|---|---|
+| calm 2025 | ~0.10–0.125% | `howden_hormuz` rate table; `fairway_wri` |
+| 4Q25, after the Nov 2025 tanker seizure | ~0.5% | `gulfnews_1225` |
+| pre-war eve (to 2026-02-28) | ~0.25% | `howden_hormuz` prose; `national_wri`; `fairway_wri` |
+| early March 2026 | 1–3% | `howden_hormuz` (table: 2–3%); `fairway_wri` |
+| peak, ~Mar 19 | ~5% (Lloyd's CEO Tiernan); 5–10% quoted for US/UK/Israel-linked | `howden_hormuz`; `fairway_wri` |
+| **2Q26 (May, indicative)** | **1–5%, worked VLCC example at 2%** | `fairway_wri` |
+| July 2026 | 3–10% (Marsh); 3–8% | `national_wri`; `khaleej_wri` |
+
+Two honest wrinkles, recorded rather than smoothed: `howden_hormuz`'s own
+table says pre-conflict ~0.10–0.125% while its prose (and everyone else)
+says 0.25% — likely calm-2025 vs eve-of-war bases; both are kept. And the
+only in-quarter 2Q26 figure comes from `fairway_wri`, a commercial blog —
+the strongest documents (Howden, Lloyd's CEO quote) bracket 1Q26 instead.
+**M12 must pick the severity-1.0 rate from this table and argue it**; the
+candidate is the 2Q26 indicative band 1–5% with a central 2–3%, which is
+also consistent with interpolating Howden's March 2–3% toward July's 3–10%.
+
+Also found and kept: Howden's Black Sea 2022 comparison (~5% war cover),
+its warning that annual Gulf war cover no longer exists (voyage-by-voyage
+only — a structural repricing), and that **cargo war risk can roughly
+double the bill** when the cargo is insured too ("the cargo could now be
+worth almost the same value as the ship"). M12 decides hull-only vs
+hull+cargo and writes the reasoning.
+
+### (b) Hull values — FOUND, one per commodity class
+
+* **Crude (VLCC): ~USD 100M.** Triangulated across three retrieved
+  documents that each use it as *the* example: `yahoo_pandi` (explicitly
+  "a $100-million Very Large Crude Carrier"), `howden_hormuz` ($100M
+  vessel in its transit arithmetic), `gulfnews_1225` ($100M tanker).
+* **LNG carrier: USD 200–300M, average ~250M.** `howden_hormuz`:
+  "industry experts suggest the average value of most tankers/LNG values
+  are between USD 200-300m", and its own arithmetic assumes $250M.
+  Cross-check from a different era: `riviera_lng` (2015) put a ~170,000 m³
+  newbuild at $200–210M. The kickoff's recollection said $200–250M —
+  sourcing moved the top of the range UP.
+* **Grain bulker (Panamax/Kamsarmax): USD 35–45M newbuild, ~$25–38M
+  5-year-old** (`martool_kmx`, 2024 figures; Kamsarmax is the modern
+  standard hull in the Panamax class).
+
+### (c) Cargo per transit — FOUND, one per commodity class
+
+* **Crude, VLCC: 1.9–2.2 million barrels** (`eia_tankers`). At the
+  dataset's sourced 7.33 bbl/tonne (`jodi_conversion`): **~259–300 kt,
+  central ~273 kt** per transit.
+* **LNG, standard ~170,000 m³ carrier: ~72,000 t fully loaded**
+  (`riviera_lng`). Physics, not market data — the 2015 date is harmless.
+* **Grain, Panamax: 60,000–69,000 t** of corn/sorghum (`usgc_vessels`;
+  Kamsarmax 69–71 kt, Supramax 40–60 kt also recorded there).
+
+### What the components imply (derived preview — NOT yet in the dataset)
+
+At a given AWRP rate `r`, premium per tonne = `r × hull ÷ cargo`. At the
+2Q26 worked-example rate of 2%:
+
+| commodity | hull | cargo/transit | implied premium |
+|---|---:|---:|---:|
+| crude (VLCC) | $100M | ~273 kt | **~$7.3/t** |
+| LNG (174k m³) | ~$250M | ~72 kt | **~$69/t** |
+| grain (Panamax) | ~$35M | ~65 kt | **~$10.8/t** |
+
+**The kickoff's order-of-magnitude recollection survives sourcing: LNG
+carries roughly 9× the war-risk cost per tonne of crude.** Grain sits
+between them — a Panamax's hull-to-cargo ratio is worse than a VLCC's.
+The rate `r` scales all three equally, so the ASYMMETRY is robust to the
+severity choice; only the absolute size depends on it.
+
+**One derivation question M12 must bring to the human before the premium
+enters the dataset:** the model's costs are stylized per-tonne freight
+units (baseline crude prices run ~2–12/t against a shortage penalty of
+1,000), and real Gulf→Asia crude freight is of the same order in $/t — but
+nobody has ever asserted the model unit IS a dollar. Either assert it
+(documented) or scale the premium by the same stylization as freight.
+The asymmetry is unaffected; the absolute bite is not.
+
+### (d) The non-price rationing — FOUND, and it bounds M14's target
+
+The premium mechanism represents fear as a price. The record shows three
+things a price cannot represent, and one it partially can:
+
+* **Permission, not price, gated the strait.** By 2Q26 Iran ran a
+  selective-passage regime: advance permission, political vetting,
+  IRGC-monitored corridor, with movers being mostly Iranian-linked "dark
+  fleet" or Russian/Chinese-flagged (`newsonair_0410`); Howden's incident
+  log records the first "selective passage: Turkish/Indian ships, IRGC
+  approved" on Mar 13 (`howden_hormuz`). No premium models a veto.
+* **The market itself withdrew for a period.** The P&I clubs issued
+  72-hour war-risk cancellations effective Mar 5 (`yahoo_pandi`,
+  `howden_hormuz`) — coverage unavailable at ANY price — though war
+  markets "reinstated coverage... prices elevated but stabilised" within
+  weeks, and Howden expects owners to "renew to reinstate their previous
+  cover, even at the higher price". So availability rationing was real
+  but transient; price rationing is the durable regime.
+* **Part of the LNG collapse was SUPPLY DESTRUCTION, not rationing.**
+  Ras Laffan was struck twice (Mar 4, Mar 19) and **~37% of Qatar's LNG
+  capacity was offline** (`howden_hormuz`). This matters for scoring M14:
+  the observed −93.2% LNG-through-Hormuz collapse mixes transit
+  unwillingness with production that physically stopped, and the backtest
+  scenario deliberately imposes no production shut-ins (M3/M10 method).
+  **A perfect rationing mechanism should therefore NOT fully reach
+  −93.2%, and M14's write-up must say so instead of chasing it.**
+* **The suppression outlasted the shooting — evidence that fear priced
+  or unpriced, not physics, was binding.** Traffic stayed ~95% below
+  pre-crisis DURING a two-week ceasefire, with 800+ vessels waiting west
+  of the strait and ~20,000 seafarers stranded (`newsonair_0410`, IMO
+  figures); Windward counted 16 AIS-visible crossings in the week to
+  Mar 22 (`howden_hormuz`); traffic was still at a two-month low in July
+  with ~6,000 seafarers stuck (`national_wri`).
+* **And Iran literally charged a per-transit fee** — up to ~$2M per
+  vessel, some paid in yuan (`newsonair_0410`, `howden_hormuz`) — which
+  IS a per-transit cost on top of insurance, supporting the cost-adder
+  shape of the mechanism. Roughly $7/t on a VLCC's cargo, incidentally —
+  the same order as the implied insurance premium on crude.
+
+### What this means for M12–M14, in one paragraph
+
+The mechanism's inputs are in hand and the shape is confirmed: a
+per-transit cost, proportional to hull value, wildly asymmetric per tonne
+across the three commodities. The severity-1.0 rate needs an argued choice
+(1–5% band, central 2–3%); hull-only vs hull+cargo needs a decision; the
+stylized-cost-unit mapping needs a decision. And M14's success criterion
+is now sharper than the kickoff could make it: reproduce the DIRECTION
+(LNG cut deeper than crude) and a substantial share of the magnitude — but
+the full −93.2% contains Ras Laffan burning, which no transit-cost
+mechanism should be tuned to absorb.
