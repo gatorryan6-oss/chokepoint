@@ -266,3 +266,89 @@ def test_exit_code_flags_a_difference(tmp_path):
     path = _perturbed_world(tmp_path, halve_ukraine_grain)
     assert snapshot.main(["--world", path, "--fixture", str(fx),
                           "--exit-code", "diff"]) == 1
+
+
+# ===================================================================== #
+#  M14 — the severity sweep, the phase's second data product
+# ===================================================================== #
+
+SWEEP = ROOT / "snapshots" / "severity_sweep.json"
+
+
+def _sweep_or_skip():
+    if not SWEEP.exists():
+        pytest.skip("snapshots/severity_sweep.json doesn't exist yet "
+                    "(arrives at M14) — regenerate with "
+                    "`python tools/severity_sweep.py`")
+    return json.loads(SWEEP.read_text(encoding="utf-8"))
+
+
+def test_the_sweep_records_exist_and_are_queryable():
+    """STORE, DON'T JUST DRAW (standing rule). The tipping-point table in
+    DATA_NOTES.md is drawn from these records; if the records were only a
+    table, no later phase could re-plot the curve without re-solving."""
+    data = _sweep_or_skip()
+    assert data["chokepoint"] == "hormuz"
+    assert data["records"], "the sweep file holds no records"
+    assert len(data["records"]) >= 20, (
+        f"only {len(data['records'])} severity steps — the spec asks for a "
+        "ladder dense enough to bracket the flip.")
+    for r in data["records"]:
+        for key in ("severity", "premium_per_tonne", "through_chokepoint",
+                    "pct_change_vs_baseline", "still_sailing", "total_cost"):
+            assert key in r, f"a sweep record is missing {key!r}"
+    # The flip points are the headline the write-up quotes.
+    assert "lng" in data["flip_points"], (
+        "the sweep found no severity at which LNG stops crossing a "
+        "throttled Hormuz — that flip IS the phase's tipping-point result.")
+
+
+def test_the_stored_sweep_still_agrees_with_a_live_solve():
+    """A stored data product that has drifted from the engine is worse than
+    none: it reads as measurement and is memory. This re-solves two rows —
+    severity 0 and the sourced 1.0 — and checks the file still matches.
+
+    If it fires, the sweep is stale, not wrong. Regenerate it:
+        python tools/severity_sweep.py
+    """
+    from tools import severity_sweep as sw
+
+    data = _sweep_or_skip()
+    world = snapshot.load(str(WORLD_FILE))
+    by_sev = {r["severity"]: r for r in data["records"]}
+    for severity in (0, 1.0):
+        assert severity in by_sev, f"the sweep has no severity {severity} row"
+        shocked, sol = sw._solve_at(world, severity)
+        for c in sorted(world.commodities):
+            live = sw._through(shocked, sol, sw.CHOKEPOINT, c)
+            stored = by_sev[severity]["through_chokepoint"][c]
+            assert abs(live - stored) < 1e-4, (
+                f"severity {severity}, {c}: the file says {stored:,.4f} "
+                f"Mt/yr through Hormuz, a live solve says {live:,.4f}. The "
+                "stored sweep is stale — regenerate it with "
+                "`python tools/severity_sweep.py`.")
+
+
+def test_the_sweep_at_severity_zero_is_the_throttle_only_backtest():
+    """The sweep's own consistency check, and the reason its severity-0 row
+    is worth having: it must reproduce `hormuz_2026.json` exactly. If it
+    does not, the sweep is measuring a different world from the backtest it
+    is supposed to be the neighbourhood of."""
+    from engine import shock, solver
+    from tools import severity_sweep as sw
+
+    data = _sweep_or_skip()
+    scn = ROOT / "scenarios" / "hormuz_2026.json"
+    if not scn.exists():
+        pytest.skip("scenarios/hormuz_2026.json is missing")
+    world = snapshot.load(str(WORLD_FILE))
+    shocked = shock.apply(world, shock.load_scenario(scn))
+    sol = solver.solve(shocked)
+    zero = next(r for r in data["records"] if r["severity"] == 0)
+    for c in sorted(world.commodities):
+        live = sw._through(shocked, sol, sw.CHOKEPOINT, c)
+        assert abs(live - zero["through_chokepoint"][c]) < 1e-4, (
+            f"{c}: the sweep's severity-0 row disagrees with "
+            "scenarios/hormuz_2026.json. Either the scenario's throttle "
+            f"factor moved away from severity_sweep.THROTTLE_FACTOR "
+            f"({sw.THROTTLE_FACTOR}), or the sweep is stale.")

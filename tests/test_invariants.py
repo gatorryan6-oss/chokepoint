@@ -878,3 +878,119 @@ def test_closing_one_commodity_leaves_the_others_flowing():
     assert b.total_cost > a.total_cost, (
         "closing the lane to everything was not dearer than closing it to "
         "crude alone — then the new field buys nothing")
+
+
+# ===================================================================== #
+#  M14 — THE CONTESTED BACKTEST
+#  The direction the priced contest produces, encoded. Declared in the
+#  Phase 3 kickoff §5, and armed only because the mechanism succeeded.
+# ===================================================================== #
+
+def _thru_hormuz(sol, commodity):
+    return sum(f["volume"] for f in sol.flows
+               if f["commodity"] == commodity and "hormuz" in f["chokepoints"])
+
+
+def test_the_contested_backtest_cuts_lng_deeper_than_crude():
+    """THE PHASE 3 RESULT, AS A TRIPWIRE.
+
+    The 2026 backtest's dominant error was that the LP handed a contested
+    strait's surviving capacity to LNG while reality cut LNG first and
+    hardest. Phase 3 priced the fear instead of quota-ing the outcome:
+    a per-tonne war-risk premium derived from sourced components (rate x
+    hull value / cargo per transit — an LNG carrier's hull is worth more
+    and carries less, so its per-tonne premium is ~9x crude's). Under the
+    contested backtest the ordering now comes out right — LNG is cut
+    proportionally DEEPER than crude — and that direction is what this
+    guards.
+
+    Bands are deliberately rough, like the M10 tripwire beside it: the
+    point is to catch the mechanism dying, never to freeze today's
+    arithmetic. Observed 2026 (eia_steo_chokepoints, quoted in the
+    scenario file): crude through Hormuz -77.3%, LNG -93.2%. Model at
+    M14: crude -70.9%, LNG -100.0%.
+
+    NOTE the model OVERSHOOTS on LNG rather than falling short, and that
+    is written up in DATA_NOTES M14 — the LP rations bang-bang where
+    reality rationed gradually, and part of the observed -93.2% is Ras
+    Laffan being physically offline (M11 finding (d)), which this
+    scenario deliberately does not impose. Do not "fix" the overshoot by
+    tuning the premium; it is derived data, and tuning it to an outcome
+    is the move M8 forbade at chokepoints and M9 at shortages.
+    """
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    scn_file = ROOT / "scenarios" / "hormuz_2026_contested.json"
+    if not scn_file.exists():
+        pytest.skip("scenarios/hormuz_2026_contested.json doesn't exist yet "
+                    "(arrives at M14) — this invariant arms itself when it does")
+
+    before = solver.solve(world)
+    after = solver.solve(shock.apply(world, shock.load_scenario(scn_file)))
+
+    crude_b, crude_a = _thru_hormuz(before, "crude_oil"), _thru_hormuz(after, "crude_oil")
+    lng_b, lng_a = _thru_hormuz(before, "lng"), _thru_hormuz(after, "lng")
+    assert crude_b > TOL and lng_b > TOL, (
+        "the BASELINE moves no crude or no LNG through Hormuz, so there is "
+        "nothing for the contest to ration — check the dataset before this "
+        "test.")
+    crude_pct = (crude_a - crude_b) / crude_b
+    lng_pct = (lng_a - lng_b) / lng_b
+
+    assert lng_pct < crude_pct, (
+        f"LNG through Hormuz fell {lng_pct:+.1%} against crude's "
+        f"{crude_pct:+.1%} — the contested strait is NOT cutting LNG deeper "
+        "than crude, which is the whole finding Phase 3 exists to produce. "
+        "Observed 2026: LNG -93.2%, crude -77.3%.")
+    assert lng_pct <= -0.80, (
+        f"LNG through Hormuz fell only {lng_pct:+.1%} under the contested "
+        "backtest (model at M14: -100.0%, observed -93.2%). The premium "
+        "asymmetry has stopped biting.")
+    # The regression guard: crude was nearly right at M10 and must survive.
+    assert -0.95 <= crude_pct <= -0.50, (
+        f"crude through Hormuz moved {crude_pct:+.1%}, outside the rough "
+        "band [-95%, -50%] around the observed -77.3%. Pricing the contest "
+        "must not wreck the rows that were already close.")
+
+
+def test_pricing_the_contest_does_not_change_how_much_gets_through():
+    """The mechanism, stated precisely — and it is easy to get backwards.
+
+    Under a BINDING throttle the ceiling fixes how much crosses the strait,
+    so it also fixes how much demand goes unmet. The premium cannot change
+    either. What it changes is WHICH cargo fills the ceiling. That is
+    exactly what DATA_NOTES fix #6 asked for ('how a contested chokepoint
+    rations its remaining capacity'), and stating it as a test stops anyone
+    reading the contested backtest as 'the contest made the shortage worse'.
+    """
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    files = [ROOT / "scenarios" / f
+             for f in ("hormuz_2026.json", "hormuz_2026_contested.json")]
+    if not all(f.exists() for f in files):
+        pytest.skip("both backtest scenarios arrive by M14 — this invariant "
+                    "arms itself when they do")
+
+    sols = [solver.solve(shock.apply(world, shock.load_scenario(f)))
+            for f in files]
+    throttled, contested = sols
+    for s in sols:
+        u = s.utilization_of("hormuz")
+        assert u["utilization"] >= 0.99, (
+            "Hormuz does not bind under a backtest scenario, so this "
+            "invariant's premise (a binding ceiling) does not hold.")
+
+    unmet = [sum(x["volume"] for x in s.shortages) for s in sols]
+    assert abs(unmet[0] - unmet[1]) <= 0.5, (
+        f"unmet demand moved {unmet[0]:,.1f} -> {unmet[1]:,.1f} Mt/yr when "
+        "the contest was priced onto an already-binding throttle. With the "
+        "ceiling fixed, total delivered tonnage is fixed and so is the "
+        "deficit — the premium re-sorts the queue, it does not shorten it.")
+    # ...and the composition really did move, or the test above is vacuous.
+    def by_key(s):
+        return {(x["node"], x["commodity"]): x["volume"] for x in s.shortages}
+    assert by_key(throttled) != by_key(contested), (
+        "the contested backtest produced an identical shortage composition "
+        "to the throttle-only one, so the premium changed nothing at all.")

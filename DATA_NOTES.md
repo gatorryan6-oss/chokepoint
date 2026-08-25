@@ -2074,3 +2074,234 @@ Sakhalin gas that in reality never stopped.
 A per-commodity closure is still a restriction: it only ever takes columns
 away from the LP, so `is_restriction()` keeps returning true for it and the
 monotonicity tripwire stays armed on every scenario that uses it.
+
+---
+
+## M14 — the backtest, contested (2026-08-25)
+
+The milestone Phase 3 exists for. M10 left the 2026 Hormuz backtest with one
+dominant error: the LP handed a contested strait's surviving capacity to LNG
+(−31.6%) while reality cut LNG first and hardest (−93.2%). Phase 3's bet was
+that pricing the fear — a per-tonne war-risk premium derived from sourced
+components, never tuned to the answer — would make the LNG-first collapse
+*emerge*. This section is the measurement.
+
+**Short version: it emerged, and it overshoots. And a large part of the gap
+had already closed at M13, for a reason nobody predicted.**
+
+No new sources were consulted for this milestone. Every figure below is
+either measured from the model this session, or an observed figure already
+in the sources table (`eia_steo_chokepoints`, `eia_steo_3d`,
+`doe_rglng_uprate`, `jodi_conversion`), quoted in `scenarios/hormuz_2026.json`.
+
+### First, a correction to M10's conclusion
+
+M10 wrote that the LNG miss was "byte-identical under either throttle
+factor — proof it is a model question, not a data one." **The measurement
+was right and the inference was too broad.** Byte-identical under two
+factors rules out the *throttle factor*. It does not rule out the rest of
+the dataset, and M13 — a milestone about physical transport mode on five
+overland lanes, with no connection to Hormuz at all — moved the LNG row
+further than the entire contest mechanism did.
+
+Re-run on the same scenario file, same throttle, nothing else changed:
+
+| world | LNG through Hormuz, baseline → throttled | |
+|---|---:|---:|
+| M12 (pre-M13) | 70.7 → 48.4 Mt/yr | **−31.6%** |
+| M13 (now) | 85.3 → 14.9 Mt/yr | **−82.6%** |
+
+The M12 figure reproduces M10's published −31.6% to the digit, which is how
+the harness was checked before anything was concluded from it.
+
+**Why a lane in Canada moved a number in the Persian Gulf.** Before M13, a
+rail lane let US LNG reach the Pacific cheaply, so all 113.2 Mt of American
+LNG was sold and the world's spare LNG capacity sat on **Qatar** (14.6 Mt
+idle) and West Africa (3.7). Spare capacity *inside* the strait is no use
+when the strait closes — so the LP had no substitute for Gulf LNG and kept
+pushing it through. M13 removed the fiction, and the idle margin moved onto
+the **United States**, which is where the world's swing LNG supply actually
+is. Now when Hormuz throttles, American cargoes fill the gap and Qatari LNG
+stops sailing. **The location of spare capacity is what makes Gulf LNG
+substitutable, and the model had it in the wrong place.**
+
+An independent check nobody fitted, using two sourced figures: observed LNG
+through Hormuz in the 2025 baseline was 11.7 Bcf/d (`eia_steo_chokepoints`)
+= **87.7 Mt/yr** at the sourced 48.7 Bcf/Mt (`doe_rglng_uprate`).
+
+| model baseline LNG through Hormuz | vs 87.7 observed |
+|---|---:|
+| pre-M13 | 70.7 Mt/yr — **19.4% low** |
+| post-M13 | 85.3 Mt/yr — **2.7% low** |
+
+M13 was argued entirely on physical grounds (an LNG cargo is a ship's cargo;
+overland gas is pipeline gas) with no reference to Hormuz. It landed the
+strait's LNG traffic within 3% of a sourced figure.
+
+### The three-column table
+
+Model figures are per-producer **crude sold** (`production_used`, what
+`Diff.production_changes` reports) and commodity volume through Hormuz.
+"M10" is the throttle-only backtest as published, on the pre-M13 world;
+"throttle-only" is that same scenario file re-run on today's world;
+"contested" is `scenarios/hormuz_2026_contested.json` — the identical
+throttle plus `contest_chokepoint` at severity 1.0, the sourced 2Q26 rate.
+
+| | M10 (published) | throttle-only (now) | **contested** | observed | observed figures |
+|---|---:|---:|---:|---:|---|
+| Saudi crude sold | −16.7% | −16.0% | **−9.5%** | **−26.6%** | 9.17 → 6.73 M b/d, `eia_steo_3d` |
+| Iraqi crude sold | −78.7% | −78.7% | **−78.7%** | **−55.3%** | 3.40 → 1.52 M b/d, `eia_steo_3d` |
+| Kuwaiti crude sold | −87.8% | −87.8% | **−87.8%** | **−61.8%** | 2.07 → 0.79 M b/d, `eia_steo_3d` |
+| Iranian crude sold | 0.0% | 0.0% | **0.0%** | — | not quoted in the retrieved tables |
+| Qatari LNG sold | −34.5% | −88.7% | **−100.0%** | — | see Ras Laffan caveat below |
+| crude through Hormuz | −78.6% | −74.6% | **−70.9%** | **−77.3%** | oil transit 21.6 → 4.9 M b/d |
+| **LNG through Hormuz** | **−31.6%** | **−82.6%** | **−100.0%** | **−93.2%** | 11.7 → 0.8 Bcf/d, `eia_steo_chokepoints` |
+| grain through Hormuz | −44.9% | −44.9% | **−100.0%** | — | no counterpart; see below |
+
+Headline numbers of the contested run: total system cost 13,008 → 286,625
+(+2,103%), **273.3 Mt/yr of demand unmet — the same total as throttle-only**,
+350.1 Mt/yr of Gulf production stranded, Hormuz binding at 100.0% with a
+congestion rent of 978.17/t. The reroute list is the M10 story intact: the
+sourced Saudi East-West bypass pipeline opens at 249.0 Mt/yr and Oman
+re-exports outside the strait (`oman → europe_med` 29.5 → 139.0,
+`oman → southeast_asia` 0 → 99.0).
+
+### What the contest actually does — and it is easy to state backwards
+
+**Under a binding throttle, the premium does not change how much crosses the
+strait. The ceiling does. The premium changes WHICH cargo crosses.**
+
+Unmet demand is 273.3 Mt/yr with the contest and 273.3 without it, to the
+decimal. Total delivered tonnage is pinned by the 244.0 Mt/yr ceiling, so
+the total deficit is pinned too; the premium re-sorts the queue rather than
+shortening it. What moves is the composition:
+
+| unmet demand | throttle-only | contested |
+|---|---:|---:|
+| china crude | 189.1 | 158.7 |
+| india LNG | — | 14.9 |
+| iran grain | — | 10.6 |
+| saudi/iraq/kuwait/uae/qatar grain | 12.7 | 17.6 |
+| japan + south korea + turkey LNG | 52.2 | 52.2 |
+| south africa crude | 19.5 | 19.5 |
+| **total** | **273.5** | **273.5** |
+
+That is exactly what `DATA_NOTES` fix #6 asked for — "how a contested
+chokepoint rations its remaining capacity" — and it is now pinned by
+`test_pricing_the_contest_does_not_change_how_much_gets_through`, so nobody
+can read the contested backtest as "the contest made the shortage worse".
+
+**A hand-check that validates the mechanism inside the duals.** The Hormuz
+congestion rent is 989.168200/t under the throttle alone and 978.173200/t
+with the contest. The fall is **10.995000**, which is *exactly* the crude
+war-risk premium at severity 1.0 — agreement to 5e-15. Crude is the marginal
+cargo through the strait, so one more tonne of capacity is worth exactly the
+premium less than it was. The rent (scarcity, the solver's dual) and the
+premium (fear, the data) are separable, and that is the decomposition M15
+puts on the chokepoint panel.
+
+### The tipping point — the phase's second data product
+
+`python tools/severity_sweep.py` re-solves the throttled world at 30
+severities and writes `snapshots/severity_sweep.json`. Store, don't just
+draw: the table below is drawn from those records, and
+`tests/test_snapshot.py` re-solves two rows on every run so a stale file
+cannot pass as a measurement.
+
+| severity | crude $/t | grain $/t | LNG $/t | crude Mt | grain Mt | LNG Mt |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.00 | 0.00 | 0.00 | 0.00 | 213.6 | 15.5 | 14.9 |
+| 0.05 | 0.55 | 0.81 | 5.21 | 213.6 | 15.5 | 14.9 |
+| 0.09 | 0.99 | 1.45 | 9.38 | 213.6 | 15.5 | 14.9 |
+| **0.10** | 1.10 | 1.62 | **10.42** | 228.5 | 15.5 | **0.0** |
+| 0.20 | 2.20 | 3.23 | 20.83 | 230.6 | 13.3 | 0.0 |
+| 0.50 | 5.50 | 8.08 | 52.08 | 236.7 | 7.3 | 0.0 |
+| 0.75 | 8.25 | 12.12 | 78.13 | 236.7 | 7.3 | 0.0 |
+| **1.00** | **10.99** | **16.15** | **104.17** | **244.0** | **0.0** | **0.0** |
+| 2.00 | 21.99 | 32.31 | 208.33 | 244.0 | 0.0 | 0.0 |
+
+Bisected rather than read off the grid, because a tipping point quoted from
+a grid is a statement about the grid:
+
+* **LNG stops crossing a throttled Hormuz at severity 0.0958 — a war-risk
+  premium of $9.98 per tonne.** The sourced 2Q26 rate is **10.4× that.**
+* **Grain stops at severity 0.8993 — $14.53 per tonne.** The sourced rate is
+  only 1.1× that, so the grain result at severity 1.0 is a knife-edge: it
+  sits 10% of a severity point past the flip.
+* **Crude never stops.** It takes the whole ceiling from severity 0.10 up.
+
+In one line: **the model's LNG stops sailing once war-risk insurance costs
+about ten dollars a tonne, and 2Q26 charged a hundred.** That is the
+project's answer to "price the fear, not the outcome", and the number was
+derived from hull values and cargo sizes before anyone looked at what it
+would do.
+
+### What the model gets wrong, said out loud
+
+**1. It overshoots, and the overshoot is structural.** Observed LNG through
+Hormuz fell 93.2%, not 100%. Reality kept 0.8 Bcf/d (6.0 Mt/yr) sailing at a
+premium the model says is ten times too high for any of it to move. The
+model cannot reproduce that residual, and the reason is the formulation, not
+the data: **a linear programme with a uniform shortage penalty rations
+bang-bang.** Every commodity's unmet tonne costs `SHORTAGE_PENALTY`, so the
+LP simply passes the cheapest-to-deliver tonne, and any premium asymmetry
+larger than the freight differences decides the whole allocation. Tested
+directly against M10's alternative target, which adds the observed LNG
+transit to the ceiling:
+
+| ceiling | severity 0 | severity 1.0 |
+|---|---|---|
+| 244.0 Mt (factor 0.1578) | crude 213.6, LNG 14.9, grain 15.5 | crude **244.0**, LNG 0.0, grain 0.0 |
+| 250.0 Mt (factor 0.1617) | crude 219.7, LNG 14.9, grain 15.5 | crude **250.0**, LNG 0.0, grain 0.0 |
+
+Widening the strait by exactly the 6 Mt of LNG that really did cross gives
+that 6 Mt to **crude**. The model has no way to say "some LNG paid and most
+did not", because nothing in it distinguishes one LNG shipper's willingness
+to sail from another's. That is the residual the Phase 3 spec asked to be
+measured and reported rather than tuned away, and it has a name: **the
+model prices fear, and fear in reality is distributed.**
+
+**2. The grain result has no counterpart in reality.** Gulf grain imports
+did not stop in 2026. The model stops them entirely at severity 1.0 — and
+the sweep shows why to distrust it: the grain flip is at 0.8993, so it is a
+knife-edge outcome rather than a robust one. Grain's premium (16.15/t) sits
+close to crude's (10.995/t), which is exactly where bang-bang rationing is
+least trustworthy.
+
+**3. Part of the observed −93.2% is not the model's to explain.** M11's
+finding (d): roughly 37% of Qatar's LNG capacity was physically offline
+after the Ras Laffan strikes. The contested backtest imposes no production
+shut-in, so a share of the observed collapse is supply destruction the
+scenario deliberately does not model. **The model must not be credited with
+explaining that part** — which is another reason the honest verdict is
+"overshoots" rather than "nearly exact".
+
+**4. The crude rows moved slightly away from observed, and that is the
+trade.** Saudi crude sold −16.0% → −9.5% against an observed −26.6%, and
+crude through Hormuz −74.6% → −70.9% against −77.3%. With LNG and grain
+priced out, crude inherits the whole ceiling, so less Saudi crude is
+stranded. Worth noting in absolute terms, though: under the contest crude
+through Hormuz is **244.0 Mt/yr, which IS the observed 2Q26 oil transit**
+(4.9 M b/d at 7.33 bbl/tonne) — the percentage differs because the model's
+2025 baseline through the strait (839.8 Mt/yr) is 22% below the observed
+1,075.6, a 31-node model carrying three commodities.
+
+### The verdict
+
+The mechanism works. LNG through a contested strait is cut proportionally
+deeper than crude — the ordering reality had and the model never previously
+produced — and it falls out of a premium built from hull values and cargo
+sizes, with nothing calibrated to the outcome. Both directions are now
+tests: `test_the_contested_backtest_cuts_lng_deeper_than_crude` and
+`test_pricing_the_contest_does_not_change_how_much_gets_through`, alongside
+M10's untouched throttle-only tripwire.
+
+The honest scoring, though, is that **the priced contest is not the whole
+explanation and it is not even most of it.** Of the gap between M10's
+−31.6% and the observed −93.2%, roughly four-fifths closed at M13 by
+deleting a fiction about Canadian railways, and the contest then carried it
+past the target to −100%. The premium's real contribution is better read
+from the sweep than the backtest: it says the model's LNG stops sailing at
+$10/t, that 2Q26 charged $104/t, and therefore that **insurance alone is
+more than sufficient to explain a Gulf LNG collapse — the interesting
+question is no longer why LNG stopped, but why 6 Mt of it kept going.**
