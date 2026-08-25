@@ -309,7 +309,14 @@ In priority order, if someone wants to harden this dataset:
 
 **New, and now the most urgent item on this list:**
 
-8. **LNG SUPPLY IS UNDERSTATED AND THE BASELINE IS IN SHORTAGE.** M9 sourced
+8. ~~**LNG SUPPLY IS UNDERSTATED AND THE BASELINE IS IN SHORTAGE.**~~
+   **Done at M9.5, and the diagnosis was wrong twice.** The recalled
+   producers were roughly right; the error was European demand (20.0 vs a
+   sourced 16.9 Bcf/d) plus southeast_asia counting Malaysia alone. Both
+   sides of the LNG balance now reconcile to the sourced global total within
+   0.5%, the baseline is shortage-free, and `test_no_shortage_in_the_baseline`
+   guards it. Superseded text follows for the record:
+   **LNG SUPPLY IS UNDERSTATED AND THE BASELINE IS IN SHORTAGE.** M9 sourced
    the LNG *demand* side and left *supply* on recollection, which broke a
    global identity: world LNG supply is 377 Mt against 381 Mt of demand, so
    the undisturbed baseline carries a 4.1 Mt shortage and **every LNG price
@@ -1262,3 +1269,177 @@ worth naming, because pipeline capacity is what decides how much Gulf and
 Russian crude can escape a closed strait — they are load-bearing in exactly
 the scenarios this project exists to run. Census expectations are stated, not
 gated, and this is the stated expectation meeting reality one more time.
+
+---
+
+## M9.5 — the LNG balance, reconciled (2026-08-25)
+
+M9 sourced LNG demand, left supply on recollection, and broke a global
+identity: world LNG supply came out *below* world LNG demand, so the
+undisturbed baseline carried a 4.1 Mt shortage and every LNG price sat at the
+penalty. This milestone fixes it. **The diagnosis was twice not what was
+expected, and both surprises are worth recording.**
+
+### Surprise 1: the five recalled producers were roughly right
+
+The M9 entry pointed here — 51 Mt of LNG supply, 14% of the total, sitting on
+recollection across five producers. The obvious story was that they were
+understated. **They were not.** Checked against EIA IES dry natural gas
+exports (2024, Bcf/d):
+
+| node | recalled | measured | verdict |
+|---|---:|---:|---|
+| west_africa | 2.20 | **2.24** (Nigeria 1.79 + Angola 0.45 + Gabon 0) | confirms |
+| oman | 1.40 | **1.55** | close |
+| uae | 0.80 | **0.78** | confirms |
+| norway | 0.60 | *unusable* — 12.19 total, almost all piped to Europe | keeps recollection |
+| north_africa | 1.80 | *unusable* — Algeria 4.73, mostly Medgaz and Transmed | keeps recollection |
+
+Sourcing all three usable ones moves the world balance by **less than 0.2
+Bcf/d**. Had M9.5 stopped at "harden the supply side", it would have hardened
+the right numbers and not fixed the problem.
+
+Norway and north_africa **stay `recollection` by measurement rather than by
+neglect**, and their notes now carry the measurement that disqualified the
+series — which is a better state than before, even though the tier did not
+change.
+
+### Surprise 2: the error was in European demand
+
+`eia_lng_2025` reports European LNG imports rising **29% (3.8 Bcf/d)** in
+2025. That pins the total: 3.8 ÷ 0.29 = 13.1 Bcf/d in 2024, so **16.9 Bcf/d
+in 2025**. The dataset carried **20.0** across europe_nw (12.0), europe_med
+(6.0) and the UK (2.0) — **18% too high**.
+
+M1's own note on europe_nw *mentions* the +29% but never anchored the total
+to it, so three separately-plausible figures summed to something the source
+contradicts. The three are now shares of the sourced total, in M1's original
+proportions:
+
+| node | was | now | tier |
+|---|---:|---:|---|
+| europe_nw | 12.0 | **10.14** | derived from a sourced total |
+| europe_med | 6.0 | **5.07** | derived from a sourced total |
+| united_kingdom | 2.0 | **1.69** | was recollection |
+
+**The total is sourced; the 60/30/10 split is not** and stays derived.
+Türkiye is excluded — `eia_lng_2024` says "Europe (including Türkiye)" when
+it means to include it, so plain "European countries" reads as excluding it,
+and turkey keeps its own recalled 1.5.
+
+### And one aggregation bug: southeast_asia counted Malaysia alone
+
+The `southeast_asia` node stands for Malaysia, Brunei, Indonesia, Vietnam,
+the Philippines, Thailand and Singapore everywhere else in the dataset — its
+crude note reads "Malaysia 0.37 + Brunei 0.09", its grain notes name
+Indonesia, Vietnam and the Philippines. **Its LNG production counted Malaysia
+and nothing else.**
+
+| | was | now |
+|---|---:|---:|
+| production | 3.70 (Malaysia) | **6.40** (Malaysia 3.78 + Indonesia 2.00 + Brunei 0.62) |
+| consumption | 1.00 (recollection) | **3.98** (regional gas imports) |
+| net export | +2.70 | **+2.42** |
+
+Both sides were wrong and **they were wrong in the same direction**, so the
+node's *net* position barely moved — and the net is all that reaches the rest
+of the world, since a net exporter meets its own demand across the free
+domestic arc. Fixing only the production side would have manufactured 2.7
+Bcf/d of LNG that does not exist. **That is M9's error exactly, and it was
+one edit away from being repeated.**
+
+Consumption is taken **gross on purpose**: some of that 3.98 is Myanmar
+pipeline gas into Thailand and some is intra-regional piping to Singapore, so
+it slightly overstates LNG demand. That is the conservative direction, it
+needs no split this project cannot source, and it is what makes the
+reconciliation below tie out.
+
+### The check that makes this trustworthy
+
+Global LNG trade is an **identity** — every tonne imported was exported — so
+both sides of the model must reconcile to the sourced world total of **56.3
+Bcf/d** (`eia_lng_2025`) once the countries a 31-node model omits are added
+back. **They do, within 0.5%:**
+
+| | modelled | omitted | total | vs sourced 56.3 |
+|---|---:|---:|---:|---:|
+| exports | 53.17 | 3.32 | **56.49** | +0.3% |
+| imports | 50.73 | 5.87 | **56.60** | +0.5% |
+
+*Omitted exporters:* Trinidad 1.00, Papua New Guinea 1.06, Mozambique 0.84,
+Peru 0.42. *Omitted importers:* Taiwan 2.80, Pakistan 1.00, Kuwait 0.91,
+Bangladesh 0.67, Dominican Republic 0.25, Puerto Rico 0.24. All EIA IES 2024
+dry gas, all countries with no import or export pipeline, so for each of them
+gas trade *is* LNG trade.
+
+**This reconciliation is the real product of the milestone.** Before M9.5 the
+LNG balance held at +1.2% because omitted exporters happened to roughly
+cancel omitted importers — luck, not structure, which is precisely why one
+sourced correction at M9 was enough to tip it. A balance that ties out
+against a sourced world total on *both* sides is not luck.
+
+It also settles the question M9 left open: **the omitted nodes are not the
+problem.** They are worth about 3.3 Bcf/d of supply against 5.9 of demand,
+and the model is internally consistent once its own figures are right. Adding
+Trinidad, PNG and Mozambique as nodes — the graph change M9 floated — is not
+needed to balance LNG. If it happens later it should be for a modelling
+reason, not an arithmetic one.
+
+### EIA IES is a dry-gas series, and the rule for using it
+
+Stated once, because M9 and M9.5 both turn on it. The series counts **all**
+natural gas trade, so it stands in for LNG **only where pipeline trade is
+small next to LNG**, and every figure taken from it names which side of that
+line it sits on:
+
+* **Used:** Japan, South Korea, India (no import pipelines); Nigeria, Angola,
+  Indonesia, Brunei, Malaysia (only minor, intra-regional pipelines); Oman,
+  UAE (small lines to neighbours).
+* **Refused:** China (17.3 Bcf/d of imports against ~10 of LNG — the rest is
+  Central Asian and Russian pipeline gas); Norway (12.19 of exports, nearly
+  all piped to Europe); Algeria (4.73, Medgaz and Transmed).
+
+### What re-solving did
+
+Measured against `snapshots/current.json` (the M9 sign-off):
+
+* **Total system cost 17,049.90 → 12,802.27 (−24.9%)** — the shortage penalty
+  coming back off the bill. Against M8's pre-M9 12,773.88 the world is now
+  0.2% more expensive, which is the honest cost of better data.
+* **Both baseline shortages closed** (turkey 3.36 Mt, argentina 0.75 Mt → 0).
+* **LNG prices are meaningful again**: a real spread from India 1.97/t to
+  Argentina 14.22/t, tracking distance from supply, instead of thirteen
+  numbers all pinned near 1,000.
+* **20 flows changed.** `southeast_asia` LNG output used rises 27.7 → 48.0 Mt
+  and displaces 14.6 Mt of Qatari LNG in Asian markets — Qatar now runs below
+  its ceiling, which is a healthier world than one where every exporter is
+  maxed out. `australia → japan` LNG closes and Canada picks it up.
+* **No chokepoint saturates**, and Malacca rises to 52.9% as more LNG moves
+  out of Southeast Asia.
+* **`shock.verify_prices()` clean.**
+
+### New invariant: the baseline must feed itself
+
+`test_no_shortage_in_the_baseline`. Shortage is a deliberate, legitimate
+output of this model — but it belongs to *shocked* worlds. M9 put the
+undisturbed baseline into deficit, every LNG price became fiction, **and
+nothing failed.** The suite went green. That is the gap this test closes, and
+its failure message says the fix is to reconcile the dataset, never to raise
+a figure until the shortage disappears.
+
+### Census after M9.5
+
+| tier | after M9 | after M9.5 |
+|---|---|---|
+| sourced | 78 | **82** |
+| derived | 218 | 219 |
+| `computed:searoute@1.6.0` | 156 | 156 |
+| recollection | 47 | **42** |
+| total quantities | 499 | 499 |
+
+Recollection has now fallen 149 → 42 across Phase 2. What remains: 23 node
+figures, the 8 pipeline distances and 5 overland lanes (both deliberate, see
+M7), and **6 pipeline capacities** — Russia–China, Russia–Europe,
+Russia–Ukraine, Canada–US and two Caspian lines — which decide how much crude
+escapes a closed strait and are the most load-bearing recalled numbers left
+in the dataset.

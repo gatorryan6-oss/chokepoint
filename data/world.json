@@ -650,11 +650,11 @@
           }
         },
         "lng": {
-          "value": 89.9384,
+          "value": 75.9979,
           "src": "derived",
-          "note": "Europe's 2025 LNG imports concentrate in NW terminals; Europe total was +29%",
+          "note": "Share of Europe's sourced 2025 LNG imports of 16.9 Bcf/d (eia_lng_2025: +29%, or +3.8 Bcf/d, so 13.1 in 2024). The TOTAL is sourced; this node's 60% share of it is M1's split and stays derived. Was 12.0 Bcf/d before M9.5, when the three European nodes summed to 20.0 and overshot the sourced total by 18%. Europe's LNG imports concentrate in the north-west terminals.",
           "original": {
-            "value": 12.0,
+            "value": 10.14,
             "unit": "bcf_per_day"
           }
         },
@@ -727,10 +727,11 @@
           }
         },
         "lng": {
-          "value": 44.9692,
+          "value": 37.999,
           "src": "derived",
+          "note": "Share of Europe's sourced 2025 LNG imports of 16.9 Bcf/d (eia_lng_2025: +29%, or +3.8 Bcf/d, so 13.1 in 2024). The TOTAL is sourced; this node's 30% share of it is M1's split and stays derived. Was 6.0 Bcf/d before M9.5, when the three European nodes summed to 20.0 and overshot the sourced total by 18%.",
           "original": {
-            "value": 6.0,
+            "value": 5.07,
             "unit": "bcf_per_day"
           }
         },
@@ -778,6 +779,7 @@
         "lng": {
           "value": 4.4969,
           "src": "recollection",
+          "note": "Hammerfest/Snohvit LNG. STAYS RECALLED BY MEASUREMENT, not by neglect: Norway's total gas exports are 12.19 Bcf/d (EIA IES 2024) and almost all of it is piped to Europe, so the exports series cannot separate the LNG.",
           "original": {
             "value": 0.6,
             "unit": "bcf_per_day"
@@ -879,10 +881,11 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 14.9897,
-          "src": "recollection",
+          "value": 12.6663,
+          "src": "derived",
+          "note": "Share of Europe's sourced 2025 LNG imports of 16.9 Bcf/d (eia_lng_2025: +29%, or +3.8 Bcf/d, so 13.1 in 2024). The TOTAL is sourced; this node's 10% share of it is M1's split and stays derived. Was 2.0 Bcf/d before M9.5, when the three European nodes summed to 20.0 and overshot the sourced total by 18%. Was recollection before M9.5; it is now a share of a sourced total.",
           "original": {
-            "value": 2.0,
+            "value": 1.69,
             "unit": "bcf_per_day"
           }
         },
@@ -1527,10 +1530,11 @@
           }
         },
         "lng": {
-          "value": 5.9959,
-          "src": "recollection",
+          "value": 5.846,
+          "src": "eia_ies",
+          "note": "EIA IES dry natural gas exports, 0.78 Bcf/d in 2024. Effectively confirms M1's recalled 0.8. Some of it is Dolphin pipeline gas moving on to Oman.",
           "original": {
-            "value": 0.8,
+            "value": 0.78,
             "unit": "bcf_per_day"
           }
         },
@@ -1677,10 +1681,11 @@
           }
         },
         "lng": {
-          "value": 10.4928,
-          "src": "recollection",
+          "value": 11.617,
+          "src": "eia_ies",
+          "note": "EIA IES dry natural gas exports, 1.55 Bcf/d in 2024. Oman's gas exports are LNG plus a small line to the UAE. Close to M1's recalled 1.4.",
           "original": {
-            "value": 1.4,
+            "value": 1.55,
             "unit": "bcf_per_day"
           }
         },
@@ -1755,7 +1760,7 @@
         "lng": {
           "value": 13.4908,
           "src": "recollection",
-          "note": "Algerian LNG; Egypt was a net importer in 2025 per eia_lng_2025",
+          "note": "Algerian LNG; Egypt was a net importer in 2025 per eia_lng_2025. STAYS RECALLED BY MEASUREMENT: Algeria's total gas exports are 4.73 Bcf/d and Egypt's 0.08 (EIA IES 2024), but the Medgaz and Transmed pipelines to Spain and Italy carry most of Algeria's, and the series cannot separate them from the LNG.",
           "original": {
             "value": 1.8,
             "unit": "bcf_per_day"
@@ -1833,11 +1838,11 @@
           }
         },
         "lng": {
-          "value": 16.4887,
-          "src": "recollection",
-          "note": "Nigeria LNG",
+          "value": 16.7885,
+          "src": "eia_ies",
+          "note": "EIA IES dry natural gas exports, Nigeria 1.79 + Angola 0.45 + Gabon 0 Bcf/d in 2024. Nigeria's only gas pipeline is the small West African line to Ghana, so this is very nearly all LNG. It CONFIRMS M1's recalled 2.2 rather than correcting it.",
           "original": {
-            "value": 2.2,
+            "value": 2.24,
             "unit": "bcf_per_day"
           }
         },
@@ -2378,11 +2383,11 @@
           }
         },
         "lng": {
-          "value": 27.731,
-          "src": "eia_lng_2024",
-          "note": "Malaysia 3.7 Bcf/d in 2024",
+          "value": 47.9671,
+          "src": "eia_ies",
+          "note": "EIA IES dry natural gas exports, Malaysia 3.78 + Indonesia 2.00 + Brunei 0.62 = 6.40 Bcf/d in 2024. BEFORE M9.5 THIS COUNTED MALAYSIA ALONE, at 3.7, while the node stands for the whole region everywhere else in this file. Indonesia and Brunei were simply missing. Their only pipeline exports run to Singapore, which is inside this node, so they net out.",
           "original": {
-            "value": 3.7,
+            "value": 6.4,
             "unit": "bcf_per_day"
           }
         },
@@ -2407,10 +2412,11 @@
           }
         },
         "lng": {
-          "value": 7.4949,
-          "src": "recollection",
+          "value": 29.8296,
+          "src": "eia_ies",
+          "note": "EIA IES dry natural gas imports across this node's countries, 2024: Thailand 1.82 + Singapore 1.36 + Malaysia 0.52 + Philippines 0.16 + Indonesia 0.08 + Vietnam 0.04. Was 1.0 by recollection, which was far too low. TAKEN GROSS ON PURPOSE: some of it is Myanmar pipeline gas into Thailand and some is intra-regional piping to Singapore, so this slightly OVERSTATES LNG demand — the conservative direction, and it is what makes the global reconciliation tie out. The node is a net LNG exporter either way, and for a net exporter only the net reaches the rest of the world.",
           "original": {
-            "value": 1.0,
+            "value": 3.98,
             "unit": "bcf_per_day"
           }
         },

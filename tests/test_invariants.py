@@ -27,7 +27,10 @@ These guard the design decisions that must never silently break:
   (o) every chokepoint names what KIND of ceiling it has, and shows it on
       screen; and NO chokepoint saturates in the baseline — the §2 tripwire,
       because the baseline is the undisturbed reference everything else is
-      compared against (M8).
+      compared against (M8),
+  (p) the BASELINE feeds itself — no unmet demand with no shock applied,
+      because shortage belongs to shocked worlds and baseline shortage means
+      the curated supply and demand figures have drifted apart (M9.5).
 
 Engine-dependent tests SKIP with a loud reason until the relevant module
 exists (world at M1, solver at M2, shock at M3). They arm themselves
@@ -543,3 +546,38 @@ def test_no_chokepoint_saturates_in_the_baseline():
                        for cid, util, used, cap in hot)
         + "\n\nThat is a finding about the ceiling or the modelled share, "
           "not a number to tune away. See the M8 section of DATA_NOTES.md.")
+
+
+# --------------------------------- (p) the baseline feeds itself (M9.5)
+def test_no_shortage_in_the_baseline():
+    """THE TRIPWIRE M9 NEEDED AND DID NOT HAVE.
+
+    Shortage is a legitimate, deliberate output of this model — that is the
+    whole point of kickoff §2's inelastic demand. But it belongs to SHOCKED
+    worlds. The baseline is the undisturbed reference every scenario is
+    measured against, and all three commodities have surplus production in
+    the real world, so unmet demand with no shock applied means the curated
+    supply and demand figures have drifted out of agreement.
+
+    This is not hypothetical. M9 sourced the LNG demand side, left supply on
+    recollection, and tipped world LNG into a 4.1 Mt deficit — which, because
+    demand is inelastic, put EVERY LNG price in the world at the shortage
+    penalty and made all of them meaningless. Nothing failed. The suite went
+    green and the number on screen was fiction. M9.5 fixed the data; this
+    test is what stops it happening quietly again.
+
+    If this fires, the fix is to reconcile the dataset — never to raise a
+    figure until the shortage disappears.
+    """
+    world, sol = _solved_or_skip()
+    short = [(s["node"], s["commodity"], s["volume"])
+             for s in sol.shortages if s["volume"] > 1e-6]
+    assert not short, (
+        "the BASELINE leaves demand unmet, with no shock applied:\n  "
+        + "\n  ".join(f"{n} {c}: {v:,.2f} Mt/yr" for n, c, v in short)
+        + "\n\nEvery price for an affected commodity is now pinned near "
+          "SHORTAGE_PENALTY and carries no information about relative "
+          "scarcity. Reconcile supply and demand against a sourced total — "
+          "see the M9.5 section of DATA_NOTES.md — rather than inflating a "
+          "figure until the shortage goes away."
+    )

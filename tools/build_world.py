@@ -303,6 +303,79 @@ def grain(kt, src, note=None):
     return rec
 
 
+# --------------------------------------------------------------------------
+# M9.5 — THE LNG BALANCE, RECONCILED AGAINST A SOURCED GLOBAL TOTAL
+# --------------------------------------------------------------------------
+# M9 sourced LNG demand, left supply on recollection, and broke a global
+# identity: world LNG supply came out BELOW world LNG demand, so the
+# undisturbed baseline carried a shortage and every LNG price sat at the
+# penalty. M9.5 fixes it, and the diagnosis was not what anyone expected.
+#
+# THE FIVE RECALLED PRODUCERS WERE ROUGHLY RIGHT. Checked one by one against
+# EIA IES dry natural gas exports: west_africa 2.20 vs 2.24 measured, oman
+# 1.40 vs 1.55, uae 0.80 vs 0.78. Sourcing them moves the world balance by
+# less than 0.2 Bcf/d. The supply side was not the problem.
+#
+# THE ACTUAL ERROR WAS EUROPEAN DEMAND. eia_lng_2025 reports European LNG
+# imports rising 29% (3.8 Bcf/d) in 2025, which pins the total at 16.9 Bcf/d
+# (3.8 / 0.29 = 13.1 in 2024, plus 3.8). The dataset carried 20.0 across
+# europe_nw, europe_med and the UK — 18% too high. M1's own note on
+# europe_nw mentions the +29% but never anchored the total to it.
+#
+# AND southeast_asia's LNG PRODUCTION COUNTED MALAYSIA ALONE, while the node
+# represents Malaysia, Brunei, Indonesia, Vietnam, the Philippines, Thailand
+# and Singapore everywhere else in this file. Indonesia (2.00 Bcf/d) and
+# Brunei (0.62) were simply missing.
+#
+# THE CHECK THAT MAKES THIS TRUSTWORTHY, and which the dataset never had
+# before: global LNG trade is an IDENTITY — every tonne imported was
+# exported — so both sides must reconcile to the sourced world total of
+# 56.3 Bcf/d (eia_lng_2025) once the countries this 31-node model omits are
+# added back. They do, within 0.5%:
+#
+#   exports:  53.17 modelled + 3.32 omitted = 56.49   vs 56.3
+#   imports:  50.73 modelled + 5.87 omitted = 56.60   vs 56.3
+#
+#   omitted exporters: Trinidad 1.00, PNG 1.06, Mozambique 0.84, Peru 0.42
+#   omitted importers: Taiwan 2.80, Pakistan 1.00, Kuwait 0.91,
+#                      Bangladesh 0.67, Dominican Rep 0.25, Puerto Rico 0.24
+#   (all EIA IES 2024 dry gas, all countries with no import/export pipeline)
+#
+# That reconciliation is the real product of this milestone. A balance that
+# holds only because omissions cancel is luck, which is exactly how M9 broke;
+# a balance that ties out against a sourced world total on BOTH sides is not.
+#
+# EIA IES publishes DRY NATURAL GAS, not LNG, so it is used only where
+# pipeline trade is small next to LNG, and the note on each figure says which
+# side of that line it sits on. Norway (12.19 Bcf/d of exports, almost all
+# piped to Europe) and Algeria (4.73, Medgaz and Transmed) fail that test and
+# keep their recalled LNG figures.
+
+# Sourced European LNG imports, 2025: eia_lng_2025 reports +29% (3.8 Bcf/d),
+# so 3.8/0.29 = 13.1 in 2024 and 16.9 in 2025. Split across the three
+# European nodes in the proportions M1 chose, which are themselves derived —
+# the TOTAL is what is now sourced, not the split. Türkiye is excluded:
+# eia_lng_2024 says "Europe (including Türkiye)" when it means to include it,
+# so plain "European countries" reads as excluding it.
+EUROPE_LNG_TOTAL_BCFD = 16.9
+_EU_SPLIT = {"europe_nw": 12.0, "europe_med": 6.0, "united_kingdom": 2.0}
+_EU_SPLIT_TOTAL = sum(_EU_SPLIT.values())
+
+
+def europe_lng(node_id):
+    """That node's share of the sourced European total."""
+    return EUROPE_LNG_TOTAL_BCFD * _EU_SPLIT[node_id] / _EU_SPLIT_TOTAL
+
+
+_EU_LNG_NOTE = ("Share of Europe's sourced 2025 LNG imports of 16.9 Bcf/d "
+                "(eia_lng_2025: +29%, or +3.8 Bcf/d, so 13.1 in 2024). The "
+                "TOTAL is sourced; this node's {:.0f}% share of it is M1's "
+                "split and stays derived. Was {} Bcf/d before M9.5, when the "
+                "three European nodes summed to 20.0 and overshot the "
+                "sourced total by 18%.")
+
+_LNG_EXPORT_NOTE = ("EIA IES dry natural gas exports, {} Bcf/d in 2024. {}")
+
 # M9 retired the crude-vs-total-liquids mismatch for the only three nodes
 # that carried it. Each note records the figure it replaced, so the size of
 # the correction stays visible in the data rather than only in DATA_NOTES.
@@ -412,9 +485,10 @@ NODES = [
                                      "EU totals held at europe_med")),
          consumption=dict(crude_oil=oil(8.06, "derived",
                                         "60% of STEO OECD Europe 13.43"),
-                          lng=lng(12.0, "derived",
-                                  "Europe's 2025 LNG imports concentrate in "
-                                  "NW terminals; Europe total was +29%"),
+                          lng=lng(europe_lng("europe_nw"), "derived",
+                                  _EU_LNG_NOTE.format(60, 12.0)
+                                  + " Europe's LNG imports concentrate in "
+                                  "the north-west terminals."),
                           grain=grain(0, "derived"))),
     dict(id="europe_med", name="Europe (Mediterranean)", xy=(47, 35),
          production=dict(crude_oil=oil(0.2, "recollection"),
@@ -424,12 +498,19 @@ NODES = [
                                      "whole EU is held at this node")),
          consumption=dict(crude_oil=oil(5.37, "derived",
                                         "40% of STEO OECD Europe 13.43"),
-                          lng=lng(6.0, "derived"),
+                          lng=lng(europe_lng("europe_med"), "derived",
+                                  _EU_LNG_NOTE.format(30, 6.0)),
                           grain=grain(109000 + 74700, "usda_grain",
                                       "EU wheat 109,000 + corn 74,700"))),
     dict(id="norway", name="Norway", xy=(47, 17),
          production=dict(crude_oil=oil(1.8, "recollection"),
-                         lng=lng(0.6, "recollection"),
+                         lng=lng(0.6, "recollection",
+                                 "Hammerfest/Snohvit LNG. STAYS RECALLED "
+                                 "BY MEASUREMENT, not by neglect: Norway's "
+                                 "total gas exports are 12.19 Bcf/d (EIA "
+                                 "IES 2024) and almost all of it is piped "
+                                 "to Europe, so the exports series cannot "
+                                 "separate the LNG."),
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(0.2, "recollection"),
                           lng=lng(0.0, "derived"),
@@ -439,7 +520,10 @@ NODES = [
                          lng=lng(0.0, "derived"),
                          grain=grain(12000, "usda_grain", "wheat 12,000")),
          consumption=dict(crude_oil=oil(1.5, "recollection"),
-                          lng=lng(2.0, "recollection"),
+                          lng=lng(europe_lng("united_kingdom"), "derived",
+                                  _EU_LNG_NOTE.format(10, 2.0)
+                                  + " Was recollection before M9.5; it is "
+                                  "now a share of a sourced total."),
                           grain=grain(15200 + 2600, "usda_grain",
                                       "wheat 15,200 + corn 2,600"))),
     dict(id="ukraine", name="Ukraine", xy=(53, 27),
@@ -518,7 +602,12 @@ NODES = [
                                        "entirely: its itemised OPEC members "
                                        "sum to exactly the stated OPEC total, "
                                        "re-checked at M9."),
-                         lng=lng(0.8, "recollection"),
+                         lng=lng(0.78, "eia_ies",
+                                 _LNG_EXPORT_NOTE.format(
+                                     "0.78",
+                                     "Effectively confirms M1's recalled "
+                                     "0.8. Some of it is Dolphin pipeline "
+                                     "gas moving on to Oman.")),
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(1.0, "recollection"),
                           lng=lng(0.0, "derived"),
@@ -532,7 +621,12 @@ NODES = [
                           grain=grain(800, "recollection"))),
     dict(id="oman", name="Oman", xy=(65, 46),
          production=dict(crude_oil=oil(0.77, "eia_steo_3d"),
-                         lng=lng(1.4, "recollection"),
+                         lng=lng(1.55, "eia_ies",
+                                 _LNG_EXPORT_NOTE.format(
+                                     "1.55",
+                                     "Oman's gas exports are LNG plus a "
+                                     "small line to the UAE. Close to M1's "
+                                     "recalled 1.4.")),
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(0.2, "recollection"),
                           lng=lng(0.0, "derived"),
@@ -544,7 +638,13 @@ NODES = [
                                        "Algeria 0.93 + Libya 1.29"),
                          lng=lng(1.8, "recollection",
                                  "Algerian LNG; Egypt was a net importer in "
-                                 "2025 per eia_lng_2025"),
+                                 "2025 per eia_lng_2025. STAYS RECALLED BY "
+                                 "MEASUREMENT: Algeria's total gas exports "
+                                 "are 4.73 Bcf/d and Egypt's 0.08 (EIA IES "
+                                 "2024), but the Medgaz and Transmed "
+                                 "pipelines to Spain and Italy carry most of "
+                                 "Algeria's, and the series cannot separate "
+                                 "them from the LNG."),
                          grain=grain(10000, "usda_grain", "Egypt wheat 10,000")),
          consumption=dict(crude_oil=oil(1.5, "recollection"),
                           lng=lng(1.2, "eia_lng_2025",
@@ -560,7 +660,14 @@ NODES = [
                                        "eia_steo_3d",
                                        "Nigeria 1.41 + Congo 0.24 + Eq "
                                        "Guinea 0.05 + Gabon 0.24"),
-                         lng=lng(2.2, "recollection", "Nigeria LNG"),
+                         lng=lng(1.79 + 0.45 + 0.00, "eia_ies",
+                                 _LNG_EXPORT_NOTE.format(
+                                     "Nigeria 1.79 + Angola 0.45 + Gabon 0",
+                                     "Nigeria's only gas pipeline is the "
+                                     "small West African line to Ghana, so "
+                                     "this is very nearly all LNG. It "
+                                     "CONFIRMS M1's recalled 2.2 rather "
+                                     "than correcting it.")),
                          grain=grain(11500, "usda_grain",
                                      "Nigeria corn 11,500")),
          consumption=dict(crude_oil=oil(1.0, "recollection"),
@@ -638,14 +745,39 @@ NODES = [
     dict(id="southeast_asia", name="Southeast Asia", xy=(80, 53),
          production=dict(crude_oil=oil(0.37 + 0.09, "eia_steo_3d",
                                        "Malaysia 0.37 + Brunei 0.09"),
-                         lng=lng(3.7, "eia_lng_2024",
-                                 "Malaysia 3.7 Bcf/d in 2024"),
+                         lng=lng(3.78 + 2.00 + 0.62, "eia_ies",
+                                 _LNG_EXPORT_NOTE.format(
+                                     "Malaysia 3.78 + Indonesia 2.00 + "
+                                     "Brunei 0.62 = 6.40",
+                                     "BEFORE M9.5 THIS COUNTED MALAYSIA "
+                                     "ALONE, at 3.7, while the node stands "
+                                     "for the whole region everywhere else "
+                                     "in this file. Indonesia and Brunei "
+                                     "were simply missing. Their only "
+                                     "pipeline exports run to Singapore, "
+                                     "which is inside this node, so they "
+                                     "net out.")),
                          grain=grain(13500, "usda_grain",
                                      "Indonesia corn 13,500")),
          consumption=dict(crude_oil=oil(5.5, "derived",
                                         "share of STEO 'Other Asia' 14.95 "
                                         "after India is removed"),
-                          lng=lng(1.0, "recollection"),
+                          lng=lng(3.98, "eia_ies",
+                                  "EIA IES dry natural gas imports across "
+                                  "this node's countries, 2024: Thailand "
+                                  "1.82 + Singapore 1.36 + Malaysia 0.52 + "
+                                  "Philippines 0.16 + Indonesia 0.08 + "
+                                  "Vietnam 0.04. Was 1.0 by recollection, "
+                                  "which was far too low. TAKEN GROSS ON "
+                                  "PURPOSE: some of it is Myanmar pipeline "
+                                  "gas into Thailand and some is "
+                                  "intra-regional piping to Singapore, so "
+                                  "this slightly OVERSTATES LNG demand — the "
+                                  "conservative direction, and it is what "
+                                  "makes the global reconciliation tie out. "
+                                  "The node is a net LNG exporter either "
+                                  "way, and for a net exporter only the net "
+                                  "reaches the rest of the world."),
                           grain=grain(12500 + 15900 + 14400 + 7100,
                                       "usda_grain",
                                       "Indonesia wheat 12,500 + Vietnam corn "

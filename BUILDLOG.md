@@ -25,8 +25,8 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
-- **PHASE 2 IS UNDER WAY. M6-M9 are committed; next milestone: M9.5, then
-  M10.** The human
+- **PHASE 2 IS UNDER WAY. M6-M9.5 are committed; next milestone: M10**, the
+  payoff milestone that re-runs the 2026 Hormuz backtest. The human
   chose **data hardening** over the three alternatives (dynamics over time,
   the visual redesign, a crisis/classroom layer). The spec is
   `chokepoint_phase2_kickoff.md` — M6 through M10, committed after an
@@ -35,13 +35,14 @@ Entry format:
   the 2026 Hormuz backtest that scores them. No new features and no model
   changes — DATA_NOTES fix #6 (how a contested chokepoint rations capacity)
   is a *model* question and is deferred to Phase 3 by decision.
-- **⚠ LNG PRICES ARE CURRENTLY UNUSABLE, and this is known and deferred.**
-  M9 sourced LNG demand and left supply on recollection, so the baseline
-  carries a 4.1 Mt LNG shortage (turkey, argentina) and every LNG price sits
-  at ~1,000/t — the shortage penalty — rather than reflecting relative
-  scarcity. **Crude and grain are unaffected and are better than before M9.**
-  Fixing the supply side is **M9.5**, chosen by the human on 2026-08-25. Full
-  diagnosis in the M9 entry below and in `DATA_NOTES.md`.
+- **The world LNG balance is reconciled against a sourced global total
+  (M9.5), and that check is new.** Every tonne of LNG imported was exported,
+  so both sides of the model must tie out to `eia_lng_2025`'s 56.3 Bcf/d once
+  the countries this 31-node model omits are added back — and they do, within
+  0.5% on each side. The baseline is shortage-free, LNG prices are meaningful
+  again, and `test_no_shortage_in_the_baseline` guards it. **Before M9.5 the
+  LNG balance held only because omitted exporters roughly cancelled omitted
+  importers — luck, which is why one sourced correction at M9 tipped it.**
 - **The Phase 1 baseline is frozen** at `snapshots/phase1_baseline.json`
   (M6): total cost 12,185.0430, 78 flows, 93 prices, 427 quantities, world
   sha 9478568136c0. `python tools/snapshot.py` diffs the current world
@@ -131,23 +132,25 @@ Entry format:
   `python -m engine.shock --list` names them.
 - **The solver:** `engine/solver.py`. One joint multi-commodity min-cost
   flow through scipy/HiGHS, solving in 14–38 ms. `engine/solve.py` is the
-  report. Baseline total system cost **17,049.9** after M9 (12,773.9 through
-  M8; 12,185.0 through Phase 1). **Most of that jump is the shortage penalty
-  on 4.1 Mt of unmet LNG demand, not freight** — see the LNG warning above.
-  Busiest chokepoint Hormuz at 58.9%, then Suez 58.2% and Malacca 49.4%
+  report. Baseline total system cost **12,802.3** after M9.5 (17,049.9 at
+  M9, when the baseline was in LNG shortage; 12,773.9 at M8; 12,185.0 through
+  Phase 1). **No unmet demand.**
+  Busiest chokepoint Hormuz at 60.7%, then Suez 55.9% and Malacca 52.9%
   against M8's tighter ceilings. No chokepoint binds in the baseline, so
   every congestion rent is legitimately zero — they arrive with the shocks.
 - **Dataset:** `data/world.json` — 31 nodes, 109 edges, 6 chokepoints, three
   commodities, baseline year 2025, everything in Mt/yr. Regenerate with
   `python tools/build_world.py`. Provenance is attached to every one of its
-  499 quantities: **78 sourced, 218 derived, 156 computed:searoute@1.6.0,
-  47 unverified recollection** (`python -m engine sources` prints the census
+  499 quantities: **82 sourced, 219 derived, 156 computed:searoute@1.6.0,
+  42 unverified recollection** (`python -m engine sources` prints the census
   from the data itself). Recollection fell 149 → 53 at M7, held at M8 (which
   replaced derived numbers with better-argued derived ones), and fell to 47
   at M9. The `eia_faq_709:total_liquids` tier is now **empty** and the loader
-  runs warning-free. What is left: 28 node figures and 19 edge quantities —
-  8 pipeline distances and 5 overland lanes (both deliberate, see M7) plus
-  **6 pipeline capacities** that no hunt has reached.
+  runs warning-free. Recollection fell again at M9.5, to 42. What is left:
+  23 node figures and 19 edge quantities — 8 pipeline distances and 5
+  overland lanes (both deliberate, see M7) plus **6 pipeline capacities**
+  that no hunt has reached, and which are now the most load-bearing recalled
+  numbers in the dataset.
   *(The count was corrected at M6 — this line still read 400/72/193/135, the
   M1 figures, after M2 added 13 lanes. `DATA_NOTES.md` carries the same stale
   counts and is fixed at M10 per the Phase 2 spec.)*
@@ -219,6 +222,85 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M9.5: The LNG balance, reconciled
+
+- Shipped: the baseline feeds itself again. **LNG balance −1.1% → +4.8%,
+  both shortages closed, total cost 17,049.90 → 12,802.27**, and LNG prices
+  are meaningful again (India 1.97/t to Argentina 14.22/t, tracking distance
+  from supply, instead of thirteen numbers pinned at ~1,000). Europe's LNG
+  demand is now a share of a sourced total; `southeast_asia` LNG counts
+  Indonesia and Brunei as well as Malaysia on both sides; west_africa, oman
+  and uae are measured. **Both sides of the world LNG balance now reconcile
+  to the sourced global total of 56.3 Bcf/d within 0.5%.** New invariant:
+  `test_no_shortage_in_the_baseline`. Recollection 47 → **42**, sourced 78 →
+  **82**. `verify_prices()` clean.
+  **Checkpoint met:** no baseline shortage, no chokepoint saturation,
+  `verify.py --restart` PASS, 167 passed 1 skipped.
+
+- Deferred:
+  * **6 pipeline capacities remain `recollection`** — Russia–China,
+    Russia–Europe, Russia–Ukraine, Canada–US and two Caspian lines. These are
+    now the most load-bearing recalled numbers in the dataset: pipeline
+    capacity is exactly what decides how much crude escapes a closed strait.
+  * **Adding Trinidad, PNG and Mozambique as nodes is NO LONGER NEEDED for
+    arithmetic** — M9.5 showed the omitted nodes were never the problem. If
+    it happens later it should be for a modelling reason.
+
+- Open bugs: none. The kink degeneracy stayed absent again under
+  `verify_prices()`.
+
+- Decisions:
+  * **The M9.5 diagnosis was wrong twice, and both corrections matter more
+    than the fix.** M9 pointed at the five recalled producers (51 Mt, 14% of
+    LNG supply). Measured against EIA IES dry gas exports they were roughly
+    RIGHT — west_africa 2.20 vs 2.24, oman 1.40 vs 1.55, uae 0.80 vs 0.78 —
+    and sourcing all three moves the world balance by less than 0.2 Bcf/d.
+    Hardening the flagged numbers would have hardened the right numbers and
+    not fixed the problem.
+  * **The actual error was European demand.** `eia_lng_2025` reports European
+    LNG imports +29% (3.8 Bcf/d) in 2025, which pins the total at 16.9
+    Bcf/d. The dataset carried **20.0** across europe_nw, europe_med and the
+    UK — 18% high. M1's own note *mentions* the +29% but never anchored the
+    total to it, so three separately-plausible figures summed to something
+    the source contradicts. The total is now sourced; the 60/30/10 split
+    stays derived. Türkiye excluded, because `eia_lng_2024` says "Europe
+    (including Türkiye)" when it means to include it.
+  * **`southeast_asia` LNG counted Malaysia alone**, while the node stands
+    for the whole region everywhere else in the dataset. Production 3.70 →
+    6.40 (adding Indonesia 2.00 and Brunei 0.62).
+  * **AND ITS CONSUMPTION WAS WRONG IN THE SAME DIRECTION** — 1.00 → 3.98 —
+    so the node's NET position barely moved (+2.70 → +2.42). **Fixing only
+    the production side would have manufactured 2.7 Bcf/d of LNG that does
+    not exist: M9's error exactly, one edit away from being repeated.** For a
+    net exporter only the net reaches the world, since its own demand is met
+    across the free domestic arc.
+  * **The global identity is now the check, and it is the real product of
+    this milestone.** Every tonne of LNG imported was exported, so both sides
+    must reconcile to the sourced world total once the countries a 31-node
+    model omits are added back. They do, within 0.5% — exports 53.17 + 3.32
+    omitted = 56.49, imports 50.73 + 5.87 omitted = 56.60, against 56.3.
+    **The pre-M9 balance held at +1.2% only because omitted exporters roughly
+    cancelled omitted importers. That was luck, and luck is why one sourced
+    correction was enough to tip it.**
+  * **EIA IES is a DRY GAS series and stands in for LNG only where pipeline
+    trade is small next to LNG.** Used for Japan/Korea/India, Nigeria/Angola,
+    Indonesia/Brunei/Malaysia, Oman/UAE. **Refused** for China (17.3 Bcf/d of
+    imports vs ~10 of LNG), Norway (12.19 of exports, nearly all piped) and
+    Algeria (4.73, Medgaz and Transmed). Norway and north_africa therefore
+    keep `recollection` **by measurement rather than by neglect**, and their
+    notes now carry the measurement that disqualified the series.
+  * **southeast_asia consumption is taken GROSS on purpose.** Some of the
+    3.98 is Myanmar pipeline gas into Thailand and some is intra-regional
+    piping to Singapore, so it slightly overstates LNG demand — the
+    conservative direction, needing no split this project cannot source, and
+    it is what makes the reconciliation tie out.
+  * **New invariant: `test_no_shortage_in_the_baseline`.** Shortage is a
+    deliberate output of this model, but it belongs to *shocked* worlds. M9
+    put the undisturbed baseline into deficit, every LNG price became
+    fiction, **and nothing failed** — the suite went green. That is the gap
+    this closes. Its failure message says to reconcile the dataset, never to
+    raise a figure until the shortage disappears.
 
 ## 2026-08-25 — M9: The residual figures
 

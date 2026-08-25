@@ -52,6 +52,19 @@ something you're trying to do, the test is right until the human says otherwise.
   `solve()` takes no time/period/step argument (enforced by test).
 - **Demand is inelastic; shortage is explicit.** Unmet demand is a reported
   number at `SHORTAGE_PENALTY`, never absorbed by a fudge.
+- **But the BASELINE must feed itself** (M9.5, enforced by
+  `test_no_shortage_in_the_baseline`). Shortage belongs to shocked worlds;
+  unmet demand with no shock applied means the curated supply and demand
+  figures have drifted apart. It is not cosmetic: because demand is
+  inelastic, a 1% deficit pins EVERY price for that commodity at the penalty
+  and makes all of them fiction. M9 did exactly that and the suite stayed
+  green. Reconcile the data — never raise a figure until the shortage stops.
+- **A commodity balance is an identity, so check it against a sourced world
+  total.** Global trade in a commodity means every tonne imported was
+  exported. A 31-node model omits countries on both sides, and if those
+  omissions merely cancel, the balance is luck and one honest correction will
+  tip it — which is how M9 broke LNG. Both sides reconcile to
+  `eia_lng_2025`'s world total within 0.5%; keep it that way.
 - **Prices ARE the duals.** A node's price proxy is the solver's dual value,
   carried alongside the raw duals it came from so the number on screen is
   traceable. Never a separate invented calculation.
