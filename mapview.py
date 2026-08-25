@@ -112,6 +112,30 @@ IDLE_NOTE = (
 )
 
 
+# M8: what KIND of ceiling a chokepoint's capacity rests on. The panel used
+# to show one blanket "this is derived" caveat on all six; now the caveat is
+# specific, because three of them are weaker than the other three and saying
+# so is the whole point of the field.
+BASIS_LABELS = {
+    "authority": "stated by the operating authority",
+    "study": "from a published study",
+    "observed_peak": "inferred from observed traffic",
+}
+BASIS_NOTES = {
+    "authority": ("This is an engineering ceiling: the canal authority "
+                  "publishes what the locks can sustain. The strongest "
+                  "capacity basis in the dataset."),
+    "study": ("This ceiling comes from a published study rather than from "
+              "the operator, and it sits at observed traffic with no "
+              "headroom above it — so it is conservative."),
+    "observed_peak": ("NO capacity figure has been found for this passage. "
+                      "The ceiling is inferred from the highest observed "
+                      "traffic, which is what the water carried, not what it "
+                      "could carry. The honest weak point of the dataset "
+                      "(see DATA_NOTES.md)."),
+}
+
+
 def _px(xy):
     """Dataset 0-100 coordinates -> canvas pixels."""
     x, y = xy
@@ -255,10 +279,30 @@ def _chokepoint_panel(world, sol, cp, util_rec):
         "capacity": round(util_rec["capacity"], 1),
         "utilization": round(util_rec["utilization"], 4),
         "congestion_rent": round(util_rec["congestion_rent"], 4),
-        "capacity_basis": (
-            "Capacity here is DERIVED from peak observed transit, not an "
-            "engineering figure — the honest weak point of the dataset "
-            "(see DATA_NOTES.md)."),
+        # M8: the ceiling, taken apart into the two halves it is made of.
+        # `capacity` above is what the solver consumed; these say where it
+        # came from, so a saturation claim always names its own evidence.
+        "capacity_basis": cp.capacity_basis,
+        "capacity_basis_label": BASIS_LABELS.get(cp.capacity_basis, "unknown"),
+        "capacity_basis_note": BASIS_NOTES.get(cp.capacity_basis, ""),
+        "capacity_real": round(cp.capacity_real, 1),
+        "modelled_share": round(cp.modelled_share, 3),
+        "modelled_share_pct": round(cp.modelled_share * 100, 1),
+        # A published capacity covers all cargo; this model carries three
+        # commodities. Where no all-cargo figure exists the ceiling is
+        # already three-commodity and the share is 1.0 by construction —
+        # a different statement, so it gets different words.
+        "share_is_structural": cp.modelled_share >= 1.0,
+        # The two halves multiplied out, computed HERE. The browser formats
+        # and reveals; it must never do the arithmetic itself, or the number
+        # on screen would stop being one this file can be tested on.
+        "capacity_unshocked": round(cp.capacity_real * cp.modelled_share, 1),
+        # The product identity holds in the dataset, but a scenario can
+        # throttle the effective ceiling without changing the strait or its
+        # cargo mix. When that happens the panel must not claim the two
+        # halves still multiply out to what is on screen.
+        "ceiling_is_scenario_modified": abs(
+            util_rec["capacity"] - cp.capacity_real * cp.modelled_share) > 1e-3,
         "lanes": lanes,
         "note": IDLE_NOTE if util_rec["used"] <= EPS else None,
     }
@@ -338,6 +382,7 @@ def view_model(world, sol, solve_ms=None, vmax=None):
             "congestion_rent": round(u["congestion_rent"], 4),
             "level": ("high" if u["utilization"] >= 0.8 else
                       "mid" if u["utilization"] >= 0.5 else "low"),
+            "capacity_basis": cp.capacity_basis,
         })
 
     moved = {c: round(sum(f["volume"] for f in sol.flows
@@ -372,6 +417,11 @@ def view_model(world, sol, solve_ms=None, vmax=None):
             "width": ("Arc width grows with the square root of volume — "
                       "linear widths would make most of the world's "
                       "plumbing invisible next to the biggest lanes."),
+            "ceiling": ("A chokepoint's ceiling is a real all-cargo capacity "
+                        "times the share of it this model's three commodities "
+                        "can claim. A published capacity covers containers, "
+                        "cars and ore too — handing the solver the raw figure "
+                        "would mean nothing here ever saturates again."),
         },
         "commodity_labels": COMMODITY_LABELS,
     }

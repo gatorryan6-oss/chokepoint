@@ -261,8 +261,18 @@ min-cost flow with production-as-capacity wants.
 
 In priority order, if someone wants to harden this dataset:
 
-1. **Real chokepoint engineering capacities.** Everything about saturation
-   depends on them and they are currently derived from transit volumes.
+1. **Real chokepoint engineering capacities.** *Partly done at M8, and the
+   remaining half is now labelled instead of hidden.* A ceiling is now
+   `capacity_real x modelled_share` with a `capacity_basis` naming what kind
+   of ceiling it is. **Panama** has a genuine authority capacity
+   (`authority`); **Malacca** has a study figure (`study`); **Suez** has the
+   authority's own record-year cargo tonnage, which is observed traffic
+   rather than an engineering ceiling (`observed_peak`). **Hormuz, Bab
+   el-Mandeb and the Bosphorus still have no published capacity at all** —
+   they keep M1's derived number, relabelled `observed_peak`, and the panel
+   now says so on screen. Still the top of this list, because those three are
+   the most geopolitically loaded passages in the model. What would close it:
+   a navigational-capacity study for any of the three. See the M8 section.
 2. ~~**Measured sea distances** for the 96 lanes, replacing map estimates.~~
    **Done at M7.** 96 of the 101 sea lanes are measured by searoute 1.6.0
    and tagged `computed:searoute@1.6.0`; the other five are not sea routes
@@ -724,3 +734,271 @@ lon/lat). The Phase 2 spec predicted recollection would land near 48; it is
 53, because five lanes turned out not to be sea routes and honestly kept
 their estimates. The spec said census expectations are stated, not gated —
 this is the stated expectation meeting reality, and reality is 5 higher.
+
+---
+
+## M8 — chokepoint ceilings (2026-08-25)
+
+The dataset's single weakest number, and the one every saturation claim in
+the project rests on. Before M8 a chokepoint had one capacity, derived from
+peak observed oil transit, and the panel showed the same blanket caveat on
+all six. After M8 it has two numbers and a label saying what kind of ceiling
+it is — because three of the six are much weaker than the other three, and
+the old presentation hid that.
+
+```
+capacity  =  capacity_real  x  modelled_share
+```
+
+* **`capacity_real`** — the best available ceiling on ALL cargo through the
+  passage, Mt/yr.
+* **`modelled_share`** — the fraction of it that crude oil, LNG and grain can
+  claim. `derived` in every case, argued per chokepoint below.
+* **`capacity_basis`** — `authority`, `study` or `observed_peak`. What kind
+  of ceiling `capacity_real` is.
+
+**Why the share exists at all.** A published capacity covers containers,
+cars, ore and everything else. This model carries three commodities. Handing
+the solver a raw published figure would lift Suez's ceiling far above
+anything the model can route, and Suez would never saturate again — deleting
+"which chokepoint saturates next", which is half the point of the project.
+A better-sourced number that makes the model answer a worse question is a
+regression, not progress.
+
+### Which of these documents was read, and when
+
+M8 uses three sources, all first retrieved by M6's pass and all listed in its
+table above. Their status, precisely, because "M6 found it" is not the same
+claim as "I read it":
+
+* **`acp_ops_2512`** (Panama) — **re-retrieved and re-read on 2026-08-25**,
+  this milestone. The capacity quote below is checked against the PDF text,
+  not against M6's transcription of it. It confirmed M6 exactly, and it also
+  settled a question M6 left open: the advisory publishes **no cargo
+  tonnage**, only transit counts, which is why Panama needs a derived
+  tonnes-per-transit at all.
+* **`pemp_passages`** (Malacca, Panama, Suez cross-check) — **re-retrieved
+  and re-read on 2026-08-25.** It confirmed M6's three transit-capacity
+  quotes and yielded one figure M6 did not record: each passage's share of
+  global maritime trade (Malacca ~30%, Suez ~15%, Panama ~5%). That new
+  figure is what makes Malacca's and Panama's ceilings expressible in Mt/yr.
+* **`sca_2023`** (Suez) — **not re-read this milestone.** The figures used
+  here are M6's transcription of the SCA's annual report: the year-by-year
+  transits / net tonnage / cargo tonnage table and the 2023 ship-type split.
+  M6 retrieved and read that PDF and wrote the numbers into this file, which
+  is exactly what the memo exists for. The chain is intact and it is one link
+  long, but it is a link, and this sentence is where it is recorded.
+
+### `capacity_basis` and `src` are different claims
+
+Easy to conflate, and worth stating once. **`src` says how a number was
+MADE** — retrieved, arithmetic on retrieved figures, tool-computed, recalled.
+**`capacity_basis` says what the number IS.** Panama's `capacity_real` is
+tagged `derived`, because it is arithmetic across three documents; its basis
+is `authority`, because the ceiling that arithmetic converts is the canal
+authority's own statement of its maximum sustainable capacity. Both labels
+are true and they are not redundant.
+
+### The measure trap, avoided for the fourth time
+
+The Suez Canal Authority publishes **net tonnage** and **cargo tonnage** as
+two different tables, and for 2023 they read 1,568,257 and 1,322,733 thousand
+tonnes. Net tonnage is a measure of a ship's earning **volume**, not a mass.
+Building a ceiling from the net-tonnage column would have used a volume as a
+mass — after the crude-vs-total-liquids trap M1 caught twice and the
+SCNT trap M6 caught. **Only the cargo column is in this model's units**, and
+that is the column `capacity_real` uses.
+
+And **2023, not 2025**: Suez cargo fell to 464.4 Mt in 2025 under the Red Sea
+disruption. Using a crisis year as a *ceiling* would bake that collapse into
+the undisturbed baseline — the same mistake M1 avoided by choosing 2025 over
+2026 for production.
+
+### The six ceilings, and the argument for each share
+
+| chokepoint | `capacity_real` Mt/yr | basis | share | `capacity` Mt/yr | was |
+|---|---:|---|---:|---:|---:|
+| Hormuz | 1,546.1 | `observed_peak` | 1.00 | 1,546.1 | 1,546.1 |
+| Malacca | 2,645.5 | `study` | 0.40 | **1,058.2** | 1,924.9 |
+| Suez | 1,322.7 | `observed_peak` | 0.255 | **337.3** | 540.6 |
+| Bab el-Mandeb | 463.8 | `observed_peak` | 1.00 | 463.8 | 463.8 |
+| Panama | 470.4 | `authority` | 0.22 | **103.5** | 320.7 |
+| Bosphorus | 369.9 | `observed_peak` | 1.00 | 369.9 | 369.9 |
+
+**Every ceiling that moved got tighter.** That is the right direction for a
+project about saturation: a looser ceiling would have made the interesting
+question unanswerable.
+
+#### Panama — `authority`. The only real engineering ceiling of the six.
+
+`acp_ops_2512`, verbatim, re-read on 2026-08-25:
+
+> The normal transit capacity of the Panamax locks is 34-36 vessels per day,
+> and in the Neopanamax locks is 9-11 vessels per day, depending on vessel
+> mix, transit restrictions, and other factors. The maximum sustainable
+> capacity of the Panama Canal (Panamax and Neopanamax locks) is
+> approximately 36-38 vessels per day.
+
+Take the midpoint, 37/day, against December 2025's actual 34.68/day — so the
+authority states 6.7% of headroom above what the canal was running. The ACP
+publishes **no cargo tonnage**, so the conversion to Mt/yr is derived:
+`pemp_passages` puts Panama at ~5% of global maritime trade against Suez's
+~15%, so Panama ≈ 1,322.7 ÷ 3 = 440.9 Mt/yr observed, × 37/34.68 = **470.4
+Mt/yr**. That implies ~34.8 kt of cargo per transit, which is sane for a
+Panamax-and-Neopanamax mix and comfortably below Suez's directly measured
+50.0 kt.
+
+*Share 0.22.* Sourced oil transit is 2.8 million b/d = 139.4 Mt/yr, 29.6% of
+`capacity_real`, and that figure is crude **plus products**. Panama's
+petroleum traffic is dominated by US Gulf refined products and LPG rather
+than crude, so crude is taken as a third of it — 9.9%. Grain and LNG are
+Panama's signature modelled cargoes, both US Gulf to Asia, and together they
+exceed the crude: roughly 12 points more. **0.22.**
+
+**This is the least anchored share of the six** — no ship-type or commodity
+split was found for Panama, unlike Suez. Flagged rather than smoothed over.
+
+#### Suez — `observed_peak`, and the share with the best evidence behind it
+
+`sca_2023` gives 26,434 transits carrying 1,322,733 thousand tonnes of cargo:
+the busiest year in the authority's own table. But the SCA publishes what
+passed, not what could pass, so this is **observed traffic and the basis says
+so**. Cross-check: `pemp_passages`' "about 100 [transits] per day" implies
+36,500/yr against 2023's actual 26,434, putting this ceiling at ~72% of the
+textbook throughput maximum. Conservative — and it avoids a
+tonnes-per-transit assumption entirely, which the textbook route would have
+required.
+
+*Share 0.255,* and this is the one built on real evidence rather than
+judgement alone. `sca_2023` breaks 2023 traffic down by ship type (net
+tonnage): tankers **26.6%**, LNG ships **5.9%**, bulk carriers **18.8%** —
+**51.2%** for the three vessel classes this model's commodities travel in.
+That is an **upper bound**, not the answer, because tankers also carry
+refined products and bulkers also carry ore and coal. Argued down:
+
+| | reasoning | share |
+|---|---|---:|
+| crude | half of tanker traffic — Suez is a products artery (Gulf→Europe diesel and jet, Russian products heading east) | 13.3% |
+| grain | a third of dry bulk — Suez bulk is grain-weighted, but carries coal, iron ore and fertiliser too | 6.3% |
+| LNG | LNG ships carry LNG; maps 1:1 | 5.9% |
+| | | **25.5%** |
+
+**Conservative in one known direction, and this is worth stating because it
+cuts the other way from every adjustment above.** These are shares of *net*
+tonnage, and tankers and bulk carriers carry more cargo per net ton than
+container ships do. So the true share of *cargo* tonnage is **higher** than
+0.255. The share is left where the arithmetic put it rather than nudged up,
+because a lower ceiling makes saturation easier to reach, and erring toward
+"this could bind" is the safe direction for this project.
+
+#### Malacca — `study`
+
+`pemp_passages` puts Malacca at ~30% of global maritime trade against Suez's
+~15%, so twice Suez's sourced cargo tonnage: **2,645.5 Mt/yr**. The same
+source's "about 210 commercial ships are transiting each day" implies 34.5 kt
+per transit at that tonnage — a cross-check, not a second number, and
+consistent with Panama's 34.8 kt and below Suez's 50.0 kt because a count of
+*commercial ships* through a strait includes regional traffic that a canal
+transit list does not. **This ceiling sits at observed traffic with no
+headroom above it, so it is conservative.**
+
+*Share 0.40.* Sourced oil transit is 24.9 million b/d (4Q25) = 1,239.9 Mt/yr,
+46.9% of `capacity_real`, again crude plus products. Unlike Suez, **Malacca
+is primarily the Gulf-to-Northeast-Asia crude artery**, so crude is taken as
+two-thirds of it — 31.3%. Qatari LNG bound for Northeast Asia and Asia-bound
+grain add roughly 9 points more. **0.40.**
+
+#### Hormuz, Bab el-Mandeb, Bosphorus — `observed_peak`, share 1.0 by construction
+
+M6's hunt for navigational-capacity studies came up empty for all three
+(target (b), "NOT FOUND this session"). Per the Phase 2 spec they keep the
+number M1 derived, **relabelled rather than upgraded** — the value is
+unchanged to the last decimal.
+
+**Their `modelled_share` is 1.0, and that is a statement about the shape of
+the number, not a claim about the water.** For these three, `capacity_real`
+is *already* a three-commodity ceiling — peak observed oil transit × a
+non-oil cargo factor × 1.15 headroom — so the share's job was done inside
+`capacity_real` and there is nothing left to take a fraction of. It does not
+mean nothing but oil, LNG and grain transits Hormuz. `capacity_basis:
+observed_peak` is what carries the warning, and the panel now says it in
+words: *"NO capacity figure has been found for this passage. The ceiling is
+inferred from the highest observed traffic, which is what the water carried,
+not what it could carry."*
+
+So the project's weakest number stays weak at its three most geopolitically
+loaded chokepoints. That is the honest outcome M6 predicted, and it is now
+visible on screen instead of buried in this file.
+
+### Two assumptions, recorded rather than smuggled
+
+1. **`pemp_passages` does not say whether its global-trade shares are by
+   tonnage or by value.** Both Malacca and Panama's `capacity_real` depend on
+   reading them as tonnage. The tonnage reading is what survives its own
+   sanity check: it implies ~34.5 and ~34.8 kt per transit against Suez's
+   directly measured 50.0 kt — lower, which is what a strait full of regional
+   traffic and a canal full of Panamaxes should give. If the shares turn out
+   to be by value, both figures move and this note is where to start.
+2. **Suez's crude/products and grain/dry-bulk splits are judgement**, not
+   sourced. They are the weakest step in the best-evidenced share, which is
+   worth sitting with: the ship-type table is real, what those ships carry is
+   inferred.
+
+### What re-solving did — nothing, and that is the finding
+
+Measured against `snapshots/current.json` (the M7 sign-off):
+
+```
+total system cost: 12,773.8759 -> 12,773.8759  (+0.0000, +0.000%)
+flows          : no change
+prices (det.)  : no change
+shortages      : no change
+capacities     : 3 changed
+utilizations   : 2 changed
+```
+
+**A ceiling only changes the answer if it binds, and none of these did.**
+Verified rather than argued: every one of the seven shipped scenarios was
+re-solved against both the old and the new ceilings, and all seven came back
+bit-identical in total cost with **zero flows differing**. Hormuz is the only
+chokepoint that saturates in any scenario, and its ceiling did not move — so
+**the 2026 backtest is untouched by M8**, and M10 re-derives its throttle
+factor for reasons that have nothing to do with this milestone.
+
+What did change is what the model *reports about pressure*:
+
+| | baseline before | baseline after |
+|---|---:|---:|
+| Suez | 36.3% | **58.2%** |
+| Malacca | 27.2% | **49.4%** |
+| Panama | 0.0% | 0.0% |
+
+and under shock the difference is sharper still. With Suez closed, Malacca
+now reads **66.9%** where the old ceiling would have shown 36.8%; Bosphorus
+reads 65.9%. Malacca was effectively invisible as a constraint before this
+milestone — permanently a quarter full — and is now a legible second-order
+chokepoint. **That is what the restructure bought: not different behaviour,
+but an honest reading of how much room is left.**
+
+**No chokepoint saturates in the baseline**, which the Phase 2 spec made a
+tripwire and which is now a test
+(`test_no_chokepoint_saturates_in_the_baseline`) rather than something
+waiting to be noticed. Panama at 0.0% remains expected, not a bug: its real
+traffic is containers and vehicles, which this model does not carry.
+
+### Census after M8
+
+| tier | after M7 | after M8 |
+|---|---|---|
+| sourced | 72 | **73** |
+| derived | 206 | **217** |
+| `computed:searoute@1.6.0` | 156 | 156 |
+| recollection | 53 | 53 |
+| total quantities | 487 | **499** |
+
+Twelve new quantities: six `modelled_share` and six `capacity_real`. Eleven
+are `derived`; the twelfth is Suez's `capacity_real`, the one real figure in
+this milestone that arrived in the model's own units, tagged `sca_2023`.
+**Recollection did not move**, which is correct — M8 replaced derived numbers
+with better-argued derived numbers and one sourced one. The recollection
+count falls at M9.

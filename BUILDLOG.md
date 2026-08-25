@@ -25,7 +25,7 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
-- **PHASE 2 IS UNDER WAY. M6 and M7 are committed; next milestone: M8.** The human
+- **PHASE 2 IS UNDER WAY. M6, M7 and M8 are committed; next milestone: M9.** The human
   chose **data hardening** over the three alternatives (dynamics over time,
   the visual redesign, a crisis/classroom layer). The spec is
   `chokepoint_phase2_kickoff.md` — M6 through M10, committed after an
@@ -124,15 +124,18 @@ Entry format:
 - **The solver:** `engine/solver.py`. One joint multi-commodity min-cost
   flow through scipy/HiGHS, solving in 14–38 ms. `engine/solve.py` is the
   report. Baseline total system cost **12,773.9** after M7's measured
-  distances (12,185.0 through Phase 1), no unmet demand, busiest chokepoint
-  Hormuz at 58.9%. No chokepoint binds in the baseline, so every
-  congestion rent is legitimately zero — they arrive with the shocks.
+  distances (12,185.0 through Phase 1), unchanged by M8, no unmet demand.
+  Busiest chokepoint Hormuz at 58.9%, then Suez 58.2% and Malacca 49.4%
+  against M8's tighter ceilings. No chokepoint binds in the baseline, so
+  every congestion rent is legitimately zero — they arrive with the shocks.
 - **Dataset:** `data/world.json` — 31 nodes, 109 edges, 6 chokepoints, three
   commodities, baseline year 2025, everything in Mt/yr. Regenerate with
   `python tools/build_world.py`. Provenance is attached to every one of its
-  487 quantities: **72 sourced, 206 derived, 156 computed:searoute@1.6.0,
+  499 quantities: **73 sourced, 217 derived, 156 computed:searoute@1.6.0,
   53 unverified recollection** (`python -m engine sources` prints the census
-  from the data itself). Recollection fell 149 → 53 at M7.
+  from the data itself). Recollection fell 149 → 53 at M7 and did not move at
+  M8, which is correct — M8 replaced derived numbers with better-argued
+  derived ones plus a single sourced figure. It falls again at M9.
   *(The count was corrected at M6 — this line still read 400/72/193/135, the
   M1 figures, after M2 added 13 lanes. `DATA_NOTES.md` carries the same stale
   counts and is fixed at M10 per the Phase 2 spec.)*
@@ -149,9 +152,21 @@ Entry format:
 - **Read the freight change, not the tonnage,** in any reroute figure. Not
   because of tie noise any more (M3.5 fixed that), but because it is the
   honest measure: `Diff.freight_delta`.
-- **The weakest number, flagged deliberately:** chokepoint capacities are
-  `derived` from observed transit volumes, not engineering figures. Every
-  saturation claim rests on them. Top of the fix list in `DATA_NOTES.md`.
+- **The weakest number, now HALF fixed and fully labelled (M8):** a
+  chokepoint ceiling is `capacity_real x modelled_share`, and a
+  `capacity_basis` field names what kind of ceiling it is. **Panama** has the
+  canal authority's own maximum-sustainable capacity (`authority`);
+  **Malacca** a study figure (`study`); **Suez** the SCA's record-year cargo
+  tonnage, which is observed traffic rather than an engineering ceiling
+  (`observed_peak`). **Hormuz, Bab el-Mandeb and the Bosphorus have no
+  published capacity at all** — they keep M1's derived number, relabelled,
+  with `modelled_share = 1.0` because that number is already a
+  three-commodity ceiling. Still top of the fix list, but the weakness is now
+  on screen instead of buried. Every share is argued in `DATA_NOTES.md`.
+- **No chokepoint saturates in the baseline, and that is now a TEST**
+  (`test_no_chokepoint_saturates_in_the_baseline`). If a future data change
+  makes one bind with no shock applied, that is a finding about the ceiling
+  or the share — never something to tune away by nudging the share down.
 - **Port:** 5087. Surveyed every `verify.py` on this machine at M0: 5055,
   5077–5086, 8501, 8503 and 8504 are taken by other projects; 5000 is Flask's
   default and belongs to nobody. The registry lives in
@@ -192,6 +207,100 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M8: Chokepoint ceilings
+
+- Shipped: a chokepoint ceiling is no longer one number. It is
+  `capacity_real x modelled_share` with a `capacity_basis` naming what kind
+  of ceiling it is (`authority` / `study` / `observed_peak`), carried through
+  `tools/build_world.py`, the loader's schema, the view model and the panel.
+  Panama gets the canal authority's own maximum-sustainable capacity; Malacca
+  a study figure; Suez the SCA's record-year CARGO tonnage; Hormuz, Bab
+  el-Mandeb and the Bosphorus keep M1's derived number, relabelled rather
+  than upgraded. Every `modelled_share` is argued per chokepoint in
+  `DATA_NOTES.md`. Two invariants armed, plus two more written alongside
+  them: an allowed `capacity_basis` that reaches the view model, the
+  product identity `capacity == capacity_real x modelled_share`, every share
+  carrying its reasoning, and **no chokepoint saturating in the baseline** —
+  the §2 tripwire, now a test rather than something waiting to be noticed.
+  **Checkpoint met:** clicking each of the six chokepoints shows its
+  capacity, names the kind of ceiling, and shows the share it was multiplied
+  by (verified in the live DOM, all six, console clean); nothing saturates in
+  the baseline; `python verify.py --restart` PASS; 166 passed, 1 skipped.
+
+- Deferred:
+  * **Navigational-capacity studies for Hormuz, Bab el-Mandeb and the
+    Bosphorus.** M6 hunted and found none, so the project's weakest number
+    stays weak at its three most geopolitically loaded passages. It is now
+    *labelled* weak on screen instead of hidden behind a blanket caveat.
+    Still fix #1 in `DATA_NOTES.md`.
+  * **Panama's `modelled_share` is the least anchored of the six** — no
+    ship-type or commodity split was found for it, unlike Suez. Recorded in
+    the M8 section rather than smoothed over.
+
+- Open bugs: none. (The kink degeneracy remains inherent and unobserved; M8
+  changed no supply or cost numbers, so it got no new chance to appear —
+  M9 and M10 are where that gets tested.)
+
+- Decisions:
+  * **`capacity_basis` and `src` are different claims, and both are kept.**
+    `src` says how a number was MADE; `capacity_basis` says what it IS.
+    Panama's `capacity_real` is `derived` (arithmetic across three documents)
+    on an `authority` basis (the ceiling that arithmetic converts is the
+    ACP's own statement). Conflating them would have been the easy mistake.
+  * **The three unsourced straits get `modelled_share = 1.0`, and that is a
+    statement about the shape of the number, not about the water.** For them
+    `capacity_real` is already a three-commodity ceiling (peak oil × non-oil
+    factor × headroom), so the share's job was done inside it. The
+    alternative — inventing an all-cargo figure so the share could be < 1 —
+    would have manufactured provenance to make six rows look uniform.
+  * **Suez's ceiling is the 2023 CARGO tonnage, not net tonnage and not
+    2025.** Net tonnage is a ship's earning VOLUME (1,568,257 vs 1,322,733
+    for 2023) and using it as a mass would have been this project's fourth
+    measure trap. 2025 is a Red Sea crisis year — cargo fell to 464 Mt — and
+    a crisis year as a *ceiling* would bake the collapse into the baseline.
+  * **Suez stays `observed_peak` rather than taking the textbook capacity.**
+    `pemp_passages`' ~100 transits/day is a real capacity claim, but it would
+    have needed a tonnes-per-transit assumption; the SCA's cargo tonnage
+    arrives already in the model's units. Kept as a cross-check instead: the
+    chosen ceiling is ~72% of the textbook maximum, i.e. conservative.
+  * **`pemp_passages`' global-trade shares (Malacca 30% / Suez 15% / Panama
+    5%) are read as TONNAGE**, which the source does not state. That reading
+    is what makes Malacca and Panama expressible in Mt/yr, and it survives
+    its own sanity check (~34.5 and ~34.8 kt per transit against Suez's
+    measured 50.0). Logged as an assumption in `DATA_NOTES.md`.
+  * **Every ceiling that moved got TIGHTER** — Suez 540.6 → 337.3, Malacca
+    1,924.9 → 1,058.2, Panama 320.7 → 103.5. That is the right direction for
+    a project about saturation. Suez's share was deliberately left where the
+    arithmetic put it (0.255) rather than nudged up for the known
+    net-vs-cargo tonnage bias, because erring toward "this could bind" is the
+    safe error here.
+  * **M8 changed no solution anywhere, and this was verified rather than
+    argued.** A ceiling only changes the answer if it binds, and none of
+    these did. All seven shipped scenarios were re-solved against both the
+    old and the new ceilings: bit-identical total cost, zero flows differing.
+    Hormuz is the only chokepoint that saturates in any scenario and its
+    ceiling did not move, so **the 2026 backtest is untouched by M8**.
+  * **What the restructure actually bought is an honest reading of remaining
+    room.** Baseline Suez 36.3% → 58.2%, Malacca 27.2% → 49.4%; with Suez
+    closed, Malacca reads 66.9% where the old ceiling would have shown 36.8%.
+    Malacca was effectively invisible as a constraint before this milestone.
+  * **The loader's product check found rounding on its first run, and the
+    tolerance is 1e-3 Mt/yr** — a thousand tonnes a year against ceilings of
+    hundreds of millions. That is room for the dataset's own 4-decimal
+    rounding, not slack for a wrong number.
+  * **`Chokepoint`'s new fields default, and the default basis is the WEAKEST
+    tier.** Hand-built worlds in tests state one ceiling; `__post_init__`
+    makes it its own `capacity_real` so the product identity holds by
+    construction. Defaulting to `observed_peak` means a toy chokepoint can
+    never accidentally claim authority backing. `load()` still requires all
+    three fields of a real dataset and refuses a file without them.
+  * **`apply()` carries the two halves through untouched while `capacity`
+    is throttled.** A blockade does not change how wide a strait is or what
+    cargo mix uses it — it changes how much of the ceiling is usable. So the
+    product identity deliberately breaks under a scenario, the loader's check
+    runs on the DATASET rather than on a shocked world, and the panel says
+    "ceiling before this scenario" when the two disagree.
 
 ## 2026-08-25 — M7: Measured distances
 

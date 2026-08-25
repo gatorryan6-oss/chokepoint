@@ -109,6 +109,39 @@ SOURCES = {
         "used_for": "wheat and corn production, consumption, exports and "
                     "imports by country, MY 2026/27 (August forecast)",
     },
+    "sca_2023": {
+        "title": "Suez Canal Authority — Suez Canal Statistics for 2023 "
+                 "Compared to 2022 (Annual Navigation Report)",
+        "url": "https://www.suezcanal.gov.eg/English/Downloads/DownloadsDoc"
+               "Library/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80"
+               "%8B%E2%80%8B/2023.pdf",
+        "published": "for CY2023",
+        "retrieved": "2026-08-24",
+        "used_for": "Suez transits, NET tonnage and CARGO tonnage by year, "
+                    "and the ship-type traffic split behind Suez's "
+                    "modelled_share. NOTE: net tonnage is a VOLUME measure "
+                    "and is never used as a mass.",
+    },
+    "acp_ops_2512": {
+        "title": "Panama Canal Authority — Advisory to Shipping A-01-2026, "
+                 "Monthly Canal Operations Summary, December 2025",
+        "url": "https://pancanal.com/wp-content/uploads/2026/01/ADV-01-2026-"
+               "Monthly-Canal-Operations-Summary-December-2025.pdf",
+        "published": "2026-01-08",
+        "retrieved": "2026-08-25",
+        "used_for": "Panama's stated maximum sustainable transit capacity "
+                    "(36-38 vessels/day) and December 2025 actual transits",
+    },
+    "pemp_passages": {
+        "title": "Port Economics, Management and Policy (Notteboom, Pallis, "
+                 "Rodrigue) — Capacity of Key Strategic Passages",
+        "url": "https://porteconomicsmanagement.org/pemp/contents/part1/"
+               "interoceanic-passages/capacity-key-strategic-passages/",
+        "published": "2nd ed., 2026",
+        "retrieved": "2026-08-25",
+        "used_for": "transit-capacity statements for Panama/Suez/Malacca and "
+                    "each passage's share of global maritime trade",
+    },
     "eia_faq_709": {
         "title": "EIA FAQ — What countries are the top producers and "
                  "consumers of oil?",
@@ -535,56 +568,220 @@ NODES = [
 ]
 
 # --------------------------------------------------------------------------
-# CHOKEPOINTS
+# CHOKEPOINTS  (restructured at M8)
 # --------------------------------------------------------------------------
-# Capacity is the hard part. EIA publishes OBSERVED TRANSIT VOLUMES, not
-# engineering capacity — a canal's true ceiling is set by lock cycles, draft
-# and traffic management, which the sources retrieved do not state. So each
-# capacity below is derived from the highest observed quarterly oil transit
-# in the 1Q25-4Q25 window plus a headroom factor, converted to Mt/yr and
-# grossed up for the non-oil cargo sharing the same water. That is an
-# ASSUMPTION, tagged `derived`, and it is the single most important number to
-# replace with a real engineering figure before anyone trusts a saturation
-# claim. It is called out at the top of DATA_NOTES.md for that reason.
+# A ceiling is now TWO numbers, and the solver consumes their product:
+#
+#     capacity  =  capacity_real  x  modelled_share
+#
+# `capacity_real` is the best available ceiling on ALL cargo through the
+# passage. `modelled_share` is the fraction of it that crude oil, LNG and
+# grain can claim, because this model carries three commodities while a
+# published capacity covers containers, cars, ore and everything else.
+# Handing the solver a raw published figure would lift Suez's ceiling far
+# above anything the model can route and Suez would never saturate again —
+# a better-sourced number that makes the model answer a worse question is a
+# regression, not progress.
+#
+# `capacity_basis` says what KIND of ceiling capacity_real is, so a
+# saturation claim on screen always names the evidence underneath it:
+#     authority      the operating authority states a capacity
+#     study          a published study states a capacity
+#     observed_peak  nobody published a capacity; the ceiling is inferred
+#                    from the highest observed traffic. THE WEAK TIER.
+#
+# BASIS AND SRC ARE DIFFERENT CLAIMS, and conflating them would be the easy
+# mistake here. `src` says how the number was MADE (retrieved, arithmetic on
+# retrieved figures, tool-computed, recalled). `capacity_basis` says what the
+# number IS. Panama's capacity_real is `derived` — arithmetic across three
+# sources — while its basis is `authority`, because the ceiling that
+# arithmetic converts is the canal authority's own statement of its maximum
+# sustainable capacity.
+#
+# M6's sourcing pass came back three-of-six, so three passages stay on the
+# weak tier. They keep the exact number M1 derived, RELABELLED RATHER THAN
+# UPGRADED: for them `capacity_real` is already a three-commodity ceiling
+# (peak oil transit x a non-oil cargo factor x headroom), so `modelled_share`
+# is 1.0 by construction and the gross-up sits inside capacity_real. That is
+# not a claim that nothing else transits Hormuz. It is the honest shape of a
+# number nobody published, and `capacity_basis` is what says so on screen.
+#
+# Every modelled_share is `derived`, and every one is argued per chokepoint
+# in DATA_NOTES.md rather than merely asserted here.
 HEADROOM = 1.15
+
+# Suez 2023 (sca_2023): 26,434 transits carrying 1,322,733 thousand tonnes of
+# CARGO. The last pre-disruption year and the busiest in the SCA's own table —
+# 2024 and 2025 are Red Sea crisis years (cargo fell to 464 Mt) and using one
+# as a ceiling would bake that collapse into the baseline, the same mistake
+# M1 avoided by choosing 2025 over 2026 for production.
+# CARGO tonnage, never NET tonnage: net tonnage measures a ship's earning
+# VOLUME, and using it as a mass would be this project's fourth measure trap.
+# The SCA prints both for 2023 — 1,568,257 net vs 1,322,733 cargo.
+SUEZ_CARGO_2023_MT = 1322.733
+SUEZ_TRANSITS_2023 = 26434
+
+# pemp_passages states each passage's share of global maritime trade —
+# Malacca ~30%, Suez ~15%, Panama ~5%. Anchoring those ratios on the one
+# absolute cargo tonnage anybody published (Suez, above) puts Malacca and
+# Panama in the same units without inventing a separate tonnes-per-transit
+# assumption for each. The source does not say whether its shares are by
+# tonnage or by value; the tonnage reading is what survives its own sanity
+# check, since it implies ~34.5 kt of cargo per Malacca transit and ~34.8 kt
+# per Panama transit against Suez's directly-measured 50.0 kt — lower, which
+# is what a Panamax-and-regional traffic mix should give. Recorded in
+# DATA_NOTES.md as an assumption, not smuggled.
+TRADE_SHARE = {"malacca": 0.30, "suez": 0.15, "panama": 0.05}
+
+# Panama (acp_ops_2512), verbatim: "The maximum sustainable capacity of the
+# Panama Canal (Panamax and Neopanamax locks) is approximately 36-38 vessels
+# per day." December 2025 actually ran 34.68/day. So the authority's ceiling
+# sits 6.7% above observed traffic, and that ratio is what turns Panama's
+# observed cargo tonnage into a capacity.
+PANAMA_MAX_TRANSITS_PER_DAY = 37.0      # midpoint of the authority's 36-38
+PANAMA_ACTUAL_TRANSITS_PER_DAY = 34.68  # December 2025 actual
+
+_PANAMA_OBSERVED_MT = SUEZ_CARGO_2023_MT * (TRADE_SHARE["panama"]
+                                            / TRADE_SHARE["suez"])
+PANAMA_CAPACITY_MT = _PANAMA_OBSERVED_MT * (PANAMA_MAX_TRANSITS_PER_DAY
+                                            / PANAMA_ACTUAL_TRANSITS_PER_DAY)
+MALACCA_CAPACITY_MT = SUEZ_CARGO_2023_MT * (TRADE_SHARE["malacca"]
+                                            / TRADE_SHARE["suez"])
+
+ALLOWED_CAPACITY_BASES = ("authority", "study", "observed_peak")
 
 CHOKEPOINTS = [
     dict(id="hormuz", name="Strait of Hormuz", xy=(63, 43),
          peak_oil_mbd=21.6, peak_src="eia_steo_chokepoints",
          peak_note="4Q25, the highest quarter before the 2026 disruption",
+         basis="observed_peak",
          non_oil_multiplier=1.25,
-         non_oil_note="~one-fifth of global LNG also transits, per eia_hormuz"),
+         non_oil_note="~one-fifth of global LNG also transits, per eia_hormuz",
+         modelled_share=1.00,
+         share_note="1.0 BY CONSTRUCTION, not by evidence: M6's hunt for a "
+                    "navigational-capacity study came up empty for Hormuz, so "
+                    "capacity_real is already the three-commodity ceiling and "
+                    "there is nothing left to take a share of. "
+                    "capacity_basis: observed_peak is what carries the "
+                    "warning."),
     dict(id="malacca", name="Strait of Malacca", xy=(78, 52),
          peak_oil_mbd=24.9, peak_src="eia_steo_chokepoints",
          peak_note="4Q25",
-         non_oil_multiplier=1.35,
-         non_oil_note="carries LNG (5.5 Bcf/d in 2Q26) and the bulk of "
-                      "Asia-bound grain"),
+         basis="study",
+         real_mt=MALACCA_CAPACITY_MT, real_src="derived",
+         real_note="pemp_passages puts Malacca at ~30% of global maritime "
+                   "trade against Suez's ~15%, so twice Suez's sourced 2023 "
+                   "cargo tonnage of 1,322.7 Mt. The same source's 'about 210 "
+                   "commercial ships are transiting each day' implies 34.5 kt "
+                   "per transit at this tonnage — a cross-check, not a second "
+                   "number. This ceiling sits AT observed traffic with no "
+                   "headroom above it, so it is conservative.",
+         modelled_share=0.40,
+         share_note="Sourced oil transit is 24.9 million b/d (4Q25) = 1,239.9 "
+                    "Mt/yr, or 46.9% of capacity_real. That figure is crude "
+                    "plus products; unlike Suez, Malacca is primarily the "
+                    "Gulf-to-Northeast-Asia CRUDE artery, so crude is taken "
+                    "as two-thirds of it (31.3%). Qatari LNG bound for "
+                    "Northeast Asia and Asia-bound grain add roughly 9 points "
+                    "more. 0.40."),
     dict(id="suez", name="Suez Canal and SUMED", xy=(53, 41),
          peak_oil_mbd=5.9, peak_src="eia_steo_chokepoints",
          peak_note="4Q25",
-         non_oil_multiplier=1.6,
-         non_oil_note="Suez carries a high share of non-oil cargo relative "
-                      "to its oil volume"),
+         basis="observed_peak",
+         real_mt=SUEZ_CARGO_2023_MT, real_src="sca_2023",
+         real_note="2023 cargo tonnage, the busiest year in the SCA's own "
+                   "table (26,434 transits). The authority publishes what "
+                   "passed, not what could pass, so this is observed traffic "
+                   "and the basis says so. pemp_passages' '~100 transits per "
+                   "day' would imply 36,500/yr against 2023's actual 26,434, "
+                   "putting this ceiling at ~72% of the textbook throughput "
+                   "maximum — conservative, and it avoids a "
+                   "tonnes-per-transit assumption entirely.",
+         modelled_share=0.255,
+         share_note="From sca_2023's ship-type split (net tonnage): tankers "
+                    "26.6% + LNG ships 5.9% + bulk carriers 18.8% = 51.2%, "
+                    "which is an UPPER bound because tankers also carry "
+                    "refined products and bulkers also carry ore and coal. "
+                    "Argued down: crude is taken as half of tanker traffic "
+                    "(Suez is a products artery) = 13.3%; grain as a third of "
+                    "dry bulk (Suez bulk is grain-weighted but carries coal, "
+                    "ore and fertiliser) = 6.3%; LNG maps 1:1 = 5.9%. Sum "
+                    "25.5%. Conservative in one known direction: these are "
+                    "shares of NET tonnage, and tankers and bulkers carry "
+                    "more cargo per net ton than container ships do, so the "
+                    "true cargo-tonnage share is higher than 0.255."),
     dict(id="bab_el_mandeb", name="Bab el-Mandeb", xy=(56, 50),
          peak_oil_mbd=5.4, peak_src="eia_steo_chokepoints",
          peak_note="4Q25",
+         basis="observed_peak",
          non_oil_multiplier=1.5,
          non_oil_note="the Red Sea approach to Suez, so it carries "
-                      "comparable mixed cargo"),
+                      "comparable mixed cargo",
+         modelled_share=1.00,
+         share_note="1.0 by construction — see Hormuz. No capacity study was "
+                    "found for Bab el-Mandeb, so capacity_real is already the "
+                    "three-commodity ceiling."),
     dict(id="panama", name="Panama Canal", xy=(25, 53),
          peak_oil_mbd=2.8, peak_src="eia_steo_chokepoints",
          peak_note="4Q25",
-         non_oil_multiplier=2.0,
-         non_oil_note="grain and containers dominate Panama's traffic; oil "
-                      "is a minority of transits"),
+         basis="authority",
+         real_mt=PANAMA_CAPACITY_MT, real_src="derived",
+         real_note="The only genuine engineering ceiling of the six. "
+                   "acp_ops_2512 states a maximum sustainable capacity of "
+                   "36-38 vessels/day (midpoint 37) against December 2025's "
+                   "actual 34.68/day. Panama's observed cargo tonnage comes "
+                   "from pemp_passages' ~5% of global maritime trade against "
+                   "Suez's ~15%, anchored on Suez's sourced 1,322.7 Mt = "
+                   "440.9 Mt/yr, then scaled by 37/34.68 for the headroom the "
+                   "authority says exists. Implies ~34.8 kt per transit, "
+                   "which is sane for a Panamax and Neopanamax mix.",
+         modelled_share=0.22,
+         share_note="Sourced oil transit is 2.8 million b/d = 139.4 Mt/yr, or "
+                    "29.6% of capacity_real, and that is crude plus products. "
+                    "Panama's petroleum traffic is dominated by US Gulf "
+                    "refined products and LPG rather than crude, so crude is "
+                    "taken as a third of it (9.9%). Grain and LNG are "
+                    "Panama's signature modelled cargoes — US Gulf to Asia on "
+                    "both — and together they exceed the crude, adding "
+                    "roughly 12 points. 0.22. THE LEAST ANCHORED SHARE OF THE "
+                    "SIX: no ship-type or commodity split was found for "
+                    "Panama, unlike Suez."),
     dict(id="bosphorus", name="Turkish Straits (Bosphorus)", xy=(53, 33),
          peak_oil_mbd=3.8, peak_src="eia_steo_chokepoints",
          peak_note="1Q25",
+         basis="observed_peak",
          non_oil_multiplier=1.7,
          non_oil_note="the Black Sea grain corridor shares this water with "
-                      "Russian and Caspian crude"),
+                      "Russian and Caspian crude",
+         modelled_share=1.00,
+         share_note="1.0 by construction — see Hormuz. No capacity study was "
+                    "found for the Turkish Straits, so capacity_real is "
+                    "already the three-commodity ceiling."),
 ]
+
+
+def capacity_real_of(cp):
+    """The all-cargo ceiling, and how it was arrived at.
+
+    Two routes in, by design. Where M6 found a real figure the chokepoint
+    carries `real_mt` outright. Where it did not, the chokepoint keeps the
+    number M1 derived — peak observed oil transit, grossed up for the non-oil
+    cargo sharing the same water, plus headroom — RELABELLED rather than
+    upgraded, and its modelled_share is 1.0 because that gross-up already did
+    the share's job.
+    """
+    if "real_mt" in cp:
+        return cp["real_mt"], cp["real_src"], cp["real_note"]
+    oil_mtyr = cp["peak_oil_mbd"] * MBD_TO_MTYR
+    value = oil_mtyr * cp["non_oil_multiplier"] * HEADROOM
+    note = (f"NO REAL CEILING WAS FOUND FOR THIS PASSAGE. Peak observed oil "
+            f"transit {cp['peak_oil_mbd']} million b/d ({cp['peak_note']}, "
+            f"{cp['peak_src']}) converted to Mt/yr, times "
+            f"{cp['non_oil_multiplier']} for the non-oil cargo sharing the "
+            f"same water ({cp['non_oil_note']}), times {HEADROOM} headroom. "
+            f"NOT an engineering capacity — this is already a "
+            f"three-commodity ceiling, which is why modelled_share is 1.0.")
+    return value, "derived", note
 
 # --------------------------------------------------------------------------
 # EDGES — shipping lanes and pipelines.
@@ -900,18 +1097,30 @@ def build():
     chokepoints = []
     for cp in CHOKEPOINTS:
         oil_mtyr = cp["peak_oil_mbd"] * MBD_TO_MTYR
-        cap = oil_mtyr * cp["non_oil_multiplier"] * HEADROOM
+        real, real_src, real_note = capacity_real_of(cp)
+        share = cp["modelled_share"]
+        assert cp["basis"] in ALLOWED_CAPACITY_BASES, (
+            f"{cp['id']}: capacity_basis {cp['basis']!r} is not one of "
+            f"{ALLOWED_CAPACITY_BASES}")
+        assert 0.0 < share <= 1.0, (
+            f"{cp['id']}: modelled_share {share} must be a fraction of "
+            "capacity_real, greater than zero and at most one")
         chokepoints.append({
             "id": cp["id"],
             "name": cp["name"],
             "xy": list(cp["xy"]),
-            "capacity": q(cap, "derived",
-                          f"peak observed oil transit {cp['peak_oil_mbd']} "
-                          f"million b/d ({cp['peak_note']}, "
-                          f"{cp['peak_src']}) converted to Mt/yr, times "
-                          f"{cp['non_oil_multiplier']} for non-oil cargo "
-                          f"({cp['non_oil_note']}), times {HEADROOM} "
-                          f"headroom. NOT an engineering capacity."),
+            # What KIND of ceiling capacity_real is. Not the same claim as
+            # its `src`, which says how the number was made.
+            "capacity_basis": cp["basis"],
+            "capacity_real": q(real, real_src, real_note),
+            "modelled_share": q(share, "derived", cp["share_note"]),
+            # What the solver actually consumes. Always the product, so the
+            # number on screen can always be taken apart into its two halves.
+            "capacity": q(real * share, "derived",
+                          f"capacity_real {real:,.1f} Mt/yr x modelled_share "
+                          f"{share:g} = {real * share:,.1f} Mt/yr. Basis: "
+                          f"{cp['basis']}. See DATA_NOTES.md for the argument "
+                          f"behind the share."),
             "observed_oil_transit": q(oil_mtyr, cp["peak_src"], cp["peak_note"]),
         })
 

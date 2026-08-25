@@ -276,7 +276,24 @@ function selectChokepoint(id) {
   html += `<div class="kv"><span class="k">congestion rent</span>
     <span class="v${d.congestion_rent > 0 ? " bad" : ""}">${fmt(d.congestion_rent, 2)} / t</span></div>`;
   html += `<p class="explainer">${esc(vm.explainers.rent)}</p>`;
-  html += `<p class="explainer">${esc(d.capacity_basis)}</p>`;
+
+  /* The ceiling, taken apart into the two halves it is made of (M8). Every
+     number below exists in mapview.py first — this formats and reveals. */
+  const ceilingKey = d.ceiling_is_scenario_modified
+    ? "ceiling before this scenario" : "ceiling";
+  html += `<div class="kv"><span class="k">${ceilingKey}</span>
+    <span class="v">${d.share_is_structural
+      ? `${fmt(d.capacity_real)} Mt/yr`
+      : `${fmt(d.capacity_real)} × ${fmt(d.modelled_share_pct)}%
+         = ${fmt(d.capacity_unshocked)} Mt/yr`}</span></div>`;
+  html += `<div class="kv"><span class="k">kind of ceiling</span>
+    <span class="v${d.capacity_basis === "observed_peak" ? " bad" : ""}">${esc(d.capacity_basis_label)}</span></div>`;
+  html += `<p class="explainer">${d.share_is_structural
+    ? `No all-cargo capacity figure has been found for this passage, so its
+       ceiling is already a crude/LNG/grain figure and no share is taken
+       from it.`
+    : esc(vm.explainers.ceiling)}</p>`;
+  html += `<p class="explainer">${esc(d.capacity_basis_note)}</p>`;
   if (d.note) html += `<p class="explainer">${esc(d.note)}</p>`;
 
   if (d.lanes.length) {

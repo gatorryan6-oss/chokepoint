@@ -52,12 +52,35 @@ class Edge:
     distance_km: float
 
 
+# The three kinds of ceiling a chokepoint can rest on (M8). This is the
+# allowed set; `tests/test_invariants.py` checks the dataset against it.
+CAPACITY_BASES = ("authority", "study", "observed_peak")
+
+
 @dataclass
 class Chokepoint:
     id: str
     name: str
     xy: tuple
     capacity: float           # Mt/yr, shared across every commodity
+    # M8: capacity is not one number any more, it is a product. `capacity`
+    # is what the solver consumes; these two say where it came from, so a
+    # saturation claim on screen can always name the evidence under it.
+    # Defaults exist for hand-built worlds (tests, probes), NOT for the
+    # dataset — `load()` requires all three and refuses a file without them.
+    # The default basis is deliberately the WEAKEST tier: a chokepoint
+    # conjured in a test has no authority behind its ceiling, and defaulting
+    # to the strong label would let a toy world make a claim it cannot back.
+    capacity_real: float | None = None   # the all-cargo ceiling, Mt/yr
+    modelled_share: float = 1.0          # the fraction crude/LNG/grain claim
+    capacity_basis: str = "observed_peak"
+
+    def __post_init__(self):
+        # Keep the product identity true by construction. A hand-built
+        # chokepoint states one ceiling; that ceiling IS its real one, with
+        # the whole of it available to the three commodities.
+        if self.capacity_real is None:
+            self.capacity_real = self.capacity
 
 
 @dataclass
@@ -228,9 +251,52 @@ def load(path):
                 f"chokepoint {cid!r} has capacity {cap!r}; a chokepoint with "
                 "no positive ceiling cannot constrain anything"
             )
+        # ---- M8: a ceiling is capacity_real x modelled_share -------------
+        real = _value(c.get("capacity_real"),
+                      f"chokepoint {cid!r} capacity_real")
+        share = _value(c.get("modelled_share"),
+                       f"chokepoint {cid!r} modelled_share")
+        basis = c.get("capacity_basis")
+        if real is None or real <= 0:
+            problems.append(
+                f"chokepoint {cid!r} has capacity_real {real!r}. Since M8 a "
+                "ceiling is a real all-cargo capacity times the share of it "
+                "this model's three commodities can claim; both halves must "
+                "be present so the number on screen can be taken apart."
+            )
+        if share is None or not (0.0 < share <= 1.0):
+            problems.append(
+                f"chokepoint {cid!r} has modelled_share {share!r}. It is a "
+                "FRACTION of capacity_real — above 1.0 it would be a "
+                "gross-up wearing a share's clothes, which is exactly the "
+                "confusion M8 removed."
+            )
+        if basis not in CAPACITY_BASES:
+            problems.append(
+                f"chokepoint {cid!r} has capacity_basis {basis!r}; it must be "
+                f"one of {', '.join(CAPACITY_BASES)}. A saturation claim has "
+                "to name what kind of ceiling it rests on."
+            )
+        # The product is the whole point. If `capacity` has drifted from its
+        # two halves, the screen would show a ceiling whose stated derivation
+        # does not produce it — a plausible-but-wrong number of exactly the
+        # kind this project keeps catching.
+        # Tolerance is 1e-3 Mt/yr — a thousand tonnes a year against ceilings
+        # of hundreds of millions. That is not slack for a wrong number, it is
+        # room for the dataset's own 4-decimal rounding: `capacity` is stored
+        # rounded, and so are the two halves it is the product of.
+        if None not in (cap, real, share) and abs(cap - real * share) > 1e-3:
+            problems.append(
+                f"chokepoint {cid!r} has capacity {cap} but capacity_real "
+                f"{real} x modelled_share {share} = {real * share}. The "
+                "solver consumes the product, so the two must agree."
+            )
         chokepoints.append(Chokepoint(id=cid, name=c.get("name", cid),
                                       xy=tuple(c.get("xy", (0, 0))),
-                                      capacity=cap))
+                                      capacity=cap,
+                                      capacity_real=real,
+                                      modelled_share=share,
+                                      capacity_basis=basis))
 
     # ---- edges -------------------------------------------------------
     edges = []

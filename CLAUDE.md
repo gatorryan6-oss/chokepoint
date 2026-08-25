@@ -59,6 +59,18 @@ something you're trying to do, the test is right until the human says otherwise.
   cost. If that test fires, the model is broken, full stop.
 - **Flow is conserved and capacity is respected**, at every node and every
   edge and chokepoint.
+- **A chokepoint ceiling is `capacity_real x modelled_share`** (M8), and it
+  carries a `capacity_basis` of `authority`, `study` or `observed_peak`
+  saying what kind of ceiling it is. A published capacity covers ALL cargo;
+  this model carries three commodities, so handing the solver a raw published
+  figure would mean nothing ever saturates again. The share is `derived` and
+  argued per chokepoint in `DATA_NOTES.md`. Where no real ceiling was ever
+  found the share is 1.0 *by construction* — that number is already a
+  three-commodity ceiling — and `capacity_basis` is what warns on screen.
+- **No chokepoint saturates in the BASELINE.** The baseline is the
+  undisturbed reference everything is compared against; saturation with no
+  shock applied means the ceiling or the share is wrong. Bring it to the
+  human — never quietly tune the share until it stops happening.
 - **The engine is headless.** `engine/` never imports Flask (enforced by a
   blocked-import test). Public API: `load(path)`, `solve(world)`,
   `apply(world, scenario)`, `diff(before, after)`. Flask (app.py) stays on

@@ -403,8 +403,17 @@ def apply(world, scenario):
                   mode=e.mode, distance_km=e.distance_km)
              for e in world.edges]
 
+    # `capacity` is the EFFECTIVE ceiling and a scenario may throttle it.
+    # `capacity_real` and `modelled_share` are carried through untouched:
+    # a blockade does not change how wide the strait is or what mix of cargo
+    # uses it, it changes how much of that ceiling is usable. So after a
+    # scale_capacity op the product no longer equals `capacity`, on purpose —
+    # the loader's product check runs on the DATASET, not on a shocked world.
     chokepoints = [Chokepoint(id=c.id, name=c.name, xy=tuple(c.xy),
-                              capacity=cp_cap.get(c.id, c.capacity))
+                              capacity=cp_cap.get(c.id, c.capacity),
+                              capacity_real=c.capacity_real,
+                              modelled_share=c.modelled_share,
+                              capacity_basis=c.capacity_basis)
                    for c in world.chokepoints]
 
     warnings = list(world.warnings)

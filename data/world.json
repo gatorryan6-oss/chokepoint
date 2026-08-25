@@ -55,6 +55,27 @@
       "retrieved": "2026-08-24",
       "used_for": "wheat and corn production, consumption, exports and imports by country, MY 2026/27 (August forecast)"
     },
+    "sca_2023": {
+      "title": "Suez Canal Authority — Suez Canal Statistics for 2023 Compared to 2022 (Annual Navigation Report)",
+      "url": "https://www.suezcanal.gov.eg/English/Downloads/DownloadsDocLibrary/Navigation%20Reports/Annual%20Reports%E2%80%8B%E2%80%8B%E2%80%8B/2023.pdf",
+      "published": "for CY2023",
+      "retrieved": "2026-08-24",
+      "used_for": "Suez transits, NET tonnage and CARGO tonnage by year, and the ship-type traffic split behind Suez's modelled_share. NOTE: net tonnage is a VOLUME measure and is never used as a mass."
+    },
+    "acp_ops_2512": {
+      "title": "Panama Canal Authority — Advisory to Shipping A-01-2026, Monthly Canal Operations Summary, December 2025",
+      "url": "https://pancanal.com/wp-content/uploads/2026/01/ADV-01-2026-Monthly-Canal-Operations-Summary-December-2025.pdf",
+      "published": "2026-01-08",
+      "retrieved": "2026-08-25",
+      "used_for": "Panama's stated maximum sustainable transit capacity (36-38 vessels/day) and December 2025 actual transits"
+    },
+    "pemp_passages": {
+      "title": "Port Economics, Management and Policy (Notteboom, Pallis, Rodrigue) — Capacity of Key Strategic Passages",
+      "url": "https://porteconomicsmanagement.org/pemp/contents/part1/interoceanic-passages/capacity-key-strategic-passages/",
+      "published": "2nd ed., 2026",
+      "retrieved": "2026-08-25",
+      "used_for": "transit-capacity statements for Panama/Suez/Malacca and each passage's share of global maritime trade"
+    },
     "eia_faq_709": {
       "title": "EIA FAQ — What countries are the top producers and consumers of oil?",
       "url": "https://www.eia.gov/tools/faqs/faq.php?id=709&t=6",
@@ -5268,10 +5289,21 @@
         63,
         43
       ],
+      "capacity_basis": "observed_peak",
+      "capacity_real": {
+        "value": 1546.146,
+        "src": "derived",
+        "note": "NO REAL CEILING WAS FOUND FOR THIS PASSAGE. Peak observed oil transit 21.6 million b/d (4Q25, the highest quarter before the 2026 disruption, eia_steo_chokepoints) converted to Mt/yr, times 1.25 for the non-oil cargo sharing the same water (~one-fifth of global LNG also transits, per eia_hormuz), times 1.15 headroom. NOT an engineering capacity — this is already a three-commodity ceiling, which is why modelled_share is 1.0."
+      },
+      "modelled_share": {
+        "value": 1.0,
+        "src": "derived",
+        "note": "1.0 BY CONSTRUCTION, not by evidence: M6's hunt for a navigational-capacity study came up empty for Hormuz, so capacity_real is already the three-commodity ceiling and there is nothing left to take a share of. capacity_basis: observed_peak is what carries the warning."
+      },
       "capacity": {
         "value": 1546.146,
         "src": "derived",
-        "note": "peak observed oil transit 21.6 million b/d (4Q25, the highest quarter before the 2026 disruption, eia_steo_chokepoints) converted to Mt/yr, times 1.25 for non-oil cargo (~one-fifth of global LNG also transits, per eia_hormuz), times 1.15 headroom. NOT an engineering capacity."
+        "note": "capacity_real 1,546.1 Mt/yr x modelled_share 1 = 1,546.1 Mt/yr. Basis: observed_peak. See DATA_NOTES.md for the argument behind the share."
       },
       "observed_oil_transit": {
         "value": 1075.5798,
@@ -5286,10 +5318,21 @@
         78,
         52
       ],
-      "capacity": {
-        "value": 1924.9517,
+      "capacity_basis": "study",
+      "capacity_real": {
+        "value": 2645.466,
         "src": "derived",
-        "note": "peak observed oil transit 24.9 million b/d (4Q25, eia_steo_chokepoints) converted to Mt/yr, times 1.35 for non-oil cargo (carries LNG (5.5 Bcf/d in 2Q26) and the bulk of Asia-bound grain), times 1.15 headroom. NOT an engineering capacity."
+        "note": "pemp_passages puts Malacca at ~30% of global maritime trade against Suez's ~15%, so twice Suez's sourced 2023 cargo tonnage of 1,322.7 Mt. The same source's 'about 210 commercial ships are transiting each day' implies 34.5 kt per transit at this tonnage — a cross-check, not a second number. This ceiling sits AT observed traffic with no headroom above it, so it is conservative."
+      },
+      "modelled_share": {
+        "value": 0.4,
+        "src": "derived",
+        "note": "Sourced oil transit is 24.9 million b/d (4Q25) = 1,239.9 Mt/yr, or 46.9% of capacity_real. That figure is crude plus products; unlike Suez, Malacca is primarily the Gulf-to-Northeast-Asia CRUDE artery, so crude is taken as two-thirds of it (31.3%). Qatari LNG bound for Northeast Asia and Asia-bound grain add roughly 9 points more. 0.40."
+      },
+      "capacity": {
+        "value": 1058.1864,
+        "src": "derived",
+        "note": "capacity_real 2,645.5 Mt/yr x modelled_share 0.4 = 1,058.2 Mt/yr. Basis: study. See DATA_NOTES.md for the argument behind the share."
       },
       "observed_oil_transit": {
         "value": 1239.9045,
@@ -5304,10 +5347,21 @@
         53,
         41
       ],
-      "capacity": {
-        "value": 540.5784,
+      "capacity_basis": "observed_peak",
+      "capacity_real": {
+        "value": 1322.733,
+        "src": "sca_2023",
+        "note": "2023 cargo tonnage, the busiest year in the SCA's own table (26,434 transits). The authority publishes what passed, not what could pass, so this is observed traffic and the basis says so. pemp_passages' '~100 transits per day' would imply 36,500/yr against 2023's actual 26,434, putting this ceiling at ~72% of the textbook throughput maximum — conservative, and it avoids a tonnes-per-transit assumption entirely."
+      },
+      "modelled_share": {
+        "value": 0.255,
         "src": "derived",
-        "note": "peak observed oil transit 5.9 million b/d (4Q25, eia_steo_chokepoints) converted to Mt/yr, times 1.6 for non-oil cargo (Suez carries a high share of non-oil cargo relative to its oil volume), times 1.15 headroom. NOT an engineering capacity."
+        "note": "From sca_2023's ship-type split (net tonnage): tankers 26.6% + LNG ships 5.9% + bulk carriers 18.8% = 51.2%, which is an UPPER bound because tankers also carry refined products and bulkers also carry ore and coal. Argued down: crude is taken as half of tanker traffic (Suez is a products artery) = 13.3%; grain as a third of dry bulk (Suez bulk is grain-weighted but carries coal, ore and fertiliser) = 6.3%; LNG maps 1:1 = 5.9%. Sum 25.5%. Conservative in one known direction: these are shares of NET tonnage, and tankers and bulkers carry more cargo per net ton than container ships do, so the true cargo-tonnage share is higher than 0.255."
+      },
+      "capacity": {
+        "value": 337.2969,
+        "src": "derived",
+        "note": "capacity_real 1,322.7 Mt/yr x modelled_share 0.255 = 337.3 Mt/yr. Basis: observed_peak. See DATA_NOTES.md for the argument behind the share."
       },
       "observed_oil_transit": {
         "value": 293.7926,
@@ -5322,10 +5376,21 @@
         56,
         50
       ],
+      "capacity_basis": "observed_peak",
+      "capacity_real": {
+        "value": 463.8438,
+        "src": "derived",
+        "note": "NO REAL CEILING WAS FOUND FOR THIS PASSAGE. Peak observed oil transit 5.4 million b/d (4Q25, eia_steo_chokepoints) converted to Mt/yr, times 1.5 for the non-oil cargo sharing the same water (the Red Sea approach to Suez, so it carries comparable mixed cargo), times 1.15 headroom. NOT an engineering capacity — this is already a three-commodity ceiling, which is why modelled_share is 1.0."
+      },
+      "modelled_share": {
+        "value": 1.0,
+        "src": "derived",
+        "note": "1.0 by construction — see Hormuz. No capacity study was found for Bab el-Mandeb, so capacity_real is already the three-commodity ceiling."
+      },
       "capacity": {
         "value": 463.8438,
         "src": "derived",
-        "note": "peak observed oil transit 5.4 million b/d (4Q25, eia_steo_chokepoints) converted to Mt/yr, times 1.5 for non-oil cargo (the Red Sea approach to Suez, so it carries comparable mixed cargo), times 1.15 headroom. NOT an engineering capacity."
+        "note": "capacity_real 463.8 Mt/yr x modelled_share 1 = 463.8 Mt/yr. Basis: observed_peak. See DATA_NOTES.md for the argument behind the share."
       },
       "observed_oil_transit": {
         "value": 268.895,
@@ -5340,10 +5405,21 @@
         25,
         53
       ],
-      "capacity": {
-        "value": 320.6821,
+      "capacity_basis": "authority",
+      "capacity_real": {
+        "value": 470.4068,
         "src": "derived",
-        "note": "peak observed oil transit 2.8 million b/d (4Q25, eia_steo_chokepoints) converted to Mt/yr, times 2.0 for non-oil cargo (grain and containers dominate Panama's traffic; oil is a minority of transits), times 1.15 headroom. NOT an engineering capacity."
+        "note": "The only genuine engineering ceiling of the six. acp_ops_2512 states a maximum sustainable capacity of 36-38 vessels/day (midpoint 37) against December 2025's actual 34.68/day. Panama's observed cargo tonnage comes from pemp_passages' ~5% of global maritime trade against Suez's ~15%, anchored on Suez's sourced 1,322.7 Mt = 440.9 Mt/yr, then scaled by 37/34.68 for the headroom the authority says exists. Implies ~34.8 kt per transit, which is sane for a Panamax and Neopanamax mix."
+      },
+      "modelled_share": {
+        "value": 0.22,
+        "src": "derived",
+        "note": "Sourced oil transit is 2.8 million b/d = 139.4 Mt/yr, or 29.6% of capacity_real, and that is crude plus products. Panama's petroleum traffic is dominated by US Gulf refined products and LPG rather than crude, so crude is taken as a third of it (9.9%). Grain and LNG are Panama's signature modelled cargoes — US Gulf to Asia on both — and together they exceed the crude, adding roughly 12 points. 0.22. THE LEAST ANCHORED SHARE OF THE SIX: no ship-type or commodity split was found for Panama, unlike Suez."
+      },
+      "capacity": {
+        "value": 103.4895,
+        "src": "derived",
+        "note": "capacity_real 470.4 Mt/yr x modelled_share 0.22 = 103.5 Mt/yr. Basis: authority. See DATA_NOTES.md for the argument behind the share."
       },
       "observed_oil_transit": {
         "value": 139.427,
@@ -5358,10 +5434,21 @@
         53,
         33
       ],
+      "capacity_basis": "observed_peak",
+      "capacity_real": {
+        "value": 369.9297,
+        "src": "derived",
+        "note": "NO REAL CEILING WAS FOUND FOR THIS PASSAGE. Peak observed oil transit 3.8 million b/d (1Q25, eia_steo_chokepoints) converted to Mt/yr, times 1.7 for the non-oil cargo sharing the same water (the Black Sea grain corridor shares this water with Russian and Caspian crude), times 1.15 headroom. NOT an engineering capacity — this is already a three-commodity ceiling, which is why modelled_share is 1.0."
+      },
+      "modelled_share": {
+        "value": 1.0,
+        "src": "derived",
+        "note": "1.0 by construction — see Hormuz. No capacity study was found for the Turkish Straits, so capacity_real is already the three-commodity ceiling."
+      },
       "capacity": {
         "value": 369.9297,
         "src": "derived",
-        "note": "peak observed oil transit 3.8 million b/d (1Q25, eia_steo_chokepoints) converted to Mt/yr, times 1.7 for non-oil cargo (the Black Sea grain corridor shares this water with Russian and Caspian crude), times 1.15 headroom. NOT an engineering capacity."
+        "note": "capacity_real 369.9 Mt/yr x modelled_share 1 = 369.9 Mt/yr. Basis: observed_peak. See DATA_NOTES.md for the argument behind the share."
       },
       "observed_oil_transit": {
         "value": 189.2224,

@@ -22,7 +22,12 @@ These guard the design decisions that must never silently break:
   (j) prices are the solver's duals, not a separate invented calculation,
   (k) single-period static — solve() takes no time/period argument,
   (l) apply() never mutates the world handed to it,
-  (m) the map is fully offline — no external URLs in templates/ or static/.
+  (m) the map is fully offline — no external URLs in templates/ or static/,
+  (n) every sea lane's distance is measured, not recalled (M7),
+  (o) every chokepoint names what KIND of ceiling it has, and shows it on
+      screen; and NO chokepoint saturates in the baseline — the §2 tripwire,
+      because the baseline is the undisturbed reference everything else is
+      compared against (M8).
 
 Engine-dependent tests SKIP with a loud reason until the relevant module
 exists (world at M1, solver at M2, shock at M3). They arm themselves
@@ -444,3 +449,97 @@ def test_measured_distances_name_the_tool_and_version():
         src = e["distance_km"]["src"]
         assert re.match(r"^computed:[a-z0-9_.-]+@[0-9]+\.[0-9]+", src), (
             f"{e['id']} has a computed tag without tool@version: {src!r}")
+
+
+# ------------------------------------- (o) chokepoint ceilings say what
+#                                           kind of ceiling they are (M8)
+def test_every_chokepoint_names_its_capacity_basis():
+    """A saturation claim has to name the evidence underneath it.
+
+    Three of the six passages have no published capacity at all — the ceiling
+    is inferred from observed traffic — and three do better. Showing one
+    blanket caveat on all six hid that difference; `capacity_basis` is what
+    makes it visible, so it must be present, allowed, and REACH THE SCREEN.
+    """
+    world = _world_or_skip()
+    world_mod = _module_or_skip("engine.world", "M1")
+    allowed = set(world_mod.CAPACITY_BASES)
+    assert allowed, "engine.world must publish the allowed CAPACITY_BASES"
+
+    bad = [(c["id"], c.get("capacity_basis"))
+           for c in world.raw["chokepoints"]
+           if c.get("capacity_basis") not in allowed]
+    assert not bad, (
+        "these chokepoints carry no allowed capacity_basis "
+        f"(allowed: {sorted(allowed)}):\n  "
+        + "\n  ".join(f"{cid}: {basis!r}" for cid, basis in bad))
+
+
+def test_a_ceiling_is_a_real_capacity_times_a_modelled_share():
+    """M8: `capacity` is a PRODUCT, and both halves must survive to the
+    dataset so the number on screen can be taken apart.
+
+    The share is a fraction: above 1.0 it would be a gross-up wearing a
+    share's clothes, which is precisely the confusion this restructure
+    removed.
+    """
+    world = _world_or_skip()
+    for c in world.raw["chokepoints"]:
+        cid = c["id"]
+        real = c["capacity_real"]["value"]
+        share = c["modelled_share"]["value"]
+        cap = c["capacity"]["value"]
+        assert real > 0, f"{cid}: capacity_real must be positive"
+        assert 0.0 < share <= 1.0, (
+            f"{cid}: modelled_share {share} is not a fraction of "
+            "capacity_real")
+        assert abs(cap - real * share) < 1e-3, (
+            f"{cid}: capacity {cap} != capacity_real {real} x modelled_share "
+            f"{share}. The solver consumes the product, so a stated "
+            "derivation that does not produce the stated number is a "
+            "plausible-but-wrong figure on screen.")
+        assert c["modelled_share"].get("note"), (
+            f"{cid}: modelled_share carries no reasoning. This is the number "
+            "that decides whether saturation still means anything — it gets "
+            "argued, not asserted.")
+
+
+def test_capacity_basis_reaches_the_view_model():
+    """Declared architecture: any number the browser shows exists in
+    `mapview.py` first. A basis nobody can see is a basis nobody is warned
+    by, so this checks the panel actually carries it."""
+    world, sol = _solved_or_skip()
+    try:
+        import mapview
+    except ImportError:
+        pytest.skip("mapview.py doesn't exist yet (arrives at M4)")
+    vm = mapview.view_model(world, sol)
+    for cp in world.chokepoints:
+        panel = vm["chokepoint_panel"][cp.id]
+        assert panel["capacity_basis"] == cp.capacity_basis
+        assert panel["capacity_basis_label"], f"{cp.id}: basis has no label"
+        assert panel["capacity_basis_note"], f"{cp.id}: basis has no caveat"
+        assert panel["capacity_real"] > 0
+        assert 0.0 < panel["modelled_share"] <= 1.0
+
+
+def test_no_chokepoint_saturates_in_the_baseline():
+    """THE §2 TRIPWIRE, and it fires as a test rather than waiting to be
+    noticed.
+
+    The baseline is the undisturbed reference every scenario is compared
+    against. A chokepoint at or above its ceiling with NO shock applied means
+    the ceiling or the modelled share is wrong — and the correct response is
+    to bring that finding to the human, never to quietly tune the share down
+    until it stops happening.
+    """
+    world, sol = _solved_or_skip()
+    hot = [(u["chokepoint"], u["utilization"], u["used"], u["capacity"])
+           for u in sol.utilizations if u["utilization"] >= 1.0 - TOL]
+    assert not hot, (
+        "these chokepoints saturate with NO shock applied:\n  "
+        + "\n  ".join(f"{cid}: {used:,.1f} of {cap:,.1f} Mt/yr "
+                       f"({util * 100:.1f}%)"
+                       for cid, util, used, cap in hot)
+        + "\n\nThat is a finding about the ceiling or the modelled share, "
+          "not a number to tune away. See the M8 section of DATA_NOTES.md.")

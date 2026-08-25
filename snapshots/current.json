@@ -1,7 +1,7 @@
 {
   "census": {
     "computed:searoute@1.6.0": 156,
-    "derived": 206,
+    "derived": 217,
     "eia_faq_709:total_liquids": 3,
     "eia_hormuz": 2,
     "eia_lng_2024": 2,
@@ -9,6 +9,7 @@
     "eia_steo_3d": 14,
     "eia_steo_chokepoints": 6,
     "recollection": 53,
+    "sca_2023": 1,
     "usda_grain": 41
   },
   "flows": {
@@ -95,12 +96,12 @@
   "meta": {
     "chokepoints": 6,
     "edges": 109,
-    "label": "m7-measured-distances",
+    "label": "m8-chokepoint-ceilings",
     "nodes": 31,
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "tie_broken": true,
     "world": "data/world.json",
-    "world_sha256": "374b85de857746ce6ecb8c6d405782f8fa4a9bfbb7d3823e690bfd2975283934"
+    "world_sha256": "5b72a0efe6dffde2e950c81af745014b1bfe8bc2cdf8237a15dc81b29e1b5b1c"
   },
   "prices": {
     "argentina|crude_oil": {
@@ -556,19 +557,19 @@
       "utilization": 0.5888644409650146
     },
     "malacca": {
-      "capacity": 1924.9517,
+      "capacity": 1058.1864,
       "used": 523.016,
-      "utilization": 0.2717034406629527
+      "utilization": 0.49425696644749917
     },
     "panama": {
-      "capacity": 320.6821,
+      "capacity": 103.4895,
       "used": 0,
       "utilization": 0.0
     },
     "suez": {
-      "capacity": 540.5784,
+      "capacity": 337.2969,
       "used": 196.31820000000002,
-      "utilization": 0.3631632340470874
+      "utilization": 0.5820338105686712
     }
   }
 }
