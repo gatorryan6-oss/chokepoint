@@ -24,8 +24,33 @@ Entry format:
   server-rendered schematic SVG, baseline view), M5 (the shock console —
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
-  **PHASE 1 IS COMPLETE. STOPPED, awaiting the human's confirmation
-  before anything Phase 2.**
+  **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
+- **PHASE 2 IS SPECCED BUT NOT STARTED. Next milestone: M6.** The human
+  chose **data hardening** over the three alternatives (dynamics over time,
+  the visual redesign, a crisis/classroom layer). The spec is
+  `chokepoint_phase2_kickoff.md` — M6 through M10, committed after an
+  adversarial review pass; read it before touching data. In one line: replace
+  the dataset's weakest numbers with sourced or measured ones, then re-run
+  the 2026 Hormuz backtest that scores them. No new features and no model
+  changes — DATA_NOTES fix #6 (how a contested chokepoint rations capacity)
+  is a *model* question and is deferred to Phase 3 by decision.
+  Three things from that spec that are easy to get wrong and expensive to
+  get wrong late:
+  * **A chokepoint ceiling is `capacity_real × modelled_share`,** not a raw
+    published figure. A published capacity covers all cargo; this model
+    carries three commodities. Substituting one for the other would lift
+    Suez's ceiling far above anything the model can route, and Suez would
+    never saturate again — deleting "which chokepoint saturates next". A
+    better-sourced number that makes the model answer a worse question is a
+    regression, not progress.
+  * **If a hardened ceiling binds in the BASELINE, stop and report it.** The
+    baseline is the undisturbed reference everything is compared against;
+    saturation with no shock applied means the ceiling or the share is
+    wrong. Never quietly tune the share until it stops happening.
+  * **`data/*.json` is in `verify.py`'s `SERVED_SOURCES`,** so regenerating
+    `world.json` makes a running server stale and verify refuses rather than
+    return a false green. Use `python verify.py --restart`. That refusal is
+    the check working.
 - **The app:** `app.py` (the only file that imports Flask) loads the world
   and solves the baseline once at startup, then serves the map page plus
   `/api/solution`, `/api/map`, `POST /api/shock` (plan -> apply -> solve ->
