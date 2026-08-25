@@ -25,18 +25,24 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
-- **PHASE 2 IS COMPLETE (M6–M10 committed). STOPPED, awaiting the human's
-  confirmation before Phase 3 — the spec's own instruction.** The human
-  chose **data hardening** over the three alternatives (dynamics over time,
-  the visual redesign, a crisis/classroom layer). The spec is
-  `chokepoint_phase2_kickoff.md` — M6 through M10, committed after an
-  adversarial review pass. In one line: replace the dataset's weakest
-  numbers with sourced or measured ones, then re-run the 2026 Hormuz
-  backtest that scores them. No new features and no model changes —
-  DATA_NOTES fix #6 (how a contested chokepoint rations capacity) is a
-  *model* question and is deferred to Phase 3 by decision, **and M10
-  produced the strongest evidence yet that the deferral was right** (the
-  LNG miss is byte-identical under either throttle factor).
+- **PHASE 2 IS COMPLETE (M6–M10 committed), and the human confirmed it on
+  2026-08-25.** The human chose **data hardening** over the three
+  alternatives (dynamics over time, the visual redesign, a crisis/classroom
+  layer). The spec was `chokepoint_phase2_kickoff.md`. In one line: replace
+  the dataset's weakest numbers with sourced or measured ones, then re-run
+  the 2026 Hormuz backtest that scores them — and M10 did, with the results
+  two bullets down.
+- **PHASE 3 IS UNDER WAY: contested-strait rationing (DATA_NOTES fix #6),
+  chosen by the human on 2026-08-25. Next milestone: M11 (sourcing pass
+  3).** The spec is `chokepoint_phase3_kickoff.md` — M11 through M15,
+  committed after an adversarial review pass (kickoff-spec-reviewer,
+  2026-08-25); read it before touching the engine. In one line: price a
+  contested strait's war-risk per tonne from sourced components
+  (rate × hull value ÷ cargo per transit) and measure whether reality's
+  LNG-first collapse EMERGES from the price — never tune the premium to
+  the answer; if it fails to reproduce 2026, stop and report. M10 produced
+  the strongest evidence the question is a model question: the LNG miss is
+  byte-identical under either throttle factor.
 - **The 2026 backtest is re-run on hardened data, and hardening moved the
   model toward reality (M10).** The throttle factor was re-derived honestly
   — 0.227 was the transit ratio 4.9/21.6 applied to a ceiling that is NOT
