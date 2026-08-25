@@ -319,8 +319,131 @@ def test_the_sweep_records_exist_and_are_queryable():
 # engine that produced the file. Their error message said "regenerate the
 # sweep", and doing that would have destroyed the phase's before-record
 # while M19 still needed it. So v1 is a frozen historical document under
-# the schema-only check above, and M19 arms the live-agreement pattern on
-# sweep v2 (the tranched engine's own sweep) instead. The retirement is
-# logged in BUILDLOG.md M18. (Phase 4 kickoff r2, the suite-collision
-# clause.)
+# the schema-only check above, and the live-agreement pattern returns
+# below, pointed at sweep v2 (M19). The retirement is logged in
+# BUILDLOG.md M18. (Phase 4 kickoff r2, the suite-collision clause.)
 # ------------------------------------------------------------------- #
+
+SWEEP_V2 = ROOT / "snapshots" / "severity_sweep_tranched.json"
+
+
+def _sweep_v2_or_skip():
+    if not SWEEP_V2.exists():
+        pytest.skip("snapshots/severity_sweep_tranched.json doesn't exist "
+                    "yet (arrives at M19) — regenerate with "
+                    "`python tools/severity_sweep.py`")
+    return json.loads(SWEEP_V2.read_text(encoding="utf-8"))
+
+
+def test_sweep_v2_records_exist_and_are_internally_consistent():
+    """Sweep v2 — the tranched engine's own severity sweep (M19). Schema
+    plus internal consistency; note what it does NOT assert: no LNG flip
+    point, because on the tranched world LNG never crosses the throttled
+    strait at ANY severity (its flip sits below severity 0 — the M19
+    finding, reported and NOT encoded as correct behaviour)."""
+    data = _sweep_v2_or_skip()
+    assert data["chokepoint"] == "hormuz"
+    assert len(data["records"]) >= 20
+    for r in data["records"]:
+        for key in ("severity", "premium_per_tonne", "through_chokepoint",
+                    "pct_change_vs_baseline", "still_sailing", "total_cost"):
+            assert key in r, f"a sweep record is missing {key!r}"
+    # Every flip the file DOES claim must be bracketed by its own records.
+    by_sev = {r["severity"]: r for r in data["records"]}
+    for c, f in data["flip_points"].items():
+        lo, hi = f["bracketed_by"]
+        assert c in by_sev[lo]["still_sailing"]
+        assert c not in by_sev[hi]["still_sailing"]
+
+
+def test_sweep_v2_still_agrees_with_a_live_solve():
+    """The live-agreement guard, re-armed on the tranched engine's own
+    sweep: re-solve two rows — severity 0 and the sourced 1.0 — and check
+    the file still matches. If it fires, v2 is stale: regenerate it with
+    `python tools/severity_sweep.py` (which now refuses to touch v1)."""
+    from tools import severity_sweep as sw
+
+    data = _sweep_v2_or_skip()
+    world = snapshot.load(str(WORLD_FILE))
+    by_sev = {r["severity"]: r for r in data["records"]}
+    for severity in (0, 1.0):
+        assert severity in by_sev, f"v2 has no severity {severity} row"
+        shocked, sol = sw._solve_at(world, severity)
+        for c in sorted(world.commodities):
+            live = sw._through(shocked, sol, sw.CHOKEPOINT, c)
+            stored = by_sev[severity]["through_chokepoint"][c]
+            assert abs(live - stored) < 1e-4, (
+                f"severity {severity}, {c}: v2 says {stored:,.4f} Mt/yr "
+                f"through Hormuz, a live solve says {live:,.4f} — the "
+                "stored sweep is stale; regenerate it.")
+
+
+def test_sweep_v2_at_severity_zero_is_the_throttle_only_backtest():
+    """v2's severity-0 row must reproduce `hormuz_2026.json` on the
+    CURRENT world — the same consistency the v1 test asserted, on the
+    engine that can actually be held to it."""
+    from engine import shock, solver
+    from tools import severity_sweep as sw
+
+    data = _sweep_v2_or_skip()
+    scn = ROOT / "scenarios" / "hormuz_2026.json"
+    if not scn.exists():
+        pytest.skip("scenarios/hormuz_2026.json is missing")
+    world = snapshot.load(str(WORLD_FILE))
+    shocked = shock.apply(world, shock.load_scenario(scn))
+    sol = solver.solve(shocked)
+    zero = next(r for r in data["records"] if r["severity"] == 0)
+    for c in sorted(world.commodities):
+        live = sw._through(shocked, sol, sw.CHOKEPOINT, c)
+        assert abs(live - zero["through_chokepoint"][c]) < 1e-4
+
+
+def test_the_sensitivity_records_exist_and_one_replays_live():
+    """M19's sensitivity check is a stored data product (the kickoff's
+    scoping decision 4): every ±20% tranche-value perturbation and which
+    conclusions it flips. A stored product that drifted from the engine
+    reads as measurement and is memory, so one perturbation is re-solved
+    live on every run."""
+    path = ROOT / "snapshots" / "tranche_sensitivity.json"
+    if not path.exists():
+        pytest.skip("snapshots/tranche_sensitivity.json doesn't exist yet "
+                    "(arrives at M19)")
+    import copy
+
+    from engine import shock, solver
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["sensitivity"], "no sensitivity records"
+    assert data["fear_only_ladder"], "no fear-only ladder records"
+    ref = data["reference_conclusions"]
+
+    # Replay the ALL-cores-x0.8 case — the perturbation most likely to
+    # flip the headline if anything could.
+    world = snapshot.load(str(WORLD_FILE))
+    w2 = copy.copy(world)
+    w2.nodes = [copy.copy(n) for n in world.nodes]
+    for n in w2.nodes:
+        if n.tranches:
+            n.tranches = {c: [dict(t) for t in ts]
+                          for c, ts in n.tranches.items()}
+            for ts in n.tranches.values():
+                for t in ts:
+                    if t["label"] == "captive core":
+                        t["value"] = t["value"] * 0.8
+    scn = shock.load_scenario(
+        ROOT / "scenarios" / "hormuz_2026_contested.json")
+    shocked = shock.apply(w2, scn)
+    sol = solver.solve(shocked)
+    ids = {e.id for e in shocked.edges_through("hormuz")}
+    lng_through = sum(f["volume"] for f in sol.flows
+                      if f["edge"] in ids and f["commodity"] == "lng")
+    stored = next(r for r in data["sensitivity"]
+                  if r["case"] == "ALL cores x0.8")
+    assert abs(lng_through
+               - stored["conclusions"]["lng_through_hormuz"]) < 1e-4, (
+        "the stored sensitivity record for 'ALL cores x0.8' no longer "
+        "matches a live solve — the file is stale; re-run the M19 "
+        "scoring script.")
+    assert abs(ref["unmet_total"]
+               - sum(s["volume"] for s in sol.shortages)) < 0.5, (
+        "the ceiling identity (unmet pinned by the throttle) failed under "
+        "a perturbation that must not move it")

@@ -1,0 +1,370 @@
+{
+  "what": "M19 tranche-value sensitivity on the contested backtest (+/-20% per value, then all cores / all switchable together) and the fear-only peel ladder (contest with no throttle)",
+  "reference_conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 243.9818,
+    "grain_through_hormuz": 0,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+  },
+  "sensitivity": [
+    {
+      "case": "india/captive core x0.8",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "india/captive core x1.2",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "india/switchable x0.8",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "india/switchable x1.2",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "china/captive core x0.8",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "china/captive core x1.2",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "china/switchable x0.8",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "china/switchable x1.2",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "japan/captive core x0.8",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "japan/captive core x1.2",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "japan/switchable x0.8",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "japan/switchable x1.2",
+      "conclusions": {
+        "lng_through_hormuz": 0.0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "south_korea/captive core x0.8",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "south_korea/captive core x1.2",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "south_korea/switchable x0.8",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "south_korea/switchable x1.2",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "ALL cores x0.8",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "ALL cores x1.2",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "ALL switchable x0.8",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    },
+    {
+      "case": "ALL switchable x1.2",
+      "conclusions": {
+        "lng_through_hormuz": 0,
+        "crude_through_hormuz": 243.9818,
+        "grain_through_hormuz": 0,
+        "unmet_total": 273.3412,
+        "all_captive_cores_fed": true
+      },
+      "flips_vs_reference": {}
+    }
+  ],
+  "fear_only_ladder": [
+    {
+      "severity": 0.0,
+      "lng_premium_per_tonne": 0.0,
+      "qatar_lng_sold": 79.4,
+      "lng_through_hormuz": 85.3,
+      "lng_unmet_by_tranche": {},
+      "total_cost": 13008.5
+    },
+    {
+      "severity": 1.0,
+      "lng_premium_per_tonne": 104.17,
+      "qatar_lng_sold": 61.1,
+      "lng_through_hormuz": 67.0,
+      "lng_unmet_by_tranche": {},
+      "total_cost": 25610.7
+    },
+    {
+      "severity": 2.0,
+      "lng_premium_per_tonne": 208.33,
+      "qatar_lng_sold": 61.1,
+      "lng_through_hormuz": 67.0,
+      "lng_unmet_by_tranche": {},
+      "total_cost": 37685.4
+    },
+    {
+      "severity": 2.5,
+      "lng_premium_per_tonne": 260.42,
+      "qatar_lng_sold": 61.1,
+      "lng_through_hormuz": 67.0,
+      "lng_unmet_by_tranche": {},
+      "total_cost": 43722.7
+    },
+    {
+      "severity": 3.0,
+      "lng_premium_per_tonne": 312.5,
+      "qatar_lng_sold": 0.0,
+      "lng_through_hormuz": 0,
+      "lng_unmet_by_tranche": {
+        "china/switchable": 21.1,
+        "india/switchable": 14.9,
+        "japan/switchable": 12.8,
+        "south_korea/switchable": 18.3
+      },
+      "total_cost": 48508.0
+    },
+    {
+      "severity": 3.5,
+      "lng_premium_per_tonne": 364.58,
+      "qatar_lng_sold": 0.0,
+      "lng_through_hormuz": 0,
+      "lng_unmet_by_tranche": {
+        "china/switchable": 21.1,
+        "india/switchable": 14.9,
+        "japan/switchable": 12.8,
+        "south_korea/switchable": 18.3
+      },
+      "total_cost": 51056.3
+    },
+    {
+      "severity": 4.0,
+      "lng_premium_per_tonne": 416.67,
+      "qatar_lng_sold": 0.0,
+      "lng_through_hormuz": 0,
+      "lng_unmet_by_tranche": {
+        "china/switchable": 21.1,
+        "india/switchable": 14.9,
+        "japan/switchable": 12.8,
+        "south_korea/switchable": 18.3
+      },
+      "total_cost": 53604.6
+    },
+    {
+      "severity": 4.5,
+      "lng_premium_per_tonne": 468.75,
+      "qatar_lng_sold": 0.0,
+      "lng_through_hormuz": 0,
+      "lng_unmet_by_tranche": {
+        "china/switchable": 21.1,
+        "india/switchable": 14.9,
+        "japan/switchable": 12.8,
+        "south_korea/switchable": 18.3
+      },
+      "total_cost": 56152.9
+    },
+    {
+      "severity": 5.0,
+      "lng_premium_per_tonne": 520.83,
+      "qatar_lng_sold": 0.0,
+      "lng_through_hormuz": 0,
+      "lng_unmet_by_tranche": {
+        "china/switchable": 21.1,
+        "india/switchable": 14.9,
+        "japan/switchable": 12.8,
+        "south_korea/switchable": 18.3
+      },
+      "total_cost": 58701.3
+    },
+    {
+      "severity": 5.5,
+      "lng_premium_per_tonne": 572.92,
+      "qatar_lng_sold": 0.0,
+      "lng_through_hormuz": 0,
+      "lng_unmet_by_tranche": {
+        "china/switchable": 21.1,
+        "india/switchable": 14.9,
+        "japan/switchable": 12.8,
+        "south_korea/switchable": 18.3
+      },
+      "total_cost": 61249.6
+    },
+    {
+      "severity": 6.0,
+      "lng_premium_per_tonne": 625.0,
+      "qatar_lng_sold": 0.0,
+      "lng_through_hormuz": 0,
+      "lng_unmet_by_tranche": {
+        "china/switchable": 21.1,
+        "india/switchable": 14.9,
+        "japan/switchable": 12.8,
+        "south_korea/switchable": 18.3
+      },
+      "total_cost": 63797.9
+    },
+    {
+      "severity": 7.0,
+      "lng_premium_per_tonne": 729.17,
+      "qatar_lng_sold": 0.0,
+      "lng_through_hormuz": 0,
+      "lng_unmet_by_tranche": {
+        "china/switchable": 21.1,
+        "india/switchable": 14.9,
+        "japan/switchable": 12.8,
+        "south_korea/switchable": 18.3
+      },
+      "total_cost": 68894.5
+    }
+  ]
+}

@@ -2649,3 +2649,115 @@ the uniform-penalty engine under a schema-only check; the retirement note
 is in `tests/test_snapshot.py` and the BUILDLOG); M19 arms their
 equivalents on sweep v2. `snapshots/current.json` re-frozen at sign-off:
 total cost 13,008.4968, 79 flows, 93 prices, 525 quantities.
+
+---
+
+## M19 — the overshoot, re-scored, and it did not close (2026-08-25)
+
+The milestone the phase was pointed at: re-run `hormuz_2026_contested.json`
+— the file untouched — on the tranched world and score whether a captive
+core now keeps LNG sailing through a $104/t premium. **It does not. The
+overshoot stands at −100.0% against the observed −93.2%, the physical
+allocation is identical to M14's, and the sensitivity check says the
+result is structural rather than knife-edge. Per the kickoff (r2), this
+is the milestone's FINDING, reported with the measured residual — no
+direction test is armed, and the build STOPS here for discussion.**
+
+### The scoring table
+
+Model rows are per-producer sold volumes (`production_used`) and
+commodity through Hormuz, % vs the tranched baseline. "uniform" columns
+are the M14-era engine (byte-reproduced by stripping tranches, see M18);
+"tranched" columns are this world. The contested column's physical rows
+are IDENTICAL under either demand side — at severity 1.0 the premium had
+already handed crude the whole ceiling — so what tranches changed is the
+throttle-only column, the bills, and the composition of who goes without.
+
+| | throttle-only, uniform (M14) | throttle-only, **tranched** | contested, uniform (M14) | contested, **tranched** | observed |
+|---|---:|---:|---:|---:|---:|
+| Saudi crude sold | −16.0% | **−12.8%** | −9.5% | **−9.5%** | −26.6% |
+| Iraqi crude sold | −78.7% | −78.7% | −78.7% | −78.7% | −55.3% |
+| Kuwaiti crude sold | −87.8% | −87.8% | −87.8% | −87.8% | −61.8% |
+| Iranian crude sold | 0.0% | 0.0% | 0.0% | 0.0% | — |
+| Qatari LNG sold | −88.7% | **−100.0%** | −100.0% | −100.0% | — (Ras Laffan caveat, M11d) |
+| crude through Hormuz | −74.6% | **−72.8%** | −70.9% | −70.9% | −77.3% |
+| **LNG through Hormuz** | −82.6% | **−100.0%** | −100.0% | **−100.0%** | **−93.2%** |
+| grain through Hormuz | −44.9% | −44.9% | −100.0% | −100.0% | — |
+| the bill | 283,763.9 | 237,236.1 | 286,624.5 | **239,964.7** | — |
+| unmet demand, Mt/yr | 273.3 | 273.3 | 273.3 | 273.3 | — |
+
+### Why it did not close — the residual, diagnosed three ways
+
+1. **The flip is below zero.** Sweep v2
+   (`snapshots/severity_sweep_tranched.json`, 30 solves, the M14 grid on
+   the tranched engine) records LNG through the throttled strait at 0.0
+   from severity 0.00 upward — the tranched LNG cores, worth at most
+   613.76/t, lose the ceiling to untranched crude demand worth the
+   1,000/t penalty before any fear is priced at all. Grain (untranched)
+   flips at severity 0.8993 = $14.53/t, identical to v1 to four decimals
+   — an unplanned consistency check that the engine change touched
+   nothing it shouldn't have.
+2. **±20% moves nothing.** The sensitivity check (scoping decision 4;
+   `snapshots/tranche_sensitivity.json`, 20 perturbations: each of the 8
+   node-tranche values ±20% one at a time, then all cores and all
+   switchable together): **20 of 20 hold every conclusion** — LNG through
+   0.0, crude 244.0, unmet 273.3, all four captive cores fed. Even all
+   cores at ×0.8 (491/t) or ×1.2 (737/t) changes nothing, because the gap
+   to crude's 1,000 never closes. The overshoot does not hang on the
+   weakest numbers; it hangs on the comparison the data cannot yet make.
+3. **The cores ARE served — from outside the strait.** In the contested
+   world every captive core is fed in full (japan's 34.0 Mt core intact;
+   its unmet is exactly its 12.8 Mt switchable slice) by rerouted
+   US/Australian/African cargoes. The model's answer to "who paid" is
+   "the cores, by paying for longer routes" — a different mechanism from
+   reality's "6 Mt paid the war-risk premium and sailed through Hormuz".
+
+**The one-sentence diagnosis: under a binding ceiling the LP compares a
+SOURCED LNG value against an UNSOURCED crude penalty, and the penalty
+wins.** Reality's captive LNG buyers outbid the marginal crude barrel for
+strait passage; the model's cannot, because crude demand still carries
+the arbitrary 1,000/t cliff on every node. This is the cross-commodity
+question the kickoff's coverage decision flagged (the "LNG-only pilot"
+risk that evidence-led coverage partially shares), now measured instead
+of feared.
+
+### What DID emerge, and is worth having regardless
+
+* **The demand curve of fear exists and steps.** The fear-only ladder
+  (contest, no throttle; stored beside the sensitivity records): at
+  severity 1.0, substitution — Qatar's sales fall 79.4 → 61.1 Mt as
+  buyers with alternatives re-source, nothing unserved; flat to severity
+  2.5; then **between 2.5 and 3.0 — premium $260→$313/t against the
+  switchable stop-price of 303.01/t — all four switchable slices stop
+  buying at once** (china 21.1 + india 14.9 + japan 12.8 + korea 18.3 =
+  67.1 Mt/yr) and Gulf LNG exits entirely. The peel the phase promised,
+  at three times the observed 2Q26 fear level.
+* **Within-LNG rationing is right**: cores fed everywhere, switchable
+  absorbs, at every severity and under every perturbation.
+* **The bills stopped lying**: unserved demand now costs what its buyers
+  would have paid (the contested bill falls 286,624.5 → 239,964.7 on
+  identical physical flows).
+
+### Where this stops, and the options for the human
+
+Per the kickoff: *"If honestly-anchored tranches leave the overshoot at
+−100.0%, that is the milestone's finding, not its failure — report the
+measured residual and stop for discussion before encoding anything."*
+Stopped. The options, laid out but NOT chosen:
+
+* **(a) Accept the overshoot as structural-with-diagnosis** and proceed
+  to M20 (the 2022 backtest involves no chokepoint, so the crude-cliff
+  question does not touch it) — the phase then ships with the residual
+  documented as the crude-demand-side gap.
+* **(b) Insert M19.5: source a crude willingness-to-pay** so the
+  cross-commodity comparison is values-vs-values — the same M16→M18
+  pipeline, applied to crude importers (candidate anchors: product crack
+  spreads, historical demand response to the 2008 price spike, the −0.07
+  elasticity already in hand). Then re-score.
+* **(c) Both, in order (a) then (b)** — finish the phase's independent
+  2022 test first, then decide whether crude values are Phase 4 scope or
+  a Phase 5 item.
+
+No tranche value was touched to move any number above. The tripwires
+(M10 direction, M14 LNG-deeper-than-crude, composition-not-total) all
+still pass on the tranched world.

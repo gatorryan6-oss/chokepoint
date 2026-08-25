@@ -47,7 +47,14 @@ from engine import shock, solver          # noqa: E402
 from engine.world import load             # noqa: E402
 
 WORLD_FILE = ROOT / "data" / "world.json"
-OUT_FILE = ROOT / "snapshots" / "severity_sweep.json"
+# M19: the default output is the TRANCHED engine's sweep (v2). The M14
+# file, snapshots/severity_sweep.json, is a FROZEN HISTORICAL DOCUMENT of
+# the uniform-penalty engine — the record of the bang-bang cliff — and
+# this tool now refuses to overwrite it, because regenerating it on the
+# tranched engine would replace the phase's before-measurement with its
+# after and call the result history.
+OUT_FILE = ROOT / "snapshots" / "severity_sweep_tranched.json"
+HISTORICAL_FILE = ROOT / "snapshots" / "severity_sweep.json"
 
 # The throttle the 2026 backtest uses, unchanged from M10. The sweep varies
 # ONLY the severity, so every row is comparable to `hormuz_2026.json` at
@@ -155,6 +162,14 @@ def main(argv=None):
                     help="print the table as well as writing it")
     args = ap.parse_args(argv)
 
+    if Path(args.out).resolve() == HISTORICAL_FILE.resolve():
+        raise SystemExit(
+            f"{HISTORICAL_FILE} is the frozen M14 record of the "
+            "uniform-penalty engine and must not be regenerated — the "
+            "tranched engine measuring itself into that file would erase "
+            "the phase's before/after. Write to the default "
+            f"({OUT_FILE.name}) or another path.")
+
     world = load(args.world)
     if not world.war_risk_premium:
         raise SystemExit(
@@ -190,7 +205,8 @@ def main(argv=None):
             prev = rec
 
     out = {
-        "what": "war-risk severity sweep on a throttled chokepoint (M14)",
+        "what": "war-risk severity sweep on a throttled chokepoint "
+                "(M14 design; M19 run on the tranched-demand engine)",
         "chokepoint": CHOKEPOINT,
         "throttle_factor": THROTTLE_FACTOR,
         "severity_1_means": "the sourced 2Q26 Hormuz war-risk rate — 3% of "

@@ -41,8 +41,21 @@ Entry format:
   with sourced willingness-to-pay values so the LP can say "some paid,
   most did not" — scored against BOTH contested-Hormuz 2026 and the 2022
   Europe-outbids-Asia crisis, with tranche values anchored independently
-  of both events, never tuned. M16 (sourcing pass) is committed; next is
-  M17 (the mechanism in the engine).
+  of both events, never tuned. **M16–M19 ARE COMMITTED, and the build is
+  STOPPED at M19's own stop clause, waiting for the human.**
+- **THE M19 RESULT, in one paragraph.** The mechanism works where the
+  data allows it — captive cores fed while switchable slices absorb the
+  deficit, a fear-peel ladder stepping exactly at the switchable
+  stop-price, bills that price shortage at what buyers would have paid —
+  but **the contested-Hormuz overshoot did NOT close: LNG through Hormuz
+  is −100.0% vs observed −93.2%, byte-identical to M14's allocation,
+  robust to ±20% on every tranche value (20/20 hold).** Diagnosis:
+  under a binding ceiling the LP compares a SOURCED LNG value (cores
+  613.76/t) against the UNSOURCED crude penalty (1,000/t), and the
+  penalty wins — LNG's flip sits below severity 0 in sweep v2. The
+  waiting decision: (a) accept as structural-with-diagnosis and proceed
+  to M20/M21, (b) insert M19.5 to source a crude willingness-to-pay,
+  or (c) both in order. Full write-up: `DATA_NOTES.md` M19.
 - **PHASE 3 IS COMPLETE (M11–M15 committed), stopped on 2026-08-25 for
   the human's confirmation before Phase 4 — and the human confirmed it
   the same day by launching Phase 4.** It was contested-strait
@@ -309,6 +322,72 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M19: The overshoot, re-scored — and it did not close. STOPPED for the human.
+
+- Shipped: **the phase's measurement, ending in the spec's own stop
+  clause.** The scoring table (five columns: throttle-only and contested,
+  uniform vs tranched, vs observed) in `DATA_NOTES.md` M19; **sweep v2**
+  (`snapshots/severity_sweep_tranched.json`, 30 solves, the M14 grid on
+  the tranched engine) with its live-agreement and severity-0 guards
+  re-armed in `tests/test_snapshot.py` and the tool now REFUSING to
+  overwrite the frozen v1; **the sensitivity check** (scoping decision 4:
+  20 perturbations of the tranche values, ±20% singly and together,
+  `snapshots/tranche_sensitivity.json`, with a live-replay test); and
+  **the fear-only peel ladder** stored beside it. 5 new tests; 230
+  passed, 1 skipped; `verify.py` PASS (no `--restart` — M19 changed no
+  served source).
+  **THE RESULT: contested LNG through Hormuz is −100.0% against the
+  observed −93.2% — the overshoot did NOT close, the physical allocation
+  is byte-identical to M14's, and 20 of 20 sensitivity perturbations
+  hold every conclusion.** Diagnosis, measured three ways: the tranched
+  LNG cores (613.76/t) lose the throttled ceiling to UNTRANCHED crude
+  demand still worth the arbitrary 1,000/t penalty — LNG's flip sits
+  below severity 0 (sweep v2); ±20% on every value moves nothing; and
+  the captive cores ARE fed in full, but from OUTSIDE the strait, which
+  is a different mechanism from reality's "6 Mt paid the premium and
+  sailed through". One sentence: **under a binding ceiling the LP
+  compares a sourced LNG value against an unsourced crude penalty, and
+  the penalty wins.**
+  **Checkpoint met on the failure branch:** the residual is measured and
+  written up; NO direction test armed, NO value touched; the options are
+  laid out in `DATA_NOTES.md` M19 and the build is STOPPED for the
+  human's decision.
+
+- Deferred: **M20 (the 2022 backtest) and M21 (the console) — pending
+  the human's choice** between (a) accept the overshoot as
+  structural-with-diagnosis and continue, (b) insert M19.5 to source a
+  crude willingness-to-pay so the comparison is values-vs-values, or
+  (c) both in order. Recorded in `DATA_NOTES.md` M19.
+
+- Open bugs: none.
+
+- Decisions and findings:
+  * **What DID emerge is the phase's mechanism working where the data
+    allows it**: the fear-only ladder steps exactly at the switchable
+    stop-price (all four switchable slices quit between severity 2.5 and
+    3.0, premium $260→$313 vs value 303.01 — 67.1 Mt/yr at once, at
+    three times the observed 2Q26 fear level); within-LNG rationing is
+    right at every severity (cores fed, switchable absorbs); and the
+    bills stopped pricing every disappointed buyer as a captive Japanese
+    power plant (contested bill 286,624.5 → 239,964.7 on identical
+    flows).
+  * **Grain's flip is 0.8993 on BOTH engines, to four decimals** —
+    grain is untranched, so v1 and v2 agree exactly where they should
+    and nowhere else. An unplanned consistency check of the whole M17
+    engine change, passed.
+  * **The sensitivity result is the strongest evidence the residual is
+    structural**: even all cores at ×1.2 (737/t) lose to crude's 1,000.
+    Closing the gap honestly requires a crude demand-side VALUE, not a
+    bigger LNG number — which is why option (b) is on the table rather
+    than any tune.
+  * **`tools/severity_sweep.py` now defaults to the v2 path and refuses
+    the v1 path outright** — a bare run can no longer destroy the
+    phase's before-record.
+  * **Saudi through-put note**: tranching moved the throttle-only Saudi
+    row from −16.0% to −12.8% (observed −26.6%) — with LNG and grain
+    cheaper to strand, crude inherits more ceiling, the M14 trade again.
+    The M10 tripwire's loose bands still hold; nothing was widened.
 
 ## 2026-08-25 — M18: The demand side, curated
 
