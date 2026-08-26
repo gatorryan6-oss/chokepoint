@@ -1134,6 +1134,108 @@ def test_the_2022_backtest_direction_holds():
         "rationing by willingness to pay is the mechanism on trial here.")
 
 
+def test_the_2022_reserve_release_direction_holds():
+    """THE THIRD BACKTEST (M25): handed a sourced authorisation to draw the
+    US SPR during a 2022-shaped disruption, what does cost minimisation
+    choose to do with it? This guards ONLY the parts the mechanism earned,
+    and the parts it did NOT earn are listed below in as much detail,
+    because that is the honest half of the record.
+
+    WHAT EMERGED, and is asserted here:
+
+      * the LP DRAWS when merely permitted — an authorisation is a
+        permission, never an instruction, so a reserve that sits untouched
+        was always a live possibility and it did not happen,
+      * it takes the WHOLE authorisation (100.0%, and still 100% at +/-20%
+        on both the authorisation and the carrying cost),
+      * every drawn tonne falls INSIDE the disruption window, and not one
+        falls before it — so the draw is gated by the event even though
+        nothing in the LP knows what an "event" is, and
+      * with no shortage anywhere, the released tonnes displace PRODUCTION
+        one-for-one, and they displace the dearest-to-deliver producer
+        first (Iraq, whom the embargo had just made Europe's swing barrel).
+
+    WHAT THIS TEST DELIBERATELY DOES NOT ASSERT — the M25 residual, and it
+    is a big one. WHEN inside the window. The model draws in months 3-4
+    and is done; reality drew in all twelve months of 2022 and peaked in
+    June. Centre of mass 3.35 against observed 6.96 — off by 3.6 months —
+    and the shape correlation is NEGATIVE (-0.21). The cause is measured,
+    not guessed: holding a tonne one more month costs the carry (1.8325
+    /t-month at the sourced $21.99/t-yr), and the largest month-on-month
+    rise this event produces anywhere in the US crude price path is 0.9941
+    /t. No step covers the carry, so waiting never pays and the reserve
+    empties as early as it is allowed to. Bisected: the draw only begins
+    timing itself below a carry of 8.19/t-yr (37.2% of the sourced
+    figure), and at zero carry the peak moves to month 6 — the month
+    reality peaked. The timing MECHANISM is therefore alive and simply
+    swamped. Pinning the current timing would pin the swamping.
+    See DATA_NOTES.md M25 and snapshots/spr_2022_scorecard.json."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    scn_path = ROOT / "scenarios" / "spr_2022.json"
+    if not scn_path.exists():
+        pytest.skip("scenarios/spr_2022.json arrives at M25 — this "
+                    "invariant arms itself when it does")
+    if world.periods < 2:
+        pytest.skip("this world has no clock yet (periods < 2)")
+
+    scn = json.loads(scn_path.read_text(encoding="utf-8"))
+    auth_mods = [m for m in scn["modifications"]
+                 if m["op"] == "authorize_drawdown"]
+    assert auth_mods, "the 2022 backtest must authorise a release"
+    authorised = sum(m["volume"] for m in auth_mods)
+    first_month = min(m["from"] for m in auth_mods)
+
+    # The honest denominator is the TWIN — the same disruption with the
+    # authorisation removed — so every difference is the release's doing.
+    twin_scn = dict(scn, modifications=[m for m in scn["modifications"]
+                                        if m["op"] != "authorize_drawdown"])
+    twin = solver.solve(shock.apply(world, twin_scn))
+    auth = solver.solve(shock.apply(world, scn))
+    d = shock.diff(twin, auth)
+
+    drawn = d.net_drawdown()
+    assert drawn > 0.5, (
+        f"the reserve was authorised for {authorised:,.2f} Mt and the LP "
+        f"drew {drawn:,.2f} Mt — it DECLINED the release. The whole claim "
+        "of Phase 5 is that stocks bridge; a reserve nothing wants to "
+        "touch is the phase failing, not a number to tune.")
+    assert drawn == pytest.approx(authorised, rel=0.02), (
+        f"the LP drew {drawn:,.2f} Mt of an authorised {authorised:,.2f} — "
+        "M25 measured it taking the whole authorisation, and a partial "
+        "draw means the economics of holding stock has moved.")
+
+    # Gated by the event: nothing comes out before the disruption starts.
+    early = sum(r["draw_after"] for r in d.stock_changes
+                if r["month"] < first_month)
+    assert early < 1e-6, (
+        f"{early:,.3f} Mt came out of the tanks BEFORE month "
+        f"{first_month}, which no authorisation covers — the boundary "
+        "rule (a store's opening level is a floor in every month) has "
+        "stopped biting.")
+
+    # No gap in this event, so the release can only stand in for output.
+    unmet = sum(s["volume"] for s in auth.shortages)
+    assert unmet < 0.5, (
+        f"{unmet:,.1f} Mt of demand went unmet — M25 measured this "
+        "embargo as a pure REROUTING event with no shortage at all, and "
+        "a gap appearing changes what the release is even doing.")
+    displaced = -sum(r["delta"] for r in d.production_changes
+                     if r["delta"] < 0)
+    assert displaced == pytest.approx(drawn, abs=0.01), (
+        f"{displaced:,.3f} Mt of production was displaced by a "
+        f"{drawn:,.3f} Mt release. With no shortage to relieve, a released "
+        "tonne can only stand in for a produced one — if these differ, "
+        "the release is leaking somewhere.")
+    worst = min(d.production_changes, key=lambda r: r["delta"])
+    assert worst["node"] == "iraq", (
+        f"the release displaced {worst['node']} hardest, not iraq. M25 "
+        "measured the barrels standing in for the dearest-to-deliver "
+        "producer, which this embargo had just made Europe's swing "
+        "supplier — a different answer means the routing economics moved.")
+
+
 def test_every_tranche_value_clears_the_baseline_price():
     """THE REVEALED-PREFERENCE FLOOR (armed at M18). The demand figures are
     observed consumption — those buyers pay today's delivered price — so a

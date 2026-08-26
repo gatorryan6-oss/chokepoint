@@ -3424,3 +3424,207 @@ sourcing job and stays deferred. No floating storage. No LNG store, per
 above. Grain shrink unmodelled. The per-buyer switchable stop-prices, the
 six recollection pipeline capacities and the uncapped overland lanes are all
 untouched, as the Phase 5 kickoff said they would be.
+
+## M25 — the 2022 backtest: the reserve answers the spike (2026-08-26)
+
+`scenarios/spr_2022.json` hands the LP a sourced authorisation to draw the
+US Strategic Petroleum Reserve during a 2022-shaped disruption, and asks
+three questions of it. The answers came back **PASS, PARTIAL and NULL**, in
+that order, and the partial one has a measured cause with a bisected
+threshold. **Per the Phase 5 spec's stop clause, the timing residual is
+reported here and NOT encoded** — the direction test guards only what the
+mechanism earned.
+
+### What the scenario is, and what it is not
+
+| | |
+|---|---|
+| ops | `russia_oil_embargo.json`'s four per-commodity `close_edge`s, **verbatim**, given months |
+| seaborne + Japan | months **3–12** — March 2022 self-sanctioning; Japan's own bar on Russian crude (`csis_russia_ban`, `ec_sanctions_energy`) |
+| pipelines | months **6–12** — the sixth sanctions package, adopted **Jun 3 2022**, alongside Germany's and Poland's pledge to halt their Druzhba imports |
+| authorisation | **180.0 Mbbl** (`doe_spr_history`) ÷ 7.33 bbl/t (`jodi_conversion`) = **24.5566 Mt**, US `spr`, **from month 3** — anchored on the ANNOUNCEMENT date (Mar 31 / Apr 7 2022), never on the curve |
+
+**The input/scorecard split, enforced by layout.** The authorisation, its
+date and the sanctions calendar are policy INPUTS — reality published them
+in advance of the behaviour. EIA's monthly SPR stock series is SCORECARD:
+it lives in `tools/spr_2022.py` where only the scoring functions read it,
+nothing in `data/world.json` or the scenario was derived from it, and it is
+what the model is put on trial against. Nothing was moved to improve the
+answer.
+
+**Five stylizations, stated out loud** (they are in the scenario's own
+`notes` too, so nobody meets the result without them): a 2022-shaped shock
+on the **2025 world**; the reserve is therefore the 2025 one — **56.4 Mt
+opening against the real Dec-2021 SPR's 593.7 Mbbl ≈ 81.0 Mt, so the model
+answers this event with a reserve about 30% smaller than the one that
+actually did**; the ramp is a two-step function because `close_edge` is
+binary where reality ramped continuously; Druzhba's real exemption for
+Hungary, Slovakia and Czechia is not represented (inherited from the M13
+file, named rather than quietly fixed); and the 180 Mbbl is the
+IEA-coordinated programme, where the full 2022 programmed total including
+mandated sales was 219.8 Mbbl — **which the +20% sensitivity case brackets
+almost exactly**.
+
+### Question 1 — does the LP choose to draw? **YES, and completely.**
+
+An authorisation is a permission, not an instruction, so a reserve nobody
+touches was a live possibility. It did not happen:
+
+| | |
+|---|---|
+| authorised | 24.5566 Mt |
+| net drawdown | **24.5566 Mt — 100.0% of the authorisation** |
+| gross drawn | 24.5566 Mt (no pre-build; there is nothing here worth building for) |
+| robustness | **100% in all four ±20% cases** — carry ×0.8, ×1.2, authorisation ×0.8, ×1.2 |
+
+### Question 2 — does it draw DURING the disruption? **PARTIAL — gated right, timed wrong.**
+
+Gated correctly: **100% of the draw falls inside the disruption window
+(months 3–12) and not one tonne falls before it**, which is the boundary
+rule biting exactly as M23 designed it. But *when* inside the window is
+wrong, and not marginally:
+
+| | model | observed (`eia_spr_monthly`) |
+|---|---|---|
+| monthly draw, Mt | 0, 0, **16.01, 8.54**, 0, 0, 0, 0, 0, 0, 0, 0 | 0.73, 1.29, 1.75, 2.48, 3.38, **4.06**, 3.45, 3.13, 3.91, 2.43, 1.38, 2.24 |
+| peak month | **3** | **6** |
+| centre of mass | **3.35** | **6.96** |
+| months drawn | **2** | **12** |
+| share in the May–Sep heavy window | **0.0%** | 57.6% |
+| shape correlation | **−0.211** | — |
+
+The residual is **−3.61 months** of centre of mass, and the correlation is
+*negative*: the model draws while reality was still ramping, and has
+finished before reality got heavy.
+
+### Why — and it is one comparison, not a mystery
+
+M23's forward-spread identity, turned into a diagnostic instrument. A store
+carrying stock strictly inside its bounds needs `price(t+1) = price(t) +
+carry` (every store here has `loss_rate` 0, so the `/retain` term is 1).
+Turn it around and it says when a reserve will **wait**: holding a tonne one
+more month pays only if the month-on-month price rise covers the carry.
+
+| | |
+|---|---|
+| carry | **1.8325 /t-month** (the sourced $21.99/t-yr, M24's normal-times reading of `okenergy_cushing`) |
+| US crude price path, twin | 4.633, 4.633, **5.627**, 5.627, 5.627, **5.922**, 5.922 … |
+| largest month-on-month rise | **0.9941 /t** (month 2 → 3) |
+| steps that cover the carry | **none** |
+
+**No step covers the carry, so waiting never pays and the reserve empties as
+early as it is allowed to.** Bisected, the way M14 bisected the war-risk
+flip rather than reading it off a grid:
+
+> **The draw only begins timing itself below a carry of 8.1902/t-year —
+> 37.2% of the sourced 21.99 — and at zero carry the peak moves to month 6,
+> the month reality peaked.**
+
+That last clause matters. The timing **mechanism is alive**: at zero carry
+the LP holds stock back for months 6–10, which is the deep phase the *input*
+calendar creates when the pipelines close on Jun 3. Reality's peak was June.
+The model reproduces that ordering the moment the carry stops swamping it.
+What failed is not the mechanism but its scale against a disruption this
+mild.
+
+### Question 3 — does it send the barrels where the gap is? **THERE IS NO GAP.**
+
+The embargo is a **pure rerouting event: unmet demand is 0.0000 Mt in the
+twin and 0.0000 Mt with the release.** Russian crude sails to Asia, Europe
+buys elsewhere, and the entire cost of the event is freight. So the question
+as posed has no answer here, and the honest substitute is the one a min-cost
+model *can* answer — the released tonnes stand in for the dearest tonne
+somebody would otherwise have produced:
+
+| producer | twin → authorised | |
+|---|---|---|
+| iraq | 99.62 → 81.75 | **−17.866 Mt** |
+| west_africa | 96.60 → 91.70 | −4.902 |
+| venezuela | 46.81 → 45.21 | −1.601 |
+| kuwait | 123.99 → 123.80 | −0.188 |
+| **total displaced** | | **24.5566 Mt** |
+
+**The displacement identity ties out to 1.07e-14 Mt** — with no shortage to
+relieve, every released tonne displaces exactly one produced tonne. It
+displaces Iraq hardest, whom this very embargo had just made Europe's swing
+barrel. The lane list confirms the reroute is real rather than a tie swap
+(`canada__united_states__pipe` −63.3 Mt, `canada__japan` +18.1,
+`uae__china` +16.2, each with a substantial `cost_delta`).
+
+**What the release is worth, decomposed** — and this is the finding behind
+the finding:
+
+| | |
+|---|---|
+| benefit (twin − authorised) | **546.21** |
+| of which carrying cost saved | **434.35 — 79.5%** |
+| of which freight and handling | 111.86 — 20.5% |
+
+**Four fifths of the release's value in this model is the carrying cost it
+stops paying, not the scarcity it relieves.** That is the same fact as the
+timing failure seen from the cost side: an event that creates no scarcity
+gives the reserve nothing to answer, so the LP takes the one saving that is
+always on offer — the rent on the tank — and takes it immediately.
+
+### Sensitivity — carry and authorisation ±20%, one at a time
+
+| case | drew | net Mt | peak month | flips |
+|---|---|---|---|---|
+| reference | yes | 24.557 | 3 | — |
+| carry ×0.8 | yes | 24.557 | 3 | centre of mass 3.35 → 3.85 |
+| carry ×1.2 | yes | 24.557 | 3 | nothing |
+| authorisation ×0.8 | yes | 19.645 | 3 | nothing |
+| authorisation ×1.2 | yes | 29.468 | 3 | nothing |
+
+**Nothing that matters flips**, which is the expected result once the
+bisection is known: the timing needs carry to fall by 63%, and ±20% does not
+reach it. Carry ×0.8 spreads the draw slightly (9.51 / 9.14 / 5.90 across
+months 3–5) and moves the centre of mass half a month — visible motion in
+the right direction, nowhere near enough. Records:
+`snapshots/spr_2022_scorecard.json`, replayed live by
+`test_the_2022_reserve_scorecard_exists_and_replays_live`.
+
+### One control that is true but VACUOUS, and must not be quoted
+
+Reality's own check was that **US commercial crude stocks barely moved**
+through the 2022 drawdown (a net *build* of 8.9 Mbbl) — the draw came out of
+the SPR, not commercial tanks. The model agrees: the commercial store does
+not move. **This is not a finding.** M24 curated `commercial` with capacity
+equal to its opening level (56.1033 = 56.1033) because no tank size was
+published, so it has zero headroom to build and an unauthorised floor it
+cannot cross. It agrees with reality **by construction**, and quoting it as
+a match would be exactly the kind of plausible-but-empty number this project
+keeps almost shipping.
+
+### What is encoded, and what is left open
+
+`test_the_2022_reserve_release_direction_holds` asserts only the earned
+parts: the LP draws, takes the whole authorisation, draws nothing before the
+window, relieves no shortage because there is none, displaces production
+one-for-one, and displaces Iraq hardest. Its docstring carries the residual
+in full, so the failure travels with the test rather than living only here.
+
+**Left open for the human, which is where M25 stops.** The model draws 3.6
+months early because the sourced carrying cost is about 1.8× the largest
+monthly price step this event produces. Three readings, and choosing between
+them is a judgement about what the model is for, not something the data
+settles:
+
+1. **The carry is right and the disruption is too mild.** Real 2022 was a
+   genuine global supply shock — Russian output fell, OPEC spare was thin,
+   Brent went past $120. This model's embargo only reroutes, because the
+   world has adequate capacity and no risk. On this reading M25 is a correct
+   answer to a weaker question, and the fix is a scenario that REMOVES
+   barrels rather than moving them.
+2. **The carry is right and perfect foresight is the problem.** A real buyer
+   in March 2022 did not know how long the war would run; this LP does. A
+   reserve that knows exactly when the trouble ends has no reason to hold
+   anything back for it.
+3. **The carry band's other end does NOT help, and saying so pre-empts the
+   obvious proposal.** M24 took the normal-times reading ($0.25/bbl-month)
+   of a band whose sourced upper end is $0.50 — and the bisection says
+   timing needs carry *lower*, not higher, so that end of the band moves the
+   answer further away.
+
+Nothing here was tuned toward any of the three, and no scenario was
+escalated until the shape improved. The measured residual is the deliverable.

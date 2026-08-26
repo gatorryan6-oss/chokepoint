@@ -27,8 +27,33 @@ Entry format:
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
 - **PHASE 5 IS UNDERWAY (2026-08-25, confirmed by the human): dynamics
   over time — the world gets a clock. M22 (sourcing pass 5), M23 (the
-  mechanism in the engine) and M24 (the data — tanks, silos and twelve
-  months) are committed; next is M25, the 2022 backtest.** M24's headline:
+  mechanism in the engine), M24 (the data — tanks, silos and twelve
+  months) and M25 (the 2022 backtest) are committed; next is M26, the 2026
+  backtest — BUT M25 STOPPED FOR DISCUSSION and the human has not yet
+  answered it.**
+- **THE M25 RESULT, in one paragraph, and it ends in a question.** Handed
+  a sourced authorisation, the LP **draws — 100.0% of the 24.5566 Mt, and
+  still 100% at ±20% on both the authorisation and the carry.** The draw
+  is **gated right** (all of it inside the disruption window, none before)
+  and **timed wrong**: peak month 3 against reality's 6, centre of mass
+  3.35 against 6.96, shape correlation **−0.211**. The third question —
+  does it send the barrels where the gap is — has **no answer, because
+  this embargo makes no gap**: unmet demand is 0.0000 Mt with and without
+  the release, so the tonnes displace PRODUCTION one-for-one instead
+  (identity exact to 1.07e-14 Mt), hitting Iraq hardest. **The cause is
+  one comparison**: waiting a month costs the carry (1.8325/t-month) and
+  the biggest monthly price step this event produces is 0.9941/t, so
+  waiting never pays. **Bisected: timing only appears below 8.1902/t-yr
+  carry — 37.2% of the sourced figure — and at ZERO carry the peak moves
+  to month 6, the month reality peaked.** The mechanism is alive and
+  swamped, not absent. From the cost side: **79.5% of the release's value
+  is carrying cost saved**, not scarcity relieved. **THE OPEN QUESTION FOR
+  THE HUMAN:** (1) the disruption is too mild — real 2022 removed barrels
+  where this scenario only moves them; (2) perfect foresight — a reserve
+  that knows when the trouble ends holds nothing back; (3) the carry
+  band's upper end does NOT help, since the bisection wants carry lower.
+  Nothing was tuned toward any of them. Full record: `DATA_NOTES.md` M25
+  and `snapshots/spr_2022_scorecard.json`. M24's headline:
   the dataset now holds **857.9 Mt of crude and grain across 21 stores**,
   `periods` is 12, and the stationary baseline holds exactly — storage
   flat to 0.00e+00, twelve identical months, and a bill that is the
@@ -391,6 +416,120 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-26 — M25: The 2022 backtest — the reserve answers the spike
+
+- Shipped: `scenarios/spr_2022.json` (the 2022-shaped disruption on its
+  sourced timeline plus the sourced 180 Mbbl authorisation),
+  `tools/spr_2022.py` (the scorer — shape statistics, the forward-spread
+  diagnosis, the carry bisection, the ±20% sensitivity),
+  `snapshots/spr_2022_scorecard.json` (the records), the M25 section of
+  `DATA_NOTES.md`, and two tests:
+  `test_the_2022_reserve_release_direction_holds` (invariants) and
+  `test_the_2022_reserve_scorecard_exists_and_replays_live` (snapshot).
+  **Checkpoint met:** the scenario runs on the CLI and the report reads
+  correctly including the per-month block; the scorecard and sensitivity
+  records exist; the direction test guards what emerged and the residual
+  is written up. `python verify.py --restart` PASS; full suite **259
+  passed, 4 skipped** (263 collected), exit 0; `tools/snapshot.py diff`
+  reports **ZERO differences** — M25 moved no data and no engine
+  behaviour. **THE MILESTONE STOPS HERE FOR DISCUSSION, per the
+  Phase 5 spec's stop clause** — see "the open question" below.
+
+- **THE RESULT, in one paragraph.** Three questions were on trial and they
+  came back **PASS, PARTIAL, NULL**. The LP **draws when merely permitted
+  — 100.0% of the 24.5566 Mt authorisation, and still 100% at ±20% on both
+  the authorisation and the carrying cost.** The draw is **gated correctly**
+  (100% inside the disruption window, not one tonne before it — the M23
+  boundary rule biting as designed) but **timed wrong**: peak month 3
+  against reality's 6, centre of mass 3.35 against 6.96, two months drawn
+  against twelve, shape correlation **−0.211**. And the third question has
+  no answer, because **this embargo produces no gap at all**: unmet demand
+  is 0.0000 Mt with and without the release. The released tonnes displace
+  PRODUCTION one-for-one instead — **the displacement identity ties out to
+  1.07e-14 Mt** — and displace Iraq hardest, whom the embargo had just made
+  Europe's swing barrel.
+
+- **THE DIAGNOSIS, and it is one comparison.** M23's forward-spread
+  identity says a reserve waits only if the month-on-month price rise
+  covers the carry. Carry is **1.8325/t-month** (the sourced $21.99/t-yr);
+  the **largest** monthly step this event produces anywhere in the US crude
+  price path is **0.9941/t**. No step covers it, so waiting never pays and
+  the reserve empties as early as it is allowed. **Bisected: the draw only
+  begins timing itself below a carry of 8.1902/t-yr — 37.2% of the sourced
+  figure — and at zero carry the peak moves to month 6, the month reality
+  peaked.** The timing MECHANISM is therefore alive and merely swamped,
+  which is why pinning the current timing would pin the swamping.
+  Corroborating it from the cost side: of the release's 546.21 benefit,
+  **434.35 (79.5%) is carrying cost saved** and only 111.86 is freight —
+  four fifths of what a reserve is worth here is the rent on the tank.
+
+- **THE OPEN QUESTION (the milestone's stopping point).** The model draws
+  3.6 months early. Three readings, and the choice is a judgement about
+  what the model is for, not something the data settles: (1) the carry is
+  right and **the disruption is too mild** — real 2022 removed barrels
+  where this scenario only moves them, so the fix would be a scenario that
+  cuts production rather than reroutes it; (2) the carry is right and
+  **perfect foresight is the problem** — a reserve that knows exactly when
+  the trouble ends has no reason to hold anything back; (3) **the carry
+  band's other end does not help** — M24 took the normal-times $0.25/bbl-
+  month of a $0.25–0.50 band, and the bisection wants carry LOWER, so the
+  upper end moves the answer further away. Stated in the log so nobody
+  proposes (3) as the obvious fix. Nothing was tuned toward any of them.
+
+- Deferred: nothing new. The three readings above are a decision for the
+  human, not a deferral.
+
+- Open bugs: none.
+
+- Decisions:
+  * **Probed before designed, for the third phase running.** Before any
+    file was written, the shipped `spr_release_example.json` was run to see
+    what an authorisation does under a CAPACITY shock (it drew 24.6 Mt
+    spread across all six shocked months, and pre-built stock in months 1–2
+    on perfect foresight), and then the bare embargo was run to see whether
+    it creates a gap at all. It does not. That ordering is why the milestone
+    could tell a mechanism failure from a scenario that never posed the
+    question.
+  * **The honest denominator is the TWIN, not the baseline** — the same
+    disruption with the `authorize_drawdown` removed, so every difference
+    is the release's own doing. Built here first; **M26 needs exactly this
+    instrument for its zero-storage twin.**
+  * **The ops are `russia_oil_embargo.json`'s four, verbatim, given
+    months.** The spec prescribed them and this milestone did not
+    re-litigate which lanes an embargo closes — including Druzhba's real
+    exemption for Hungary/Slovakia/Czechia, which stays unrepresented and
+    is now NAMED in the scenario notes rather than quietly fixed.
+  * **The months come from two sourced dates, the volume from a third, and
+    the start month from an announcement — never from the curve.** Seaborne
+    and Japan from month 3 (March self-sanctioning); pipelines from month 6
+    (the sixth package, Jun 3 2022); 180.0 Mbbl ÷ 7.33 bbl/t = 24.5566 Mt
+    from month 3 (announced Mar 31 / Apr 7). The observed monthly SPR series
+    lives in `tools/spr_2022.py` where only the scoring functions read it —
+    **the input/scorecard split is enforced by layout**, not by good
+    intentions.
+  * **`close_edge` is binary, so a nine-month ramp became a two-step
+    function**, and the scenario's notes say so. Four other stylizations are
+    stated out loud there too, the sharpest being that **the model answers
+    2022 with the 2025 reserve — 56.4 Mt against the real Dec-2021 SPR's
+    81.0 Mt, about 30% smaller.**
+  * **The direction test encodes the earned parts ONLY**, and its docstring
+    carries the residual in full so the failure travels with the test rather
+    than living only in `DATA_NOTES.md`. It deliberately asserts nothing
+    about WHEN inside the window.
+  * **One control that passed is VACUOUS and the notes say so.** Reality's
+    2022 draw came out of the SPR while commercial stocks barely moved, and
+    the model agrees — but M24 curated `commercial` with capacity equal to
+    its opening level, so it has zero headroom and cannot move. It agrees
+    **by construction**; quoting it as a match would be the plausible-but-
+    empty number this project keeps almost shipping.
+  * **The +20% authorisation case brackets the real programmed total.** 180
+    Mbbl × 1.2 = 216, against 2022's actual 219.8 Mbbl once FY2022 mandated
+    sales and the Keystone exchange are added — so the sensitivity band
+    happens to cover the fuller reading of the authorisation.
+  * **`spr_2022.json` is correctly excused by the monotonicity tripwire**
+    (an authorisation can only make the world cheaper), which is the fourth
+    scenario to skip that test for the documented reason.
 
 ## 2026-08-26 — M24: The data — tanks, silos, and twelve months
 

@@ -457,3 +457,63 @@ def test_the_sensitivity_records_exist_and_one_replays_live():
                - sum(s["volume"] for s in sol.shortages)) < 0.5, (
         "the ceiling identity (unmet pinned by the throttle) failed under "
         "a perturbation that must not move it")
+
+
+def test_the_2022_reserve_scorecard_exists_and_replays_live():
+    """M25's backtest is a stored data product, and a stored product that
+    has drifted from the engine reads as measurement while actually being
+    memory — the same reason the M19 sensitivity records replay one case
+    live on every run. This replays the headline: the volume drawn, the
+    month it peaked, and the displacement identity.
+
+    It also pins the RESIDUAL. The stored centre-of-mass gap (the model
+    draws ~3.6 months earlier than 2022 did) is the open finding M25
+    stopped on, so if the engine ever starts timing the draw differently
+    this test fires and the write-up gets revisited rather than quietly
+    going stale."""
+    path = ROOT / "snapshots" / "spr_2022_scorecard.json"
+    if not path.exists():
+        pytest.skip("snapshots/spr_2022_scorecard.json doesn't exist yet "
+                    "(arrives at M25)")
+    from engine import shock, solver
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    ref, card = data["reference_conclusions"], data["scorecard"]
+    world = snapshot.load(str(WORLD_FILE))
+    if world.periods < 2:
+        pytest.skip("this world has no clock yet (periods < 2)")
+
+    scn = json.loads((ROOT / "scenarios" / "spr_2022.json")
+                     .read_text(encoding="utf-8"))
+    twin = dict(scn, modifications=[m for m in scn["modifications"]
+                                    if m["op"] != "authorize_drawdown"])
+    before = solver.solve(shock.apply(world, twin))
+    after = solver.solve(shock.apply(world, scn))
+    d = shock.diff(before, after)
+
+    assert abs(d.net_drawdown() - ref["net_drawdown_mt"]) < 1e-4, (
+        "the stored M25 drawdown no longer matches a live solve — the "
+        "scorecard is stale; re-run `python tools/spr_2022.py`.")
+
+    draw = {}
+    for r in after.stock_levels:
+        if r["node"] == "united_states" and r["store"] == "spr":
+            draw[r["month"]] = draw.get(r["month"], 0.0) + r["draw"]
+    live_peak = max(draw, key=lambda m: draw[m]) if draw else None
+    assert live_peak == card["model_peak_month"], (
+        f"the draw now peaks in month {live_peak}, where the stored M25 "
+        f"scorecard measured month {card['model_peak_month']}. The TIMING "
+        "residual is M25's open finding — if the timing has moved, the "
+        "DATA_NOTES M25 write-up needs revisiting, not this assertion "
+        "loosening.")
+
+    displaced = -sum(r["delta"] for r in d.production_changes
+                     if r["delta"] < 0)
+    assert abs(displaced - d.net_drawdown()) < 0.01, (
+        "the displacement identity (released tonnes stand in for produced "
+        "ones, one for one) no longer holds")
+
+    assert data["sensitivity"], "no sensitivity records"
+    assert data["carry_bisection"]["bracketed"], (
+        "the carry bisection no longer brackets the flip — M25's "
+        "diagnosis rests on it")

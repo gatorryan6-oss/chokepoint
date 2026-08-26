@@ -602,6 +602,59 @@ fitting them: US crude 1.7 months, Japan 3.7, China grain 7.6.
   identical. The tie-break canonicalises the primal, not the dual. Pin the
   price; document the decomposition.
 
+## What M25 added (the 2022 backtest, and the rule that governs any release)
+
+**THE RULE, and it generalises past this backtest.** A reserve waits only
+if the month-on-month price rise covers the carry. That is M23's
+forward-spread identity read backwards (`price(t+1) = price(t) + carry`
+while a store sits strictly inside its bounds), and it decides the TIMING
+of every drawdown this model will ever produce. In the 2022 scenario the
+carry is **1.8325/t-month** (the sourced $21.99/t-yr) and the largest
+monthly step the event produces anywhere in the US crude price path is
+**0.9941/t** — so waiting never pays, and the reserve empties as early as
+the authorisation allows. **Before diagnosing any drawdown shape, measure
+those two numbers against each other.** They are what `spread_diagnosis()`
+in `tools/spr_2022.py` reports.
+
+**The result, and it is deliberately unfinished.** Three questions, three
+answers: the LP **draws** (100.0% of the authorisation, robust to ±20% on
+carry and authorisation alike); it draws **inside the disruption window
+and nowhere else** but times it wrong (peak month 3 vs reality's 6, centre
+of mass 3.35 vs 6.96, shape correlation −0.211); and **there is no gap to
+send barrels to** — this embargo reroutes rather than removes, unmet
+demand is 0.0000 Mt either way, so the tonnes displace PRODUCTION
+one-for-one (exact to 1.07e-14 Mt) and hit Iraq hardest. Bisected: timing
+only appears below **8.1902/t-yr — 37.2% of the sourced carry** — and at
+zero carry the peak lands on month 6, the month reality peaked. **The
+timing mechanism is alive and swamped, not absent**, which is why
+`test_the_2022_reserve_release_direction_holds` pins the earned parts and
+says explicitly that it does not pin the timing. **M25 STOPPED HERE for
+the human's decision** (spec §4's stop clause); the three candidate
+readings are in `BUILDLOG.md` and `DATA_NOTES.md` M25.
+
+**An event with no scarcity makes a reserve worth its rent, not its
+insurance.** Of the release's 546.21 benefit, **434.35 — 79.5% — is
+carrying cost saved** and only 111.86 is freight. When a scenario produces
+no shortage, the only saving on offer is the rent on the tank, and the LP
+takes it immediately. That is the timing failure seen from the cost side,
+and it is the number to look at first when a drawdown looks unmotivated.
+
+**THE HONEST DENOMINATOR FOR A RELEASE IS THE TWIN, not the baseline** —
+the identical scenario with `authorize_drawdown` removed, so every
+difference is the release's own doing. Built at M25, and **M26 needs the
+same instrument for its zero-storage twin.** Comparing a release against
+the baseline instead blends the release with the disruption: the CLI
+report shows Iraq at −60.4 Mt (both effects) where the twin shows −17.9
+(the release alone). Both are correct; they answer different questions.
+
+**Two things that pass but must never be quoted as findings.** (1) The US
+`commercial` store not moving agrees with reality's 2022 (the draw came
+from the SPR, commercial barely moved) — but M24 gave it capacity equal to
+its opening level, so it has zero headroom and an unauthorised floor: it
+agrees **by construction**. (2) The +20% authorisation sensitivity happens
+to bracket 2022's fuller programmed total (216 vs the real 219.8 Mbbl once
+mandated sales are added) — a coincidence worth noting, not a validation.
+
 ## How to run
 
 - `run.bat` — one double-click: the map on port **5087** (or `python app.py`).
