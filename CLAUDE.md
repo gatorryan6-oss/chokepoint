@@ -628,9 +628,17 @@ only appears below **8.1902/t-yr — 37.2% of the sourced carry** — and at
 zero carry the peak lands on month 6, the month reality peaked. **The
 timing mechanism is alive and swamped, not absent**, which is why
 `test_the_2022_reserve_release_direction_holds` pins the earned parts and
-says explicitly that it does not pin the timing. **M25 STOPPED HERE for
-the human's decision** (spec §4's stop clause); the three candidate
-readings are in `BUILDLOG.md` and `DATA_NOTES.md` M25.
+says explicitly that it does not pin the timing. M25 stopped for the
+human's decision (spec §4's stop clause) and **the human answered on
+2026-08-26: accept the residual, proceed to M26.** The three candidate
+readings are in `BUILDLOG.md` and `DATA_NOTES.md` M25, live if M26 also
+disappoints. **M26 inherits an obligation from that choice**: its Hormuz
+shock is a CAPACITY shock and so creates the scarcity this embargo never
+did, making it the retrial of M25's one failure — **report the drawdown
+SHAPE (peak month, centre of mass, months drawn), not only the bridging
+volume.** The prior is that it works: M24's Hormuz worked example drew
+13.1 / 11.4 / 9.1 / 6.2 / 5.7 / 5.7 across all six shocked months, with a
+pre-build ahead of them.
 
 **An event with no scarcity makes a reserve worth its rent, not its
 insurance.** Of the release's 546.21 benefit, **434.35 — 79.5% — is

@@ -29,8 +29,18 @@ Entry format:
   over time — the world gets a clock. M22 (sourcing pass 5), M23 (the
   mechanism in the engine), M24 (the data — tanks, silos and twelve
   months) and M25 (the 2022 backtest) are committed; next is M26, the 2026
-  backtest — BUT M25 STOPPED FOR DISCUSSION and the human has not yet
-  answered it.**
+  backtest. M25 stopped for discussion and THE HUMAN ANSWERED IT on
+  2026-08-26: accept the timing residual as a documented structural
+  finding (the M14 precedent) and proceed to M26, over three alternatives
+  — an M25.5 that removes barrels instead of rerouting them, a probe of
+  perfect foresight, and re-opening M24's carry curation. The reasoning
+  that carried it: **M26's Hormuz 2026 is itself a capacity shock that
+  creates real scarcity, so it is ALREADY the test of whether the reserve
+  times its draw**, and M24's Hormuz worked example — draw spread 13.1 /
+  11.4 / 9.1 / 6.2 / 5.7 / 5.7 across all six shocked months, with a
+  pre-build ahead of them — says it probably will. **M26 therefore
+  inherits an explicit obligation: report the drawdown SHAPE, not just the
+  bridging volume, because it is the retrial of M25's one failure.**
 - **THE M25 RESULT, in one paragraph, and it ends in a question.** Handed
   a sourced authorisation, the LP **draws — 100.0% of the 24.5566 Mt, and
   still 100% at ±20% on both the authorisation and the carry.** The draw
@@ -477,8 +487,20 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
   upper end moves the answer further away. Stated in the log so nobody
   proposes (3) as the obvious fix. Nothing was tuned toward any of them.
 
-- Deferred: nothing new. The three readings above are a decision for the
-  human, not a deferral.
+- **ANSWERED, same day (2026-08-26).** The human chose **accept the
+  residual and proceed to M26**, over an M25.5 that removes barrels rather
+  than rerouting them, a perfect-foresight probe, and re-opening the carry
+  curation. The residual stands as a documented structural finding on the
+  M14 precedent. **What M26 inherits from that choice:** its Hormuz 2026
+  is a CAPACITY shock and therefore creates the scarcity this embargo
+  never did, which makes it the retrial of M25's one failure — so **M26
+  must report the drawdown SHAPE (peak month, centre of mass, months
+  drawn) and not only the bridging volume.** The prior is that it works:
+  M24's Hormuz worked example already drew 13.1 / 11.4 / 9.1 / 6.2 / 5.7 /
+  5.7 across all six shocked months, with a pre-build ahead of them.
+
+- Deferred: nothing new. The three unchosen readings above are recorded as
+  live alternatives if M26's shape also disappoints — not as deferrals.
 
 - Open bugs: none.
 
