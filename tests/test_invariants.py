@@ -1158,3 +1158,479 @@ def test_every_tranche_value_clears_the_baseline_price():
             "cannot value the tonne below it — the value or the demand "
             "figure is wrong."
         )
+
+
+# --------------------------------------------------------------------- #
+#  (s) M23 — the clock: the world carries time, as ONE programme
+# --------------------------------------------------------------------- #
+
+def _clock_toy(periods=3, initial=30.0, capacity=30.0, carry=6.0, loss=0.0,
+               store=True, tranched=False):
+    """A hand-built world with a tank: A produces, C consumes, one lane."""
+    from engine.world import Edge, Node, Store, World
+    tranches = {"crude_oil": [{"label": "core", "share": 0.6, "value": 700.0},
+                              {"label": "switchable", "share": 0.4,
+                               "value": 300.0}]} if tranched else {}
+    stores = {"crude_oil": [Store(label="tank", capacity=capacity,
+                                  initial=initial, carry_cost=carry,
+                                  loss_rate=loss, src="toy")]} if store else {}
+    a = Node(id="A", name="A", xy=(0, 0), production={"crude_oil": 100.0},
+             consumption={"crude_oil": 0.0})
+    c = Node(id="C", name="C", xy=(1, 0), production={"crude_oil": 0.0},
+             consumption={"crude_oil": 60.0}, tranches=tranches,
+             stores=stores)
+    e = Edge(id="AC", frm="A", to="C", cost=5.0, capacity=None,
+             chokepoints=[], commodities=["crude_oil"], mode="sea",
+             distance_km=5000)
+    return World(commodities=["crude_oil"], nodes=[a, c], edges=[e],
+                 chokepoints=[], raw={}, periods=periods)
+
+
+STARVE_MONTH_2 = {"name": "month 2 starved", "modifications": [
+    {"op": "scale_production", "node": "A", "commodity": "crude_oil",
+     "factor": 0.2, "periods": [2, 2]}]}
+
+
+def test_one_period_with_no_storage_is_the_old_model_bit_exact():
+    """THE M23 REDUCTION, and it is the M17 pattern exactly. A world with
+    one period must solve as the pre-clock engine did — not approximately,
+    identically — because the period index is the innermost loop of every
+    column group and a store emits NO column when there is no second
+    period to carry a tonne into. That is what let the clock land with the
+    dataset untouched and the whole solution byte-identical (proved
+    against snapshots/current.json as well as here)."""
+    solver = _module_or_skip("engine.solver", "M2")
+    with_tank = solver.solve(_clock_toy(periods=1, store=True))
+    without = solver.solve(_clock_toy(periods=1, store=False))
+    assert with_tank.total_cost == without.total_cost
+    assert with_tank.flows == without.flows
+    assert with_tank.prices == without.prices
+    assert with_tank.shortages == without.shortages
+    assert with_tank.stock_levels == [], (
+        "a store emitted rows on a single-period world — with no second "
+        "period there is nowhere to carry a tonne to, so it cannot change "
+        "the answer and must not change the LP")
+
+
+def test_solve_still_takes_no_time_argument_after_the_clock():
+    """The invariant that forbids a time argument on solve() survives M23
+    VERBATIM, and this is the test that says so on purpose rather than by
+    accident. Time is a fact about the WORLD — how many periods, what each
+    tank holds — and facts about the world live in the World, which is
+    where every other one already lives."""
+    solver = _module_or_skip("engine.solver", "M2")
+    params = set(inspect.signature(solver.solve).parameters)
+    assert params == {"world"}, (
+        f"solve() takes {sorted(params)}; the clock was supposed to live in "
+        "the World, not in the call"
+    )
+
+
+def test_the_clock_preserves_the_annual_answer():
+    """Cutting the year into twelve months must not change what the year
+    says. With flat seasonality and no stores, the twelve-month solve is
+    twelve copies of the static one: the same bill, the same annual lanes,
+    the same prices. If this fires, the division by T has drifted somewhere
+    — a ceiling divided but a demand not, or the other way round."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    if any(n.stores_of(c) for n in world.nodes for c in world.commodities):
+        pytest.skip("the dataset now holds stores; M24 owns the stationary "
+                    "baseline invariant, which checks more than this")
+    static = solver.solve(world)
+
+    world.periods = 12
+    timed = solver.solve(world)
+
+    assert timed.total_cost == pytest.approx(static.total_cost, rel=1e-9)
+    fs = {(f["edge"], f["commodity"], f["direction"]): f["volume"]
+          for f in static.flows}
+    ft = {(f["edge"], f["commodity"], f["direction"]): f["volume"]
+          for f in timed.flows}
+    assert set(fs) == set(ft), "the twelve-month solve uses different lanes"
+    worst = max(abs(ft[k] - v) for k, v in fs.items())
+    assert worst < TOL, f"annual lane volumes moved by {worst:g}"
+
+    ps = {(p["node"], p["commodity"]): p["price"]
+          for p in static.prices if p["determinate"]}
+    pt = {(p["node"], p["commodity"]): p["price"]
+          for p in timed.prices if p["determinate"]}
+    worst = max(abs(pt[k] - v) for k, v in ps.items())
+    assert worst < TOL, f"annual prices moved by {worst:g}"
+
+    # and every month is a copy of every other
+    by_month = {}
+    for f in timed.period_flows:
+        by_month[f["month"]] = by_month.get(f["month"], 0.0) + f["volume"]
+    assert len(by_month) == 12
+    spread = max(by_month.values()) - min(by_month.values())
+    assert spread < TOL, (
+        f"the twelve months are not identical (spread {spread:g} Mt). With "
+        "flat seasonality and an undisturbed world they must be."
+    )
+
+
+def test_annual_figures_are_the_sum_of_their_months():
+    """The locked M0 shapes keep their meaning as ANNUAL figures, and the
+    period detail is ADDED beside them — the M17 rule with a time axis. If
+    the two views drift, one of them is fiction and nobody can tell which.
+    """
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    world = _clock_toy(tranched=True)
+    sol = solver.solve(shock.apply(world, STARVE_MONTH_2))
+
+    for key, annual, detail, field in (
+            ("flows",
+             {(f["edge"], f["commodity"]): f["volume"] for f in sol.flows},
+             sol.period_flows, "volume"),
+            ("shortages",
+             {(s["node"], s["commodity"]): s["volume"]
+              for s in sol.shortages},
+             sol.period_shortages, "volume"),
+            ("production",
+             {(p["node"], p["commodity"]): p["volume"]
+              for p in sol.production_used},
+             sol.period_production, "volume"),
+    ):
+        summed = {}
+        for rec in detail:
+            k = ((rec["edge"], rec["commodity"]) if key == "flows"
+                 else (rec["node"], rec["commodity"]))
+            summed[k] = summed.get(k, 0.0) + rec[field]
+        for k, v in annual.items():
+            assert summed.get(k, 0.0) == pytest.approx(v, abs=TOL), (
+                f"{key} at {k}: the annual figure is {v:g} but its months "
+                f"sum to {summed.get(k, 0.0):g}")
+
+
+def test_the_annual_price_is_the_mean_of_the_monthly_ones():
+    """THE PRO-RATA IDENTITY, probed at M23 before the engine was touched.
+    One more tonne of ANNUAL demand arrives as 1/T in each month, so what
+    it costs is the MEAN of what a tonne costs in each month — not the sum,
+    and not the last month's. Because a mean of sums is the sum of the
+    means, `price == dual + shortage_bound_dual` survives verbatim, which
+    is what kept every M3.5 and M17 consumer working."""
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    sol = solver.solve(shock.apply(_clock_toy(tranched=True),
+                                   STARVE_MONTH_2))
+    by_month = {}
+    for p in sol.period_prices:
+        by_month.setdefault((p["node"], p["commodity"]), []).append(p)
+    for p in sol.prices:
+        rows = by_month[(p["node"], p["commodity"])]
+        mean = sum(r["price"] for r in rows) / len(rows)
+        assert p["price"] == pytest.approx(mean, abs=TOL), (
+            f"{p['node']}/{p['commodity']}: the annual price is "
+            f"{p['price']:g} but its months average {mean:g}")
+        assert p["price"] == pytest.approx(
+            p["dual"] + p["shortage_bound_dual"], abs=TOL), (
+            "price is no longer dual + shortage bound dual — the M3.5 "
+            "identity must survive the clock")
+
+
+def test_a_store_never_leaves_its_bounds_and_the_floor_is_the_opening_level():
+    """THE BOUNDARY RULE, armed. A store's opening level is a floor in
+    EVERY period, not just at the horizon's end — measured at M23, because
+    with a closing-only floor a flat, perfectly-foreseen world drains every
+    tank in month 1 and rebuys in month 12 to dodge the carrying cost, IN
+    THE BASELINE. Only an authorization lowers this floor."""
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    for label, world in (("undisturbed", _clock_toy()),
+                         ("shocked", shock.apply(_clock_toy(),
+                                                 STARVE_MONTH_2))):
+        sol = solver.solve(world)
+        store = world.node("C").stores_of("crude_oil")[0]
+        assert sol.stock_levels, f"{label}: the tank emitted no rows"
+        for rec in sol.stock_levels:
+            floor = store.floor_in(rec["month"] - 1)
+            assert rec["closing"] >= floor - TOL, (
+                f"{label}: the tank closed month {rec['month']} at "
+                f"{rec['closing']:g}, below its floor of {floor:g}")
+            assert rec["closing"] <= store.capacity + TOL, (
+                f"{label}: the tank closed month {rec['month']} at "
+                f"{rec['closing']:g}, above its capacity")
+        # and with no authorization in play, the floor IS the opening level
+        assert all(r["closing"] == pytest.approx(store.initial, abs=TOL)
+                   for r in sol.stock_levels), (
+            f"{label}: an unauthorised tank moved off its opening level. "
+            "Nothing in the model may draw on it.")
+
+
+def test_stock_accounting_closes_month_by_month():
+    """closing == opening x retained - drawn + filled, every month, every
+    store. Boil-off is destroyed ON PURPOSE and shows up as `loss` rather
+    than as a conservation error, which is exactly why it has to be
+    checked here rather than assumed."""
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    world = shock.apply(_clock_toy(initial=0.0, loss=0.18), STARVE_MONTH_2)
+    sol = solver.solve(world)
+    store = world.node("C").stores_of("crude_oil")[0]
+    retain = store.retain_per_period(world.periods)
+    prev = store.initial
+    for rec in sorted(sol.stock_levels, key=lambda r: r["month"]):
+        assert rec["opening"] == pytest.approx(prev, abs=TOL)
+        assert rec["loss"] == pytest.approx(rec["opening"] * (1 - retain),
+                                            abs=TOL)
+        closed = (rec["opening"] * retain - rec["draw"] + rec["fill"])
+        assert rec["closing"] == pytest.approx(closed, abs=TOL), (
+            f"month {rec['month']}: the tank does not close where its own "
+            "opening, loss, draw and fill say it should")
+        assert min(rec["draw"], rec["fill"]) == pytest.approx(0.0, abs=TOL), (
+            "a tank was drawn and filled in the same month, which is a "
+            "round trip that costs money and achieves nothing")
+        prev = rec["closing"]
+
+    worst = max(abs(r["residual"])
+                for r in solver.conservation_residuals(world, sol))
+    assert worst < TOL, (
+        f"conservation fails once tanks are in the accounting: {worst:g}")
+
+
+def test_authorize_drawdown_is_a_relaxation_not_a_restriction():
+    """The one op that RELAXES. It lowers a store's floor, so it can only
+    make the world cheaper — which means `is_restriction()` must say False
+    and the monotonicity verdict must excuse it rather than judge it. If
+    this flipped, every authorised scenario would trip the tripwire that
+    exists to catch a broken formulation."""
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    release = {"op": "authorize_drawdown", "node": "C",
+               "commodity": "crude_oil", "store": "tank", "volume": 30.0,
+               "from": 1}
+    scenario = {"name": "released",
+                "modifications": STARVE_MONTH_2["modifications"] + [release]}
+    assert not shock.is_restriction(scenario), (
+        "authorize_drawdown reads as a restriction; it relaxes a bound and "
+        "monotonicity has to excuse it")
+    assert shock.is_restriction(STARVE_MONTH_2), (
+        "the same scenario WITHOUT the release is a pure restriction, so "
+        "the verdict has to come from the op rather than from the months")
+
+    world = _clock_toy(tranched=True)
+    frozen = solver.solve(shock.apply(world, STARVE_MONTH_2)).total_cost
+    released = solver.solve(shock.apply(world, scenario)).total_cost
+    assert released <= frozen + TOL, (
+        f"authorising a release made the world DEARER ({released:g} vs "
+        f"{frozen:g}). Relaxing a bound cannot raise the optimum of a "
+        "minimisation.")
+
+
+def test_a_mid_horizon_shock_is_bridged_both_ways_round():
+    """THE M23 HEADLINE, pinned in both directions. Handed a tank it is
+    allowed to draw, the LP bridges a mid-horizon shock — no shortage, the
+    stock V-shaped. Handed the same shock with no tank at all, it goes
+    short in exactly the shocked month and nowhere else.
+
+    The twin zeroes the tank's CAPACITY rather than merely emptying it,
+    and that detail is the probe's, not a preference: an EMPTY tank with
+    capacity intact simply fills in month 1 and draws in month 2, bridging
+    the shock anyway. Emptying a store does not remove storage from the
+    world; removing it does."""
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    release = {"op": "authorize_drawdown", "node": "C",
+               "commodity": "crude_oil", "store": "tank", "volume": 30.0,
+               "from": 1}
+    scenario = {"name": "released",
+                "modifications": STARVE_MONTH_2["modifications"] + [release]}
+
+    bridged = solver.solve(shock.apply(_clock_toy(tranched=True), scenario))
+    assert not bridged.shortages, (
+        "an authorised tank big enough to cover the gap did not bridge it: "
+        f"{bridged.shortages}")
+    levels = bridged.stock_curve("C", "crude_oil")
+    assert levels[1] < levels[0] - TOL, (
+        f"the tank did not draw in the shocked month: {levels}")
+
+    twin = solver.solve(shock.apply(_clock_toy(tranched=True, store=False),
+                                    STARVE_MONTH_2))
+    assert twin.shortages, "the zero-storage twin bridged a shock it cannot"
+    months = sorted({s["month"] for s in twin.period_shortages})
+    assert months == [2], (
+        f"the twin went short in months {months}; the shock is in month 2 "
+        "and nowhere else, so anything else is the clock leaking")
+
+
+def test_the_forward_spread_is_the_carrying_cost():
+    """CALENDAR-SPREAD NO-ARBITRAGE, falling out of the LP rather than
+    asserted. Wherever a store carries stock from one month to the next and
+    sits strictly inside its bounds, the next month's price must be
+    (this month's + the carrying cost) / what survives the carry. This is
+    the cleanest evidence the storage duals mean what they claim; probed at
+    M23 to a gap of 0.00e+00, with and without boil-off."""
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    starve_last = {"name": "month 3 starved", "modifications": [
+        {"op": "scale_production", "node": "A", "commodity": "crude_oil",
+         "factor": 0.2, "periods": [3, 3]}]}
+    checked = 0
+    for loss in (0.0, 0.18):
+        world = shock.apply(_clock_toy(initial=0.0, loss=loss), starve_last)
+        sol = solver.solve(world)
+        store = world.node("C").stores_of("crude_oil")[0]
+        carry = store.carry_cost / world.periods
+        retain = store.retain_per_period(world.periods)
+        prices = sol.price_curve("C", "crude_oil")
+        levels = sol.stock_curve("C", "crude_oil")
+        for t in range(world.periods - 1):
+            inside = (store.floor_in(t) + TOL < levels[t]
+                      < store.capacity - TOL)
+            if not inside:
+                continue
+            checked += 1
+            predicted = (prices[t] + carry) / retain
+            assert prices[t + 1] == pytest.approx(predicted, abs=1e-6), (
+                f"loss {loss}: carrying from month {t + 1} to {t + 2}, the "
+                f"spread should be the carrying cost — predicted "
+                f"{predicted:g}, got {prices[t + 1]:g}")
+    assert checked >= 2, (
+        "no store carried strictly inside its bounds, so the identity was "
+        "never actually exercised")
+
+
+def test_the_loader_refuses_a_store_that_cannot_be_one():
+    """Make silent failures loud, applied to tanks. A zero carrying cost is
+    free time travel; a loss rate of 1.0 is a hole, not a tank; a store
+    opening fuller than its capacity is a typo; and an unprovenanced store
+    is exactly the figure this project refuses to print."""
+    world_mod = _module_or_skip("engine.world", "M1")
+    base = {
+        "schema_version": 1, "unit": "Mt", "periods": 3,
+        "commodities": [{"id": "crude_oil", "unit": "Mt"}],
+        "war_risk": {"rate_of_hull_value": 0.01,
+                     "premium_per_tonne": {"crude_oil": 1.0},
+                     "hull_value_usd": {"crude_oil": 100.0},
+                     "cargo_per_transit_t": {"crude_oil": 1.0}},
+        "nodes": [
+            {"id": "A", "production": {"crude_oil": 100.0},
+             "consumption": {"crude_oil": 0.0}},
+            {"id": "C", "production": {"crude_oil": 0.0},
+             "consumption": {"crude_oil": 60.0}},
+        ],
+        "edges": [{"id": "AC", "from": "A", "to": "C", "cost": 5.0,
+                   "capacity": None, "chokepoints": [],
+                   "commodities": ["crude_oil"], "mode": "sea",
+                   "distance_km": 5000}],
+        "chokepoints": [],
+    }
+    good = {"label": "tank", "capacity": 30.0, "initial": 10.0,
+            "carry_cost": 6.0, "loss_rate": 0.0, "src": "toy"}
+
+    def write(store_overrides, tmp):
+        import copy
+        raw = copy.deepcopy(base)
+        st = dict(good)
+        st.update(store_overrides)
+        raw["nodes"][1]["stores"] = {"crude_oil": [st]}
+        tmp.write_text(json.dumps(raw), encoding="utf-8")
+        return tmp
+
+    tmpdir = ROOT / ".pytest_tmp"
+    tmpdir.mkdir(exist_ok=True)
+    path = tmpdir / "m23_store.json"
+
+    # the good one loads
+    world = world_mod.load(write({}, path))
+    assert world.periods == 3
+    assert world.node("C").stores_of("crude_oil")[0].label == "tank"
+
+    for overrides, expect in (
+            ({"carry_cost": 0.0}, "carry_cost"),
+            ({"carry_cost": -1.0}, "carry_cost"),
+            ({"loss_rate": 1.0}, "loss_rate"),
+            ({"loss_rate": -0.1}, "loss_rate"),
+            ({"initial": 40.0}, "exceeds capacity"),
+            ({"initial": -1.0}, "initial"),
+            ({"capacity": 0.0}, "capacity"),
+            ({"src": None}, "src"),
+    ):
+        with pytest.raises(world_mod.WorldIntegrityError) as e:
+            world_mod.load(write(overrides, path))
+        assert expect in str(e.value), (
+            f"loading a store with {overrides} failed for the wrong reason: "
+            f"{e.value}")
+
+
+def test_a_lossy_store_that_opens_full_is_warned_about():
+    """The trap the Phase 5 spec named before it could bite: boil-off
+    applies to HELD stock, so a lossy store with a positive opening level
+    bleeds every month and the floor forces make-up cargo to be bought in
+    the UNDISTURBED baseline. Lossy stores model spare capacity and should
+    open EMPTY; the loader says so out loud rather than letting the
+    stationary baseline quietly stop being stationary."""
+    world_mod = _module_or_skip("engine.world", "M1")
+    solver = _module_or_skip("engine.solver", "M2")
+    world = _clock_toy(initial=10.0, loss=0.18)
+    sol = solver.solve(world)
+    bled = sum(r["loss"] for r in sol.stock_levels)
+    assert bled > TOL, "a lossy store held stock without losing any of it"
+    # and the make-up purchase is real, not cosmetic
+    lossless = solver.solve(_clock_toy(initial=10.0, loss=0.0))
+    assert sol.total_cost > lossless.total_cost + TOL, (
+        "boil-off cost the world nothing, so the physics is not in the LP")
+
+
+def test_period_ranges_and_the_scalars_they_leave_alone():
+    """A shock that lasts SOME months keeps every scalar true. That is what
+    lets all ten shipped scenarios — none of which names a month — keep
+    their exact meaning, and what lets `edge.capacity` still mean the
+    lane's whole-horizon ceiling on screen."""
+    shock = _module_or_skip("engine.shock", "M3")
+    world = _clock_toy()
+    shocked = shock.apply(world, STARVE_MONTH_2)
+
+    assert world.node("A").production["crude_oil"] == 100.0, (
+        "apply() mutated the world it was given")
+    assert shocked.node("A").production["crude_oil"] == 100.0, (
+        "a month-2-only shock moved the whole-horizon scalar")
+    got = [shocked.node("A").production_in("crude_oil", t) for t in range(3)]
+    assert got == [100.0, 20.0, 100.0], got
+
+    # a WHOLE-horizon shock still moves the scalar and writes no schedule,
+    # which is what keeps the pre-M23 behaviour bit-exact
+    whole = shock.apply(world, {"name": "always", "modifications": [
+        {"op": "scale_production", "node": "A", "commodity": "crude_oil",
+         "factor": 0.2}]})
+    assert whole.node("A").production["crude_oil"] == 20.0
+    assert whole.node("A").production_by_period is None
+
+    # and a month range outside the horizon is refused rather than clamped
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.plan(world, {"name": "bad", "modifications": [
+            {"op": "close_edge", "edge": "AC", "periods": [2, 9]}]})
+    assert "outside this world's horizon" in str(e.value)
+
+    # a month range on a single-period world is refused too: it would read
+    # like a timed shock and behave like a permanent one
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.plan(_clock_toy(periods=1), {"name": "bad", "modifications": [
+            {"op": "close_edge", "edge": "AC", "periods": [1, 1]}]})
+    assert "single period" in str(e.value)
+
+
+def test_stacking_a_scenario_onto_a_timed_one_keeps_its_months():
+    """Applying a second scenario to an already-shocked world must not
+    forget the first one's calendar. This is not hypothetical: it is what
+    `verify_prices` does on every price it checks, and the first build of
+    the clock reset the schedule to the scalars — which showed up as
+    measured prices in the hundreds of thousands."""
+    shock = _module_or_skip("engine.shock", "M3")
+    solver = _module_or_skip("engine.solver", "M2")
+    once = shock.apply(_clock_toy(), STARVE_MONTH_2)
+    twice = shock.apply(once, {"name": "and again", "modifications": [
+        {"op": "scale_demand", "node": "C", "commodity": "crude_oil",
+         "factor": 1.01}]})
+    got = [twice.node("A").production_in("crude_oil", t) for t in range(3)]
+    assert got == [100.0, 20.0, 100.0], (
+        f"the month-2 production shock was lost when a second scenario was "
+        f"stacked on it: {got}")
+
+    checks = shock.verify_prices(once, months="all")
+    bad = [c for c in checks if not c["agrees"] and not c["kink"]]
+    assert not bad, (
+        "measured prices disagree with the duals on a timed world: "
+        f"{bad[:3]}")

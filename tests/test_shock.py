@@ -643,13 +643,46 @@ def test_every_shipped_restriction_obeys_monotonicity(path):
 
 def test_every_op_in_the_format_is_exercised_by_a_shipped_scenario():
     """The scenario files are the documentation for the format (kickoff §5).
-    An op nobody has an example of is an op nobody will use correctly."""
+    An op nobody has an example of is an op nobody will use correctly.
+
+    M23 ADDED A PRECONDITION, and it makes this test stronger rather than
+    looser. `authorize_drawdown` relaxes a STORE's floor from a given
+    MONTH, so a valid example of it needs a dataset that has both — and
+    M23 deliberately ships the mechanism without touching `world.json`,
+    because a dataset unchanged is what proves the single-period reduction
+    is bit-exact. Demanding an example today would demand a file that
+    cannot be valid.
+
+    So the rule below is now "every op the dataset can express", and the
+    precondition is checked against the dataset rather than hard-coded:
+    the moment M24 sets `periods` and writes the first tank, this test
+    starts demanding the example again by itself. Nobody has to remember.
+    """
     used = set()
     for path in SCENARIOS:
         for mod in shock.load_scenario(path)["modifications"]:
             used.add(mod["op"])
-    assert used == set(shock.VALID_OPS), (
-        f"ops with no worked example: {sorted(set(shock.VALID_OPS) - used)}"
+
+    w = load(WORLD_FILE)
+    has_clock = solver.periods_of(w) >= 2
+    has_store = any(n.stores_of(c) for n in w.nodes for c in w.commodities)
+    expected = set(shock.VALID_OPS)
+    if not (has_clock and has_store):
+        missing = []
+        if not has_clock:
+            missing.append(f"periods = {solver.periods_of(w)}")
+        if not has_store:
+            missing.append("no node holds a store")
+        assert "authorize_drawdown" not in used, (
+            "there is now a worked example of authorize_drawdown, but the "
+            f"dataset still cannot carry it ({'; '.join(missing)}) — so the "
+            "example cannot be valid. Either the example is wrong or the "
+            "dataset moved and this precondition should go."
+        )
+        expected.discard("authorize_drawdown")
+
+    assert used == expected, (
+        f"ops with no worked example: {sorted(expected - used)}"
     )
 
 

@@ -54,6 +54,32 @@ PREMIUM_EXPLAINER = (
 # goes short stops being a flat penalty and becomes a statement about WHO
 # went without. One sentence, shared by the CLI and the console so the two
 # cannot drift — the same reason the other explainers live here.
+# M23. A horizon with more than one period carries an assumption that is
+# easy to miss and changes how every number on it should be read, so it
+# travels with them — printed by the CLI, served in both view models, so
+# the browser and the terminal cannot drift.
+FORESIGHT_EXPLAINER = (
+    "This world is solved as ONE programme over its whole horizon, with "
+    "PERFECT FORESIGHT inside it: from the month the trouble starts, "
+    "everyone in the model knows exactly how long it lasts and plans "
+    "optimally. Reality does not work that way — nobody knew in March 2022 "
+    "how long the war would run — so stocks here are drawn down with a "
+    "confidence no real buyer had. There is no pre-shock warm-up either: "
+    "month 1 is the first shocked month, and opening stocks are data."
+)
+# M23. A store is DATA with provenance, and the rule about when it may be
+# drawn is a statement about the LP rather than about the tank — so the
+# panel has to say which is which, exactly as the rent/premium pair does.
+STORE_EXPLAINER = (
+    "A store's opening level is a FLOOR in every month, not just at the "
+    "horizon's end. This model has no risk and no surprise, so it cannot "
+    "explain why anyone holds stock — the reason lives outside it, and "
+    "drawing on that stock takes an explicit decision. A scenario's "
+    "`authorize_drawdown` is that decision, and it is the only thing that "
+    "lowers the floor. A store curated to open EMPTY has a floor of zero "
+    "and is freely usable, which is how the dataset says 'spare capacity' "
+    "rather than 'somebody's reserve'."
+)
 TRANCHE_EXPLAINER = (
     "A tranche value is DATA, not a dual: what an unserved tonne costs "
     "that slice of a region's demand — its buyers' willingness to pay, "
@@ -68,13 +94,56 @@ def _bar(fraction, width=28):
     return "#" * filled + "." * (width - filled)
 
 
+def month_block(world, sol, indent="  "):
+    """The compact per-month block (M23). Printed only where there is more
+    than one month, so a single-period world's report is unchanged."""
+    T = getattr(sol, "periods", 1)
+    if T < 2:
+        return
+    moved = {}
+    for f in sol.period_flows:
+        moved[f["month"]] = moved.get(f["month"], 0.0) + f["volume"]
+    short = {}
+    for s in sol.period_shortages:
+        short[s["month"]] = short.get(s["month"], 0.0) + s["volume"]
+    stock = {}
+    for s in sol.stock_levels:
+        stock[s["month"]] = stock.get(s["month"], 0.0) + s["closing"]
+    drawn = {}
+    for s in sol.stock_levels:
+        drawn[s["month"]] = drawn.get(s["month"], 0.0) + s["draw"]
+
+    print()
+    print(f"{indent}THE HORIZON — {T} periods, solved as ONE programme")
+    head = (f"{indent}  month   moved Mt    unmet Mt   stock Mt    drawn Mt"
+            if stock else
+            f"{indent}  month   moved Mt    unmet Mt")
+    print(head)
+    for m in range(1, T + 1):
+        row = (f"{indent}  {m:>5}  {moved.get(m, 0.0):>9,.1f}  "
+               f"{short.get(m, 0.0):>10,.1f}")
+        if stock:
+            row += (f"  {stock.get(m, 0.0):>9,.1f}  "
+                    f"{drawn.get(m, 0.0):>10,.1f}")
+        print(row)
+    print()
+    print(f"{indent}  {FORESIGHT_EXPLAINER}")
+    if stock:
+        print()
+        print(f"{indent}  {STORE_EXPLAINER}")
+
+
 def report(world, sol, commodity=None, top=12):
     commodities = [commodity] if commodity else sorted(world.commodities)
     print(f"CHOKEPOINT — baseline world, {world.raw.get('baseline_year')}")
     print(f"  {len(world.nodes)} regions, {len(world.edges)} lanes, "
           f"{len(world.chokepoints)} chokepoints, unit {world.raw.get('unit')}")
+    if getattr(world, "periods", 1) > 1:
+        print(f"  horizon: {world.periods} periods (the dataset stays "
+              "ANNUAL; the solver divides by the period count)")
     print(f"  total system cost: {sol.total_cost:,.1f}")
     print(f"  solver: {sol.status}")
+    month_block(world, sol)
 
     # ---- shortages first: who simply cannot be supplied ---------------
     print()

@@ -26,8 +26,21 @@ Entry format:
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
 - **PHASE 5 IS UNDERWAY (2026-08-25, confirmed by the human): dynamics
-  over time — the world gets a clock. M22 (sourcing pass 5) is
-  committed; next is M23, the engine milestone (probe first).** The
+  over time — the world gets a clock. M22 (sourcing pass 5) and M23 (the
+  mechanism in the engine) are committed; next is M24, the data
+  milestone — tanks, silos and twelve months.** M23's headline in one
+  line: the world carries a clock, the T=1 no-storage reduction is
+  BIT-EXACT (zero-diff snapshot on the real dataset), and the boundary
+  rule is NOT the one the spec asked for — the probe showed
+  `closing >= opening` drains every tank in month 1 and refills it in
+  month 12 in the BASELINE, so a store's opening level is a floor in
+  EVERY period, lowered only by the new `authorize_drawdown` op. The
+  consequence M24–M26 must carry: **no store bridges anything unless a
+  scenario authorises it**, and M22 already sourced the 2026
+  authorisation that M26 needs. Solve time at T=12 on the real world:
+  701 ms, against a ~3 s bar. **M24 owes `scenarios/` an
+  `authorize_drawdown` worked example** — the house test re-arms itself
+  the moment the dataset can carry one. The
   human confirmed Phase 4 by launching Phase 5 scoping and
   chose **dynamics over time** over three alternatives (the visual
   redesign, data hardening round 3, a crisis/classroom layer). Four
@@ -366,6 +379,131 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-25 — M23: The mechanism in the engine — the clock, probed before designed
+
+- Shipped: **the world carries a clock, and the old model is contained
+  inside it bit-for-bit.** `World.periods` is T; per (node, commodity,
+  PERIOD) balances; stores as level columns that add NO rows (-1 in their
+  own month's IN row, +retain in the next); scenario modifications gain an
+  optional `periods: [start, end]`; `authorize_drawdown` is op #8. The
+  dataset stays ANNUAL and the solver divides by T — including
+  `carry_cost` (per tonne-year) and `loss_rate` (per year, COMPOUNDING:
+  `retain = (1-loss)**(1/T)`). `solve()` still takes no time argument and
+  the enforcing test survives verbatim, with a companion pinning its
+  parameters to exactly `{"world"}`. Solution gains `period_flows`,
+  `period_prices`, `period_shortages`, `period_utilizations`,
+  `period_production` and `stock_levels` beside untouched locked shapes,
+  plus `price_curve()`, `stock_curve()` and `shortage_in()`; `Diff` gains
+  `period_flow_changes`, `period_price_changes`,
+  `period_shortage_changes`, `stock_changes` and the timeline accessors
+  `worst_month()`, `months_in_shortage()`, `stocks_drawn()`.
+  `conservation_residuals` now carries the tanks and reports per-month
+  rows beside the annual ones. `verify_prices` gained `months=`; the CLI
+  gained `--verify-months`, a per-month block in both reports, and
+  `FORESIGHT_EXPLAINER` + `STORE_EXPLAINER` beside the other three.
+  **THE REDUCTION IS EXACT, measured not asserted:** `tools/snapshot.py
+  diff` reports **ZERO differences** on the real dataset and total cost is
+  identical to the last bit (13,008.496798179996). At T=12 with no stores
+  the real world returns the same bill to 1e-11, the same annual lanes to
+  4e-8, the same prices to 1.8e-15, and twelve identical months
+  (209.2588 Mt each) in **701 ms**.
+  **Checkpoint met:** the toy pins bridging both ways round; probe
+  findings are in `CLAUDE.md`; the solve-time measurement is logged and
+  the bar respected; baseline solution byte-identical; suite **249
+  passed, 2 skipped** (was 235/2 — 14 new); `verify.py` PASS (no
+  `--restart` — M23 changed no served source, and `data/world.json` is
+  untouched by design).
+
+- Deferred:
+  * **The `authorize_drawdown` worked example moves to M24**, because it
+    cannot be VALID until the dataset has both a clock and a tank, and
+    M23 must leave `data/world.json` untouched (an unchanged dataset is
+    what proves the reduction is bit-exact). The human chose, on
+    2026-08-25, to teach the house test the precondition rather than move
+    the op: `test_every_op_in_the_format_is_exercised_by_a_shipped_scenario`
+    now demands an example for every op **the dataset can express**, and
+    re-arms itself automatically the moment M24 sets `periods` and writes
+    the first store — it also fails if an example appears while the
+    dataset still cannot carry it. **M24 owes `scenarios/` that file.**
+  * The stationary-baseline invariant in its full form (storage flat,
+    shortage-free every month, nothing saturating) stays M24's, as the
+    spec has it. M23 arms the half that does not need data:
+    `test_the_clock_preserves_the_annual_answer`, which skips itself once
+    the dataset holds stores.
+  * `tools/snapshot.py` still carries no period detail (M24, per the
+    spec). It needed none here: M23's zero-diff proof is on a T=1 world
+    the old tool already understands.
+  * Per-month `verify_prices` on the REAL world is unexercised — there is
+    no timed scenario to run it against yet (M25/M26). Exhaustive on toys
+    today, and the CLI flag is in place.
+
+- Open bugs: none. One behaviour worth knowing rather than fixing: a
+  store authorised to release but with no useful month left to do it in
+  can push a node's monthly price NEGATIVE (measured: −2.00, exactly the
+  per-period carry). That is the honest dual — a tank that must shed
+  stock is grateful for an extra tonne of demand — and it is a property
+  of the scenario, not of the formulation.
+
+- Decisions:
+  * **THE BOUNDARY RULE IS NOT WHAT THE SPEC SAID, and the probe is why.**
+    The spec asked for `closing >= opening`. Measured on a toy: that rule
+    drains the tank in month 1 and refills it in month 3 (`[0, 0, 10]`
+    against an opening level of 10) — in the BASELINE. The cause is
+    structural: in a flat, perfectly-foreseen world with a positive
+    carrying cost, freely-drawable stock is worth draining at the first
+    opportunity and rebuying at the last. The short proof: the
+    forward-spread identity requires `price(t+1) = price(t) + carry`
+    while a store carries strictly inside its bounds, but a stationary
+    baseline has flat prices — so a store sitting flat at a positive
+    level MUST be at a bound, and only a floor at its opening level can
+    hold it there. **The human chose the per-period floor on 2026-08-25**,
+    over the spec-literal rule and over a third option the probe measured
+    (charging the carry rate on DEVIATION from the opening level, which
+    uniquely gives a baseline bill exactly equal to the static one but
+    charges a sourced $/bbl-month for being BELOW normal, which no source
+    covers).
+  * **The consequence, stated rather than buried: no store bridges
+    anything unless a scenario authorises it.** That is honest — this
+    model has no risk and no surprise, so it cannot explain why anyone
+    holds stock; the reason lives outside it and drawing on it takes an
+    explicit decision. **M26's contested-Hormuz scenario therefore NEEDS
+    an `authorize_drawdown`, and M22 already found a sourced one** (US
+    172 Mbbl / IEA 400 Mbbl authorised 11 Mar 2026), so the phase's
+    "both scored events carry their own sourced authorisation volume"
+    still holds. A store curated to open EMPTY has a floor of zero and IS
+    freely usable — the dataset's curation is what distinguishes "spare
+    capacity" from "somebody's reserve".
+  * **Quantities SUM over the months; prices and rents AVERAGE over
+    them.** Not a convention: one more tonne of ANNUAL demand arrives as
+    1/T per month, so what it costs is the mean of what a tonne costs in
+    each month. Probed to 4e-11, and it is what let `price == dual +
+    shortage_bound_dual` survive verbatim.
+  * **The period index is INNERMOST in every column group**, and stores
+    emit no column at T=1 — that pair is what makes the reduction
+    bit-exact for free rather than engineered, exactly as M17's
+    absent-tranches reduction was.
+  * **Stores hang off the IN row, not the OUT row.** Importing into a
+    tank should not pay the transshipment relay charge; drawing a tank in
+    order to EXPORT should. The IN attachment gets both.
+  * **A whole-horizon change writes the SCALAR and no schedule**; a
+    change naming months writes only the schedule and leaves the scalar
+    telling the truth about the rest of the year. That is what keeps all
+    ten shipped scenarios and every consumer of `edge.capacity` untouched
+    bit for bit.
+  * **`authorize_drawdown` takes `from`, not `periods`** — the permission
+    is one-sided on purpose, because forcing a reserve to be refilled by
+    a given month is a policy claim no source makes. The validator
+    refuses `periods` on it rather than guessing.
+  * The two traps this milestone hit, both now pinned by tests:
+    **`_evolve` must read the PER-PERIOD value, not the scalar** (reading
+    the scalar silently reset a timed shock whenever a second scenario
+    was stacked on it — which is what `verify_prices` does on every
+    price, and it showed up as measured prices in the hundreds of
+    thousands); and **emptying a store does not remove storage from the
+    world** (an empty tank with capacity intact fills in the cheap month
+    and draws in the shocked one, bridging anyway — the honest twin
+    zeroes the CAPACITY, which is also the instrument M26 needs).
 
 ## 2026-08-25 — M22: Sourcing pass 5 — what the world holds in its tanks
 

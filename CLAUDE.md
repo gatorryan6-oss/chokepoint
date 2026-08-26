@@ -48,8 +48,21 @@ something you're trying to do, the test is right until the human says otherwise.
 
 - **Three commodities, by decision.** `crude_oil`, `lng`, `grain`. Semis are
   deferred — adding a fourth needs a kickoff amendment, not a commit.
-- **Single-period static.** One solve = one snapshot of the world in balance.
-  `solve()` takes no time/period/step argument (enforced by test).
+- **The world carries a clock (AMENDED at M23, deliberately, per the Phase 5
+  spec).** Until M23 this read "single-period static: one solve = one
+  snapshot of the world in balance." It now reads: **T periods with storage
+  linking them, solved as ONE programme with perfect foresight inside the
+  horizon; a world with one period and no storage IS the old snapshot,
+  BIT-EXACT** (test-pinned, and proved on the real dataset by a zero-diff
+  snapshot). Two things about the amendment's shape. First, **`solve()`
+  STILL takes no time, period or step argument** — the enforcing test
+  survives verbatim, because time lives in the World (`World.periods`),
+  which is where every other fact about the world already lives. Second, the
+  old model is not replaced but CONTAINED, exactly as M17's absent-tranches
+  reduction was. Storage is bounded by a per-store BOUNDARY RULE — a store's
+  opening level is a floor in every period — relaxed only by a scenario's
+  `authorize_drawdown`; see "What M23 added" for why that rule and not the
+  spec's original one.
 - **Demand volume is fixed; shortage is explicit, and its PRICE is
   structured data** (amended at M17, deliberately, per the Phase 4 spec).
   Unmet demand is a reported number, never absorbed by a fudge — that part
@@ -76,7 +89,11 @@ something you're trying to do, the test is right until the human says otherwise.
   `eia_lng_2025`'s world total within 0.5%; keep it that way.
 - **Prices ARE the duals.** A node's price proxy is the solver's dual value,
   carried alongside the raw duals it came from so the number on screen is
-  traceable. Never a separate invented calculation.
+  traceable. Never a separate invented calculation. **M23: with a clock the
+  reported ANNUAL price is the MEAN of the monthly duals** (one more annual
+  tonne arrives as 1/T per month), the per-month duals are in
+  `solution.period_prices`, and `price == dual + shortage_bound_dual` still
+  holds term for term because a mean of sums is the sum of the means.
 - **Monotonicity.** Restricting the network can never reduce total system
   cost. If that test fires, the model is broken, full stop.
 - **Flow is conserved and capacity is respected**, at every node and every
@@ -99,7 +116,16 @@ something you're trying to do, the test is right until the human says otherwise.
   its own side of that boundary.
 - **Solve results and diffs are structured data**, returned by the engine
   API — never only drawn into SVG. The map is a consumer, not the owner.
+  **M23 ADDS period detail, never substitutes it**: `flows`, `shortages`,
+  `utilizations`, `shortage_detail` and `prices` keep their locked shapes as
+  ANNUAL figures, and `period_flows`, `period_prices`, `period_shortages`,
+  `period_utilizations`, `period_production` and `stock_levels` arrive
+  beside them. Quantities SUM over the months; prices and rents AVERAGE
+  over them. Tests pin aggregate == sum (or mean) of detail.
 - **`apply()` is pure** — it returns a new world, never mutates the one given.
+  **M23: it must also read the world's PER-PERIOD values, not its scalars**,
+  or stacking a scenario onto an already-timed world silently resets that
+  world's calendar — which is what `verify_prices` does on every price.
 - **Fully offline.** No tile services, no CDN charting libraries; the map is
   server-generated SVG (enforced by a no-external-URLs test).
 - **Dedicated port 5087.** Never Flask's default 5000; the machine port
@@ -311,6 +337,156 @@ DATASET gains tranches, exact ties may legitimately re-break into a
 different equally-cheap plan (freight_delta 0). Expected, not a bug; a
 flow change with a REAL freight delta means a tranche value or the
 revealed-preference floor is wrong.
+
+## What M23 added (the clock, probed before designed)
+
+**The world carries a clock, and `solve()` still takes no time argument.**
+`World.periods` is T; time is a fact about the world, which is where every
+other fact already lives. The single-period invariant test survives verbatim
+and now has a companion asserting `solve`'s parameters are exactly
+`{"world"}`.
+
+**The formulation.** Per (node, commodity, PERIOD) the M2 split stands, with
+one new term:
+
+    IN [n,c,t]: inflow + shortage + domestic - transit
+                      + sum_stores(retain*S[t-1] - S[t])  =  consumption/T
+    OUT[n,c,t]: production + transit - domestic - outflow =  0
+
+**A store adds NO rows.** Its level column carries -1 in the IN row of its
+own month and +retain in the IN row of the next; the opening level is a
+constant and lands on month 1's right-hand side. Stores hang off the IN row,
+not the OUT row, and that is deliberate: importing into a tank should not pay
+the relay charge, while drawing a tank in order to EXPORT should, and IN gets
+both.
+
+**The period index is INNERMOST in every column group, and that is
+load-bearing.** At T=1 the layout collapses to the pre-M23 one column for
+column, and a store emits NO column at all (with no second period there is
+nowhere to carry a tonne to, so it cannot change the answer and must not
+change the LP). That is what makes the reduction bit-exact for free instead
+of engineered — measured on the real dataset: `tools/snapshot.py diff`
+reports **ZERO differences**, total cost identical to the last bit.
+
+**The dataset stays ANNUAL; dividing by T is the solver's job.** Demand,
+production capacity and every ceiling are Mt/yr in the file and divided by T
+in the solver. `carry_cost` is per tonne-YEAR (divided by T); `loss_rate` is
+per YEAR and COMPOUNDS — `retain = (1 - loss_rate) ** (1/T)`, exact rather
+than a linear approximation. T=1 means the period IS the year, so nothing
+converts.
+
+**The conversion rule between the two views, in one line: quantities SUM over
+the months, prices and rents AVERAGE over them.** Not a convention — one more
+tonne of ANNUAL demand arrives as 1/T in each month, so what it costs is the
+mean of what a tonne costs in each month.
+
+### The probe (scipy 1.18.1, 2026-08-25), BEFORE the engine was touched
+
+- **The per-month price identity is M17's, unchanged**: `price(t) = dual(IN
+  row, t) + sum_k share_k * upper_dual(tranche_k, t)`. Agreed with
+  perturb-and-resolve to **1.8e-10** in seven regimes — slack, interior
+  shortage, tranche at bound, full cut-off, store at capacity, store empty,
+  store at its closing bound.
+- **The annual price is the MEAN of the monthly duals** (agreed to 4e-11).
+  Because a mean of sums is the sum of the means, `price == dual +
+  shortage_bound_dual` survives verbatim and every M3.5 and M17 consumer is
+  untouched. `shortage_detail`'s `bound_dual` is likewise the mean.
+- **`verify_prices` needed no change for the annual check — the second time
+  this has happened.** It perturbs via `scale_demand`, which with no
+  `periods` range scales every month by the same factor, so the tonne it adds
+  arrives 1/T per month: exactly the pro-rata tonne the reported price
+  answers. The referee and the report ask the same question by construction.
+  `months=` adds the per-month check on top (one re-solve per price per
+  month, so exhaustive on toys and sampled on the real world).
+- **The forward spread falls out of the LP**: while a store carries stock
+  strictly inside its bounds, `price(t+1) == (price(t) + carry_per_period) /
+  retain`. Gap **0.00e+00**, with and without boil-off. Calendar-spread
+  no-arbitrage, emerging rather than asserted, and it is a test.
+- **The kinks are the old kinds wearing a month.** One new occurrence found:
+  production exactly exhausted in a SINGLE month (one more tonne cost 298,
+  one fewer saved 5). Nothing new in kind; `verify_prices` remains the
+  referee.
+- **Solve time at the real dataset's dimensions x 12**: first solve 85 ms,
+  tie-break 913 ms, **canonical pair 998 ms** against the ~3 s bar. The
+  tie-break is 91% of it and the squared-index weights extend over the new
+  columns unchanged. Measured again on the real world at T=12: **701 ms.**
+
+### THE BOUNDARY RULE, and why it is not what the spec first said
+
+**A store's opening level is a FLOOR IN EVERY PERIOD, not only at the
+horizon's end.** The Phase 5 spec asked for `closing >= opening`, and the
+probe showed that rule cannot do the job it was given. Measured on a toy
+world, three rules:
+
+| rule | baseline stock path | baseline bill vs static |
+|---|---|---|
+| closing >= opening only | `[0, 0, 10]` — drains month 1, refills month 3 | 320 vs 300 |
+| **opening is a floor every month** | `[10, 10, 10]` FLAT | 360 (= static + the year's carry) |
+| carry charged on deviation | `[10, 10, 10]` FLAT | 300.000000 — exactly static |
+
+The cause is structural, not a tuning matter: **in a flat, perfectly-foreseen
+world with a positive carrying cost, stock that may be drawn freely is worth
+draining at the first opportunity and buying back at the last.** A
+closing-only floor therefore drains every tank on earth in month 1 and
+refills it in month 12 — IN THE BASELINE, the reference every diff is
+measured against. The proof is short: the forward-spread identity says a
+store carrying strictly inside its bounds needs `price(t+1) = price(t) +
+carry`, but a stationary baseline has flat prices; so a store sitting flat at
+a positive level MUST be at a bound, and the only bound that can hold it
+there is a floor at its opening level.
+
+The human chose the per-period floor on 2026-08-25, over the spec-literal
+rule and over a deviation-cost variant that would have charged the sourced
+$/bbl-month for being BELOW normal — a friction no source covers.
+
+**What this buys, and what it costs.** Every Phase 5 invariant survives: flat
+stationary baseline, end-dump impossible, the authorization's `from` month
+genuinely bites, and the op is a pure relaxation. The cost is that **no store
+bridges anything unless a scenario authorizes it** — which is honest rather
+than limiting: this model has no risk and no surprise, so it cannot explain
+why anyone holds stock; the reason lives outside it, and drawing on it takes
+an explicit decision that is now visible on screen. A store curated to open
+EMPTY has a floor of zero and IS freely usable, so the dataset's curation is
+what says "spare capacity" versus "somebody's reserve".
+
+**`authorize_drawdown` {node, commodity, store, volume, from?}** is that
+decision. From month `from` to the end of the horizon the store may sit
+`volume` below its opening level; volumes ADD when stacked, exactly as
+contest severities do. It is an AUTHORIZATION, not an instruction — whether,
+when and how fast the LP draws stays cost minimisation's choice, which is
+what M25 and M26 put on trial. Measured: authorized from month 2 the toy
+bridges (`[30, 10, 0]`, no shortage); authorized from month 3 the same
+shortage stands. `VALID_OPS` is 8; `is_restriction()` returns False for it
+and monotonicity excuses it.
+
+**The rejected alternative, measured rather than dismissed.** Crediting
+terminal stock at a per-tonne value was bisected to a knife edge at exactly
+**7.000/t** (= the 5.00 delivered cost + 2.00 carry per period): below it the
+store dumps to zero and the end-dump survives; above it the store hoards to
+capacity and total system cost goes NEGATIVE. Nothing in between.
+
+### Two traps this hit, both worth keeping
+
+**`_evolve` must read the PER-PERIOD value, never the scalar.** The first
+build initialised its books from `e.capacity`, `n.production` and friends,
+which silently reset a timed shock to the baseline whenever a second scenario
+was stacked on it. That is not hypothetical: `verify_prices` perturbs an
+already-shocked world on every price it checks, and the symptom was measured
+prices in the hundreds of thousands. On an unshocked world the two readings
+are identical, which is why nothing before M23 could tell the difference.
+Pinned by `test_stacking_a_scenario_onto_a_timed_one_keeps_its_months`.
+
+**Emptying a store does not remove storage from the world.** The intended
+toy pin was "the same shock with the store emptied goes short in exactly the
+shocked months", and it does not: an empty tank with its capacity intact
+simply fills in the cheap month before and draws in the shocked one, bridging
+the shock anyway. The honest twin zeroes the store's CAPACITY — which is
+also exactly the diagnostic instrument M26 needs.
+
+**A whole-horizon change still writes the scalar and no schedule**, so all
+ten shipped scenarios and every consumer of `edge.capacity` are untouched bit
+for bit; a shock naming months writes only the schedule and leaves the scalar
+telling the truth about the rest of the year.
 
 ## What M4 added (the map, and two traps)
 

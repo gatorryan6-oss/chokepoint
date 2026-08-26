@@ -31,6 +31,70 @@ class WorldIntegrityError(Exception):
 
 
 @dataclass
+class Store:
+    """Somewhere a tonne can wait (M23). Per (node, commodity) the dataset
+    may list several — the US carries an `spr` and a `commercial` store with
+    different provenance and different rules — so this is a LIST, shaped
+    like the M17 tranche schedule.
+
+    UNITS: the dataset is ANNUAL and dividing by T is the solver's job, so
+    `carry_cost` is per tonne per YEAR and `loss_rate` is the fraction of
+    held stock lost per YEAR. The solver charges `carry_cost / T` per period
+    and retains `(1 - loss_rate) ** (1/T)` across one — exact compounding,
+    not a linear approximation, so twelve monthly periods reproduce the
+    annual figure to the last bit.
+
+    `capacity` and `initial` are levels in Mt, not rates.
+    """
+    label: str
+    capacity: float           # Mt the store can hold
+    initial: float            # Mt held when the horizon opens — DATA
+    carry_cost: float         # cost units per tonne per year, strictly > 0
+    loss_rate: float          # fraction of held stock lost per year, [0, 1)
+    src: str = ""
+    # SCENARIO state, never dataset state — the same rule as a chokepoint's
+    # contested_severity. Each entry is (from_period, volume): from that
+    # 1-indexed month to the end of the horizon the store may sit `volume`
+    # below its opening level. Volumes ADD, so two authorizations stack the
+    # way two contests do. `load()` never reads this from a file; only the
+    # `authorize_drawdown` op sets it.
+    authorizations: tuple = ()
+
+    def floor_in(self, period):
+        """The lowest level this store may sit at in `period` (0-indexed).
+
+        THE BOUNDARY RULE, probed at M23 and chosen deliberately: a store's
+        opening level is a FLOOR IN EVERY PERIOD, not just at the horizon's
+        end. The reason is measured, not stylistic. In a flat world with
+        perfect foresight and a positive carrying cost, stock that may be
+        drawn freely is worth draining at the first opportunity and buying
+        back at the last — so a closing-only floor drains every tank on
+        earth in month 1 and refills it in month 12, IN THE BASELINE. The
+        probe measured exactly that: stock path [0, 0, 10] against an
+        opening level of 10.
+
+        Freezing the opening level says the honest thing instead: this
+        model has no risk and no surprise, so it cannot explain why anyone
+        holds stock — the reason lives outside it, and drawing on that
+        stock takes an explicit decision. `authorize_drawdown` is that
+        decision, and it is the only thing that lowers this floor.
+
+        A store curated to open EMPTY has a floor of zero everywhere and is
+        therefore freely usable — which is how the dataset says "this is
+        spare capacity" rather than "this is somebody's reserve".
+        """
+        allowance = sum(vol for frm, vol in self.authorizations
+                        if period + 1 >= frm)
+        return max(0.0, self.initial - allowance)
+
+    def retain_per_period(self, periods):
+        """The fraction of held stock that survives one period."""
+        if self.loss_rate <= 0.0:
+            return 1.0
+        return (1.0 - self.loss_rate) ** (1.0 / periods)
+
+
+@dataclass
 class Node:
     id: str
     name: str
@@ -48,6 +112,34 @@ class Node:
     # test-pinned). Empty dict is the default so every hand-built toy world
     # keeps working unchanged.
     tranches: dict = field(default_factory=dict)
+    # M23: commodity id -> list[Store]. Absent means this node holds nothing
+    # of that commodity, which is the pre-M23 world exactly.
+    stores: dict = field(default_factory=dict)
+    # M23 SCENARIO state: a modification carrying a `periods` range changes
+    # only those months, so the scalar above keeps its whole-horizon meaning
+    # and every pre-M23 consumer reads what it always read. {t: {c: value}}.
+    production_by_period: dict | None = None
+    consumption_by_period: dict | None = None
+
+    def production_in(self, commodity, period):
+        """Production capacity in `period`, as an ANNUAL rate. The solver
+        divides by T; the dataset never stops being annual."""
+        if self.production_by_period is not None:
+            over = self.production_by_period.get(period)
+            if over is not None and commodity in over:
+                return over[commodity]
+        return self.production.get(commodity, 0.0)
+
+    def consumption_in(self, commodity, period):
+        """Demand in `period`, as an ANNUAL rate."""
+        if self.consumption_by_period is not None:
+            over = self.consumption_by_period.get(period)
+            if over is not None and commodity in over:
+                return over[commodity]
+        return self.consumption.get(commodity, 0.0)
+
+    def stores_of(self, commodity):
+        return (self.stores or {}).get(commodity, [])
 
 
 @dataclass
@@ -61,6 +153,21 @@ class Edge:
     commodities: list
     mode: str                 # one of TRANSPORT_MODES
     distance_km: float
+    # M23 SCENARIO state, as on Node — see the note there.
+    capacity_by_period: dict | None = None
+    commodities_by_period: dict | None = None
+
+    def capacity_in(self, period):
+        if self.capacity_by_period is not None:
+            if period in self.capacity_by_period:
+                return self.capacity_by_period[period]
+        return self.capacity
+
+    def commodities_in(self, period):
+        if self.commodities_by_period is not None:
+            if period in self.commodities_by_period:
+                return self.commodities_by_period[period]
+        return self.commodities
 
 
 # The three kinds of ceiling a chokepoint can rest on (M8). This is the
@@ -101,6 +208,21 @@ class Chokepoint:
     # `contest_chokepoint` op (engine/shock.py) sets it, which is why it
     # defaults to 0.0 here and why the solver adds nothing when it is 0.
     contested_severity: float = 0.0
+    # M23 SCENARIO state, as on Node and Edge — see the note there.
+    capacity_by_period: dict | None = None
+    severity_by_period: dict | None = None
+
+    def capacity_in(self, period):
+        if self.capacity_by_period is not None:
+            if period in self.capacity_by_period:
+                return self.capacity_by_period[period]
+        return self.capacity
+
+    def severity_in(self, period):
+        if self.severity_by_period is not None:
+            if period in self.severity_by_period:
+                return self.severity_by_period[period]
+        return self.contested_severity
 
     def __post_init__(self):
         # Keep the product identity true by construction. A hand-built
@@ -124,6 +246,14 @@ class World:
     # schedule (hand-built toys); the real dataset must carry one, and
     # `load()` refuses a file without it.
     war_risk_premium: dict = field(default_factory=dict)
+    # M23: how many periods the horizon is cut into. The dataset stays
+    # ANNUAL whatever this is — dividing by T is the solver's job — so
+    # `periods = 1` means the period IS the year, which is the pre-M23
+    # model bit-for-bit (at T=1 no store emits a column: there is no second
+    # period to carry a tonne into). Time lives HERE, in the World, which
+    # is why `solve()` still takes no time argument and the invariant test
+    # that forbids one survives verbatim.
+    periods: int = 1
 
     # -- lookups, so nothing downstream rebuilds these by hand ----------
     def node(self, node_id):
@@ -207,6 +337,25 @@ def load(path):
 
     problems = []
     warnings = []
+
+    # ---- the clock (M23) ---------------------------------------------
+    # How many periods the horizon is cut into. Absent means 1, which is
+    # the pre-M23 world exactly — so every dataset written before the clock
+    # existed keeps its meaning without being touched.
+    periods = raw.get("periods", 1)
+    try:
+        periods = int(periods)
+    except (TypeError, ValueError):
+        problems.append(f"'periods' is {raw.get('periods')!r}, not a whole "
+                        "number of periods")
+        periods = 1
+    if periods < 1:
+        problems.append(
+            f"'periods' is {periods}; the horizon must have at least one "
+            "period. One period means the period IS the year, which is the "
+            "single-period model this project started as."
+        )
+        periods = 1
 
     # ---- commodities ------------------------------------------------
     commodities = [c["id"] for c in raw.get("commodities", [])]
@@ -342,10 +491,107 @@ def load(path):
                 )
             tranches[c] = parsed
 
+        # ---- M23: stores ---------------------------------------------
+        # Optional. Where present, this is what the node can hold back and
+        # release later. The loader validates the SHAPE and the arithmetic;
+        # the boundary rule that decides when a store may be drawn lives in
+        # the solver, because it is a statement about the LP, not the data.
+        stores = {}
+        for c, slist in (n.get("stores") or {}).items():
+            swhere = f"node {nid!r} stores[{c!r}]"
+            if c not in commodities:
+                problems.append(f"{swhere}: unknown commodity {c!r}")
+                continue
+            if not isinstance(slist, list) or not slist:
+                problems.append(
+                    f"{swhere}: must be a non-empty list of stores, got "
+                    f"{slist!r}"
+                )
+                continue
+            parsed, labels = [], set()
+            for j, st in enumerate(slist, 1):
+                st = st or {}
+                label = st.get("label")
+                if not label or not isinstance(label, str):
+                    problems.append(
+                        f"{swhere} #{j}: every store needs a 'label' — the "
+                        "panel names which tank was drawn, and 'spr' and "
+                        "'commercial' are different claims about the same "
+                        "barrels."
+                    )
+                    label = f"#{j}"
+                if label in labels:
+                    problems.append(f"{swhere}: duplicate label {label!r}")
+                labels.add(label)
+                cap = _value(st.get("capacity"), f"{swhere} #{j} capacity")
+                init = _value(st.get("initial"), f"{swhere} #{j} initial")
+                carry = _value(st.get("carry_cost"),
+                               f"{swhere} #{j} carry_cost")
+                loss = _value(st.get("loss_rate"), f"{swhere} #{j} loss_rate")
+                if loss is None:
+                    loss = 0.0
+                src = st.get("src")
+                if cap is None or cap <= 0.0:
+                    problems.append(
+                        f"{swhere} #{j}: capacity {cap!r} must be positive — "
+                        "a store that can hold nothing is not a store, it is "
+                        "an honesty note, and belongs in DATA_NOTES.md."
+                    )
+                    cap = 0.0
+                if init is None or init < 0.0:
+                    problems.append(
+                        f"{swhere} #{j}: initial {init!r} must be zero or "
+                        "more. It is the level when the horizon opens, and "
+                        "it is DATA."
+                    )
+                    init = 0.0
+                if cap and init > cap + 1e-9:
+                    problems.append(
+                        f"{swhere} #{j}: initial {init} exceeds capacity "
+                        f"{cap}. A tank cannot open fuller than it is."
+                    )
+                if carry is None or carry <= 0.0:
+                    problems.append(
+                        f"{swhere} #{j}: carry_cost {carry!r} must be "
+                        "strictly positive. A zero carrying cost is free "
+                        "time travel: holding and not holding become a "
+                        "knife-edge tie everywhere, and the solver would "
+                        "break it arbitrarily."
+                    )
+                    carry = 0.0
+                if not (0.0 <= loss < 1.0):
+                    problems.append(
+                        f"{swhere} #{j}: loss_rate {loss!r} must be in "
+                        "[0, 1) — a fraction of held stock lost per YEAR. "
+                        "At 1.0 nothing survives a period and the store is "
+                        "a hole, not a tank."
+                    )
+                    loss = 0.0
+                if not src:
+                    problems.append(
+                        f"{swhere} #{j}: no 'src'. A store is a quantity "
+                        "like any other and `python -m engine sources` "
+                        "counts it; an unprovenanced tank is exactly the "
+                        "figure this project refuses to print."
+                    )
+                if init > 0.0 and loss > 0.0:
+                    warnings.append(
+                        f"{swhere} #{j} ({label}): opens with {init:g} Mt "
+                        f"AND loses {loss:.1%} a year. Boil-off applies to "
+                        "HELD stock, so this store bleeds every month and "
+                        "the floor forces make-up cargo to be bought in the "
+                        "UNDISTURBED baseline. Lossy stores model spare "
+                        "capacity and should open EMPTY."
+                    )
+                parsed.append(Store(label=label, capacity=cap, initial=init,
+                                    carry_cost=carry, loss_rate=loss,
+                                    src=str(src or "")))
+            stores[c] = parsed
+
         nodes.append(Node(id=nid, name=n.get("name", nid),
                           xy=tuple(n.get("xy", (0, 0))),
                           production=prod, consumption=cons,
-                          tranches=tranches))
+                          tranches=tranches, stores=stores))
 
     # ---- chokepoints -------------------------------------------------
     chokepoints = []
@@ -530,7 +776,7 @@ def load(path):
 
     world = World(commodities=commodities, nodes=nodes, edges=edges,
                   chokepoints=chokepoints, raw=raw, warnings=warnings,
-                  war_risk_premium=war_risk_premium)
+                  war_risk_premium=war_risk_premium, periods=periods)
 
     # ---- reachability: can every consumer actually be supplied? ------
     # Checked per commodity, because a lane that carries grain may not carry

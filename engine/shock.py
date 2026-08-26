@@ -64,9 +64,11 @@ from heapq import heappop, heappush
 from pathlib import Path
 
 from engine import solver
-from engine.solve import DUAL_EXPLAINER, RENT_EXPLAINER, TRANCHE_EXPLAINER
-from engine.world import (Chokepoint, Edge, Node, World, WorldIntegrityError,
-                          load)
+from engine.solve import (DUAL_EXPLAINER, FORESIGHT_EXPLAINER,
+                          RENT_EXPLAINER, STORE_EXPLAINER,
+                          TRANCHE_EXPLAINER)
+from engine.world import (Chokepoint, Edge, Node, Store, World,
+                          WorldIntegrityError, _value, load)
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -82,7 +84,7 @@ EPS = solver.EPS
 # human actually wants to write, plus Phase 3's contested strait (M12).
 VALID_OPS = ("close_edge", "close_chokepoint", "close_node",
              "scale_capacity", "scale_production", "scale_demand",
-             "contest_chokepoint")
+             "contest_chokepoint", "authorize_drawdown")
 
 # Operations that cannot CUT total system cost. A scenario built purely
 # from these carries the monotonicity guarantee, by one of two arguments:
@@ -92,6 +94,11 @@ VALID_OPS = ("close_edge", "close_chokepoint", "close_node",
 # minimisation over non-negative variables). `scale_demand` is deliberately
 # absent — changing demand changes the problem rather than restricting it,
 # and cutting demand legitimately makes the world cheaper.
+# `authorize_drawdown` is deliberately absent for the opposite reason to
+# `scale_demand`: it RELAXES a bound — a store that could not sit below its
+# opening level now may — so it can only make the world cheaper, and a
+# scenario carrying one is excused from the monotonicity verdict rather
+# than judged by it (M23).
 RESTRICTIVE_OPS = ("close_edge", "close_chokepoint", "close_node",
                    "scale_capacity", "scale_production",
                    "contest_chokepoint")
@@ -159,16 +166,59 @@ def _factor(mod, where):
     return f
 
 
-def plan(world, scenario):
-    """Work out exactly what a scenario would change, without changing it.
+def _period_range(mod, periods, where):
+    """Which months a modification applies to (M23).
 
-    Returns a list of concrete actions, each carrying the value BEFORE and
-    the value AFTER, so the report can say precisely what happened and the
-    caller can see it before committing. This is also where every id is
-    checked against the world, so a mistyped chokepoint fails here with a
-    helpful message rather than silently doing nothing.
+    Returns (indices, span) where `indices` are 0-based periods and `span`
+    is the 1-indexed inclusive [start, end] the file wrote, or None for a
+    modification that names no range. Omitting `periods` means the WHOLE
+    horizon, which is what every scenario written before the clock existed
+    means and why they all keep their meaning unedited.
+    """
+    spec = mod.get("periods")
+    if spec is None:
+        return list(range(periods)), None
+    if periods < 2:
+        raise ScenarioError(
+            f"{where}: this modification applies to months {spec}, but this "
+            "world has a single period — the period IS the year. A month "
+            "range here would read like a timed shock and behave like a "
+            "permanent one. Load a world with a clock, or drop 'periods'."
+        )
+    if (not isinstance(spec, (list, tuple)) or len(spec) != 2):
+        raise ScenarioError(
+            f"{where}: 'periods' must be [start, end], two 1-indexed months, "
+            f"inclusive — got {spec!r}."
+        )
+    try:
+        start, end = int(spec[0]), int(spec[1])
+    except (TypeError, ValueError):
+        raise ScenarioError(
+            f"{where}: 'periods' {spec!r} are not whole months") from None
+    if start < 1 or end > periods or start > end:
+        raise ScenarioError(
+            f"{where}: months {start}-{end} fall outside this world's "
+            f"horizon of {periods}. Months are 1-indexed and inclusive, so "
+            f"the whole horizon is [1, {periods}]."
+        )
+    return list(range(start - 1, end)), [start, end]
+
+
+def _evolve(world, scenario):
+    """Work out what a scenario does, month by month.
+
+    Returns (actions, state). `plan()` is the actions; `apply()` needs the
+    state as well, so the two can never disagree about what a stacked,
+    period-ranged scenario adds up to — there is one implementation and two
+    consumers of it.
+
+    Every book below is a LIST OF LENGTH T rather than a single value: a
+    modification writes into the months it names and leaves the rest alone.
+    A modification naming no months writes into all of them, which is what
+    makes a pre-M23 scenario mean exactly what it always meant.
     """
     where = scenario.get("source_file") or scenario.get("name") or "scenario"
+    T = solver.periods_of(world)
 
     version = scenario.get("schema_version", 1)
     if version != 1:
@@ -205,25 +255,70 @@ def plan(world, scenario):
     # Contest severities ADD for the same reason the halvings compound —
     # stacking means escalation, and addition is what keeps every contest
     # cost-monotone against any starting world.
-    edge_cap = {e.id: e.capacity for e in world.edges}
+    #
+    # EVERY BOOK READS THE PER-PERIOD VALUE, NOT THE SCALAR. The world
+    # handed in may ALREADY be a shocked one carrying a month-by-month
+    # schedule — `verify_prices` perturbs a shocked world, and stacking is
+    # applying one scenario on top of another — and reading `e.capacity`
+    # here would silently reset those months to the baseline. On an
+    # unshocked world the two are the same thing, which is why nothing
+    # before M23 could tell the difference.
+    rng = range(T)
+    edge_cap = {e.id: [e.capacity_in(t) for t in rng] for e in world.edges}
     # M13: what each lane still carries, so a per-commodity closure stacks
     # honestly — banning Russian crude twice is one ban, and the second
     # modification should say it changed nothing rather than repeat itself.
-    edge_comms = {e.id: list(e.commodities) for e in world.edges}
-    cp_cap = {c.id: c.capacity for c in world.chokepoints}
-    cp_sev = {c.id: c.contested_severity for c in world.chokepoints}
-    prod = {(n.id, c): n.production.get(c, 0.0)
+    edge_comms = {e.id: [list(e.commodities_in(t)) for t in rng]
+                  for e in world.edges}
+    cp_cap = {c.id: [c.capacity_in(t) for t in rng]
+              for c in world.chokepoints}
+    cp_sev = {c.id: [c.severity_in(t) for t in rng]
+              for c in world.chokepoints}
+    prod = {(n.id, c): [n.production_in(c, t) for t in rng]
             for n in world.nodes for c in world.commodities}
-    dem = {(n.id, c): n.consumption.get(c, 0.0)
+    dem = {(n.id, c): [n.consumption_in(c, t) for t in rng]
            for n in world.nodes for c in world.commodities}
+    # M23: (node, commodity, store label) -> list of (from_period, volume).
+    # An authorization is not a quantity that stacks by multiplication; it
+    # is a permission that accumulates, so volumes ADD exactly as contest
+    # severities do — and any already on the store come along, for the same
+    # reason the books above start from the per-period values.
+    store_auth = {(n.id, c, st.label): list(st.authorizations)
+                  for n in world.nodes for c in world.commodities
+                  for st in n.stores_of(c) if st.authorizations}
 
     actions = []
 
-    def close_edge(eid, origin):
-        was = edge_cap[eid]
-        edge_cap[eid] = 0.0
-        actions.append({"kind": "edge_capacity", "target": eid,
-                        "was": was, "value": 0.0, "op": origin})
+    def uniform(values):
+        return all(v == values[0] for v in values)
+
+    def emit(kind, target, before, after, idx, span, **extra):
+        """Record what changed, and drop it if nothing did.
+
+        `was` and `value` describe the FIRST month of the range, which for
+        a whole-horizon modification is the whole story and is exactly what
+        every pre-M23 consumer reads. Where a range lands on months that
+        did not all start from the same value — two stacked ranged
+        modifications overlapping — `varied` says so rather than letting
+        one number stand for twelve.
+        """
+        if all(before[t] == after[t] for t in idx):
+            return
+        rec = {"kind": kind, "target": target,
+               "was": before[idx[0]], "value": after[idx[0]]}
+        rec.update(extra)
+        if span is not None:
+            rec["periods"] = list(span)
+        if not uniform([before[t] for t in idx]):
+            rec["varied"] = True
+        actions.append(rec)
+
+    def close_edge(eid, origin, idx, span):
+        before = list(edge_cap[eid])
+        for t in idx:
+            edge_cap[eid][t] = 0.0
+        emit("edge_capacity", eid, before, edge_cap[eid], idx, span,
+             op=origin)
 
     def commodities_of(mod, w):
         c = mod.get("commodity")
@@ -250,6 +345,7 @@ def plan(world, scenario):
                 f"{w}: unknown op {op!r}. Valid ops are "
                 f"{', '.join(VALID_OPS)}."
             )
+        idx, span = _period_range(mod, T, w)
 
         # ---- close_edge -------------------------------------------------
         if op == "close_edge":
@@ -265,15 +361,16 @@ def plan(world, scenario):
             # its own notes: a real oil embargo does not stop the wheat.
             comm = mod.get("commodity")
             if comm in (None, "all", "*"):
-                close_edge(eid, op)
+                close_edge(eid, op, idx, span)
             else:
                 if comm not in world.commodities:
                     raise ScenarioError(
                         f"{w}: unknown commodity {comm!r}. This world "
                         f"carries {', '.join(sorted(world.commodities))}."
                     )
-                if comm not in edge_comms[eid]:
-                    carried = edge_comms[eid]
+                carried_now = edge_comms[eid][idx[0]]
+                if comm not in carried_now:
+                    carried = carried_now
                     raise ScenarioError(
                         f"{w}: lane {eid!r} does not carry {comm!r}, so "
                         f"closing it to {comm!r} would change nothing while "
@@ -282,13 +379,18 @@ def plan(world, scenario):
                            if carried
                            else "already carries nothing at all.")
                     )
-                edge_comms[eid].remove(comm)
+                before = [1.0 if comm in edge_comms[eid][t] else 0.0
+                          for t in range(T)]
+                for t in idx:
+                    if comm in edge_comms[eid][t]:
+                        edge_comms[eid][t].remove(comm)
+                after = [1.0 if comm in edge_comms[eid][t] else 0.0
+                         for t in range(T)]
                 # `was`/`value` are 1.0/0.0 — carried, then not carried — so
-                # the non-event filter below and every numeric consumer of an
+                # the non-event filter above and every numeric consumer of an
                 # action keep working without a special case.
-                actions.append({"kind": "edge_commodity", "target": eid,
-                                "commodity": comm, "was": 1.0, "value": 0.0,
-                                "op": op})
+                emit("edge_commodity", eid, before, after, idx, span,
+                     commodity=comm, op=op)
 
         # ---- close_chokepoint -------------------------------------------
         elif op == "close_chokepoint":
@@ -297,10 +399,11 @@ def plan(world, scenario):
                 raise ScenarioError(
                     f"{w}: no chokepoint {cid!r} in this world."
                     + _did_you_mean(cid, sorted(cp_ids)))
-            was = cp_cap[cid]
-            cp_cap[cid] = 0.0
-            actions.append({"kind": "chokepoint_capacity", "target": cid,
-                            "was": was, "value": 0.0, "op": op})
+            before = list(cp_cap[cid])
+            for t in idx:
+                cp_cap[cid][t] = 0.0
+            emit("chokepoint_capacity", cid, before, cp_cap[cid], idx, span,
+                 op=op)
 
         # ---- close_node: a total blockade -------------------------------
         elif op == "close_node":
@@ -316,7 +419,7 @@ def plan(world, scenario):
                     f"{w}: {nid!r} has no lanes to close, so blockading it "
                     "would do nothing")
             for eid in touching:
-                close_edge(eid, op)
+                close_edge(eid, op, idx, span)
 
         # ---- scale_capacity: a chokepoint OR a capped lane --------------
         elif op == "scale_capacity":
@@ -332,28 +435,28 @@ def plan(world, scenario):
                     raise ScenarioError(
                         f"{w}: no chokepoint {cid!r} in this world."
                         + _did_you_mean(cid, sorted(cp_ids)))
-                was = cp_cap[cid]
-                cp_cap[cid] = was * f
-                actions.append({"kind": "chokepoint_capacity", "target": cid,
-                                "was": was, "value": cp_cap[cid], "op": op,
-                                "factor": f})
+                before = list(cp_cap[cid])
+                for t in idx:
+                    cp_cap[cid][t] = cp_cap[cid][t] * f
+                emit("chokepoint_capacity", cid, before, cp_cap[cid], idx,
+                     span, op=op, factor=f)
             else:
                 if eid not in edge_ids:
                     raise ScenarioError(
                         f"{w}: no lane {eid!r} in this world."
                         + _did_you_mean(eid, sorted(edge_ids)))
-                if edge_cap[eid] is None:
+                if edge_cap[eid][idx[0]] is None:
                     raise ScenarioError(
                         f"{w}: lane {eid!r} is an uncapped sea lane — the "
                         "ocean is not the constraint, the chokepoint is — so "
                         "there is no capacity to scale. Use close_edge to "
                         "shut it, or scale the chokepoint it passes through."
                     )
-                was = edge_cap[eid]
-                edge_cap[eid] = was * f
-                actions.append({"kind": "edge_capacity", "target": eid,
-                                "was": was, "value": edge_cap[eid], "op": op,
-                                "factor": f})
+                before = list(edge_cap[eid])
+                for t in idx:
+                    edge_cap[eid][t] = edge_cap[eid][t] * f
+                emit("edge_capacity", eid, before, edge_cap[eid], idx, span,
+                     op=op, factor=f)
 
         # ---- contest_chokepoint (M12): fear, priced ---------------------
         elif op == "contest_chokepoint":
@@ -383,19 +486,109 @@ def plan(world, scenario):
                     "looking like a finding. Hand-built worlds must set "
                     "World.war_risk_premium before they can be contested."
                 )
-            was = cp_sev[cid]
-            cp_sev[cid] = was + sev
+            before = list(cp_sev[cid])
+            for t in idx:
+                cp_sev[cid][t] = cp_sev[cid][t] + sev
             # The action carries the resulting per-tonne premiums so every
             # consumer of the plan — the CLI report, the console panel —
             # can show real numbers without re-deriving them from the world.
+            emit("chokepoint_contest", cid, before, cp_sev[cid], idx, span,
+                 op=op, severity=sev,
+                 premiums_per_tonne={
+                     c: round(world.war_risk_premium.get(c, 0.0)
+                              * cp_sev[cid][idx[0]], 4)
+                     for c in sorted(world.commodities)})
+
+        # ---- authorize_drawdown (M23): permission to draw a reserve -----
+        # The one op that RELAXES rather than restricts, and the only thing
+        # that can lower a store's floor. It is an authorization, not an
+        # instruction: whether, when and how fast the LP actually draws
+        # stays cost minimisation's choice, which is the whole question the
+        # backtests put on trial.
+        elif op == "authorize_drawdown":
+            nid = mod.get("node")
+            if nid not in node_ids:
+                raise ScenarioError(
+                    f"{w}: no region {nid!r} in this world."
+                    + _did_you_mean(nid, sorted(node_ids)))
+            if T < 2:
+                raise ScenarioError(
+                    f"{w}: this world has a single period, so no store is "
+                    "in the LP at all — there is no second month to carry a "
+                    "tonne into. Authorising a drawdown here would read "
+                    "like a policy and change nothing. Load a world with a "
+                    "clock."
+                )
+            node = world.node(nid)
+            comm = mod.get("commodity")
+            if comm not in world.commodities:
+                raise ScenarioError(
+                    f"{w}: authorize_drawdown needs a 'commodity' this "
+                    f"world carries ({', '.join(sorted(world.commodities))}"
+                    f"), got {comm!r}. A reserve holds one thing."
+                )
+            held = node.stores_of(comm)
+            if not held:
+                raise ScenarioError(
+                    f"{w}: {nid!r} holds no {comm} at all, so there is "
+                    "nothing to authorise the release of."
+                )
+            label = mod.get("store")
+            labels = [s.label for s in held]
+            if label not in labels:
+                raise ScenarioError(
+                    f"{w}: {nid!r} has no {comm} store called {label!r}. "
+                    f"It holds: {', '.join(labels)}. Naming the store is "
+                    "required — 'spr' and 'commercial' are different "
+                    "barrels under different rules."
+                )
+            store = held[labels.index(label)]
+            vol = _value(mod.get("volume"), f"{w} volume")
+            if vol is None or vol <= 0.0:
+                raise ScenarioError(
+                    f"{w}: volume {mod.get('volume')!r} must be positive — "
+                    "it is how many tonnes need not be back in the tank "
+                    "when the horizon closes, and it is an INPUT the world "
+                    "published in advance, never the drawdown observed "
+                    "afterwards."
+                )
+            if vol > store.initial + EPS:
+                raise ScenarioError(
+                    f"{w}: authorising {vol:,.4f} Mt from a store holding "
+                    f"{store.initial:,.4f} Mt. A government cannot release "
+                    "barrels it does not have; cap the authorisation at the "
+                    "opening stock."
+                )
+            frm = mod.get("from", 1)
+            try:
+                frm = int(frm)
+            except (TypeError, ValueError):
+                raise ScenarioError(
+                    f"{w}: 'from' {mod.get('from')!r} is not a month") from None
+            if not (1 <= frm <= T):
+                raise ScenarioError(
+                    f"{w}: 'from' is month {frm}, outside this world's "
+                    f"horizon of {T} months. Months are 1-indexed."
+                )
+            if span is not None:
+                raise ScenarioError(
+                    f"{w}: authorize_drawdown takes 'from', not 'periods'. "
+                    "The permission is one-sided on purpose — it runs from "
+                    "the month it starts to the end of the horizon, because "
+                    "forcing a reserve to be refilled by a given month is a "
+                    "policy claim no source makes."
+                )
+            key = (nid, comm, label)
+            existing = store_auth.get(key, [])
+            was = sum(v for f_, v in existing)
+            store_auth[key] = existing + [(frm, vol)]
+            now = sum(v for f_, v in store_auth[key])
             actions.append({
-                "kind": "chokepoint_contest", "target": cid,
-                "was": was, "value": cp_sev[cid], "op": op, "severity": sev,
-                "premiums_per_tonne": {
-                    c: round(world.war_risk_premium.get(c, 0.0) * cp_sev[cid],
-                             4)
-                    for c in sorted(world.commodities)
-                },
+                "kind": "store_authorization", "target": nid,
+                "commodity": comm, "store": label,
+                "was": was, "value": now, "op": op,
+                "volume": vol, "from": frm,
+                "opening_stock": store.initial,
             })
 
         # ---- scale_production / scale_demand ----------------------------
@@ -409,19 +602,36 @@ def plan(world, scenario):
             book = prod if op == "scale_production" else dem
             kind = "production" if op == "scale_production" else "demand"
             for c in commodities_of(mod, w):
-                was = book[(nid, c)]
-                book[(nid, c)] = was * f
-                actions.append({"kind": kind, "target": nid, "commodity": c,
-                                "was": was, "value": book[(nid, c)],
-                                "op": op, "factor": f})
+                before = list(book[(nid, c)])
+                for t in idx:
+                    book[(nid, c)][t] = book[(nid, c)][t] * f
+                emit(kind, nid, before, book[(nid, c)], idx, span,
+                     commodity=c, op=op, factor=f)
 
-    # Drop actions that change nothing — scaling a zero, or closing a lane a
-    # previous modification already closed. They are not errors (a blanket
-    # "scale all of Ukraine's production" legitimately touches commodities it
-    # produces none of), but printing them as impacts would pad the report
-    # with non-events.
-    return [a for a in actions
-            if a["was"] is None or abs(a["was"] - a["value"]) > EPS]
+    # Actions that change nothing were already dropped by emit(). What is
+    # left is only what a report should print — with one exception kept
+    # deliberately: `was` may be None for an uncapped lane being closed,
+    # which IS a change.
+    state = {"edge_cap": edge_cap, "edge_comms": edge_comms,
+             "cp_cap": cp_cap, "cp_sev": cp_sev, "prod": prod, "dem": dem,
+             "store_auth": store_auth, "periods": T}
+    return actions, state
+
+
+def plan(world, scenario):
+    """Work out exactly what a scenario would change, without changing it.
+
+    Returns a list of concrete actions, each carrying the value BEFORE and
+    the value AFTER, so the report can say precisely what happened and the
+    caller can see it before committing. This is also where every id is
+    checked against the world, so a mistyped chokepoint fails here with a
+    helpful message rather than silently doing nothing.
+
+    M23: an action may carry `periods` — the 1-indexed inclusive months it
+    applies to. Its absence means the whole horizon, which is what every
+    scenario written before the clock existed says.
+    """
+    return _evolve(world, scenario)[0]
 
 
 def is_restriction(scenario):
@@ -468,53 +678,85 @@ def apply(world, scenario):
     Purity is not fussiness here: the whole product is a before/after
     comparison, and if apply() edited the baseline in place then the
     "before" half of every comparison would quietly become the "after".
-    """
-    actions = plan(world, scenario)
 
-    edge_cap, cp_cap, cp_sev, prod, dem = {}, {}, {}, {}, {}
-    banned = {}          # M13: edge id -> set of commodities barred from it
-    for a in actions:
-        if a["kind"] == "edge_capacity":
-            edge_cap[a["target"]] = a["value"]
-        elif a["kind"] == "edge_commodity":
-            banned.setdefault(a["target"], set()).add(a["commodity"])
-        elif a["kind"] == "chokepoint_capacity":
-            cp_cap[a["target"]] = a["value"]
-        elif a["kind"] == "chokepoint_contest":
-            cp_sev[a["target"]] = a["value"]
-        elif a["kind"] == "production":
-            prod[(a["target"], a["commodity"])] = a["value"]
-        else:
-            dem[(a["target"], a["commodity"])] = a["value"]
+    M23 — A SHOCK THAT VARIES BY MONTH KEEPS THE SCALARS TRUE. Where a
+    scenario changes something for the whole horizon, the scalar field is
+    set exactly as it always was and no period detail is written, so all
+    ten shipped scenarios and every consumer of `edge.capacity` are
+    untouched, bit for bit. Where it changes something for SOME months, the
+    scalar keeps its baseline value — the lane really is open for most of
+    the year — and the exception rides in the `*_by_period` dict beside it,
+    which is the only thing the solver reads per period.
+    """
+    actions, state = _evolve(world, scenario)
+    T = state["periods"]
+
+    def settle(values, baseline):
+        """(scalar, per-period dict) for one quantity's twelve months."""
+        if all(v == values[0] for v in values):
+            return values[0], None
+        return baseline, {t: values[t] for t in range(T)}
 
     nodes = []
     for n in world.nodes:
         p, c = dict(n.production), dict(n.consumption)
+        p_by, c_by = {}, {}
         for comm in world.commodities:
-            if (n.id, comm) in prod:
-                p[comm] = prod[(n.id, comm)]
-            if (n.id, comm) in dem:
-                c[comm] = dem[(n.id, comm)]
+            scalar, by = settle(state["prod"][(n.id, comm)],
+                                n.production.get(comm, 0.0))
+            p[comm] = scalar
+            for t, v in (by or {}).items():
+                p_by.setdefault(t, {})[comm] = v
+            scalar, by = settle(state["dem"][(n.id, comm)],
+                                n.consumption.get(comm, 0.0))
+            c[comm] = scalar
+            for t, v in (by or {}).items():
+                c_by.setdefault(t, {})[comm] = v
+        # M23: an authorised store is a NEW Store carrying the permission,
+        # never the baseline's object with a field poked into it — the same
+        # purity rule the rest of this function keeps.
+        stores = {}
+        for comm, held in (n.stores or {}).items():
+            stores[comm] = [
+                Store(label=st.label, capacity=st.capacity,
+                      initial=st.initial, carry_cost=st.carry_cost,
+                      loss_rate=st.loss_rate, src=st.src,
+                      authorizations=tuple(state["store_auth"].get(
+                          (n.id, comm, st.label), st.authorizations)))
+                for st in held]
         # Tranches ride through by reference, like `raw`: read-only data
         # nothing in the engine mutates. They are SHARES of demand, so a
         # scaled demand scales every tranche with it and no op needs to
         # touch them — a bigger appetite, the same willingness to pay (M17).
         nodes.append(Node(id=n.id, name=n.name, xy=tuple(n.xy),
                           production=p, consumption=c,
-                          tranches=n.tranches))
+                          tranches=n.tranches, stores=stores,
+                          production_by_period=p_by or None,
+                          consumption_by_period=c_by or None))
 
     # A banned commodity is REMOVED from the lane's list, which is exactly
-    # what the solver reads: `build_columns` skips any commodity a lane does
-    # not carry, so the ban costs the LP its columns rather than pricing them
-    # out. No new schema, no new variables, and `world.edges_for(commodity)`
-    # stays true for everything downstream.
-    edges = [Edge(id=e.id, frm=e.frm, to=e.to, cost=e.cost,
-                  capacity=edge_cap.get(e.id, e.capacity),
-                  chokepoints=list(e.chokepoints),
-                  commodities=[c for c in e.commodities
-                               if c not in banned.get(e.id, ())],
-                  mode=e.mode, distance_km=e.distance_km)
-             for e in world.edges]
+    # what the solver reads: the column layout skips any commodity a lane
+    # does not carry, so a whole-horizon ban costs the LP its columns rather
+    # than pricing them out. No new schema, no new variables, and
+    # `world.edges_for(commodity)` stays true for everything downstream. A
+    # ban lasting only some months cannot remove the column (the other
+    # months need it), so it arrives as a per-period list and the solver
+    # bounds those months to zero instead.
+    edges = []
+    for e in world.edges:
+        cap, cap_by = settle(state["edge_cap"][e.id], e.capacity)
+        comms = state["edge_comms"][e.id]
+        if all(cl == comms[0] for cl in comms):
+            comm_list, comm_by = comms[0], None
+        else:
+            comm_list, comm_by = list(e.commodities), {t: comms[t]
+                                                       for t in range(T)}
+        edges.append(Edge(id=e.id, frm=e.frm, to=e.to, cost=e.cost,
+                          capacity=cap, chokepoints=list(e.chokepoints),
+                          commodities=comm_list, mode=e.mode,
+                          distance_km=e.distance_km,
+                          capacity_by_period=cap_by,
+                          commodities_by_period=comm_by))
 
     # `capacity` is the EFFECTIVE ceiling and a scenario may throttle it.
     # `capacity_real` and `modelled_share` are carried through untouched:
@@ -522,14 +764,15 @@ def apply(world, scenario):
     # uses it, it changes how much of that ceiling is usable. So after a
     # scale_capacity op the product no longer equals `capacity`, on purpose —
     # the loader's product check runs on the DATASET, not on a shocked world.
-    chokepoints = [Chokepoint(id=c.id, name=c.name, xy=tuple(c.xy),
-                              capacity=cp_cap.get(c.id, c.capacity),
-                              capacity_real=c.capacity_real,
-                              modelled_share=c.modelled_share,
-                              capacity_basis=c.capacity_basis,
-                              contested_severity=cp_sev.get(
-                                  c.id, c.contested_severity))
-                   for c in world.chokepoints]
+    chokepoints = []
+    for c in world.chokepoints:
+        cap, cap_by = settle(state["cp_cap"][c.id], c.capacity)
+        sev, sev_by = settle(state["cp_sev"][c.id], c.contested_severity)
+        chokepoints.append(Chokepoint(
+            id=c.id, name=c.name, xy=tuple(c.xy), capacity=cap,
+            capacity_real=c.capacity_real, modelled_share=c.modelled_share,
+            capacity_basis=c.capacity_basis, contested_severity=sev,
+            capacity_by_period=cap_by, severity_by_period=sev_by))
 
     warnings = list(world.warnings)
     warnings.append(
@@ -548,7 +791,8 @@ def apply(world, scenario):
     return World(commodities=list(world.commodities), nodes=nodes,
                  edges=edges, chokepoints=chokepoints, raw=world.raw,
                  warnings=warnings,
-                 war_risk_premium=world.war_risk_premium)
+                 war_risk_premium=world.war_risk_premium,
+                 periods=world.periods)
 
 
 # ===================================================================== #
@@ -576,6 +820,17 @@ class Diff:
     impact: list = field(default_factory=list)
     volume_rerouted: float = 0.0
     freight_delta: float = 0.0
+    # M23: the period views, ADDED beside the annual ones, which keep every
+    # shape and meaning they had. Present only when both solves ran on the
+    # same clock — differencing a three-month world against a twelve-month
+    # one month by month would compare March with March and mean nothing,
+    # so `periods_comparable` says whether the views below exist.
+    periods: int = 1
+    periods_comparable: bool = True
+    period_flow_changes: list = field(default_factory=list)
+    period_price_changes: list = field(default_factory=list)
+    period_shortage_changes: list = field(default_factory=list)
+    stock_changes: list = field(default_factory=list)
 
     def impact_for(self, node_id):
         for rec in self.impact:
@@ -601,6 +856,36 @@ class Diff:
                 return rec
         raise KeyError(f"no chokepoint change for {cp_id!r}")
 
+    # ---- M23: reading the timeline off the diff ------------------------
+    def _shortage_by_month(self):
+        by_month = {}
+        for rec in self.period_shortage_changes:
+            by_month[rec["month"]] = (by_month.get(rec["month"], 0.0)
+                                      + rec["delta"])
+        return by_month
+
+    def worst_month(self):
+        """The month that went shortest, and by how much. None if no month
+        went shorter than it did before."""
+        by_month = self._shortage_by_month()
+        if not by_month:
+            return None
+        month = max(by_month, key=lambda m: (by_month[m], -m))
+        if by_month[month] <= EPS:
+            return None
+        return {"month": month, "shortage_delta": by_month[month]}
+
+    def months_in_shortage(self):
+        """Which months went shorter than they did before, in order."""
+        by_month = self._shortage_by_month()
+        return [m for m in sorted(by_month) if by_month[m] > EPS]
+
+    def stocks_drawn(self):
+        """Tonnes taken out of the world's tanks beyond what the baseline
+        took — the drawdown this scenario CAUSED, which is the number the
+        2022 and 2026 backtests are scored on."""
+        return sum(max(0.0, rec["draw_delta"]) for rec in self.stock_changes)
+
     def as_dict(self):
         return {
             "total_cost_before": self.total_cost_before,
@@ -618,6 +903,12 @@ class Diff:
             "chokepoint_changes": self.chokepoint_changes,
             "production_changes": self.production_changes,
             "impact": self.impact,
+            "periods": self.periods,
+            "periods_comparable": self.periods_comparable,
+            "period_flow_changes": self.period_flow_changes,
+            "period_price_changes": self.period_price_changes,
+            "period_shortage_changes": self.period_shortage_changes,
+            "stock_changes": self.stock_changes,
         }
 
 
@@ -833,6 +1124,97 @@ def diff(before, after):
         entry["worst_price_pct"] = worst["price_pct"] if worst else None
     d.impact = sorted(by_node.values(),
                       key=lambda e: (-e["extra_cost"], e["node"]))
+
+    # ---- M23: the same deltas, month by month -----------------------------
+    # Everything above is the year. These are WHEN it happened, which is the
+    # whole reason the world got a clock: "273 Mt goes unmet" and "273 Mt
+    # goes unmet, all of it between March and June, while the tanks ran
+    # down" are different findings.
+    d.periods = getattr(after, "periods", 1)
+    d.periods_comparable = (getattr(before, "periods", 1)
+                            == getattr(after, "periods", 1))
+    if d.periods_comparable:
+        pfb = {(f["edge"], f["commodity"], f["month"]): f
+               for f in before.period_flows}
+        pfa = {(f["edge"], f["commodity"], f["month"]): f
+               for f in after.period_flows}
+        for key in sorted(set(pfb) | set(pfa)):
+            b, a = pfb.get(key), pfa.get(key)
+            vb = b["volume"] if b else 0.0
+            va = a["volume"] if a else 0.0
+            rev = bool(b and a and (b["from"], b["to"]) != (a["from"], a["to"]))
+            d.period_flow_changes.append({
+                "edge": key[0], "commodity": key[1], "month": key[2],
+                "before": vb, "after": va, "delta": va - vb,
+                "direction_before": f"{b['from']} -> {b['to']}" if b else None,
+                "direction_after": f"{a['from']} -> {a['to']}" if a else None,
+                "chokepoints": list((a or b)["chokepoints"]),
+                "kind": _classify(vb, va, rev),
+                "cost_before": b["cost"] if b else 0.0,
+                "cost_after": a["cost"] if a else 0.0,
+                "cost_delta": ((a["cost"] if a else 0.0)
+                               - (b["cost"] if b else 0.0)),
+            })
+
+        psb = {(s["node"], s["commodity"], s["month"]): s["volume"]
+               for s in before.period_shortages}
+        psa = {(s["node"], s["commodity"], s["month"]): s["volume"]
+               for s in after.period_shortages}
+        for key in sorted(set(psb) | set(psa)):
+            vb, va = psb.get(key, 0.0), psa.get(key, 0.0)
+            d.period_shortage_changes.append({
+                "node": key[0], "commodity": key[1], "month": key[2],
+                "before": vb, "after": va, "delta": va - vb,
+                "new": vb <= EPS < va,
+            })
+
+        # A month's price is comparable on exactly the same terms an annual
+        # one is: both sides determinate, or the subtraction manufactures a
+        # change out of two arbitrary points in a range.
+        ppb = {(p["node"], p["commodity"], p["month"]): p
+               for p in before.period_prices}
+        ppa = {(p["node"], p["commodity"], p["month"]): p
+               for p in after.period_prices}
+        for key in sorted(set(ppb) | set(ppa)):
+            b, a = ppb.get(key), ppa.get(key)
+            comparable = bool(b and a and b["determinate"] and a["determinate"])
+            rec = {"node": key[0], "commodity": key[1], "month": key[2],
+                   "before": b["price"] if b else None,
+                   "after": a["price"] if a else None,
+                   "comparable": comparable, "delta": None, "pct": None}
+            if comparable:
+                rec["delta"] = a["price"] - b["price"]
+                rec["pct"] = (rec["delta"] / b["price"]
+                              if abs(b["price"]) > EPS else None)
+            d.period_price_changes.append(rec)
+
+        # The tanks. `draw_delta` is the one to read: how much MORE came out
+        # of this store this month than came out of it in the baseline. In a
+        # stationary baseline nothing comes out at all, so it is simply the
+        # drawdown — but subtracting keeps it honest against a baseline that
+        # moves for its own reasons.
+        slb = {(s["node"], s["commodity"], s["store"], s["month"]): s
+               for s in before.stock_levels}
+        sla = {(s["node"], s["commodity"], s["store"], s["month"]): s
+               for s in after.stock_levels}
+        for key in sorted(set(slb) | set(sla)):
+            b, a = slb.get(key), sla.get(key)
+            rec = a or b
+            d.stock_changes.append({
+                "node": key[0], "commodity": key[1], "store": key[2],
+                "month": key[3],
+                "closing_before": b["closing"] if b else 0.0,
+                "closing_after": a["closing"] if a else 0.0,
+                "closing_delta": ((a["closing"] if a else 0.0)
+                                  - (b["closing"] if b else 0.0)),
+                "draw_before": b["draw"] if b else 0.0,
+                "draw_after": a["draw"] if a else 0.0,
+                "draw_delta": ((a["draw"] if a else 0.0)
+                               - (b["draw"] if b else 0.0)),
+                "fill_after": a["fill"] if a else 0.0,
+                "capacity": rec["capacity"], "floor_after":
+                    a["floor"] if a else 0.0,
+            })
     return d
 
 
@@ -916,7 +1298,8 @@ def cheapest_route(world, destination, commodity, solution=None):
     return None, None
 
 
-def verify_prices(world, solution=None, step=0.01, tolerance=1e-4):
+def verify_prices(world, solution=None, step=0.01, tolerance=1e-4,
+                  months=None):
     """Check every price the report would show, by MEASURING it.
 
     For each determinate price, add `step` more tonnes of that region's
@@ -939,29 +1322,86 @@ def verify_prices(world, solution=None, step=0.01, tolerance=1e-4):
 
     Returns a record per price: reported, measured_up, measured_down, and
     whether they agree.
+
+    M23 — THE ANNUAL CHECK NEEDED NO CHANGE, FOR THE SECOND TIME. It
+    perturbs via `scale_demand`, which with no `periods` range scales every
+    month's demand by the same factor; so the tonne it adds arrives 1/T in
+    each month, which is exactly the pro-rata tonne the reported annual
+    price answers. The referee and the report ask the same question by
+    construction — the same thing that happened at M17 with tranches.
+
+    `months` adds the per-month check on top: for each month named (or
+    "all"), scale ONLY that month's demand and measure what the year's bill
+    does. That is the monthly dual's own definition. It is a solve per
+    price PER MONTH, so it is exhaustive on a toy world and sampled on the
+    real one — which is the caller's choice, not this function's.
     """
     if solution is None:
         solution = solver.solve(world)
+    T = solver.periods_of(world)
+    if months == "all":
+        months = list(range(1, T + 1))
+    months = list(months or [])
+    for m in months:
+        if not (1 <= m <= T):
+            raise ScenarioError(
+                f"verify_prices was asked about month {m}, outside this "
+                f"world's horizon of {T}")
+
+    def measure(nid, comm, dem, span):
+        """d(total cost)/d(demand), both ways, by re-solving."""
+        costs = {}
+        for label, delta in (("up", step), ("down", -step)):
+            mod = {"op": "scale_demand", "node": nid, "commodity": comm,
+                   "factor": (dem + delta) / dem}
+            if span is not None:
+                mod["periods"] = span
+            bumped = apply(world, {"name": f"verify {nid}",
+                                   "modifications": [mod]})
+            costs[label] = solver.solve(bumped).total_cost
+        return ((costs["up"] - solution.total_cost) / step,
+                (solution.total_cost - costs["down"]) / step)
+
     out = []
     for p in solution.prices:
         if not p["determinate"]:
             continue
         nid, comm, dem = p["node"], p["commodity"], p["demand"]
-        costs = {}
-        for label, delta in (("up", step), ("down", -step)):
-            bumped = apply(world, {"name": f"verify {nid}", "modifications": [
-                {"op": "scale_demand", "node": nid, "commodity": comm,
-                 "factor": (dem + delta) / dem}]})
-            costs[label] = solver.solve(bumped).total_cost
-        up = (costs["up"] - solution.total_cost) / step
-        down = (solution.total_cost - costs["down"]) / step
+        up, down = measure(nid, comm, dem, None)
         out.append({
-            "node": nid, "commodity": comm,
+            "node": nid, "commodity": comm, "month": None,
             "reported": p["price"],
             "measured_up": up, "measured_down": down,
             "kink": abs(up - down) > tolerance,
             "agrees": abs(up - p["price"]) <= tolerance,
         })
+
+    by_month = {(p["node"], p["commodity"], p["month"]): p
+                for p in solution.period_prices}
+    for p in solution.prices:
+        if not p["determinate"]:
+            continue
+        nid, comm = p["node"], p["commodity"]
+        for m in months:
+            rec = by_month.get((nid, comm, m))
+            if rec is None or not rec["determinate"]:
+                continue
+            # A month's demand is scaled by a factor, so the annual figure
+            # to hand `scale_demand` is this month's own share of it.
+            dem_annual = world.node(nid).consumption_in(comm, m - 1)
+            if dem_annual <= solver.EPS:
+                continue
+            # One more tonne IN THIS MONTH is `step` tonnes of monthly
+            # demand, and the month holds annual/T of it.
+            up, down = measure(nid, comm, dem_annual / T,
+                               [m, m])
+            out.append({
+                "node": nid, "commodity": comm, "month": m,
+                "reported": rec["price"],
+                "measured_up": up, "measured_down": down,
+                "kink": abs(up - down) > tolerance,
+                "agrees": abs(up - rec["price"]) <= tolerance,
+            })
     return out
 
 
@@ -984,26 +1424,48 @@ def _z(x):
     return 0.0 if x is not None and abs(x) < 1e-9 else x
 
 
+def _when(action):
+    """The months a modification applies to, as a phrase. Empty for a
+    whole-horizon change, which is what every pre-M23 scenario is."""
+    span = action.get("periods")
+    if not span:
+        return ""
+    start, end = span
+    when = f" months {start}-{end}" if end > start else f" month {start}"
+    return when + (" [was not uniform across them]"
+                   if action.get("varied") else "")
+
+
 def _describe(action):
     k, t = action["kind"], action["target"]
     was, now = action["was"], action["value"]
+    if k == "store_authorization":
+        return (f"{t + ' ' + action['store']:<26} RELEASE AUTHORISED "
+                f"{action['volume']:,.1f} Mt of {action['commodity']} from "
+                f"month {action['from']} (opening stock "
+                f"{action['opening_stock']:,.1f} Mt; total authorised "
+                f"{was:,.1f} -> {now:,.1f}). An authorisation is a "
+                f"permission, not an instruction — whether and when to draw "
+                f"stays the solver's choice.")
+    when = _when(action)
     if k == "chokepoint_contest":
         prem = ", ".join(f"{c} +{v:,.1f}/t"
                          for c, v in action["premiums_per_tonne"].items())
-        return (f"{t:<26} CONTESTED severity {was:.2f} -> {now:.2f} "
+        return (f"{t:<26} CONTESTED severity {was:.2f} -> {now:.2f}{when} "
                 f"(war-risk premium: {prem})")
     if k == "chokepoint_capacity":
         tail = "CLOSED" if now <= EPS else f"{now:,.1f} Mt/yr"
-        return f"{t:<26} capacity {was:>10,.1f} -> {tail}"
+        return f"{t:<26} capacity {was:>10,.1f} -> {tail}{when}"
     if k == "edge_capacity":
         head = "  uncapped" if was is None else f"{was:>10,.1f}"
         tail = "CLOSED" if now <= EPS else f"{now:,.1f} Mt/yr"
-        return f"{t:<26} capacity {head} -> {tail}"
+        return f"{t:<26} capacity {head} -> {tail}{when}"
     if k == "edge_commodity":
-        return (f"{t:<26} CLOSED to {action['commodity']} "
+        return (f"{t:<26} CLOSED to {action['commodity']}{when} "
                 f"(the lane stays open to everything else it carries)")
     label = f"{t} {action['commodity']}"
-    return f"{label:<26} {k:<10} {was:>10,.1f} -> {now:,.1f} Mt/yr"
+    return (f"{label:<26} {k:<10} {was:>10,.1f} -> {now:,.1f} Mt/yr"
+            f"{when}")
 
 
 def report(world, shocked, before, after, scenario, actions, top=10):
@@ -1043,6 +1505,55 @@ def report(world, shocked, before, after, scenario, actions, top=10):
     else:
         print("  (not a pure restriction — it changes demand or adds "
               "capacity — so cost is free to move either way)")
+
+    # ---- the timeline (M23) ----------------------------------------------
+    # WHEN it happened, which is the whole reason the world got a clock.
+    # Printed only where there is more than one month, so a single-period
+    # report is exactly the one this project has always printed.
+    if d.periods > 1 and d.periods_comparable:
+        print()
+        print(f"THE TIMELINE — {d.periods} periods, solved as ONE programme")
+        worst = d.worst_month()
+        months = d.months_in_shortage()
+        drawn = d.stocks_drawn()
+        print(f"  months in shortage : "
+              + (", ".join(str(m) for m in months) if months else "none"))
+        if worst:
+            print(f"  worst month        : {worst['month']} "
+                  f"({worst['shortage_delta']:+,.1f} Mt against the "
+                  "baseline)")
+        print(f"  stocks drawn       : {drawn:,.1f} Mt more than the "
+              "baseline drew")
+        moved_b, moved_a = {}, {}
+        for rec in d.period_flow_changes:
+            moved_b[rec["month"]] = moved_b.get(rec["month"], 0.0) + rec["before"]
+            moved_a[rec["month"]] = moved_a.get(rec["month"], 0.0) + rec["after"]
+        short_a = {}
+        for rec in d.period_shortage_changes:
+            short_a[rec["month"]] = short_a.get(rec["month"], 0.0) + rec["after"]
+        stock_a, draw_a = {}, {}
+        for rec in d.stock_changes:
+            stock_a[rec["month"]] = (stock_a.get(rec["month"], 0.0)
+                                     + rec["closing_after"])
+            draw_a[rec["month"]] = (draw_a.get(rec["month"], 0.0)
+                                    + rec["draw_after"])
+        header = "  month   moved Mt    unmet Mt"
+        if stock_a:
+            header += "   stock Mt    drawn Mt"
+        print()
+        print(header)
+        for m in range(1, d.periods + 1):
+            row = (f"  {m:>5}  {moved_a.get(m, 0.0):>9,.1f}  "
+                   f"{short_a.get(m, 0.0):>10,.1f}")
+            if stock_a:
+                row += (f"  {stock_a.get(m, 0.0):>9,.1f}  "
+                        f"{draw_a.get(m, 0.0):>10,.1f}")
+            print(row)
+        print()
+        print(f"  {FORESIGHT_EXPLAINER}")
+        if stock_a:
+            print()
+            print(f"  {STORE_EXPLAINER}")
 
     # ---- unmet demand -----------------------------------------------------
     print()
@@ -1292,6 +1803,12 @@ def main(argv=None):
     p.add_argument("--verify-prices", action="store_true",
                    help="measure every price in the shocked world by adding "
                         "a tonne of demand and re-solving (slow, exact)")
+    p.add_argument("--verify-months", default=None,
+                   help="with --verify-prices, ALSO measure each named "
+                        "month's own price: 'all', or a comma-separated "
+                        "list like 3,4,5. One re-solve per price per "
+                        "month, so sample rather than sweep on the full "
+                        "world (M23)")
     args = p.parse_args(argv)
 
     if args.list:
@@ -1347,18 +1864,31 @@ def main(argv=None):
     if args.verify_prices:
         print()
         print("PRICE VERIFICATION — every price measured, not trusted")
-        checks = verify_prices(shocked, shot)
+        months = args.verify_months
+        if months and months != "all":
+            try:
+                months = [int(m) for m in months.split(",") if m.strip()]
+            except ValueError:
+                print(f"--verify-months {args.verify_months!r} is not 'all' "
+                      "or a comma-separated list of months", file=sys.stderr)
+                return 2
+        checks = verify_prices(shocked, shot, months=months)
         bad = [c for c in checks if not c["agrees"]]
         kinks = [c for c in checks if c["kink"]]
-        print(f"  {len(checks)} determinate prices checked by adding a tonne "
-              "of demand and re-solving")
+        per_month = sum(1 for c in checks if c["month"] is not None)
+        print(f"  {len(checks) - per_month} determinate ANNUAL prices "
+              "checked by adding a tonne of demand and re-solving"
+              + (f", plus {per_month} single-month prices" if per_month
+                 else ""))
         for c in bad[:10]:
-            print(f"  ** {c['node']:<16} {c['commodity']:<10} reports "
+            where = "" if c["month"] is None else f" (month {c['month']})"
+            print(f"  ** {c['node']:<16} {c['commodity']:<10}{where} reports "
                   f"{c['reported']:,.2f}, actually costs "
                   f"{c['measured_up']:,.2f}")
         for c in kinks[:10]:
-            print(f"  ~~ {c['node']:<16} {c['commodity']:<10} sits on a "
-                  f"kink: one more tonne costs {c['measured_up']:,.2f}, one "
+            where = "" if c["month"] is None else f" (month {c['month']})"
+            print(f"  ~~ {c['node']:<16} {c['commodity']:<10}{where} sits on "
+                  f"a kink: one more tonne costs {c['measured_up']:,.2f}, one "
                   f"fewer saves {c['measured_down']:,.2f} — the price is a "
                   "range, not a number")
         if not bad and not kinks:

@@ -157,6 +157,22 @@ TIE_BREAK_TOL = 1e-6
 FORWARD, BACKWARD = 0, 1
 
 
+def periods_of(world):
+    """How many periods this world's horizon is cut into. Every hand-built
+    toy world and every pre-M23 dataset answers 1, which is the single-
+    period model bit-for-bit."""
+    return max(1, int(getattr(world, "periods", 1) or 1))
+
+
+def stores_of(node, commodity):
+    """The stores at (node, commodity), in the dataset's own order. Empty
+    for a node that holds nothing — the pre-M23 world exactly."""
+    stores = getattr(node, "stores", None)
+    if not stores:
+        return []
+    return stores.get(commodity, [])
+
+
 def tranches_of(node, commodity):
     """The demand tranches of (node, commodity) — explicit if the dataset
     states them, otherwise ONE implicit tranche covering all demand at
@@ -184,6 +200,20 @@ class Solution:
     # existing consumer survives; this carries the composition. A test pins
     # aggregate == sum of detail.
     shortage_detail: list = field(default_factory=list)
+    # M23: the per-period detail, ADDED beside the locked shapes above,
+    # which keep their meaning as ANNUAL figures — sums over the months for
+    # quantities, MEANS over the months for prices and rents (one more
+    # annual tonne arrives as 1/T per month, so its price is the mean of
+    # the monthly ones; probed). Tests pin aggregate == sum (or mean) of
+    # detail. A T=1 world emits period detail identical to its annual view
+    # and no stock rows at all.
+    period_flows: list = field(default_factory=list)
+    period_prices: list = field(default_factory=list)
+    period_shortages: list = field(default_factory=list)
+    period_utilizations: list = field(default_factory=list)
+    period_production: list = field(default_factory=list)
+    stock_levels: list = field(default_factory=list)
+    periods: int = 1
     status: str = ""
     tie_broken: bool = True
 
@@ -217,6 +247,35 @@ class Solution:
             if u["chokepoint"] == chokepoint_id:
                 return u
         raise KeyError(f"no utilization for {chokepoint_id!r}")
+
+    # ---- M23: the per-period views, by accessor rather than by hand ----
+    def price_curve(self, node_id, commodity):
+        """The forward curve at a node: one price per month, in order."""
+        rows = sorted((p for p in self.period_prices
+                       if p["node"] == node_id and p["commodity"] == commodity),
+                      key=lambda p: p["month"])
+        if not rows:
+            raise KeyError(f"no price curve for {node_id!r}/{commodity!r}")
+        return [r["price"] for r in rows]
+
+    def stock_curve(self, node_id, commodity, store=None):
+        """A store's level month by month, closing stock in order. With
+        `store` omitted, every store at (node, commodity) summed."""
+        rows = [s for s in self.stock_levels
+                if s["node"] == node_id and s["commodity"] == commodity
+                and (store is None or s["store"] == store)]
+        by_month = {}
+        for r in rows:
+            by_month[r["month"]] = by_month.get(r["month"], 0.0) + r["closing"]
+        return [by_month[m] for m in sorted(by_month)]
+
+    def shortage_in(self, month, node_id=None, commodity=None):
+        """Unmet demand in one month, optionally narrowed to a node and
+        commodity. Months are 1-indexed, as everywhere on screen."""
+        return sum(s["volume"] for s in self.period_shortages
+                   if s["month"] == month
+                   and (node_id is None or s["node"] == node_id)
+                   and (commodity is None or s["commodity"] == commodity))
 
 
 class SolverError(Exception):
@@ -300,25 +359,41 @@ def _index(world):
     The order is deterministic on purpose: identical input must produce
     identical output, bit for bit, or every before/after comparison the
     project makes becomes meaningless.
+
+    M23 — THE PERIOD INDEX IS INNERMOST, EVERYWHERE, AND THAT IS
+    LOAD-BEARING. Every group below runs ... for t in range(T) as its last
+    loop, so at T=1 the layout collapses to exactly the pre-M23 one, column
+    for column. That is what makes the single-period reduction bit-exact
+    rather than merely equal (the M17 pattern), and it is test-pinned.
+    Stores emit NO columns at T=1: with no second period there is nowhere
+    to carry a tonne to, so a store cannot change the answer and must not
+    change the LP.
     """
+    T = periods_of(world)
     commodities = sorted(world.commodities)
     edges = sorted(world.edges, key=lambda e: e.id)
     nodes = sorted(world.nodes, key=lambda n: n.id)
 
     flow_cols, prod_cols, short_cols = {}, {}, {}
-    transit_cols, domestic_cols = {}, {}
+    transit_cols, domestic_cols, stock_cols = {}, {}, {}
     col = 0
     for e in edges:
         for c in commodities:
+            # The scalar list is the lane's whole-horizon cargo. A
+            # per-period ban only ever REMOVES from it, so this is the
+            # widest set any month can carry; the banned months get a
+            # column bounded to zero rather than a ragged layout.
             if c not in e.commodities:
                 continue
             for d in (FORWARD, BACKWARD):
-                flow_cols[(e.id, c, d)] = col
-                col += 1
+                for t in range(T):
+                    flow_cols[(e.id, c, d, t)] = col
+                    col += 1
     for n in nodes:
         for c in commodities:
-            prod_cols[(n.id, c)] = col
-            col += 1
+            for t in range(T):
+                prod_cols[(n.id, c, t)] = col
+                col += 1
     # M17: one shortage column PER TRANCHE, in the dataset's canonical
     # (descending-value) order. Untranched demand emits exactly one column
     # here, in exactly the pre-M17 position — which is what makes the
@@ -326,51 +401,92 @@ def _index(world):
     # layout SHIFTS when tranches are added: the M3.5 tie-break weighs
     # columns by index, so exact ties may re-break into a different equally
     # cheap plan when data gains tranches. That is expected and harmless
-    # (freight_delta 0); the M18 write-up says so.
+    # (freight_delta 0); the M18 write-up says so. M23 shifts it again, by
+    # T, for the same reason and with the same consequence.
     for n in nodes:
         for c in commodities:
-            short_cols[(n.id, c)] = [col + k
-                                     for k in range(len(tranches_of(n, c)))]
-            col += len(tranches_of(n, c))
+            ts = tranches_of(n, c)
+            per_period = {t: [0] * len(ts) for t in range(T)}
+            for k in range(len(ts)):
+                for t in range(T):
+                    per_period[t][k] = col
+                    col += 1
+            for t in range(T):
+                short_cols[(n.id, c, t)] = per_period[t]
     for n in nodes:
         for c in commodities:
-            transit_cols[(n.id, c)] = col
-            col += 1
+            for t in range(T):
+                transit_cols[(n.id, c, t)] = col
+                col += 1
     for n in nodes:
         for c in commodities:
-            domestic_cols[(n.id, c)] = col
-            col += 1
+            for t in range(T):
+                domestic_cols[(n.id, c, t)] = col
+                col += 1
+    if T >= 2:
+        for n in nodes:
+            for c in commodities:
+                for j, _store in enumerate(stores_of(n, c)):
+                    for t in range(T):
+                        stock_cols[(n.id, c, j, t)] = col
+                        col += 1
     return (commodities, edges, nodes, flow_cols, prod_cols, short_cols,
-            transit_cols, domestic_cols, col)
+            transit_cols, domestic_cols, stock_cols, col)
 
 
 def solve(world):
-    """Solve the world's equilibrium. One snapshot, no time steps.
+    """Solve the world's equilibrium. One programme, however many periods.
 
-    Deliberately takes no time/period argument: Phase 1 is a single-period
-    static model by decision (kickoff §2), and the invariants test enforces
-    that this signature stays that way.
+    Deliberately takes no time/period/step argument, and the invariants test
+    enforces that it stays that way. Time is a fact about the WORLD — how
+    many periods its horizon carries, what each store holds — and facts
+    about the world live in the World, where every other one already does.
+
+    ONE LP OVER THE WHOLE HORIZON, WITH PERFECT FORESIGHT INSIDE IT (M23).
+    All T periods solve together, so a tonne bought in a cheap month can
+    serve a dear one and the duals come back as a FORWARD CURVE — one price
+    per month at every node. The assumption that everyone knows the shock's
+    duration from the moment it starts is real, and it is stated on screen
+    (FORESIGHT_EXPLAINER in engine/solve.py) rather than buried here.
+
+    THE DATASET STAYS ANNUAL AND DIVIDING BY T IS THIS FUNCTION'S JOB.
+    Demand, production capacity and every ceiling are Mt/yr in the file and
+    are divided by T here; a store's carry cost is per tonne-year and is
+    divided by T; its loss rate is per year and compounds. So T=1 means the
+    period IS the year and nothing needs converting — which is why the
+    single-period reduction is bit-exact for free instead of engineered.
     """
+    T = periods_of(world)
     (commodities, edges, nodes, flow_cols, prod_cols, short_cols,
-     transit_cols, domestic_cols, n_cols) = _index(world)
+     transit_cols, domestic_cols, stock_cols, n_cols) = _index(world)
 
     edge_by_id = {e.id: e for e in edges}
     node_by_id = {n.id: n for n in nodes}
+    store_of = {(n.id, c, j): st
+                for n in nodes for c in commodities
+                for j, st in enumerate(stores_of(n, c))}
 
     # ---- objective ---------------------------------------------------
     cost = np.zeros(n_cols)
-    for (eid, _c, _d), col in flow_cols.items():
+    for (eid, _c, _d, _t), col in flow_cols.items():
         cost[col] = edge_by_id[eid].cost
     # Production itself is free here: the dataset carries transport costs,
     # not wellhead costs, so "delivered cost" means the cost of moving it.
     # M17: an unserved tonne costs its TRANCHE's value — the willingness to
     # pay of the buyer who goes without. Untranched demand pays the uniform
     # SHORTAGE_PENALTY via the implicit single tranche, unchanged.
-    for (nid, c), cols in short_cols.items():
-        for t, col in zip(tranches_of(node_by_id[nid], c), cols):
-            cost[col] = t["value"]
+    for (nid, c, _t), cols in short_cols.items():
+        for tr, col in zip(tranches_of(node_by_id[nid], c), cols):
+            cost[col] = tr["value"]
     for col in transit_cols.values():
         cost[col] = TRANSSHIPMENT_COST
+    # M23: holding a tonne for one period costs a twelfth of the annual
+    # carrying charge, and it must be strictly positive (the loader
+    # refuses zero). A free store would make holding-versus-not a
+    # knife-edge tie in every month of every node — exactly the degeneracy
+    # this project keeps refusing to print.
+    for (nid, c, j, _t), col in stock_cols.items():
+        cost[col] = store_of[(nid, c, j)].carry_cost / T
 
     # ---- war-risk premium on CONTESTED chokepoints (M12) -------------
     # A contested strait does not narrow; it frightens, and the market
@@ -383,42 +499,65 @@ def solve(world):
     # at M12). When nothing is contested this whole block adds nothing and
     # the LP is bit-identical to the pre-M12 one — the baseline is never
     # contested, so severity 0 being an exact no-op is load-bearing.
-    contested = {cp.id: cp.contested_severity for cp in world.chokepoints
-                 if cp.contested_severity > 0.0}
+    # M23: severity is per PERIOD, so a contest can start and end inside
+    # the horizon; a whole-horizon contest reads exactly as it did.
+    contested = {}
+    for cp in world.chokepoints:
+        for t in range(T):
+            sev = cp.severity_in(t)
+            if sev > 0.0:
+                contested[(cp.id, t)] = sev
     war_extra = {}
     if contested:
         premium = world.war_risk_premium
-        for (eid, c, _d), col in flow_cols.items():
-            sev = sum(contested.get(cpid, 0.0)
+        for (eid, c, _d, t), col in flow_cols.items():
+            sev = sum(contested.get((cpid, t), 0.0)
                       for cpid in edge_by_id[eid].chokepoints)
             if sev > 0.0:
                 extra = sev * premium.get(c, 0.0)
                 if extra:
                     cost[col] += extra
-                    war_extra[(eid, c)] = extra
+                    war_extra[(eid, c, t)] = extra
 
     # ---- bounds ------------------------------------------------------
     bounds = [(0.0, None)] * n_cols
+    # M23: a lane banned from carrying one commodity for SOME months keeps
+    # its column and loses its room. A whole-horizon ban still removes the
+    # commodity from the lane's list upstream, so the column never exists
+    # and the pre-M23 behaviour is untouched.
+    for (eid, c, d, t), col in flow_cols.items():
+        if c not in edge_by_id[eid].commodities_in(t):
+            bounds[col] = (0.0, 0.0)
     for n in nodes:
         for c in commodities:
-            # Production is a CEILING, not a quota. This is one of the two
-            # columns that make the duals well-posed.
-            bounds[prod_cols[(n.id, c)]] = (0.0, n.production.get(c, 0.0))
-            # Shortage can never exceed the demand it fails to meet. Beyond
-            # keeping the number meaningful, this bound closes a loophole:
-            # a node with no demand gets shortage forced to zero, so unmet
-            # demand can never be laundered into exportable supply.
-            # M17: each tranche is bounded by ITS slice, share x demand —
-            # shares of demand, so a scaled demand scales every tranche and
-            # the bounds still sum to the whole demand.
-            dem = n.consumption.get(c, 0.0)
-            for t, col in zip(tranches_of(n, c), short_cols[(n.id, c)]):
-                bounds[col] = (0.0, t["share"] * dem)
+            for t in range(T):
+                # Production is a CEILING, not a quota. This is one of the
+                # two columns that make the duals well-posed.
+                bounds[prod_cols[(n.id, c, t)]] = (
+                    0.0, n.production_in(c, t) / T)
+                # Shortage can never exceed the demand it fails to meet.
+                # Beyond keeping the number meaningful, this bound closes a
+                # loophole: a node with no demand gets shortage forced to
+                # zero, so unmet demand can never be laundered into
+                # exportable supply.
+                # M17: each tranche is bounded by ITS slice, share x demand.
+                dem = n.consumption_in(c, t) / T
+                for tr, col in zip(tranches_of(n, c),
+                                   short_cols[(n.id, c, t)]):
+                    bounds[col] = (0.0, tr["share"] * dem)
+    # M23: a store's level sits between its floor for that period and its
+    # capacity. The floor is the boundary rule, and it lives on the Store —
+    # see Store.floor_in() for why the opening level is a floor in EVERY
+    # period rather than only at the horizon's end. Measured, not assumed.
+    for (nid, c, j, t), col in stock_cols.items():
+        st = store_of[(nid, c, j)]
+        bounds[col] = (st.floor_in(t), st.capacity)
 
-    # ---- balance equalities, TWO rows per (node, commodity) ----------
+    # ---- balance equalities, TWO rows per (node, commodity, period) ---
     # The node is split so that passing THROUGH it costs something, while
     # producing, consuming, importing and exporting stay free:
-    #   IN  : sum(inflow) + shortage + domestic - transit = consumption
+    #   IN  : sum(inflow) + shortage + domestic - transit
+    #                     + sum_stores(retain*S[t-1] - S[t]) = consumption/T
     #   OUT : production + transit - domestic - sum(outflow) = 0
     #
     # Two internal arcs connect the halves:
@@ -439,73 +578,99 @@ def solve(world):
     # Cargo cannot dodge the transit charge through `domestic`, because
     # `domestic` runs the wrong way (OUT -> IN): reaching OUT from an
     # inflow still requires the priced transit arc.
-    in_rows = [(n.id, c) for n in nodes for c in commodities]
-    out_rows = [(n.id, c) for n in nodes for c in commodities]
+    #
+    # M23 — A STORE ADDS NO ROWS. Its level column appears with -1 in the
+    # IN row of its own month (filling the tank draws on what arrived) and
+    # with +retain in the IN row of the NEXT month (what survives comes
+    # back out). The opening level is a constant and lands on month 1's
+    # right-hand side. Attaching stores to the IN row rather than the OUT
+    # row is deliberate: importing into a tank should not pay the relay
+    # charge, while drawing a tank to EXPORT should, and this gets both.
+    in_rows = [(n.id, c, t)
+               for n in nodes for c in commodities for t in range(T)]
+    out_rows = list(in_rows)
     in_of = {key: i for i, key in enumerate(in_rows)}
     out_of = {key: len(in_rows) + i for i, key in enumerate(out_rows)}
 
     r, cix, val = [], [], []
-    for (eid, c, d), col in flow_cols.items():
+    for (eid, c, d, t), col in flow_cols.items():
         e = edge_by_id[eid]
         leaves, arrives = (e.frm, e.to) if d == FORWARD else (e.to, e.frm)
         # leaving draws on the origin's OUT row; arriving fills the
         # destination's IN row
-        r.append(out_of[(leaves, c)]);  cix.append(col); val.append(-1.0)
-        r.append(in_of[(arrives, c)]);  cix.append(col); val.append(+1.0)
-    for (nid, c), col in prod_cols.items():
-        r.append(out_of[(nid, c)]); cix.append(col); val.append(+1.0)
-    for (nid, c), cols in short_cols.items():
+        r.append(out_of[(leaves, c, t)]);  cix.append(col); val.append(-1.0)
+        r.append(in_of[(arrives, c, t)]);  cix.append(col); val.append(+1.0)
+    for (nid, c, t), col in prod_cols.items():
+        r.append(out_of[(nid, c, t)]); cix.append(col); val.append(+1.0)
+    for (nid, c, t), cols in short_cols.items():
         for col in cols:
-            r.append(in_of[(nid, c)]); cix.append(col); val.append(+1.0)
-    for (nid, c), col in transit_cols.items():
-        r.append(in_of[(nid, c)]);  cix.append(col); val.append(-1.0)
-        r.append(out_of[(nid, c)]); cix.append(col); val.append(+1.0)
-    for (nid, c), col in domestic_cols.items():
-        r.append(in_of[(nid, c)]);  cix.append(col); val.append(+1.0)
-        r.append(out_of[(nid, c)]); cix.append(col); val.append(-1.0)
+            r.append(in_of[(nid, c, t)]); cix.append(col); val.append(+1.0)
+    for (nid, c, t), col in transit_cols.items():
+        r.append(in_of[(nid, c, t)]);  cix.append(col); val.append(-1.0)
+        r.append(out_of[(nid, c, t)]); cix.append(col); val.append(+1.0)
+    for (nid, c, t), col in domestic_cols.items():
+        r.append(in_of[(nid, c, t)]);  cix.append(col); val.append(+1.0)
+        r.append(out_of[(nid, c, t)]); cix.append(col); val.append(-1.0)
+    for (nid, c, j, t), col in stock_cols.items():
+        retain = store_of[(nid, c, j)].retain_per_period(T)
+        r.append(in_of[(nid, c, t)]); cix.append(col); val.append(-1.0)
+        if t + 1 < T:
+            r.append(in_of[(nid, c, t + 1)])
+            cix.append(col); val.append(+retain)
 
     n_eq = len(in_rows) + len(out_rows)
     A_eq = coo_matrix((val, (r, cix)), shape=(n_eq, n_cols)).tocsr()
     b_eq = np.concatenate([
-        np.array([node_by_id[nid].consumption.get(c, 0.0)
-                  for nid, c in in_rows]),
+        np.array([node_by_id[nid].consumption_in(c, t) / T
+                  for nid, c, t in in_rows]),
         np.zeros(len(out_rows)),
     ])
+    # The opening stock is DATA, so it is a constant on the left-hand side
+    # of month 1's balance and belongs on the right-hand side instead.
+    for (nid, c, j, t), _col in stock_cols.items():
+        if t == 0:
+            st = store_of[(nid, c, j)]
+            b_eq[in_of[(nid, c, 0)]] -= st.retain_per_period(T) * st.initial
 
     # ---- capacity inequalities --------------------------------------
     # Chokepoints first, then capped lanes. Both are shared ceilings: every
-    # commodity and both directions count against the same number.
-    ub_rows = []          # (kind, id) so the duals can be attributed later
+    # commodity and both directions count against the same number — and
+    # since M23, one row PER PERIOD, because a month's ceiling is the
+    # annual one divided by T and a scenario may throttle only some months.
+    ub_rows = []          # (kind, id, period) so duals can be attributed
     r2, c2, v2, b_ub = [], [], [], []
 
     for cp in sorted(world.chokepoints, key=lambda c: c.id):
-        row = len(ub_rows)
-        touched = False
-        for e in world.edges_through(cp.id):
+        for t in range(T):
+            row = len(ub_rows)
+            touched = False
+            for e in world.edges_through(cp.id):
+                for c in commodities:
+                    for d in (FORWARD, BACKWARD):
+                        col = flow_cols.get((e.id, c, d, t))
+                        if col is not None:
+                            r2.append(row); c2.append(col); v2.append(1.0)
+                            touched = True
+            if touched:
+                ub_rows.append(("chokepoint", cp.id, t))
+                b_ub.append(cp.capacity_in(t) / T)
+
+    for e in edges:
+        for t in range(T):
+            cap = e.capacity_in(t)
+            if cap is None:
+                continue
+            row = len(ub_rows)
+            touched = False
             for c in commodities:
                 for d in (FORWARD, BACKWARD):
-                    col = flow_cols.get((e.id, c, d))
+                    col = flow_cols.get((e.id, c, d, t))
                     if col is not None:
                         r2.append(row); c2.append(col); v2.append(1.0)
                         touched = True
-        if touched:
-            ub_rows.append(("chokepoint", cp.id))
-            b_ub.append(cp.capacity)
-
-    for e in edges:
-        if e.capacity is None:
-            continue
-        row = len(ub_rows)
-        touched = False
-        for c in commodities:
-            for d in (FORWARD, BACKWARD):
-                col = flow_cols.get((e.id, c, d))
-                if col is not None:
-                    r2.append(row); c2.append(col); v2.append(1.0)
-                    touched = True
-        if touched:
-            ub_rows.append(("edge", e.id))
-            b_ub.append(e.capacity)
+            if touched:
+                ub_rows.append(("edge", e.id, t))
+                b_ub.append(cap / T)
 
     if ub_rows:
         A_ub = coo_matrix((v2, (r2, c2)),
@@ -533,64 +698,132 @@ def solve(world):
     x, tie_broken = _break_ties(cost, A_eq, b_eq, A_ub, b_ub, bounds, res)
 
     # ---- read the answer back out ------------------------------------
-    flows = []
-    for (eid, c, d), col in sorted(flow_cols.items()):
+    # QUANTITIES SUM OVER THE MONTHS; PRICES AND RENTS AVERAGE OVER THEM.
+    # That is the whole conversion rule between the period detail and the
+    # locked annual shapes, and it is not a convention: one more tonne of
+    # ANNUAL demand arrives as 1/T in each month, so what it costs is the
+    # mean of what a tonne costs in each month. Probed at M23 against
+    # perturb-and-resolve, agreeing to 4e-11.
+    period_flows = []
+    agg_flows = {}
+    for (eid, c, d, t), col in sorted(flow_cols.items()):
         v = float(x[col])
-        if v <= EPS:
+        e = edge_by_id[eid]
+        frm, to = (e.frm, e.to) if d == FORWARD else (e.to, e.frm)
+        # The reported cost is what the OBJECTIVE charged this flow —
+        # freight plus any war-risk premium — so diff.freight_delta stays
+        # the honest measure of a reroute under a contest scenario too.
+        unit = e.cost + war_extra.get((eid, c, t), 0.0)
+        rec = agg_flows.setdefault((eid, c, d), {"volume": 0.0, "cost": 0.0})
+        rec["volume"] += v
+        rec["cost"] += unit * v
+        if v > EPS:
+            period_flows.append({
+                "edge": eid, "commodity": c, "month": t + 1, "volume": v,
+                "from": frm, "to": to,
+                "direction": "forward" if d == FORWARD else "backward",
+                "chokepoints": list(e.chokepoints), "cost": unit * v,
+            })
+    flows = []
+    for (eid, c, d), rec in sorted(agg_flows.items()):
+        if rec["volume"] <= EPS:
             continue
         e = edge_by_id[eid]
         frm, to = (e.frm, e.to) if d == FORWARD else (e.to, e.frm)
-        # The reported cost is what the OBJECTIVE charged this flow — freight
-        # plus any war-risk premium — so diff.freight_delta stays the honest
-        # measure of a reroute under a contest scenario too. war_extra is
-        # empty unless something is contested, so the baseline is unchanged.
         flows.append({
-            "edge": eid, "commodity": c, "volume": v,
+            "edge": eid, "commodity": c, "volume": rec["volume"],
             "from": frm, "to": to,
             "direction": "forward" if d == FORWARD else "backward",
-            "chokepoints": list(e.chokepoints),
-            "cost": (e.cost + war_extra.get((eid, c), 0.0)) * v,
+            "chokepoints": list(e.chokepoints), "cost": rec["cost"],
         })
 
     # Aggregate shortages keep their locked M0 shape — the sum over
-    # tranches — so every existing consumer reads exactly what it always
-    # read. The composition lives in shortage_detail beside it.
-    shortages = [
-        {"node": nid, "commodity": c,
-         "volume": float(sum(x[col] for col in cols))}
-        for (nid, c), cols in sorted(short_cols.items())
-        if sum(x[col] for col in cols) > EPS
-    ]
+    # tranches, and since M23 over the months too — so every existing
+    # consumer reads exactly what it always read. The composition lives in
+    # shortage_detail beside it and the timing in period_shortages.
+    bound_marginals_all = np.asarray(res.upper.marginals, dtype=float)
+    period_shortages, annual_short, tranche_unmet, tranche_dual = [], {}, {}, {}
+    for (nid, c, t), cols in sorted(short_cols.items()):
+        node = node_by_id[nid]
+        month_total = 0.0
+        for k, col in enumerate(cols):
+            unmet = float(x[col])
+            month_total += unmet
+            tranche_unmet[(nid, c, k)] = tranche_unmet.get((nid, c, k),
+                                                           0.0) + unmet
+            tranche_dual[(nid, c, k)] = (tranche_dual.get((nid, c, k), 0.0)
+                                         + float(bound_marginals_all[col]) / T)
+        annual_short[(nid, c)] = annual_short.get((nid, c), 0.0) + month_total
+        if month_total > EPS:
+            period_shortages.append({"node": nid, "commodity": c,
+                                     "month": t + 1, "volume": month_total})
+    shortages = [{"node": nid, "commodity": c, "volume": v}
+                 for (nid, c), v in sorted(annual_short.items()) if v > EPS]
 
     # M17: the per-tranche story. Every EXPLICITLY tranched demand gets all
     # its tranche rows (served rows included — "the captive core was fed" is
     # half the story); untranched demand appears only where it actually goes
-    # short, mirroring the aggregate list's economy.
-    bound_marginals_all = np.asarray(res.upper.marginals, dtype=float)
+    # short, mirroring the aggregate list's economy. The bound dual is the
+    # MEAN over the months, which is what keeps the price identity below
+    # true term by term.
     shortage_detail = []
-    for (nid, c), cols in sorted(short_cols.items()):
-        node = node_by_id[nid]
-        ts = tranches_of(node, c)
-        explicit = bool(node.tranches.get(c)) if node.tranches else False
-        dem = node.consumption.get(c, 0.0)
-        for t, col in zip(ts, cols):
-            unmet = float(x[col])
-            if not explicit and unmet <= EPS:
+    for n in nodes:
+        for c in commodities:
+            ts = tranches_of(n, c)
+            explicit = bool(n.tranches.get(c)) if n.tranches else False
+            dem = sum(n.consumption_in(c, t) / T for t in range(T))
+            for k, tr in enumerate(ts):
+                unmet = tranche_unmet.get((n.id, c, k), 0.0)
+                if not explicit and unmet <= EPS:
+                    continue
+                bound = tr["share"] * dem
+                shortage_detail.append({
+                    "node": n.id, "commodity": c, "tranche": tr["label"],
+                    "share": tr["share"], "value": tr["value"],
+                    "demand": bound, "unmet": unmet,
+                    "served": max(0.0, bound - unmet),
+                    "bound_dual": tranche_dual.get((n.id, c, k), 0.0),
+                })
+
+    production_used, period_production = [], []
+    for n in nodes:
+        for c in commodities:
+            v = 0.0
+            for t in range(T):
+                vt = float(x[prod_cols[(n.id, c, t)]])
+                v += vt
+                if vt > EPS:
+                    period_production.append({
+                        "node": n.id, "commodity": c, "month": t + 1,
+                        "volume": vt,
+                        "capacity": n.production_in(c, t) / T})
+            if v <= EPS:
                 continue
-            bound = t["share"] * dem
-            shortage_detail.append({
-                "node": nid, "commodity": c, "tranche": t["label"],
-                "share": t["share"], "value": t["value"],
-                "demand": bound, "unmet": unmet,
-                "served": max(0.0, bound - unmet),
-                "bound_dual": float(bound_marginals_all[col]),
-            })
-    production_used = [
-        {"node": nid, "commodity": c, "volume": float(x[col]),
-         "capacity": node_by_id[nid].production.get(c, 0.0)}
-        for (nid, c), col in sorted(prod_cols.items())
-        if x[col] > EPS
-    ]
+            production_used.append({
+                "node": n.id, "commodity": c, "volume": v,
+                "capacity": sum(n.production_in(c, t) / T
+                                for t in range(T))})
+
+    # M23: what every tank did, month by month. `opening` is the level
+    # carried IN before boil-off; `loss` is what evaporated on the way;
+    # `draw` and `fill` are the two signs of what is left over once the
+    # month's level is set, so exactly one of them is ever positive.
+    stock_levels = []
+    for (nid, c, j, t), col in sorted(stock_cols.items()):
+        st = store_of[(nid, c, j)]
+        retain = st.retain_per_period(T)
+        opening = (st.initial if t == 0
+                   else float(x[stock_cols[(nid, c, j, t - 1)]]))
+        available = opening * retain
+        closing = float(x[col])
+        stock_levels.append({
+            "node": nid, "commodity": c, "store": st.label, "month": t + 1,
+            "opening": opening, "closing": closing,
+            "draw": max(0.0, available - closing),
+            "fill": max(0.0, closing - available),
+            "loss": opening - available,
+            "capacity": st.capacity, "floor": st.floor_in(t),
+        })
 
     # PRICES ARE DUALS — read straight off the balance constraints and
     # passed through unchanged. `duals` keeps the raw number so the price
@@ -616,58 +849,99 @@ def solve(world):
     #     d(cost)/d(demand) = (dual on the IN row)
     #                       + (dual on the shortage variable's upper bound)
     #
-    # The second term is zero unless the shortage is AT that bound — which
-    # means the node receives nothing at all. When it is, the two terms sum
-    # to exactly SHORTAGE_PENALTY, which is right: a region that is cut off
-    # pays the penalty for the next tonne, no more and no less.
-    #
-    # Measured on the real world with Hormuz shut, south_africa returned an
-    # IN-row dual of 1,003.50 and a bound dual of -3.50. M2 printed 1,003.50
-    # as the price; perturbing demand and re-solving says the true figure is
-    # 1,000.00. Both numbers are still the solver's own duals — this is not
-    # a separate invented calculation, it is the same calculation finished.
     # M17: demand's second appearance is now SEVERAL bounds — one per
     # tranche — and one more tonne of demand raises each by its share, so
     # the second term is the SHARE-WEIGHTED SUM of the tranche bound duals.
-    # With one implicit tranche (share 1.0) this is literally the M3.5
-    # number, so the record shape and its consumers are unchanged. Probed
-    # at M17 against perturb-and-resolve in every regime; the per-tranche
-    # duals are in shortage_detail so this sum can be taken apart.
+    #
+    # M23: BOTH TERMS ARE NOW MEANS OVER THE MONTHS, and nothing else
+    # changes. Per month the M17 identity holds exactly (probed in seven
+    # regimes, agreeing to 1.8e-10); the reported ANNUAL price is the mean
+    # of the monthly ones, because one more tonne of annual demand arrives
+    # pro-rata. Since a mean of sums is the sum of the means,
+    # `price == dual + shortage_bound_dual` survives verbatim and every
+    # M3.5 and M17 consumer is untouched. The monthly figures are in
+    # period_prices with their own duals attached.
+    #
+    # A node whose demand is ZERO in even one month has an indeterminate
+    # dual that month, and averaging it in would launder an arbitrary
+    # number into an annual price — so `determinate` asks about every
+    # month, not the annual total.
     marginals = np.asarray(res.eqlin.marginals, dtype=float)
-    duals, prices = [], []
-    for i, (nid, c) in enumerate(in_rows):
-        value = float(marginals[i])
-        node = node_by_id[nid]
-        bound = float(sum(
-            t["share"] * bound_marginals_all[col]
-            for t, col in zip(tranches_of(node, c), short_cols[(nid, c)])))
-        demand = node.consumption.get(c, 0.0)
-        short = float(sum(x[col] for col in short_cols[(nid, c)]))
-        duals.append({"node": nid, "commodity": c, "value": value,
-                      "shortage_bound": bound})
-        prices.append({"node": nid, "commodity": c, "price": value + bound,
-                       "dual": value, "shortage_bound_dual": bound,
-                       "demand": demand, "determinate": demand > EPS,
-                       "cut_off": demand > EPS and short >= demand - EPS})
+    duals, prices, period_prices = [], [], []
+    for n in nodes:
+        for c in commodities:
+            ts = tranches_of(n, c)
+            monthly = []
+            for t in range(T):
+                dual = float(marginals[in_of[(n.id, c, t)]])
+                bound = float(sum(
+                    tr["share"] * bound_marginals_all[col]
+                    for tr, col in zip(ts, short_cols[(n.id, c, t)])))
+                dem_t = n.consumption_in(c, t) / T
+                short_t = float(sum(x[col]
+                                    for col in short_cols[(n.id, c, t)]))
+                monthly.append((dual, bound, dem_t, short_t))
+                period_prices.append({
+                    "node": n.id, "commodity": c, "month": t + 1,
+                    "price": dual + bound, "dual": dual,
+                    "shortage_bound_dual": bound, "demand": dem_t,
+                    "determinate": dem_t > EPS,
+                    "cut_off": dem_t > EPS and short_t >= dem_t - EPS,
+                })
+            value = sum(m[0] for m in monthly) / T
+            bound = sum(m[1] for m in monthly) / T
+            demand = sum(m[2] for m in monthly)
+            short = sum(m[3] for m in monthly)
+            duals.append({"node": n.id, "commodity": c, "value": value,
+                          "shortage_bound": bound})
+            prices.append({
+                "node": n.id, "commodity": c, "price": value + bound,
+                "dual": value, "shortage_bound_dual": bound,
+                "demand": demand,
+                "determinate": all(m[2] > EPS for m in monthly),
+                "cut_off": demand > EPS and short >= demand - EPS})
 
     # Congestion rents. HiGHS reports bound marginals negative; the rent a
-    # chokepoint earns per tonne is the magnitude.
+    # chokepoint earns per tonne is the magnitude. M23: one rent per period,
+    # and the annual figure is their MEAN — an extra tonne of annual
+    # capacity is an extra 1/T of capacity in every month.
     rents = {}
     if ub_rows:
         ub_marg = np.asarray(res.ineqlin.marginals, dtype=float)
-        for i, (kind, ident) in enumerate(ub_rows):
-            rents[(kind, ident)] = abs(float(ub_marg[i]))
+        for i, key in enumerate(ub_rows):
+            rents[key] = abs(float(ub_marg[i]))
 
-    utilizations = []
+    used_by_period = {}
+    for f in period_flows:
+        for cpid in f["chokepoints"]:
+            key = (cpid, f["month"])
+            used_by_period[key] = used_by_period.get(key, 0.0) + f["volume"]
+
+    utilizations, period_utilizations = [], []
     for cp in sorted(world.chokepoints, key=lambda c: c.id):
-        used = sum(f["volume"] for f in flows if cp.id in f["chokepoints"])
+        annual_used = 0.0
+        annual_cap = 0.0
+        annual_rent = 0.0
+        for t in range(T):
+            used = used_by_period.get((cp.id, t + 1), 0.0)
+            cap = cp.capacity_in(t) / T
+            rent = rents.get(("chokepoint", cp.id, t), 0.0)
+            annual_used += used
+            annual_cap += cap
+            annual_rent += rent / T
+            period_utilizations.append({
+                "chokepoint": cp.id, "name": cp.name, "month": t + 1,
+                "used": used, "capacity": cap,
+                "utilization": used / cap if cap else 0.0,
+                "congestion_rent": rent,
+            })
         utilizations.append({
             "chokepoint": cp.id,
             "name": cp.name,
-            "used": used,
-            "capacity": cp.capacity,
-            "utilization": used / cp.capacity if cp.capacity else 0.0,
-            "congestion_rent": rents.get(("chokepoint", cp.id), 0.0),
+            "used": annual_used,
+            "capacity": annual_cap,
+            "utilization": annual_used / annual_cap if annual_cap else 0.0,
+            "congestion_rent": annual_rent,
         })
 
     return Solution(
@@ -679,6 +953,13 @@ def solve(world):
         utilizations=utilizations,
         production_used=production_used,
         shortage_detail=shortage_detail,
+        period_flows=period_flows,
+        period_prices=period_prices,
+        period_shortages=period_shortages,
+        period_utilizations=period_utilizations,
+        period_production=period_production,
+        stock_levels=stock_levels,
+        periods=T,
         status=str(res.message),
         tie_broken=tie_broken,
     )
@@ -691,8 +972,31 @@ def conservation_residuals(world, solution):
     Solution says are the same thing. A silent mismatch between them would
     make every downstream number a fiction.
 
-    residual = (production + inflow) - (consumption + outflow + shortage)
+    residual = (production + inflow + shortage + net draw)
+             - (consumption + outflow)
+
+    M23 EXTENDS IT TO THE TANKS, in both views. A store is the one thing
+    that can legitimately make a node's inflows and outflows disagree
+    within a period — cargo arrives in March and leaves in July — so
+    without the stock term this check would fire on every honest bridge.
+    The `net draw` term is (what survived the carry) minus (what is left at
+    the end of the month), summed over the node's stores: positive when the
+    tank is being emptied, negative when it is being filled. Boil-off is
+    NOT in the term, which is the point — evaporated stock is destroyed on
+    purpose, and it shows up as `loss` on the stock record rather than as a
+    conservation error.
+
+    The annual records keep their exact pre-M23 shape and are what
+    `test_flow_is_conserved_at_every_node` reads; per-month records are
+    added beside them when the world has more than one period, so a
+    horizon that balances on the year but not in March cannot hide.
     """
+    T = periods_of(world)
+
+    def net_draw(rows):
+        """(what came out of the tanks) - (what went into them)."""
+        return sum(s["draw"] - s["fill"] for s in rows)
+
     out = []
     for n in sorted(world.nodes, key=lambda n: n.id):
         for c in sorted(world.commodities):
@@ -703,8 +1007,32 @@ def conservation_residuals(world, solution):
             outflow = sum(f["volume"] for f in solution.flows
                           if f["from"] == n.id and f["commodity"] == c)
             short = solution.shortage_at(n.id, c)
-            consumed = n.consumption.get(c, 0.0)
-            residual = (produced + inflow + short) - (consumed + outflow)
-            out.append({"node": n.id, "commodity": c,
+            stock = [s for s in solution.stock_levels
+                     if s["node"] == n.id and s["commodity"] == c]
+            consumed = sum(n.consumption_in(c, t) / T for t in range(T))
+            residual = (produced + inflow + short + net_draw(stock)
+                        - (consumed + outflow))
+            out.append({"node": n.id, "commodity": c, "month": None,
                         "residual": float(residual)})
+            if T < 2:
+                continue
+            for t in range(T):
+                m = t + 1
+                produced_m = sum(p["volume"] for p in
+                                 solution.period_production
+                                 if p["month"] == m and p["node"] == n.id
+                                 and p["commodity"] == c)
+                inflow_m = sum(f["volume"] for f in solution.period_flows
+                               if f["month"] == m and f["to"] == n.id
+                               and f["commodity"] == c)
+                outflow_m = sum(f["volume"] for f in solution.period_flows
+                                if f["month"] == m and f["from"] == n.id
+                                and f["commodity"] == c)
+                short_m = solution.shortage_in(m, n.id, c)
+                stock_m = [s for s in stock if s["month"] == m]
+                residual_m = (produced_m + inflow_m + short_m
+                              + net_draw(stock_m)
+                              - (n.consumption_in(c, t) / T + outflow_m))
+                out.append({"node": n.id, "commodity": c, "month": m,
+                            "residual": float(residual_m)})
     return out
