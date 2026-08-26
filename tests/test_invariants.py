@@ -1236,6 +1236,179 @@ def test_the_2022_reserve_release_direction_holds():
         "supplier — a different answer means the routing economics moved.")
 
 
+def test_the_2026_timed_backtest_direction_holds():
+    """THE FOURTH BACKTEST (M26): the contested strait GIVEN ITS DURATION.
+    The frozen `hormuz_2026_contested.json` ops, values untouched, over the
+    sourced March-June window, plus the release the US announced on
+    2026-03-11. What a clock changes, and what it does not.
+
+    WHAT EMERGED, and is asserted here:
+
+      * STOCKS BRIDGE, and substantially — against the honest denominator
+        (the ZERO-STORAGE TWIN of the same timed scenario, not the baseline
+        and not the permanent shock's 273.3 Mt), storage erases about half
+        the gap and about three quarters of the CRUDE gap,
+      * through TWO channels that each erase exactly their own volume: the
+        SPR's headroom pre-building before the window, and the authorised
+        release inside it,
+      * NOTHING BRIDGES LNG — unmet LNG is identical to the tonne with no
+        tanks, with tanks, and with the release. That follows from the
+        dataset holding NO LNG STORE, which M24 recorded as the phase's
+        weakest link (the capacity hunt came back empty), so it is a
+        statement about an unretrieved number and NOT about physics,
+      * the Phase 4 overshoot is DATED, NOT CLOSED: LNG through Hormuz is
+        -100% inside the window against an observed -93.2%, and back at
+        baseline outside it,
+      * the CEILING pins the total through the strait and storage only
+        picks the MIX — M14's finding about the war-risk premium, restated
+        with a new instrument, and
+      * the reserve DRAWS IN EVERY SHOCKED MONTH and in no other, which is
+        M25's timing residual retried on a shock that creates real scarcity
+        and passing.
+
+    WHAT THIS TEST DELIBERATELY DOES NOT ASSERT. The exact tonnages (bands
+    are loose on purpose — a data edit that moves the erased share from 55%
+    to 60% is a diff to read, not a failure). And it does not assert the
+    LNG overshoot away: if fix #6 ever lands and LNG stops being rationed
+    out of the strait entirely, the `<= -0.99` below is what must be
+    revisited, deliberately and with a write-up, rather than loosened.
+
+    THE LIKE-WITH-LIKE RULE is itself pinned here, because it is the
+    easiest thing in this milestone to get catastrophically wrong: the
+    contested-months figure is what a 2Q26 observation may be compared
+    with, and the blended-year figure is a much shallower number that
+    answers a different question. The test asserts they really are far
+    apart, so nobody quietly starts quoting the annual one.
+    See DATA_NOTES.md M26 and snapshots/hormuz_2026_scorecard.json."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    scn_path = ROOT / "scenarios" / "hormuz_2026_timed.json"
+    if not scn_path.exists():
+        pytest.skip("scenarios/hormuz_2026_timed.json arrives at M26 — this "
+                    "invariant arms itself when it does")
+    if world.periods < 2:
+        pytest.skip("this world has no clock yet (periods < 2)")
+    h26 = _module_or_skip("tools.hormuz_2026", "M26")
+
+    scn = json.loads(scn_path.read_text(encoding="utf-8"))
+    lo, hi = h26._window(scn)
+    noauth_scn = h26._without_authorisation(scn)
+
+    twin = solver.solve(shock.apply(h26.zero_storage(world), noauth_scn))
+    noauth = solver.solve(shock.apply(world, noauth_scn))
+    auth = solver.solve(shock.apply(world, scn))
+
+    unmet = lambda s, c=None: sum(x["volume"] for x in s.shortages
+                                  if c is None or x["commodity"] == c)
+
+    # --- the twin must actually be a world without storage ----------------
+    assert not twin.stock_levels, (
+        "the zero-storage twin still has stores — it is not the denominator "
+        "it claims to be")
+    assert unmet(twin) > 1.0, (
+        f"the zero-storage twin goes only {unmet(twin):,.2f} Mt short, so "
+        "there is no gap for storage to bridge and this backtest is not "
+        "testing anything. Did the throttle stop binding?")
+
+    # --- (i) bridging -----------------------------------------------------
+    erased = unmet(twin) - unmet(auth)
+    share = erased / unmet(twin)
+    assert 0.35 <= share <= 0.75, (
+        f"storage erases {share:.1%} of the zero-storage twin's gap; M26 "
+        "measured 55.0%. Far outside that band and either the stores or "
+        "the window have moved materially — a diff to read.")
+    crude_share = ((unmet(twin, "crude_oil") - unmet(auth, "crude_oil"))
+                   / unmet(twin, "crude_oil"))
+    assert crude_share > 0.5, (
+        f"stocks erase only {crude_share:.1%} of the CRUDE gap; the claim "
+        "of Phase 5 is that crude stocks bridge a strait closure, and M26 "
+        "measured 72.9%.")
+
+    # Each channel erases exactly its own volume: with the strait binding,
+    # a tonne of stock made available inside the window is a tonne served.
+    authorised = sum(m["volume"] for m in scn["modifications"]
+                     if m["op"] == "authorize_drawdown")
+    assert (unmet(noauth) - unmet(auth)) == pytest.approx(authorised,
+                                                          abs=1e-3), (
+        "the authorised release did not erase exactly its own volume of "
+        "unmet demand — the one-for-one identity M26 measured has broken.")
+
+    # --- (ii) the LNG asymmetry ------------------------------------------
+    assert unmet(twin, "lng") > 1.0, "no LNG gap to be asymmetric about"
+    assert unmet(auth, "lng") == pytest.approx(unmet(twin, "lng"),
+                                               abs=1e-6), (
+        f"LNG unmet moved from {unmet(twin, 'lng'):,.4f} to "
+        f"{unmet(auth, 'lng'):,.4f} between a world with no tanks and one "
+        "with tanks and a release. The dataset holds NO LNG STORE, so "
+        "nothing should bridge LNG at all — if this fires, either an LNG "
+        "store appeared (see test_the_dataset_holds_no_lng_and_says_why) "
+        "or crude has started freeing strait capacity for it, which is a "
+        "finding to write up, not a pass.")
+
+    # --- like with like, and the trap it guards --------------------------
+    shocked_world = shock.apply(world, scn)
+    base = solver.solve(world)
+    ids = {e.id for e in shocked_world.edges_through("hormuz")}
+
+    def through(sol, commodity, months=None):
+        if months is None:
+            return sum(f["volume"] for f in sol.flows
+                       if f["edge"] in ids and f["commodity"] == commodity)
+        return sum(f["volume"] for f in sol.period_flows
+                   if f["edge"] in ids and f["commodity"] == commodity
+                   and months[0] <= f["month"] <= months[1])
+
+    for commodity, ceiling in (("lng", -0.99), ("crude_oil", -0.60)):
+        b = through(base, commodity, (lo, hi))
+        a = through(auth, commodity, (lo, hi))
+        in_window = (a - b) / b
+        assert in_window <= ceiling, (
+            f"{commodity} through Hormuz falls {in_window:.1%} inside the "
+            f"contested months, where M26 measured at or below {ceiling:.0%}. "
+            "The mechanism the whole backtest turns on has weakened.")
+        blended = ((through(auth, commodity) - through(base, commodity))
+                   / through(base, commodity))
+        assert blended > in_window + 0.25, (
+            f"the blended-year fall for {commodity} ({blended:.1%}) is no "
+            f"longer much shallower than the in-window fall ({in_window:.1%}). "
+            "Those two numbers being far apart is exactly why M26 forbids "
+            "scoring a blended year against a quarterly observation — if "
+            "they have converged, the window has stopped being a window.")
+
+    # --- the ceiling pins the total; storage picks the mix ---------------
+    totals = []
+    for sol, w in ((twin, shock.apply(h26.zero_storage(world), noauth_scn)),
+                   (noauth, shock.apply(world, noauth_scn)),
+                   (auth, shocked_world)):
+        wid = {e.id for e in w.edges_through("hormuz")}
+        totals.append(sum(f["volume"] for f in sol.period_flows
+                          if f["edge"] in wid and lo <= f["month"] <= hi))
+    assert max(totals) - min(totals) < 1e-3, (
+        f"total tonnage through the contested strait moved by "
+        f"{max(totals) - min(totals):.3e} Mt across three different amounts "
+        "of storage. Under a binding ceiling the total is the ceiling's to "
+        "set and storage may only change the MIX — this is M14's finding "
+        "about the premium, and it must hold for storage too.")
+
+    # --- (iv) the drawdown shape: M25's retrial --------------------------
+    draw = {}
+    for r in auth.stock_levels:
+        draw[r["month"]] = draw.get(r["month"], 0.0) + r["draw"]
+    for m in range(lo, hi + 1):
+        assert draw.get(m, 0.0) > TOL, (
+            f"nothing was drawn in month {m}, inside the shocked window. "
+            "M25's timing residual was accepted on the express grounds "
+            "that a shock creating real scarcity would draw across the "
+            "whole window — this is that retrial, and it must not "
+            "silently regress to M25's two-month dump.")
+    outside = sum(v for m, v in draw.items() if m < lo or m > hi)
+    assert outside < TOL, (
+        f"{outside:,.3f} Mt was drawn OUTSIDE the shocked window, which no "
+        "authorisation covers before month "
+        f"{lo} and nothing motivates after month {hi}.")
+
+
 def test_every_tranche_value_clears_the_baseline_price():
     """THE REVEALED-PREFERENCE FLOOR (armed at M18). The demand figures are
     observed consumption — those buyers pay today's delivered price — so a

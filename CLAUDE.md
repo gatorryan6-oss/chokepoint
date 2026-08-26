@@ -663,6 +663,81 @@ agrees **by construction**. (2) The +20% authorisation sensitivity happens
 to bracket 2022's fuller programmed total (216 vs the real 219.8 Mbbl once
 mandated sales are added) — a coincidence worth noting, not a validation.
 
+## What M26 added (the strait given its duration, and one finding nobody predicted)
+
+**THE CEILING PINS THE TOTAL; STORAGE ONLY PICKS THE MIX.** Across four
+different amounts of storage the total through the contested strait is
+**81.327 Mt every time — spread 1.42e-14 Mt — at utilisation 1.0000**.
+Only the composition moves: under an IEA-wide release, crude 71.94 → 59.48
+buys LNG 0.00 → 12.47, an exact swap. **This is M14's finding restated with
+a new instrument** — the war-risk premium does not change how much crosses,
+it changes which cargo crosses, and neither does storage. The consequence
+matters when reading any future result: **LNG "recovering" under a bigger
+crude release is crude vacating the strait, not LNG winning anything.** The
+Phase 4 overshoot is untouched as a mechanism.
+
+**AND ONLY STOCK HELD BEHIND THE CONSTRAINT FREES CAPACITY INSIDE IT.** The
+US SPR draws the identical 50.15 Mt whether or not Asia is also releasing,
+and moves the strait mix NOT AT ALL; what moves it is japan (15.70 Mt) and
+south_korea (4.72) drawing their own strategic stocks, because those tonnes
+substitute for cargo that was transiting Hormuz. Atlantic-basin stock helps
+its own region and cannot buy a berth through the strait.
+
+**THE LIKE-WITH-LIKE RULE, and it is the easiest arithmetic error in the
+project.** A timed shock must be scored over its CONTESTED MONTHS, never
+blended across the year. Measured: crude through Hormuz is **−74.3% in the
+window** (observed −77.3%) and **−23.3% blended**, because the clear months
+dilute it and months 1–2 run ABOVE baseline while the world fills tanks.
+The blended number is not a worse estimate of the same thing; it answers a
+different question. For the same reason nothing is scored against the
+permanent shock's 273.3 Mt, a twelve-month figure for a twelve-month shock.
+`test_the_2026_timed_backtest_direction_holds` asserts the two figures stay
+far apart so the trap cannot quietly reopen.
+
+**THE ZERO-STORAGE TWIN REMOVES THE STORE — it does not zero its
+capacity.** The reason is arithmetic: a store's opening level is a floor in
+every period, so capacity 0 with a positive opening level puts the lower
+bound above the upper bound and the LP is infeasible. M23 had already
+established the other half (emptying a store does not remove storage — an
+empty tank with capacity intact fills beforehand and bridges anyway). The
+twin also has to DROP the authorisation, since a world with no tanks has
+nothing to authorise. It lives in `tools/hormuz_2026.py` and is
+**instrumentation, never scenario vocabulary**: there is deliberately no
+`remove_storage` op, and `VALID_OPS` stays at 8.
+
+**THREE STORAGE WORLDS, NOT TWO — and the middle one carries over half the
+bridging.** Twin (no tanks) / tanks with no authorisation / tanks plus the
+release. The middle world isolates SPARE TANK CAPACITY from AN AUTHORISED
+RELEASE, and the SPR's headroom pre-builds **26.68 of the 50.15 Mt bridged
+with no policy decision involved at all**. Both channels erase **exactly
+their own volume** (identities to ~1e-14): with the strait at its ceiling,
+a tonne of stock made available inside the window is a tonne of demand
+served, so storage is 100% efficient at converting stock into supply.
+
+**M25's TIMING RESIDUAL IS RETRIED AND CLEARED.** The reserve drew in
+**every one of the four shocked months and none outside** (17.04 / 12.59 /
+11.40 / 9.11), against M25's two-month dump. That confirms M25's diagnosis
+rather than merely passing: waiting pays only when the month-on-month price
+rise covers the carry, and here the event supplies a gradient of 751 against
+4.63 where the embargo supplied 0.99 against a 1.83 carry. **Carry ±20%
+flips nothing in M26** — the contrast with M25, where carry decided
+everything, is the point.
+
+**PERFECT FORESIGHT PRICES THE ANTICIPATION, not only the event.** The
+pre-window months are nearly as dear as the shock itself (US crude 745.77
+pre, 751.26 in-window, 4.63 reopened) because the whole world is bidding for
+tonnes to store. Report PRE, IN and POST separately — one "out of window"
+average mixes two opposite things into a meaningless number. The carry
+identity holds to **1.80e-14** in every month the store sits strictly
+interior, and correctly stops applying at month 6 when it reaches its
+authorised floor.
+
+**The window LENGTH is what a bridging claim is most sensitive to** —
+halve it and stocks cover the whole event (100%), extend it two months and
+they cover a third (36.7%). That is the honest shape of the claim: a
+reserve is a fixed quantity against a shock whose duration nobody knows in
+advance, which is exactly what this model's perfect foresight assumes away.
+
 ## How to run
 
 - `run.bat` — one double-click: the map on port **5087** (or `python app.py`).

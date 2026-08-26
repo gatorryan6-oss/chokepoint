@@ -3628,3 +3628,252 @@ settles:
 
 Nothing here was tuned toward any of the three, and no scenario was
 escalated until the shape improved. The measured residual is the deliverable.
+
+## M26 — the 2026 backtest, given its duration (2026-08-26)
+
+`scenarios/hormuz_2026_timed.json` takes the frozen contested backtest's
+ops — **values untouched**, only months added — and gives them the sourced
+March–June 2026 window, plus the release the US announced on 2026-03-11.
+Four things scored: bridging, the LNG asymmetry, the forward curve, and
+(inherited from M25's stop) the drawdown SHAPE. **All four came back, and
+M25's one failure did not repeat.**
+
+### What the scenario is
+
+| | |
+|---|---|
+| ops | `hormuz_2026_contested.json`'s two, verbatim — the M10 throttle (0.1578 = 244.0 / 1546.1) and the M12 severity-1.0 contest |
+| window | months **3–6** (March–June 2026), clear after — escalation marker end-Feb, 2Q26 the scored quarter, MOU signed 2026-06-17 (`eia_steo_chokepoints`, `eia_tie_67865`) |
+| authorisation | **172 Mbbl** (`doe_spr_2026`, 2026-03-11) ÷ 7.33 bbl/t = **23.4652 Mt**, US `spr`, from month 3 |
+| frozen file | `hormuz_2026_contested.json` is **untouched**, and remains the permanent-shock instrument |
+
+The same document sources an IEA-coordinated **400 Mbbl across 32 members**,
+but **no source gives its country split**, so only the US figure enters the
+scenario. An IEA-wide pro-rata variant is carried in the sensitivity records
+as an explicitly DERIVED allocation — and it turned out to be the most
+informative case in the whole milestone (below).
+
+### THE LIKE-WITH-LIKE RULE, measured rather than asserted
+
+The spec's sharpest warning, and it earns its place:
+
+| through Hormuz | in the contested months | blended across the year | observed 2Q26 |
+|---|---|---|---|
+| crude | **−74.3%** | −23.3% | **−77.3%** |
+| LNG | **−100.0%** | −33.3% | **−93.2%** |
+| grain | 0.0% | 0.0% | — |
+
+**The blended-year number is not a worse estimate of the same thing; it is
+an answer to a different question.** Months 7–12 run clear, and months 1–2
+run *above* baseline while the world fills its tanks, so the annual figure
+dilutes a four-month event across twelve. Scoring −23.3% against a
+quarterly observation of −77.3% would have read as a catastrophic model
+failure, and would have been an arithmetic error. For the same reason
+nothing here is scored against the permanent shock's 273.3 Mt of unmet
+demand — a twelve-month figure for a twelve-month shock. The in-window
+crude figure reproduces the static contested backtest's −74.3% exactly,
+which is the consistency check that the clock changed nothing it should
+not have.
+
+`test_the_2026_timed_backtest_direction_holds` asserts the two figures
+stay far apart, so the trap cannot quietly reopen.
+
+### (i) Bridging — against the ZERO-STORAGE TWIN, and in two channels
+
+The honest denominator is the identical timed scenario in a world with **no
+tanks at all**. Not the baseline (which blends disruption with bridging),
+and not the permanent shock. The twin is instrumentation, deliberately NOT
+a scenario op — a diagnostic counterfactual is something a tool does to a
+world, not something a scenario says about one.
+
+| world | unmet, Mt | |
+|---|---|---|
+| no tanks at all | **91.1137** | the gap to be bridged |
+| tanks, no authorisation | 64.4313 | **erased by headroom: 26.6825** |
+| tanks + the sourced release | **40.9661** | **erased by release: 23.4652** |
+| | | **total erased 50.1477 = 55.04%** |
+
+**Both channels erase exactly their own volume**, to 3.2e-14 and 4.3e-14 Mt:
+
+- the **headroom channel** needs no authorisation at all. The SPR is the
+  only store M24 gave room to grow (97.4 Mt capacity against a 56.4 opening
+  — every other store's capacity equals its opening level because no tank
+  size was published), and with perfect foresight it fills that room in
+  months 1–2 and spends it in months 3–6. 26.68 Mt built, 26.68 Mt of
+  shortage erased.
+- the **release channel** is the sourced 23.4652 Mt, and it erases 23.4652
+  Mt.
+
+The identity is not a coincidence: with the strait pinned at its ceiling, a
+tonne of stock made available inside the window is a tonne of demand
+served. Storage here is **100% efficient at converting stock into supply**,
+because the binding constraint is transit and the stock sits outside it.
+
+**Crude specifically: 68.78 → 18.64 Mt, a 72.9% reduction.** All four
+window months still go short; nothing is fully rescued.
+
+**Does the sourced 2026 record corroborate the direction?** Model draws
+33.1 Mt across months 4–6 = **2.67 M b/d**, against observed global draws
+of **4.2 M b/d** in 2Q26 (`eia_steo_global_oil`). Same order, 64% of it —
+and the model's is one country's reserve where the observation is every
+inventory on earth, commercial included, so understating is the expected
+direction. The phase's founding bet was M22(f)'s note that 2Q26 pulled
+~52 Mt from storage, "exactly the scale the model's new stores now carry".
+It does.
+
+### (ii) The LNG asymmetry — DATED, NOT CLOSED, exactly as expected
+
+| | twin | tanks, no release | tanks + release |
+|---|---|---|---|
+| unmet LNG, Mt | 22.3296 | 22.3296 | 22.3296 |
+
+**Identical to the tonne across all three worlds — 0.00% erased.** Nothing
+bridges LNG here, and LNG through the strait is −100.0% in every contested
+month against an observed −93.2%: the Phase 4 overshoot **survives the
+clock and is merely given dates**, which is precisely the honest
+expectation the spec set.
+
+**THE CAVEAT THIS FINDING MUST ALWAYS CARRY, from M24:** the dataset holds
+**no LNG store**, because the capacity hunt came back empty. So "nothing
+bridges an LNG shock" follows from an **unretrieved number, not from
+sourced physics**. `test_the_dataset_holds_no_lng_and_says_why` fires if an
+LNG store ever appears without this being revisited.
+
+### The finding nobody predicted: THE CEILING PINS THE TOTAL, STORAGE PICKS THE MIX
+
+The spec said that if the overshoot heals in some month, that is "a finding
+to diagnose, not a victory to bank". It heals in two sensitivity cases, and
+the diagnosis is clean.
+
+| case | crude | grain | LNG | **total** | utilisation |
+|---|---|---|---|---|---|
+| twin (no tanks) | 71.94 | 9.38 | 0.00 | **81.327** | 1.0000 |
+| tanks, no release | 71.94 | 9.38 | 0.00 | **81.327** | 1.0000 |
+| US 172 Mbbl | 71.94 | 9.38 | 0.00 | **81.327** | 1.0000 |
+| IEA-wide (DERIVED) | 59.48 | 9.38 | **12.47** | **81.327** | 1.0000 |
+
+*(Mt across the four contested months.)* **Total spread across all four:
+1.42e-14 Mt.** The strait is at its ceiling in every case; storage cannot
+change how much crosses, only *what* crosses. Crude 71.94 → 59.48 buys LNG
+0.00 → 12.47 — an exact swap.
+
+**This is M14's finding restated with a new instrument.** M14: under a
+binding throttle the war-risk premium does not change how much crosses, it
+changes which cargo crosses. M26: neither does storage. So the LNG
+"healing" in the IEA-wide case is **not the model learning to keep LNG
+sailing** — it is crude vacating the strait. The Phase 4 overshoot is
+untouched as a mechanism; LNG still loses every contest for transit at the
+reference release size, and only gains space when crude stops wanting it.
+
+**And the geography is sharp.** The US SPR draws the identical 50.15 Mt in
+both the reference and IEA-wide cases and moves the mix **not at all**;
+what moves it is Japan (15.70 Mt) and South Korea (4.72) drawing their own
+strategic stocks. **Only stock held BEHIND the constraint frees capacity
+inside it.** Atlantic-basin stock serves its own region — useful, but it
+cannot buy a berth through Hormuz. That is a policy-shaped conclusion the
+static model could not have produced, and it is stored in
+`snapshots/hormuz_2026_scorecard.json` under `strait_mix`.
+
+### (iii) The forward curve — read off the duals
+
+Mean crude price per tonne, by phase of the year:
+
+| node | pre-window (1–2) | in window (3–6) | reopened (7–12) | in / reopened |
+|---|---|---|---|---|
+| united_states | 745.77 | 751.26 | 4.63 | **162x** |
+| japan | 744.78 | 759.08 | 9.27 | 82x |
+| china | 746.14 | 761.94 | 11.17 | 68x |
+| europe_nw | 745.54 | 757.57 | 8.89 | 85x |
+| india | 737.45 | 753.39 | 2.48 | 304x |
+
+Contested months dear, reopened months cheap — and **the pre-window months
+are dear too, nearly as dear as the shock itself.** With perfect foresight
+the model prices the *anticipation*, not only the event: months 1–2 are
+expensive because the whole world is bidding for tonnes to put in tanks.
+Reporting a single "out of window" average would have averaged those two
+opposite things into a meaningless 190; the tool keeps pre, in and post
+apart for that reason.
+
+**The carry identity holds exactly.** In all five months where the SPR sits
+strictly inside its bounds, `price(t+1) − price(t) = carry/12` to a worst
+gap of **1.80e-14**. At month 6 the store reaches its authorised floor and
+the identity correctly stops applying — a bound, not an interior. The US
+path 748.52 → 750.35 → 752.18 → 754.01 steps by exactly 1.8325 each month,
+which is the sourced $21.99/t-year over twelve. Calendar-spread
+no-arbitrage, emerging from the LP rather than asserted.
+
+### (iv) The drawdown shape — M25's retrial, and it passes
+
+M25 accepted a timing residual on the express grounds that this scenario is
+the retrial: an embargo reroutes and creates no scarcity, a throttled
+strait destroys capacity and does.
+
+| | M25 (embargo) | M26 (strait) |
+|---|---|---|
+| draw per month | 0,0,**16.01,8.54**,0,0,0,0,0,0,0,0 | 0,0,**17.04,12.59,11.40,9.11**,0,0,0,0,0,0 |
+| months drawn | 2, of a 10-month window | **4, of a 4-month window** |
+| drew in every shocked month | no | **yes** |
+| centre of mass | 3.35 | 4.25 |
+| draw outside the window | 0 | **0.00e+00** |
+
+**The reserve now draws in every shocked month and in no other.** M25's
+diagnosis said the timing mechanism was alive and merely swamped — that
+waiting pays only when the month-on-month price rise covers the carry
+(1.8325/t-month), and the embargo's largest step was 0.9941. Here the price
+path steps by exactly the carry while the store is interior, which is the
+signature of a store that is *choosing* its schedule rather than dumping.
+**The retrial confirms M25's diagnosis rather than merely passing.**
+
+The draw still declines across the window (17.0 → 9.1) while shortage
+*rises* (5.7 → 13.7), because the reserve exhausts itself against its
+authorised floor by month 6. And it stops dead at month 7 where reality was
+still drawing at 3.8 M b/d in 3Q26 — the perfect-foresight edge, since the
+model knows in month 1 exactly when the strait reopens.
+
+### Sensitivity — window ±2 months, carry ±20%, plus the IEA variant
+
+| case | erased share | what flipped |
+|---|---|---|
+| reference (window 3–6, US 172 Mbbl) | 55.0% | — |
+| window 3–4 (length −2) | **100.0%** | everything: no shortage at all, and LNG regains the strait |
+| window 3–8 (length +2) | 36.7% | erased share, months drawn |
+| carry cost ×0.8 | 55.0% | **nothing** |
+| carry cost ×1.2 | 55.0% | **nothing** |
+| IEA-wide authorisation (DERIVED) | 89.2% | erased share, and the LNG asymmetry |
+
+**Carry is irrelevant here, and that is itself the M25 contrast.** In M25
+the carry decided everything about timing because the event supplied no
+price gradient; here the event supplies an enormous one (751 against 4.63),
+so ±20% on the carry changes not one conclusion.
+
+**The window length is what the answer is most sensitive to** — halve it
+and stocks cover the whole event; extend it by two months and they cover
+barely a third. That is the honest shape of a stock-bridging claim: a
+reserve is a fixed quantity against a shock of a duration nobody knows in
+advance, which is exactly the uncertainty this model's perfect foresight
+assumes away.
+
+### What is encoded, and what is not
+
+`test_the_2026_timed_backtest_direction_holds` guards: the twin really has
+no storage and really goes short; bridging is 35–75% of the twin's gap and
+>50% of the crude gap; the release erases exactly its own volume; LNG is
+untouched to 1e-6 across all three worlds; LNG in-window ≤ −99% and crude
+≤ −60%; the blended and in-window figures stay far apart; the ceiling
+identity holds to 1e-3 across three storage levels; and the reserve draws
+in every shocked month and none outside.
+
+It does **not** assert the exact tonnages (bands are loose on purpose), and
+it does **not** assert the LNG overshoot away — if fix #6 ever lands, the
+`≤ −0.99` is to be revisited deliberately and with a write-up, never
+loosened.
+
+### What this milestone deliberately did not do
+
+The IEA-wide allocation stays a sensitivity case and never enters the
+scenario, because no source gives the split. No value from the frozen
+contested backtest was retuned. Europe still holds only its strategic layer
+(the M24 gap), so European cover remains understated, and the IEA-wide
+case's European draws inherit that. And nothing was done about the
+perfect-foresight edge at month 7, which is a formulation property, not a
+data one.

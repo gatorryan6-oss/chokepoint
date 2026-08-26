@@ -28,8 +28,52 @@ Entry format:
 - **PHASE 5 IS UNDERWAY (2026-08-25, confirmed by the human): dynamics
   over time — the world gets a clock. M22 (sourcing pass 5), M23 (the
   mechanism in the engine), M24 (the data — tanks, silos and twelve
-  months) and M25 (the 2022 backtest) are committed; next is M26, the 2026
-  backtest. M25 stopped for discussion and THE HUMAN ANSWERED IT on
+  months), M25 (the 2022 backtest) and M26 (the 2026 backtest, given its
+  duration) are committed; **next is M27, the console — the clock on
+  screen, and the last milestone of the phase.**
+- **THE M26 RESULT, in one paragraph: stocks bridge, and M25's one
+  failure did not repeat.** Against the zero-storage twin of the same
+  timed scenario, storage erases **50.15 of 91.11 Mt of unmet demand
+  (55.0%), and 72.9% of the CRUDE gap**, through two channels that each
+  erase EXACTLY their own volume (to ~1e-14): the SPR's headroom
+  pre-building 26.68 Mt in months 1–2 with **no authorisation needed at
+  all**, and the sourced 23.4652 Mt release. **LNG is untouched — 22.3296
+  Mt short in all three worlds, identical to the tonne** — so the Phase 4
+  overshoot (−100.0% in-window against an observed −93.2%) **survives the
+  clock and is merely dated**, carrying M24's caveat that this follows
+  from there being NO LNG STORE, an unretrieved number rather than
+  sourced physics. The forward curve reads off the duals (crude 751/t in
+  the window against 4.63 after — 162x at the US) and **the carry
+  identity holds to 1.80e-14** in all five months the SPR sits strictly
+  interior. **The reserve drew in every one of the four shocked months
+  and none other** — M25's retrial, passed, confirming its diagnosis
+  rather than merely clearing it.
+- **M26'S UNPREDICTED FINDING: the ceiling pins the total, storage picks
+  the mix.** Across four amounts of storage the total through the
+  contested strait is **81.327 Mt every time — spread 1.42e-14 — at
+  utilisation 1.0000**; only the composition moves (under an IEA-wide
+  release crude 71.94 → 59.48 buys LNG 0.00 → 12.47, an exact swap).
+  **This is M14's finding restated with a new instrument**, and it means
+  the LNG "healing" in two sensitivity cases is crude vacating the strait,
+  NOT the model learning to keep LNG sailing. **The geography is sharp:
+  only stock held BEHIND the constraint frees capacity inside it** — the
+  US SPR draws the identical 50.15 Mt either way and moves the mix not at
+  all; japan (15.70) and south_korea (4.72) are what move it.
+- **THE LIKE-WITH-LIKE TRAP, measured so it cannot reopen:** crude
+  through Hormuz is **−74.3% in the contested months** (observed −77.3%)
+  but only **−23.3% blended across the year**, because months 7–12 run
+  clear and months 1–2 run ABOVE baseline while the world fills its
+  tanks. Never score a blended year against a quarterly observation; the
+  direction test asserts the two stay far apart.
+- **OPEN BUG carried out of M26 (pre-existing, not introduced there):
+  `test_real_world_solves_fast_enough_to_explore` is INTERMITTENT** — one
+  full-suite failure at 1.226 s against its 1.0 s bar, then 5/5 passes in
+  isolation. The T=12 baseline solve measures **818–1121 ms, median 940**
+  on this machine. The test still carries M2's 1.0 s bar, written when a
+  solve was 14–38 ms, for a world M23 made twelve times wider, while
+  `CLAUDE.md` records the human-approved bar for the timed world as
+  **~3 s**. Two bars for one solve. **Left for the human to decide**
+  rather than retuned. M25 stopped for discussion and THE HUMAN ANSWERED IT on
   2026-08-26: accept the timing residual as a documented structural
   finding (the M14 precedent) and proceed to M26, over three alternatives
   — an M25.5 that removes barrels instead of rerouting them, a probe of
@@ -426,6 +470,138 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-26 — M26: The 2026 backtest, given its duration
+
+- Shipped: `scenarios/hormuz_2026_timed.json` (the frozen contested ops,
+  values untouched, over the sourced March–June window, plus the US
+  172 Mbbl release), `tools/hormuz_2026.py` (the scorer, carrying the
+  ZERO-STORAGE TWIN instrument, the ceiling identity, the forward curve
+  and the drawdown shape), `snapshots/hormuz_2026_scorecard.json`, the
+  M26 section of `DATA_NOTES.md`, and two tests:
+  `test_the_2026_timed_backtest_direction_holds` (invariants) and
+  `test_the_2026_timed_scorecard_exists_and_replays_live` (snapshot).
+  **Checkpoint met:** the like-with-like scorecard is in `DATA_NOTES.md`;
+  bridging, asymmetry and forward curve are written up with their
+  sensitivity; the direction test guards what emerged. `verify.py
+  --restart` PASS; full suite **262 passed, 5 skipped** (267 collected),
+  exit 0; `tools/snapshot.py diff` reports **ZERO differences** — M26
+  moved no data and no engine behaviour. The frozen
+  `hormuz_2026_contested.json` was not touched.
+
+- **THE RESULT, in one paragraph. Stocks bridge, and M25's one failure
+  did not repeat.** Against the honest denominator — the zero-storage
+  twin of the same timed scenario — storage erases **50.15 of 91.11 Mt
+  of unmet demand (55.0%), and 72.9% of the CRUDE gap**, through two
+  channels that each erase **exactly their own volume** (identities to
+  3.2e-14 and 4.3e-14): the SPR's headroom pre-building 26.68 Mt in
+  months 1–2 with no authorisation needed at all, and the sourced
+  23.4652 Mt release. **LNG is untouched — 22.3296 Mt short in all three
+  worlds, identical to the tonne** — and LNG through the strait is
+  −100.0% in the contested months against an observed −93.2%, so the
+  Phase 4 overshoot **survives the clock and is merely dated**, exactly
+  the honest expectation. The forward curve prices the event from the
+  duals (crude 751/t in the window against 4.63 after, 162x at the US)
+  and the **carry identity holds to 1.80e-14** in all five months the
+  SPR sits strictly interior. And **the reserve drew in every one of the
+  four shocked months and in none other** — M25's retrial, passed.
+
+- **THE FINDING NOBODY PREDICTED: the ceiling pins the total, storage
+  picks the mix.** Across four different amounts of storage the total
+  through the contested strait is **81.327 Mt every time — spread
+  1.42e-14 Mt — at utilisation 1.0000**. Only the composition moves:
+  under an IEA-wide release, crude 71.94 → 59.48 buys LNG 0.00 → 12.47,
+  an exact swap. **This is M14's finding restated with a new
+  instrument** (the premium does not change how much crosses, it changes
+  which cargo crosses — and neither does storage), and it means the LNG
+  "healing" in two sensitivity cases is **crude vacating the strait, not
+  the model learning to keep LNG sailing**. The spec called this
+  outcome in advance: a finding to diagnose, not a victory to bank.
+  **The geography is sharp**: the US SPR draws the identical 50.15 Mt in
+  both cases and moves the mix NOT AT ALL; what moves it is japan
+  (15.70 Mt) and south_korea (4.72) drawing their own stocks. **Only
+  stock held BEHIND the constraint frees capacity inside it.**
+
+- **THE LIKE-WITH-LIKE TRAP, measured so it cannot reopen.** Crude
+  through Hormuz falls **74.3% in the contested months** (observed 77.3%)
+  but only **23.3% blended across the year**, because months 7–12 run
+  clear and months 1–2 run ABOVE baseline while the world fills its
+  tanks. Scoring the blended figure against a quarterly observation
+  would have read as catastrophic model failure and been an arithmetic
+  error. The in-window figure reproduces the static contested backtest's
+  −74.3% exactly — the clock changed nothing it should not have. The
+  direction test asserts the two stay far apart.
+
+- Deferred: nothing new.
+
+- **OPEN BUG (pre-existing, NOT introduced here):
+  `test_real_world_solves_fast_enough_to_explore` is INTERMITTENT.** It
+  failed once during a full-suite run at **1.226 s** against its 1.0 s
+  bar, then passed 5/5 in isolation and on the next full run. Measured
+  directly: the T=12 baseline solve is **818–1121 ms, median 940 ms** on
+  this machine — straddling the threshold. The cause is that the test
+  still carries M2's 1.0 s bar, written when a solve was 14–38 ms, for a
+  world M23 made TWELVE TIMES WIDER; meanwhile `CLAUDE.md` records the
+  bar the human approved for the timed world as **~3 s** (M23 measured
+  the canonical pair at 998 ms against it). So the repo currently holds
+  two different bars for the same solve. **Left for the human**, because
+  "if a test blocks something, the test is right until the human says
+  otherwise" and retuning a threshold to make a red test quiet is
+  exactly what this project forbids. Recommendation: align the test with
+  the ~3 s bar already agreed at M23, as a deliberate decision with its
+  reasoning recorded — not as a silent tune.
+
+- Decisions:
+  * **Probed before designed, for the fourth phase running.** Before any
+    file was written, the timed shock was run in three storage worlds to
+    see whether it creates a gap at all (M25's embargo did not). It does:
+    91.11 Mt in the twin, and 22.78 Mt/month — which is exactly the
+    permanent shock's per-month rate, confirming the clock reproduces
+    the static answer inside the window before anything else is read.
+  * **The zero-storage twin REMOVES the store rather than zeroing its
+    capacity**, and the reason is arithmetic, not preference: a store's
+    opening level is a floor in every period, so capacity 0 with a
+    positive opening level puts the lower bound above the upper bound.
+    "No storage" means the store is not there. The M23 probe already
+    established the other half — emptying a store does not remove
+    storage, since an empty tank with capacity intact simply fills
+    beforehand and bridges anyway.
+  * **The twin also drops the authorisation**, because a world with no
+    tanks has nothing to authorise the release of — `apply()` rightly
+    refuses it.
+  * **The twin is instrumentation, NOT scenario vocabulary.** It lives in
+    `tools/hormuz_2026.py` and there is deliberately no `remove_storage`
+    op: a diagnostic counterfactual is a thing a tool does to a world,
+    not a thing a scenario says about one. `VALID_OPS` stays at 8.
+  * **Three storage worlds, not two.** The spec asked for the twin; the
+    middle world (tanks, no authorisation) was added because it separates
+    SPARE TANK CAPACITY from AN AUTHORISED RELEASE — and it turned out to
+    carry 26.68 of the 50.15 Mt bridged, over half of it, with no policy
+    decision involved at all.
+  * **The IEA's 400 Mbbl is sourced but its country split is NOT**, so
+    only the US 172 Mbbl enters the scenario. The IEA-wide pro-rata is a
+    clearly-labelled DERIVED sensitivity case — and it became the most
+    informative case in the milestone, because it is what revealed the
+    ceiling identity and the behind-the-constraint geography.
+  * **PRE, IN and POST window prices are reported separately**, after the
+    first cut averaged months 1–2 (dear, the world stockpiling) with
+    months 7–12 (cheap, reopened) into a meaningless 190. Keeping them
+    apart is what surfaced the finding that **perfect foresight prices
+    the ANTICIPATION, not only the event** — the pre-window months are
+    nearly as dear as the shock itself.
+  * **Carry ±20% flips nothing here, and that is the M25 contrast worth
+    keeping.** In M25 the carry decided the entire timing because the
+    embargo supplied no price gradient; here the event supplies 751
+    against 4.63, so the carry is irrelevant. The window LENGTH is what
+    the answer is sensitive to: halve it and stocks cover everything,
+    extend it two months and they cover a third.
+  * **A minor wart, logged not fixed:** `FORESIGHT_EXPLAINER` in
+    `engine/solve.py` illustrates perfect foresight with "nobody knew in
+    March 2022 how long the war would run", which now prints under a 2026
+    scenario. It reads as an example rather than a claim about the
+    scenario, and it is M23's shipped text, so it was left alone rather
+    than quietly rewritten. Worth a look at M27 when the console shows
+    the clock.
 
 ## 2026-08-26 — M25: The 2022 backtest — the reserve answers the spike
 

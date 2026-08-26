@@ -517,3 +517,61 @@ def test_the_2022_reserve_scorecard_exists_and_replays_live():
     assert data["carry_bisection"]["bracketed"], (
         "the carry bisection no longer brackets the flip — M25's "
         "diagnosis rests on it")
+
+
+def test_the_2026_timed_scorecard_exists_and_replays_live():
+    """M26's backtest is a stored data product, and a stored product that
+    has drifted from the engine reads as measurement while actually being
+    memory. This replays the three headlines — the bridged share, the LNG
+    asymmetry, and the ceiling identity — against a live solve.
+
+    It also pins the WINDOW/BLENDED gap, because that is the number M26
+    exists to keep people from misquoting."""
+    path = ROOT / "snapshots" / "hormuz_2026_scorecard.json"
+    if not path.exists():
+        pytest.skip("snapshots/hormuz_2026_scorecard.json doesn't exist yet "
+                    "(arrives at M26)")
+    from engine import shock, solver
+    from tools import hormuz_2026 as h26
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    world = snapshot.load(str(WORLD_FILE))
+    if world.periods < 2:
+        pytest.skip("this world has no clock yet (periods < 2)")
+
+    scn = h26._scenario_dict()
+    live = h26.bridging(world, scn)
+    stored = data["bridging"]
+    for key in ("unmet_twin_mt", "unmet_no_authorisation_mt",
+                "unmet_authorised_mt", "erased_by_headroom_mt",
+                "erased_by_release_mt"):
+        assert abs(live[key] - stored[key]) < 1e-4, (
+            f"stored M26 {key} is {stored[key]:.4f}, a live solve gives "
+            f"{live[key]:.4f} — the scorecard is stale; re-run "
+            "`python tools/hormuz_2026.py`.")
+
+    assert abs(stored["release_identity_residual_mt"]) < 1e-6
+    assert abs(stored["prebuild_identity_residual_mt"]) < 1e-6
+    assert stored["unmet_lng"]["erased_share"] == 0.0, (
+        "the stored scorecard says storage erased some LNG shortage, and "
+        "the dataset holds no LNG store — one of the two is wrong")
+
+    mix = data["strait_mix"]
+    assert mix["total_spread_mt"] < 1e-3, (
+        "the stored ceiling identity no longer holds: the total through "
+        "the strait moved with the amount of storage")
+    for row in mix["rows"]:
+        assert row["max_utilization"] > 0.99, (
+            f"the strait is only {row['max_utilization']:.1%} used in case "
+            f"{row['case']!r}, so the ceiling identity is vacuous there")
+
+    crude = data["through_the_strait"]["commodities"]["crude_oil"]
+    assert crude["blended_year_pct"] > crude["in_window_pct"] + 0.25, (
+        "the stored in-window and blended-year figures have converged — "
+        "the like-with-like warning M26 is built around has lost its point")
+
+    fc = data["forward_curve"]
+    assert fc["worst_spread_gap"] < 1e-6, (
+        "the stored carry identity no longer holds where the store sits "
+        "strictly inside its bounds")
+    assert data["sensitivity"], "no sensitivity records"
