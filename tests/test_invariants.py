@@ -1164,6 +1164,15 @@ def test_every_tranche_value_clears_the_baseline_price():
 #  (s) M23 — the clock: the world carries time, as ONE programme
 # --------------------------------------------------------------------- #
 
+def _twelve(world):
+    """The same world with a twelve-month clock, for the case where the
+    dataset itself has not got one yet."""
+    import copy
+    w = copy.copy(world)
+    w.periods = 12
+    return w
+
+
 def _clock_toy(periods=3, initial=30.0, capacity=30.0, carry=6.0, loss=0.0,
                store=True, tranched=False):
     """A hand-built world with a tank: A produces, C consumes, one lane."""
@@ -1234,15 +1243,15 @@ def test_the_clock_preserves_the_annual_answer():
     — a ceiling divided but a demand not, or the other way round."""
     world = _world_or_skip()
     solver = _module_or_skip("engine.solver", "M2")
-    if any(n.stores_of(c) for n in world.nodes for c in world.commodities):
-        pytest.skip("the dataset now holds stores; M24 owns the stationary "
-                    "baseline invariant, which checks more than this")
-    static = solver.solve(world)
+    static = solver.solve(world.collapsed())
+    timed = solver.solve(world if solver.periods_of(world) >= 2
+                         else _twelve(world))
 
-    world.periods = 12
-    timed = solver.solve(world)
-
-    assert timed.total_cost == pytest.approx(static.total_cost, rel=1e-9)
+    # M24: with tanks in the dataset the two bills differ by the rent on
+    # them, which is a constant. Compare the FREIGHT half — the part the
+    # clock was never supposed to touch.
+    assert timed.total_cost - timed.carrying_charge == pytest.approx(
+        static.total_cost, rel=1e-9)
     fs = {(f["edge"], f["commodity"], f["direction"]): f["volume"]
           for f in static.flows}
     ft = {(f["edge"], f["commodity"], f["direction"]): f["volume"]
@@ -1634,3 +1643,221 @@ def test_stacking_a_scenario_onto_a_timed_one_keeps_its_months():
     assert not bad, (
         "measured prices disagree with the duals on a timed world: "
         f"{bad[:3]}")
+
+
+# --------------------------------------------------------------------- #
+#  (t) M24 — the dataset gets tanks and twelve months
+# --------------------------------------------------------------------- #
+
+def _carrying_charge(world):
+    """What the world pays a year to hold everything it holds. Computed
+    from the dataset rather than from a solve, so a test that compares the
+    two is comparing two different things."""
+    return sum(st.initial * st.carry_cost
+               for n in world.nodes for c in world.commodities
+               for st in n.stores_of(c))
+
+
+def test_the_stationary_baseline_is_twelve_flat_months():
+    """THE NEW 'BASELINE FEEDS ITSELF' (M24), and it is five claims at
+    once. The undisturbed twelve-month world must be twelve copies of the
+    static one: every month moving the same tonnage, storage FLAT at its
+    opening level, no month short, nothing saturating in any month, and a
+    bill that is the static bill plus exactly the carrying charge on stocks
+    nobody is authorised to touch.
+
+    That last clause is the M23 correction to the Phase 5 spec, which
+    predicted the two bills would be EQUAL. They cannot be: the boundary
+    rule freezes every tank at its opening level, and holding a tonne
+    costs money, so the twelve-month world pays a year's rent the static
+    world never saw. The rent is a constant and it is computable from the
+    dataset alone, which is what makes this an exact test rather than a
+    band.
+
+    If this fires, the dataset or the boundary rule is wrong — reconcile,
+    never tune (the M9.5 rule, now with a time axis)."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    if solver.periods_of(world) < 2:
+        pytest.skip("the dataset has no clock yet (it arrives at M24)")
+
+    timed = solver.solve(world)
+    static = solver.solve(world.collapsed())
+
+    # 1. the bill: static + the year's rent, exactly
+    rent = _carrying_charge(world)
+    assert timed.carrying_charge == pytest.approx(rent, abs=1e-6), (
+        f"the solve says the world pays {timed.carrying_charge:,.4f} to "
+        f"hold its stocks; the dataset says {rent:,.4f}")
+    assert timed.total_cost == pytest.approx(static.total_cost + rent,
+                                             abs=1e-6), (
+        f"the twelve-month bill is {timed.total_cost:,.6f}; the static "
+        f"bill plus the carrying charge is {static.total_cost + rent:,.6f}. "
+        "With every tank frozen at its opening level those two are the "
+        "same number.")
+
+    # 2. storage FLAT — every month closes where it opened
+    assert timed.stock_levels, "the dataset has stores but the solve has none"
+    worst = max(abs(r["closing"] - r["opening"]) for r in timed.stock_levels)
+    assert worst < TOL, (
+        f"storage moved in the undisturbed baseline (worst |closing - "
+        f"opening| = {worst:g} Mt). Nothing may draw on a tank without an "
+        "authorisation, and nothing here has one.")
+
+    # 3. no month goes short
+    assert not timed.period_shortages, (
+        "the undisturbed twelve-month world goes short in "
+        f"{sorted({s['month'] for s in timed.period_shortages})}")
+
+    # 4. nothing saturates in ANY month
+    hot = [u for u in timed.period_utilizations if u["utilization"] > 0.999]
+    assert not hot, (
+        f"a chokepoint saturates in the undisturbed baseline: "
+        f"{[(u['chokepoint'], u['month'], round(u['utilization'], 4)) for u in hot[:3]]}")
+
+    # 5. the twelve months are copies of each other
+    moved = {}
+    for f in timed.period_flows:
+        moved[f["month"]] = moved.get(f["month"], 0.0) + f["volume"]
+    assert len(moved) == solver.periods_of(world)
+    spread = max(moved.values()) - min(moved.values())
+    assert spread < TOL, (
+        f"the months are not identical (spread {spread:g} Mt). Seasonality "
+        "is deliberately flat this phase, so an undisturbed year has no "
+        "reason to prefer one month to another.")
+
+
+def test_the_collapsed_world_is_the_static_world():
+    """COLLAPSE-TO-STATIC (M24). `World.collapsed()` must reproduce the
+    pre-clock engine — same lanes, same volumes, same prices, and a bill
+    with no rent in it, because at one period a store emits no column at
+    all. This is what lets the severity sweeps and the sensitivity records
+    keep measuring the thing they were built to measure after the dataset
+    grew a clock."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    static = solver.solve(world.collapsed())
+
+    assert static.periods == 1
+    assert static.stock_levels == [], (
+        "a store emitted rows on the collapsed world; with one period "
+        "there is no second month to carry a tonne into, so it cannot "
+        "change the answer and must not change the LP")
+    assert static.carrying_charge == 0.0, (
+        "the collapsed world paid rent on tanks that are not in its LP")
+
+    # and the annual figures agree with the twelve-month world's
+    timed = solver.solve(world)
+    fs = {(f["edge"], f["commodity"], f["direction"]): f["volume"]
+          for f in static.flows}
+    ft = {(f["edge"], f["commodity"], f["direction"]): f["volume"]
+          for f in timed.flows}
+    worst = max(abs(ft.get(k, 0.0) - v) for k, v in fs.items())
+    assert worst < TOL, f"annual lane volumes differ by {worst:g} Mt"
+    ps = {(p["node"], p["commodity"]): p["price"]
+          for p in static.prices if p["determinate"]}
+    pt = {(p["node"], p["commodity"]): p["price"]
+          for p in timed.prices if p["determinate"]}
+    worst = max(abs(pt[k] - v) for k, v in ps.items())
+    assert worst < TOL, f"annual prices differ by {worst:g}"
+
+
+def test_a_whole_horizon_shock_reproduces_its_static_answer():
+    """THE NEUTRALITY SPOT-CHECK (M24), armed as a standing test on one
+    scenario. Every shipped scenario is a WHOLE-HORIZON shock — none names
+    a month — and none authorises a drawdown, so no tank may move and the
+    clock cannot change the answer. The bill differs by the carrying
+    charge, which is the same constant on both sides and therefore cancels
+    out of every delta the report prints.
+
+    Measured across all eleven shipped scenarios at M24: worst freight-bill
+    gap 1.4e-09, worst price gap 1.1e-13, worst unmet-demand gap 2.3e-13.
+    Any REAL deviation here is a bug in the clock, not a finding."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("the dataset has no clock yet (it arrives at M24)")
+    path = ROOT / "scenarios" / "suez_closed.json"
+    if not path.exists():
+        pytest.skip("scenarios/suez_closed.json is missing")
+
+    scn = shock.load_scenario(path)
+    timed = solver.solve(shock.apply(world, scn))
+    static = solver.solve(shock.apply(world.collapsed(), scn))
+
+    freight = timed.total_cost - timed.carrying_charge
+    assert freight == pytest.approx(static.total_cost, abs=1e-4), (
+        f"the freight half of {path.name}'s bill moved when the clock "
+        f"arrived: {freight:,.6f} vs {static.total_cost:,.6f}")
+    assert timed.carrying_charge == pytest.approx(
+        _carrying_charge(world), abs=1e-6), (
+        "a whole-horizon shock moved a tank. Without an authorisation "
+        "nothing may draw on one, so the rent is a constant.")
+    ps = {(p["node"], p["commodity"]): p["price"]
+          for p in static.prices if p["determinate"]}
+    pt = {(p["node"], p["commodity"]): p["price"]
+          for p in timed.prices if p["determinate"]}
+    worst = max(abs(pt[k] - v) for k, v in ps.items())
+    assert worst < TOL, f"prices moved by {worst:g} under the clock"
+
+
+def test_every_store_in_the_dataset_says_where_it_came_from():
+    """A tank is a quantity like any other: it carries provenance, a
+    strictly positive carrying cost (a free store is free time travel),
+    a loss rate the physics can justify, and a capacity it cannot open
+    fuller than. The loader enforces the shape; this checks the DATASET
+    actually shipped with it rather than merely being able to."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    stores = [(n.id, c, st) for n in world.nodes for c in world.commodities
+              for st in n.stores_of(c)]
+    if not stores:
+        pytest.skip("no stores in the dataset yet (they arrive at M24)")
+
+    for nid, c, st in stores:
+        where = f"{nid}/{c}/{st.label}"
+        assert st.src, f"{where} has no provenance"
+        assert st.carry_cost > 0.0, f"{where} has a free carrying cost"
+        assert 0.0 <= st.loss_rate < 1.0, f"{where} loss_rate {st.loss_rate}"
+        assert 0.0 <= st.initial <= st.capacity + 1e-9, (
+            f"{where} opens at {st.initial} against capacity {st.capacity}")
+        # The trap the Phase 5 spec named before it could bite: a lossy
+        # store holding stock bleeds every month, and the floor then forces
+        # make-up cargo to be bought in the UNDISTURBED baseline.
+        assert not (st.initial > 0.0 and st.loss_rate > 0.0), (
+            f"{where} opens with stock AND loses some every month. Lossy "
+            "stores model spare capacity and must open EMPTY, or the "
+            "stationary baseline stops being stationary.")
+
+    # A store on a commodity the node does not trade at all would be a tank
+    # with nothing to put in it.
+    for nid, c, st in stores:
+        node = world.node(nid)
+        assert (node.consumption.get(c, 0.0) > 0.0
+                or node.production.get(c, 0.0) > 0.0), (
+            f"{nid} holds {c} in {st.label!r} but neither produces nor "
+            "consumes any")
+
+
+def test_the_dataset_holds_no_lng_and_says_why():
+    """The phase's locked decision was that LNG storage is near-nil. M22
+    hunted global terminal tank capacity and did NOT retrieve it, so the
+    dataset writes no LNG store at all — and the honest consequence, which
+    this test exists to keep visible, is that 'nothing bridges an LNG
+    shock' is a consequence of an unretrieved capacity rather than of
+    sourced physics. If an LNG store ever appears, that caveat has to be
+    revisited rather than silently inherited."""
+    world = _world_or_skip()
+    lng_stores = [(n.id, st.label) for n in world.nodes
+                  for st in n.stores_of("lng")]
+    note = world.raw.get("lng_storage")
+    if lng_stores:
+        pytest.fail(
+            f"the dataset now carries LNG stores {lng_stores}. That is a "
+            "real change to the phase's headline asymmetry — update "
+            "DATA_NOTES.md M24 and this test deliberately.")
+    assert note and note.get("note"), (
+        "the dataset holds no LNG store and does not say why. An absent "
+        "store that nobody explained reads as a modelling decision when "
+        "it is actually an unretrieved number.")

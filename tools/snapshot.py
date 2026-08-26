@@ -141,6 +141,24 @@ def take(world_path=DEFAULT_WORLD, label=""):
                                            "capacity": u["capacity"],
                                            "utilization": u["utilization"]}
                          for u in sol.utilizations},
+        # M24: the period detail, ADDED beside the annual figures above,
+        # which keep every meaning they had. Everything above is a YEAR;
+        # everything here is a MONTH, and the two views must never be read
+        # as the same number. A one-period world writes these anyway, and
+        # they are simply the annual figures again — which is what made
+        # M23's zero-diff proof work on a tool that had never heard of a
+        # clock.
+        "periods": getattr(sol, "periods", 1),
+        "carrying_charge": getattr(sol, "carrying_charge", 0.0),
+        "period_flows": {"%s|%s|%d" % (f["edge"], f["commodity"], f["month"]):
+                         f["volume"] for f in getattr(sol, "period_flows", [])},
+        "period_shortages": {"%s|%s|%d" % (s["node"], s["commodity"],
+                                           s["month"]): s["volume"]
+                             for s in getattr(sol, "period_shortages", [])},
+        "stock_levels": {"%s|%s|%s|%d" % (r["node"], r["commodity"],
+                                          r["store"], r["month"]):
+                         r["closing"]
+                         for r in getattr(sol, "stock_levels", [])},
         "census": _provenance_census(world.raw),
     }
 
@@ -222,6 +240,20 @@ def compare(before, after, tol=TOL):
                                      after["production_used"], tol),
         "capacities": _diff_map(cap_before, cap_after, tol),
         "utilizations": _diff_map(util_before, util_after, tol),
+        # M24: a horizon that balances on the YEAR can still have moved
+        # inside it — a tank drawn in March and refilled in July leaves
+        # every annual figure above untouched. These are what catch that.
+        "carrying_charge": {
+            "from": before.get("carrying_charge", 0.0),
+            "to": after.get("carrying_charge", 0.0),
+            "delta": (after.get("carrying_charge", 0.0)
+                      - before.get("carrying_charge", 0.0))},
+        "period_flows": _diff_map(before.get("period_flows", {}),
+                                  after.get("period_flows", {}), tol),
+        "period_shortages": _diff_map(before.get("period_shortages", {}),
+                                      after.get("period_shortages", {}), tol),
+        "stock_levels": _diff_map(before.get("stock_levels", {}),
+                                  after.get("stock_levels", {}), tol),
         # Census counts are integers; half a unit is the only sane tolerance.
         "census": _diff_map({k: float(v) for k, v in before["census"].items()},
                             {k: float(v) for k, v in after["census"].items()},
@@ -235,7 +267,8 @@ def total_changes(d):
     change in the answer."""
     return sum(_count(d[k]) for k in ("flows", "prices", "shortages",
                                       "production_used", "capacities",
-                                      "utilizations"))
+                                      "utilizations", "period_flows",
+                                      "period_shortages", "stock_levels"))
 
 
 # ---------------------------------------------------------------- reporting
@@ -282,6 +315,14 @@ def report(before, after, d):
         c["from"], c["to"], c["delta"], c["pct"]))
     L.append("")
     _section(L, "flows          ", d["flows"], " Mt")
+    if d.get("period_flows") is not None:
+        _section(L, "flows by month ", d["period_flows"], " Mt")
+        _section(L, "unmet by month ", d["period_shortages"], " Mt")
+        _section(L, "stock by month ", d["stock_levels"], " Mt")
+        cc = d.get("carrying_charge") or {}
+        if abs(cc.get("delta", 0.0)) > TOL:
+            L.append("  carrying charge: {:,.4f} -> {:,.4f} ({:+,.4f})"
+                     .format(cc["from"], cc["to"], cc["delta"]))
     _section(L, "prices (det.)  ", d["prices"], "/t")
     _section(L, "shortages      ", d["shortages"], " Mt")
     _section(L, "production used", d["production_used"], " Mt")

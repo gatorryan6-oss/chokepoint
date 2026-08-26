@@ -549,6 +549,41 @@ def _shock_2022(client):
     return r.get_json()["vm"]
 
 
+def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
+    """M24: most of the bill is now RENT on stock nobody is authorised to
+    touch — 57% of the baseline — and it is a CONSTANT, so it dilutes every
+    percentage the console prints without ever being what a shock moved.
+    The view model therefore carries the decomposition, and this reads it
+    (the M4 rule: every on-screen number starts life in mapview.py).
+
+    The freight halves are the pre-clock answers exactly: 13,008.5 for the
+    baseline and 13,502.4 for suez_closed, which is what the M24 neutrality
+    table measured to 1e-09. The console does not display these yet —
+    putting the clock on screen is M27 — but they exist rather than the
+    screen quietly halving every percentage."""
+    r = client.post("/api/shock", json=SUEZ)
+    assert r.status_code == 200
+    vm = r.get_json()["vm"]
+    bill = vm["report"]["bill"]
+    rent = bill["carrying_charge"]
+    assert rent > 0, "the dataset holds tanks but the bill shows no rent"
+    # 0.15 rather than 0.05: the view model rounds each figure to a tenth,
+    # so a difference of two rounded numbers can sit a tenth off a rounded
+    # difference. The exact pins below are what actually hold this down.
+    assert bill["freight_before"] == pytest.approx(bill["before"] - rent,
+                                                   abs=0.15)
+    assert bill["freight_after"] == pytest.approx(bill["after"] - rent,
+                                                  abs=0.15)
+    assert bill["freight_before"] == pytest.approx(13008.5, abs=0.1)
+    assert bill["freight_after"] == pytest.approx(13502.4, abs=0.1)
+    # the delta is the same either way — the rent cancels — but the
+    # PERCENTAGE is not, and the freight one is the honest number
+    assert bill["freight_pct"] > bill["pct"], (
+        "the freight percentage must be larger than the rent-diluted one; "
+        "if they are equal the decomposition is not being applied")
+    assert bill["freight_pct"] == pytest.approx(3.8, abs=0.05)
+
+
 def test_the_2022_backtest_loads_from_the_picker(client):
     """The M21 checkpoint's picker half: loading europe_2022_gas.json from
     the console must reproduce M20's numbers to the digit."""
@@ -558,7 +593,20 @@ def test_the_2022_backtest_loads_from_the_picker(client):
                        else listed)}
     assert "europe_2022_gas" in stems
     vm = _shock_2022(client)
-    assert vm["report"]["bill"]["after"] == pytest.approx(21849.3, abs=0.1)
+    # AMENDED AT M24, and the amendment is the whole of the arithmetic.
+    # M20/M21 pinned this bill at 21,849.3 on a world with no tanks in it.
+    # The dataset now carries the world's crude and grain stocks, and the
+    # bill therefore includes the rent on them: 17,440.45 a year, a
+    # CONSTANT that no scenario without an `authorize_drawdown` can move.
+    # 21,849.3 + 17,440.45 = 39,289.8, and the freight half of the bill is
+    # unchanged to 4e-12 — which is the clock's neutrality prediction
+    # holding at the console rather than only in the engine.
+    assert vm["report"]["bill"]["after"] == pytest.approx(39289.8, abs=0.1)
+    assert vm["report"]["bill"]["after"] - 17440.45 == pytest.approx(
+        21849.3, abs=0.1), (
+        "the freight half of the 2022 bill moved. The tanks were supposed "
+        "to add a constant and nothing else — a real change here is a bug "
+        "in the clock, not a finding.")
     assert vm["report"]["shortage"]["after"] == pytest.approx(28.9, abs=0.1)
 
 

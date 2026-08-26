@@ -255,6 +255,31 @@ class World:
     # that forbids one survives verbatim.
     periods: int = 1
 
+    def collapsed(self):
+        """This same world with its clock removed — ONE period, which IS
+        the year (M24).
+
+        Not an approximation and not a conversion: the dataset is annual
+        whatever `periods` says, and at T=1 a store emits no column at all
+        (there is no second period to carry a tonne into), so this returns
+        the pre-clock static world bit for bit. Solving it gives the
+        answers this project produced from M2 to M22.
+
+        It exists because some instruments are measurements OF the static
+        engine — the severity sweeps and the tranche-sensitivity records —
+        and their live-agreement tests must keep asking the question they
+        were built to ask, rather than quietly becoming measurements of
+        whatever the dynamic world does next.
+
+        Everything is shared by reference except the period count: nodes,
+        edges and chokepoints are read-only to the solver, and copying 31
+        provenance-tagged nodes per call would be waste.
+        """
+        return World(commodities=self.commodities, nodes=self.nodes,
+                     edges=self.edges, chokepoints=self.chokepoints,
+                     raw=self.raw, warnings=self.warnings,
+                     war_risk_premium=self.war_risk_premium, periods=1)
+
     # -- lookups, so nothing downstream rebuilds these by hand ----------
     def node(self, node_id):
         for n in self.nodes:

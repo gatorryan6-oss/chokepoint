@@ -170,7 +170,14 @@ def main(argv=None):
             "the phase's before/after. Write to the default "
             f"({OUT_FILE.name}) or another path.")
 
-    world = load(args.world)
+    # M24: the sweep is a measurement OF THE STATIC ENGINE — both stored
+    # records were made on it, and their live-agreement tests replay them.
+    # Collapsing the clock keeps this instrument asking the question it was
+    # built to ask instead of quietly becoming a measurement of whatever
+    # the twelve-month world does next. The dataset is annual either way,
+    # and at one period a store emits no column, so this IS the pre-clock
+    # world rather than a conversion of it.
+    world = load(args.world).collapsed()
     if not world.war_risk_premium:
         raise SystemExit(
             "this world carries no war-risk premium schedule, so every "

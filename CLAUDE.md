@@ -74,6 +74,17 @@ something you're trying to do, the test is right until the human says otherwise.
   is worth serving is what became a priced question. Absent tranches ≡ one
   tranche at the penalty, BIT-EXACT (test-pinned), which is how M17 landed
   with zero data change.
+- **The BASELINE is STATIONARY as well as fed (M24).** The undisturbed
+  twelve-month world must be twelve copies of the static one: storage FLAT
+  at its opening level (measured: worst drift 0.00e+00 over 252 rows), no
+  month short, nothing saturating in any month, prices unchanged to
+  1.8e-15 — and a bill that is the static bill PLUS exactly the carrying
+  charge on frozen stock. The Phase 5 spec predicted the two bills would be
+  EQUAL; they cannot be, because the boundary rule freezes every tank and
+  holding a tonne costs money. The charge is 17,440.45 a year — **57% of
+  the bill** — is computable from the dataset alone, and is CONSTANT unless
+  a scenario authorises a release, so it cancels out of every delta.
+  `Solution.carrying_charge` carries it so the total can be taken apart.
 - **But the BASELINE must feed itself** (M9.5, enforced by
   `test_no_shortage_in_the_baseline`). Shortage belongs to shocked worlds;
   unmet demand with no shock applied means the curated supply and demand
@@ -549,6 +560,47 @@ the working agreement applies with full force: a `source:` label may name
 only what was actually consulted. Figures recalled from training are marked
 as recollection and flagged for checking. Stylized and simplified is fine
 and expected; **stylized-but-presented-as-sourced is not**.
+
+## What M24 added (the tanks, and what they cost)
+
+**Twenty-one stores across fifteen nodes, `periods` 12, and not one flow
+figure touched.** 397.6 Mt of crude and 460.3 Mt of grain, every figure
+from the M22 pass. Months of cover land where reality's do without anyone
+fitting them: US crude 1.7 months, Japan 3.7, China grain 7.6.
+
+- **Capacity equals the opening level wherever no tank size was
+  published** — only the SPR has a sourced capacity (714 Mbbl), so only the
+  SPR can build stock ahead. Conservative on purpose: the phase claims
+  stocks bridge, and inventing tank sizes would put a thumb on that scale.
+- **Carrying costs take the NORMAL-TIMES end of each sourced band**: crude
+  $21.99/t-year (25c/bbl-month, the pre-squeeze reading of
+  `okenergy_cushing`), grain $18.90/t-year (`farmdoc_2024`). Loss rates are
+  all ZERO and that is stated, not measured — grain shrink is real,
+  unsourced and unmodelled.
+- **NO LNG STORE IS WRITTEN, and it is the phase's weakest link.** The
+  capacity hunt came back empty, so "nothing bridges an LNG shock" in this
+  model follows from an unretrieved number rather than sourced physics.
+  M26's asymmetry finding must carry that caveat;
+  `test_the_dataset_holds_no_lng_and_says_why` fires if a store appears
+  without it being revisited.
+- **Europe holds only its STRATEGIC layer** — EIA published both layers for
+  the US and China and only one for everyone else — so europe_nw shows 0.5
+  months of cover where the real EU holds far more. A gap in the sources,
+  not a finding, and M26's European result inherits it.
+- **The clock is NEUTRAL on every shipped scenario**, measured: worst
+  freight-bill gap 1.4e-09, prices 1.1e-13, unmet demand 2.3e-13, carrying
+  charge drift 0.00e+00. The only lane-list differences are one lane
+  carrying 1.05e-06 Mt — one tonne a year, straddling the EPS threshold —
+  which is the M18 layout-shift warning arriving exactly as predicted.
+- **`World.collapsed()` is the static world**, and the severity sweeps and
+  sensitivity records now replay against it. They are measurements OF the
+  static engine; without collapsing they would quietly become measurements
+  of whatever the dynamic world does next.
+- **M3.5's dual split is non-unique PER MONTH.** Under a closure eleven
+  months report a south_africa dual of 1000.6784 and one reports 1000.0004,
+  each month's bound dual moving the opposite way so every month's PRICE is
+  identical. The tie-break canonicalises the primal, not the dual. Pin the
+  price; document the decomposition.
 
 ## How to run
 

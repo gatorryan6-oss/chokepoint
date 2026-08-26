@@ -596,12 +596,21 @@ def test_the_real_world_case_the_m3_5_price_fix_was_built_for():
     assert rec["dual"] + rec["shortage_bound_dual"] == pytest.approx(
         expected, abs=1e-6)
     assert rec["price"] == pytest.approx(expected, abs=1e-6)
-    # The split between them is data-dependent (freight and the tranche
-    # bound duals), so it moves when distances or values do: 1003.50/-3.50
-    # on M1's estimates, 1001.3055/-1.3055 after M7, and these after the
-    # M19.5 crude tranches.
-    assert rec["dual"] == pytest.approx(1000.6784, abs=1e-4)
-    assert rec["shortage_bound_dual"] == pytest.approx(-17.4651, abs=1e-4)
+    # THE SPLIT IS NOT AN INVARIANT, and M24 showed exactly how far that
+    # goes. It is data-dependent — 1003.50/-3.50 on M1's estimates,
+    # 1001.3055/-1.3055 after M7, 1000.6784 after the M19.5 crude tranches
+    # — and with a clock it is also PER MONTH and not always unique: under
+    # this shock eleven months report a dual of 1000.6784 and one reports
+    # 1000.0004, with each month's bound dual moving the opposite way so
+    # that every month's PRICE is the same 983.2133. The annual figure is
+    # the mean of the twelve, which is why it landed 0.0565 below the M19.5
+    # pin when the tanks arrived. What must never move is asserted above:
+    # the sum, and the price it makes.
+    assert rec["dual"] == pytest.approx(1000.6219, abs=1e-4)
+    assert rec["shortage_bound_dual"] == pytest.approx(-17.4086, abs=1e-4)
+    # and the two still make the price, which is the whole point:
+    assert rec["dual"] + rec["shortage_bound_dual"] == pytest.approx(
+        983.2133, abs=1e-4)
 
 
 # ==================================== the scenarios that ship with the repo

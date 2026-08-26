@@ -272,6 +272,16 @@ def test_exit_code_flags_a_difference(tmp_path):
 #  M14 — the severity sweep, the phase's second data product
 # ===================================================================== #
 
+# M24 — WHY THE WORLD IS COLLAPSED IN THE TESTS BELOW. The severity
+# sweeps and the tranche-sensitivity records are measurements OF THE STATIC
+# ENGINE: they were made on it, and these tests replay a row or two live to
+# prove the stored file has not gone stale. Once the dataset carries a
+# twelve-month clock, replaying them against the dynamic world would
+# quietly change the question they ask. `.collapsed()` returns the same
+# dataset with one period — which IS the pre-clock world bit for bit, since
+# the figures are annual either way and a store emits no column when there
+# is no second period to carry a tonne into — so these instruments keep
+# agreeing with their existing records byte for byte.
 SWEEP = ROOT / "snapshots" / "severity_sweep.json"
 
 
@@ -364,7 +374,7 @@ def test_sweep_v2_still_agrees_with_a_live_solve():
     from tools import severity_sweep as sw
 
     data = _sweep_v2_or_skip()
-    world = snapshot.load(str(WORLD_FILE))
+    world = snapshot.load(str(WORLD_FILE)).collapsed()
     by_sev = {r["severity"]: r for r in data["records"]}
     for severity in (0, 1.0):
         assert severity in by_sev, f"v2 has no severity {severity} row"
@@ -389,7 +399,7 @@ def test_sweep_v2_at_severity_zero_is_the_throttle_only_backtest():
     scn = ROOT / "scenarios" / "hormuz_2026.json"
     if not scn.exists():
         pytest.skip("scenarios/hormuz_2026.json is missing")
-    world = snapshot.load(str(WORLD_FILE))
+    world = snapshot.load(str(WORLD_FILE)).collapsed()
     shocked = shock.apply(world, shock.load_scenario(scn))
     sol = solver.solve(shocked)
     zero = next(r for r in data["records"] if r["severity"] == 0)
@@ -418,7 +428,7 @@ def test_the_sensitivity_records_exist_and_one_replays_live():
 
     # Replay the ALL-cores-x0.8 case — the perturbation most likely to
     # flip the headline if anything could.
-    world = snapshot.load(str(WORLD_FILE))
+    world = snapshot.load(str(WORLD_FILE)).collapsed()
     w2 = copy.copy(world)
     w2.nodes = [copy.copy(n) for n in world.nodes]
     for n in w2.nodes:

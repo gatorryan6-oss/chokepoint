@@ -588,7 +588,8 @@ def _delta_arcs(world, d, base_sol, shocked_sol):
     return arcs
 
 
-def _report(world, d, actions, scenario, restriction, shocked_sol=None):
+def _report(world, d, actions, scenario, restriction, shocked_sol=None,
+            carrying_charge=0.0):
     """The impact report as data — the same content as the M3 CLI report,
     for the right-hand panel to format. `shocked_sol` supplies the
     per-tranche shortage composition (M21); None keeps the report usable
@@ -624,16 +625,34 @@ def _report(world, d, actions, scenario, restriction, shocked_sol=None):
         (r for r in d.flow_changes if abs(r["delta"]) > 1e-6),
         key=lambda r: -abs(r["delta"]))[:10]
 
+    _carry = float(carrying_charge or 0.0)
     return {
         "scenario_name": scenario.get("name") or "(unnamed)",
         "actions": [_action_text(world, a) for a in actions],
         "is_restriction": restriction,
         "monotonic_ok": (d.total_cost_delta >= -1e-6) if restriction else None,
+        # M24: the bill is no longer all freight. With the world's tanks in
+        # the dataset, most of it is RENT on stock nobody has authorised
+        # anyone to touch — 57% of the baseline — and that part is a
+        # constant, so it inflates the denominator of `pct` without ever
+        # being what a shock moved. The decomposition therefore lives here,
+        # in the view model, where a test can read it: `carrying_charge` is
+        # the rent, `freight_*` is the bill with the rent taken out, and
+        # `freight_pct` is the percentage a reader actually wants. The
+        # console does not SHOW these yet — putting the clock on screen is
+        # M27's milestone — but the numbers exist rather than the screen
+        # quietly diluting every percentage it prints.
         "bill": {
             "before": round(d.total_cost_before, 1),
             "after": round(d.total_cost_after, 1),
             "delta": round(d.total_cost_delta, 1),
             "pct": round(d.total_cost_pct * 100, 2),
+            "carrying_charge": round(_carry, 1),
+            "freight_before": round(d.total_cost_before - _carry, 1),
+            "freight_after": round(d.total_cost_after - _carry, 1),
+            "freight_pct": round(
+                100.0 * d.total_cost_delta / (d.total_cost_before - _carry), 2)
+            if abs(d.total_cost_before - _carry) > 1e-9 else 0.0,
         },
         "shortage": {
             "before": round(d.shortage_before, 1),
@@ -750,5 +769,7 @@ def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
 
     vm["delta_arcs"] = _delta_arcs(world, d, base_sol, shocked_sol)
     vm["report"] = _report(world, d, actions, scenario, restriction,
-                           shocked_sol=shocked_sol)
+                           shocked_sol=shocked_sol,
+                           carrying_charge=getattr(shocked_sol,
+                                                   "carrying_charge", 0.0))
     return vm

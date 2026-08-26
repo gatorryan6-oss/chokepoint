@@ -881,10 +881,24 @@ class Diff:
         return [m for m in sorted(by_month) if by_month[m] > EPS]
 
     def stocks_drawn(self):
-        """Tonnes taken out of the world's tanks beyond what the baseline
-        took — the drawdown this scenario CAUSED, which is the number the
-        2022 and 2026 backtests are scored on."""
+        """GROSS tonnes taken out of the world's tanks beyond what the
+        baseline took, summed over every month and every store.
+
+        Gross, not net, and the difference is real: a world with perfect
+        foresight may BUILD stock in the cheap months before a shock it
+        already knows about and draw it again during, so the months' draws
+        can add to more than the tanks actually gave up over the year. For
+        "how much lower did the tanks end up", use net_drawdown()."""
         return sum(max(0.0, rec["draw_delta"]) for rec in self.stock_changes)
+
+    def net_drawdown(self):
+        """How much lower the world's tanks CLOSED than they did in the
+        baseline — the net annual drawdown, which is what a published
+        release figure is a statement about and what a stock level series
+        measures. Positive means the year ended with less in the tanks."""
+        last = max((rec["month"] for rec in self.stock_changes), default=0)
+        return sum(rec["closing_before"] - rec["closing_after"]
+                   for rec in self.stock_changes if rec["month"] == last)
 
     def as_dict(self):
         return {
@@ -1522,8 +1536,10 @@ def report(world, shocked, before, after, scenario, actions, top=10):
             print(f"  worst month        : {worst['month']} "
                   f"({worst['shortage_delta']:+,.1f} Mt against the "
                   "baseline)")
-        print(f"  stocks drawn       : {drawn:,.1f} Mt more than the "
-              "baseline drew")
+        print(f"  stocks drawn       : {drawn:,.1f} Mt gross, over all "
+              "months and stores")
+        print(f"  net drawdown       : {d.net_drawdown():,.1f} Mt lower in "
+              "the tanks than the baseline ended")
         moved_b, moved_a = {}, {}
         for rec in d.period_flow_changes:
             moved_b[rec["month"]] = moved_b.get(rec["month"], 0.0) + rec["before"]

@@ -49,6 +49,81 @@ OUT = os.path.join(ROOT, "data", "world.json")
 # SOURCES — every id here is a URL actually fetched on 2026-08-24.
 # --------------------------------------------------------------------------
 SOURCES = {
+    # ---- M22 (Phase 5 sourcing pass), entering the dataset at M24 ----
+    "eia_spr_monthly": {
+        "title": "EIA petroleum data — U.S. Ending Stocks of Crude Oil in "
+                 "the Strategic Petroleum Reserve, monthly (series "
+                 "MCSSTUS1)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx"
+               "?n=PET&s=MCSSTUS1&f=M",
+        "published": "data through December 2025",
+        "retrieved": "2026-08-25",
+        "used_for": "the US SPR opening stock (Dec 2025), and the 2022 "
+                    "monthly drawdown curve that is M25's SCORECARD and "
+                    "anchors nothing",
+    },
+    "eia_crude_stocks_monthly": {
+        "title": "EIA petroleum data — U.S. Ending Stocks excluding SPR of "
+                 "Crude Oil, monthly (series MCESTUS1)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx"
+               "?n=PET&s=MCESTUS1&f=M",
+        "published": "data through December 2025",
+        "retrieved": "2026-08-25",
+        "used_for": "the US commercial crude store's opening level",
+    },
+    "doe_spr_ceser": {
+        "title": "US Department of Energy, CESER — Strategic Petroleum "
+                 "Reserve program page",
+        "url": "https://www.energy.gov/ceser/strategic-petroleum-reserve",
+        "published": "current",
+        "retrieved": "2026-08-25",
+        "used_for": "authorized SPR storage capacity, 714 million barrels — "
+                    "the only store in this dataset whose tank size is "
+                    "published",
+    },
+    "eia_tie_67504": {
+        "title": "EIA Today in Energy — China, the United States, and Japan "
+                 "hold most strategic oil inventories in 2025",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=67504",
+        "published": "2026-04-20",
+        "retrieved": "2026-08-25",
+        "used_for": "world strategic and commercial crude inventories as of "
+                    "December 2025 — China (EIA's own third-party estimate, "
+                    "labelled), Japan, OECD Europe, South Korea, the Gulf, "
+                    "India",
+    },
+    "okenergy_cushing": {
+        "title": "Oklahoma Energy Today — Interest surges in Cushing's "
+                 "long-term oil storage (trade press reprinting Reuters)",
+        "url": "http://okenergytoday.com/2020/03/"
+               "interest-grows-in-cushings-long-term-oil-storage/",
+        "published": "2020-03-17",
+        "retrieved": "2026-08-25",
+        "used_for": "crude tank storage rates — the March 2020 Cushing "
+                    "squeeze at ~50c/bbl-month, read backwards to ~25c in "
+                    "normal times. The weakest sourced tier, and it says so.",
+    },
+    "farmdoc_2024": {
+        "title": "farmdoc daily (University of Illinois) — Post-Harvest "
+                 "Grain Marketing in a Low-Price Environment",
+        "url": "https://farmdocdaily.illinois.edu/2024/09/"
+               "post-harvest-grain-marketing-in-a-low-price-environment.html",
+        "published": "2024-09-09",
+        "retrieved": "2026-08-25",
+        "used_for": "grain storage cost, 4 cents per bushel per month at "
+                    "Corn Belt commercial elevators",
+    },
+    "eia_tie_56400": {
+        "title": "EIA Today in Energy — Europe ended winter 2022-23 with "
+                 "the most natural gas in storage on record",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=56400",
+        "published": "2023-05-08",
+        "retrieved": "2026-08-25",
+        "used_for": "the LNG storage counterexample recorded in "
+                    "LNG_STORAGE_NOTE — European UNDERGROUND gas storage, "
+                    "~74 Mt LNG-equivalent, which this model deliberately "
+                    "does not carry because its LNG is cargo",
+    },
     "eia_steo_3d": {
         "title": "EIA Short-Term Energy Outlook, Table 3d: World Crude Oil "
                  "Production (million barrels per day)",
@@ -1296,6 +1371,312 @@ NODES = [
 ]
 
 # --------------------------------------------------------------------------
+# M24 — WHAT THE WORLD HOLDS IN ITS TANKS
+# --------------------------------------------------------------------------
+# Every figure here comes from the M22 sourcing pass (DATA_NOTES.md), and
+# every one of them is a LEVEL or a RATE, never a behaviour: what a tank
+# holds and what holding it costs are inputs reality published; how much
+# comes out and when is the solver's answer and the backtests' scorecard.
+#
+# THE HORIZON. The dataset gains `periods` — twelve months — and NOTHING
+# ELSE CHANGES UNITS. Every production, demand and capacity figure below
+# and above stays Mt/yr exactly as it was; dividing by twelve is the
+# solver's job. That is what makes `periods: 1` reproduce the pre-clock
+# world bit for bit, and it is why this milestone can add a clock without
+# touching a single flow figure.
+PERIODS = 12
+
+# Bushels per tonne for corn: 2,204.62 lb/t / 56 lb per bushel. The bushel
+# weight is a standard constant RECALLED, not retrieved — the M22 memo
+# flagged it to be labelled the moment it entered the dataset, and this is
+# that moment.
+BU_PER_TONNE_CORN = 2204.62 / 56.0            # 39.37
+
+# CARRYING COSTS — sourced as bands, and the baseline takes the
+# NORMAL-TIMES end of each rather than the squeeze.
+#
+# Crude: `okenergy_cushing` reports Cushing rates "doubled over the past
+# month" to as high as ~50 c/bbl-month in the March 2020 squeeze, with a
+# real 540,000-bbl sublease at that price. Reading the doubling backwards
+# gives ~25 c/bbl-month in normal times, and 2025 — this dataset's baseline
+# year — is a normal year. Taking the squeeze figure instead would price
+# every tank in the world at a crisis rate in the undisturbed baseline.
+# The source is trade press reprinting Reuters, the weakest sourced tier,
+# and it says so.
+CRUDE_CARRY_USD_PER_BBL_MONTH = 0.25
+CRUDE_CARRY_PER_T_YEAR = CRUDE_CARRY_USD_PER_BBL_MONTH * BBL_PER_TONNE_CRUDE * 12
+
+# Grain: "four cents per bushel per month, which roughly approximates the
+# current price charged to farmers by commercial elevators for storage in
+# the Corn Belt" (`farmdoc_2024`, University of Illinois).
+GRAIN_CARRY_USD_PER_BU_MONTH = 0.04
+GRAIN_CARRY_PER_T_YEAR = GRAIN_CARRY_USD_PER_BU_MONTH * BU_PER_TONNE_CORN * 12
+
+# NO LOSS RATE IS SOURCED FOR A TANK OR A SILO, so every store below carries
+# zero, and that is a stated omission rather than a measurement. Crude in a
+# steel tank does not meaningfully evaporate, so zero is close to right
+# there; grain shrink in a silo is real (respiration, handling, spoilage)
+# and is NOT modelled, which flatters grain storage slightly. The one loss
+# rate M22 did find — LNG boil-off — is a `recollection`, and see the LNG
+# note at the foot of this section for why no LNG store is written at all.
+NO_LOSS = 0.0
+
+_CARRY_CRUDE_NOTE = (
+    f"${CRUDE_CARRY_USD_PER_BBL_MONTH}/bbl-month x "
+    f"{BBL_PER_TONNE_CRUDE} bbl/t x 12 months = "
+    f"${CRUDE_CARRY_PER_T_YEAR:.2f}/t-year. The rate is the normal-times "
+    "reading of okenergy_cushing's March 2020 squeeze report (rates had "
+    "'doubled' to ~50c, so ~25c before it); trade press reprinting "
+    "Reuters, the weakest sourced tier."
+)
+_CARRY_GRAIN_NOTE = (
+    f"${GRAIN_CARRY_USD_PER_BU_MONTH}/bushel-month (farmdoc_2024, Corn "
+    f"Belt commercial elevators) x {BU_PER_TONNE_CORN:.2f} bushels/t "
+    f"(2,204.62 lb / 56 lb per bushel — the bushel weight is a RECALLED "
+    f"standard constant) x 12 months = ${GRAIN_CARRY_PER_T_YEAR:.2f}/t-year."
+)
+_LOSS_NOTE = (
+    "No loss rate was sourced for a tank or a silo. Crude in steel does "
+    "not meaningfully evaporate; grain shrink is real but unsourced and "
+    "unmodelled, which flatters grain storage slightly. Stated, not "
+    "measured."
+)
+# A store's capacity is only sourced where a source published one. Where
+# only the LEVEL is known, the store gets NO ROOM ABOVE ITS OPENING LEVEL,
+# and that is the conservative direction on purpose: a store that cannot
+# build stock ahead of a shock understates the world's flexibility rather
+# than overstating it, and this phase's headline claim is that stocks
+# bridge. Inventing a tank size would put a thumb on that scale.
+_CAP_AT_LEVEL_NOTE = (
+    "No tank size was retrieved for this store, so its capacity is set to "
+    "its opening level: the model may draw it down but never build it up. "
+    "That understates flexibility rather than overstating it, which is the "
+    "conservative direction for a phase claiming stocks bridge."
+)
+
+
+def mbbl_to_mt(mbbl):
+    """Million barrels of crude -> million tonnes."""
+    return mbbl / BBL_PER_TONNE_CRUDE
+
+
+def crude_store(label, mbbl, src, note, cap_mbbl=None, cap_src=None,
+                cap_note=None):
+    """A crude store stated in the million barrels its source published,
+    converted here so the original figure stays visible."""
+    level = mbbl_to_mt(mbbl)
+    cap = mbbl_to_mt(cap_mbbl) if cap_mbbl is not None else level
+    initial = q(level, src, note)
+    initial["original"] = {"value": round(float(mbbl), 3),
+                           "unit": "million_barrels"}
+    if cap_mbbl is None:
+        capacity = q(cap, "derived", _CAP_AT_LEVEL_NOTE)
+    else:
+        capacity = q(cap, cap_src, cap_note)
+        capacity["original"] = {"value": round(float(cap_mbbl), 3),
+                                "unit": "million_barrels"}
+    return {
+        "label": label,
+        "src": src,
+        "capacity": capacity,
+        "initial": initial,
+        "carry_cost": q(CRUDE_CARRY_PER_T_YEAR, "derived", _CARRY_CRUDE_NOTE),
+        "loss_rate": q(NO_LOSS, "derived", _LOSS_NOTE),
+    }
+
+
+def grain_store(label, mt, src, note):
+    """A grain store. USDA publishes ending stocks in thousand tonnes and
+    the M22 memo read them in Mt; no capacity was published, so a silo gets
+    no room above what it holds."""
+    return {
+        "label": label,
+        "src": src,
+        "capacity": q(mt, "derived", _CAP_AT_LEVEL_NOTE),
+        "initial": q(mt, src, note),
+        "carry_cost": q(GRAIN_CARRY_PER_T_YEAR, "derived", _CARRY_GRAIN_NOTE),
+        "loss_rate": q(NO_LOSS, "derived", _LOSS_NOTE),
+    }
+
+
+# The world's strategic and commercial crude inventories as of December
+# 2025 — the baseline year — from one sourced table (`eia_tie_67504`,
+# covering ~70% of global totals), with the US series read directly.
+_EIA_67504 = ("eia_tie_67504", "EIA's December 2025 table of world "
+              "strategic and commercial oil inventories")
+_CHINA_LABEL = (
+    "China does not report its inventories; this is EIA's own third-party "
+    "estimate and keeps that label. Omitting the largest store on earth "
+    "would be the worse error."
+)
+
+# OECD Europe's 179 million barrels is published as ONE regional figure,
+# and the model has five nodes inside that region. It is split by their
+# share of the region's crude demand — a derived allocation, stated here
+# rather than hidden, and the shares are computed from the dataset's own
+# consumption figures so they cannot drift from it.
+OECD_EUROPE_NODES = ("europe_nw", "europe_med", "united_kingdom", "turkey",
+                     "norway")
+OECD_EUROPE_STOCK_MBBL = 179.0
+
+
+def _oecd_europe_split():
+    """{node id: million barrels}, by share of the region's crude demand."""
+    demand = {}
+    for n in NODES:
+        if n["id"] in OECD_EUROPE_NODES:
+            demand[n["id"]] = n["consumption"]["crude_oil"]["value"]
+    total = sum(demand.values())
+    return {nid: OECD_EUROPE_STOCK_MBBL * v / total
+            for nid, v in demand.items()}, demand, total
+
+
+def _crude_stores():
+    out = {}
+    out["united_states"] = [
+        crude_store("spr", 413.464, "eia_spr_monthly",
+                    "US Strategic Petroleum Reserve, December 2025 ending "
+                    "stocks (series MCSSTUS1, crude only). Cross-checked "
+                    "against eia_tie_67504's independent '413 million "
+                    "barrels'.",
+                    cap_mbbl=714.0, cap_src="doe_spr_ceser",
+                    cap_note="authorized SPR storage capacity, the only "
+                             "store in this dataset whose tank size is "
+                             "published"),
+        crude_store("commercial", 411.237, "eia_crude_stocks_monthly",
+                    "US commercial crude stocks excluding the SPR, December "
+                    "2025 (series MCESTUS1, crude only) — almost exactly "
+                    "the size of the SPR beside it."),
+    ]
+    out["china"] = [
+        crude_store("strategic", 360.0, _EIA_67504[0],
+                    "Chinese government reserves, ~360 million barrels. "
+                    + _CHINA_LABEL),
+        crude_store("commercial", 1000.0, _EIA_67504[0],
+                    "Chinese commercial inventories, ~1.0 billion barrels. "
+                    + _CHINA_LABEL),
+    ]
+    out["japan"] = [crude_store(
+        "strategic", 263.0, _EIA_67504[0],
+        "Japanese government reserves, December 2025")]
+    out["south_korea"] = [crude_store(
+        "strategic", 79.0, _EIA_67504[0],
+        "South Korean reserves, December 2025")]
+    out["india"] = [crude_store(
+        "strategic", 21.4, _EIA_67504[0],
+        "Indian strategic reserves, March 2025 — the latest figure in the "
+        "table, nine months off the December basis the rest of these share")]
+    out["saudi_arabia"] = [crude_store(
+        "on_land", 82.0, _EIA_67504[0],
+        "Saudi on-land crude stocks, December 2025. A store at a PRODUCER "
+        "is export inventory rather than consumer cover, and the model "
+        "treats it the same way: barrels that can be released, under the "
+        "same floor rule as everyone else's.")]
+    out["uae"] = [crude_store(
+        "on_land", 34.0, _EIA_67504[0],
+        "UAE on-land crude stocks, December 2025")]
+    out["iran"] = [crude_store(
+        "on_land", 71.0, _EIA_67504[0],
+        "Iranian crude stocks, December 2025")]
+
+    split, demand, total = _oecd_europe_split()
+    for nid, mbbl in split.items():
+        out.setdefault(nid, []).append(crude_store(
+            "strategic", round(mbbl, 3), _EIA_67504[0],
+            f"share of OECD Europe's {OECD_EUROPE_STOCK_MBBL:,.0f} million "
+            f"barrels (December 2025), allocated by this node's share of "
+            f"the region's crude demand: {demand[nid]:,.1f} of "
+            f"{total:,.1f} Mt/yr = {demand[nid] / total:.1%}. The regional "
+            "total is sourced; the split across "
+            f"{len(OECD_EUROPE_NODES)} nodes is derived."))
+    return out
+
+
+# Grain carryover sits where the USDA circular puts it, which is the whole
+# point of hunting for it: half the world's ending stocks are Chinese, and
+# the deepest single store in this model is Chinese grain.
+def _grain_stores():
+    wc = "wheat {w:,.1f} + coarse grains {c:,.1f} Mt, 2025/26 ending stocks"
+    return {
+        "china": [grain_store("carryover", 122.2 + 178.1, "usda_grain",
+                              wc.format(w=122.2, c=178.1)
+                              + ". Coarse-grain country stocks stand in for "
+                              "corn — the circular publishes no corn-only "
+                              "country table — so this overstates by the "
+                              "barley, sorghum and oats included.")],
+        "united_states": [grain_store("carryover", 25.0 + 52.3, "usda_grain",
+                                      wc.format(w=25.0, c=52.3))],
+        "europe_med": [grain_store(
+            "carryover", 19.1 + 15.6, "usda_grain",
+            wc.format(w=19.1, c=15.6)
+            + ". The EU's entire grain balance sits on this node in the "
+            "model (europe_nw carries none), so the EU total lands here "
+            "whole rather than being split.")],
+        "india": [grain_store("carryover", 21.8, "usda_grain",
+                              "wheat 21.8 Mt, 2025/26 ending stocks. The "
+                              "circular publishes no Indian coarse-grain "
+                              "country figure, so this is wheat only and "
+                              "understates Indian carryover.")],
+        "brazil": [grain_store("carryover", 14.2, "usda_grain",
+                               "coarse grains 14.2 Mt, 2025/26 ending "
+                               "stocks; no Brazilian wheat figure is "
+                               "published in the circular's country table")],
+        "russia": [grain_store("carryover", 12.0, "usda_grain",
+                               "wheat 12.0 Mt, 2025/26 ending stocks; no "
+                               "Russian coarse-grain country figure is "
+                               "published")],
+    }
+
+
+# LNG: NO STORE IS WRITTEN, AND THAT IS THE FINDING RATHER THAN A DEFAULT.
+# The M22 hunt for global terminal tank capacity came back EMPTY (the
+# GIIGNL mirror 404'd), and the Phase 5 kickoff is explicit that an empty
+# (d) makes LNG storage "a zero-capacity honesty note rather than a store".
+# Writing a recalled tank size instead would decide the phase's headline
+# asymmetry — stocks bridge a crude shock, almost nothing bridges an LNG
+# one — with an invented number, and that asymmetry is exactly what the
+# backtests are supposed to MEASURE.
+#
+# So the asymmetry in this dataset is NOT emergent for LNG: it follows from
+# an unretrieved capacity, not from sourced physics, and M26's LNG finding
+# must carry that caveat on its face. What M22 did find is recorded and
+# unused: a recalled 0.03-0.05%/day boil-off (~13-16%/yr compounded), which
+# would price LNG hoarding out on its own if a capacity ever arrives, and a
+# SOURCED European counterexample — ~74 Mt of LNG-equivalent UNDERGROUND
+# gas storage, 95% full entering winter 2022 (eia_tie_56400). That store is
+# pipeline-gas infrastructure rather than cargo, the same product boundary
+# M13 drew for overland lanes, and adding it is kickoff-amendment territory.
+LNG_STORAGE_NOTE = {
+    "src": "derived",
+    "note": "No LNG store is modelled. Global terminal tank capacity was "
+            "hunted and NOT retrieved at M22 (GIIGNL mirror 404), so there "
+            "is no sourced number to write, and a recalled one would decide "
+            "the phase's headline asymmetry by assertion. Consequence, "
+            "stated plainly: this model's 'nothing bridges an LNG shock' is "
+            "a consequence of an unretrieved capacity, not a measurement. "
+            "The recalled boil-off (0.03-0.05%/day) and the sourced European "
+            "underground-storage counterexample (~74 Mt LNG-equivalent, "
+            "eia_tie_56400) are in DATA_NOTES.md M22(d).",
+}
+
+
+# Built once. The OECD Europe split reads NODES, so this has to come after
+# it — and rebuilding the whole schedule inside the per-node loop would be
+# thirty-one identical computations for no reason.
+CRUDE_STORES = _crude_stores()
+GRAIN_STORES = _grain_stores()
+
+
+def stores_for(node_id):
+    """The store schedule for a node, or None. Crude and grain only."""
+    block = {}
+    if node_id in CRUDE_STORES:
+        block["crude_oil"] = CRUDE_STORES[node_id]
+    if node_id in GRAIN_STORES:
+        block["grain"] = GRAIN_STORES[node_id]
+    return block or None
+
+# --------------------------------------------------------------------------
 # CHOKEPOINTS  (restructured at M8)
 # --------------------------------------------------------------------------
 # A ceiling is now TWO numbers, and the solver consumes their product:
@@ -2003,6 +2384,12 @@ def build():
             tr["crude_oil"] = crude_block
         if tr:
             rec["tranches"] = tr
+        # M24: what this node holds back and can release later. Crude and
+        # grain only — see LNG_STORAGE_NOTE for why LNG holds nothing and
+        # why that is a finding rather than a default.
+        st = stores_for(n["id"])
+        if st:
+            rec["stores"] = st
         # M7: the representative port every sea distance was measured from.
         # Stored rather than left in the build script, because a later phase
         # that wants real geography needs it and should not have to re-derive
@@ -2032,6 +2419,11 @@ def build():
             "(Aug 2026) is deliberately NOT in the baseline; it becomes a "
             "validation scenario at M3.",
         "unit": "Mt_per_year",
+        # M24: the horizon, in periods. The dataset stays ANNUAL whatever
+        # this is — dividing by twelve is the solver's job — so setting it
+        # to 1 reproduces the pre-clock world bit for bit.
+        "periods": PERIODS,
+        "lng_storage": LNG_STORAGE_NOTE,
         "built": "2026-08-24",
         "sources": SOURCES,
         "conversions": CONVERSIONS_NOTE,

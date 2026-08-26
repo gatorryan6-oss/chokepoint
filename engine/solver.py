@@ -213,6 +213,13 @@ class Solution:
     period_utilizations: list = field(default_factory=list)
     period_production: list = field(default_factory=list)
     stock_levels: list = field(default_factory=list)
+    # M24: how much of `total_cost` is rent on stock rather than freight on
+    # cargo. With the world's tanks curated, this is the majority of the
+    # bill and it is CONSTANT unless a scenario authorises a release — so a
+    # report that shows the total without it invites the reader to think a
+    # shock moved something it did not. Derived from the solve's own stock
+    # levels, never a separate calculation.
+    carrying_charge: float = 0.0
     periods: int = 1
     status: str = ""
     tie_broken: bool = True
@@ -944,6 +951,11 @@ def solve(world):
             "congestion_rent": annual_rent,
         })
 
+    carrying_charge = 0.0
+    for (nid, c, j, _t), col in stock_cols.items():
+        carrying_charge += (float(x[col])
+                            * store_of[(nid, c, j)].carry_cost / T)
+
     return Solution(
         total_cost=float(res.fun),
         flows=flows,
@@ -959,6 +971,7 @@ def solve(world):
         period_utilizations=period_utilizations,
         period_production=period_production,
         stock_levels=stock_levels,
+        carrying_charge=carrying_charge,
         periods=T,
         status=str(res.message),
         tie_broken=tie_broken,

@@ -26,9 +26,21 @@ Entry format:
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
 - **PHASE 5 IS UNDERWAY (2026-08-25, confirmed by the human): dynamics
-  over time — the world gets a clock. M22 (sourcing pass 5) and M23 (the
-  mechanism in the engine) are committed; next is M24, the data
-  milestone — tanks, silos and twelve months.** M23's headline in one
+  over time — the world gets a clock. M22 (sourcing pass 5), M23 (the
+  mechanism in the engine) and M24 (the data — tanks, silos and twelve
+  months) are committed; next is M25, the 2022 backtest.** M24's headline:
+  the dataset now holds **857.9 Mt of crude and grain across 21 stores**,
+  `periods` is 12, and the stationary baseline holds exactly — storage
+  flat to 0.00e+00, twelve identical months, and a bill that is the
+  static bill plus the carrying charge to 6.9e-11. **The clock is neutral
+  on all eleven shipped scenarios** (worst freight-bill gap 1.4e-09).
+  Two caveats M25/M26 inherit and must state: there is **NO LNG STORE**
+  (the capacity hunt came up empty, so the LNG asymmetry follows from an
+  unretrieved number rather than sourced physics), and **Europe holds only
+  its strategic layer** (0.5 months of cover vs the real EU's far deeper
+  industry stocks). Also new: the carrying charge is **57% of the bill**,
+  constant unless a scenario authorises a release, and
+  `Solution.carrying_charge` exists so the total can be taken apart. M23's headline in one
   line: the world carries a clock, the T=1 no-storage reduction is
   BIT-EXACT (zero-diff snapshot on the real dataset), and the boundary
   rule is NOT the one the spec asked for — the probe showed
@@ -379,6 +391,155 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-26 — M24: The data — tanks, silos, and twelve months
+
+- Shipped: **the world's stocks, curated, and the clock set to twelve.**
+  21 stores across 15 nodes — 397.6 Mt of crude and 460.3 Mt of grain,
+  857.9 Mt in all — written into `tools/build_world.py` with provenance on
+  every quantity, and `periods: 12` in the dataset. **Not one flow figure
+  was touched**: the dataset stays annual and dividing by twelve is the
+  solver's job, which is the whole reason a clock could land without
+  disturbing a curated number. Census 623 → **733 quantities**; new
+  sourced tiers `eia_tie_67504` (13), `usda_grain` (+6), `eia_spr_monthly`,
+  `eia_crude_stocks_monthly`, `doe_spr_ceser`. Also shipped:
+  `Solution.carrying_charge` (so the bill can be taken apart),
+  `World.collapsed()` (the static world, for instruments that measure it),
+  `scenarios/spr_release_example.json` (the `authorize_drawdown` and
+  `periods`-range worked example M23 owed), `tools/snapshot.py` extended
+  with period detail, and `snapshots/clock_neutrality.json` +
+  `snapshots/verify_prices_m24.json` as data products.
+  **The sanity check nobody fitted:** months of cover land where reality's
+  do — US crude **1.7 months**, Japan **3.7**, China crude **3.6**, China
+  grain **7.6** — from figures curated one at a time without ever looking
+  at the ratio.
+  **Checkpoint met:** the stationary baseline holds as a test; the
+  static-instrument tests pass unmodified against their stored records;
+  the neutrality table is in `DATA_NOTES.md`; `verify.py --restart` PASS;
+  full suite **256 passed, 3 skipped** (was 249/2 at M23 — seven new
+  tests, and the extra skip is the monotonicity check correctly
+  excusing the new worked example, which authorises a drawdown and
+  so is not a pure restriction).
+
+- Deferred:
+  * **No LNG store, and it is the phase's weakest link — logged, not
+    buried.** The M22 capacity hunt came back empty (GIIGNL 404), so
+    "nothing bridges an LNG shock" in this model follows from an
+    unretrieved number rather than sourced physics. **M26's asymmetry
+    finding must carry that caveat on its face.**
+    `test_the_dataset_holds_no_lng_and_says_why` fires if a store ever
+    appears without the caveat being revisited.
+  * **Europe holds only its STRATEGIC layer.** EIA published both
+    strategic and commercial inventories for the US and China and only
+    the strategic layer for everyone else, so europe_nw shows **0.5
+    months of cover** where the real EU — counting the industry stocks
+    that satisfy most of its 90-day IEA obligation — holds far more.
+    Europe will look less resilient than it is; **M26 inherits this.**
+  * Grain shrink in a silo is real, unsourced and unmodelled, which
+    flatters grain storage slightly. Seasonality still flat. No floating
+    storage. (All as the Phase 5 kickoff said.)
+  * The full annual `verify_prices` sweep costs ~100 s PER WORLD at
+    T=12 — a measured fact the spec asked to be logged rather than a
+    reason to skip it.
+
+- Open bugs: none.
+
+- Decisions:
+  * **THE SPEC'S STATIONARY-BASELINE CLAIM WAS WRONG ABOUT THE BILL, and
+    M23 predicted exactly how.** The Phase 5 spec said the twelve-month
+    bill would EQUAL the static bill. It cannot: the boundary rule freezes
+    every tank at its opening level and holding a tonne costs money, so
+    13,008.4968 (freight) + 17,440.4514 (rent on 857.9 Mt of frozen stock)
+    = 30,448.9482, and the solve agrees to **6.9e-11**. The invariant is
+    armed in that corrected form — an exact decomposition, not a band.
+    Everything else the spec asked for holds as written: storage flat
+    (worst drift **0.00e+00** over 252 rows), twelve identical months
+    (spread 3.65e-07 Mt), no month short, busiest chokepoint 61.65%.
+  * **The carrying charge is 57.3% of the bill**, so `total_cost` is now
+    mostly rent. It is a real cost the model previously ignored, it is
+    CONSTANT unless a scenario authorises a release, and it therefore
+    cancels out of every delta the report prints — but it DOES dilute
+    every percentage, and the console prints one. So the decomposition
+    goes everywhere the bill does: `Solution.carrying_charge` in the
+    engine, `carrying_charge` / `freight_before` / `freight_after` /
+    `freight_pct` in `mapview.py`'s report view (the M4 rule — a new
+    on-screen number starts life there, where `tests/test_app.py` reads
+    it), and both halves asserted in the M21 console pin. Measured on
+    suez_closed: the screen's `pct` is **1.62%** where the honest
+    freight-only figure is **3.80%**. **M27 owes the DISPLAY** — the
+    numbers exist now, but the console still shows only the diluted one,
+    and putting the clock on screen is that milestone's job.
+  * **`Diff.net_drawdown()` beside `stocks_drawn()`**, because the worked
+    example showed the two are not the same number: with perfect
+    foresight the world BUILDS stock in the cheap months before a shock
+    it already knows about, so the months' draws summed to 51.2 Mt while
+    the tanks actually ended 24.6 Mt down — exactly the authorised
+    volume. A release figure is a statement about the NET, and M25 is
+    scored against a stock LEVEL series, so the report now prints both.
+  * **Capacity equals the opening level wherever no tank size was
+    published.** Only the SPR has a sourced capacity (714 Mbbl), so only
+    the SPR can build stock ahead of a shock. Conservative on purpose:
+    this phase claims stocks bridge, and inventing tank sizes would put a
+    thumb on that scale.
+  * **Carrying costs take the NORMAL-TIMES end of each sourced band** —
+    crude $21.99/t-yr (25c/bbl-month, the pre-squeeze reading of
+    `okenergy_cushing`), grain $18.90/t-yr (`farmdoc_2024`). The squeeze
+    figure would have priced every tank on earth at a crisis rate in the
+    undisturbed baseline. The 56-lb bushel is a RECALLED constant and is
+    labelled as one.
+  * **THE CLOCK IS NEUTRAL ON EVERY SHIPPED SCENARIO**, measured across
+    all eleven: worst freight-bill gap **1.40e-09**, prices 1.14e-13,
+    unmet demand 2.27e-13, chokepoint use 6.77e-10, carrying-charge drift
+    **0.00e+00**. The only lane-LIST differences are one `uae__india`
+    lane carrying **1.05e-06 Mt — one tonne a year**, straddling the EPS
+    reporting threshold M7 set to exactly that value, and a 3.1e-06 Mt
+    shuffle in `europe_2022_gas` at a freight change of 2.0e-06. That is
+    the M18 layout-shift warning arriving as predicted (store columns
+    move the tie-break's indices) with the signature it predicted: a
+    freight delta of zero. **Not a STOP** — diagnosed to the tonne.
+  * **The severity sweeps and the sensitivity records now replay against
+    `World.collapsed()`.** They are measurements OF THE STATIC ENGINE;
+    replaying them against the twelve-month world would quietly change
+    the question they ask. They keep passing against their existing
+    stored records byte for byte, with nothing regenerated, and
+    `tools/severity_sweep.py` collapses too so a regeneration cannot
+    re-point them by accident.
+  * **M3.5's south_africa dual split moved, and the diagnosis is the
+    keeper.** The invariant — price = IN-row dual + share-weighted
+    tranche bound duals, equal at a cut-off tranched node to the
+    demand-weighted average of what its buyers would have paid — is
+    untouched and asserted first. The SPLIT went 1000.6784 → 1000.6219,
+    and reading the months apart says why: eleven months report
+    1000.6784 and one reports 1000.0004, each month's bound dual moving
+    the opposite way so that **every month's price is the same
+    983.2133**. The annual figure is the mean. So the split is not merely
+    data-dependent (M7, M19.5) but genuinely **non-unique month to
+    month** — the M3.5 tie-break canonicalises the primal, not the dual.
+    Pin the price; document the decomposition.
+  * **The `authorize_drawdown` worked example is a FORMAT EXAMPLE and says
+    so** — `spr_release_example.json`, a six-month Hormuz throttle plus
+    the real 180 Mbbl 2022 authorisation, deliberately NOT a backtest so
+    it cannot pre-empt M25. Running it shows the machinery working end to
+    end: the world builds stock in months 1–2 (only the SPR has headroom),
+    draws 13.1 → 5.7 Mt across the shocked months 3–8, and closes exactly
+    24.56 Mt below its opening level — the full authorisation, not a
+    tonne more. **The build-ahead is perfect foresight doing what
+    `FORESIGHT_EXPLAINER` warns it does**, and M25/M26 should expect it.
+  * **The referee agrees with the duals everywhere on the twelve-month
+    world**: `verify_prices` across the baseline and all twelve shipped
+    scenarios measured **949 prices, 0 disagreements, 0 kinks, worst gap
+    6.445e-08**, in **25.3 minutes** (97–137 s per world). That is above
+    the ~15 minutes the Phase 5 spec flagged — logged as a measured fact,
+    which is what the spec asks for, rather than treated as a reason to
+    skip the check. The annual check needed NO change when the clock
+    arrived, for the second time in this project: `scale_demand` with no
+    month range scales every month alike, so the tonne it adds arrives
+    1/T per month — exactly the pro-rata tonne the reported annual price
+    answers. Per-month prices are spot-checked instead of swept, as the
+    spec prescribes: sampled rows under the timed worked example agree to
+    **2e-09** (japan crude month 5, shocked: 761.3371 reported and
+    measured; europe_nw crude month 11, clear: 8.8920) — which is also
+    the forward curve M26 will report, arriving early.
 
 ## 2026-08-25 — M23: The mechanism in the engine — the clock, probed before designed
 

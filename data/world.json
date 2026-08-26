@@ -4,8 +4,62 @@
   "baseline_year": 2025,
   "baseline_note": "Calendar year 2025 — the last complete undisrupted year in the sources. The 2026 Persian Gulf disruption visible in EIA STEO (Aug 2026) is deliberately NOT in the baseline; it becomes a validation scenario at M3.",
   "unit": "Mt_per_year",
+  "periods": 12,
+  "lng_storage": {
+    "src": "derived",
+    "note": "No LNG store is modelled. Global terminal tank capacity was hunted and NOT retrieved at M22 (GIIGNL mirror 404), so there is no sourced number to write, and a recalled one would decide the phase's headline asymmetry by assertion. Consequence, stated plainly: this model's 'nothing bridges an LNG shock' is a consequence of an unretrieved capacity, not a measurement. The recalled boil-off (0.03-0.05%/day) and the sourced European underground-storage counterexample (~74 Mt LNG-equivalent, eia_tie_56400) are in DATA_NOTES.md M22(d)."
+  },
   "built": "2026-08-24",
   "sources": {
+    "eia_spr_monthly": {
+      "title": "EIA petroleum data — U.S. Ending Stocks of Crude Oil in the Strategic Petroleum Reserve, monthly (series MCSSTUS1)",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCSSTUS1&f=M",
+      "published": "data through December 2025",
+      "retrieved": "2026-08-25",
+      "used_for": "the US SPR opening stock (Dec 2025), and the 2022 monthly drawdown curve that is M25's SCORECARD and anchors nothing"
+    },
+    "eia_crude_stocks_monthly": {
+      "title": "EIA petroleum data — U.S. Ending Stocks excluding SPR of Crude Oil, monthly (series MCESTUS1)",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCESTUS1&f=M",
+      "published": "data through December 2025",
+      "retrieved": "2026-08-25",
+      "used_for": "the US commercial crude store's opening level"
+    },
+    "doe_spr_ceser": {
+      "title": "US Department of Energy, CESER — Strategic Petroleum Reserve program page",
+      "url": "https://www.energy.gov/ceser/strategic-petroleum-reserve",
+      "published": "current",
+      "retrieved": "2026-08-25",
+      "used_for": "authorized SPR storage capacity, 714 million barrels — the only store in this dataset whose tank size is published"
+    },
+    "eia_tie_67504": {
+      "title": "EIA Today in Energy — China, the United States, and Japan hold most strategic oil inventories in 2025",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=67504",
+      "published": "2026-04-20",
+      "retrieved": "2026-08-25",
+      "used_for": "world strategic and commercial crude inventories as of December 2025 — China (EIA's own third-party estimate, labelled), Japan, OECD Europe, South Korea, the Gulf, India"
+    },
+    "okenergy_cushing": {
+      "title": "Oklahoma Energy Today — Interest surges in Cushing's long-term oil storage (trade press reprinting Reuters)",
+      "url": "http://okenergytoday.com/2020/03/interest-grows-in-cushings-long-term-oil-storage/",
+      "published": "2020-03-17",
+      "retrieved": "2026-08-25",
+      "used_for": "crude tank storage rates — the March 2020 Cushing squeeze at ~50c/bbl-month, read backwards to ~25c in normal times. The weakest sourced tier, and it says so."
+    },
+    "farmdoc_2024": {
+      "title": "farmdoc daily (University of Illinois) — Post-Harvest Grain Marketing in a Low-Price Environment",
+      "url": "https://farmdocdaily.illinois.edu/2024/09/post-harvest-grain-marketing-in-a-low-price-environment.html",
+      "published": "2024-09-09",
+      "retrieved": "2026-08-25",
+      "used_for": "grain storage cost, 4 cents per bushel per month at Corn Belt commercial elevators"
+    },
+    "eia_tie_56400": {
+      "title": "EIA Today in Energy — Europe ended winter 2022-23 with the most natural gas in storage on record",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=56400",
+      "published": "2023-05-08",
+      "retrieved": "2026-08-25",
+      "used_for": "the LNG storage counterexample recorded in LNG_STORAGE_NOTE — European UNDERGROUND gas storage, ~74 Mt LNG-equivalent, which this model deliberately does not carry because its LNG is cargo"
+    },
     "eia_steo_3d": {
       "title": "EIA Short-Term Energy Outlook, Table 3d: World Crude Oil Production (million barrels per day)",
       "url": "https://www.eia.gov/outlooks/steo/tables/pdf/3dtab.pdf",
@@ -418,6 +472,96 @@
           }
         ]
       },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "spr",
+            "src": "eia_spr_monthly",
+            "capacity": {
+              "value": 97.4079,
+              "src": "doe_spr_ceser",
+              "note": "authorized SPR storage capacity, the only store in this dataset whose tank size is published",
+              "original": {
+                "value": 714.0,
+                "unit": "million_barrels"
+              }
+            },
+            "initial": {
+              "value": 56.4071,
+              "src": "eia_spr_monthly",
+              "note": "US Strategic Petroleum Reserve, December 2025 ending stocks (series MCSSTUS1, crude only). Cross-checked against eia_tie_67504's independent '413 million barrels'.",
+              "original": {
+                "value": 413.464,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          },
+          {
+            "label": "commercial",
+            "src": "eia_crude_stocks_monthly",
+            "capacity": {
+              "value": 56.1033,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 56.1033,
+              "src": "eia_crude_stocks_monthly",
+              "note": "US commercial crude stocks excluding the SPR, December 2025 (series MCESTUS1, crude only) — almost exactly the size of the SPR beside it.",
+              "original": {
+                "value": 411.237,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ],
+        "grain": [
+          {
+            "label": "carryover",
+            "src": "usda_grain",
+            "capacity": {
+              "value": 77.3,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 77.3,
+              "src": "usda_grain",
+              "note": "wheat 25.0 + coarse grains 52.3 Mt, 2025/26 ending stocks"
+            },
+            "carry_cost": {
+              "value": 18.8967,
+              "src": "derived",
+              "note": "$0.04/bushel-month (farmdoc_2024, Corn Belt commercial elevators) x 39.37 bushels/t (2,204.62 lb / 56 lb per bushel — the bushel weight is a RECALLED standard constant) x 12 months = $18.90/t-year."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "USHOU",
         "name": "Houston",
@@ -742,6 +886,34 @@
           }
         ]
       },
+      "stores": {
+        "grain": [
+          {
+            "label": "carryover",
+            "src": "usda_grain",
+            "capacity": {
+              "value": 14.2,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 14.2,
+              "src": "usda_grain",
+              "note": "coarse grains 14.2 Mt, 2025/26 ending stocks; no Brazilian wheat figure is published in the circular's country table"
+            },
+            "carry_cost": {
+              "value": 18.8967,
+              "src": "derived",
+              "note": "$0.04/bushel-month (farmdoc_2024, Corn Belt commercial elevators) x 39.37 bushels/t (2,204.62 lb / 56 lb per bushel — the bushel weight is a RECALLED standard constant) x 12 months = $18.90/t-year."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "BRSSZ",
         "name": "Santos",
@@ -1062,6 +1234,38 @@
           }
         ]
       },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "strategic",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 12.1273,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 12.1273,
+              "src": "eia_tie_67504",
+              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated by this node's share of the region's crude demand: 401.4 of 808.2 Mt/yr = 49.7%. The regional total is sourced; the split across 5 nodes is derived.",
+              "original": {
+                "value": 88.893,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "NLRTM",
         "name": "Rotterdam",
@@ -1166,6 +1370,64 @@
               "value": 760.19,
               "src": "derived",
               "note": "1.5 x the 2025 delivered value of a tonne of crude ($69.14/bbl x 7.33 bbl/t = ~$507/t): the mean stop-price of the slice that leaves between 1x and 2x under the sourced short-run elasticity of -0.07 (eia_wp_elasticities)."
+            }
+          }
+        ]
+      },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "strategic",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 8.0799,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 8.0799,
+              "src": "eia_tie_67504",
+              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated by this node's share of the region's crude demand: 267.4 of 808.2 Mt/yr = 33.1%. The regional total is sourced; the split across 5 nodes is derived.",
+              "original": {
+                "value": 59.226,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ],
+        "grain": [
+          {
+            "label": "carryover",
+            "src": "usda_grain",
+            "capacity": {
+              "value": 34.7,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 34.7,
+              "src": "usda_grain",
+              "note": "wheat 19.1 + coarse grains 15.6 Mt, 2025/26 ending stocks. The EU's entire grain balance sits on this node in the model (europe_nw carries none), so the EU total lands here whole rather than being split."
+            },
+            "carry_cost": {
+              "value": 18.8967,
+              "src": "derived",
+              "note": "$0.04/bushel-month (farmdoc_2024, Corn Belt commercial elevators) x 39.37 bushels/t (2,204.62 lb / 56 lb per bushel — the bushel weight is a RECALLED standard constant) x 12 months = $18.90/t-year."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
             }
           }
         ]
@@ -1276,6 +1538,38 @@
           }
         ]
       },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "strategic",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 0.301,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 0.301,
+              "src": "eia_tie_67504",
+              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated by this node's share of the region's crude demand: 10.0 of 808.2 Mt/yr = 1.2%. The regional total is sourced; the split across 5 nodes is derived.",
+              "original": {
+                "value": 2.206,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "NOMON",
         "name": "Mongstad",
@@ -1380,6 +1674,38 @@
               "value": 760.19,
               "src": "derived",
               "note": "1.5 x the 2025 delivered value of a tonne of crude ($69.14/bbl x 7.33 bbl/t = ~$507/t): the mean stop-price of the slice that leaves between 1x and 2x under the sourced short-run elasticity of -0.07 (eia_wp_elasticities)."
+            }
+          }
+        ]
+      },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "strategic",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 2.2569,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 2.2569,
+              "src": "eia_tie_67504",
+              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated by this node's share of the region's crude demand: 74.7 of 808.2 Mt/yr = 9.2%. The regional total is sourced; the split across 5 nodes is derived.",
+              "original": {
+                "value": 16.543,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
             }
           }
         ]
@@ -1599,6 +1925,34 @@
           }
         ]
       },
+      "stores": {
+        "grain": [
+          {
+            "label": "carryover",
+            "src": "usda_grain",
+            "capacity": {
+              "value": 12.0,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 12.0,
+              "src": "usda_grain",
+              "note": "wheat 12.0 Mt, 2025/26 ending stocks; no Russian coarse-grain country figure is published"
+            },
+            "carry_cost": {
+              "value": 18.8967,
+              "src": "derived",
+              "note": "$0.04/bushel-month (farmdoc_2024, Corn Belt commercial elevators) x 39.37 bushels/t (2,204.62 lb / 56 lb per bushel — the bushel weight is a RECALLED standard constant) x 12 months = $18.90/t-year."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "RUNVS",
         "name": "Novorossiysk",
@@ -1799,6 +2153,38 @@
           }
         ]
       },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "strategic",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 1.6551,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 1.6551,
+              "src": "eia_tie_67504",
+              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated by this node's share of the region's crude demand: 54.8 of 808.2 Mt/yr = 6.8%. The regional total is sourced; the split across 5 nodes is derived.",
+              "original": {
+                "value": 12.132,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "TRMER",
         "name": "Mersin",
@@ -1901,6 +2287,38 @@
               "value": 760.19,
               "src": "derived",
               "note": "1.5 x the 2025 delivered value of a tonne of crude ($69.14/bbl x 7.33 bbl/t = ~$507/t): the mean stop-price of the slice that leaves between 1x and 2x under the sourced short-run elasticity of -0.07 (eia_wp_elasticities)."
+            }
+          }
+        ]
+      },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "on_land",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 11.1869,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 11.1869,
+              "src": "eia_tie_67504",
+              "note": "Saudi on-land crude stocks, December 2025. A store at a PRODUCER is export inventory rather than consumer cover, and the model treats it the same way: barrels that can be released, under the same floor rule as everyone else's.",
+              "original": {
+                "value": 82.0,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
             }
           }
         ]
@@ -2117,6 +2535,38 @@
           }
         ]
       },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "on_land",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 9.6862,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 9.6862,
+              "src": "eia_tie_67504",
+              "note": "Iranian crude stocks, December 2025",
+              "original": {
+                "value": 71.0,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "IRBND",
         "name": "Bandar Abbas",
@@ -2325,6 +2775,38 @@
               "value": 760.19,
               "src": "derived",
               "note": "1.5 x the 2025 delivered value of a tonne of crude ($69.14/bbl x 7.33 bbl/t = ~$507/t): the mean stop-price of the slice that leaves between 1x and 2x under the sourced short-run elasticity of -0.07 (eia_wp_elasticities)."
+            }
+          }
+        ]
+      },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "on_land",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 4.6385,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 4.6385,
+              "src": "eia_tie_67504",
+              "note": "UAE on-land crude stocks, December 2025",
+              "original": {
+                "value": 34.0,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
             }
           }
         ]
@@ -3110,6 +3592,64 @@
           }
         ]
       },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "strategic",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 2.9195,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 2.9195,
+              "src": "eia_tie_67504",
+              "note": "Indian strategic reserves, March 2025 — the latest figure in the table, nine months off the December basis the rest of these share",
+              "original": {
+                "value": 21.4,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ],
+        "grain": [
+          {
+            "label": "carryover",
+            "src": "usda_grain",
+            "capacity": {
+              "value": 21.8,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 21.8,
+              "src": "usda_grain",
+              "note": "wheat 21.8 Mt, 2025/26 ending stocks. The circular publishes no Indian coarse-grain country figure, so this is wheat only and understates Indian carryover."
+            },
+            "carry_cost": {
+              "value": 18.8967,
+              "src": "derived",
+              "note": "$0.04/bushel-month (farmdoc_2024, Corn Belt commercial elevators) x 39.37 bushels/t (2,204.62 lb / 56 lb per bushel — the bushel weight is a RECALLED standard constant) x 12 months = $18.90/t-year."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "INSIK",
         "name": "Sikka",
@@ -3243,6 +3783,92 @@
               "value": 760.19,
               "src": "derived",
               "note": "1.5 x the 2025 delivered value of a tonne of crude ($69.14/bbl x 7.33 bbl/t = ~$507/t): the mean stop-price of the slice that leaves between 1x and 2x under the sourced short-run elasticity of -0.07 (eia_wp_elasticities)."
+            }
+          }
+        ]
+      },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "strategic",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 49.1132,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 49.1132,
+              "src": "eia_tie_67504",
+              "note": "Chinese government reserves, ~360 million barrels. China does not report its inventories; this is EIA's own third-party estimate and keeps that label. Omitting the largest store on earth would be the worse error.",
+              "original": {
+                "value": 360.0,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          },
+          {
+            "label": "commercial",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 136.4256,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 136.4256,
+              "src": "eia_tie_67504",
+              "note": "Chinese commercial inventories, ~1.0 billion barrels. China does not report its inventories; this is EIA's own third-party estimate and keeps that label. Omitting the largest store on earth would be the worse error.",
+              "original": {
+                "value": 1000.0,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ],
+        "grain": [
+          {
+            "label": "carryover",
+            "src": "usda_grain",
+            "capacity": {
+              "value": 300.3,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 300.3,
+              "src": "usda_grain",
+              "note": "wheat 122.2 + coarse grains 178.1 Mt, 2025/26 ending stocks. Coarse-grain country stocks stand in for corn — the circular publishes no corn-only country table — so this overstates by the barley, sorghum and oats included."
+            },
+            "carry_cost": {
+              "value": 18.8967,
+              "src": "derived",
+              "note": "$0.04/bushel-month (farmdoc_2024, Corn Belt commercial elevators) x 39.37 bushels/t (2,204.62 lb / 56 lb per bushel — the bushel weight is a RECALLED standard constant) x 12 months = $18.90/t-year."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
             }
           }
         ]
@@ -3382,6 +4008,38 @@
           }
         ]
       },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "strategic",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 35.8799,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 35.8799,
+              "src": "eia_tie_67504",
+              "note": "Japanese government reserves, December 2025",
+              "original": {
+                "value": 263.0,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            }
+          }
+        ]
+      },
       "port": {
         "locode": "JPYOK",
         "name": "Yokohama",
@@ -3513,6 +4171,38 @@
               "value": 760.19,
               "src": "derived",
               "note": "1.5 x the 2025 delivered value of a tonne of crude ($69.14/bbl x 7.33 bbl/t = ~$507/t): the mean stop-price of the slice that leaves between 1x and 2x under the sourced short-run elasticity of -0.07 (eia_wp_elasticities)."
+            }
+          }
+        ]
+      },
+      "stores": {
+        "crude_oil": [
+          {
+            "label": "strategic",
+            "src": "eia_tie_67504",
+            "capacity": {
+              "value": 10.7776,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 10.7776,
+              "src": "eia_tie_67504",
+              "note": "South Korean reserves, December 2025",
+              "original": {
+                "value": 79.0,
+                "unit": "million_barrels"
+              }
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
             }
           }
         ]
