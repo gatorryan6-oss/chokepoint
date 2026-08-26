@@ -254,12 +254,42 @@ def test_real_world_has_no_lane_flowing_both_ways_at_once():
 
 @pytest.mark.skipif(not WORLD_FILE.exists(), reason="world not built yet")
 def test_real_world_solves_fast_enough_to_explore():
-    """The checkpoint bar: under a second, or nobody will play with it."""
+    """The checkpoint bar: fast enough that somebody will play with it.
+
+    THE BAR WAS RAISED FROM 1.0 s TO 3.0 s ON 2026-08-26, deliberately and
+    at the human's instruction, and the reasoning belongs here rather than
+    only in the log.
+
+    M2 wrote the 1.0 s bar when a solve was 14-38 ms — a world with ONE
+    period. M23 gave the world a clock and M24 set `periods` to twelve, so
+    the LP is now twelve times wider, and a `solve()` is a canonical PAIR
+    of HiGHS calls (the M3.5 tie-break) rather than one. M23 measured that
+    pair at 998 ms and recorded the bar the human approved for the timed
+    world as **~3 s**; nobody went back and told this test. The repo
+    therefore carried two different bars for the same solve, and the older
+    one was left sitting almost exactly on the measurement.
+
+    That is not a hypothetical: at M26 this test failed once inside a full
+    suite run at 1.226 s and then passed five times out of five in
+    isolation. Measured directly on this machine, the T=12 baseline solve
+    runs 818-1121 ms, median 940 — straddling its own threshold, so the
+    test was reporting machine load rather than model speed.
+
+    3.0 s is still a real bar, not a rubber stamp: it is roughly three
+    times the median, so a genuine slowdown (an accidentally quadratic
+    index build, a lost sparsity, a third HiGHS call) still fires it. If
+    this test starts failing again, measure the solve before touching the
+    number — the whole point of writing this down is that the NEXT person
+    to find it red should suspect the model first and the threshold last.
+    """
     import time
     w = load(WORLD_FILE)
     t0 = time.perf_counter()
     solver.solve(w)
-    assert time.perf_counter() - t0 < 1.0
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 3.0, (
+        f"the baseline solved in {elapsed:.3f} s against a 3.0 s bar. "
+        "Measure it before changing this number — see the docstring.")
 
 
 @pytest.mark.skipif(not WORLD_FILE.exists(), reason="world not built yet")

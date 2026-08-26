@@ -65,15 +65,17 @@ Entry format:
   clear and months 1–2 run ABOVE baseline while the world fills its
   tanks. Never score a blended year against a quarterly observation; the
   direction test asserts the two stay far apart.
-- **OPEN BUG carried out of M26 (pre-existing, not introduced there):
-  `test_real_world_solves_fast_enough_to_explore` is INTERMITTENT** — one
-  full-suite failure at 1.226 s against its 1.0 s bar, then 5/5 passes in
-  isolation. The T=12 baseline solve measures **818–1121 ms, median 940**
-  on this machine. The test still carries M2's 1.0 s bar, written when a
-  solve was 14–38 ms, for a world M23 made twelve times wider, while
-  `CLAUDE.md` records the human-approved bar for the timed world as
-  **~3 s**. Two bars for one solve. **Left for the human to decide**
-  rather than retuned. M25 stopped for discussion and THE HUMAN ANSWERED IT on
+- **RESOLVED (2026-08-26, by the human's instruction): the solve-speed
+  test's bar was raised from 1.0 s to 3.0 s.** It was intermittent — one
+  full-suite failure at 1.226 s, then 5/5 passes in isolation — because
+  it still carried M2's bar, written when a solve was 14–38 ms, for a
+  world M23 made twelve times wider, while `CLAUDE.md` recorded the
+  human-approved bar for the timed world as ~3 s. Two bars for one solve;
+  now one. The T=12 baseline measures **818–1121 ms, median 940** here,
+  so 3.0 s is ~3x the median and a genuine slowdown still fires it. The
+  reasoning lives in the test's own docstring, which tells the next
+  person to find it red to measure the solve before touching the
+  number. M25 stopped for discussion and THE HUMAN ANSWERED IT on
   2026-08-26: accept the timing residual as a documented structural
   finding (the M14 precedent) and proceed to M26, over three alternatives
   — an M25.5 that removes barrels instead of rerouting them, a probe of
