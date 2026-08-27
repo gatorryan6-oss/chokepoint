@@ -1,0 +1,501 @@
+{
+ "what": "Candidate monthly demand-shape weights (mean 1) for LNG and gas, from series retrieved 2026-08-26",
+ "circularity_side": "INPUT. A seasonal shape is climate and custom, published for decades; it anchors profiles. Nothing here is a scorecard.",
+ "curation_warning": "Consumption shape and LNG-import shape DIFFER because real gas systems put underground storage and pipeline swing between them; this model has neither. Which shape a node's LNG demand honestly carries is argued per node at M31.",
+ "entries": {
+  "gas_consumption_BE": {
+   "src": "eurostat_nrg_cb_gasm",
+   "series_meaning": "inland natural gas consumption (IC_OBS), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.6102,
+    1.3365,
+    1.2301,
+    0.9616,
+    0.7206,
+    0.6554,
+    0.6137,
+    0.6187,
+    0.684,
+    0.8999,
+    1.2562,
+    1.4132
+   ],
+   "max_month": "Jan",
+   "min_month": "Jul",
+   "max_over_min": 2.624
+  },
+  "gas_consumption_DE": {
+   "src": "eurostat_nrg_cb_gasm",
+   "series_meaning": "inland natural gas consumption (IC_OBS), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.7583,
+    1.4311,
+    1.2466,
+    0.9275,
+    0.6721,
+    0.5262,
+    0.5173,
+    0.5113,
+    0.5797,
+    0.8772,
+    1.3602,
+    1.5923
+   ],
+   "max_month": "Jan",
+   "min_month": "Aug",
+   "max_over_min": 3.439
+  },
+  "gas_consumption_EL": {
+   "src": "eurostat_nrg_cb_gasm",
+   "series_meaning": "inland natural gas consumption (IC_OBS), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.1407,
+    1.0924,
+    0.9344,
+    0.7712,
+    0.7983,
+    0.9732,
+    1.1478,
+    1.0064,
+    0.9163,
+    0.9417,
+    1.0165,
+    1.2613
+   ],
+   "max_month": "Dec",
+   "min_month": "Apr",
+   "max_over_min": 1.636
+  },
+  "gas_consumption_ES": {
+   "src": "eurostat_nrg_cb_gasm",
+   "series_meaning": "inland natural gas consumption (IC_OBS), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.1768,
+    1.1145,
+    1.0388,
+    0.8694,
+    0.8849,
+    0.9036,
+    0.9346,
+    0.8819,
+    0.908,
+    0.9662,
+    1.0796,
+    1.2418
+   ],
+   "max_month": "Dec",
+   "min_month": "Apr",
+   "max_over_min": 1.428
+  },
+  "gas_consumption_EU27_2020": {
+   "src": "eurostat_nrg_cb_gasm",
+   "series_meaning": "inland natural gas consumption (IC_OBS), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.5808,
+    1.3488,
+    1.1899,
+    0.8925,
+    0.7081,
+    0.6351,
+    0.6655,
+    0.6258,
+    0.6967,
+    0.9042,
+    1.2682,
+    1.4842
+   ],
+   "max_month": "Jan",
+   "min_month": "Aug",
+   "max_over_min": 2.526
+  },
+  "gas_consumption_FR": {
+   "src": "eurostat_nrg_cb_gasm",
+   "series_meaning": "inland natural gas consumption (IC_OBS), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.8909,
+    1.5328,
+    1.3358,
+    0.8923,
+    0.6033,
+    0.5057,
+    0.4924,
+    0.4399,
+    0.5494,
+    0.801,
+    1.3407,
+    1.6159
+   ],
+   "max_month": "Jan",
+   "min_month": "Aug",
+   "max_over_min": 4.298
+  },
+  "gas_consumption_IT": {
+   "src": "eurostat_nrg_cb_gasm",
+   "series_meaning": "inland natural gas consumption (IC_OBS), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.5106,
+    1.3347,
+    1.1434,
+    0.8331,
+    0.689,
+    0.6879,
+    0.8072,
+    0.6644,
+    0.7981,
+    0.8613,
+    1.1973,
+    1.4729
+   ],
+   "max_month": "Jan",
+   "min_month": "Aug",
+   "max_over_min": 2.274
+  },
+  "gas_consumption_NL": {
+   "src": "eurostat_nrg_cb_gasm",
+   "series_meaning": "inland natural gas consumption (IC_OBS), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.5462,
+    1.2836,
+    1.1734,
+    0.9125,
+    0.7344,
+    0.6857,
+    0.6897,
+    0.7127,
+    0.7337,
+    0.9035,
+    1.2269,
+    1.3978
+   ],
+   "max_month": "Jan",
+   "min_month": "Jun",
+   "max_over_min": 2.255
+  },
+  "gas_consumption_TR": {
+   "src": "eurostat_nrg_cb_gasm",
+   "series_meaning": "inland natural gas consumption (IC_OBS), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.5491,
+    1.4435,
+    1.1964,
+    0.8354,
+    0.7244,
+    0.5342,
+    0.7335,
+    0.7442,
+    0.6836,
+    0.7871,
+    1.1828,
+    1.5859
+   ],
+   "max_month": "Dec",
+   "min_month": "Jun",
+   "max_over_min": 2.969
+  },
+  "lng_imports_BE": {
+   "src": "eurostat_nrg_ti_gasm",
+   "series_meaning": "LNG imports from all partners (siec G3200), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.1134,
+    1.255,
+    1.3564,
+    1.2787,
+    1.1121,
+    0.9566,
+    0.7478,
+    0.5172,
+    0.5767,
+    1.0059,
+    0.9982,
+    1.0819
+   ],
+   "max_month": "Mar",
+   "min_month": "Aug",
+   "max_over_min": 2.623
+  },
+  "lng_imports_ES": {
+   "src": "eurostat_nrg_ti_gasm",
+   "series_meaning": "LNG imports from all partners (siec G3200), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.1089,
+    0.96,
+    1.2384,
+    1.1443,
+    1.0628,
+    0.9411,
+    0.9175,
+    0.893,
+    0.8886,
+    1.015,
+    1.005,
+    0.8253
+   ],
+   "max_month": "Mar",
+   "min_month": "Dec",
+   "max_over_min": 1.501
+  },
+  "lng_imports_EU27_2020": {
+   "src": "eurostat_nrg_ti_gasm",
+   "series_meaning": "LNG imports from all partners (siec G3200), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.0248,
+    0.9689,
+    1.08,
+    1.1173,
+    1.0795,
+    0.9958,
+    0.9478,
+    0.8639,
+    0.8741,
+    1.0061,
+    1.0047,
+    1.037
+   ],
+   "max_month": "Apr",
+   "min_month": "Aug",
+   "max_over_min": 1.293
+  },
+  "lng_imports_FR": {
+   "src": "eurostat_nrg_ti_gasm",
+   "series_meaning": "LNG imports from all partners (siec G3200), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.1839,
+    1.0773,
+    1.0913,
+    1.2346,
+    1.1065,
+    0.8904,
+    0.8036,
+    0.7336,
+    0.7881,
+    0.9662,
+    1.0054,
+    1.1189
+   ],
+   "max_month": "Apr",
+   "min_month": "Aug",
+   "max_over_min": 1.683
+  },
+  "lng_imports_IT": {
+   "src": "eurostat_nrg_ti_gasm",
+   "series_meaning": "LNG imports from all partners (siec G3200), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    0.9552,
+    0.9286,
+    1.0366,
+    1.0237,
+    1.0634,
+    0.9725,
+    1.0454,
+    0.8562,
+    0.9405,
+    0.9937,
+    1.0414,
+    1.1428
+   ],
+   "max_month": "Dec",
+   "min_month": "Aug",
+   "max_over_min": 1.335
+  },
+  "lng_imports_NL": {
+   "src": "eurostat_nrg_ti_gasm",
+   "series_meaning": "LNG imports from all partners (siec G3200), TJ_GCV",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    0.8334,
+    0.8615,
+    0.9725,
+    1.1175,
+    1.1042,
+    1.1102,
+    1.0558,
+    1.0324,
+    0.9787,
+    1.0285,
+    0.9785,
+    0.9267
+   ],
+   "max_month": "Apr",
+   "min_month": "Jan",
+   "max_over_min": 1.341
+  },
+  "lng_imports_CN": {
+   "src": "jodi_gas",
+   "series_meaning": "LNG imports (IMPLNG), million m3 gaseous equivalent",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    0.8387,
+    0.7732,
+    0.9655,
+    0.8879,
+    1.0183,
+    0.9577,
+    0.9758,
+    1.0959,
+    1.0415,
+    0.999,
+    1.1364,
+    1.3101
+   ],
+   "max_month": "Dec",
+   "min_month": "Feb",
+   "max_over_min": 1.694
+  },
+  "lng_imports_IN": {
+   "src": "jodi_gas",
+   "series_meaning": "LNG imports (IMPLNG), million m3 gaseous equivalent",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    0.9731,
+    0.9894,
+    0.9832,
+    0.9852,
+    0.9896,
+    0.9918,
+    1.0047,
+    0.9869,
+    1.0044,
+    1.0234,
+    1.0296,
+    1.0388
+   ],
+   "max_month": "Dec",
+   "min_month": "Jan",
+   "max_over_min": 1.068
+  },
+  "lng_imports_JP": {
+   "src": "jodi_gas",
+   "series_meaning": "LNG imports (IMPLNG), million m3 gaseous equivalent",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.1917,
+    1.114,
+    0.9997,
+    0.9249,
+    0.8614,
+    0.8241,
+    0.9726,
+    1.0202,
+    0.9808,
+    1.0038,
+    0.9226,
+    1.1843
+   ],
+   "max_month": "Jan",
+   "min_month": "Jun",
+   "max_over_min": 1.446
+  },
+  "lng_imports_KR": {
+   "src": "jodi_gas",
+   "series_meaning": "LNG imports (IMPLNG), million m3 gaseous equivalent",
+   "averaging_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "candidate_weights": [
+    1.2287,
+    1.0927,
+    1.1412,
+    0.9546,
+    0.9174,
+    0.8317,
+    0.7928,
+    1.0365,
+    0.8836,
+    0.9442,
+    0.9663,
+    1.2103
+   ],
+   "max_month": "Jan",
+   "min_month": "Jul",
+   "max_over_min": 1.55
+  }
+ }
+}

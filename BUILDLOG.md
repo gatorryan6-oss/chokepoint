@@ -25,6 +25,13 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
+- **PHASE 6 IS UNDERWAY (the human confirmed on 2026-08-26):** the
+  seasons — monthly profiles on demand and production, the boundary rule
+  back on trial, the baseline itself becoming the backtest. Spec:
+  `chokepoint_phase6_kickoff.md` (its five-decision header stands as
+  drafted). M28 (sourcing pass — the shapes) is committed; next is M29,
+  the probe, which ends at a MID-PHASE STOP for the human to pick the
+  boundary rule off the measured table.
 - **PHASE 5 IS COMPLETE (M22–M27 all committed), and it STOPS HERE for
   the human's confirmation before Phase 6** — the spec says so in as many
   words. Dynamics over time: the world got a clock. M22 (sourcing pass
@@ -497,6 +504,47 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-26 — M28: Sourcing pass 6 — the shapes (PHASE 6 BEGINS)
+
+- Shipped: the Phase 6 kickoff (committed after the human's go-ahead;
+  its five decisions header stands as drafted) and the phase's sourcing
+  pass. Five targets, all accounted for: harvest calendars (US complete
+  per-state from `nass_fcdate10`; Russia/India/Argentina/EU sourced
+  verbatim via GIEWS and JRC MARS; China half-sourced; Ukraine, Brazil-
+  soy, Canada, Australia carry flagged recollection labels), LNG demand
+  shapes (Eurostat consumption AND imports, JODI for Japan/Korea/China/
+  India through 2026-06), the US quarterly grain stocks cycle (all four
+  NASS reports read whole: 105.2 → 473.1 → 321.6 → 188.3 Mt,
+  peak/trough 4.5×), THE LNG TANK RE-HUNT — LANDED (GIIGNL 2026 parsed
+  whole: 202 terminals, 34 markets, world 98.6 Mm³ = 41.4–44.4 Mt at
+  the sourced 420–450 kg/m³ band; 3 unparsed lines, all zero-volume),
+  and crude's flatness MEASURED (±1.9% monthly amplitude, STEO 3a).
+  Staged in `data/m28_staging/` (raw retrievals under `raw/`), scripts
+  `tools/m28_giignl_tanks.py` + `tools/m28_stage_shapes.py`, 11 new
+  sources registered (39 → 50), M28 memo in `DATA_NOTES.md`. No dataset
+  figure changed; suite green; verify PASS.
+- Deferred: everything the staging feeds — profiles, calendar_origin,
+  the boundary-rule decision, store re-curation — to M29–M31 by design.
+- Open bugs: none.
+- Decisions:
+  * **The two European shapes DISAGREE and the choice is now a
+    measurement, not a guess**: EU gas consumption peaks January (ratio
+    2.53) but EU LNG imports peak April (ratio 1.29), because reality's
+    underground gas storage sits between them and this model has none.
+    Which shape europe_nw/med LNG demand carries is M31's argued call.
+  * **The Dec-1 stocks peak straddles the circularity split** and is
+    flagged where it lives: input for store-capacity curation (observed
+    level standing in for an unpublished tank size), while the cycle's
+    SHAPE stays scorecard-only for M32.
+  * **Wheat is in antiphase to corn** in the US series (wheat peaks
+    Sep 1 exactly when corn troughs), so the aggregated grain profile
+    must be the production-weighted blend, never one crop's calendar.
+  * **The M24 LNG caveat can close at M31**: world LNG tankage ≈ 1.2
+    months of world trade, and the US SPR alone exceeds all of it —
+    "almost nothing bridges an LNG shock" becomes sourced physics.
+    `test_the_dataset_holds_no_lng_and_says_why` fires when the store
+    is written; the M28 memo is the revisit it demands.
 
 ## 2026-08-26 — M27: The console — the clock on screen (PHASE 5 COMPLETE)
 

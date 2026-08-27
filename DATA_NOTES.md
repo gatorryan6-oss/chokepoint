@@ -4043,3 +4043,140 @@ has no calendar origin, and inventing "March" for period 3 would be a
 claim the data does not make. The scrubber appears only when the world has
 a clock, so a single-period dataset renders exactly the console this
 project had before Phase 5.
+
+---
+
+## M28 findings memo — Phase 6 sourcing pass: the shapes (2026-08-26)
+
+The hunt: which months the world's grain arrives, which months its LNG
+is wanted, whether crude has a season worth modelling, the peak the
+grain stores must be allowed to reach, and the re-hunt of the LNG tank
+capacity that M22 could not retrieve. Five targets from the Phase 6
+kickoff — **(a)** harvest calendars, **(b)** LNG demand shapes,
+**(c)** the grain stocks cycle and its peak, **(d)** the LNG tank
+re-hunt, **(e)** crude's flatness. All five came back accounted for:
+(a) partially (two producers refused retrieval and are labelled),
+(b)–(e) with retrieved primary data end to end. **No dataset figure
+changed this milestone** — everything here is input to M31's curation,
+recorded first. Staged tables live in `data/m28_staging/`; the two
+derivation scripts are `tools/m28_giignl_tanks.py` and
+`tools/m28_stage_shapes.py`.
+
+**The circularity split, extended to seasons** (third statement of the
+rule): a harvest CALENDAR is input — climate and custom, published for
+decades, fair anchor for a profile. A monthly demand SHAPE is input for
+the same reason. The stocks CYCLE — the path US grain stocks actually
+trace through Sep/Dec/Mar/Jun — is **scorecard**, the M32 backtest's
+yardstick, and may anchor nothing. One number straddles the line and is
+flagged where it lives: the Dec-1 stocks PEAK is used as input to store
+CAPACITY curation (an observed level standing in for an unpublished
+tank size — M24's capacity=opening honesty, one notch better).
+
+### New sources (all retrieved and read 2026-08-26)
+
+| id | document | for |
+|---|---|---|
+| `nass_grst_2025_26` | USDA NASS Grain Stocks, the four 2025/26 quarterly reports (PDFs read whole) | the stocks cycle + the Dec peak |
+| `nass_fcdate10` | NASS Field Crops Usual Planting and Harvesting Dates (Oct 2010) | US harvest windows, per-state |
+| `usda_ah697` | USDA ERS Agricultural Handbook 697 (p.13 read) | bushel→tonne: corn 25.4 kg/bu, wheat/soy 27.2155 |
+| `giignl_2026` | GIIGNL Annual Report 2026 edition (public mirror PDF, tables parsed whole) | per-terminal LNG tank capacities; 2025 trade cross-checks |
+| `clng_physics` | Center for LNG, The Physics of LNG | density band 420–450 kg/m³ (association page, labelled) |
+| `eurostat_nrg_cb_gasm` | Eurostat monthly gas consumption API (updated 2026-08-25) | EU consumption shapes, 9 geographies |
+| `eurostat_nrg_ti_gasm` | Eurostat monthly LNG imports API (siec G3200) | EU import shapes, 6 geographies |
+| `jodi_gas` | JODI-Gas World Database (full CSV, filtered) | Japan/Korea/China/India monthly LNG imports to 2026-06 |
+| `eia_steo_m` | EIA STEO full monthly workbook, Aug 2026, table 3a | world liquids consumption by month |
+| `fao_giews_briefs` | FAO GIEWS country briefs: BRA, CHN, RUS, UKR, IND, ARG | harvest month statements, quoted verbatim |
+| `jrc_mars_jul2026` | JRC MARS Bulletin Vol. 34 No 6 (July 2026) | the European harvest anchor |
+
+**Not obtained, recorded so the hunts are not repeated:** the FAO
+cropcalendar app and the AMIS calendars page are JS applications with no
+fetchable text or discovered API; ABARES' Australian Crop Report refused
+twice (timeout, then ECONNRESET); GIEWS has no Canada page; the BP/EI
+approximate-conversion-factors PDF has moved (returns HTML). Australia
+and Canada therefore carry `recollection` harvest labels in the staging
+table and **get no profile at M31 unless the human accepts the label** —
+Australia matters more, because its Nov–Jan harvest is antiphase to the
+whole northern hemisphere.
+
+### (a) Harvest calendars — sourced for the big five, labelled where not
+
+`harvest_calendars.json`, every claim with its verbatim quote and tier.
+US: complete, per-state, from `nass_fcdate10` with positional
+cross-checks against the harvested-acres column (corn IL Sep 23–Nov 5,
+IA Oct 5–Nov 9; soy late Sep–Oct; winter wheat KS Jun 20–Jul 5; spring
+wheat ND Aug 8–Sep 13). Russia: winter cereals harvested Jul–Aug, spring
+to Nov (GIEWS, verbatim). India: Rabi wheat from late March, Kharif
+grains Oct–Jan (GIEWS). Argentina: wheat Nov–Jan, maize from March
+(GIEWS). EU: winter-crop harvest complete in the south by early July
+2026 (`jrc_mars_jul2026`, verbatim). China: maize harvest October is
+sourced; **winter wheat's June harvest is NOT** — the brief states only
+its November planting, so China's biggest crop carries a flagged
+recollection month. Ukraine: planting-only in the brief (war reporting
+displaced the calendar boilerplate); harvest months are recollection,
+flagged. Brazil: first-season maize from February is sourced; **soy's
+Feb–Apr — most of Brazil's tonnage — is recollection**, flagged.
+
+### (b) LNG demand shapes — and the two shapes DISAGREE, measured
+
+`lng_monthly_shapes.json`: candidate mean-1 monthly weights averaged
+over 2023–2025. The finding that will govern M31's curation argument:
+**European gas CONSUMPTION peaks in January (EU27 max/min ratio 2.53,
+Germany 3.44, France 4.30) but European LNG IMPORTS peak in APRIL
+(EU27 ratio only 1.29)** — nearly antiphase, because reality's
+underground gas storage sits between the two, absorbing all summer and
+serving all winter. This model has NO European gas storage (M24: Europe
+holds only its strategic crude layer), so the choice of shape decides
+what the model claims: consumption-shaped demand asks the strait system
+to deliver Europe's winter directly; import-shaped demand hard-codes
+reality's storage cycle into "demand" at the border. Neither is
+innocent; M31 argues it per node with this measurement on the table.
+Japan and Korea have no such buffer — they burn on arrival, their
+import shape IS their consumption shape — and JODI gives them winter
+peaks at ratios 1.45 and 1.55 (through June 2026). China: December peak,
+ratio 1.69. **India: ratio 1.07 — measured nearly flat**, the honest
+flat candidate.
+
+### (c) The US grain stocks cycle — the phase's yardstick, and the peak
+
+`us_quarterly_grain_stocks.json`, all four NASS reports read whole, all
+figures verbatim in bushels with AH-697 conversions beside them.
+The three-crop total: **Sep 1 105.2 Mt → Dec 1 473.1 → Mar 1 321.6 →
+Jun 1 188.3** — peak/trough 4.5×. Two structural facts for M31/M32:
+**wheat is in antiphase to corn and soy** (wheat PEAKS Sep 1 at 2.12
+Gbu, right off the summer harvest, exactly when corn troughs at 1.53),
+so the model's aggregated `grain` profile must be the
+production-weighted blend, never one crop's calendar; and **the
+seasonal bulge (~368 Mt above the calendar trough) dwarfs the 77.3 Mt
+carryover the M24 store holds**, which is arithmetic proof that
+capacity=opening cannot admit a harvest — the M31 re-curation is not a
+tweak, it is the point.
+
+### (d) The LNG tank re-hunt — LANDED, and the caveat can close
+
+The number M22 could not retrieve exists and is now parsed whole:
+`lng_tank_capacity.json`, **202 terminal rows across 34 markets from
+`giignl_2026`, world LNG tank capacity 98.6 million m³ liquid = 41.4 –
+44.4 Mt at the sourced 420–450 kg/m³ band.** Parse coverage is a
+number, not an impression: 3 candidate lines unparsed, all three
+regas-only expansions with no tank volume (zero Mt dropped). Per
+market: China 28.2 Mm³ (12.7 Mt at 0.45), Japan 20.0 (9.0), Korea 14.9
+(6.7), India 3.8 (1.7), Spain 3.5 (1.6), UK 2.1 (0.9). The sentence
+the phase has owed since M24: **all the LNG tankage on Earth holds
+about 1.2 months of world LNG trade (428 Mt in 2025, same source), and
+the US SPR alone (56.4 Mt of crude) exceeds it** — "almost nothing
+bridges an LNG shock" is now sourced physics, not an unretrieved
+number. Caveats carried on the table itself: volumes are GROSS tank
+space (no working-volume fraction was retrieved); FSRUs are included,
+tagged; France is mapped whole to europe_nw with its Mediterranean
+terminal flagged; the density band, not a point, is what the tonnes
+inherit. `test_the_dataset_holds_no_lng_and_says_why` fires by design
+when M31 writes the store — this memo is the revisit it demands.
+
+### (e) Crude — flat by measurement, not by omission
+
+`crude_seasonality.json`: world liquid fuels consumption by month,
+2024–2025 history from `eia_steo_m`, measured amplitude **±1.9%**
+(max December, min January — the two adjacent months straddling the
+mean tell you how small the signal is). Against a model whose shocks
+move prices 160×, that is noise. Crude demand stays flat, and this
+record — not silence — is the argument.

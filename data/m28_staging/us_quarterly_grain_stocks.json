@@ -1,0 +1,44 @@
+{
+ "what": "US grain stocks in all positions, quarterly, from the four USDA NASS Grain Stocks reports spanning the 2025/26 cycle. Bushels are the reports' own figures, verbatim; tonnes are derived with the AH-697 bushel weights.",
+ "retrieved": "2026-08-26",
+ "sources": {
+  "grst0925": "https://esmis.nal.usda.gov/sites/default/release-files/xg94hp534/1v53mw90b/r494xm22x/grst0925.pdf (released 2025-09-30)",
+  "grst0126": "https://esmis.nal.usda.gov/sites/default/release-files/795726/grst0126.pdf (released 2026-01-12)",
+  "grst0326": "https://esmis.nal.usda.gov/sites/default/release-files/795839/grst0326.pdf (released 2026-03-31)",
+  "grst0626": "https://esmis.nal.usda.gov/sites/default/release-files/795959/grst0626.pdf (released 2026-06-30)"
+ },
+ "bushel_weights": {
+  "src": "usda_ah697",
+  "corn_kg_per_bu": 25.4,
+  "wheat_kg_per_bu": 27.2155,
+  "soybeans_kg_per_bu": 27.2155,
+  "verbatim": "AH-697 p.13: '56-pound bushel of shelled corn, rye, sorghum grain, and flaxseed: 1 bushel = 0.025 4 metric ton'; '60-pound bushel of wheat, white potatoes, and soybeans: 1 bushel = 0.027 215 5 metric ton'"
+ },
+ "circularity_split": {
+  "input_side": "The Dec-1 PEAK level is input for store-capacity curation at M31 (an observed level standing in for an unpublished tank size - one notch better than M24's capacity=opening, same kind of honesty).",
+  "scorecard_side": "The SHAPE of this cycle (peak month, trough month, amplitude, quarter-to-quarter path) is the M32 backtest yardstick and may anchor nothing. Profiles are anchored on harvest CALENDARS (published in advance), never on this series."
+ },
+ "stocks_billion_bushels": {
+  "2025-09-01": {"corn": 1.53, "soybeans": 0.316, "wheat": 2.12,
+   "quote": "grst0925: 'Old crop corn stocks in all positions on September 1, 2025 totaled 1.53 billion bushels' / 'Old crop soybeans ... totaled 316 million bushels' / 'All wheat ... totaled 2.12 billion bushels'"},
+  "2025-12-01": {"corn": 13.3, "soybeans": 3.29, "wheat": 1.68,
+   "quote": "grst0126: 'Corn stored in all positions on December 1, 2025 totaled 13.3 billion bushels' / 'Soybeans ... totaled 3.29 billion bushels' / 'All wheat ... totaled 1.68 billion bushels'"},
+  "2026-03-01": {"corn": 9.02, "soybeans": 2.10, "wheat": 1.30,
+   "quote": "grst0326: 'Corn stocks in all positions on March 1, 2026 totaled 9.02 billion bushels' / 'Soybeans ... totaled 2.10 billion bushels' / 'All wheat ... totaled 1.30 billion bushels'"},
+  "2026-06-01": {"corn": 5.29, "soybeans": 1.06, "wheat": 0.920,
+   "quote": "grst0626: 'Corn stocks in all positions on June 1, 2026 totaled 5.29 billion bushels' / 'Soybeans ... totaled 1.06 billion bushels' / 'Old crop all wheat ... totaled 920 million bushels'"}
+ },
+ "stocks_mt_derived": {
+  "2025-09-01": {"corn": 38.86, "soybeans": 8.60, "wheat": 57.70, "total": 105.16},
+  "2025-12-01": {"corn": 337.82, "soybeans": 89.54, "wheat": 45.72, "total": 473.08},
+  "2026-03-01": {"corn": 229.11, "soybeans": 57.15, "wheat": 35.38, "total": 321.64},
+  "2026-06-01": {"corn": 134.37, "soybeans": 28.85, "wheat": 25.04, "total": 188.26}
+ },
+ "cycle_findings": {
+  "total_peak": "Dec 1 (473.1 Mt of the three crops)",
+  "total_trough": "Sep 1 (105.2 Mt)",
+  "peak_over_trough": 4.5,
+  "composition_note": "Wheat is in OPPOSITE phase to corn and soybeans: wheat stocks PEAK on Sep 1 (2.12 Gbu, right after the summer harvest) exactly when corn/soy trough, because winter wheat is cut in June-July and the fall crops in September-November. The model's single 'grain' commodity aggregates both; the US profile must be the production-weighted blend, not any single crop's calendar.",
+  "m24_store_context": "The dataset's US grain store opens at 77.3 Mt (marketing-year carryover, i.e. the trough measured crop by crop at each crop's own year end). The observed ALL-POSITIONS whole-year swing is ~368 Mt on top of a ~105 Mt calendar trough - the seasonal bulge dwarfs the carryover the M24 store holds, which is why capacity=opening cannot admit a harvest."
+ }
+}

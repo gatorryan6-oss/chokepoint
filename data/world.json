@@ -283,6 +283,83 @@
       "published": "2013-01-10",
       "retrieved": "2026-08-25",
       "used_for": "2012: Brent averaged $111.67/bbl — the sustained $100+ regime continued (the annual series shows $108.56 in 2013 too)"
+    },
+    "nass_grst_2025_26": {
+      "title": "USDA NASS Grain Stocks — the four quarterly reports spanning the 2025/26 cycle (Sep 30 2025, Jan 12 2026, Mar 31 2026, Jun 30 2026)",
+      "url": "https://esmis.nal.usda.gov/publication/grain-stocks",
+      "published": "2025-09-30 through 2026-06-30",
+      "retrieved": "2026-08-26",
+      "used_for": "M28 staging: the US quarterly grain stocks cycle — Sep/Dec/Mar/Jun all-positions corn, soybean and wheat stocks. Shape is the M32 backtest yardstick (scorecard); the Dec-1 peak is input to M31 store-capacity curation. Per-release file URLs in data/m28_staging/us_quarterly_grain_stocks.json."
+    },
+    "nass_fcdate10": {
+      "title": "USDA NASS — Field Crops Usual Planting and Harvesting Dates (October 2010)",
+      "url": "https://www.nass.usda.gov/Publications/Todays_Reports/reports/fcdate10.pdf",
+      "published": "2010-10-29",
+      "retrieved": "2026-08-26",
+      "used_for": "M28 staging: US harvest windows (corn IL Sep 23-Nov 5 / IA Oct 5-Nov 9; soybeans late Sep-Oct; winter wheat KS Jun 20-Jul 5; spring wheat ND Aug 8-Sep 13) anchoring the US grain production profile"
+    },
+    "usda_ah697": {
+      "title": "USDA ERS — Weights, Measures, and Conversion Factors for Agricultural Commodities and Their Products (Agricultural Handbook 697)",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/41880/33132_ah697_002.pdf",
+      "published": "1992-06",
+      "retrieved": "2026-08-26",
+      "used_for": "bushel-to-tonne conversions: corn 25.4 kg/bu (56-lb bushel), wheat and soybeans 27.2155 kg/bu (60-lb bushel), p.13 verbatim"
+    },
+    "giignl_2026": {
+      "title": "GIIGNL Annual Report 2026 Edition (International Group of LNG Importers) — end-2025 state of the LNG fleet and terminals",
+      "url": "https://www.americaslngsummit.com/media/anfhb5t1/2026-giignl-annual-report.pdf",
+      "published": "2026",
+      "retrieved": "2026-08-26",
+      "used_for": "M28 staging: per-terminal LNG tank capacities (202 rows, 34 markets, world 98.6 Mm3) — the re-hunt of the number M22 could not retrieve; also 2025 LNG trade 428 Mt and per-market imports (Japan 65.9 Mt) as cross-checks. Public mirror of https://www.giignl.org/annual-report."
+    },
+    "clng_physics": {
+      "title": "Center for LNG (liquefiednaturalgas.org) — The Physics of LNG",
+      "url": "https://liquefiednaturalgas.org/basics/physics/",
+      "published": "current",
+      "retrieved": "2026-08-26",
+      "used_for": "LNG density band 420-450 kg/m3, converting GIIGNL tank volumes to tonnes; industry-association page, labelled accordingly"
+    },
+    "eurostat_nrg_cb_gasm": {
+      "title": "Eurostat — Supply, transformation and consumption of gas, monthly (nrg_cb_gasm), inland consumption observed, via the dissemination API",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_gasm",
+      "published": "updated 2026-08-25",
+      "retrieved": "2026-08-26",
+      "used_for": "M28 staging: monthly gas consumption shape for EU27, DE, NL, FR, BE, IT, ES, EL, TR (2023-01 on) — the consumption-shaped candidate for European LNG demand profiles"
+    },
+    "eurostat_nrg_ti_gasm": {
+      "title": "Eurostat — Imports of natural gas by partner country, monthly (nrg_ti_gasm), LNG (siec G3200), all partners, via the dissemination API",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gasm",
+      "published": "updated 2026-08-25",
+      "retrieved": "2026-08-26",
+      "used_for": "M28 staging: monthly LNG import shape for EU27, IT, ES, FR, NL, BE — the import-shaped candidate, measured nearly antiphase to consumption (imports peak April, consumption January) because real underground gas storage sits between them"
+    },
+    "jodi_gas": {
+      "title": "JODI-Gas World Database (Joint Organisations Data Initiative) — monthly LNG imports (IMPLNG flow)",
+      "url": "https://www.jodidata.org/jodi-publisher/gas/25/GAS_world_NewFormat.zip",
+      "published": "updated monthly; retrieved vintage runs to 2026-06 for Japan/Korea",
+      "retrieved": "2026-08-26",
+      "used_for": "M28 staging: monthly LNG import shapes for Japan, South Korea, China, India (winter/summer ratios 1.45 / 1.55 / 1.69 / 1.07) — Japan and Korea burn on arrival, so their import shape IS consumption-shaped"
+    },
+    "eia_steo_m": {
+      "title": "EIA Short-Term Energy Outlook — full monthly tables workbook (STEO_m.xlsx), Table 3a world liquid fuels, August 2026 edition",
+      "url": "https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx",
+      "published": "2026-08",
+      "retrieved": "2026-08-26",
+      "used_for": "M28 staging: world liquid fuels consumption by month 2024-2025 — measured seasonal amplitude ±1.9%, the argument that crude demand stays FLAT (flat-by-measurement, not flat-by-omission)"
+    },
+    "fao_giews_briefs": {
+      "title": "FAO GIEWS Country Briefs — BRA, CHN, RUS, UKR, IND, ARG (harvest-calendar statements, quoted verbatim in the staging table)",
+      "url": "https://www.fao.org/giews/countrybrief/country.jsp",
+      "published": "current (2026 briefs)",
+      "retrieved": "2026-08-26",
+      "used_for": "M28 staging: harvest months per country in data/m28_staging/harvest_calendars.json — each claim carries its own quote and tier; Ukraine's brief states planting only, and no brief exists for Canada"
+    },
+    "jrc_mars_jul2026": {
+      "title": "JRC MARS Bulletin — Crop monitoring in Europe — July 2026 — Vol. 34 No 6 (European Commission Joint Research Centre)",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC146186",
+      "published": "2026-07",
+      "retrieved": "2026-08-26",
+      "used_for": "M28 staging: the European winter-crop harvest anchor — completed in the south, progressing elsewhere, as of July 2026 (quoted verbatim)"
     }
   },
   "conversions": {

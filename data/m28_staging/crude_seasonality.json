@@ -1,0 +1,23 @@
+{
+ "what": "World liquid fuels consumption seasonality, measured from EIA STEO monthly history (2024-2025)",
+ "src": "eia_steo_m",
+ "candidate_weights": [
+  0.9743,
+  0.992,
+  0.9834,
+  0.9936,
+  0.9979,
+  1.0119,
+  1.0113,
+  1.0045,
+  1.0105,
+  1.0052,
+  1.0024,
+  1.013
+ ],
+ "max_month": "Dec",
+ "min_month": "Jan",
+ "max_over_min": 1.04,
+ "amplitude_pct": 1.93,
+ "finding": "The measured amplitude is ~2% of the mean. Against this model's shocks (prices moving 160x) that is noise: crude demand stays FLAT, and this record is the argument. Flat-by-measurement, not flat-by-omission."
+}

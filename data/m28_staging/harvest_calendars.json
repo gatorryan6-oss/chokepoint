@@ -1,0 +1,96 @@
+{
+ "what": "Harvest calendars (which months the grain arrives) for the modelled producers, with per-claim provenance tiers. These anchor the M31 production profiles. INPUT side of the circularity split: a harvest calendar is climate, published for decades, and anchors profiles; the stocks cycle is scorecard and anchors nothing.",
+ "retrieved": "2026-08-26",
+ "tiers": "sourced = a document retrieved this session states it (quote given). recollection = training memory, NOT consulted, flagged for checking. A country whose whole entry is recollection gets no profile at M31 unless the human accepts the label.",
+ "countries": {
+  "united_states": {
+   "src": "nass_fcdate10 (Field Crops Usual Planting and Harvesting Dates, Oct 2010, Agricultural Handbook 628 successor)",
+   "tier": "sourced",
+   "crops": {
+    "corn": {"harvest_most_active": "late Sep - mid Nov", "quote": "Illinois 'Sep 23 - Nov 5', Iowa 'Oct 5 - Nov 9' (per-state table, positions cross-checked against the harvested-acres column: IL 11,800 ka, IA 13,400 ka)"},
+    "soybeans": {"harvest_most_active": "late Sep - late Oct", "quote": "Illinois 'Sep 26 - Oct 26', Iowa 'Sep 28 - Oct 20', Minnesota 'Sep 27 - Oct 20'"},
+    "winter_wheat": {"harvest_most_active": "mid Jun - mid Jul", "quote": "Kansas 'Jun 20 - Jul 5' (13th row of the winter wheat table, consistent with its harvest-begin 'Jun 15')"},
+    "spring_wheat": {"harvest_most_active": "Aug - mid Sep", "quote": "North Dakota 'Aug 8 - Sep 13' (acres cross-check 6,300 ka), Montana 'Aug 7 - Sep 6'"},
+    "durum_wheat": {"harvest_most_active": "mid Aug - late Sep", "quote": "North Dakota 'Aug 15 - Sep 23' (acres cross-check 1,570 ka)"}
+   },
+   "blend_note": "The US grain profile is the production-weighted blend: the fall crops (corn+soy, the bulk) put the mass in Sep-Nov; winter wheat adds a Jun-Jul shoulder."
+  },
+  "china": {
+   "src": "fao_giews_chn",
+   "tier": "mixed",
+   "crops": {
+    "winter_wheat_planting": {"months": "by Nov", "tier": "sourced", "quote": "'Planting of the 2026 Main winter wheat crop, accounting for about 90 percent of the total annual output, finalized in November 2025'"},
+    "winter_wheat_harvest": {"months": "Jun", "tier": "recollection", "note": "The brief states planting only. June harvest is recollection - flagged."},
+    "maize_harvest": {"months": "Oct", "tier": "sourced", "quote": "'Unseasonal heavy rains at harvest period in October 2025 resulted in localized crop losses'"}
+   }
+  },
+  "india": {
+   "src": "fao_giews_ind",
+   "tier": "sourced",
+   "crops": {
+    "rabi_wheat_harvest": {"months": "from late Mar", "quote": "'Harvesting of the 2026 Rabi wheat crop, which is almost entirely irrigated, is expected to start in late March'"},
+    "kharif_rice_harvest": {"months": "by Jan", "quote": "'The 2025/26 main Kharif paddy crop, which accounts for about 80 percent of the annual output, was harvested by January 2026'"},
+    "kharif_maize_harvest": {"months": "Nov", "quote": "'the main Kharif maize crop was harvested last November'"},
+    "rabi_maize_harvest": {"months": "to May", "quote": "'Harvesting of the 2025 secondary Rabi maize crop is underway and is expected to conclude by May'"}
+   }
+  },
+  "brazil": {
+   "src": "fao_giews_bra",
+   "tier": "mixed",
+   "crops": {
+    "maize_first_season_harvest": {"months": "from Feb", "tier": "sourced", "quote": "'The harvest of the 2026 first minor maize season crop started last February in the main producing southern regions'"},
+    "maize_main_season": {"months": "sown to Mar, harvested from ~Jun", "tier": "mixed", "quote": "'Sowing operations of the 2026 main maize season crop...are underway and expected to conclude in March' - the Jun-Aug harvest window that follows is recollection, flagged"},
+    "wheat_planting": {"months": "from Apr", "tier": "sourced", "quote": "'Planting operations of the 2026 wheat season are expected to start next April'"},
+    "soybeans_harvest": {"months": "Feb-Apr", "tier": "recollection", "note": "The brief did not state soybean months. Feb-Apr is recollection - flagged, and soy is most of Brazil's tonnage."}
+   }
+  },
+  "russia": {
+   "src": "fao_giews_rus",
+   "tier": "sourced",
+   "crops": {
+    "winter_cereals_harvest": {"months": "Jul-Aug", "quote": "'Planting of the 2026 winter cereal crops, mostly wheat and barley, to be harvested from July onwards, was concluded in November 2025' and 'Harvesting of the 2025 winter cereal crop was completed in August 2025'"},
+    "spring_cereals_harvest": {"months": "to Nov", "quote": "'harvesting of spring cereals finalized last November'"}
+   }
+  },
+  "ukraine": {
+   "src": "fao_giews_ukr",
+   "tier": "mostly recollection",
+   "crops": {
+    "winter_wheat_planting": {"months": "by Nov", "tier": "sourced", "quote": "'The planting of 2026 winter cereal crops, primarily wheat, was completed last November'"},
+    "harvest": {"months": "Jul-Oct", "tier": "recollection", "note": "The brief states no harvest months (war reporting displaced the calendar boilerplate). Jul (wheat) - Oct (maize) is recollection; the Russia analogy is NOT a citation. Flagged."}
+   }
+  },
+  "argentina": {
+   "src": "fao_giews_arg",
+   "tier": "sourced",
+   "crops": {
+    "wheat_harvest": {"months": "Nov-Jan", "quote": "'The harvest of 2025 wheat and barley crops finalized in January 2026'"},
+    "maize_harvest": {"months": "from Mar", "quote": "'Sowing of the 2026 maize crop, to be harvested from March 2026, concluded in central regions' and 'maize harvested in March 2025'"}
+   }
+  },
+  "europe_med": {
+   "src": "jrc_mars_jul2026",
+   "tier": "sourced",
+   "crops": {
+    "winter_crops_harvest": {"months": "Jun-Aug (south completes first)", "quote": "'Repeated heatwaves shortened the grain-filling phase of winter crops and brought forward the harvest, which has already been completed in the south and is progressing elsewhere' (JRC MARS Bulletin Vol. 34 No 6, July 2026)"}
+   },
+   "note": "The model's big European grain producer is europe_med; the MARS bulletin covers the EU. Southern completion by early July anchors a Jun-Jul harvest for the Mediterranean node, with the northern tail in Jul-Aug."
+  },
+  "canada": {
+   "src": null,
+   "tier": "recollection",
+   "note": "No GIEWS brief exists for Canada (page returns a parameter error - checked 2026-08-26). Aug-Oct harvest (spring wheat + canola) is recollection - flagged. No profile at M31 unless the human accepts the label."
+  },
+  "australia": {
+   "src": null,
+   "tier": "recollection",
+   "note": "ABARES Australian Crop Report refused retrieval twice (timeout, connection reset - 2026-08-26). Nov-Jan winter-crop harvest is recollection - flagged. Southern hemisphere: its harvest is antiphase to the northern producers, which matters for the world cycle. No profile at M31 unless the human accepts the label."
+  }
+ },
+ "not_obtained": [
+  "FAO cropcalendar.apps.fao.org - JS application, no fetchable API found (probe returned the SPA shell)",
+  "AMIS crop calendars page - JS application, no text content",
+  "ABARES Australian Crop Report - timeout then ECONNRESET, twice",
+  "GIEWS Canada - no such country page"
+ ]
+}

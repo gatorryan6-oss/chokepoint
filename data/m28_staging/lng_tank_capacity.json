@@ -1,0 +1,2085 @@
+{
+ "what": "LNG tank capacity at import (regasification) terminals, per country, summed from per-terminal rows",
+ "src": "giignl_2026",
+ "retrieved": "2026-08-26",
+ "state_described": "end of 2025, per the 2026 edition's tables",
+ "density_band_t_per_m3": {
+  "value": [
+   0.42,
+   0.45
+  ],
+  "src": "clng_physics",
+  "note": "LNG density 420-450 kg/m3; both ends carried, curation picks with the band stated. Gross tank volume, not working volume - no working-volume fraction was retrieved."
+ },
+ "parse_coverage": {
+  "rows_parsed": 202,
+  "candidate_lines_unparsed": 3,
+  "unparsed_samples": [
+   "Dabhol Expansion Onshore N/A N/A N/A 2.1 Konkan LNG Ltd. Gail - - 2025",
+   "Taichung Expansion Onshore N/A N/A N/A 1.9 CPC CPC - 2025",
+   "Zeebrugge Expansion Onshore N/A N/A N/A 1.0 Fluxys LNG Fluxys LNG - - 2025"
+  ],
+  "note": "Unparsed candidates are wrapped table rows the regex missed. They are counted so the coverage is a number, not an impression."
+ },
+ "note_france": "France is mapped to europe_nw whole; Fos-sur-Mer (Mediterranean) makes that a flagged judgement, argued at M31.",
+ "countries": {
+  "China": {
+   "terminals": 36,
+   "cap_m3": 28178000,
+   "cap_mt_at_0.420": 11.8348,
+   "cap_mt_at_0.450": 12.6801,
+   "suggested_node": "china"
+  },
+  "Japan": {
+   "terminals": 38,
+   "cap_m3": 19978200,
+   "cap_mt_at_0.420": 8.3908,
+   "cap_mt_at_0.450": 8.9902,
+   "suggested_node": "japan"
+  },
+  "Korea": {
+   "terminals": 8,
+   "cap_m3": 14920000,
+   "cap_mt_at_0.420": 6.2664,
+   "cap_mt_at_0.450": 6.714,
+   "suggested_node": "south_korea"
+  },
+  "USA": {
+   "terminals": 9,
+   "cap_m3": 4685000,
+   "cap_mt_at_0.420": 1.9677,
+   "cap_mt_at_0.450": 2.1082,
+   "suggested_node": null
+  },
+  "India": {
+   "terminals": 8,
+   "cap_m3": 3822000,
+   "cap_mt_at_0.420": 1.6052,
+   "cap_mt_at_0.450": 1.7199,
+   "suggested_node": "india"
+  },
+  "Spain": {
+   "terminals": 7,
+   "cap_m3": 3536500,
+   "cap_mt_at_0.420": 1.4853,
+   "cap_mt_at_0.450": 1.5914,
+   "suggested_node": "europe_med"
+  },
+  "Egypt": {
+   "terminals": 7,
+   "cap_m3": 2727000,
+   "cap_mt_at_0.420": 1.1453,
+   "cap_mt_at_0.450": 1.2271,
+   "suggested_node": "north_africa"
+  },
+  "UK": {
+   "terminals": 3,
+   "cap_m3": 2095000,
+   "cap_mt_at_0.420": 0.8799,
+   "cap_mt_at_0.450": 0.9427,
+   "suggested_node": "united_kingdom"
+  },
+  "Taiwan": {
+   "terminals": 3,
+   "cap_m3": 1970000,
+   "cap_mt_at_0.420": 0.8274,
+   "cap_mt_at_0.450": 0.8865,
+   "suggested_node": null
+  },
+  "Brazil": {
+   "terminals": 9,
+   "cap_m3": 1768700,
+   "cap_mt_at_0.420": 0.7429,
+   "cap_mt_at_0.450": 0.7959,
+   "suggested_node": "brazil"
+  },
+  "Thailand": {
+   "terminals": 2,
+   "cap_m3": 1140000,
+   "cap_mt_at_0.420": 0.4788,
+   "cap_mt_at_0.450": 0.513,
+   "suggested_node": "southeast_asia"
+  },
+  "Italy": {
+   "terminals": 9,
+   "cap_m3": 1138300,
+   "cap_mt_at_0.420": 0.4781,
+   "cap_mt_at_0.450": 0.5122,
+   "suggested_node": "europe_med"
+  },
+  "Indonesia": {
+   "terminals": 6,
+   "cap_m3": 1124000,
+   "cap_mt_at_0.420": 0.4721,
+   "cap_mt_at_0.450": 0.5058,
+   "suggested_node": "southeast_asia"
+  },
+  "Mexico": {
+   "terminals": 5,
+   "cap_m3": 1101050,
+   "cap_mt_at_0.420": 0.4624,
+   "cap_mt_at_0.450": 0.4955,
+   "suggested_node": "mexico"
+  },
+  "Norway": {
+   "terminals": 5,
+   "cap_m3": 1076500,
+   "cap_mt_at_0.420": 0.4521,
+   "cap_mt_at_0.450": 0.4844,
+   "suggested_node": "europe_nw"
+  },
+  "Türkiye": {
+   "terminals": 5,
+   "cap_m3": 1055000,
+   "cap_mt_at_0.420": 0.4431,
+   "cap_mt_at_0.450": 0.4748,
+   "suggested_node": "turkey"
+  },
+  "Philippines": {
+   "terminals": 2,
+   "cap_m3": 986400,
+   "cap_mt_at_0.420": 0.4143,
+   "cap_mt_at_0.450": 0.4439,
+   "suggested_node": "southeast_asia"
+  },
+  "France": {
+   "terminals": 4,
+   "cap_m3": 915000,
+   "cap_mt_at_0.420": 0.3843,
+   "cap_mt_at_0.450": 0.4118,
+   "suggested_node": "europe_nw"
+  },
+  "Finland": {
+   "terminals": 5,
+   "cap_m3": 859400,
+   "cap_mt_at_0.420": 0.3609,
+   "cap_mt_at_0.450": 0.3867,
+   "suggested_node": "europe_nw"
+  },
+  "Netherlands": {
+   "terminals": 2,
+   "cap_m3": 735000,
+   "cap_mt_at_0.420": 0.3087,
+   "cap_mt_at_0.450": 0.3307,
+   "suggested_node": "europe_nw"
+  },
+  "Germany": {
+   "terminals": 5,
+   "cap_m3": 628000,
+   "cap_mt_at_0.420": 0.2638,
+   "cap_mt_at_0.450": 0.2826,
+   "suggested_node": "europe_nw"
+  },
+  "Belgium": {
+   "terminals": 1,
+   "cap_m3": 566000,
+   "cap_mt_at_0.420": 0.2377,
+   "cap_mt_at_0.450": 0.2547,
+   "suggested_node": "europe_nw"
+  },
+  "Chile": {
+   "terminals": 2,
+   "cap_m3": 521000,
+   "cap_mt_at_0.420": 0.2188,
+   "cap_mt_at_0.450": 0.2344,
+   "suggested_node": null
+  },
+  "Colombia": {
+   "terminals": 3,
+   "cap_m3": 467000,
+   "cap_mt_at_0.420": 0.1961,
+   "cap_mt_at_0.450": 0.2102,
+   "suggested_node": null
+  },
+  "Malaysia": {
+   "terminals": 2,
+   "cap_m3": 460000,
+   "cap_mt_at_0.420": 0.1932,
+   "cap_mt_at_0.450": 0.207,
+   "suggested_node": "southeast_asia"
+  },
+  "Greece": {
+   "terminals": 2,
+   "cap_m3": 378600,
+   "cap_mt_at_0.420": 0.159,
+   "cap_mt_at_0.450": 0.1704,
+   "suggested_node": "europe_med"
+  },
+  "Pakistan": {
+   "terminals": 2,
+   "cap_m3": 320900,
+   "cap_mt_at_0.420": 0.1348,
+   "cap_mt_at_0.450": 0.1444,
+   "suggested_node": null
+  },
+  "UAE": {
+   "terminals": 2,
+   "cap_m3": 301800,
+   "cap_mt_at_0.420": 0.1268,
+   "cap_mt_at_0.450": 0.1358,
+   "suggested_node": null
+  },
+  "Vietnam": {
+   "terminals": 2,
+   "cap_m3": 300000,
+   "cap_mt_at_0.420": 0.126,
+   "cap_mt_at_0.450": 0.135,
+   "suggested_node": "southeast_asia"
+  },
+  "Bangladesh": {
+   "terminals": 2,
+   "cap_m3": 276000,
+   "cap_mt_at_0.420": 0.1159,
+   "cap_mt_at_0.450": 0.1242,
+   "suggested_node": null
+  },
+  "Jamaica": {
+   "terminals": 2,
+   "cap_m3": 177000,
+   "cap_mt_at_0.420": 0.0743,
+   "cap_mt_at_0.450": 0.0796,
+   "suggested_node": null
+  },
+  "Puerto Rico": {
+   "terminals": 1,
+   "cap_m3": 160000,
+   "cap_mt_at_0.420": 0.0672,
+   "cap_mt_at_0.450": 0.072,
+   "suggested_node": null
+  },
+  "Croatia": {
+   "terminals": 1,
+   "cap_m3": 140206,
+   "cap_mt_at_0.420": 0.0589,
+   "cap_mt_at_0.450": 0.0631,
+   "suggested_node": "europe_med"
+  },
+  "Sweden": {
+   "terminals": 2,
+   "cap_m3": 50000,
+   "cap_mt_at_0.420": 0.021,
+   "cap_mt_at_0.450": 0.0225,
+   "suggested_node": "europe_nw"
+  }
+ },
+ "terminals": [
+  {
+   "region": "AMERICAS",
+   "country": "Brazil",
+   "site": "Excelerate Sequoia (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 173400,
+   "mtpa": 5.6
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Brazil",
+   "site": "Energos Celsius (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 160000,
+   "mtpa": 6.0
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Brazil",
+   "site": "Excelerate Experience (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 173400,
+   "mtpa": 6.0
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Brazil",
+   "site": "Höegh Giant (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 138000,
+   "mtpa": 1.9
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Brazil",
+   "site": "BW Magna (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 173400,
+   "mtpa": 5.6
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Brazil",
+   "site": "LNGt Powership Asia (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 127500,
+   "mtpa": 0.5
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Brazil",
+   "site": "Energos Nanook (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 5.6
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Brazil",
+   "site": "de São Paulo (TRSP), Santos",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 173000,
+   "mtpa": 3.7
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Brazil",
+   "site": "Canada Saint John, New Brunswick",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 480000,
+   "mtpa": 7.4
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Chile",
+   "site": "Mejillones",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 187000,
+   "mtpa": 1.5
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Chile",
+   "site": "Quintero",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 334000,
+   "mtpa": 3.8
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Colombia",
+   "site": "Höegh Grace (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 2.9
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Colombia",
+   "site": "Republic Andrés",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 160000,
+   "mtpa": 2.7
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Colombia",
+   "site": "BW Tatiana (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 137000,
+   "mtpa": 2.0
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Jamaica",
+   "site": "Montego Bay",
+   "type": "Onshore",
+   "n_tanks": 7,
+   "cap_m3": 7000,
+   "mtpa": 0.5
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Jamaica",
+   "site": "Höegh Gallant (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 2.8
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Mexico",
+   "site": "Altamira",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 300000,
+   "mtpa": 5.7
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Mexico",
+   "site": "Energia Costa Azul",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 320000,
+   "mtpa": 7.6
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Mexico",
+   "site": "Manzanillo",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 300000,
+   "mtpa": 3.8
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Mexico",
+   "site": "Pichilingue, La Paz",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 1050,
+   "mtpa": 0.8
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Mexico",
+   "site": "Panama Costa Norte",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 180000,
+   "mtpa": 1.5
+  },
+  {
+   "region": "AMERICAS",
+   "country": "Puerto Rico",
+   "site": "Peñuelas",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 160000,
+   "mtpa": 2.0
+  },
+  {
+   "region": "AMERICAS",
+   "country": "USA",
+   "site": "Cameron",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 480000,
+   "mtpa": 11.4
+  },
+  {
+   "region": "AMERICAS",
+   "country": "USA",
+   "site": "Cove Point",
+   "type": "Onshore",
+   "n_tanks": 7,
+   "cap_m3": 700000,
+   "mtpa": 13.7
+  },
+  {
+   "region": "AMERICAS",
+   "country": "USA",
+   "site": "Elba Island",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 550000,
+   "mtpa": 12.4
+  },
+  {
+   "region": "AMERICAS",
+   "country": "USA",
+   "site": "Everett",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 155000,
+   "mtpa": 5.1
+  },
+  {
+   "region": "AMERICAS",
+   "country": "USA",
+   "site": "Freeport",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 480000,
+   "mtpa": 13.2
+  },
+  {
+   "region": "AMERICAS",
+   "country": "USA",
+   "site": "Golden Pass",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 775000,
+   "mtpa": 15.7
+  },
+  {
+   "region": "AMERICAS",
+   "country": "USA",
+   "site": "Gulf LNG",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 320000,
+   "mtpa": 8.8
+  },
+  {
+   "region": "AMERICAS",
+   "country": "USA",
+   "site": "Lake Charles",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 425000,
+   "mtpa": 17.9
+  },
+  {
+   "region": "AMERICAS",
+   "country": "USA",
+   "site": "Sabine Pass",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 800000,
+   "mtpa": 30.4
+  },
+  {
+   "region": "ASIA",
+   "country": "Bangladesh",
+   "site": "Excelerate Excellence (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 138000,
+   "mtpa": 3.8
+  },
+  {
+   "region": "ASIA",
+   "country": "Bangladesh",
+   "site": "Summit LNG (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 138000,
+   "mtpa": 3.8
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Beihai, Guangxi",
+   "type": "Onshore",
+   "n_tanks": 6,
+   "cap_m3": 1040000,
+   "mtpa": 6.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Binhai, Jiangsu",
+   "type": "Onshore",
+   "n_tanks": 10,
+   "cap_m3": 2500000,
+   "mtpa": 6.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Caofeidian (Tangshan), Hebei",
+   "type": "Onshore",
+   "n_tanks": 8,
+   "cap_m3": 1280000,
+   "mtpa": 10.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Chaozhou, Guangdong",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 600000,
+   "mtpa": 6.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Dalian, Liaoning",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 480000,
+   "mtpa": 6.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Diefu, Shenzhen",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 640000,
+   "mtpa": 4.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Dongguan, Guangdong",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 160000,
+   "mtpa": 1.5
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Fangchenggang, Guangxi",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 60000,
+   "mtpa": 0.6
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "GDLNG",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 640000,
+   "mtpa": 6.8
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Hua'an, Guangdong",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 80000,
+   "mtpa": 0.8
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Huizhou",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 600000,
+   "mtpa": 4.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Jiaxing, Zhejiang",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 200000,
+   "mtpa": 1.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Nansha, Guangzhou",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 320000,
+   "mtpa": 1.1
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Ningbo, Zhejiang",
+   "type": "Onshore",
+   "n_tanks": 6,
+   "cap_m3": 960000,
+   "mtpa": 6.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Putian, Fujian",
+   "type": "Onshore",
+   "n_tanks": 6,
+   "cap_m3": 960000,
+   "mtpa": 6.3
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Qidong, Jiangsu",
+   "type": "Onshore",
+   "n_tanks": 6,
+   "cap_m3": 820000,
+   "mtpa": 4.9
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Qingdao, Shandong",
+   "type": "Onshore",
+   "n_tanks": 7,
+   "cap_m3": 1230000,
+   "mtpa": 11.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Rudong, Jiangsu",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 1080000,
+   "mtpa": 10.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Shennan, Hainan",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 40000,
+   "mtpa": 0.6
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Suntien, Tangshan",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 800000,
+   "mtpa": 5.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Tianjin (PipeChina)",
+   "type": "Onshore",
+   "n_tanks": 7,
+   "cap_m3": 1480000,
+   "mtpa": 6.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Tianjin LNG (Sinopec)",
+   "type": "Onshore",
+   "n_tanks": 9,
+   "cap_m3": 1740000,
+   "mtpa": 10.8
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Tianjin Nangang",
+   "type": "Onshore",
+   "n_tanks": 10,
+   "cap_m3": 2040000,
+   "mtpa": 12.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Wenzhou, Zhejiang",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 800000,
+   "mtpa": 3.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Wuhaogou, Shanghai",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 320000,
+   "mtpa": 1.5
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Yangjiang",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 320000,
+   "mtpa": 2.8
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Yangpu, Hainan",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 320000,
+   "mtpa": 3.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Yangshan, Shanghai",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 895000,
+   "mtpa": 6.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Expansion",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 880000,
+   "mtpa": 6.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Yuedong, Guangdong",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 480000,
+   "mtpa": 5.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Zhangzhou, Fujian",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 480000,
+   "mtpa": 3.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Zhoushan, Zhejiang",
+   "type": "Onshore",
+   "n_tanks": 8,
+   "cap_m3": 640000,
+   "mtpa": 5.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "expansion",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 880000,
+   "mtpa": 3.5
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Zhuangyuanao",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 320000,
+   "mtpa": 1.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Zhuhai, Guangdong",
+   "type": "Onshore",
+   "n_tanks": 8,
+   "cap_m3": 1830000,
+   "mtpa": 7.0
+  },
+  {
+   "region": "ASIA",
+   "country": "China",
+   "site": "Bauhinia Spirit (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 263000,
+   "mtpa": 4.4
+  },
+  {
+   "region": "ASIA",
+   "country": "India",
+   "site": "Chhara LNG",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 400000,
+   "mtpa": 5.0
+  },
+  {
+   "region": "ASIA",
+   "country": "India",
+   "site": "Dabhol",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 480000,
+   "mtpa": 2.9
+  },
+  {
+   "region": "ASIA",
+   "country": "India",
+   "site": "Dahej",
+   "type": "Onshore",
+   "n_tanks": 8,
+   "cap_m3": 1272000,
+   "mtpa": 17.5
+  },
+  {
+   "region": "ASIA",
+   "country": "India",
+   "site": "Dhamra",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 360000,
+   "mtpa": 5.0
+  },
+  {
+   "region": "ASIA",
+   "country": "India",
+   "site": "Ennore",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 360000,
+   "mtpa": 5.0
+  },
+  {
+   "region": "ASIA",
+   "country": "India",
+   "site": "Hazira",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 320000,
+   "mtpa": 5.2
+  },
+  {
+   "region": "ASIA",
+   "country": "India",
+   "site": "Kochi",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 310000,
+   "mtpa": 5.0
+  },
+  {
+   "region": "ASIA",
+   "country": "India",
+   "site": "Mundra",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 320000,
+   "mtpa": 5.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Indonesia",
+   "site": "Arun Regas",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 508000,
+   "mtpa": 3.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Indonesia",
+   "site": "Jawa Satu (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 2.2
+  },
+  {
+   "region": "ASIA",
+   "country": "Indonesia",
+   "site": "Lampung, Sumatra",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 2.7
+  },
+  {
+   "region": "ASIA",
+   "country": "Indonesia",
+   "site": "Hua Xiang (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 14000,
+   "mtpa": 0.2
+  },
+  {
+   "region": "ASIA",
+   "country": "Indonesia",
+   "site": "Nusantara Regas Satu (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 236000,
+   "mtpa": 3.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Indonesia",
+   "site": "Karunia Dewata (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 26000,
+   "mtpa": 0.4
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Chita",
+   "type": "Onshore",
+   "n_tanks": 7,
+   "cap_m3": 640000,
+   "mtpa": 10.9
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Chita Kyodo",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 300000,
+   "mtpa": 7.5
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Chita-Midorihama Works",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 620000,
+   "mtpa": 7.7
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Futtsu",
+   "type": "Onshore",
+   "n_tanks": 12,
+   "cap_m3": 1360000,
+   "mtpa": 22.9
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Hachinohe",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 280000,
+   "mtpa": 1.1
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Hatsukaichi",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 170000,
+   "mtpa": 0.8
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Hibiki",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 360000,
+   "mtpa": 2.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Higashi-Ohgishima",
+   "type": "Onshore",
+   "n_tanks": 9,
+   "cap_m3": 540000,
+   "mtpa": 13.2
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Himeji",
+   "type": "Onshore",
+   "n_tanks": 8,
+   "cap_m3": 740000,
+   "mtpa": 6.7
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Himeji LNG",
+   "type": "Onshore",
+   "n_tanks": 7,
+   "cap_m3": 520000,
+   "mtpa": 8.1
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Hitachi",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 460000,
+   "mtpa": 5.3
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Ishikari",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 840000,
+   "mtpa": 4.6
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Joetsu",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 540000,
+   "mtpa": 4.2
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Kagoshima",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 86000,
+   "mtpa": 0.3
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Kawagoe",
+   "type": "Onshore",
+   "n_tanks": 6,
+   "cap_m3": 840000,
+   "mtpa": 8.7
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Kushiro",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 10000,
+   "mtpa": 0.1
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Minato",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 80000,
+   "mtpa": 0.3
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Mizushima",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 320000,
+   "mtpa": 2.9
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Naoetsu",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 360000,
+   "mtpa": 2.1
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Negishi",
+   "type": "Onshore",
+   "n_tanks": 10,
+   "cap_m3": 870000,
+   "mtpa": 11.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Niigata",
+   "type": "Onshore",
+   "n_tanks": 8,
+   "cap_m3": 720000,
+   "mtpa": 8.5
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Niihama",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 230000,
+   "mtpa": 1.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Ohgishima",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 850000,
+   "mtpa": 10.2
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Oita",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 460000,
+   "mtpa": 5.4
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Sakai",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 560000,
+   "mtpa": 6.4
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Sakaide",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 180000,
+   "mtpa": 1.2
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Senboku I",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 230000,
+   "mtpa": 1.9
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Senboku II",
+   "type": "Onshore",
+   "n_tanks": 16,
+   "cap_m3": 1435000,
+   "mtpa": 10.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Shin-Sendai",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 320000,
+   "mtpa": 1.7
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Sodegaura",
+   "type": "Onshore",
+   "n_tanks": 30,
+   "cap_m3": 2360000,
+   "mtpa": 29.3
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Sodeshi",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 337200,
+   "mtpa": 2.9
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Soma",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 460000,
+   "mtpa": 1.5
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Tobata",
+   "type": "Onshore",
+   "n_tanks": 8,
+   "cap_m3": 480000,
+   "mtpa": 7.6
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Toyama Shinko",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 180000,
+   "mtpa": 1.8
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Yanai",
+   "type": "Onshore",
+   "n_tanks": 6,
+   "cap_m3": 480000,
+   "mtpa": 2.3
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Yokkaichi LNG Center",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 320000,
+   "mtpa": 6.4
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Yokkaichi Works",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 160000,
+   "mtpa": 2.1
+  },
+  {
+   "region": "ASIA",
+   "country": "Japan",
+   "site": "Yoshinoura",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 280000,
+   "mtpa": 0.8
+  },
+  {
+   "region": "ASIA",
+   "country": "Malaysia",
+   "site": "(wrapped) Tenaga Satu (FSU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 260000,
+   "mtpa": 3.8
+  },
+  {
+   "region": "ASIA",
+   "country": "Malaysia",
+   "site": "Pengerang",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 200000,
+   "mtpa": 3.5
+  },
+  {
+   "region": "ASIA",
+   "country": "Pakistan",
+   "site": "BW Integrity (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 5.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Pakistan",
+   "site": "Excelerate Exquisite (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 150900,
+   "mtpa": 4.8
+  },
+  {
+   "region": "ASIA",
+   "country": "Philippines",
+   "site": "BW Batangas (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 162400,
+   "mtpa": 5.3
+  },
+  {
+   "region": "ASIA",
+   "country": "Philippines",
+   "site": "Singapore Jurong",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 824000,
+   "mtpa": 9.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Korea",
+   "site": "Boryeong",
+   "type": "Onshore",
+   "n_tanks": 7,
+   "cap_m3": 1400000,
+   "mtpa": 10.8
+  },
+  {
+   "region": "ASIA",
+   "country": "Korea",
+   "site": "Gwangyang",
+   "type": "Onshore",
+   "n_tanks": 6,
+   "cap_m3": 930000,
+   "mtpa": 7.1
+  },
+  {
+   "region": "ASIA",
+   "country": "Korea",
+   "site": "Incheon",
+   "type": "Onshore",
+   "n_tanks": 23,
+   "cap_m3": 3480000,
+   "mtpa": 54.9
+  },
+  {
+   "region": "ASIA",
+   "country": "Korea",
+   "site": "Jeju",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 90000,
+   "mtpa": 1.1
+  },
+  {
+   "region": "ASIA",
+   "country": "Korea",
+   "site": "Pyeong-Taek",
+   "type": "Onshore",
+   "n_tanks": 23,
+   "cap_m3": 3360000,
+   "mtpa": 41.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Korea",
+   "site": "Samcheok",
+   "type": "Onshore",
+   "n_tanks": 12,
+   "cap_m3": 2610000,
+   "mtpa": 11.6
+  },
+  {
+   "region": "ASIA",
+   "country": "Korea",
+   "site": "Tong-Yeong",
+   "type": "Onshore",
+   "n_tanks": 17,
+   "cap_m3": 2620000,
+   "mtpa": 26.5
+  },
+  {
+   "region": "ASIA",
+   "country": "Korea",
+   "site": "Ulsan",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 430000,
+   "mtpa": 3.5
+  },
+  {
+   "region": "ASIA",
+   "country": "Taiwan",
+   "site": "Guantang",
+   "type": "Onshore",
+   "n_tanks": 6,
+   "cap_m3": 320000,
+   "mtpa": 3.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Taiwan",
+   "site": "Taichung",
+   "type": "Onshore",
+   "n_tanks": 6,
+   "cap_m3": 960000,
+   "mtpa": 6.1
+  },
+  {
+   "region": "ASIA",
+   "country": "Taiwan",
+   "site": "Yung-An",
+   "type": "Onshore",
+   "n_tanks": 6,
+   "cap_m3": 690000,
+   "mtpa": 12.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Thailand",
+   "site": "LNG Map Ta Phut Terminal 1",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 640000,
+   "mtpa": 11.5
+  },
+  {
+   "region": "ASIA",
+   "country": "Thailand",
+   "site": "LNG Map Ta Phut Terminal 2",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 500000,
+   "mtpa": 7.5
+  },
+  {
+   "region": "ASIA",
+   "country": "Vietnam",
+   "site": "Cai Mep LNG (Hai Linh)",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 120000,
+   "mtpa": 3.0
+  },
+  {
+   "region": "ASIA",
+   "country": "Vietnam",
+   "site": "Thi Vai",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 180000,
+   "mtpa": 1.1
+  },
+  {
+   "region": "EUROPE",
+   "country": "Belgium",
+   "site": "Zeebrugge",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 566000,
+   "mtpa": 11.3
+  },
+  {
+   "region": "EUROPE",
+   "country": "Croatia",
+   "site": "LNG Croatia (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 140206,
+   "mtpa": 2.8
+  },
+  {
+   "region": "EUROPE",
+   "country": "Finland",
+   "site": "Hamina",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 30000,
+   "mtpa": 0.2
+  },
+  {
+   "region": "EUROPE",
+   "country": "Finland",
+   "site": "Excelerate Exemplar (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 150900,
+   "mtpa": 2.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "Finland",
+   "site": "Pori",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 28500,
+   "mtpa": 0.1
+  },
+  {
+   "region": "EUROPE",
+   "country": "Finland",
+   "site": "Tornio Manga",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 50000,
+   "mtpa": 0.4
+  },
+  {
+   "region": "EUROPE",
+   "country": "Finland",
+   "site": "30.5 MTPA Dunkerque LNG",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 600000,
+   "mtpa": 9.6
+  },
+  {
+   "region": "EUROPE",
+   "country": "France",
+   "site": "Fos Cavaou",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 330000,
+   "mtpa": 8.0
+  },
+  {
+   "region": "EUROPE",
+   "country": "France",
+   "site": "Fos Tonkin",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 80000,
+   "mtpa": 1.2
+  },
+  {
+   "region": "EUROPE",
+   "country": "France",
+   "site": "Cape Ann (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 145000,
+   "mtpa": 3.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "France",
+   "site": "Montoir-de-Bretagne",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 360000,
+   "mtpa": 8.0
+  },
+  {
+   "region": "EUROPE",
+   "country": "Germany",
+   "site": "Höegh Gannet (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 3.8
+  },
+  {
+   "region": "EUROPE",
+   "country": "Germany",
+   "site": "Neptune (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 145000,
+   "mtpa": 3.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "Germany",
+   "site": "Excelerate Excelsior (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 138000,
+   "mtpa": 4.5
+  },
+  {
+   "region": "EUROPE",
+   "country": "Germany",
+   "site": "Höegh Esperanza (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 5.3
+  },
+  {
+   "region": "EUROPE",
+   "country": "Germany",
+   "site": "Gibraltar Gibraltar",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 5000,
+   "mtpa": 0.1
+  },
+  {
+   "region": "EUROPE",
+   "country": "Greece",
+   "site": "Alexandroupolis (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 153600,
+   "mtpa": 4.0
+  },
+  {
+   "region": "EUROPE",
+   "country": "Greece",
+   "site": "Revithoussa",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 225000,
+   "mtpa": 5.1
+  },
+  {
+   "region": "EUROPE",
+   "country": "Italy",
+   "site": "Oristano, Sardinia",
+   "type": "Onshore",
+   "n_tanks": 6,
+   "cap_m3": 10800,
+   "mtpa": 0.2
+  },
+  {
+   "region": "EUROPE",
+   "country": "Italy",
+   "site": "Panigaglia",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 85000,
+   "mtpa": 2.6
+  },
+  {
+   "region": "EUROPE",
+   "country": "Italy",
+   "site": "Italis LNG (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 3.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "Italy",
+   "site": "Ravenna",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 20000,
+   "mtpa": 0.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "Italy",
+   "site": "BW Singapore (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 3.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "Italy",
+   "site": "(Gravity-Based Structure)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 250000,
+   "mtpa": 7.0
+  },
+  {
+   "region": "EUROPE",
+   "country": "Italy",
+   "site": "Toscana (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 137500,
+   "mtpa": 3.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "Italy",
+   "site": "Independence (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 2.9
+  },
+  {
+   "region": "EUROPE",
+   "country": "Italy",
+   "site": "(wrapped) (FSU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 125000,
+   "mtpa": 0.5
+  },
+  {
+   "region": "EUROPE",
+   "country": "Netherlands",
+   "site": "(wrapped) Igloo FSRU's",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 195000,
+   "mtpa": 5.9
+  },
+  {
+   "region": "EUROPE",
+   "country": "Netherlands",
+   "site": "Gate",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 540000,
+   "mtpa": 9.9
+  },
+  {
+   "region": "EUROPE",
+   "country": "Norway",
+   "site": "Fredrikstad",
+   "type": "Onshore",
+   "n_tanks": 9,
+   "cap_m3": 5900,
+   "mtpa": 0.1
+  },
+  {
+   "region": "EUROPE",
+   "country": "Norway",
+   "site": "Mosjøen",
+   "type": "Onshore",
+   "n_tanks": 8,
+   "cap_m3": 6500,
+   "mtpa": 0.4
+  },
+  {
+   "region": "EUROPE",
+   "country": "Norway",
+   "site": "Poland Świnoujście",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 500000,
+   "mtpa": 6.1
+  },
+  {
+   "region": "EUROPE",
+   "country": "Norway",
+   "site": "Portugal Sines",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 390000,
+   "mtpa": 5.6
+  },
+  {
+   "region": "EUROPE",
+   "country": "Norway",
+   "site": "Russia Kaliningrad",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 174100,
+   "mtpa": 2.0
+  },
+  {
+   "region": "EUROPE",
+   "country": "Spain",
+   "site": "Barcelona",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 680000,
+   "mtpa": 12.6
+  },
+  {
+   "region": "EUROPE",
+   "country": "Spain",
+   "site": "Bilbao",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 450000,
+   "mtpa": 5.1
+  },
+  {
+   "region": "EUROPE",
+   "country": "Spain",
+   "site": "Cartagena",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 587000,
+   "mtpa": 8.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "Spain",
+   "site": "El Musel",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 300000,
+   "mtpa": 5.1
+  },
+  {
+   "region": "EUROPE",
+   "country": "Spain",
+   "site": "Huelva",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 619500,
+   "mtpa": 8.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "Spain",
+   "site": "Mugardos",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 300000,
+   "mtpa": 2.6
+  },
+  {
+   "region": "EUROPE",
+   "country": "Spain",
+   "site": "Sagunto",
+   "type": "Onshore",
+   "n_tanks": 4,
+   "cap_m3": 600000,
+   "mtpa": 6.4
+  },
+  {
+   "region": "EUROPE",
+   "country": "Sweden",
+   "site": "Lysekil",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 30000,
+   "mtpa": 0.2
+  },
+  {
+   "region": "EUROPE",
+   "country": "Sweden",
+   "site": "Nynashamn",
+   "type": "Onshore",
+   "n_tanks": 1,
+   "cap_m3": 20000,
+   "mtpa": 0.4
+  },
+  {
+   "region": "EUROPE",
+   "country": "Türkiye",
+   "site": "Ertuğrul Gazi (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 5.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "Türkiye",
+   "site": "FSRU Turquoise (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 5.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "Türkiye",
+   "site": "Izmir Aliaga",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 280000,
+   "mtpa": 10.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "Türkiye",
+   "site": "Marmara Ereglisi",
+   "type": "Onshore",
+   "n_tanks": 3,
+   "cap_m3": 255000,
+   "mtpa": 8.8
+  },
+  {
+   "region": "EUROPE",
+   "country": "Türkiye",
+   "site": "Saros (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 180000,
+   "mtpa": 5.7
+  },
+  {
+   "region": "EUROPE",
+   "country": "UK",
+   "site": "Dragon",
+   "type": "Onshore",
+   "n_tanks": 2,
+   "cap_m3": 320000,
+   "mtpa": 5.6
+  },
+  {
+   "region": "EUROPE",
+   "country": "UK",
+   "site": "Grain",
+   "type": "Onshore",
+   "n_tanks": 8,
+   "cap_m3": 1000000,
+   "mtpa": 14.3
+  },
+  {
+   "region": "EUROPE",
+   "country": "UK",
+   "site": "South Hook LNG",
+   "type": "Onshore",
+   "n_tanks": 5,
+   "cap_m3": 775000,
+   "mtpa": 15.6
+  },
+  {
+   "region": "MIDDLE EAST",
+   "country": "Egypt",
+   "site": "Energos Power (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 174000,
+   "mtpa": 5.7
+  },
+  {
+   "region": "MIDDLE EAST",
+   "country": "Egypt",
+   "site": "Höegh Galleon (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 170000,
+   "mtpa": 5.7
+  },
+  {
+   "region": "MIDDLE EAST",
+   "country": "Egypt",
+   "site": "Energos Eskimo (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 160000,
+   "mtpa": 5.7
+  },
+  {
+   "region": "MIDDLE EAST",
+   "country": "Egypt",
+   "site": "Energos Winter (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 138000,
+   "mtpa": 3.4
+  },
+  {
+   "region": "MIDDLE EAST",
+   "country": "Egypt",
+   "site": "Energos Force (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 160000,
+   "mtpa": 3.8
+  },
+  {
+   "region": "MIDDLE EAST",
+   "country": "Egypt",
+   "site": "Kuwait Al Zour",
+   "type": "Onshore",
+   "n_tanks": 8,
+   "cap_m3": 1800000,
+   "mtpa": 24.0
+  },
+  {
+   "region": "MIDDLE EAST",
+   "country": "Egypt",
+   "site": "LNGt Powership Africa (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 125000,
+   "mtpa": 0.5
+  },
+  {
+   "region": "MIDDLE EAST",
+   "country": "UAE",
+   "site": "Excelerate Explorer (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 150900,
+   "mtpa": 6.0
+  },
+  {
+   "region": "MIDDLE EAST",
+   "country": "UAE",
+   "site": "Excelerate Express (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 150900,
+   "mtpa": 3.8
+  }
+ ]
+}
