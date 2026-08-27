@@ -3877,3 +3877,169 @@ contested backtest was retuned. Europe still holds only its strategic layer
 case's European draws inherit that. And nothing was done about the
 perfect-foresight edge at month 7, which is a formulation property, not a
 data one.
+
+## M27 — the console: the clock on screen (2026-08-26)
+
+The last milestone of Phase 5, and the one that makes the previous five
+visible. A month scrubber on the console bar; the map draws the selected
+month; node panels gain a price strip, a stock line and months of cover;
+the chokepoint panel gains its per-month shape; the impact report gains a
+timeline. **No restyling — the deferred redesign stays deferred**, and
+every new element borrows the existing tokens.
+
+### The rule that makes a scrubber readable
+
+**A drawn month's flows are ANNUALIZED (× T).** A month's tonnage is 1/T
+of an annual one, so drawing it raw would collapse every arc to its
+minimum width the instant the scrubber moved, and the eye would read that
+as the world shutting down. Multiplying back by T puts each month on the
+same scale the baseline is drawn in, so **an arc's width changes only when
+the world's actual rate of shipping changed** — the only comparison a
+scrubber is for. Verified exactly rather than by eye: on the stationary
+baseline, month 1 annualized reproduces the annual flow set **lane for
+lane with a worst gap of 0.00e+00 Mt and identical widths**.
+
+**LEVELS ARE NEVER ANNUALIZED, and the distinction is test-pinned.** Stock
+is tonnes held, not tonnes per year; scaling it by twelve would be
+nonsense. Flows are rates and get × T; stock levels, draws and fills are
+reported as themselves. Months of cover divides a level by a monthly rate
+(annual consumption ÷ T) and so comes out in months —
+`test_a_stock_level_is_never_annualized` and
+`test_months_of_cover_is_stock_over_that_months_demand` guard both halves,
+because this is exactly the kind of inconsistency that gets "fixed" into
+consistency later by someone tidying up.
+
+**One place deliberately does NOT annualize: the timeline table.** It is
+the CLI's timeline block rendered in a browser, and the checkpoint is that
+the two agree to the digit. Measured side by side, month 3 of the M26
+backtest reads `233.7 | 5.7 | 867.5 | 17.0` in both.
+
+### The rendering choice, measured before it was made
+
+The spec asked for the payload and latency numbers before the decision.
+Measured on the M26 scenario: one layer set is **29.9 KB** and takes
+**7 ms** to build and render; a shock response was **182 KB** on top of a
+~800 ms solve.
+
+| | render all twelve up front | render one per scrub step |
+|---|---|---|
+| payload per solve | 182 → **907 KB** | 182 KB |
+| added server time per solve | **+88 ms** (~10%) | 0 |
+| latency per scrub step | **0 ms** | ~7 ms + a round trip |
+| server state | **none** | a cache of the last solve |
+
+**All twelve, chosen for the last row.** A per-step endpoint cannot
+re-solve — that is ~800 ms — so it would have to cache the last solve
+server-side, and `/api/shock` is a pure `plan → apply → solve → diff` pipe
+with no state at all. The measured cost of keeping it that way is 88 ms
+and half a megabyte on localhost. (The human did not pick between the two
+when asked; the recommendation was taken and is recorded here as
+reversible.)
+
+**A STATIONARY WORLD SHIPS ONE SET, not twelve** — and `stationary` is
+MEASURED, never assumed. `months_view` compares every month's flows
+against month 1 and reports the largest gap; the undisturbed baseline
+comes back stationary at a drift of **3.65e-07 Mt**, which is the same
+figure M24 measured, so the page ships one layer set and the baseline
+payload is **241 KB rather than 569**. A shocked world comes back
+non-stationary (drift 2.07e+01) and gets all twelve. Nothing decides this
+by asking whether a scenario exists; it looks at the numbers, and the raw
+drift rides along in the view model so the flag can never hide the
+measurement it came from.
+
+**The tolerance is solver noise, and that is a measurement too.** 1e-6 Mt
+— one tonne a year — not the 1e-9 used for exact identities, because M24
+had already measured the undisturbed world's month-to-month spread at
+3.65e-07 and found a lane straddling the EPS threshold at 1.05e-06.
+
+**Three things are dropped on the wire, in `app._wire_vm` and only
+there**: arc `path` strings (the rendered SVG already carries the
+geometry), `months[].nodes` and `months[].chokepoints` entirely (they are
+render input the browser never reads — panels get their per-month figures
+from `price_strip`, `stores` and `utilization_by_month`), and every month
+after the first when the world is stationary. The object `mapview` returns
+is untouched, so the tests still read exactly what the renderer did.
+
+### Driven in the live browser, and what it showed
+
+Everything below was read out of the live DOM at `127.0.0.1:5087`, not
+inferred. (Screenshots were unavailable in this session — the browser pane
+was not compositing — so the evidence is the numbers themselves, which is
+the stronger check for this milestone anyway.)
+
+**Scrubbing the M26 backtest**, month by month:
+
+| | arcs drawn | Hormuz | readout |
+|---|---|---|---|
+| the whole year | 96 | 66% | — |
+| month 1 | 82 | 66% | 0.0 Mt unmet · 871 Mt in tanks |
+| month 4 | 78 | **100%** | 10.2 Mt unmet · 855 Mt in tanks · **12.6 Mt drawn** |
+| month 7 | 79 | 62% | 0.0 Mt unmet · 834 Mt in tanks |
+
+The strait saturates **only inside the sourced window**, the tanks build
+ahead of it and draw through it, and the map genuinely redraws. The
+chokepoint panel's per-month strip says the same thing in one line:
+**66 · 66 · 100 · 100 · 100 · 100 · 62 · 62 · 62 · 62 · 62 · 62**.
+
+**The "changes only" view scrubs too**: 50 changed lanes across the year,
+16 in month 1 (the pre-build's reroutes), 43 in month 4, and **0 in month
+10** — after the strait reopens there is nothing left to draw, which is
+the clearest thing the clock put on screen.
+
+**A node panel at month 4** (United States, crude): price strip with month
+4 highlighted at **750** (the forward curve's 750.35), and the SPR line
+reading `month 4 · 66.1 → 53.5 Mt · drew 12.59 Mt · 0.8 months of cover`.
+Both explainers present — the store's boundary rule and the foresight
+warning.
+
+**Both scenario files reproduce their milestones from the picker.** M26:
+bill 52,005.6, timeline rows identical to the CLI. M25: bill 30,751.3,
+stocks drawn 24.6, months in shortage **none**, draws of 16.0 and 8.5 in
+months 3 and 4 — M25's front-loaded dump, on screen.
+
+**Save → clear → reload round-trips both new things.** Saved from the
+console, the file carried `"periods": [3, 6]` on the throttle and the
+contest and the full `authorize_drawdown`, and reloading it reproduced
+52,005.6 to the digit. **Zero console errors throughout.**
+
+### Two things the console was getting wrong, found by driving it
+
+1. **A period-ranged shock looked exactly like a whole-year one.** The
+   modification chips said `Hormuz capacity ×0.1578` whether the throttle
+   ran for four months or twelve — which is precisely the difference
+   between M26's timed backtest and the frozen permanent-shock instrument
+   it is deliberately not. Chips now say `(months 3–6)`.
+2. **`authorize_drawdown` rendered as raw JSON**, because `modLabel` had
+   no case for the op M23 added. It now reads
+   `authorise 23.5 Mt from United States "spr", month 3+` — and says
+   *authorise*, never *draw*, because the op is a permission and the
+   drawing stays the solver's choice.
+
+### Where the numbers live
+
+Every per-month figure on screen exists in `mapview.py` first, where the
+tests read it — the M4 rule with a calendar attached. New there:
+`months_view()`, `month_arcs()`, `month_nodes()`, `month_chokepoints()`,
+`month_delta_arcs()`, `_lane_geometry()`, `_price_strip()`,
+`_stock_lines()`, `_timeline()`, plus `utilization_by_month` on the
+chokepoint panel. The JS formats and reveals; it computes nothing, and the
+SVG is server-generated in **every** state including every month.
+
+`FORESIGHT_EXPLAINER` and `STORE_EXPLAINER` are imported from
+`engine/solve.py` rather than restated, so the console and the CLI cannot
+drift — the same discipline `RENT_EXPLAINER` and `PREMIUM_EXPLAINER` got
+at M15.
+
+One test worth naming: **the annual price on a panel must be the MEAN of
+the twelve figures in its strip** (M23's conversion rule — quantities sum,
+prices average). It holds across every determinate price on the real
+world, which is that rule checked on screen rather than in a docstring.
+
+### What this milestone deliberately did not do
+
+No restyling, no chart machinery — twelve figures, numbers only, and the
+full curve stays queryable in `period_prices`. No month NAMES: the dataset
+has no calendar origin, and inventing "March" for period 3 would be a
+claim the data does not make. The scrubber appears only when the world has
+a clock, so a single-period dataset renders exactly the console this
+project had before Phase 5.

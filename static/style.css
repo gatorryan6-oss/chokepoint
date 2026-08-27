@@ -294,3 +294,48 @@ main { flex: 1; display: flex; min-height: 0; }
 .tranche-row em { font-style: normal; color: var(--ink-dim); }
 .rank { color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 .before-after { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ---- M27: the clock on screen -------------------------------------- */
+/* No restyling: these are new elements only, borrowing the console's and
+   the panel's existing type and colours. The visual redesign stays
+   deferred, so nothing above this line was touched. */
+
+#month-row { gap: 10px; }
+#month-scrub { width: 190px; accent-color: var(--lng); }
+#month-row .dim { color: var(--ink-dim); }
+#month-year.active { border-color: var(--lng); color: var(--ink); }
+
+/* the per-month strips: twelve figures, numbers only */
+table.strip {
+  border-collapse: collapse;
+  margin: 2px 0 8px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  width: 100%;
+}
+table.strip th, table.strip td {
+  padding: 1px 3px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+table.strip th { color: var(--ink-dim); font-weight: 500; }
+table.strip th.sel, table.strip td.sel {
+  background: var(--line);
+  border-radius: 2px;
+  color: var(--ink);
+}
+table.strip td.sel { font-weight: 700; }
+.strip-label { font-size: 11px; color: var(--ink-dim); margin-top: 6px; }
+.strip-note { font-size: 11px; color: var(--ink-dim); }
+
+/* the impact report's timeline */
+table.timeline { width: 100%; border-collapse: collapse; font-size: 12px;
+                 font-variant-numeric: tabular-nums; }
+table.timeline th { color: var(--ink-dim); font-weight: 500; text-align: right; }
+table.timeline th:first-child { text-align: left; }
+table.timeline tr.sel { background: var(--line); }
+button.monthlink {
+  background: none; border: 0; padding: 0 2px; cursor: pointer;
+  color: inherit; font: inherit; text-decoration: underline dotted;
+}
+button.monthlink:hover { color: var(--lng); }

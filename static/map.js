@@ -17,12 +17,36 @@ const statusEl = document.getElementById("console-status");
 const LAYER_IDS = ["arcs", "delta-arcs", "chokepoints", "nodes"];
 const BASE_SVG = {};                      // the baseline layers, kept to restore
 LAYER_IDS.forEach(id => { BASE_SVG[id] = document.getElementById(id).innerHTML; });
+/* the same four layers keyed the way the server names them, so one
+   applyLayers() can take a set from anywhere: the page, /api/shock, or a
+   month */
+const BASE_LAYERS = {
+  arcs: BASE_SVG["arcs"], delta_arcs: BASE_SVG["delta-arcs"],
+  chokepoints: BASE_SVG["chokepoints"], nodes: BASE_SVG["nodes"],
+};
+/* M27: the baseline's per-month layer sets, server-rendered like every
+   other state of this map. `stationary` worlds ship ONE set (the
+   undisturbed world is twelve identical months, measured not assumed), so
+   every lookup clamps rather than indexing blindly. */
+const BASE_MONTHS = window.CHOKEPOINT_MONTHS || null;
 
 const state = {
   mods: [],          // the scenario being built, as engine-format modifications
   shocked: null,     // the last /api/shock response ({vm, svg, solve_ms})
   mode: "baseline",  // baseline | shocked | delta
+  month: null,       // null = the whole year; 1..T = one month
+  sel: null,         // {kind, id} of the open panel, so a month change redraws it
 };
+
+/* Redraw whatever panel is open. A scrub changes the numbers on it, and a
+   panel left showing another month while the map shows this one is the
+   worst thing a scrubber can do. */
+function reselect() {
+  const s = state.sel;
+  if (!s) { clearSelection(); return; }
+  if (s.kind === "node") selectNode(s.id);
+  else selectChokepoint(s.id);
+}
 
 /* ---------------- helpers ---------------- */
 
@@ -60,6 +84,30 @@ function cur() {
     ? BASE : state.shocked.vm;
 }
 
+/* M27. The month's own record, or null when the map is showing the year.
+   Clamped the same way the layer sets are, because a stationary world
+   ships one month's data for all twelve. */
+function curMonth() {
+  if (state.month == null) return null;
+  const mv = cur().months;
+  if (!mv || !mv.months || !mv.months.length) return null;
+  return mv.months[Math.min(state.month - 1, mv.months.length - 1)];
+}
+
+/* Tooltips index these by the `data-i` the SVG macro wrote, so they MUST
+   come from the same array the drawn layer was rendered from — the month's
+   when a month is drawn, the year's otherwise. Getting this wrong would
+   label an arc with another arc's numbers. */
+function curArcs() {
+  const m = curMonth();
+  return (m && m.arcs) || cur().arcs;
+}
+
+function curDeltaArcs() {
+  const m = curMonth();
+  return (m && m.delta_arcs) || cur().delta_arcs;
+}
+
 function setStatus(msg, isError) {
   statusEl.textContent = msg || "";
   statusEl.classList.toggle("err", !!isError);
@@ -83,7 +131,7 @@ svg.addEventListener("mousemove", e => {
   const vm = cur();
   let html;
   if (el.classList.contains("darc")) {
-    const a = vm.delta_arcs[Number(el.dataset.i)];
+    const a = curDeltaArcs()[Number(el.dataset.i)];
     html =
       `<div class="t-head">${esc(a.from_name)} → ${esc(a.to_name)}</div>` +
       `<div>${esc(a.commodity_label)}: ${fmt(a.before)} → ` +
@@ -91,7 +139,7 @@ svg.addEventListener("mousemove", e => {
       `<div class="t-dim">${esc(a.kind)} · ${esc(viaText(a.via))} · ` +
       `freight ${signed(a.freight_delta)}</div>`;
   } else {
-    const a = vm.arcs[Number(el.dataset.i)];
+    const a = curArcs()[Number(el.dataset.i)];
     const changed = a.kind && a.kind !== "unchanged"
       ? ` · ${esc(a.kind)}, was ${fmt(a.before)}` : "";
     html =
@@ -125,6 +173,7 @@ function showPanel(which) {
 }
 
 function clearSelection() {
+  state.sel = null;
   document.querySelectorAll(".node.sel, .cp.sel")
     .forEach(el => el.classList.remove("sel"));
   document.querySelectorAll(".arc.hl")
@@ -143,9 +192,10 @@ document.getElementById("tab-detail").addEventListener("click", () => {
 });
 
 function highlightArcs(predicate) {
-  const vm = cur();
+  const arcs = curArcs();
   document.querySelectorAll("#arcs .arc").forEach(el => {
-    el.classList.toggle("hl", predicate(vm.arcs[Number(el.dataset.i)]));
+    const a = arcs[Number(el.dataset.i)];
+    el.classList.toggle("hl", !!a && predicate(a));
   });
 }
 
@@ -204,6 +254,66 @@ function priceHtml(c, label) {
     <span class="v">${now}${cut}</span></div>` + breakdown;
 }
 
+/* ---- M27: the clock, on a node panel ---------------------------------
+   Twelve figures, numbers only. The Phase 5 spec is explicit that no new
+   chart machinery arrives while the visual redesign stays deferred, and
+   the full curve stays queryable in `period_prices`. Every number here was
+   computed in mapview.py; this formats and highlights. */
+
+function monthStripHtml(cells, label, note) {
+  if (!cells || !cells.length) return "";
+  const tds = cells.map(c => {
+    const sel = c.month === state.month ? " sel" : "";
+    return `<td class="m${sel}" title="month ${c.month}">${c.text}</td>`;
+  }).join("");
+  const heads = cells.map(c =>
+    `<th class="m${c.month === state.month ? " sel" : ""}">${c.month}</th>`
+  ).join("");
+  return `<div class="strip-label">${esc(label)}</div>
+    <table class="strip"><tr>${heads}</tr><tr>${tds}</tr></table>` +
+    (note ? `<div class="strip-note">${esc(note)}</div>` : "");
+}
+
+function priceStripHtml(c) {
+  if (!c.price_strip || !c.price_strip.length) return "";
+  return monthStripHtml(
+    c.price_strip.map(p => ({
+      month: p.month,
+      text: p.determinate ? fmt(p.price, 0) : "—",
+    })), "price by month, / t");
+}
+
+function storeHtml(c) {
+  if (!c.stores || !c.stores.length) return "";
+  let html = "";
+  for (const st of c.stores) {
+    const head = `<div class="kv"><span class="k">store &ldquo;${esc(st.store)}&rdquo;</span>
+      <span class="v">${fmt(st.opening, 1)} Mt opening, ${fmt(st.capacity, 1)} Mt capacity
+      ${st.headroom > 0.005 ? `(${fmt(st.headroom, 1)} Mt of room to build)`
+        : "(full — no room to build)"}</span></div>`;
+    const row = st.per_month.find(r => r.month === state.month);
+    let now = "";
+    if (row) {
+      const moved = row.draw > 0.005
+        ? `<span class="bad">drew ${fmt(row.draw, 2)} Mt</span>`
+        : (row.fill > 0.005 ? `filled ${fmt(row.fill, 2)} Mt` : "flat");
+      now = `<div class="kv"><span class="k">&nbsp;&nbsp;month ${row.month}</span>
+        <span class="v">${fmt(row.opening, 1)} → ${fmt(row.closing, 1)} Mt · ${moved}
+        ${row.months_of_cover === null ? ""
+          : `· <strong>${fmt(row.months_of_cover, 1)}</strong> months of cover`}</span></div>`;
+    }
+    html += head + now + monthStripHtml(
+      st.per_month.map(r => ({month: r.month, text: fmt(r.closing, 0)})),
+      "stock by month, Mt held") +
+      monthStripHtml(
+        st.per_month.map(r => ({
+          month: r.month,
+          text: r.months_of_cover === null ? "—" : fmt(r.months_of_cover, 1),
+        })), "months of cover");
+  }
+  return html;
+}
+
 function routesTable(rows, dirWord) {
   if (!rows.length) return "";
   const tr = rows.map(r =>
@@ -216,12 +326,14 @@ function routesTable(rows, dirWord) {
 function selectNode(id) {
   const d = cur().panel[id];
   if (!d) return;
+  state.sel = {kind: "node", id};
   markSelected(".node", id);
   highlightArcs(a => a.from === id || a.to === id);
 
   let html = `<h2>${esc(d.name)}</h2>`;
   let showedDualNote = false;
   let showedTrancheNote = false;
+  let showedStoreNote = false;
 
   for (const [cid, c] of Object.entries(d.commodities)) {
     const active = c.production_capacity > 0 || c.consumption > 0 ||
@@ -254,6 +366,9 @@ function selectNode(id) {
     }
     if (c.consumption > 0 && c.price && c.price.determinate) showedDualNote = true;
     html += priceHtml(c, c.label);
+    html += priceStripHtml(c);
+    html += storeHtml(c);
+    if (c.stores && c.stores.length) showedStoreNote = true;
     html += routesTable(c.imports, "from");
     html += routesTable(c.exports, "to");
   }
@@ -263,6 +378,12 @@ function selectNode(id) {
   }
   if (showedDualNote) {
     html += `<p class="explainer">${esc(cur().explainers.dual)}</p>`;
+  }
+  if (showedStoreNote) {
+    html += `<p class="explainer">${esc(cur().explainers.store)}</p>`;
+  }
+  if (cur().periods > 1) {
+    html += `<p class="explainer">${esc(cur().explainers.foresight)}</p>`;
   }
   html += backlinkHtml();
   panelContent.innerHTML = html;
@@ -276,6 +397,7 @@ function selectChokepoint(id) {
   const vm = cur();
   const d = vm.chokepoint_panel[id];
   if (!d) return;
+  state.sel = {kind: "cp", id};
   markSelected(".cp", id);
   highlightArcs(a => a.via.includes(d.name));
 
@@ -341,6 +463,25 @@ function selectChokepoint(id) {
   html += `<p class="explainer">${esc(d.capacity_basis_note)}</p>`;
   if (d.note) html += `<p class="explainer">${esc(d.note)}</p>`;
 
+  /* M27: how full this strait ran in each month. Utilization is a RATIO,
+     so it is the one figure on a scrubbed panel that needs no annualizing
+     — used and capacity are both per-month and the ratio is the same
+     number either way. */
+  if (d.utilization_by_month && d.utilization_by_month.length) {
+    const row = d.utilization_by_month.find(u => u.month === state.month);
+    if (row) {
+      html += `<div class="kv"><span class="k">month ${row.month}</span>
+        <span class="v">${fmt(row.pct, 1)}% full ·
+        ${fmt(row.used)} of ${fmt(row.capacity)} Mt/yr
+        ${row.congestion_rent > 1e-9
+          ? `· rent ${fmt(row.congestion_rent, 2)} / t` : ""}</span></div>`;
+    }
+    html += monthStripHtml(
+      d.utilization_by_month.map(u => ({month: u.month,
+                                        text: fmt(u.pct, 0) + "%"})),
+      "how full, by month");
+  }
+
   if (d.lanes.length) {
     html += `<h3>what squeezes through</h3>`;
     const tr = d.lanes.map(l =>
@@ -348,6 +489,9 @@ function selectChokepoint(id) {
        <td class="via">${esc(l.commodity_label)}</td>
        <td class="num">${fmt(l.volume)}</td></tr>`).join("");
     html += `<table>${tr}</table>`;
+  }
+  if (vm.periods > 1) {
+    html += `<p class="explainer">${esc(vm.explainers.foresight)}</p>`;
   }
   html += backlinkHtml();
   panelContent.innerHTML = html;
@@ -364,7 +508,7 @@ BASE.chokepoints.forEach(cp => { cpNames[cp.id] = cp.label; });
 const nodeNames = {};
 BASE.nodes.forEach(n => { nodeNames[n.id] = n.name; });
 
-function modLabel(m) {
+function modLabelBare(m) {
   /* a short human label for one modification chip (display only) */
   const pc = m.factor === undefined ? "" : ` ×${m.factor}`;
   switch (m.op) {
@@ -381,8 +525,24 @@ function modLabel(m) {
       /* "contest" never "close": the strait stays open and charges. */
       return `contest ${cpNames[m.chokepoint] || m.chokepoint} @ ${
         m.severity === undefined ? 1 : m.severity}`;
+    /* M27: the one op that RELAXES rather than restricts. It is a
+       permission, not an instruction, and the chip says so by naming the
+       month it opens rather than a month it acts in. */
+    case "authorize_drawdown":
+      return `authorise ${fmt(m.volume, 1)} Mt from ${
+        nodeNames[m.node] || m.node} “${m.store}”, month ${m.from}+`;
     default: return JSON.stringify(m);
   }
+}
+
+/* M27: a shock that names MONTHS has to say so on its chip. Without this a
+   period-ranged closure is indistinguishable from a whole-year one, which
+   is exactly the difference between M26's timed backtest and the frozen
+   permanent-shock instrument it is deliberately not. Appended once here
+   rather than in every branch above. */
+function modLabel(m) {
+  const when = m.periods ? ` (months ${m.periods[0]}–${m.periods[1]})` : "";
+  return modLabelBare(m) + when;
 }
 
 function renderMods() {
@@ -461,28 +621,107 @@ document.getElementById("contest-add").addEventListener("click", () => {
 
 /* ---------------- applying: POST, then swap the server's SVG -------- */
 
-function swapLayers(svgLayers) {
+function applyLayers(svgLayers) {
   document.getElementById("arcs").innerHTML = svgLayers.arcs;
   document.getElementById("delta-arcs").innerHTML = svgLayers.delta_arcs;
   document.getElementById("chokepoints").innerHTML = svgLayers.chokepoints;
   document.getElementById("nodes").innerHTML = svgLayers.nodes;
 }
 
-function restoreBaselineLayers() {
-  LAYER_IDS.forEach(id => {
-    document.getElementById(id).innerHTML = BASE_SVG[id];
-  });
+/* M27. Which server-rendered layer set belongs on screen right now, given
+   the view mode and the scrubber. Every branch returns SVG the SERVER
+   built — the browser never draws an arc itself, in any state. */
+function monthLayerSets() {
+  const showingShock = state.shocked && state.mode !== "baseline";
+  const ml = showingShock ? state.shocked.month_layers : BASE_MONTHS;
+  return (ml && ml.sets && ml.sets.length) ? ml.sets : null;
+}
+
+function layerSetFor(month) {
+  const sets = monthLayerSets();
+  if (!sets) return null;
+  /* a stationary world ships one set for all twelve months */
+  return sets[Math.min(month - 1, sets.length - 1)];
+}
+
+function redrawLayers() {
+  const perMonth = state.month == null ? null : layerSetFor(state.month);
+  if (perMonth) { applyLayers(perMonth); return; }
+  if (state.mode === "baseline" || !state.shocked) applyLayers(BASE_LAYERS);
+  else applyLayers(state.shocked.svg);
 }
 
 function setMode(mode) {
   state.mode = mode;
   svg.dataset.mode = mode;
-  if (mode === "baseline" || !state.shocked) restoreBaselineLayers();
-  else swapLayers(state.shocked.svg);
+  redrawLayers();
   document.querySelectorAll("#view-modes button").forEach(b =>
     b.classList.toggle("active", b.dataset.mode === mode));
   updateHeader();
-  clearSelection();
+  updateMonthUI();
+  reselect();
+}
+
+/* ---------------- M27: the clock on screen ---------------- */
+
+const monthRow = document.getElementById("month-row");
+const monthScrub = document.getElementById("month-scrub");
+const monthYear = document.getElementById("month-year");
+const monthReadout = document.getElementById("month-readout");
+const monthNote = document.getElementById("month-note");
+
+function setMonth(month) {
+  state.month = month;
+  redrawLayers();
+  updateMonthUI();
+  /* the panels carry per-month figures, so the open one has to be redrawn
+     with the new month highlighted — otherwise the map and the panel would
+     be showing two different months, which is the one thing a scrubber
+     must never do */
+  reselect();
+}
+
+function updateMonthUI() {
+  if (!monthRow) return;
+  const showingShock = state.shocked && state.mode !== "baseline";
+  const ml = showingShock ? state.shocked.month_layers : BASE_MONTHS;
+  const m = curMonth();
+  if (monthYear) monthYear.classList.toggle("active", state.month == null);
+  if (monthScrub && state.month != null) monthScrub.value = String(state.month);
+  if (monthReadout) {
+    if (state.month == null) {
+      monthReadout.textContent = "the whole year";
+    } else if (m) {
+      const meta = m.meta;
+      const parts = [`month ${state.month}`,
+                     `${fmt(meta.unmet, 1)} Mt unmet`];
+      if (meta.stock > 0) {
+        parts.push(`${fmt(meta.stock, 0)} Mt in tanks`);
+        if (meta.drawn > 0.005) parts.push(`${fmt(meta.drawn, 1)} Mt drawn`);
+      }
+      monthReadout.textContent = parts.join(" · ");
+    } else {
+      monthReadout.textContent = `month ${state.month}`;
+    }
+  }
+  if (monthNote) {
+    /* MEASURED, not assumed: the server says whether the months actually
+       differ. Saying so is the honest thing — a scrubber that visibly does
+       nothing otherwise reads as broken. */
+    const flat = ml && ml.stationary;
+    monthNote.textContent = (flat && state.month != null)
+      ? "these twelve months are identical — the undisturbed world is stationary"
+      : "";
+  }
+}
+
+if (monthScrub) {
+  monthScrub.addEventListener("input", () => {
+    setMonth(Number(monthScrub.value));
+  });
+}
+if (monthYear) {
+  monthYear.addEventListener("click", () => setMonth(null));
 }
 
 document.getElementById("view-modes").addEventListener("click", e => {
@@ -559,6 +798,48 @@ async function applyMods() {
 
 /* ---------------- the impact report ---------------- */
 
+/* M27: WHEN it happened — the impact report's timeline block. The same
+   four figures the CLI prints, read off the same Diff accessors in
+   mapview.py, so the console and the terminal cannot disagree. Clicking a
+   row scrubs the map to that month. */
+function timelineHtml(tl) {
+  if (!tl) return "";
+  let html = `<h3>the timeline — ${tl.periods} periods, solved as one programme</h3>`;
+  html += `<div class="kv"><span class="k">months in shortage</span>
+    <span class="v">${tl.months_in_shortage.length
+      ? tl.months_in_shortage.join(", ") : "none"}</span></div>`;
+  if (tl.worst_month) {
+    html += `<div class="kv"><span class="k">worst month</span>
+      <span class="v bad">${tl.worst_month.month}
+      (${signed(tl.worst_month.shortage_delta)} Mt against the baseline)</span></div>`;
+  }
+  if (tl.has_stores) {
+    html += `<div class="kv"><span class="k">stocks drawn</span>
+      <span class="v">${fmt(tl.stocks_drawn, 1)} Mt gross, all months and stores</span></div>`;
+    html += `<div class="kv"><span class="k">net drawdown</span>
+      <span class="v">${fmt(tl.net_drawdown, 1)} Mt lower than the baseline ended</span></div>`;
+  }
+  const head = tl.has_stores
+    ? `<tr><th>month</th><th class="num">moved</th><th class="num">unmet</th>
+       <th class="num">stock</th><th class="num">drawn</th></tr>`
+    : `<tr><th>month</th><th class="num">moved</th><th class="num">unmet</th></tr>`;
+  const rows = tl.rows.map(row => {
+    const sel = row.month === state.month ? ' class="sel"' : "";
+    const cells = tl.has_stores
+      ? `<td class="num">${fmt(row.moved, 1)}</td><td class="num${row.unmet > 0 ? " bad" : ""}">${fmt(row.unmet, 1)}</td>
+         <td class="num">${fmt(row.stock, 1)}</td><td class="num">${fmt(row.drawn, 1)}</td>`
+      : `<td class="num">${fmt(row.moved, 1)}</td><td class="num${row.unmet > 0 ? " bad" : ""}">${fmt(row.unmet, 1)}</td>`;
+    return `<tr${sel} data-month="${row.month}">
+      <td><button class="monthlink" data-month="${row.month}">${row.month}</button></td>${cells}</tr>`;
+  }).join("");
+  html += `<table class="timeline">${head}${rows}</table>`;
+  html += `<p class="explainer">${esc(tl.explainer || cur().explainers.foresight)}</p>`;
+  if (tl.has_stores) {
+    html += `<p class="explainer">${esc(cur().explainers.store)}</p>`;
+  }
+  return html;
+}
+
 function renderReport(r) {
   let html = `<h2>${esc(r.scenario_name)}</h2>`;
   html += r.actions.map(a =>
@@ -581,6 +862,8 @@ function renderReport(r) {
     html += `<p class="explainer">Not a pure restriction — it changes demand
       or adds capacity — so cost is free to move either way.</p>`;
   }
+
+  html += timelineHtml(r.timeline);
 
   html += `<h3>unmet demand</h3>`;
   if (r.shortage.new.length) {
@@ -745,4 +1028,14 @@ document.getElementById("scenario-save").addEventListener("click", async () => {
   }
 });
 
+/* clicking a month in the timeline scrubs the map to it — the report and
+   the map then agree by construction rather than by the reader's memory */
+panelReport.addEventListener("click", e => {
+  const btn = e.target.closest(".monthlink");
+  if (!btn) return;
+  setMonth(Number(btn.dataset.month));
+  if (state.shocked) renderReport(state.shocked.vm.report);
+});
+
 refreshScenarioList();
+updateMonthUI();

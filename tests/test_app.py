@@ -648,3 +648,303 @@ def test_the_tranche_explainer_reaches_both_view_models(client):
     vm = _shock_2022(client)
     assert vm["report"]["explainers"]["tranche"] == TRANCHE_EXPLAINER
     assert "DATA, not a dual" in TRANCHE_EXPLAINER
+
+
+# ===================================================================== #
+#  M27 — the clock on screen
+# ===================================================================== #
+#
+# The M4 rule with a calendar attached: every per-month number the browser
+# shows exists in the view model first, and these read it there. Anything
+# only the JS could produce would be untestable, which is why the JS
+# produces nothing.
+
+TIMED = ROOT / "scenarios" / "hormuz_2026_timed.json"
+
+
+@pytest.fixture(scope="module")
+def timed_vm(world, solution):
+    """The M26 backtest as a shock view model — a genuinely timed world,
+    so the months differ and every per-month path is exercised."""
+    if world.periods < 2 or not TIMED.exists():
+        pytest.skip("no clock in the dataset, or hormuz_2026_timed.json "
+                    "is missing (both arrive by M26)")
+    scenario = shock.load_scenario(TIMED)
+    actions = shock.plan(world, scenario)
+    shocked = shock.apply(world, scenario)
+    shot = solver.solve(shocked)
+    d = shock.diff(solution, shot)
+    return mapview.shock_view_model(
+        world, solution, shocked, shot, d, actions, scenario,
+        restriction=shock.is_restriction(scenario)), shot, d
+
+
+def test_the_view_model_carries_one_drawable_month_per_period(world, vm):
+    if world.periods < 2:
+        pytest.skip("no clock in the dataset yet (arrives at M24)")
+    mv = vm["months"]
+    assert mv["periods"] == world.periods
+    assert len(mv["months"]) == world.periods
+    assert [m["month"] for m in mv["months"]] == list(
+        range(1, world.periods + 1))
+    for m in mv["months"]:
+        for key in ("arcs", "nodes", "chokepoints", "delta_arcs", "meta"):
+            assert key in m, f"month {m['month']} is missing {key}"
+
+
+def test_a_drawn_month_is_annualized_so_widths_stay_comparable(
+        world, solution, vm):
+    """THE RULE THAT MAKES A SCRUBBER READABLE. A month's tonnage is 1/T of
+    an annual one, so drawing it raw would collapse every arc to its
+    minimum width the instant the scrubber moved — and the eye would read
+    that as the world shutting down. Multiplying back by T puts each month
+    on the baseline's scale.
+
+    On the stationary baseline the check is exact rather than approximate:
+    twelve identical months means month 1 annualized IS the annual flow,
+    to the last bit, and the widths must be identical too."""
+    if world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    m1 = vm["months"]["months"][0]
+    annual = {(a["edge"], a["commodity"]): a for a in vm["arcs"]}
+    month = {(a["edge"], a["commodity"]): a for a in m1["arcs"]}
+    assert set(annual) == set(month), (
+        "the stationary baseline's month 1 draws a different set of lanes "
+        "than the year does")
+    for key, a in annual.items():
+        b = month[key]
+        assert abs(a["volume"] - b["volume"]) < 1e-6, (
+            f"{key}: month 1 annualized is {b['volume']}, the year is "
+            f"{a['volume']} — the x T rule has broken")
+        assert a["width"] == b["width"], (
+            f"{key}: the same volume drew a different width in a month "
+            "than in the year, so a scrub would move an arc that did not "
+            "change")
+        # The month's OWN tonnage rides along beside the annualized one,
+        # and the two must never be silently interchangeable. The tolerance
+        # is DISPLAY ROUNDING, not slack in the identity: `volume_month` is
+        # rounded to 3dp and `volume` to 2dp, so twelve times the first can
+        # sit ~0.01 from the second. The identity itself is checked exactly
+        # by the volume comparison above, which runs at 1e-6.
+        assert abs(b["volume_month"] * world.periods - b["volume"]) < 0.02
+
+
+def test_a_stock_level_is_never_annualized(world, solution, vm):
+    """Flows are rates and get x T; a stock LEVEL is tonnes held and scaling
+    it by twelve would be nonsense. This pins the distinction, because it
+    is exactly the kind of thing that gets "fixed" into consistency later."""
+    if world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    from_solution = {(r["node"], r["commodity"], r["store"], r["month"]):
+                     r["closing"] for r in solution.stock_levels}
+    if not from_solution:
+        pytest.skip("no stores in the dataset yet")
+    seen = 0
+    for node in world.nodes:
+        panel = vm["panel"][node.id]
+        for cid, c in panel["commodities"].items():
+            for st in c.get("stores") or []:
+                for row in st["per_month"]:
+                    key = (node.id, cid, st["store"], row["month"])
+                    assert abs(row["closing"]
+                               - from_solution[key]) < 0.01, (
+                        f"{key}: the panel says {row['closing']} where the "
+                        f"solve says {from_solution[key]} — a level has "
+                        "been scaled")
+                    seen += 1
+    assert seen, "no store rows reached the panel"
+
+
+def test_months_of_cover_is_stock_over_that_months_demand(world, vm):
+    """The figure policymakers actually quote, and the one M24's curation
+    was checked against. Recomputed here from the dataset rather than
+    trusted."""
+    if world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    checked = 0
+    for node in world.nodes:
+        for cid, c in vm["panel"][node.id]["commodities"].items():
+            monthly = node.consumption.get(cid, 0.0) / world.periods
+            for st in c.get("stores") or []:
+                for row in st["per_month"]:
+                    if monthly <= 1e-9:
+                        assert row["months_of_cover"] is None, (
+                            f"{node.id}/{cid} consumes nothing, so months "
+                            "of cover is undefined rather than infinite")
+                        continue
+                    assert abs(row["months_of_cover"]
+                               - row["closing"] / monthly) < 0.06, (
+                        f"{node.id}/{cid} months of cover is "
+                        f"{row['months_of_cover']}")
+                    checked += 1
+    if not checked:
+        pytest.skip("no store meets demand in this dataset")
+
+
+def test_the_annual_price_is_the_mean_of_the_price_strip(world, vm):
+    """M23's conversion rule, read off the panel: quantities SUM over the
+    months, prices and rents AVERAGE over them. So the twelve figures in a
+    node's price strip must average to the one annual price shown above
+    them — otherwise the panel would be quoting two different prices for
+    the same tonne."""
+    if world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    checked = 0
+    for node in world.nodes:
+        for cid, c in vm["panel"][node.id]["commodities"].items():
+            strip = c.get("price_strip") or []
+            if not strip or not c["price"] or not c["price"]["determinate"]:
+                continue
+            if any(p["price"] is None for p in strip):
+                continue
+            mean = sum(p["price"] for p in strip) / len(strip)
+            assert abs(mean - c["price"]["price"]) < 0.02, (
+                f"{node.id}/{cid}: the strip averages {mean:.4f} but the "
+                f"annual price is {c['price']['price']:.4f}")
+            checked += 1
+    assert checked > 10, "hardly any price strips were checkable"
+
+
+def test_the_chokepoint_panel_carries_its_per_month_shape(world, solution, vm):
+    if world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    live = {}
+    for u in solution.period_utilizations:
+        live[(u["chokepoint"], u["month"])] = u["utilization"]
+    for cp in world.chokepoints:
+        rows = vm["chokepoint_panel"][cp.id]["utilization_by_month"]
+        assert len(rows) == world.periods
+        for r in rows:
+            # 1e-4 because the panel rounds utilization to four places for
+            # display; anything larger would be the panel and the solve
+            # genuinely disagreeing.
+            assert abs(r["utilization"]
+                       - live[(cp.id, r["month"])]) < 1e-4, (
+                f"{cp.id} month {r['month']}: the panel and the solve "
+                "disagree about how full the strait ran")
+            # a ratio needs no annualizing, and used/capacity are shown on
+            # the annual scale so they read against the ceiling on screen
+            assert 0.0 <= r["utilization"] <= 1.0 + 1e-9
+
+
+def test_stationarity_is_measured_not_assumed(world, vm, timed_vm):
+    """The undisturbed world is twelve identical months, so the page ships
+    ONE layer set for it; a shocked world is not, and gets twelve. The flag
+    comes from measuring the flows, never from asking whether a scenario
+    exists — and the raw measurement rides along so the flag can never hide
+    the number it came from."""
+    if world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    assert vm["months"]["stationary"] is True, (
+        "the undisturbed baseline is not stationary — M24 measured its "
+        "drift at 3.65e-07 Mt, so if this fires the baseline has started "
+        "moving on its own and that is a bug in the world, not the map")
+    assert vm["months"]["stationary_drift"] < 1e-6
+    svm = timed_vm[0]
+    assert svm["months"]["stationary"] is False, (
+        "a four-month Hormuz throttle produced twelve identical months")
+
+
+def test_the_timeline_block_matches_the_diffs_own_accessors(timed_vm):
+    """The console's timeline and the CLI's timeline block are the same
+    four figures read off the same Diff accessors, which is what makes
+    'the numbers match the CLI to the digit' true by construction rather
+    than by coincidence."""
+    vm, shot, d = timed_vm
+    tl = vm["report"]["timeline"]
+    assert tl is not None, "a twelve-month shock produced no timeline"
+    assert tl["periods"] == d.periods
+    assert tl["months_in_shortage"] == d.months_in_shortage()
+    assert abs(tl["stocks_drawn"] - d.stocks_drawn()) < 0.01
+    assert abs(tl["net_drawdown"] - d.net_drawdown()) < 0.01
+    worst = d.worst_month()
+    if worst is None:
+        assert tl["worst_month"] is None
+    else:
+        assert tl["worst_month"]["month"] == worst["month"]
+    assert len(tl["rows"]) == d.periods
+    # the month's OWN tonnage, not annualized — the CLI prints that column
+    by_month = {}
+    for r in d.period_flow_changes:
+        by_month[r["month"]] = by_month.get(r["month"], 0.0) + r["after"]
+    for row in tl["rows"]:
+        assert abs(row["moved"] - by_month.get(row["month"], 0.0)) < 0.05, (
+            f"month {row['month']}: the timeline says {row['moved']} moved "
+            "where the CLI's own sum says "
+            f"{by_month.get(row['month'], 0.0)} — one of them is "
+            "annualizing and they must not disagree")
+
+
+def test_a_timed_shock_draws_a_different_map_each_month(timed_vm):
+    """The whole point of a scrubber. If every month drew the same picture
+    there would be nothing to scrub, and the M26 window would not be
+    visible on screen at all."""
+    vm = timed_vm[0]
+    months = vm["months"]["months"]
+    shape = [tuple(sorted((a["edge"], a["commodity"], round(a["volume"], 3))
+                          for a in m["arcs"])) for m in months]
+    assert len(set(shape)) > 1, "all twelve months drew an identical map"
+    # and the shocked window must differ from the clear months
+    assert shape[3] != shape[9], (
+        "month 4 (inside the throttle) draws the same map as month 10 "
+        "(after it reopens)")
+
+
+# ------------------------------------------------- the app's own plumbing
+
+def test_the_page_ships_month_layers_and_they_are_server_rendered(client):
+    """Server-generated SVG in EVERY state, now including every month. If
+    the browser ever had to build an arc itself the offline/no-JS-drawing
+    invariant would be gone."""
+    import app as appmod
+    if appmod._world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    html = client.get("/").get_data(as_text=True)
+    assert "CHOKEPOINT_MONTHS" in html, (
+        "the page does not carry its per-month layers")
+    assert 'id="month-scrub"' in html, "no month scrubber on the console"
+    with appmod.app.app_context():
+        ml = appmod._month_layers(appmod._vm)
+    assert ml["periods"] == appmod._world.periods
+    assert ml["stationary"] is True and len(ml["sets"]) == 1, (
+        "the stationary baseline should ship ONE layer set, not twelve")
+    for key in ("arcs", "delta_arcs", "chokepoints", "nodes"):
+        assert isinstance(ml["sets"][0][key], str)
+    assert "<path" in ml["sets"][0]["arcs"]
+
+
+def test_a_timed_shock_response_carries_twelve_layer_sets(client):
+    import app as appmod
+    if appmod._world.periods < 2 or not TIMED.exists():
+        pytest.skip("no clock, or hormuz_2026_timed.json is missing")
+    scenario = shock.load_scenario(TIMED)
+    r = client.post("/api/shock", json={"modifications":
+                                        scenario["modifications"]})
+    assert r.status_code == 200, r.get_data(as_text=True)
+    data = r.get_json()
+    ml = data["month_layers"]
+    assert ml["stationary"] is False
+    assert len(ml["sets"]) == appmod._world.periods
+    assert [s["month"] for s in ml["sets"]] == list(
+        range(1, appmod._world.periods + 1))
+    # the wire view model drops what the browser cannot use
+    m1 = data["vm"]["months"]["months"][0]
+    assert "path" not in m1["arcs"][0], (
+        "arc paths are still on the wire; the rendered layers already "
+        "carry the geometry")
+    assert "nodes" not in m1 and "chokepoints" not in m1, (
+        "per-month node and chokepoint geometry is render input the "
+        "browser never reads")
+    assert m1["meta"]["moved"] and "unmet" in m1["meta"]
+    assert data["vm"]["report"]["timeline"]["periods"] == \
+        appmod._world.periods
+
+
+def test_the_foresight_warning_travels_with_every_multi_month_result(vm):
+    """The Phase 5 spec: FORESIGHT_EXPLAINER appears wherever a multi-month
+    result does. It is taken from engine/solve.py so the console and the
+    CLI cannot drift apart."""
+    from engine.solve import FORESIGHT_EXPLAINER, STORE_EXPLAINER
+    assert vm["explainers"]["foresight"] == FORESIGHT_EXPLAINER
+    assert vm["explainers"]["store"] == STORE_EXPLAINER
+    assert "annualized" in vm["explainers"]

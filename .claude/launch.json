@@ -3,6 +3,8 @@
   "configurations": [
     {
       "name": "chokepoint",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "flask", "--app", "app", "run", "--port", "5087"],
       "url": "http://localhost:5087",
       "port": 5087
     }

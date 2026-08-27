@@ -25,12 +25,37 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
-- **PHASE 5 IS UNDERWAY (2026-08-25, confirmed by the human): dynamics
-  over time — the world gets a clock. M22 (sourcing pass 5), M23 (the
-  mechanism in the engine), M24 (the data — tanks, silos and twelve
-  months), M25 (the 2022 backtest) and M26 (the 2026 backtest, given its
-  duration) are committed; **next is M27, the console — the clock on
-  screen, and the last milestone of the phase.**
+- **PHASE 5 IS COMPLETE (M22–M27 all committed), and it STOPS HERE for
+  the human's confirmation before Phase 6** — the spec says so in as many
+  words. Dynamics over time: the world got a clock. M22 (sourcing pass
+  5), M23 (the mechanism), M24 (the data — tanks, silos and twelve
+  months), M25 (the 2022 backtest), M26 (the 2026 backtest, given its
+  duration) and M27 (the console — the clock on screen).
+- **THE PHASE 5 RESULT, in one paragraph.** The world carries twelve
+  months solved as ONE programme, and a world with one period and no
+  storage is the old snapshot BIT-EXACT. 857.9 Mt sits in 21 sourced
+  stores. Handed a sourced authorisation, the reserve **draws** — 100% of
+  it, both times — and against a strait that actually destroys capacity it
+  **bridges 55% of the gap and 73% of the crude gap**, through two
+  channels that each erase exactly their own volume. The prices ARE the
+  duals, per month: the contested months run 751/t against 4.63 after
+  reopening, and the **carry identity holds to 1.80e-14** wherever a store
+  sits strictly inside its bounds — calendar-spread no-arbitrage emerging
+  from the LP rather than asserted. Two findings nobody predicted: **the
+  ceiling pins the total through a strait and storage only picks the mix**
+  (M14's premium finding restated with a new instrument), and **only stock
+  held BEHIND a constraint frees capacity inside it**. One honest failure,
+  diagnosed and accepted by the human: in an event with no scarcity the
+  reserve empties as early as it is allowed, because waiting only pays
+  when the month-on-month price rise covers the carry. And the whole thing
+  is on screen — scrub a month and Hormuz reads 66 / 100 / 62%.
+- **THE THREE CAVEATS PHASE 5 CARRIES OUT**, all stated in
+  `DATA_NOTES.md`: there is **NO LNG STORE** (the capacity hunt came back
+  empty, so "nothing bridges LNG" follows from an unretrieved number, not
+  from sourced physics); **Europe holds only its strategic layer**; and
+  the model has **perfect foresight inside the horizon** — no surprise, no
+  panic, no hoarding beyond arbitrage — which is why tanks fill in month 1
+  and the draw stops dead the month a shock ends.
 - **THE M26 RESULT, in one paragraph: stocks bridge, and M25's one
   failure did not repeat.** Against the zero-storage twin of the same
   timed scenario, storage erases **50.15 of 91.11 Mt of unmet demand
@@ -472,6 +497,129 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-26 — M27: The console — the clock on screen (PHASE 5 COMPLETE)
+
+- Shipped: the month scrubber and everything behind it. `mapview.py` gains
+  `months_view()`, `month_arcs()`, `month_nodes()`, `month_chokepoints()`,
+  `month_delta_arcs()`, `_lane_geometry()`, `_price_strip()`,
+  `_stock_lines()` and `_timeline()`, plus `utilization_by_month` on the
+  chokepoint panel and `price_strip`/`stores` on every node panel;
+  `app.py` gains `_month_layers()` (twelve server-rendered layer sets) and
+  `_wire_vm()` (what the browser actually needs); `templates/map.html`
+  gains the scrubber row; `static/map.js` gains the scrub, the per-month
+  panels and the timeline block; `static/style.css` gains new elements
+  only, on existing tokens. Twelve new tests in `tests/test_app.py`.
+  **Checkpoint met, driven in the live browser:** scrubbing redraws the
+  map and the panels; numbers match the CLI to the digit; both new
+  scenario files reproduce their milestones from the picker; save → clear
+  → reload round-trips period-ranged ops AND `authorize_drawdown`; **zero
+  console errors**; `verify.py --restart` PASS; full suite **274 passed,
+  5 skipped** (279 collected), exit 0.
+
+- **THE RESULT, in one paragraph.** The clock is on screen and it shows
+  the phase's findings without anyone having to read a table. Scrubbing
+  the M26 backtest, **Hormuz reads 66% in month 1, 100% in months 3-6 and
+  62% in month 7** — the sourced window, visible; the tanks build ahead of
+  it (871 Mt in month 1) and draw through it (12.6 Mt in month 4); and the
+  "changes only" view shows **43 changed lanes in month 4 and ZERO in
+  month 10**, because after the strait reopens there is nothing left to
+  draw. A node panel at month 4 reads `66.1 → 53.5 Mt · drew 12.59 Mt ·
+  0.8 months of cover` beside a twelve-figure price strip with month 4 at
+  750. M25's scenario reproduces its front-loaded dump (16.0 and 8.5 in
+  months 3 and 4, no month short) from the same picker.
+
+- **THE RULE THAT MAKES A SCRUBBER READABLE: a drawn month's flows are
+  ANNUALIZED (x T), and a LEVEL NEVER IS.** A raw month would collapse
+  every arc to minimum width the moment the scrubber moved and read as the
+  world shutting down; x T puts each month on the baseline's scale so a
+  width changes only when the rate of shipping did. Verified exactly:
+  month 1 annualized reproduces the annual flow set lane for lane, worst
+  gap **0.00e+00 Mt**, identical widths. Stock levels, draws and fills are
+  reported as themselves — scaling tonnes-held by twelve would be nonsense
+  — and both halves are test-pinned, because this is the kind of
+  inconsistency a later tidy-up would "fix" into consistency. The ONE
+  deliberate exception is the timeline table, which is the CLI's block in
+  a browser and must match it to the digit; it does (month 3 reads
+  `233.7 | 5.7 | 867.5 | 17.0` in both).
+
+- Deferred: nothing new. The visual redesign stays deferred, as it has
+  since M4.
+
+- Open bugs: none.
+
+- Decisions:
+  * **The rendering choice was MEASURED before it was made**, as the spec
+    required: one layer set is 29.9 KB and 7 ms; rendering all twelve up
+    front costs **+88 ms per solve (~10%) and takes the response from 182
+    to 907 KB**, and buys a scrub with ZERO latency; rendering one per
+    scrub step costs ~7 ms plus a round trip and nothing per solve.
+    **Chosen: all twelve — on architecture, not speed.** A per-step
+    endpoint cannot re-solve (~800 ms), so it would have to CACHE the last
+    solve server-side, and `/api/shock` is a pure `plan -> apply -> solve
+    -> diff` pipe with no state at all. Keeping it stateless costs 88 ms
+    and half a megabyte on localhost. The human was asked and did not
+    pick; the recommendation was taken and is recorded as reversible.
+  * **`stationary` is MEASURED, never assumed**, and it pays for itself.
+    `months_view` compares every month's flows against month 1: the
+    undisturbed baseline comes back stationary at a drift of **3.65e-07
+    Mt** (M24's own figure), so the page ships ONE layer set and the
+    baseline payload is **241 KB rather than 569**; a shocked world comes
+    back non-stationary (drift 2.07e+01) and gets twelve. Nothing asks
+    whether a scenario exists. The raw drift rides along in the view model
+    so the flag can never hide the measurement behind it.
+  * **The stationarity tolerance is 1e-6 Mt — one tonne a year — not the
+    1e-9 used for exact identities**, and that is a measurement rather
+    than a preference: M24 measured the undisturbed world's month-to-month
+    spread at 3.65e-07 and found a lane straddling EPS at 1.05e-06.
+  * **Three things are dropped on the wire, in `_wire_vm` and only
+    there**: arc `path` strings, `months[].nodes` and
+    `months[].chokepoints` entirely (render input the browser never reads
+    — panels get their figures from `price_strip`, `stores` and
+    `utilization_by_month`), and every month after the first when the
+    world is stationary. The object `mapview` returns is untouched, so the
+    tests still read exactly what the renderer did.
+  * **Per-month delta geometry is built from FLOW records, not change
+    records.** `period_flow_changes` carries `edge` and `commodity` but no
+    `from`/`to` — a change is about a lane, not a shipment — so
+    `_lane_geometry()` indexes the real flows once and all twelve months
+    reuse it. A lane's shape is a fact about the dataset, not the calendar.
+  * **`view_model(..., with_months=False)` exists so a shock pays for its
+    months once.** The per-month delta layer needs the diff, which only
+    `shock_view_model` has, and building the months twice would double the
+    cost of every shock for nothing.
+  * **TWO CONSOLE BUGS FOUND BY DRIVING IT, both about the ops Phase 5
+    added.** (1) A period-ranged shock's chip looked exactly like a
+    whole-year one — `Hormuz capacity x0.1578` whether it ran four months
+    or twelve, which is precisely the difference between M26's timed
+    backtest and the frozen permanent instrument it is deliberately not.
+    Chips now say `(months 3-6)`. (2) `authorize_drawdown` rendered as raw
+    JSON, because `modLabel` had no case for it; it now reads
+    `authorise 23.5 Mt from United States "spr", month 3+` — and says
+    AUTHORISE, never "draw", because the op is a permission and the
+    drawing stays the solver's choice.
+  * **No month NAMES.** The dataset has no calendar origin, so calling
+    period 3 "March" would be a claim the data does not make. Periods are
+    numbered.
+  * **The scrubber appears only when the world HAS a clock**, so a
+    single-period dataset renders exactly the console this project had
+    before Phase 5.
+  * **`FORESIGHT_EXPLAINER` and `STORE_EXPLAINER` are imported from
+    `engine/solve.py`**, not restated, so the console and the CLI cannot
+    drift — the discipline `RENT_EXPLAINER` and `PREMIUM_EXPLAINER` got at
+    M15. They appear on every node panel, every chokepoint panel and the
+    timeline whenever the result spans months.
+  * **The strongest new test: the annual price on a panel must be the MEAN
+    of the twelve figures in its strip** — M23's conversion rule
+    (quantities sum, prices average) checked on screen rather than in a
+    docstring. It holds for every determinate price on the real world.
+  * **`.claude/launch.json` gained a command** so the app can be launched
+    rather than only attached to; it was `url`-only, which meant nothing
+    started the server.
+  * **Screenshots were unavailable this session** (the browser pane was
+    not compositing), so every claim above was read out of the live DOM
+    instead — which for this milestone is the stronger evidence anyway,
+    since the checkpoint is about numbers matching the CLI.
 
 ## 2026-08-26 — M26: The 2026 backtest, given its duration
 

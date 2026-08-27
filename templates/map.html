@@ -101,6 +101,23 @@
     </div>
   </div>
 
+  {# M27: the clock on screen. Present only when the world HAS a clock, so
+     a single-period dataset renders exactly the console this project had
+     before Phase 5. The layer sets it scrubs through are server-rendered
+     like every other state of this map. #}
+  {% if vm.periods and vm.periods > 1 %}
+  <div class="console-row" id="month-row">
+    <span class="console-label">month:</span>
+    <button id="month-year" class="active"
+            title="show the whole year at once">year</button>
+    <input id="month-scrub" type="range" min="1" max="{{ vm.periods }}"
+           value="1" step="1"
+           title="draw one month's flows, at their annualized rate">
+    <span class="console-label" id="month-readout">the whole year</span>
+    <span class="console-label dim" id="month-note"></span>
+  </div>
+  {% endif %}
+
   <div class="console-row" id="mods-row" hidden>
     <span class="console-label">active shocks:</span>
     <span id="mods-list"></span>
@@ -156,7 +173,8 @@
   </aside>
 </main>
 
-<script>window.CHOKEPOINT = {{ vm | tojson }};</script>
+<script>window.CHOKEPOINT = {{ vm | tojson }};
+window.CHOKEPOINT_MONTHS = {{ month_layers | tojson }};</script>
 <script src="{{ url_for('static', filename='map.js') }}"></script>
 </body>
 </html>

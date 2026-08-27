@@ -738,6 +738,71 @@ they cover a third (36.7%). That is the honest shape of the claim: a
 reserve is a fixed quantity against a shock whose duration nobody knows in
 advance, which is exactly what this model's perfect foresight assumes away.
 
+## What M27 added (the clock on screen)
+
+**A DRAWN MONTH'S FLOWS ARE ANNUALIZED (× T); A LEVEL NEVER IS.** A
+month's tonnage is 1/T of an annual one, so drawing it raw collapses every
+arc to minimum width the instant the scrubber moves and reads as the world
+shutting down. Multiplying back by T puts each month on the baseline's
+scale, so **an arc's width changes only when the rate of shipping did**.
+Verified exactly: month 1 annualized reproduces the annual flow set lane
+for lane, worst gap 0.00e+00, identical widths. Stock levels, draws and
+fills are reported as themselves — tonnes held is not tonnes per year —
+and both halves are test-pinned, because this is precisely the
+inconsistency a later tidy-up would "fix". **The one deliberate exception
+is the timeline table**, which is the CLI's block rendered in a browser
+and must match it to the digit.
+
+**`stationary` IS MEASURED, NEVER ASSUMED, and it pays for itself.**
+`months_view()` compares every month's flows against month 1 and reports
+the largest gap. The undisturbed baseline comes back stationary at a drift
+of 3.65e-07 Mt (M24's own figure), so the page ships ONE layer set instead
+of twelve and the baseline payload is 241 KB rather than 569; a shocked
+world comes back non-stationary and gets all twelve. Nothing asks whether
+a scenario exists. The raw drift rides along in the view model, so the
+flag can never hide the measurement it came from. **The tolerance is 1e-6
+Mt — one tonne a year — not the 1e-9 used for exact identities**, because
+M24 had already measured the noise floor there.
+
+**THE RENDERING CHOICE, and why it is architectural.** All twelve layer
+sets are rendered per solve: +88 ms (~10% of a solve) and 182 → 907 KB,
+buying a scrub with zero latency. The deciding reason is not speed — a
+per-scrub-step endpoint cannot re-solve (~800 ms), so it would have to
+CACHE the last solve server-side, and `/api/shock` is a pure `plan →
+apply → solve → diff` pipe with no state at all. **Keeping it stateless is
+what the 88 ms buys.** Reversible if the payload ever matters.
+
+**`app._wire_vm()` is the only place the view model is thinned**, and it
+drops three things the browser cannot use: arc `path` strings (the
+rendered SVG carries the geometry), `months[].nodes` and
+`months[].chokepoints` entirely (render input — panels read `price_strip`,
+`stores` and `utilization_by_month` instead), and every month after the
+first when the world is stationary. **The object `mapview` returns is
+untouched**, so tests still read exactly what the renderer did.
+
+**Per-month delta geometry comes from FLOW records, not change records.**
+`period_flow_changes` carries `edge` and `commodity` but no `from`/`to` —
+a change is about a lane, not a shipment — so `_lane_geometry()` indexes
+the real flows once and all twelve months reuse it.
+
+**Two console bugs that only driving it could find, both about the ops
+Phase 5 added.** A period-ranged shock's chip looked identical to a
+whole-year one (the exact difference between M26's timed backtest and the
+frozen permanent instrument), and `authorize_drawdown` rendered as raw
+JSON. Chips now name their months, and the authorisation says
+**AUTHORISE, never "draw"** — the op is a permission and the drawing stays
+the solver's choice. **When an op is added to the engine, `modLabel` in
+`static/map.js` needs a case for it.**
+
+**No month NAMES.** The dataset has no calendar origin, so calling period
+3 "March" would be a claim the data does not make. Periods are numbered.
+The scrubber appears only when the world HAS a clock, so a single-period
+dataset renders exactly the pre-Phase-5 console.
+
+**The strongest new test: a panel's annual price must be the MEAN of the
+twelve figures in its strip** — M23's conversion rule (quantities sum,
+prices average) checked on screen rather than in a docstring.
+
 ## How to run
 
 - `run.bat` — one double-click: the map on port **5087** (or `python app.py`).

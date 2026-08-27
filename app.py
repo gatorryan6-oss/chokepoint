@@ -57,7 +57,8 @@ _vm = mapview.view_model(_world, _solution, solve_ms=_solve_ms)
 
 @app.route("/")
 def map_page():
-    return render_template("map.html", vm=_vm)
+    return render_template("map.html", vm=_wire_vm(_vm),
+                           month_layers=_month_layers(_vm))
 
 
 @app.route("/api/solution")
@@ -79,7 +80,7 @@ def api_solution():
 @app.route("/api/map")
 def api_map():
     """The view model the page was rendered from."""
-    return jsonify(_vm)
+    return jsonify(_wire_vm(_vm))
 
 
 # ---- the shock console --------------------------------------------------
@@ -101,6 +102,80 @@ def _svg_layers(vm):
         "chokepoints": str(layers.chokepoints(vm["chokepoints"])),
         "nodes": str(layers.nodes(vm["nodes"])),
     }
+
+
+def _month_layers(vm):
+    """M27: one rendered layer set per month, so scrubbing the calendar is
+    a swap in the browser rather than a round trip.
+
+    THE CHOICE THIS ENCODES (measured at M27, human's call): render all
+    twelve up front rather than one per scrub step. It costs ~88 ms of
+    server time per solve and grows the response, and it buys a scrub with
+    NO latency at all — but the deciding reason is architectural. A
+    per-step endpoint cannot re-solve (that is ~900 ms), so it would have
+    to cache the last solve server-side, which is state this app does not
+    have: /api/shock is a pure plan -> apply -> solve -> diff pipe, and it
+    stays one.
+
+    A STATIONARY WORLD SHIPS ONE SET, not twelve. `months.stationary` is
+    measured, not assumed, so the undisturbed baseline — twelve provably
+    identical months — costs the page nothing while a shocked world gets
+    full fidelity. The JS clamps its index into whatever it is given.
+    """
+    mv = vm.get("months")
+    if not mv:
+        return None
+    layers = app.jinja_env.get_template("_layers.html").module
+    chosen = mv["months"][:1] if mv["stationary"] else mv["months"]
+    return {
+        "periods": mv["periods"],
+        "stationary": mv["stationary"],
+        "stationary_drift": mv["stationary_drift"],
+        "sets": [{
+            "month": m["month"],
+            "arcs": str(layers.arcs(m["arcs"])),
+            "delta_arcs": str(layers.delta_arcs(m["delta_arcs"])),
+            "chokepoints": str(layers.chokepoints(m["chokepoints"])),
+            "nodes": str(layers.nodes(m["nodes"])),
+        } for m in chosen],
+    }
+
+
+def _wire_vm(vm):
+    """The view model as it goes over the wire.
+
+    `mapview.months_view` builds everything a RENDERER needs; the browser
+    needs strictly less than that, because the layers were already rendered
+    server-side. So three things are dropped here, and only here — the
+    object `mapview` returns is untouched, and that is the object the tests
+    read, so nothing on screen stops being traceable to it:
+
+      * `path` on every month arc — the SVG carries the geometry already;
+      * `months[].nodes` and `months[].chokepoints` entirely — they exist
+        to be drawn, and the panels get their per-month figures from
+        `panel[...].price_strip` / `stores` and
+        `chokepoint_panel[...].utilization_by_month` instead;
+      * every month after the first when the world is measurably
+        STATIONARY, matching `_month_layers`, since twelve identical copies
+        of one month is twelve times nothing.
+
+    What survives is what the browser actually reads: per-month arcs and
+    delta arcs for tooltips, and per-month `meta` for the scrubber readout.
+    """
+    mv = vm.get("months")
+    if not mv:
+        return vm
+    keep = mv["months"][:1] if mv["stationary"] else mv["months"]
+    thin = dict(vm)
+    thin["months"] = dict(mv, months=[
+        {"month": m["month"],
+         "meta": m["meta"],
+         "arcs": [{k: v for k, v in a.items() if k != "path"}
+                  for a in m["arcs"]],
+         "delta_arcs": [{k: v for k, v in a.items() if k != "path"}
+                        for a in m["delta_arcs"]]}
+        for m in keep])
+    return thin
 
 
 @app.route("/api/shock", methods=["POST"])
@@ -132,8 +207,9 @@ def api_shock():
         _world, _solution, shocked, shot, d, actions, scenario,
         restriction=shock.is_restriction(scenario))
     return jsonify({
-        "vm": vm,
+        "vm": _wire_vm(vm),
         "svg": _svg_layers(vm),
+        "month_layers": _month_layers(vm),
         "solve_ms": round(solve_ms),
     })
 

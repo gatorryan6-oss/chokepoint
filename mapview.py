@@ -29,8 +29,9 @@ Geometry decisions, in plain English:
 """
 import math
 
-from engine.solve import (DUAL_EXPLAINER, PREMIUM_EXPLAINER,
-                          RENT_EXPLAINER, TRANCHE_EXPLAINER)
+from engine.solve import (DUAL_EXPLAINER, FORESIGHT_EXPLAINER,
+                          PREMIUM_EXPLAINER, RENT_EXPLAINER, STORE_EXPLAINER,
+                          TRANCHE_EXPLAINER)
 
 CANVAS_W, CANVAS_H = 1240, 700
 MARGIN_X, MARGIN_Y = 50, 40
@@ -272,6 +273,13 @@ def _node_panel(world, sol, node):
                  "served": round(t["served"], 2),
                  "unmet": round(t["unmet"], 2)}
                 for t in sol.shortage_detail_at(node.id, c)],
+            # M27: the clock, on the panel. Twelve figures, numbers only —
+            # the redesign stays deferred, so no new chart machinery — and
+            # the full curve stays queryable in `period_prices`.
+            "price_strip": (_price_strip(sol, node.id, c)
+                            if sol.periods > 1 else []),
+            "stores": (_stock_lines(world, sol, node, c)
+                       if sol.periods > 1 else []),
         }
     return {"id": node.id, "name": node.name, "commodities": commodities}
 
@@ -318,6 +326,21 @@ def _chokepoint_panel(world, sol, cp, util_rec):
         "ceiling_is_scenario_modified": abs(
             util_rec["capacity"] - cp.capacity_real * cp.modelled_share) > 1e-3,
         "lanes": lanes,
+        # M27: how full this strait ran in each month. Utilization is a
+        # RATIO, so it is the one figure on a scrubbed panel that needs no
+        # annualizing — used and capacity are both per-month and the ratio
+        # is the same number either way.
+        "utilization_by_month": [
+            {"month": u["month"],
+             "used": round(u["used"] * sol.periods, 1),
+             "capacity": round(u["capacity"] * sol.periods, 1),
+             "utilization": round(u["utilization"], 4),
+             "pct": round(u["utilization"] * 100, 1),
+             "congestion_rent": round(u["congestion_rent"], 4)}
+            for u in sorted((u for u in sol.period_utilizations
+                             if u["chokepoint"] == cp.id),
+                            key=lambda u: u["month"])
+        ] if sol.periods > 1 else [],
         "note": IDLE_NOTE if util_rec["used"] <= EPS else None,
         # M15: the contest, and the decomposition of what a tonne pays to
         # cross. Computed HERE, like every other number on the panel — the
@@ -379,13 +402,17 @@ def _contest_panel(world, cp, util_rec):
     }
 
 
-def view_model(world, sol, solve_ms=None, vmax=None):
+def view_model(world, sol, solve_ms=None, vmax=None, with_months=True):
     """Everything the map page needs, as one JSON-friendly dict.
 
     `vmax` fixes the volume that gets the maximum arc width. The baseline
     page leaves it None (the biggest baseline flow); a shocked view passes
     the max across BOTH solves, so an arc keeps the same width before and
-    after unless its volume actually changed."""
+    after unless its volume actually changed.
+
+    `with_months=False` is used by `shock_view_model`, which needs its
+    delta arcs built before the per-month layers can reference them; it
+    builds `months` itself, once, rather than paying for two passes."""
     if vmax is None:
         vmax = max((f["volume"] for f in sol.flows), default=0.0)
 
@@ -460,7 +487,7 @@ def view_model(world, sol, solve_ms=None, vmax=None):
                           if f["commodity"] == c), 1)
              for c in sorted(world.commodities)}
 
-    return {
+    vm = {
         "canvas": {"w": CANVAS_W, "h": CANVAS_H},
         "meta": {
             "baseline_year": world.raw.get("baseline_year"),
@@ -495,9 +522,308 @@ def view_model(world, sol, solve_ms=None, vmax=None):
                         "can claim. A published capacity covers containers, "
                         "cars and ore too — handing the solver the raw figure "
                         "would mean nothing here ever saturates again."),
+            # M27: the clock's own two warnings, taken from engine/solve.py
+            # so the console and the CLI cannot drift apart.
+            "foresight": FORESIGHT_EXPLAINER,
+            "store": STORE_EXPLAINER,
+            "annualized": (
+                "A month's arcs are drawn at their ANNUALIZED rate (x12), so "
+                "they share the baseline's width scale and an arc only "
+                "changes width when the world's actual rate of shipping "
+                "changed. Stock levels are never annualized — a level is "
+                "tonnes held, not tonnes per year."),
         },
         "commodity_labels": COMMODITY_LABELS,
+        "periods": sol.periods,
     }
+    if with_months and sol.periods > 1:
+        vm["months"] = months_view(world, sol, vmax, vm)
+    return vm
+
+
+# ===================================================================== #
+#  M27 — the clock on screen
+# ===================================================================== #
+#
+# THE ONE RULE THAT MAKES A SCRUBBER READABLE: a drawn month's flows are
+# ANNUALIZED (x T). A month's tonnage is 1/T of an annual one, so drawing
+# it raw would collapse every arc on the map to its minimum width the
+# instant the scrubber moved, and the eye would read that as the world
+# shutting down. Multiplying back by T puts each month on the SAME scale
+# the baseline map is drawn in, so an arc's width changes only when the
+# world's actual rate of shipping changed — which is the only comparison a
+# scrubber is for.
+#
+# LEVELS ARE NEVER ANNUALIZED. Stock is Mt held, not Mt per year; scaling
+# it by twelve would be nonsense. Flows are rates and get x T; stock
+# levels, draws and fills are reported as themselves. Months of cover
+# divides a level by a monthly rate (annual consumption / T) and so comes
+# out in months, which is the unit policymakers actually quote.
+
+def _rows_by_month(rows, periods):
+    out = {m: [] for m in range(1, periods + 1)}
+    for r in rows:
+        out.setdefault(r["month"], []).append(r)
+    return out
+
+
+def month_arcs(world, sol, rows, vmax):
+    """Arcs for ONE month, on the annual scale. `rows` are that month's
+    `period_flows` records, which carry the same keys an annual flow does
+    plus `month`, so the M4 geometry is reused unchanged."""
+    arcs = []
+    T = sol.periods
+    for f in sorted(rows, key=lambda f: -f["volume"]):
+        annual = f["volume"] * T
+        if annual <= EPS:
+            continue
+        arcs.append({
+            "edge": f["edge"],
+            "mode": world.edge(f["edge"]).mode,
+            "commodity": f["commodity"],
+            "commodity_label": COMMODITY_LABELS.get(f["commodity"]),
+            "from": f["from"], "from_name": world.node(f["from"]).name,
+            "to": f["to"], "to_name": world.node(f["to"]).name,
+            # the month's own tonnage AND the annualized rate, both named,
+            # because a scrubbed map shows one and a panel may quote the
+            # other and the two must never be silently interchangeable
+            "volume_month": round(f["volume"], 3),
+            "volume": round(annual, 2),
+            "freight": round(f["cost"] * T, 1),
+            "via": [world.chokepoint(cp).name for cp in f["chokepoints"]],
+            "width": _width(annual, vmax),
+            "path": _rounded_path(arc_points(world, f)),
+        })
+    return arcs
+
+
+def month_nodes(world, sol, month, base_nodes, short_rows):
+    """The node layer for one month. Only `has_shortage` varies with the
+    calendar — position and radius are facts about the dataset, not the
+    solve — so the geometry is copied rather than recomputed."""
+    short = {s["node"] for s in short_rows if s["volume"] > EPS}
+    out = []
+    for n in base_nodes:
+        out.append(dict(n, has_shortage=n["id"] in short))
+    return out
+
+
+def month_chokepoints(world, sol, base_cps, util_rows, closed_ids=()):
+    """The chokepoint layer for one month: same badges, that month's fill."""
+    by_id = {u["chokepoint"]: u for u in util_rows}
+    out = []
+    for cp in base_cps:
+        u = by_id.get(cp["id"])
+        if u is None:
+            out.append(dict(cp))
+            continue
+        closed = cp["id"] in closed_ids or u["capacity"] <= EPS
+        out.append(dict(
+            cp,
+            used=round(u["used"] * sol.periods, 1),
+            capacity=round(u["capacity"] * sol.periods, 1),
+            utilization=round(u["utilization"], 4),
+            pct=round(u["utilization"] * 100, 1),
+            congestion_rent=round(u["congestion_rent"], 4),
+            closed=closed,
+            level=("closed" if closed else
+                   "high" if u["utilization"] >= 0.8 else
+                   "mid" if u["utilization"] >= 0.5 else "low"),
+        ))
+    return out
+
+
+def _lane_geometry(world, *flow_sets):
+    """Arc geometry per (lane, commodity), built ONCE from real flow
+    records and reused for all twelve months — a lane's shape is a fact
+    about the dataset, not about the calendar.
+
+    It has to come from flow records rather than from the change records
+    it will be used with: `period_flow_changes` carries `edge` and
+    `commodity` but no `from`/`to`, since a change is about a lane rather
+    than about a shipment. Earlier sets win, so the shocked world's own
+    direction is preferred and a lane that stopped running entirely still
+    finds its old shape."""
+    geom = {}
+    for flows in flow_sets:
+        for f in flows:
+            key = (f["edge"], f["commodity"])
+            if key in geom or f.get("from") is None:
+                continue
+            geom[key] = {
+                "from_name": world.node(f["from"]).name,
+                "to_name": world.node(f["to"]).name,
+                "via": [world.chokepoint(cp).name for cp in f["chokepoints"]],
+                "path": _rounded_path(arc_points(world, f)),
+            }
+    return geom
+
+
+def month_delta_arcs(world, d, month, dmax, geom):
+    """The changes-only layer for one month, from `d.period_flow_changes`.
+    Same geometry and the same classes as the annual delta layer, so
+    scrubbing the 'changes only' view stays the same picture.
+
+    Volumes are annualized like every other drawn flow, so a month's
+    change and the annual change share one width scale."""
+    T = max(d.periods, 1)
+    rows = [r for r in d.period_flow_changes
+            if r["month"] == month and abs(r["delta"]) * T > 1e-6]
+    arcs = []
+    for r in sorted(rows, key=lambda r: -abs(r["delta"])):
+        g = geom.get((r["edge"], r["commodity"]))
+        if g is None:
+            continue
+        cls = ("rev" if r["kind"] == "reversed"
+               else "up" if r["delta"] > 0 else "down")
+        arcs.append({
+            "edge": r["edge"],
+            "commodity": r["commodity"],
+            "commodity_label": COMMODITY_LABELS.get(r["commodity"]),
+            "cls": cls,
+            "kind": r["kind"],
+            "from_name": g["from_name"], "to_name": g["to_name"],
+            "before": round(r["before"] * T, 2),
+            "after": round(r["after"] * T, 2),
+            "delta": round(r["delta"] * T, 2),
+            "via": g["via"],
+            "width": (_width(abs(r["delta"]) * T, dmax) if dmax
+                      else MIN_ARC_WIDTH),
+            "path": g["path"],
+        })
+    return arcs
+
+
+def months_view(world, sol, vmax, base_vm, d=None, base_sol=None):
+    """One drawable view per month, plus the measured question the console
+    actually needs answered: ARE the months different at all?
+
+    `stationary` is MEASURED, never assumed — the largest gap between any
+    month's flows and month 1's. On the undisturbed world it comes back
+    True and the page can ship ONE layer set instead of twelve; on a
+    shocked world it comes back False and all twelve are rendered. Nothing
+    here decides that by asking whether a scenario exists; it looks at the
+    numbers.
+
+    THE TOLERANCE IS SOLVER NOISE, and it is a measurement rather than a
+    preference. M24 established the undisturbed twelve-month world as
+    stationary with a tonnage spread of 3.65e-07 Mt across the months —
+    below the project's own "one tonne a year" floor (1e-6 Mt), which is
+    where M24 already found a lane straddling the EPS threshold. So the
+    bar is 1e-6 and not the 1e-9 used for exact identities. The raw
+    measurement rides along as `stationary_drift` either way, so the flag
+    can never hide the number it was derived from.
+    """
+    STATIONARY_TOL = 1e-6
+    T = sol.periods
+    flows = _rows_by_month(sol.period_flows, T)
+    shorts = _rows_by_month(sol.period_shortages, T)
+    utils = _rows_by_month(sol.period_utilizations, T)
+
+    # measure stationarity against month 1, on the flows the map draws
+    def key(rows):
+        return {(f["edge"], f["commodity"], f["direction"]): f["volume"]
+                for f in rows}
+    first = key(flows.get(1, []))
+    drift = 0.0
+    for m in range(2, T + 1):
+        other = key(flows.get(m, []))
+        for k in set(first) | set(other):
+            drift = max(drift, abs(first.get(k, 0.0) - other.get(k, 0.0)))
+    stationary = drift <= STATIONARY_TOL
+
+    closed_ids = set()
+    for cp in base_vm.get("chokepoints", []):
+        if cp.get("closed"):
+            closed_ids.add(cp["id"])
+
+    geom, dmax = {}, 0.0
+    if d is not None:
+        geom = _lane_geometry(world, sol.period_flows,
+                              (base_sol.period_flows if base_sol else []),
+                              sol.flows,
+                              (base_sol.flows if base_sol else []))
+        dmax = max((abs(r["delta"]) * T for r in d.period_flow_changes),
+                   default=0.0)
+
+    months = []
+    for m in range(1, T + 1):
+        entry = {
+            "month": m,
+            "arcs": month_arcs(world, sol, flows.get(m, []), vmax),
+            "nodes": month_nodes(world, sol, m, base_vm["nodes"],
+                                 shorts.get(m, [])),
+            "chokepoints": month_chokepoints(world, sol, base_vm["chokepoints"],
+                                             utils.get(m, []), closed_ids),
+            "delta_arcs": (month_delta_arcs(world, d, m, dmax, geom)
+                           if d is not None else []),
+        }
+        entry["meta"] = {
+            "moved": {c: round(sum(f["volume"] for f in entry["arcs"]
+                                   if f["commodity"] == c), 1)
+                      for c in sorted(world.commodities)},
+            "unmet": round(sum(s["volume"] for s in shorts.get(m, [])), 2),
+            "stock": round(sum(r["closing"] for r in sol.stock_levels
+                               if r["month"] == m), 1),
+            "drawn": round(sum(r["draw"] for r in sol.stock_levels
+                               if r["month"] == m), 2),
+        }
+        months.append(entry)
+    return {"periods": T, "stationary": stationary,
+            "stationary_drift": drift, "months": months}
+
+
+def _price_strip(sol, node_id, commodity):
+    """Twelve figures, numbers only. The Phase 5 spec is explicit that no
+    new chart machinery arrives while the visual redesign stays deferred —
+    the full curve stays queryable in `period_prices`."""
+    rows = sorted((p for p in sol.period_prices
+                   if p["node"] == node_id and p["commodity"] == commodity),
+                  key=lambda p: p["month"])
+    return [{"month": p["month"],
+             "price": round(p["price"], 2) if p["determinate"] else None,
+             "determinate": bool(p["determinate"])}
+            for p in rows]
+
+
+def _stock_lines(world, sol, node, commodity):
+    """Opening -> closing, draw and fill, by month — plus months of cover.
+
+    Months of cover is the level divided by that month's CONSUMPTION RATE
+    (annual demand / T), which is the figure policymakers quote and the one
+    M24's curation was checked against (US crude 1.7 months, Japan 3.7,
+    China grain 7.6). Where a node holds stock but consumes none of that
+    commodity the ratio is undefined rather than infinite, and says so."""
+    stores = (node.stores or {}).get(commodity) or []
+    if not stores:
+        return []
+    T = sol.periods
+    monthly_demand = node.consumption.get(commodity, 0.0) / T
+    out = []
+    for st in stores:
+        rows = sorted((r for r in sol.stock_levels
+                       if r["node"] == node.id and r["commodity"] == commodity
+                       and r["store"] == st.label),
+                      key=lambda r: r["month"])
+        out.append({
+            "store": st.label,
+            "capacity": round(st.capacity, 2),
+            "opening": round(st.initial, 2),
+            "carry_cost": round(st.carry_cost, 2),
+            "src": st.src,
+            "headroom": round(st.capacity - st.initial, 2),
+            "per_month": [
+                {"month": r["month"],
+                 "opening": round(r["opening"], 2),
+                 "closing": round(r["closing"], 2),
+                 "draw": round(r["draw"], 3),
+                 "fill": round(r["fill"], 3),
+                 "floor": round(r["floor"], 2),
+                 "months_of_cover": (round(r["closing"] / monthly_demand, 1)
+                                     if monthly_demand > EPS else None)}
+                for r in rows],
+        })
+    return out
 
 
 # ===================================================================== #
@@ -700,6 +1026,7 @@ def _report(world, d, actions, scenario, restriction, shocked_sol=None,
                      "delta": round(r["delta"], 1)}
                     for r in top_reroutes],
         },
+        "timeline": _timeline(d, shocked_sol),
         "explainers": {
             "impact": IMPACT_EXPLAINER,
             "reroute": REROUTE_EXPLAINER,
@@ -707,7 +1034,55 @@ def _report(world, d, actions, scenario, restriction, shocked_sol=None,
             "rent": RENT_EXPLAINER,
             "premium": PREMIUM_EXPLAINER,
             "tranche": TRANCHE_EXPLAINER,
+            "foresight": FORESIGHT_EXPLAINER,
+            "store": STORE_EXPLAINER,
         },
+    }
+
+
+def _timeline(d, shocked_sol):
+    """M27: the impact report's timeline block — WHEN it happened, which is
+    the whole reason the world got a clock.
+
+    Deliberately the same four figures the M3/M23 CLI report prints, read
+    off the same Diff accessors, so the console and the terminal cannot
+    disagree by construction. `None` where there is no clock (or where the
+    two solves have different horizons and a month-by-month comparison
+    would be meaningless), which is what keeps a single-period result
+    exactly the report this project has always shown."""
+    if d.periods <= 1 or not d.periods_comparable:
+        return None
+    worst = d.worst_month()
+    moved, unmet, stock, drawn = {}, {}, {}, {}
+    T = d.periods
+    # NOT annualized, deliberately, and this is the one place on the page
+    # where that is true. The map annualizes a month's arcs so widths stay
+    # comparable to the baseline's; this table is the CLI's timeline block
+    # rendered in the browser, and the checkpoint is that the two agree to
+    # the digit. A table that quietly multiplied by twelve would read as
+    # the console and the terminal disagreeing.
+    for r in d.period_flow_changes:
+        moved[r["month"]] = moved.get(r["month"], 0.0) + r["after"]
+    for r in d.period_shortage_changes:
+        unmet[r["month"]] = unmet.get(r["month"], 0.0) + r["after"]
+    for r in d.stock_changes:
+        stock[r["month"]] = stock.get(r["month"], 0.0) + r["closing_after"]
+        drawn[r["month"]] = drawn.get(r["month"], 0.0) + r["draw_after"]
+    return {
+        "periods": T,
+        "worst_month": (None if worst is None else
+                        {"month": worst["month"],
+                         "shortage_delta": round(worst["shortage_delta"], 2)}),
+        "months_in_shortage": d.months_in_shortage(),
+        "stocks_drawn": round(d.stocks_drawn(), 2),
+        "net_drawdown": round(d.net_drawdown(), 2),
+        "has_stores": bool(stock),
+        "rows": [{"month": m,
+                  "moved": round(moved.get(m, 0.0), 1),
+                  "unmet": round(unmet.get(m, 0.0), 2),
+                  "stock": round(stock.get(m, 0.0), 1),
+                  "drawn": round(drawn.get(m, 0.0), 2)}
+                 for m in range(1, T + 1)],
     }
 
 
@@ -719,7 +1094,7 @@ def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
     and the impact report — all as data, none of it computed in JS."""
     vmax = max((f["volume"] for f in list(base_sol.flows)
                 + list(shocked_sol.flows)), default=0.0)
-    vm = view_model(shocked_world, shocked_sol, vmax=vmax)
+    vm = view_model(shocked_world, shocked_sol, vmax=vmax, with_months=False)
 
     # tag each shocked arc with how it changed, for tooltips
     by_key = {(r["edge"], r["commodity"]): r for r in d.flow_changes}
@@ -772,4 +1147,10 @@ def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
                            shocked_sol=shocked_sol,
                            carrying_charge=getattr(shocked_sol,
                                                    "carrying_charge", 0.0))
+    # Built here rather than inside view_model because the per-month delta
+    # layer needs the diff, and building it twice would double the cost of
+    # every shock for nothing.
+    if shocked_sol.periods > 1:
+        vm["months"] = months_view(world, shocked_sol, vmax, vm, d=d,
+                                   base_sol=base_sol)
     return vm
