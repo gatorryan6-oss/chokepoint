@@ -297,7 +297,7 @@ function storeHtml(c) {
       const moved = row.draw > 0.005
         ? `<span class="bad">drew ${fmt(row.draw, 2)} Mt</span>`
         : (row.fill > 0.005 ? `filled ${fmt(row.fill, 2)} Mt` : "flat");
-      now = `<div class="kv"><span class="k">&nbsp;&nbsp;month ${row.month}</span>
+      now = `<div class="kv"><span class="k">&nbsp;&nbsp;${monthLabel(row.month)}</span>
         <span class="v">${fmt(row.opening, 1)} → ${fmt(row.closing, 1)} Mt · ${moved}
         ${row.months_of_cover === null ? ""
           : `· <strong>${fmt(row.months_of_cover, 1)}</strong> months of cover`}</span></div>`;
@@ -470,7 +470,7 @@ function selectChokepoint(id) {
   if (d.utilization_by_month && d.utilization_by_month.length) {
     const row = d.utilization_by_month.find(u => u.month === state.month);
     if (row) {
-      html += `<div class="kv"><span class="k">month ${row.month}</span>
+      html += `<div class="kv"><span class="k">${monthLabel(row.month)}</span>
         <span class="v">${fmt(row.pct, 1)}% full ·
         ${fmt(row.used)} of ${fmt(row.capacity)} Mt/yr
         ${row.congestion_rent > 1e-9
@@ -530,7 +530,7 @@ function modLabelBare(m) {
        month it opens rather than a month it acts in. */
     case "authorize_drawdown":
       return `authorise ${fmt(m.volume, 1)} Mt from ${
-        nodeNames[m.node] || m.node} “${m.store}”, month ${m.from}+`;
+        nodeNames[m.node] || m.node} “${m.store}”, ${monthLabel(m.from)}+`;
     default: return JSON.stringify(m);
   }
 }
@@ -670,6 +670,17 @@ const monthYear = document.getElementById("month-year");
 const monthReadout = document.getElementById("month-readout");
 const monthNote = document.getElementById("month-note");
 
+/* M33: the months' names, where the dataset earned them. The server
+   computes the labels from `calendar_origin` (mapview._month_labels) and
+   this only reveals them; a world with no origin ships labels: null and
+   every site below falls back to "month N" exactly as before. */
+function monthLabel(m) {
+  const showingShock = state.shocked && state.mode !== "baseline";
+  const ml = showingShock ? state.shocked.month_layers : BASE_MONTHS;
+  const labels = ml && ml.labels;
+  return (labels && labels[m - 1]) ? labels[m - 1] : `month ${m}`;
+}
+
 function setMonth(month) {
   state.month = month;
   redrawLayers();
@@ -693,7 +704,7 @@ function updateMonthUI() {
       monthReadout.textContent = "the whole year";
     } else if (m) {
       const meta = m.meta;
-      const parts = [`month ${state.month}`,
+      const parts = [monthLabel(state.month),
                      `${fmt(meta.unmet, 1)} Mt unmet`];
       if (meta.stock > 0) {
         parts.push(`${fmt(meta.stock, 0)} Mt in tanks`);
@@ -701,7 +712,7 @@ function updateMonthUI() {
       }
       monthReadout.textContent = parts.join(" · ");
     } else {
-      monthReadout.textContent = `month ${state.month}`;
+      monthReadout.textContent = monthLabel(state.month);
     }
   }
   if (monthNote) {

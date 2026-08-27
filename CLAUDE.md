@@ -832,7 +832,13 @@ the solver's choice. **When an op is added to the engine, `modLabel` in
 **No month NAMES.** The dataset has no calendar origin, so calling period
 3 "March" would be a claim the data does not make. Periods are numbered.
 The scrubber appears only when the world HAS a clock, so a single-period
-dataset renders exactly the pre-Phase-5 console.
+dataset renders exactly the pre-Phase-5 console. **REVERSED at M33,
+deliberately, per the Phase 6 kickoff's decision 5: M31's
+`calendar_origin` IS the dataset making the calendar claim, so the
+months now carry their names — computed in `mapview._month_labels`
+(never the JS, which only reveals), and a world without an origin still
+gets numbers.** The timeline table stays numeric: it is the CLI's block
+and must match it to the digit (the M27 exception, preserved).
 
 **The strongest new test: a panel's annual price must be the MEAN of the
 twelve figures in its strip** — M23's conversion rule (quantities sum,
@@ -874,6 +880,36 @@ digit. **M25's lesson now shows in the baseline**: japan/korea tanks
 drain first-chance and rebuild last-minute — a riskless model holds
 stock only for arbitrage or a bound; reality fears the tail. Stated,
 not tuned.
+
+## What M32–M33 added (the backtest, and the seasons on screen)
+
+**M32 — the first backtest to score the BASELINE**
+(`tools/m32_seasons.py`, `snapshots/seasons_scorecard.json`). The US
+grain cycle troughs EXACTLY in the observed month (August) with nothing
+fitted to the stocks series; amplitude ratio 1.088 (deeper is
+structural: one sourced silo bridges the world's unprofiled harvests);
+near-harvest points −2.0%/−2.0%, deep summer −34.1%. Sensitivities
+(carry ±20% ×2, harvest amplitude ±20%): ZERO flips. The LNG winter
+divergence is recorded, not tuned: reality holds 4.7–4.9 Mt through
+Jan–Mar, the model dumps to zero — M25's carry-vs-gradient rule again,
+with the footprint pinned so it cannot change silently. **THE WINDOW
+SWEEP is the phase's payoff**: the same 4-month Hormuz closure costs
+82.7 Mt landed at month 1 vs 37.9 at month 9 — 2.2× from the calendar
+alone, decomposing into WARNING TIME (damage saturates at ≥4 foreseen
+lead months; three late windows identical to a tonne) and the winter
+LNG overlap. Like-with-like for a baseline backtest: compare at the
+READING DATES (quarterly closings = periods 2/5/8/11 under the 2026-01
+origin), and flag the Mar-1 point (partially constrained by the
+opening's interpolation).
+
+**M33 — the seasons on screen.** Months carry their NAMES (the M27
+reversal above); the scrubber readout says "Aug · 851 Mt in tanks ·
+27.1 Mt drawn"; store rows and authorisation chips name months; the
+M27 stationary short-circuit legitimately never fires on the seasonal
+baseline, so the page ships twelve layer sets — measured 868 KB
+against M27's 241 KB stationary / 907 KB shocked, pinned under a loose
+ceiling so growth cannot pass unnoticed. Driven in the live browser:
+scrub, panels, zero console errors.
 
 ## What M28–M30 added (Phase 6: the seasons — probed, then built)
 

@@ -993,3 +993,66 @@ def test_the_foresight_warning_travels_with_every_multi_month_result(vm):
     assert vm["explainers"]["foresight"] == FORESIGHT_EXPLAINER
     assert vm["explainers"]["store"] == STORE_EXPLAINER
     assert "annualized" in vm["explainers"]
+
+
+# ===================================================================== #
+#  M33 — the seasons on screen
+# ===================================================================== #
+
+def test_months_have_names_because_the_dataset_earned_them(world, vm):
+    """M27 refused month names: the dataset made no calendar claim, and
+    'March' for period 3 would have been an invention. M31's
+    calendar_origin IS the dataset making the claim, so M33 reverses that
+    decision deliberately (the Phase 6 kickoff's decision 5): the view
+    model computes the labels from the origin — never the JS, which only
+    reveals — and a world WITHOUT an origin still gets none."""
+    if world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    assert world.calendar_origin == "2026-01"
+    assert vm["months"]["labels"] == [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+    # and a dataset that makes no calendar claim keeps numbered periods
+    from engine.world import Edge, Node, World
+    a = Node(id="A", name="A", xy=(0, 0), production={"crude_oil": 100.0},
+             consumption={"crude_oil": 0.0})
+    c = Node(id="C", name="C", xy=(1, 0), production={"crude_oil": 0.0},
+             consumption={"crude_oil": 60.0})
+    e = Edge(id="AC", frm="A", to="C", cost=5.0, capacity=None,
+             chokepoints=[], commodities=["crude_oil"], mode="sea",
+             distance_km=5000)
+    toy = World(commodities=["crude_oil"], nodes=[a, c], edges=[e],
+                chokepoints=[], raw={}, periods=3)
+    tvm = mapview.view_model(toy, solver.solve(toy))
+    assert tvm["months"]["labels"] is None, (
+        "a dataset with no calendar origin was given month names — that "
+        "is exactly the invented claim M27 refused")
+
+
+def test_the_page_ships_the_month_names(client):
+    """The labels ride in CHOKEPOINT_MONTHS, so the scrubber readout and
+    the panels can say 'Aug' — server-computed, JS-revealed."""
+    import app as appmod
+    if appmod._world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    with appmod.app.app_context():
+        ml = appmod._month_layers(appmod._vm)
+    assert ml["labels"] == appmod._vm["months"]["labels"]
+    html = client.get("/").get_data(as_text=True)
+    assert '"Jan"' in html and '"Dec"' in html, (
+        "the month names do not reach the page")
+
+
+def test_the_seasonal_page_stays_under_a_measured_ceiling(client):
+    """M27 measured the stationary baseline at 241 KB (one layer set)
+    against 907 KB for a shocked world, and noted the choice was
+    'reversible if the payload ever matters'. M31 spent the stationary
+    economy — the baseline breathes, so it ships all twelve sets — and
+    M33 measured the page at 868 KB. This pins a loose ceiling so the
+    payload cannot grow unnoticed; if it fires, re-measure and either
+    accept the new number out loud or revisit M27's rendering choice."""
+    html = client.get("/").get_data(as_text=True)
+    assert len(html) < 1_400_000, (
+        f"the page is {len(html):,} bytes against M33's measured 868 KB "
+        "— re-measure and decide, don't just raise the number")

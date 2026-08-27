@@ -25,17 +25,39 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
-- **PHASE 6 IS UNDERWAY (the human confirmed on 2026-08-26):** the
-  seasons. Spec: `chokepoint_phase6_kickoff.md`. M28 (sourcing pass —
-  the shapes, and the LNG tank number LANDED), M29 (the probe; the
-  human chose the per-store boundary rule off its table), M30 (the
-  mechanism — profiles, the split rule, the demand-weighted price;
-  bit-exact by zero-diff snapshot) and M31 (the data — the world now
-  BREATHES: a January-origin calendar, sourced profiles, the LNG
-  stores that close the M24 caveat, the US grain silo cycling
-  343.9 → 63.6 → 383.5 → 343.9 with zero drift) are committed. Next:
-  M32, the backtest (scoring the baseline's own cycle against the NASS
-  quarterly series), then M33, the console.
+- **PHASE 6 IS COMPLETE (M28–M33 all committed, 2026-08-27), and it
+  STOPS HERE for the human's confirmation before Phase 7.** The
+  seasons: spec `chokepoint_phase6_kickoff.md`, confirmed 2026-08-26.
+  M28 (sourcing pass — the shapes, and the LNG tank number LANDED),
+  M29 (the probe; the human chose the per-store boundary rule off its
+  measured table), M30 (the mechanism — profiles, the split rule, the
+  demand-weighted price; bit-exact by zero-diff snapshot), M31 (the
+  data — a January-origin calendar, sourced profiles, the LNG stores
+  that CLOSE the M24 caveat, the US grain silo cycling
+  343.9 → 63.6 → 383.5 → 343.9 with zero drift, no month short,
+  nothing saturating), M32 (the backtest — the trough lands on the
+  observed month with nothing fitted; the window sweep: the same
+  Hormuz closure costs 2.2× more with no warning than with four
+  months of it), M33 (the console — months carry their NAMES, the M27
+  reversal the origin earned).
+- **THE PHASE 6 RESULT, in one paragraph.** The world breathes.
+  Harvests arrive in their sourced months, winters bid for LNG, one
+  lane reverses with the seasons (US grain feeding Canada until the
+  Canadian harvest comes south), the grain forward curve steps by
+  exactly the silo's carry/12 — the theory of storage emerging, not
+  asserted — and the undisturbed baseline scores against reality's own
+  stock cycle: trough month EXACT, amplitude within 9%, robust to ±20%
+  on every knob. The M24 LNG caveat is CLOSED with sourced physics
+  (all the LNG tankage on earth ≈ 1.2 months of trade; it bridges
+  57.1% of the 2026 LNG gap where the flat world said "nothing"), the
+  strait ceiling identity survives the seasons to the last bit
+  (81.3273 Mt, spread 0.00e+00), and WHEN now matters: 82.7 vs 37.9 Mt
+  for the same closure landed at month 1 vs month 9, decomposing into
+  warning time (saturates at 4 foreseen months) and the winter
+  overlap. One honest divergence, recorded with its mechanism pinned:
+  a riskless model dumps its winter tanks at the first chance where
+  reality holds them for fear — M25's lesson, now visible in the
+  baseline itself.
 - **PHASE 5 IS COMPLETE (M22–M27 all committed), and it STOPS HERE for
   the human's confirmation before Phase 6** — the spec says so in as many
   words. Dynamics over time: the world got a clock. M22 (sourcing pass
@@ -508,6 +530,40 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-27 — M33: The console — the seasons on screen (PHASE 6 COMPLETE)
+
+- Shipped: month NAMES, because the dataset earned them — M27's "no
+  month names" decision REVERSED deliberately per the kickoff's decision
+  5: `mapview._month_labels` computes Jan–Dec from `calendar_origin`
+  (the JS only reveals; a world with no origin still gets numbers, and a
+  toy test pins that), the scrubber readout says "Aug · 0.0 Mt unmet ·
+  851 Mt in tanks · 27.1 Mt drawn", store rows and authorisation chips
+  name their months, and the timeline table stays NUMERIC on purpose
+  (the CLI-match exception, preserved). The baseline ships twelve layer
+  sets — the M27 stationary short-circuit legitimately never fires on a
+  world that breathes — and the page measures 868 KB (vs M27's 241
+  stationary / 907 shocked), pinned under a loose ceiling test so
+  payload growth cannot pass unnoticed. Driven in the live browser:
+  scrubbed to August, opened the US panel (silo line "343.9 Mt opening,
+  383.5 capacity, Aug 90.7 → 63.6, drew 27.07, 2.1 months of cover",
+  stock strip cycling 300→64→376→344, cover 9.9→2.1→11.4), ZERO console
+  errors; `verify.py --restart` PASS; full suite green.
+- Deferred: the visual redesign, still, on principle — nothing was
+  restyled.
+- Open bugs: none.
+- Decisions:
+  * **Labels are server-computed, JS-revealed** (the M4 rule): the
+    month names exist in the view model first, and `month_layers`
+    carries them to the scrubber.
+  * **The payload ceiling is a measurement with teeth** (1.4 MB against
+    the measured 868 KB): if it fires, re-measure and either accept the
+    new number out loud or revisit M27's render-all-twelve choice —
+    never just raise the number.
+
+**PHASE 6 IS COMPLETE (M28–M33 all committed), and it STOPS HERE for
+the human's confirmation before Phase 7 — the spec says so in as many
+words.**
 
 ## 2026-08-27 — M32: The backtest — does the model breathe on reality's calendar?
 

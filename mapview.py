@@ -770,7 +770,30 @@ def months_view(world, sol, vmax, base_vm, d=None, base_sol=None):
         }
         months.append(entry)
     return {"periods": T, "stationary": stationary,
-            "stationary_drift": drift, "months": months}
+            "stationary_drift": drift, "labels": _month_labels(world, T),
+            "months": months}
+
+
+_MONTH_NAMES = ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def _month_labels(world, T):
+    """The months' NAMES — where the dataset has earned them (M33).
+
+    M27 refused month names because the dataset made no calendar claim,
+    and inventing "March" for period 3 would have been a claim the data
+    does not make. M31's `calendar_origin` IS the dataset making that
+    claim (harvest profiles and dated store openings are phase-sensitive,
+    so the loader requires it of any seasonal dataset), and this reverses
+    M27's decision deliberately, per the Phase 6 kickoff's decision 5:
+    names only if an origin landed as data. A world without an origin
+    returns None and the console says "month 3" exactly as before."""
+    origin = getattr(world, "calendar_origin", None)
+    if not origin:
+        return None
+    m0 = int(origin[5:7])
+    return [_MONTH_NAMES[(m0 - 1 + i) % 12] for i in range(T)]
 
 
 def _price_strip(sol, node_id, commodity):

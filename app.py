@@ -131,6 +131,9 @@ def _month_layers(vm):
         "periods": mv["periods"],
         "stationary": mv["stationary"],
         "stationary_drift": mv["stationary_drift"],
+        # M33: the months' names, or None for a dataset with no calendar
+        # origin — the JS falls back to "month N" exactly as before.
+        "labels": mv.get("labels"),
         "sets": [{
             "month": m["month"],
             "arcs": str(layers.arcs(m["arcs"])),
