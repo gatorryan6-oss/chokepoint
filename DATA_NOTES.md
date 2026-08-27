@@ -4180,3 +4180,91 @@ when M31 writes the store — this memo is the revisit it demands.
 mean tell you how small the signal is). Against a model whose shocks
 move prices 160×, that is noise. Crude demand stays flat, and this
 record — not silence — is the argument.
+
+---
+
+## M29 — the probe: the boundary rule on trial (2026-08-26)
+
+The M23 method, same question, new world: hand-built 12-month LPs
+against the installed scipy (1.18.1), no engine code touched, in
+`tools/m29_probe.py`. The toy: one node, one commodity, annual demand
+120 (10/month or profiled), harvest profile putting ALL production in
+Sep–Nov, production 5/t, penalty 1000/t, carry 24/t-yr, and optionally
+an unprofiled "import" channel at 8/t — the stand-in for the rest of
+the world's lanes, without which a single-node toy prices its store
+margins on ties.
+
+### The rule trial — the table the mid-phase STOP brings to the human
+
+| rule | FLAT world (production slack 2×) | HARVEST world |
+|---|---|---|
+| **floor everywhere** (today's engine) | honest: stock flat, bill = static + full-year carry (M23 re-confirmed) | **FAILS: 80 of 120 short** — months 1–8 starve while 80 Mt sits behind an untouchable floor. The silo cannot do its one job. |
+| **cycle everywhere** (closing ≥ opening) | **FAILS: the end-dump** — drains 30→0 over three months, refills in Oct–Dec, bill 780 vs 1320: the plan pockets 540 of avoided carry in the undisturbed BASELINE | honest: the cycle emerges (80→0 by Aug, refilled by Nov, closing − opening = 0.000000), no month short |
+| **per-store split** (`floor` default, `cycle` curated) | floor stores honest | cycle store cycles; strategic floor sits flat untouched; `authorize_drawdown` from month 3 unlocks exactly at month 3 and unmet 20 → 0 |
+
+One measurement correction to the toy itself, worth keeping: with
+production capacity exactly equal to demand the end-dump is
+INFEASIBLE (a drained tonne can never be re-produced) and the flat
+world looks spuriously honest under `cycle`. Slack is what makes the
+pathology expressible; a toy without it proves nothing.
+
+### The alignment trap has TWO directions, both now measured
+
+A cycle store's opening must be the seasonal path's value AT the
+calendar origin. Curate it LOW (a trough reading at a January origin:
+open 10 where Jan–Aug needs 80) and the world goes **70 short** —
+phantom shortage equal to the misalignment. Curate it HIGH (open 90
+where the lean season needs 80) and the trapped surplus — the closing
+bound forbids shedding it — makes marginal demand a RELIEF: the
+annual price comes out **NEGATIVE, −0.5/t, confirmed by
+perturb-and-resolve to 2.5e-10**. That is M25's
+negative-price-when-forced-to-shed behaviour appearing in a
+BASELINE. M31 rule: a `cycle` store's opening is curated at the
+sourced level FOR the origin month, and both failure modes are what
+the periodic-baseline invariant must catch.
+
+### The annual price identity, re-derived (fourth appearance of the probe-first rule)
+
+**price_annual = Σ_t (w_t/T) · [dual_t + Σ_k share_k · ub_dual_{t,k}]**
+— the PROFILE-WEIGHTED mean of M17's monthly identity, reducing to
+M23's plain mean when flat. Confirmed against perturb-and-resolve in
+five determinate regimes (M23 reduction; cycle store with imports;
+floor store with short months; profiled demand over month-varying
+costs; tranched interior shortage): **worst gap 1.67e-8**. The PLAIN
+mean is measurably WRONG under profiled demand (7.1083 vs the correct
+7.3333 — a symmetric profile over a linear cost ramp can accidentally
+hide this, which is why the demonstration uses a quadratic ramp).
+Tranche bounds ride the month's demand pro-rata with NO mechanism
+change, and the perturbation IS `scale_demand`'s — the referee and
+the report still ask the same question, fourth time.
+
+**The kinks are the old kinds wearing new clothes, and one is kept in
+the probe on purpose**: production cap == demand puts December's
+margin at a capacity vertex (claimed 668.50, measured 751.25 — the
+base duals are a RANGE there); an opening exactly equal to the lean
+need parks the store at exactly-empty-with-zero-shortage (the M3 kink
+wearing a tank — first measured here at claimed −0.5 vs measured 664
+before the toy gained imports). Zero occurrences expected on the real
+surplus-production dataset, and `verify_prices` remains the referee.
+
+### The forward spread, with and without boil-off
+
+`|dual(t+1) − dual(t) − carry/T|` = **0.00e+00** across all 7 interior
+months of the honest cycle; with 2%/yr boil-off,
+`dual(t+1) = (dual(t) + carry/T)/retain` holds to **0.00e+00** across
+9 interior months. Calendar-spread no-arbitrage survives profiles
+untouched.
+
+### Solve cost
+
+Today's engine on the real T=12 dataset: **415–1242 ms** across probe
+runs (the 3.0 s bar stands). Profiles change bounds and RHS only —
+zero new columns or rows — so M30 is expected to re-measure this
+unchanged.
+
+**M29 STOPS HERE, per the Phase 6 kickoff: the boundary rule is the
+human's decision, made off this table.** The probe's recommendation
+matches the kickoff's decision 3: the per-store split — `boundary:
+"floor" | "cycle"`, default `floor` (today's dataset bit-exact by
+construction), `cycle` curated only where a sourced seasonal gradient
+justifies it, `authorize_drawdown` rejected on `cycle` stores.

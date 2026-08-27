@@ -505,6 +505,45 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-26 — M29: The probe — the boundary rule on trial (MID-PHASE STOP)
+
+- Shipped: `tools/m29_probe.py` — hand-built 12-month LPs against the
+  installed scipy, no engine code touched. The rule trial, measured:
+  **floor everywhere fails the harvest world** (80 of 120 short while
+  80 sits behind an untouchable floor); **cycle everywhere fails the
+  flat world** (the end-dump: bill 780 vs 1320, pocketing 540 of
+  avoided carry in an undisturbed baseline); **the per-store split
+  passes both** (cycle store cycles honestly, closing−opening exactly
+  0; strategic floor flat; authorization unlocks at exactly its month
+  and unmet 20→0). The annual price identity re-derived:
+  **profile-WEIGHTED mean of the monthly duals**, confirmed by
+  perturb-and-resolve to 1.67e-8 in five determinate regimes; the
+  plain mean measurably wrong under profiled demand. Forward spread
+  exact (0.00e+00) with and without boil-off. Alignment trap measured
+  in BOTH directions: opening low → phantom shortage (70 of the 80
+  misaligned tonnes); opening high → NEGATIVE baseline price (−0.5,
+  confirmed both sides — M25's shed-forced negative price appearing
+  in a baseline). Engine solve 415–1242 ms, profiles add zero
+  columns. Findings in `DATA_NOTES.md` M29.
+- Deferred: all engine work to M30, awaiting the human's rule decision.
+- Open bugs: none.
+- Decisions:
+  * **Toy-design lesson worth keeping**: with production capacity equal
+    to demand the end-dump is INFEASIBLE and cycle-in-flat looks
+    spuriously honest; slack is what makes the pathology expressible.
+    Likewise a single-node toy prices store margins on ties until it
+    gets an import channel — the degeneracies were the toy's, not the
+    mechanism's.
+  * **Two kink kinds catalogued** (old kinds, new clothes): the
+    capacity vertex wearing a month, and exactly-empty-at-zero-shortage
+    wearing a tank. verify_prices remains the referee; zero occurrences
+    expected on the surplus-production real dataset.
+  * **STOPPED at the kickoff's mandated mid-phase checkpoint**: the
+    boundary rule is the human's call, made off the measured table.
+    Probe recommendation = the kickoff's decision 3 (per-store
+    `boundary: floor|cycle`, default floor, authorization rejected on
+    cycle stores).
+
 ## 2026-08-26 — M28: Sourcing pass 6 — the shapes (PHASE 6 BEGINS)
 
 - Shipped: the Phase 6 kickoff (committed after the human's go-ahead;
