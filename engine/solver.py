@@ -556,9 +556,17 @@ def solve(world):
     # capacity. The floor is the boundary rule, and it lives on the Store —
     # see Store.floor_in() for why the opening level is a floor in EVERY
     # period rather than only at the horizon's end. Measured, not assumed.
+    # M30: a `cycle` store's floor is zero all year (Store.floor_in says
+    # so) and its ONE obligation lands here, on the LAST month: closing >=
+    # opening, the periodic boundary condition standing in for the
+    # wrap-around a one-year horizon cannot have. Chosen by the human off
+    # the M29 probe's table; `floor` stores run the M23 path unchanged.
     for (nid, c, j, t), col in stock_cols.items():
         st = store_of[(nid, c, j)]
-        bounds[col] = (st.floor_in(t), st.capacity)
+        lo = st.floor_in(t)
+        if getattr(st, "boundary", "floor") == "cycle" and t == T - 1:
+            lo = max(lo, st.initial)
+        bounds[col] = (lo, st.capacity)
 
     # ---- balance equalities, TWO rows per (node, commodity, period) ---
     # The node is split so that passing THROUGH it costs something, while
@@ -748,18 +756,41 @@ def solve(world):
     # tranches, and since M23 over the months too — so every existing
     # consumer reads exactly what it always read. The composition lives in
     # shortage_detail beside it and the timing in period_shortages.
+    # M30 — THE ANNUAL PRICE'S WEIGHTS. One more tonne of ANNUAL demand
+    # arrives in month t in proportion to that month's share of the year's
+    # demand (that is literally what scale_demand does, and scale_demand is
+    # how verify_prices asks the question). With demand uniform across the
+    # months — every world before profiles, and every whole-horizon shock —
+    # the share is exactly 1/T and the M23 plain mean survives ON ITS OLD
+    # CODE PATH, bit for bit. Where a profile or a per-month shock makes
+    # the months differ, the honest annual figure is the demand-share-
+    # weighted mean; the M29 probe confirmed it against perturb-and-resolve
+    # to 1.7e-8 in five regimes, and measured the plain mean simply WRONG
+    # there. `None` in this map means "uniform — use the /T path".
+    dem_weights = {}
+    for n in nodes:
+        for c in commodities:
+            dems = [n.consumption_in(c, t) / T for t in range(T)]
+            total = sum(dems)
+            if total > EPS and any(d != dems[0] for d in dems):
+                dem_weights[(n.id, c)] = [d / total for d in dems]
+            else:
+                dem_weights[(n.id, c)] = None
+
     bound_marginals_all = np.asarray(res.upper.marginals, dtype=float)
     period_shortages, annual_short, tranche_unmet, tranche_dual = [], {}, {}, {}
     for (nid, c, t), cols in sorted(short_cols.items()):
         node = node_by_id[nid]
+        wts = dem_weights[(nid, c)]
         month_total = 0.0
         for k, col in enumerate(cols):
             unmet = float(x[col])
             month_total += unmet
             tranche_unmet[(nid, c, k)] = tranche_unmet.get((nid, c, k),
                                                            0.0) + unmet
+            ub = float(bound_marginals_all[col])
             tranche_dual[(nid, c, k)] = (tranche_dual.get((nid, c, k), 0.0)
-                                         + float(bound_marginals_all[col]) / T)
+                                         + (ub * wts[t] if wts else ub / T))
         annual_short[(nid, c)] = annual_short.get((nid, c), 0.0) + month_total
         if month_total > EPS:
             period_shortages.append({"node": nid, "commodity": c,
@@ -823,13 +854,17 @@ def solve(world):
                    else float(x[stock_cols[(nid, c, j, t - 1)]]))
         available = opening * retain
         closing = float(x[col])
+        floor = st.floor_in(t)
+        if getattr(st, "boundary", "floor") == "cycle" and t == T - 1:
+            floor = max(floor, st.initial)   # the closing bound, reported
         stock_levels.append({
             "node": nid, "commodity": c, "store": st.label, "month": t + 1,
             "opening": opening, "closing": closing,
             "draw": max(0.0, available - closing),
             "fill": max(0.0, closing - available),
             "loss": opening - available,
-            "capacity": st.capacity, "floor": st.floor_in(t),
+            "capacity": st.capacity, "floor": floor,
+            "boundary": getattr(st, "boundary", "floor"),
         })
 
     # PRICES ARE DUALS — read straight off the balance constraints and
@@ -895,8 +930,17 @@ def solve(world):
                     "determinate": dem_t > EPS,
                     "cut_off": dem_t > EPS and short_t >= dem_t - EPS,
                 })
-            value = sum(m[0] for m in monthly) / T
-            bound = sum(m[1] for m in monthly) / T
+            # M30: the demand-share-weighted mean where the months differ,
+            # the M23 plain mean — on its exact old code path — where they
+            # do not. See the dem_weights comment above for why this is
+            # the same question verify_prices asks, in both cases.
+            wts = dem_weights[(n.id, c)]
+            if wts:
+                value = sum(w * m[0] for w, m in zip(wts, monthly))
+                bound = sum(w * m[1] for w, m in zip(wts, monthly))
+            else:
+                value = sum(m[0] for m in monthly) / T
+                bound = sum(m[1] for m in monthly) / T
             demand = sum(m[2] for m in monthly)
             short = sum(m[3] for m in monthly)
             duals.append({"node": n.id, "commodity": c, "value": value,

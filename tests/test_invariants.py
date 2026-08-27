@@ -1594,7 +1594,15 @@ def test_the_annual_price_is_the_mean_of_the_monthly_ones():
     it costs is the MEAN of what a tonne costs in each month — not the sum,
     and not the last month's. Because a mean of sums is the sum of the
     means, `price == dual + shortage_bound_dual` survives verbatim, which
-    is what kept every M3.5 and M17 consumer working."""
+    is what kept every M3.5 and M17 consumer working.
+
+    AMENDED AT M30, deliberately, per the Phase 6 spec: the general
+    identity is the DEMAND-SHARE-WEIGHTED mean (one more annual tonne
+    arrives in proportion to each month's demand — which is what
+    scale_demand, and therefore verify_prices, actually does), and it
+    REDUCES to the plain mean asserted here because this toy's demand is
+    uniform across its months. The weighted case has its own test in the
+    M30 section; this one stays as the reduction's pin."""
     solver = _module_or_skip("engine.solver", "M2")
     shock = _module_or_skip("engine.shock", "M3")
     sol = solver.solve(shock.apply(_clock_toy(tranched=True),
@@ -2136,3 +2144,291 @@ def test_the_dataset_holds_no_lng_and_says_why():
         "the dataset holds no LNG store and does not say why. An absent "
         "store that nobody explained reads as a modelling decision when "
         "it is actually an unretrieved number.")
+
+
+# ===================================================================== #
+#  M30 — THE SEASONS: profiles, the per-store boundary rule, and the
+#  demand-weighted price identity. Every mechanism here was probed at M29
+#  before it was built (tools/m29_probe.py), and the human chose the
+#  per-store boundary rule off the probe's measured table on 2026-08-26.
+# ===================================================================== #
+
+def _seasonal_toy(rule, periods=3, initial=40.0, capacity=60.0):
+    """A harvest world: A grows everything in the LAST month, C eats all
+    year, and C's tank must bridge the gap. `rule` is the boundary rule
+    under test."""
+    from engine.world import Edge, Node, Store, World
+    stores = {"crude_oil": [Store(label="silo", capacity=capacity,
+                                  initial=initial, carry_cost=6.0,
+                                  loss_rate=0.0, src="toy",
+                                  boundary=rule)]}
+    a = Node(id="A", name="A", xy=(0, 0), production={"crude_oil": 100.0},
+             consumption={"crude_oil": 0.0},
+             production_profile={"crude_oil": [0.0] * (periods - 1)
+                                 + [float(periods)]})
+    c = Node(id="C", name="C", xy=(1, 0), production={"crude_oil": 0.0},
+             consumption={"crude_oil": 60.0}, stores=stores)
+    e = Edge(id="AC", frm="A", to="C", cost=5.0, capacity=None,
+             chokepoints=[], commodities=["crude_oil"], mode="sea",
+             distance_km=5000)
+    return World(commodities=["crude_oil"], nodes=[a, c], edges=[e],
+                 chokepoints=[], raw={}, periods=periods,
+                 calendar_origin="2026-01")
+
+
+def test_absent_profile_is_flat_bit_exact():
+    """THE CONTAINMENT PATTERN, fourth appearance (M17 tranches, M23 T=1,
+    M24 collapse, now profiles): a world with all-ones profiles must solve
+    IDENTICALLY to the same world with no profiles at all — not close,
+    identical — because an absent profile means flat and flat means the
+    old model. The multiply-by-one path and the no-profile path must be
+    the same answer to the last bit."""
+    solver = _module_or_skip("engine.solver", "M2")
+    plain = _clock_toy(tranched=True)
+    ones = _clock_toy(tranched=True)
+    for n in ones.nodes:
+        n.production_profile = {"crude_oil": [1.0] * ones.periods}
+        n.consumption_profile = {"crude_oil": [1.0] * ones.periods}
+    a, b = solver.solve(plain), solver.solve(ones)
+    assert a.total_cost == b.total_cost
+    assert a.flows == b.flows
+    assert a.prices == b.prices
+    assert a.shortages == b.shortages
+    assert a.stock_levels == b.stock_levels
+
+
+def test_a_cycle_store_does_the_silos_job_and_a_floor_store_cannot():
+    """The M29 probe's central table, pinned through the ENGINE. In a
+    harvest world (all production in the last month), a `cycle` store
+    bridges the lean months and closes exactly at its opening; the same
+    store under the `floor` rule leaves the lean months starving beside a
+    full tank. Both halves are the finding — the split rule exists
+    because NEITHER rule can be universal."""
+    solver = _module_or_skip("engine.solver", "M2")
+    cycled = solver.solve(_seasonal_toy("cycle"))
+    floored = solver.solve(_seasonal_toy("floor"))
+
+    assert sum(s["volume"] for s in cycled.shortages) == pytest.approx(
+        0.0, abs=TOL), "the cycle store failed to bridge a plain harvest"
+    closing = [s for s in cycled.stock_levels if s["month"] == 3][0]
+    assert closing["closing"] == pytest.approx(40.0, abs=TOL), (
+        "the cycle store must END at its opening level — the periodic "
+        "boundary condition is its one obligation")
+    assert closing["boundary"] == "cycle"
+
+    assert sum(s["volume"] for s in floored.shortages) == pytest.approx(
+        40.0, abs=TOL), (
+        "under the floor rule the lean months must starve beside the full "
+        "tank — if they did not, the floor rule quietly stopped binding "
+        "and authorize_drawdown lost its meaning")
+
+
+def test_authorize_drawdown_is_rejected_on_a_cycle_store():
+    """A cycle store needs no permission to do its seasonal job, so an
+    authorization aimed at one would read like a policy decision and
+    change nothing. plan() refuses it in plain English instead."""
+    shock = _module_or_skip("engine.shock", "M3")
+    world = _seasonal_toy("cycle")
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.plan(world, {"name": "wrong", "modifications": [
+            {"op": "authorize_drawdown", "node": "C",
+             "commodity": "crude_oil", "store": "silo", "volume": 10.0}]})
+    assert "cycle" in str(e.value).lower()
+    # ...and the floor twin accepts the same op, so the refusal is about
+    # the rule, not the plumbing.
+    shock.plan(_seasonal_toy("floor"), {"name": "right", "modifications": [
+        {"op": "authorize_drawdown", "node": "C",
+         "commodity": "crude_oil", "store": "silo", "volume": 10.0}]})
+
+
+def test_the_annual_price_is_the_demand_weighted_mean_when_profiled():
+    """THE M30 IDENTITY, probed at M29 (five determinate regimes, worst
+    gap 1.7e-8): one more tonne of ANNUAL demand arrives in each month in
+    proportion to that month's share of the year's demand — that is
+    literally what scale_demand does, and scale_demand is how
+    verify_prices asks the question. So the annual price is the
+    DEMAND-SHARE-WEIGHTED mean of the monthly prices, and the plain mean
+    is measurably wrong wherever a profile (or a per-month shock) makes
+    the months differ. On uniform months the weights are exactly 1/T and
+    the M23 plain mean survives on its old code path, which is what kept
+    the real dataset bit-exact through this change."""
+    from engine.world import Edge, Node, World
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+
+    a = Node(id="A", name="A", xy=(0, 0), production={"crude_oil": 100.0},
+             consumption={"crude_oil": 0.0})
+    c = Node(id="C", name="C", xy=(1, 0), production={"crude_oil": 0.0},
+             consumption={"crude_oil": 60.0},
+             consumption_profile={"crude_oil": [1.5, 0.9, 0.6]})
+    e = Edge(id="AC", frm="A", to="C", cost=5.0, capacity=None,
+             chokepoints=[], commodities=["crude_oil"], mode="sea",
+             distance_km=5000)
+    world = World(commodities=["crude_oil"], nodes=[a, c], edges=[e],
+                  chokepoints=[], raw={}, periods=3,
+                  calendar_origin="2026-01")
+    # starve month 1's production so its price differs from the others —
+    # a flat price curve cannot tell the two means apart
+    shocked = shock.apply(world, {"name": "m1 starved", "modifications": [
+        {"op": "scale_production", "node": "A", "commodity": "crude_oil",
+         "factor": 0.2, "periods": [1, 1]}]})
+    sol = solver.solve(shocked)
+
+    rows = sorted((p for p in sol.period_prices if p["node"] == "C"),
+                  key=lambda p: p["month"])
+    dems = [r["demand"] for r in rows]
+    weighted = sum(d / sum(dems) * r["price"] for d, r in zip(dems, rows))
+    plain = sum(r["price"] for r in rows) / len(rows)
+    annual = sol.price_at("C", "crude_oil")
+    assert annual == pytest.approx(weighted, abs=TOL), (
+        f"the annual price is {annual:g} but the demand-weighted mean of "
+        f"its months is {weighted:g}")
+    assert abs(annual - plain) > 1.0, (
+        "the two means coincided, so this toy no longer distinguishes "
+        "them and the test has stopped testing anything")
+    # the referee agrees: perturb-and-resolve measures the same number
+    checks = shock.verify_prices(shocked, sol)
+    rec = [r for r in checks if r["node"] == "C" and r["month"] is None][0]
+    assert rec["agrees"], (
+        f"verify_prices measured {rec['measured_up']:g} against the "
+        f"reported {rec['reported']:g} — the report and the referee have "
+        "stopped asking the same question")
+
+
+def test_profiles_survive_apply_and_compose_with_shocks():
+    """The M23 _evolve trap's seasonal twin, pre-empted: a shocked world
+    must keep its seasons. A whole-horizon demand scale multiplies the
+    base layer and the profile re-multiplies on top; a month-ranged
+    production shock scales that month's SEASONAL quantity. If this
+    fires, apply() has silently deseasonalised the world — measured
+    prices in the hundreds of thousands were the M23 symptom."""
+    shock = _module_or_skip("engine.shock", "M3")
+    world = _seasonal_toy("cycle")
+
+    doubled = shock.apply(world, {"name": "double", "modifications": [
+        {"op": "scale_demand", "node": "C", "commodity": "crude_oil",
+         "factor": 2.0}]})
+    cn = doubled.node("C")
+    for t in range(3):
+        assert cn.consumption_in("crude_oil", t) == pytest.approx(
+            2.0 * 60.0, abs=TOL)  # C's demand is unprofiled in this toy
+
+    halved = shock.apply(world, {"name": "halve m3", "modifications": [
+        {"op": "scale_production", "node": "A", "commodity": "crude_oil",
+         "factor": 0.5, "periods": [3, 3]}]})
+    an = halved.node("A")
+    assert an.production_profile, "apply() dropped the production profile"
+    assert an.production_in("crude_oil", 2) == pytest.approx(
+        0.5 * 100.0 * 3.0, abs=TOL), (
+        "a month-ranged shock must scale the month's SEASONAL quantity")
+    assert an.production_in("crude_oil", 0) == pytest.approx(0.0, abs=TOL)
+
+
+def test_collapsed_strips_profiles():
+    """The static view is the ANNUAL world, and a profile's mean is 1 by
+    loader guarantee, so stripping it is exact rather than approximate. A
+    T-long weight list indexed at the single period would instead apply
+    one month's season to the whole year — silently."""
+    world = _seasonal_toy("cycle")
+    static = world.collapsed()
+    assert static.periods == 1
+    assert static.node("A").production_in("crude_oil", 0) == 100.0
+    assert not static.node("A").production_profile
+
+
+def test_the_loader_holds_the_seasons_to_the_same_standard():
+    """Profiles and boundary rules are sourced claims like any other
+    quantity: a wrong mean is REJECTED (never renormalised), a wrong
+    length cannot name every month once, a shape on a zero figure is a
+    shape on nothing, an unknown boundary rule is a rule nobody argued
+    for, and any phase-sensitive dataset must say which real month
+    period 1 is."""
+    import copy
+    world_mod = _module_or_skip("engine.world", "M1")
+    base = {
+        "schema_version": 1, "unit": "Mt", "periods": 3,
+        "calendar_origin": "2026-01",
+        "commodities": [{"id": "crude_oil", "unit": "Mt"}],
+        "war_risk": {"rate_of_hull_value": 0.01,
+                     "premium_per_tonne": {"crude_oil": 1.0},
+                     "hull_value_usd": {"crude_oil": 100.0},
+                     "cargo_per_transit_t": {"crude_oil": 1.0}},
+        "nodes": [
+            {"id": "A", "production": {"crude_oil": 100.0},
+             "consumption": {"crude_oil": 0.0},
+             "production_profile": {"crude_oil": {
+                 "weights": [0.0, 0.0, 3.0], "src": "toy"}}},
+            {"id": "C", "production": {"crude_oil": 0.0},
+             "consumption": {"crude_oil": 60.0}},
+        ],
+        "edges": [{"id": "AC", "from": "A", "to": "C", "cost": 5.0,
+                   "capacity": None, "chokepoints": [],
+                   "commodities": ["crude_oil"], "mode": "sea",
+                   "distance_km": 5000}],
+        "chokepoints": [],
+    }
+    tmpdir = ROOT / ".pytest_tmp"
+    tmpdir.mkdir(exist_ok=True)
+    path = tmpdir / "m30_profile.json"
+
+    def write(mutate):
+        raw = copy.deepcopy(base)
+        mutate(raw)
+        path.write_text(json.dumps(raw), encoding="utf-8")
+        return path
+
+    # the good one loads, and the profile reaches the Node
+    world = world_mod.load(write(lambda r: None))
+    assert world.calendar_origin == "2026-01"
+    assert world.node("A").production_profile["crude_oil"] == [0.0, 0.0, 3.0]
+
+    def prof(r):
+        return r["nodes"][0]["production_profile"]["crude_oil"]
+
+    cases = [
+        (lambda r: prof(r).update(weights=[0.5, 0.5, 0.5]), "not 1"),
+        (lambda r: prof(r).update(weights=[1.0, 1.0]), "horizon"),
+        (lambda r: prof(r).update(weights=[-1.0, 1.0, 3.0]),
+         "non-negative"),
+        (lambda r: prof(r).pop("src"), "src"),
+        (lambda r: r["nodes"][1].update(consumption_profile={
+            "crude_oil": {"weights": [1.0, 1.0, 1.0], "src": "toy"}},
+            consumption={"crude_oil": 0.0}), "nothing"),
+        (lambda r: r.pop("calendar_origin"), "calendar_origin"),
+        (lambda r: r.update(calendar_origin="March"), "YYYY-MM"),
+    ]
+    for mutate, expect in cases:
+        with pytest.raises(world_mod.WorldIntegrityError) as e:
+            world_mod.load(write(mutate))
+        assert expect in str(e.value), (
+            f"the loader refused for the wrong reason: {e.value}")
+
+    # a cycle store without a calendar origin is refused for the same
+    # phase-sensitivity; a bad boundary value is refused by name
+    def add_store(r, boundary, origin=True):
+        r["nodes"][1]["stores"] = {"crude_oil": [
+            {"label": "silo", "capacity": 60.0, "initial": 40.0,
+             "carry_cost": 6.0, "loss_rate": 0.0, "src": "toy",
+             "boundary": boundary}]}
+        del r["nodes"][0]["production_profile"]
+        if not origin:
+            r.pop("calendar_origin", None)
+
+    world = world_mod.load(write(lambda r: add_store(r, "cycle")))
+    assert world.node("C").stores_of("crude_oil")[0].boundary == "cycle"
+    with pytest.raises(world_mod.WorldIntegrityError) as e:
+        world_mod.load(write(lambda r: add_store(r, "cycle", origin=False)))
+    assert "calendar_origin" in str(e.value)
+    with pytest.raises(world_mod.WorldIntegrityError) as e:
+        world_mod.load(write(lambda r: add_store(r, "elastic")))
+    assert "boundary" in str(e.value)
+
+
+def test_the_op_vocabulary_is_still_eight():
+    """Seasonality is DATA, not a shock — no new op arrived with it, and
+    the zero-storage twin instrument stays instrumentation (M26's rule).
+    A ninth op is a kickoff amendment, not a commit."""
+    shock = _module_or_skip("engine.shock", "M3")
+    assert len(shock.VALID_OPS) == 8, (
+        f"VALID_OPS is {sorted(shock.VALID_OPS)} - the vocabulary changed "
+        "without a spec amendment")

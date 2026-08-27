@@ -274,9 +274,16 @@ def _evolve(world, scenario):
               for c in world.chokepoints}
     cp_sev = {c.id: [c.severity_in(t) for t in rng]
               for c in world.chokepoints}
-    prod = {(n.id, c): [n.production_in(c, t) for t in rng]
+    # M30: the books read the BASE values — the scalar-or-override layer
+    # UNDER the seasonal profile — because that is the layer scenario state
+    # lives in. A shock that halves month 3 halves month 3's base; the
+    # profile re-multiplies on top when the solver reads it, so the shocked
+    # month stays seasonal instead of the shock silently flattening the
+    # calendar (the M23 _evolve trap's seasonal twin). On an unprofiled
+    # world base and seasonal values are the same numbers, bit for bit.
+    prod = {(n.id, c): [n.production_base_in(c, t) for t in rng]
             for n in world.nodes for c in world.commodities}
-    dem = {(n.id, c): [n.consumption_in(c, t) for t in rng]
+    dem = {(n.id, c): [n.consumption_base_in(c, t) for t in rng]
            for n in world.nodes for c in world.commodities}
     # M23: (node, commodity, store label) -> list of (from_period, volume).
     # An authorization is not a quantity that stacks by multiplication; it
@@ -543,6 +550,16 @@ def _evolve(world, scenario):
                     "barrels under different rules."
                 )
             store = held[labels.index(label)]
+            if getattr(store, "boundary", "floor") == "cycle":
+                raise ScenarioError(
+                    f"{w}: {label!r} at {nid!r} is a CYCLE store — working "
+                    "stock whose only obligation is to end the year at its "
+                    "opening level. It needs no permission to draw inside "
+                    "the year, so an authorization aimed at it would read "
+                    "like a policy decision and change nothing. "
+                    "authorize_drawdown is for 'floor' stores — the "
+                    "reserves — only."
+                )
             vol = _value(mod.get("volume"), f"{w} volume")
             if vol is None or vol <= 0.0:
                 raise ScenarioError(
@@ -721,6 +738,7 @@ def apply(world, scenario):
                 Store(label=st.label, capacity=st.capacity,
                       initial=st.initial, carry_cost=st.carry_cost,
                       loss_rate=st.loss_rate, src=st.src,
+                      boundary=getattr(st, "boundary", "floor"),
                       authorizations=tuple(state["store_auth"].get(
                           (n.id, comm, st.label), st.authorizations)))
                 for st in held]
@@ -728,11 +746,17 @@ def apply(world, scenario):
         # nothing in the engine mutates. They are SHARES of demand, so a
         # scaled demand scales every tranche with it and no op needs to
         # touch them — a bigger appetite, the same willingness to pay (M17).
+        # M30: profiles ride through by reference for the same reason — a
+        # shock changes the base layer the books track; the season is
+        # dataset state and dropping it here would silently deseasonalise
+        # every shocked world (the trap the base accessors exist to close).
         nodes.append(Node(id=n.id, name=n.name, xy=tuple(n.xy),
                           production=p, consumption=c,
                           tranches=n.tranches, stores=stores,
                           production_by_period=p_by or None,
-                          consumption_by_period=c_by or None))
+                          consumption_by_period=c_by or None,
+                          production_profile=n.production_profile,
+                          consumption_profile=n.consumption_profile))
 
     # A banned commodity is REMOVED from the lane's list, which is exactly
     # what the solver reads: the column layout skips any commodity a lane
@@ -792,7 +816,8 @@ def apply(world, scenario):
                  edges=edges, chokepoints=chokepoints, raw=world.raw,
                  warnings=warnings,
                  war_risk_premium=world.war_risk_premium,
-                 periods=world.periods)
+                 periods=world.periods,
+                 calendar_origin=getattr(world, "calendar_origin", None))
 
 
 # ===================================================================== #
@@ -1339,10 +1364,17 @@ def verify_prices(world, solution=None, step=0.01, tolerance=1e-4,
 
     M23 — THE ANNUAL CHECK NEEDED NO CHANGE, FOR THE SECOND TIME. It
     perturbs via `scale_demand`, which with no `periods` range scales every
-    month's demand by the same factor; so the tonne it adds arrives 1/T in
-    each month, which is exactly the pro-rata tonne the reported annual
-    price answers. The referee and the report ask the same question by
-    construction — the same thing that happened at M17 with tranches.
+    month's demand by the same factor; so the tonne it adds arrives in
+    each month IN PROPORTION TO THAT MONTH'S DEMAND, which is exactly the
+    pro-rata tonne the reported annual price answers. The referee and the
+    report ask the same question by construction — the same thing that
+    happened at M17 with tranches. (Before M30 the months were always
+    uniform and this read "arrives 1/T in each month"; the M30 seasonal
+    profiles made the general phrasing load-bearing, and the report's
+    annual price became the demand-share-weighted mean to keep the two
+    asking the same question. Probed at M29; the referee itself needed no
+    change for the THIRD time, because it perturbs multiplicatively at
+    the base layer and profiles are multiplicative.)
 
     `months` adds the per-month check on top: for each month named (or
     "all"), scale ONLY that month's demand and measure what the year's bill

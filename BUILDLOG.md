@@ -505,6 +505,49 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-26 — M30: The mechanism — profiles, the split boundary rule, the weighted price
+
+- Shipped: the seasons in the engine, built exactly as probed. `profile`
+  (T weights, mean exactly 1, loader REJECTS a wrong mean rather than
+  renormalising) on demand and production; `calendar_origin` ("YYYY-MM",
+  required by any profile or cycle store); per-store `boundary:
+  floor|cycle` (the human's M29 decision — floor default, every
+  pre-Phase-6 store bit-exact; cycle's one obligation is closing >=
+  opening, applied as month T's lower bound); `authorize_drawdown`
+  rejected on cycle stores in plain English; the annual price generalised
+  to the DEMAND-SHARE-WEIGHTED mean of the monthly duals (plain mean
+  survives on its old code path wherever months are uniform); profiles
+  ride through `apply()` with the new `*_base_in` accessor split so
+  shocks compose with the season instead of flattening it;
+  `World.collapsed()` strips profiles (exact, mean-1 guarantee). Proof:
+  pre/post-M30 snapshots of the real dataset compare ZERO differences
+  above 1e-9, total cost identical to the last digit; 8 new invariant
+  tests (containment bit-exact, the silo/floor table, the rejection, the
+  weighted identity with verify_prices agreeing, apply composition,
+  collapse stripping, loader standards, VALID_OPS still 8); full suite
+  green; verify PASS. CLAUDE.md invariants amended in the same commit,
+  per the spec.
+- Deferred: the real dataset stays profile-free until M31 — nothing on
+  screen changes yet, by design.
+- Open bugs: none.
+- Decisions:
+  * **The `*_base_in` accessor split is the load-bearing detail.**
+    Scenario books (`_evolve`) read the base layer under the profile, so
+    a shock that halves month 3 halves month 3's SEASONAL quantity when
+    the solver re-multiplies. Without the split, every shocked world
+    would silently lose its calendar — the M23 trap's seasonal twin,
+    closed before it opened, and test-pinned.
+  * **verify_prices needed NO change, for the FIFTH time** — it perturbs
+    multiplicatively at the base layer and profiles are multiplicative,
+    so its annual and monthly questions still match the report by
+    construction. Its docstring now states the general (demand-share)
+    phrasing.
+  * **The old plain-mean test survives as the reduction's pin**, its
+    docstring amended to say so; the weighted case has its own test. The
+    latent inconsistency it hid (a month-varying demand world's annual
+    price answering a different question than the referee asks) is now
+    closed.
+
 ## 2026-08-26 — M29: The probe — the boundary rule on trial (MID-PHASE STOP)
 
 - Shipped: `tools/m29_probe.py` — hand-built 12-month LPs against the

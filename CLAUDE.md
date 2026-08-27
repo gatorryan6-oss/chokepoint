@@ -62,7 +62,33 @@ something you're trying to do, the test is right until the human says otherwise.
   reduction was. Storage is bounded by a per-store BOUNDARY RULE — a store's
   opening level is a floor in every period — relaxed only by a scenario's
   `authorize_drawdown`; see "What M23 added" for why that rule and not the
-  spec's original one.
+  spec's original one. **AMENDED AGAIN at M30, deliberately, per the Phase
+  6 spec: the boundary rule is now PER-STORE DATA** — `boundary: "floor"`
+  (M23's rule, the default, every pre-Phase-6 store bit-exact) or
+  `"cycle"` (closing >= opening only — working stock with a seasonal job),
+  chosen by the human off the M29 probe's measured table: a floor store
+  cannot do a silo's job (80 of 120 short in the harvest toy) and a cycle
+  store in a FLAT world end-dumps in the undisturbed baseline, so NEITHER
+  rule can be universal and `cycle` is curation, argued per store.
+  `authorize_drawdown` is REJECTED on cycle stores — a seasonal store
+  needs no permission to do its seasonal job.
+- **The world carries SEASONS as dataset state (M30, per the Phase 6
+  spec).** A (node, commodity) demand or production may carry a `profile`:
+  T non-negative weights whose mean the loader REQUIRES to be exactly 1
+  (reject, never renormalise) — the sourced ANNUAL figure keeps its
+  meaning and the profile only distributes it; month t gets
+  `value x w_t / T`. Absent ≡ flat, BIT-EXACT (test-pinned, and proved on
+  the real dataset by a zero-diff pre/post-M30 snapshot). Profiles ride
+  through `apply()` by reference and multiply ON TOP of scenario state:
+  the `_evolve` books read the BASE layer (`*_base_in` accessors) so a
+  shock composes with the season instead of flattening it. Chokepoint and
+  edge capacities take NO profile — a ceiling is physics; a seasonal
+  capacity event is a scenario. `World.collapsed()` STRIPS profiles
+  (exact, because mean 1). Any profile or cycle store requires a dataset
+  `calendar_origin` ("YYYY-MM") — both are phase-sensitive, and the M29
+  probe measured both misalignment directions (opening low → phantom
+  shortage; opening high → NEGATIVE baseline prices from trapped
+  surplus).
 - **Demand volume is fixed; shortage is explicit, and its PRICE is
   structured data** (amended at M17, deliberately, per the Phase 4 spec).
   Unmet demand is a reported number, never absorbed by a fudge — that part
@@ -105,6 +131,15 @@ something you're trying to do, the test is right until the human says otherwise.
   tonne arrives as 1/T per month), the per-month duals are in
   `solution.period_prices`, and `price == dual + shortage_bound_dual` still
   holds term for term because a mean of sums is the sum of the means.
+  **AMENDED at M30: the general rule is the DEMAND-SHARE-WEIGHTED mean** —
+  one more annual tonne arrives in each month in proportion to that
+  month's demand, which is literally what `scale_demand` (and therefore
+  `verify_prices`) does — reducing to the plain mean ON ITS OLD CODE PATH
+  wherever the months are uniform, which is every world before profiles
+  and every whole-horizon shock (bit-exact, snapshot-proved). Probed at
+  M29 to 1.7e-8 in five determinate regimes; the plain mean is measurably
+  WRONG under profiled demand. `price == dual + shortage_bound_dual`
+  survives term for term because both terms carry the same weights.
 - **Monotonicity.** Restricting the network can never reduce total system
   cost. If that test fires, the model is broken, full stop.
 - **Flow is conserved and capacity is respected**, at every node and every
@@ -802,6 +837,43 @@ dataset renders exactly the pre-Phase-5 console.
 **The strongest new test: a panel's annual price must be the MEAN of the
 twelve figures in its strip** — M23's conversion rule (quantities sum,
 prices average) checked on screen rather than in a docstring.
+
+## What M28–M30 added (Phase 6: the seasons — probed, then built)
+
+**M28 (the shapes, sourced).** Staged in `data/m28_staging/`, wired into
+nothing yet: harvest calendars (US complete per-state from
+`nass_fcdate10`; RUS/IND/ARG/EU sourced verbatim; China half; UKR/BRA-soy/
+CAN/AUS carry flagged recollection labels), monthly LNG shapes (Eurostat +
+JODI — and the finding that **EU gas consumption peaks January at ratio
+2.5 while EU LNG imports peak APRIL at 1.3**, because reality's gas
+storage sits between them and this model has none — which shape a node's
+demand carries is M31's argued call), the US quarterly grain stocks cycle
+(NASS, 105.2 → 473.1 → 321.6 → 188.3 Mt — wheat in ANTIPHASE to corn, so
+the grain profile must be the production-weighted blend), **the LNG tank
+re-hunt LANDED** (GIIGNL 2026 parsed whole: world 98.6 Mm³ = 41.4–44.4 Mt
+at the sourced 420–450 kg/m³ band — about 1.2 months of world trade, less
+than the US SPR alone holds of crude), and crude measured flat (±1.9%).
+
+**M29 (the probe; `tools/m29_probe.py`).** Floor-everywhere fails the
+harvest world; cycle-everywhere end-dumps the flat one; the per-store
+split passes both — the human chose the split 2026-08-26. The annual
+price identity re-derived as the demand-share-weighted mean (worst gap
+1.7e-8 across five determinate regimes). Two toy-design lessons worth
+keeping: a toy without production slack makes the end-dump INFEASIBLE and
+so proves nothing, and a single-node toy prices store margins on ties
+until it gets an import channel. Two kink kinds catalogued (capacity
+vertex wearing a month; exactly-empty-at-zero-shortage wearing a tank);
+`verify_prices` remains the referee — it needed NO change, fifth time,
+because it perturbs multiplicatively at the base layer and profiles are
+multiplicative.
+
+**M30 (the mechanism).** `profile` + `calendar_origin` + per-store
+`boundary` in loader/solver/shock; the `*_base_in` accessor split is the
+load-bearing detail (scenario books read the base layer, the season
+re-multiplies on top — the M23 `_evolve` trap's seasonal twin, closed
+before it opened). Proof: pre/post-M30 snapshots of the real dataset
+compare with **ZERO differences above 1e-9**; eight new invariant tests;
+`VALID_OPS` still 8 (seasonality is data, not a shock).
 
 ## How to run
 

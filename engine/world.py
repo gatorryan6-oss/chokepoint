@@ -52,6 +52,20 @@ class Store:
     carry_cost: float         # cost units per tonne per year, strictly > 0
     loss_rate: float          # fraction of held stock lost per year, [0, 1)
     src: str = ""
+    # M30: THE BOUNDARY RULE IS PER-STORE DATA, chosen by the human off the
+    # M29 probe's measured table. "floor" is M23's rule and the DEFAULT, so
+    # every store written before Phase 6 keeps its exact meaning. "cycle"
+    # is the periodic rule — the store must only END the year at its
+    # opening level (closing >= opening, enforced by the solver as month
+    # T's lower bound) and may swing freely inside the year. The probe
+    # measured why NEITHER can be universal: a floor store cannot do a
+    # silo's seasonal job (80 of 120 short in the harvest toy), and a
+    # cycle store in a FLAT world end-dumps (drains in month 1, refills in
+    # month 12, pocketing the avoided carry in the undisturbed baseline).
+    # So `cycle` is CURATION, argued per store in DATA_NOTES.md, never a
+    # default — and `authorize_drawdown` is rejected on cycle stores,
+    # because a seasonal store needs no permission to do its seasonal job.
+    boundary: str = "floor"
     # SCENARIO state, never dataset state — the same rule as a chokepoint's
     # contested_severity. Each entry is (from_period, volume): from that
     # 1-indexed month to the end of the horizon the store may sit `volume`
@@ -82,7 +96,15 @@ class Store:
         A store curated to open EMPTY has a floor of zero everywhere and is
         therefore freely usable — which is how the dataset says "this is
         spare capacity" rather than "this is somebody's reserve".
+
+        M30: a `cycle` store has NO per-period floor — its one obligation
+        is the closing bound (level >= opening in the LAST month), which
+        the solver applies where it builds the store's bounds, because it
+        needs to know which month is last and this object does not.
+        Authorizations never reach a cycle store; plan() rejects them.
         """
+        if self.boundary == "cycle":
+            return 0.0
         allowance = sum(vol for frm, vol in self.authorizations
                         if period + 1 >= frm)
         return max(0.0, self.initial - allowance)
@@ -120,23 +142,57 @@ class Node:
     # and every pre-M23 consumer reads what it always read. {t: {c: value}}.
     production_by_period: dict | None = None
     consumption_by_period: dict | None = None
+    # M30: THE SEASONS ARE DATASET STATE. commodity id -> a list of
+    # `periods` non-negative weights whose mean the loader REQUIRES to be
+    # exactly 1 — the annual figure keeps its sourced meaning and the
+    # profile only distributes it across the year. Absent means flat
+    # (weight 1 every month), which is the pre-M30 world BIT-EXACT: the
+    # accessors below return the unmultiplied value on the exact code path
+    # they always ran. Profiles multiply ON TOP of scenario state — a shock
+    # that halves a month halves that month's SEASONAL quantity — which is
+    # why the `*_base_in` accessors exist: they are what scenario books
+    # read and write, so a stacked shock composes with the season instead
+    # of silently erasing it (the M23 `_evolve` trap, pre-empted).
+    production_profile: dict = field(default_factory=dict)
+    consumption_profile: dict = field(default_factory=dict)
 
-    def production_in(self, commodity, period):
-        """Production capacity in `period`, as an ANNUAL rate. The solver
-        divides by T; the dataset never stops being annual."""
+    def production_base_in(self, commodity, period):
+        """Production capacity in `period` BEFORE the seasonal weight —
+        the scenario-facing value (scalar, or a shock's override). This is
+        what `_evolve`'s books read and what its overrides mean."""
         if self.production_by_period is not None:
             over = self.production_by_period.get(period)
             if over is not None and commodity in over:
                 return over[commodity]
         return self.production.get(commodity, 0.0)
 
-    def consumption_in(self, commodity, period):
-        """Demand in `period`, as an ANNUAL rate."""
+    def consumption_base_in(self, commodity, period):
+        """Demand in `period` before the seasonal weight — see above."""
         if self.consumption_by_period is not None:
             over = self.consumption_by_period.get(period)
             if over is not None and commodity in over:
                 return over[commodity]
         return self.consumption.get(commodity, 0.0)
+
+    def production_in(self, commodity, period):
+        """Production capacity in `period`, as an ANNUAL rate. The solver
+        divides by T; the dataset never stops being annual. M30: a profiled
+        commodity's rate is the base rate times that month's weight."""
+        base = self.production_base_in(commodity, period)
+        prof = self.production_profile.get(commodity) if \
+            self.production_profile else None
+        if prof is None:
+            return base
+        return base * prof[period]
+
+    def consumption_in(self, commodity, period):
+        """Demand in `period`, as an ANNUAL rate — seasonal where profiled."""
+        base = self.consumption_base_in(commodity, period)
+        prof = self.consumption_profile.get(commodity) if \
+            self.consumption_profile else None
+        if prof is None:
+            return base
+        return base * prof[period]
 
     def stores_of(self, commodity):
         return (self.stores or {}).get(commodity, [])
@@ -254,6 +310,15 @@ class World:
     # is why `solve()` still takes no time argument and the invariant test
     # that forbids one survives verbatim.
     periods: int = 1
+    # M30: which calendar month period 1 is — "YYYY-MM", or None for a
+    # dataset that makes no calendar claim. The loader REQUIRES it the
+    # moment any profile or any `cycle` store exists, because both are
+    # phase-sensitive: a harvest profile's month 9 and a store's opening
+    # reading must describe the same real months or the whole cycle starts
+    # misaligned (the M29 probe measured both failure directions). M27
+    # refused month names because the dataset made no calendar claim; this
+    # field is the dataset making one, with provenance in `raw`.
+    calendar_origin: str | None = None
 
     def collapsed(self):
         """This same world with its clock removed — ONE period, which IS
@@ -274,11 +339,31 @@ class World:
         Everything is shared by reference except the period count: nodes,
         edges and chokepoints are read-only to the solver, and copying 31
         provenance-tagged nodes per call would be waste.
+
+        M30: PROFILES ARE STRIPPED, because a T-long weight list is
+        meaningless at T=1 and indexing it with the single period would
+        silently apply one month's season to the whole year. Stripping is
+        exact, not approximate: a profile's mean is 1 by loader guarantee,
+        so the annual total IS the unprofiled figure and the static world
+        keeps meaning what it has meant since M2. Nodes with no profile
+        ride through by reference exactly as before.
         """
-        return World(commodities=self.commodities, nodes=self.nodes,
+        nodes = self.nodes
+        if any(n.production_profile or n.consumption_profile
+               for n in self.nodes):
+            nodes = [
+                Node(id=n.id, name=n.name, xy=tuple(n.xy),
+                     production=n.production, consumption=n.consumption,
+                     tranches=n.tranches, stores=n.stores,
+                     production_by_period=n.production_by_period,
+                     consumption_by_period=n.consumption_by_period)
+                if (n.production_profile or n.consumption_profile) else n
+                for n in self.nodes]
+        return World(commodities=self.commodities, nodes=nodes,
                      edges=self.edges, chokepoints=self.chokepoints,
                      raw=self.raw, warnings=self.warnings,
-                     war_risk_premium=self.war_risk_premium, periods=1)
+                     war_risk_premium=self.war_risk_premium, periods=1,
+                     calendar_origin=self.calendar_origin)
 
     # -- lookups, so nothing downstream rebuilds these by hand ----------
     def node(self, node_id):
@@ -608,15 +693,107 @@ def load(path):
                         "UNDISTURBED baseline. Lossy stores model spare "
                         "capacity and should open EMPTY."
                     )
+                # M30: the boundary rule is per-store DATA. "floor" is the
+                # default so every pre-Phase-6 store keeps its meaning;
+                # "cycle" is a curated claim and the M29 probe measured why
+                # it must never be defaulted (a cycle store in a flat world
+                # end-dumps in the undisturbed baseline).
+                boundary = st.get("boundary", "floor")
+                if boundary not in ("floor", "cycle"):
+                    problems.append(
+                        f"{swhere} #{j}: boundary {boundary!r} is not a "
+                        "rule this model knows. 'floor' means the opening "
+                        "level may never be dipped below (a reserve); "
+                        "'cycle' means the year must only END at the "
+                        "opening level (working stock with a seasonal "
+                        "job). Anything else would be a boundary rule "
+                        "nobody argued for."
+                    )
+                    boundary = "floor"
+                if boundary == "cycle" and init > 0.0 and cap and \
+                        cap <= init + 1e-9:
+                    warnings.append(
+                        f"{swhere} #{j} ({label}): a cycle store whose "
+                        f"capacity ({cap:g}) equals its opening level "
+                        f"({init:g}) can draw down but never build above "
+                        "its opening — it admits no harvest bulge, which "
+                        "is usually not what 'cycle' was curated to say."
+                    )
                 parsed.append(Store(label=label, capacity=cap, initial=init,
                                     carry_cost=carry, loss_rate=loss,
-                                    src=str(src or "")))
+                                    src=str(src or ""), boundary=boundary))
             stores[c] = parsed
+
+        # ---- M30: seasonal profiles ----------------------------------
+        # Optional. Twelve (or T) weights distributing an ANNUAL figure
+        # across the year. The loader REJECTS a wrong mean rather than
+        # renormalising it — a wrong sum is a data bug, and quiet fixing
+        # is how it survives to become a result.
+        profiles = {}
+        for pkey, target_qty in (("production_profile", prod),
+                                 ("consumption_profile", cons)):
+            got = {}
+            for c, block in (n.get(pkey) or {}).items():
+                pwhere = f"node {nid!r} {pkey}[{c!r}]"
+                if c not in commodities:
+                    problems.append(f"{pwhere}: unknown commodity {c!r}")
+                    continue
+                if target_qty.get(c, 0.0) <= 0.0:
+                    problems.append(
+                        f"{pwhere}: this node's annual figure is zero, so "
+                        "a seasonal shape on it is a shape on nothing — "
+                        "either the figure or the profile is wrong."
+                    )
+                    continue
+                block = block or {}
+                weights = block.get("weights")
+                if not isinstance(weights, list) or \
+                        not all(isinstance(w, (int, float)) for w in
+                                (weights or [])):
+                    problems.append(
+                        f"{pwhere}: needs 'weights', a list of numbers, "
+                        f"got {weights!r}"
+                    )
+                    continue
+                if len(weights) != periods:
+                    problems.append(
+                        f"{pwhere}: {len(weights)} weights for a horizon "
+                        f"of {periods} periods. A profile says what each "
+                        "month gets, so it must name every month exactly "
+                        "once."
+                    )
+                    continue
+                if any(w < 0 for w in weights):
+                    problems.append(
+                        f"{pwhere}: weights must be non-negative — a "
+                        "negative month would be production or demand "
+                        "running backwards."
+                    )
+                    continue
+                mean = sum(float(w) for w in weights) / periods
+                if abs(mean - 1.0) > 1e-9:
+                    problems.append(
+                        f"{pwhere}: weights average {mean:.12f}, not 1. "
+                        "The annual figure is sourced and the profile "
+                        "only distributes it; a mean away from 1 would "
+                        "quietly rescale a provenanced number. REJECTED, "
+                        "not renormalised — fix the weights."
+                    )
+                    continue
+                if not block.get("src"):
+                    problems.append(
+                        f"{pwhere}: no 'src'. A seasonal shape is a "
+                        "sourced claim like any other quantity."
+                    )
+                got[c] = [float(w) for w in weights]
+            profiles[pkey] = got
 
         nodes.append(Node(id=nid, name=n.get("name", nid),
                           xy=tuple(n.get("xy", (0, 0))),
                           production=prod, consumption=cons,
-                          tranches=tranches, stores=stores))
+                          tranches=tranches, stores=stores,
+                          production_profile=profiles["production_profile"],
+                          consumption_profile=profiles["consumption_profile"]))
 
     # ---- chokepoints -------------------------------------------------
     chokepoints = []
@@ -793,6 +970,43 @@ def load(path):
                 )
             war_risk_premium[c] = v
 
+    # ---- M30: the calendar origin ------------------------------------
+    # Which real month period 1 is, "YYYY-MM". Required the moment the
+    # dataset makes any phase-sensitive claim — a profile or a cycle
+    # store — because the M29 probe measured both misalignment directions:
+    # an opening curated for the wrong month produces phantom shortage one
+    # way and negative baseline prices the other.
+    calendar_origin = raw.get("calendar_origin")
+    if calendar_origin is not None:
+        co = str(calendar_origin)
+        ok = (len(co) == 7 and co[4] == "-" and co[:4].isdigit()
+              and co[5:7].isdigit() and 1 <= int(co[5:7]) <= 12)
+        if not ok:
+            problems.append(
+                f"calendar_origin {calendar_origin!r} is not 'YYYY-MM'. "
+                "It names which real month period 1 is, so every profile "
+                "and every store opening can be checked against the same "
+                "clock."
+            )
+            calendar_origin = None
+        else:
+            calendar_origin = co
+    any_profile = any(n.production_profile or n.consumption_profile
+                      for n in nodes)
+    any_cycle = any(st.boundary == "cycle"
+                    for n in nodes for held in (n.stores or {}).values()
+                    for st in held)
+    if (any_profile or any_cycle) and calendar_origin is None:
+        what = ("seasonal profiles" if any_profile else "") + \
+               (" and " if any_profile and any_cycle else "") + \
+               ("cycle stores" if any_cycle else "")
+        problems.append(
+            f"this dataset carries {what} but no 'calendar_origin'. Both "
+            "are phase-sensitive: month 9 of a harvest profile and a "
+            "store's dated opening reading must describe the same real "
+            "months, and without an origin nobody can check that they do."
+        )
+
     if problems:
         raise WorldIntegrityError(
             f"{path} failed {len(problems)} integrity check(s):\n  - "
@@ -801,7 +1015,8 @@ def load(path):
 
     world = World(commodities=commodities, nodes=nodes, edges=edges,
                   chokepoints=chokepoints, raw=raw, warnings=warnings,
-                  war_risk_premium=war_risk_premium, periods=periods)
+                  war_risk_premium=war_risk_premium, periods=periods,
+                  calendar_origin=calendar_origin)
 
     # ---- reachability: can every consumer actually be supplied? ------
     # Checked per commodity, because a lane that carries grain may not carry
