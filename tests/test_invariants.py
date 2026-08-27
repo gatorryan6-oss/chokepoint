@@ -2603,3 +2603,85 @@ def test_the_op_vocabulary_is_still_eight():
     assert len(shock.VALID_OPS) == 8, (
         f"VALID_OPS is {sorted(shock.VALID_OPS)} - the vocabulary changed "
         "without a spec amendment")
+
+
+def test_the_seasons_backtest_direction_holds():
+    """THE FIFTH BACKTEST (M32), and the first to score the BASELINE:
+    does the undisturbed world breathe on reality's calendar? Guards the
+    earned parts, states the unearned ones.
+
+    WHAT EMERGED, and is asserted here:
+
+      * the US grain cycle TROUGHS IN AUGUST — the observed trough month
+        (Sep-1 reading = end-August), emerging from harvest calendars
+        and carrying costs alone, with nothing fitted to the stocks
+        series,
+      * its amplitude is the observed quarterly amplitude within a
+        loose band (measured 1.09 — slightly deeper, and STRUCTURALLY
+        so: the model's one sourced silo also bridges the world's
+        unprofiled harvests),
+      * the near-harvest readings land within a few percent (Dec-1 and
+        Mar-1 both -2.0%), the deep-summer reading is the weakest
+        (-34.1% at Sep-1, the point where one-silo-serves-the-world
+        bites hardest), and
+      * WHEN NOW MATTERS: the same four-month Hormuz closure costs
+        2.2x more landed at month 1 than at month 9 (82.7 vs 37.9 Mt),
+        through two named mechanisms — a window at the horizon's start
+        has no lead months to pre-build (the M26 headroom channel needs
+        warning time), and the deep-winter window overlaps the LNG
+        demand peak. With >= 4 months of warning the damage SATURATES
+        (months 5-8, 7-10 and 9-12 are identical to a tonne).
+
+    WHAT THIS DELIBERATELY DOES NOT PIN. The Jun-1 and Sep-1 point
+    errors' exact values (bands are loose, per M26's discipline). And
+    the japan/korea WINTER path: the model dumps its tanks by end-
+    February where reality holds 4.7-4.9 Mt through March — M25's
+    mechanism measured again (cryogenic carry, 17.25/t-month, dwarfs
+    every baseline gradient, so a riskless model never holds for fear).
+    That divergence is a RECORDED FINDING in the scorecard; what is
+    pinned is the mechanism's footprint, so it cannot silently change
+    without a write-up. See DATA_NOTES.md M32 and
+    snapshots/seasons_scorecard.json."""
+    world, sol = _solved_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    if solver.periods_of(world) < 2 or not any(
+            n.production_profile or n.consumption_profile
+            for n in world.nodes):
+        pytest.skip("no seasons in the dataset yet (they arrive at M31)")
+    path = sol.stock_curve("united_states", "grain", "all_positions")
+    trough = path.index(min(path)) + 1
+    assert trough == 8, (
+        f"the US grain cycle troughs in month {trough}, not August — the "
+        "harvest calendar has come loose from the cycle it produces")
+    obs = {2: 264.488, 5: 159.404, 8: 96.573, 11: 383.542}
+    for p, o in obs.items():
+        err = (path[p - 1] - o) / o
+        band = 0.05 if p in (2, 11) else 0.45
+        assert abs(err) < band, (
+            f"the model's period-{p} closing is {path[p - 1]:.1f} vs the "
+            f"observed {o:.1f} ({err:+.1%}) — outside the band this "
+            "backtest recorded. A diff to read, not a number to tune.")
+    amp = (max(path) - min(path)) / (383.542 - 96.573)
+    assert 0.85 < amp < 1.30, (
+        f"the cycle's amplitude ratio is {amp:.3f}; M32 measured 1.09")
+    # the mechanism footprint of the recorded LNG divergence: at the
+    # sourced carry the tanks are empty by end-February
+    jp = sol.stock_curve("japan", "lng", "terminal_tanks")
+    assert jp[1] < 1e-6, (
+        "japan's tanks now HOLD stock through February in the baseline — "
+        "the recorded M32 divergence (model dumps, reality holds) has "
+        "silently changed, and that needs a write-up, not a green run")
+
+    # the window sweep, from the stored scorecard (regenerate with
+    # `python tools/m32_seasons.py` if stale — the cycle pins above are
+    # live, so memory cannot drift far from measurement unnoticed)
+    card = ROOT / "snapshots" / "seasons_scorecard.json"
+    assert card.exists(), "snapshots/seasons_scorecard.json is missing"
+    sweep = json.loads(card.read_text(encoding="utf-8"))["window_sweep"]
+    t = {k: v["unmet_total_mt"] for k, v in sweep["sweep"].items()}
+    assert t["months_1-4"] > t["months_9-12"] + 20.0, (
+        "a no-warning winter window is no longer much worse than a "
+        "fully-warned autumn one — the calendar has stopped mattering")
+    assert abs(t["months_5-8"] - t["months_9-12"]) < 1e-3, (
+        "the saturation-of-warning finding broke: windows with >= 4 "
+        "months of lead time were measured identical to a tonne")

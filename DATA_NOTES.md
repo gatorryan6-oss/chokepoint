@@ -4430,3 +4430,80 @@ the LNG-caveat test guards the CLOSURE's honesty; the M27 stationarity
 and layer-set tests assert the measured NON-stationarity; the price
 strip carries per-month demand and its test uses the weighted mean;
 data pins re-pinned with their flat-world values recorded.
+
+---
+
+## M32 — the backtest: does the model breathe on reality's calendar? (2026-08-27)
+
+The first backtest in this project to score the BASELINE. Instrument:
+`tools/m32_seasons.py`; stored product:
+`snapshots/seasons_scorecard.json`; the earned parts pinned by
+`test_the_seasons_backtest_direction_holds`, which also names what it
+does not pin. Like-with-like throughout: the NASS readings are stocks
+ON Dec 1 / Mar 1 / Jun 1 / Sep 1 = the closings of periods 11/2/5/8
+under the 2026-01 origin, and the comparison happens at exactly those
+four points.
+
+### (a) The US grain cycle — the trough lands on the month
+
+| reading | observed Mt | model Mt | error |
+|---|---|---|---|
+| Dec 1 2025 (p11 closing) | 383.5 | 375.8 | **−2.0%** |
+| Mar 1 2026 (p2) | 264.5 | 259.1 | **−2.0%** * |
+| Jun 1 2026 (p5) | 159.4 | 141.2 | −11.4% |
+| Sep 1 2025 (p8) | 96.6 | 63.6 | −34.1% |
+
+**Trough month: August — exactly the observed one — emerging from
+harvest calendars and carrying costs alone, with nothing fitted to the
+stocks series.** Amplitude ratio 1.088: the model draws ~9% deeper than
+reality, and STRUCTURALLY so — its one sourced silo also bridges the
+world's unprofiled harvests, which is also why the deep-summer point is
+the weakest. (* the Mar-1 point is partially constrained: the opening
+interpolates Dec-1/Mar-1, so agreement there is earned only against
+the interpolation's linearity — flagged in the scorecard itself.)
+
+### (b) Sensitivity — nothing flips
+
+Grain carry ±20%, LNG carry ±20%, harvest amplitude ±20%: **zero
+conclusion flips.** The trough month never leaves August; the
+amplitude ratio moves proportionately (0.89–1.14) with no cliff; no
+month goes short in any case; and japan's tanks dump by end-February
+in every case — the divergence below is not a knife-edge.
+
+### (c) The LNG winter — M25's residual, measured again and recorded
+
+Japan holds 4.69/4.80/4.89 Mt through Jan–Mar 2026 (JODI, scorecard
+side); the model holds ZERO — it dumps the opening into January and
+rebuilds only against the closing bound in Oct–Dec. Korea likewise.
+Mechanism, the M25 rule verbatim: waiting pays only when the
+month-on-month price rise covers the carry, and cryogenic carry
+(17.25/t-month) dwarfs every gradient this baseline produces. **A
+riskless model holds stock for arbitrage or a bound, never for fear;
+the gap between those rows is the measured price of assuming away the
+tail.** Recorded as a finding; the direction test pins the mechanism's
+footprint (empty by end-Feb at the sourced carry) so it cannot change
+silently.
+
+### (d) The window sweep — WHEN now matters, through two named mechanisms
+
+The frozen Hormuz contested ops, four months long, landed at five
+starting months (no authorisation — the shock alone):
+
+| window | unmet Mt | crude | lng |
+|---|---|---|---|
+| months 1–4 | **82.7** | 68.8 | 13.9 |
+| months 3–6 | 52.2 | 42.1 | 10.1 |
+| months 5–8 | 37.9 | 27.8 | 10.1 |
+| months 7–10 | 37.9 | 27.8 | 10.1 |
+| months 9–12 | 37.9 | 27.8 | 10.1 |
+
+**A 2.2× swing (44.8 Mt) from nothing but the landing month — before
+M31, every window was the same window** (M24 measured the clock
+neutral on every shipped scenario). Two mechanisms, separable in the
+table: **warning time** — a window at the horizon's start leaves no
+lead months for the M26 pre-build channel, and with ≥4 months of lead
+the damage SATURATES (three windows identical to a tonne); and **the
+winter overlap** — the no-lead window also sits on the LNG demand
+peak (13.9 vs the constant 10.1). Perfect foresight makes "lead time"
+mean *foreseen* lead time; a real surprise would land like months 1–4
+everywhere, which is the M23 foresight caveat pointed at this table.

@@ -509,6 +509,37 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-27 — M32: The backtest — does the model breathe on reality's calendar?
+
+- Shipped: `tools/m32_seasons.py` and `snapshots/seasons_scorecard.json`
+  — the first backtest to score the BASELINE. (a) The US grain cycle:
+  trough lands EXACTLY on the observed month (August), amplitude ratio
+  1.088, near-harvest points −2.0%/−2.0%, deep summer −34.1% (the
+  one-silo-serves-the-world structure, stated); nothing was fitted to
+  the stocks series. (b) Sensitivity: carry ±20% (grain and LNG) and
+  harvest amplitude ±20% flip NOTHING. (c) The LNG winter divergence
+  recorded: reality holds 4.7–4.9 Mt through Jan–Mar, the model dumps
+  to zero — M25's carry-vs-gradient rule measured again; the mechanism
+  footprint is pinned so it cannot change silently. (d) THE WINDOW
+  SWEEP: the same 4-month Hormuz closure costs 82.7 Mt landed at month
+  1 vs 37.9 at month 9 — a 2.2× swing from nothing but the calendar,
+  decomposing into warning time (damage SATURATES at ≥4 months of
+  foreseen lead — three late windows identical to a tonne) and the
+  winter LNG overlap. Direction test added; full suite green.
+- Deferred: nothing new.
+- Open bugs: none. One transcription error caught in-milestone: the
+  Jun-1 observed figure briefly used the soybean bushels (1.06 Gbu)
+  instead of wheat's 0.920 — fixed before commit, error −13.5% → −11.4%.
+- Decisions:
+  * **The like-with-like discipline for a BASELINE backtest**: compare
+    at the reading dates (quarterly closings), never model-months
+    against interpolations; the partially-constrained Mar-1 point is
+    flagged in the scorecard itself.
+  * **The window sweep is the phase's payoff finding**: before M31
+    every window was the same window (M24's neutrality measurement);
+    the calendar now prices WHEN, and the foresight caveat (M23) is
+    pointed at the table where it bites.
+
 ## 2026-08-27 — M31: The data — the seasons enter the dataset
 
 - Shipped: `calendar_origin` 2026-01 (a COLLISION chose it: every
