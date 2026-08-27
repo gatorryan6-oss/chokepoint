@@ -26,12 +26,16 @@ Entry format:
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
 - **PHASE 6 IS UNDERWAY (the human confirmed on 2026-08-26):** the
-  seasons — monthly profiles on demand and production, the boundary rule
-  back on trial, the baseline itself becoming the backtest. Spec:
-  `chokepoint_phase6_kickoff.md` (its five-decision header stands as
-  drafted). M28 (sourcing pass — the shapes) is committed; next is M29,
-  the probe, which ends at a MID-PHASE STOP for the human to pick the
-  boundary rule off the measured table.
+  seasons. Spec: `chokepoint_phase6_kickoff.md`. M28 (sourcing pass —
+  the shapes, and the LNG tank number LANDED), M29 (the probe; the
+  human chose the per-store boundary rule off its table), M30 (the
+  mechanism — profiles, the split rule, the demand-weighted price;
+  bit-exact by zero-diff snapshot) and M31 (the data — the world now
+  BREATHES: a January-origin calendar, sourced profiles, the LNG
+  stores that close the M24 caveat, the US grain silo cycling
+  343.9 → 63.6 → 383.5 → 343.9 with zero drift) are committed. Next:
+  M32, the backtest (scoring the baseline's own cycle against the NASS
+  quarterly series), then M33, the console.
 - **PHASE 5 IS COMPLETE (M22–M27 all committed), and it STOPS HERE for
   the human's confirmation before Phase 6** — the spec says so in as many
   words. Dynamics over time: the world got a clock. M22 (sourcing pass
@@ -504,6 +508,56 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-27 — M31: The data — the seasons enter the dataset
+
+- Shipped: `calendar_origin` 2026-01 (a COLLISION chose it: every
+  shipped scenario's month ranges were authored against a January
+  origin, so the first cut's 2025-12 silently shifted every frozen
+  instrument's calendar — caught before commit, and January also dates
+  the JODI openings to the day); seasonal profiles where sourced (US
+  grain production blended from the circular's own crop shares x
+  fcdate10 windows; JODI import shapes for japan/south_korea/china LNG;
+  the EU27 IMPORT shape for both Europe nodes, with the antiphase
+  measurement as the argument; india/UK/TR/crude/grain-consumption
+  flat, each with its reason); THE LNG STORES — the M24 caveat closed:
+  13 importer nodes at GIIGNL capacities x 0.42 t/m3 (band bottom,
+  conservative against the phase's own claim), carry $207.06/t-yr via
+  the Elengy-regulated four-link chain, japan/korea CYCLE stores at
+  sourced Dec-2025 JODI stock levels, everyone else empty floor spare
+  capacity; the US grain store re-curated to `cycle` (capacity = the
+  observed Dec-1 peak 383.542, opening = the interpolated Jan-1
+  343.857). Periodic baseline: NO month short, NOTHING saturating,
+  drift 0.00e+00. Both scorecards regenerated; current.json re-frozen;
+  full suite green; verify PASS.
+- Deferred: the full seasonal scorecards (shape correlation, amplitude,
+  sensitivities) to M32, which now scores a baseline that actually has
+  a shape.
+- Open bugs: none.
+- Decisions:
+  * **The reconcile rule caught its first live failure**: the US store
+    curated to open at the Dec-1 PEAK starved the horizon's December
+    beside a full silo (27.0 Mt short, nine nodes) — the M29
+    wrap-around distortion arriving on schedule. Fixed by curation
+    (the interpolated opening), never a band.
+  * **The carrying charge is no longer constant across scenarios**
+    (20,911.9 baseline / 20,903.5 Suez / 20,611.9 2022-gas) — the M24
+    "cancels out of every delta" clause is dead and CLAUDE.md says so.
+  * **Re-measured findings worth their own line**: the strait ceiling
+    identity survives the seasons EXACTLY (81.3273 Mt, spread
+    0.00e+00, all three storage worlds); the LNG tanks bridge 57.1% of
+    the 2026 LNG gap where the flat dataset said "nothing bridges
+    LNG"; the 2022 Asian LNG shortage is 28.9 Mt UNCHANGED TO THE
+    DIGIT while japan's composition improves (switchable unmet 12.8 →
+    8.55); one lane reverses with the seasons (canada__united_states
+    grain) and the both-ways invariant now says per-month what "at
+    once" always meant; the grain forward curve steps by exactly
+    carry/12 — the theory of storage emerging on the real dataset.
+  * **M25's lesson appears in the BASELINE**: japan/korea tanks drain
+    at the first chance and rebuild at the last, because a riskless
+    model holds stock only for arbitrage or a bound. Reality holds
+    through winter because reality fears the tail. Stated in
+    DATA_NOTES, not tuned away.
 
 ## 2026-08-26 — M30: The mechanism — profiles, the split boundary rule, the weighted price
 

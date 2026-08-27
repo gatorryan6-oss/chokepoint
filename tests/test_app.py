@@ -101,8 +101,12 @@ def test_arc_widths_grow_with_volume(vm):
     assert arcs[-1]["width"] == pytest.approx(mapview.MAX_ARC_WIDTH), (
         "the biggest flow on the map must get the maximum width"
     )
+    # widths are rounded to 2dp on the record, so two near-equal volumes
+    # can round into a one-hundredth inversion; the quantum is allowed,
+    # a real inversion is not (M31: the seasonal flow set produced the
+    # first such pair, 1.39 vs 1.40 on volumes ~0.3% apart).
     for smaller, bigger in zip(arcs, arcs[1:]):
-        assert smaller["width"] <= bigger["width"] + EPS
+        assert smaller["width"] <= bigger["width"] + 0.01 + EPS
 
 
 def test_arcs_route_through_their_chokepoints(world, solution):
@@ -574,14 +578,19 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
                                                    abs=0.15)
     assert bill["freight_after"] == pytest.approx(bill["after"] - rent,
                                                   abs=0.15)
-    assert bill["freight_before"] == pytest.approx(13008.5, abs=0.1)
-    assert bill["freight_after"] == pytest.approx(13502.4, abs=0.1)
-    # the delta is the same either way — the rent cancels — but the
-    # PERCENTAGE is not, and the freight one is the honest number
+    # RE-PINNED at M31: the seasonal dataset moved the freight half
+    # (13,008.5 -> 13,206.6 — the seasons' own reroutes), and the rent is
+    # no longer a scenario-independent constant (a shock reshapes the
+    # stock paths, so the carrying charge responds: 20,911.9 in the
+    # baseline, 20,903.5 under Suez). The DECOMPOSITION is what this test
+    # guards, and it holds by construction either way.
+    assert bill["freight_before"] == pytest.approx(13206.6, abs=0.1)
+    assert bill["freight_after"] == pytest.approx(13696.0, abs=0.1)
+    # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
         "the freight percentage must be larger than the rent-diluted one; "
         "if they are equal the decomposition is not being applied")
-    assert bill["freight_pct"] == pytest.approx(3.8, abs=0.05)
+    assert bill["freight_pct"] == pytest.approx(3.71, abs=0.05)
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -593,20 +602,20 @@ def test_the_2022_backtest_loads_from_the_picker(client):
                        else listed)}
     assert "europe_2022_gas" in stems
     vm = _shock_2022(client)
-    # AMENDED AT M24, and the amendment is the whole of the arithmetic.
-    # M20/M21 pinned this bill at 21,849.3 on a world with no tanks in it.
-    # The dataset now carries the world's crude and grain stocks, and the
-    # bill therefore includes the rent on them: 17,440.45 a year, a
-    # CONSTANT that no scenario without an `authorize_drawdown` can move.
-    # 21,849.3 + 17,440.45 = 39,289.8, and the freight half of the bill is
-    # unchanged to 4e-12 — which is the clock's neutrality prediction
-    # holding at the console rather than only in the engine.
-    assert vm["report"]["bill"]["after"] == pytest.approx(39289.8, abs=0.1)
-    assert vm["report"]["bill"]["after"] - 17440.45 == pytest.approx(
-        21849.3, abs=0.1), (
-        "the freight half of the 2022 bill moved. The tanks were supposed "
-        "to add a constant and nothing else — a real change here is a bug "
-        "in the clock, not a finding.")
+    # AMENDED AT M24 and RE-PINNED at M31. M20/M21 pinned this bill at
+    # 21,849.3 on a world with no tanks; M24 added the frozen tanks'
+    # constant rent (39,289.8 total). M31's seasons ended the constancy:
+    # the winter shock now works through a world whose stocks CYCLE, so
+    # both halves respond (freight 22,063.6, rent 20,611.9 — the flat
+    # figures stand in DATA_NOTES M20/M24 as the record). What survives
+    # to the digit — and is the test's real cargo — is the SHORTAGE:
+    # 28.9 Mt of Asian LNG goes unserved in the 2022 squeeze on the flat
+    # world and the seasonal one alike.
+    assert vm["report"]["bill"]["after"] == pytest.approx(42675.4, abs=0.1)
+    b = vm["report"]["bill"]
+    assert b["freight_after"] == pytest.approx(
+        b["after"] - b["carrying_charge"], abs=0.15), (
+        "the bill no longer decomposes into freight + rent")
     assert vm["report"]["shortage"]["after"] == pytest.approx(28.9, abs=0.1)
 
 
@@ -621,7 +630,11 @@ def test_the_node_panel_carries_the_tranche_composition(client):
     core, switch = by_label["captive core"], by_label["switchable"]
     assert core["unmet"] < 0.05
     assert core["served"] == pytest.approx(core["demand"], abs=0.05)
-    assert switch["unmet"] == pytest.approx(12.8, abs=0.2)
+    # RE-PINNED at M31: japan's switchable slice went 12.8 Mt unserved on
+    # the flat dataset; with the sourced LNG tanks (M31) japan bridges
+    # 4.2 Mt of its own squeeze and 8.55 stands. The composition story —
+    # core fed, switchable dropped — is unchanged, which is the test.
+    assert switch["unmet"] == pytest.approx(8.55, abs=0.2)
     assert switch["value"] < core["value"], (
         "the panel's tranche rows must arrive in canonical descending-"
         "value order — the captive core first")
@@ -634,7 +647,9 @@ def test_the_report_names_the_unserved_tranches(client):
     rows = {s["node"]: s for s in vm["report"]["shortage"]["new"]}
     assert "japan" in rows and "south_korea" in rows
     jp = {t["tranche"]: t for t in rows["japan"]["tranches"]}
-    assert jp["switchable"]["unmet"] > 12.0
+    # RE-PINNED at M31 (was > 12.0 on the tankless flat dataset; the
+    # sourced LNG tanks bridge a third of japan's squeeze)
+    assert jp["switchable"]["unmet"] > 8.0
     assert jp["captive core"]["unmet"] < 0.05
 
 
@@ -700,33 +715,38 @@ def test_a_drawn_month_is_annualized_so_widths_stay_comparable(
     that as the world shutting down. Multiplying back by T puts each month
     on the baseline's scale.
 
-    On the stationary baseline the check is exact rather than approximate:
-    twelve identical months means month 1 annualized IS the annual flow,
-    to the last bit, and the widths must be identical too."""
+    AMENDED at M31: the baseline now has SEASONS, so month 1 is a real
+    January and no longer a copy of the year — the stationary exactness
+    moved to the flattened world's invariants. What survives on screen,
+    and is asserted across every month: the x T rule itself
+    (volume == volume_month x T, to display rounding), the year's lanes
+    being exactly the union of the months' lanes, and each lane's twelve
+    monthly tonnages summing to its annual volume — the aggregate-equals-
+    sum-of-detail rule, read off the page."""
     if world.periods < 2:
         pytest.skip("no clock in the dataset yet")
-    m1 = vm["months"]["months"][0]
-    annual = {(a["edge"], a["commodity"]): a for a in vm["arcs"]}
-    month = {(a["edge"], a["commodity"]): a for a in m1["arcs"]}
-    assert set(annual) == set(month), (
-        "the stationary baseline's month 1 draws a different set of lanes "
-        "than the year does")
+    # keyed WITH direction: the seasonal world's one reversing lane
+    # (canada__united_states grain, north through the lean spring and
+    # south at harvest) legitimately appears once per direction in the
+    # annual list, and collapsing the key would splice the two together
+    annual = {(a["edge"], a["commodity"], a["from"]): a for a in vm["arcs"]}
+    summed = {}
+    seen_lanes = set()
+    for m in vm["months"]["months"]:
+        for b in m["arcs"]:
+            key = (b["edge"], b["commodity"], b["from"])
+            seen_lanes.add(key)
+            assert abs(b["volume_month"] * world.periods - b["volume"]) \
+                < 0.02, (
+                f"{key} month {m['month']}: the x T rule has broken — "
+                f"{b['volume_month']} x {world.periods} != {b['volume']}")
+            summed[key] = summed.get(key, 0.0) + b["volume_month"]
+    assert seen_lanes == set(annual), (
+        "the year's lane set is not the union of the months' lane sets")
     for key, a in annual.items():
-        b = month[key]
-        assert abs(a["volume"] - b["volume"]) < 1e-6, (
-            f"{key}: month 1 annualized is {b['volume']}, the year is "
-            f"{a['volume']} — the x T rule has broken")
-        assert a["width"] == b["width"], (
-            f"{key}: the same volume drew a different width in a month "
-            "than in the year, so a scrub would move an arc that did not "
-            "change")
-        # The month's OWN tonnage rides along beside the annualized one,
-        # and the two must never be silently interchangeable. The tolerance
-        # is DISPLAY ROUNDING, not slack in the identity: `volume_month` is
-        # rounded to 3dp and `volume` to 2dp, so twelve times the first can
-        # sit ~0.01 from the second. The identity itself is checked exactly
-        # by the volume comparison above, which runs at 1e-6.
-        assert abs(b["volume_month"] * world.periods - b["volume"]) < 0.02
+        assert abs(summed[key] - a["volume"]) < 0.05, (
+            f"{key}: the months sum to {summed[key]:.3f} but the year "
+            f"shows {a['volume']:.3f} — quantities must SUM over months")
 
 
 def test_a_stock_level_is_never_annualized(world, solution, vm):
@@ -786,7 +806,13 @@ def test_the_annual_price_is_the_mean_of_the_price_strip(world, vm):
     months, prices and rents AVERAGE over them. So the twelve figures in a
     node's price strip must average to the one annual price shown above
     them — otherwise the panel would be quoting two different prices for
-    the same tonne."""
+    the same tonne.
+
+    AMENDED at M31 to the M30 identity: the average is DEMAND-WEIGHTED
+    (one more annual tonne arrives in proportion to each month's demand),
+    which is why the strip now ships each month's demand beside its
+    price. On unprofiled nodes the weights are uniform and this is the
+    plain mean it always was."""
     if world.periods < 2:
         pytest.skip("no clock in the dataset yet")
     checked = 0
@@ -797,10 +823,14 @@ def test_the_annual_price_is_the_mean_of_the_price_strip(world, vm):
                 continue
             if any(p["price"] is None for p in strip):
                 continue
-            mean = sum(p["price"] for p in strip) / len(strip)
+            total = sum(p["demand"] for p in strip)
+            if total <= 0:
+                continue
+            mean = sum(p["demand"] / total * p["price"] for p in strip)
             assert abs(mean - c["price"]["price"]) < 0.02, (
-                f"{node.id}/{cid}: the strip averages {mean:.4f} but the "
-                f"annual price is {c['price']['price']:.4f}")
+                f"{node.id}/{cid}: the strip's demand-weighted mean is "
+                f"{mean:.4f} but the annual price is "
+                f"{c['price']['price']:.4f}")
             checked += 1
     assert checked > 10, "hardly any price strips were checkable"
 
@@ -835,11 +865,20 @@ def test_stationarity_is_measured_not_assumed(world, vm, timed_vm):
     the number it came from."""
     if world.periods < 2:
         pytest.skip("no clock in the dataset yet")
-    assert vm["months"]["stationary"] is True, (
-        "the undisturbed baseline is not stationary — M24 measured its "
-        "drift at 3.65e-07 Mt, so if this fires the baseline has started "
-        "moving on its own and that is a bug in the world, not the map")
-    assert vm["months"]["stationary_drift"] < 1e-6
+    # AMENDED at M31, deliberately: the dataset now carries SEASONS, so
+    # the undisturbed baseline is measured NON-stationary — harvests and
+    # winters are real months doing different things — and the page ships
+    # all twelve layer sets for it. What this test guards is unchanged:
+    # the flag FOLLOWS the measurement (the drift rides along), never an
+    # assumption about whether a scenario exists. M24's stationary
+    # baseline survives as the flattened world's property, pinned in
+    # test_invariants.
+    assert vm["months"]["stationary"] is False, (
+        "the SEASONAL baseline came back stationary — the profiles are "
+        "not reaching the flows the page measures")
+    assert vm["months"]["stationary_drift"] > 1e-6, (
+        "the flag says non-stationary but the measured drift is at the "
+        "noise floor — the flag has come loose from its measurement")
     svm = timed_vm[0]
     assert svm["months"]["stationary"] is False, (
         "a four-month Hormuz throttle produced twelve identical months")
@@ -906,8 +945,14 @@ def test_the_page_ships_month_layers_and_they_are_server_rendered(client):
     with appmod.app.app_context():
         ml = appmod._month_layers(appmod._vm)
     assert ml["periods"] == appmod._world.periods
-    assert ml["stationary"] is True and len(ml["sets"]) == 1, (
-        "the stationary baseline should ship ONE layer set, not twelve")
+    # AMENDED at M31: the seasonal baseline is measured non-stationary,
+    # so the page ships all twelve layer sets for it — the one-set
+    # economy was the flat world's dividend, and the measurement (not an
+    # assumption) is what decides.
+    assert ml["stationary"] is False and \
+        len(ml["sets"]) == appmod._world.periods, (
+        "the seasonal baseline should ship twelve layer sets — one per "
+        "month of a world that breathes")
     for key in ("arcs", "delta_arcs", "chokepoints", "nodes"):
         assert isinstance(ml["sets"][0][key], str)
     assert "<path" in ml["sets"][0]["arcs"]

@@ -1604,8 +1604,48 @@ def _grain_stores():
                               "corn — the circular publishes no corn-only "
                               "country table — so this overstates by the "
                               "barley, sorghum and oats included.")],
-        "united_states": [grain_store("carryover", 25.0 + 52.3, "usda_grain",
-                                      wc.format(w=25.0, c=52.3))],
+        # M31: the US grain store is the dataset's one CYCLE store for
+        # grain — the only one whose seasonal path has a sourced yardstick
+        # (the NASS quarterly series). It opens at the observed DECEMBER
+        # level, because the calendar origin is 2026-01 and M24's
+        # marketing-year carryover was each crop's own-year TROUGH — using
+        # it at a December origin is exactly the misalignment M29 measured
+        # (phantom shortage one way, negative prices the other). The
+        # December 1 reading is also the cycle's observed peak (harvest
+        # ends in November), so capacity = opening: the store may draw
+        # below its opening but never build above it — the observed-peak
+        # honesty of M8, applied to a silo.
+        "united_states": [{
+            "label": "all_positions",
+            "src": "nass_grst_2025_26",
+            "capacity": q(US_GRAIN_DEC1_MT, "nass_grst_2025_26",
+                          "the cycle's observed PEAK: US corn + wheat "
+                          "stocks in all positions, December 1, 2025 — "
+                          "corn 13.3 Gbu x 25.4 kg/bu + wheat 1.68 Gbu x "
+                          "27.2155 kg/bu (usda_ah697) = 337.82 + 45.72 "
+                          "Mt. An observed level standing in for an "
+                          "unpublished national silo capacity — M8's "
+                          "observed-peak honesty, applied to a silo."),
+            "initial": q(US_GRAIN_JAN1_MT, "derived",
+                         "the JANUARY 1 level under this calendar origin, "
+                         "interpolated LINEARLY between the two sourced "
+                         "readings that bracket it: Dec 1 (383.542) and "
+                         "Mar 1 (264.488, grst0326), both "
+                         "nass_grst_2025_26. The interpolation is the "
+                         "only derived link; using the Dec-1 peak "
+                         "directly was measured to starve the horizon's "
+                         "December beside a full silo (closing bound at "
+                         "the peak = frozen tank in the one month that "
+                         "must draw). Soybeans excluded: this dataset's "
+                         "grain commodity is corn + wheat (its US "
+                         "production is exactly the circular's 2024/25 "
+                         "corn 406.7 + wheat 41.7 = 448.4). Replaces "
+                         "M24's 77.3 Mt carryover."),
+            "carry_cost": q(GRAIN_CARRY_PER_T_YEAR, "derived",
+                            _CARRY_GRAIN_NOTE),
+            "loss_rate": q(NO_LOSS, "derived", _LOSS_NOTE),
+            "boundary": "cycle",
+        }],
         "europe_med": [grain_store(
             "carryover", 19.1 + 15.6, "usda_grain",
             wc.format(w=19.1, c=15.6)
@@ -1647,18 +1687,451 @@ def _grain_stores():
 # pipeline-gas infrastructure rather than cargo, the same product boundary
 # M13 drew for overland lanes, and adding it is kickoff-amendment territory.
 LNG_STORAGE_NOTE = {
-    "src": "derived",
-    "note": "No LNG store is modelled. Global terminal tank capacity was "
-            "hunted and NOT retrieved at M22 (GIIGNL mirror 404), so there "
-            "is no sourced number to write, and a recalled one would decide "
-            "the phase's headline asymmetry by assertion. Consequence, "
-            "stated plainly: this model's 'nothing bridges an LNG shock' is "
-            "a consequence of an unretrieved capacity, not a measurement. "
-            "The recalled boil-off (0.03-0.05%/day) and the sourced European "
-            "underground-storage counterexample (~74 Mt LNG-equivalent, "
-            "eia_tie_56400) are in DATA_NOTES.md M22(d).",
+    "src": "giignl_2026",
+    "note": "THE M24 CAVEAT IS CLOSED (M31): the number M22 could not "
+            "retrieve was landed at M28 — the GIIGNL 2026 annual report's "
+            "per-terminal tank tables, parsed whole (202 terminals, 34 "
+            "markets, world 98.6 million m3 liquid). LNG stores now exist "
+            "at every mapped importer node, at the sourced tank capacities "
+            "x 0.42 t/m3 (the BOTTOM of the sourced 0.420-0.450 density "
+            "band, chosen to stand in for the unretrieved working-volume "
+            "fraction). Japan and South Korea open at their sourced "
+            "December 2025 stock levels (JODI closing stocks) and are "
+            "CYCLE stores - their monthly stock series is the sourced "
+            "seasonal gradient the boundary rule requires; every other "
+            "node's tanks open EMPTY as floor-rule spare capacity, because "
+            "no inventory reading was retrieved and empty adds no "
+            "unsourced stock. The asymmetry the phase reports is now "
+            "sourced physics: all the LNG tankage on earth holds about "
+            "1.2 months of world LNG trade, and the US SPR alone exceeds "
+            "it. Boil-off stays ZERO and stated (the 0.03-0.05%/day "
+            "figure remains unretrieved); the carrying cost is the Elengy "
+            "regulated tariff chain (elengy_attm7 x eia_units x "
+            "doe_rglng_uprate x ecb_fxref). Details: DATA_NOTES.md M31.",
 }
 
+
+# ===================================================================== #
+#  M31 — THE SEASONS IN THE DATA (Phase 6). Everything below was staged
+#  at M28 (data/m28_staging/), probed at M29, and lands here as curation:
+#  a calendar origin, seasonal profiles where the sources support them,
+#  LNG stores at the sourced tank capacities, and the US grain store
+#  re-curated to the cycle rule with its sourced December opening.
+# ===================================================================== #
+
+# Period 1 is JANUARY 2026. Three anchors and one deliberate blur. The
+# anchors: every shipped scenario's month ranges were authored with
+# period 1 = January (spr_2022's months 3-12 REPLAY March-December, and
+# M25/M26 are frozen instruments — an origin anywhere else would
+# silently shift their calendars); the crude stores' December 2025
+# ending stocks are level-at-the-START-of-January readings by
+# construction; and JODI's December 2025 CLOSING stocks date the two LNG
+# cycle stores' openings to exactly this origin. The blur: the US grain
+# store opens at the December 1 NASS reading, one month stale for a
+# January 1 level — stated on the store, the same one-vintage-off
+# honesty as India's crude store since M24.
+CALENDAR_ORIGIN = "2026-01"
+
+# US corn + wheat stocks in all positions (bushels are the reports' own
+# figures; kg/bu from usda_ah697 p.13). December 1 2025 is the cycle's
+# observed PEAK and becomes the store's CAPACITY; the OPENING is the
+# January 1 level, interpolated linearly between the two sourced
+# readings that bracket it (Dec 1 and Mar 1) — the first build used the
+# Dec-1 peak as the opening and the December of the horizon starved
+# beside a full silo (measured: 27 Mt short across nine nodes), because
+# the closing bound froze the tank at its peak in the one month that
+# must draw it. The M29 wrap-around distortion, arriving on schedule.
+US_GRAIN_DEC1_MT = round(13.3 * 25.4 + 1.68 * 27.2155, 4)    # 383.5420
+US_GRAIN_MAR1_MT = round(9.02 * 25.4 + 1.30 * 27.2155, 4)    # 264.4882
+US_GRAIN_JAN1_MT = round(
+    US_GRAIN_DEC1_MT - (US_GRAIN_DEC1_MT - US_GRAIN_MAR1_MT) / 3.0, 4)
+
+# ---- LNG storage: the sourced chain ---------------------------------
+# Density: clng_physics states 420-450 kg/m3. The BOTTOM of the band is
+# used, deliberately conservative in the direction that weakens the
+# phase's bridging claim, and standing in for the unretrieved
+# working-volume fraction (tank capacity is GROSS volume).
+LNG_DENSITY_T_PER_M3 = 0.42
+# Carrying cost: the Elengy regulated tariff (ATTM7), 1.00 EUR per MWh
+# per month of additional storage space, converted through the dataset's
+# own energy chain and the ECB reference rate — four components, each
+# sourced, the product derived.
+ELENGY_EUR_PER_MWH_MONTH = 1.00          # elengy_attm7
+ECB_USD_PER_EUR = 1.1669                 # ecb_fxref, 2026-08-26
+GAS_BTU_PER_CF = 1036.0                  # eia_units
+MWH_PER_MMBTU = 0.29307107               # definitional
+MMBTU_PER_MT_LNG = BCF_PER_MT_LNG * GAS_BTU_PER_CF / 1000.0   # 50.453
+LNG_CARRY_PER_T_YEAR = round(
+    ELENGY_EUR_PER_MWH_MONTH * MMBTU_PER_MT_LNG * MWH_PER_MMBTU
+    * 12.0 * ECB_USD_PER_EUR, 2)         # 207.06 $/t-year — cryogenic
+# storage really is ~9x crude tankage, which is why the LP will hold LNG
+# only as a seasonal buffer and never as a warehouse.
+_CARRY_LNG_NOTE = (
+    f"{ELENGY_EUR_PER_MWH_MONTH:.2f} EUR/MWh-month (elengy_attm7, the "
+    f"regulated 'Additional Monthly Storage Space' tariff at Fos Cavaou "
+    f"and Montoir) x {MMBTU_PER_MT_LNG:.3f} MMBtu/t (= {BCF_PER_MT_LNG} "
+    f"Bcf/Mt, doe_rglng_uprate, x {GAS_BTU_PER_CF:.0f} Btu/cf, eia_units) "
+    f"x {MWH_PER_MMBTU} MWh/MMBtu x 12 months x {ECB_USD_PER_EUR} USD/EUR "
+    f"(ecb_fxref) = {LNG_CARRY_PER_T_YEAR}/t-year"
+)
+
+# JODI closing stock levels (million m3 of gaseous equivalent), December
+# 2025 — dated to the day for a January 1 opening under this calendar
+# origin. Japan and Korea hold essentially all their gas as LNG in
+# terminal tanks (neither has meaningful underground storage), so
+# JODI's national gas stock IS the LNG tank inventory. No reading was
+# retrieved for any other node.
+GAS_MM3_PER_MT_LNG = BCF_PER_MT_LNG * 28.316846592   # 1379.0 Mm3/Mt
+JODI_DEC2025_CLOSING_MM3 = {"japan": 7327.0, "south_korea": 6762.0}
+
+
+def _lng_stores():
+    """One store per mapped importer node, capacity from the GIIGNL 2026
+    per-terminal tables (parsed at M28, tools/m28_giignl_tanks.py)."""
+    staging = os.path.join(os.path.dirname(OUT), "m28_staging",
+                           "lng_tank_capacity.json")
+    with open(staging, encoding="utf-8") as f:
+        staged = json.load(f)
+    by_node = {}
+    for country, rec in staged["countries"].items():
+        node = rec.get("suggested_node")
+        if node:
+            by_node[node] = by_node.get(node, 0.0) + rec["cap_m3"]
+    out = {}
+    for node, cap_m3 in sorted(by_node.items()):
+        cap_mt = round(cap_m3 * LNG_DENSITY_T_PER_M3 / 1e6, 4)
+        store = {
+            "label": "terminal_tanks",
+            "src": "giignl_2026",
+            "capacity": q(cap_mt, "giignl_2026",
+                          f"{cap_m3:,.0f} m3 of import-terminal tank "
+                          f"space (GIIGNL 2026 per-terminal tables, "
+                          f"end-2025 state) x {LNG_DENSITY_T_PER_M3} t/m3 "
+                          "— the BOTTOM of clng_physics' 0.420-0.450 "
+                          "band, standing in for the unretrieved "
+                          "working-volume fraction"),
+            "carry_cost": q(LNG_CARRY_PER_T_YEAR, "derived",
+                            _CARRY_LNG_NOTE),
+            "loss_rate": q(NO_LOSS, "derived",
+                           "boil-off is real and stays unretrieved "
+                           "(0.03-0.05%/day is recollection, M22) — zero "
+                           "is stated, not measured, and at the 1-3 month "
+                           "holds the carry cost already enforces it "
+                           "barely moves the answer"),
+        }
+        opening_mm3 = JODI_DEC2025_CLOSING_MM3.get(node)
+        if opening_mm3 is not None:
+            opening = round(opening_mm3 / GAS_MM3_PER_MT_LNG, 4)
+            store["initial"] = q(opening, "jodi_gas",
+                                 f"{opening_mm3:,.0f} million m3 gaseous "
+                                 f"equivalent, JODI closing stock level "
+                                 f"December 2025, / {GAS_MM3_PER_MT_LNG:.1f} "
+                                 "Mm3 per Mt — the January 1 opening under "
+                                 "this calendar origin. National gas stocks "
+                                 "held essentially entirely as LNG in "
+                                 "terminal tanks at this node.")
+            # The sourced MONTHLY stock series is the seasonal gradient
+            # the boundary rule requires (M29's decision): these tanks
+            # cycle — draw through winter, rebuild by autumn, end where
+            # they began.
+            store["boundary"] = "cycle"
+        else:
+            store["initial"] = q(0.0, "derived",
+                                 "no inventory reading retrieved — empty "
+                                 "is the claim that adds no unsourced "
+                                 "stock. An empty floor store is freely "
+                                 "usable spare capacity (M23's rule), and "
+                                 "M29 measured why an opening curated "
+                                 "ABOVE a store's seasonal need is not a "
+                                 "kindness (negative baseline prices).")
+        out[node] = [store]
+    return out
+
+
+# ---- seasonal profiles ----------------------------------------------
+# The convention shared by all of them: profiles are stated on the
+# CALENDAR (Jan..Dec) where the sources state them — and under the
+# 2026-01 origin the calendar IS the period order, so no rotation is
+# needed; the weights are rescaled to mean EXACTLY 1 —
+# the staged candidates are rounded to 4 decimals, and the loader
+# rightly rejects a mean off by more than 1e-9 rather than renormalising
+# a provenanced number silently. The ~1e-4 rescale is stated here.
+
+def _to_origin(cal_weights):
+    """Calendar Jan..Dec weights under the 2026-01 origin: the order is
+    already the period order; rescale to mean exactly 1 (the staged
+    candidates are rounded to 4 decimals)."""
+    scale = 12.0 / sum(cal_weights)
+    return [w * scale for w in cal_weights]
+
+
+def _lng_demand_profiles():
+    """Winter-shaped LNG demand where a sourced monthly series exists.
+
+    Japan / South Korea / China take their JODI import shapes — these
+    markets burn on arrival, so the import shape IS the consumption
+    shape. Europe takes the EU27 LNG IMPORT shape (nrg_ti_gasm), NOT the
+    gas-consumption shape, deliberately: the two are nearly antiphase
+    (consumption peaks January at ratio 2.5, imports peak April at 1.29)
+    because reality's underground gas storage sits between them — and
+    this model has no underground gas storage, so demanding the
+    consumption shape of the LNG system would assign the missing
+    storage's job to the strait system. The import shape embeds
+    reality's storage cycle into demand at the border; that is the
+    honest choice GIVEN the model's boundary, and it is argued with the
+    measurement in DATA_NOTES.md M31. India is left FLAT — its measured
+    ratio is 1.07, the honest flat candidate. UK and Türkiye are left
+    flat with the gap stated (no series pulled for them at M28).
+    """
+    staging = os.path.join(os.path.dirname(OUT), "m28_staging",
+                           "lng_monthly_shapes.json")
+    with open(staging, encoding="utf-8") as f:
+        entries = json.load(f)["entries"]
+
+    def block(entry_key, src, extra=""):
+        w = _to_origin(entries[entry_key]["candidate_weights"])
+        return {"lng": {
+            "weights": w,
+            "src": src,
+            "note": (f"monthly LNG import shape, averaged over 2023-2025 "
+                     f"({entry_key} in data/m28_staging/"
+                     f"lng_monthly_shapes.json); under the 2026-01 origin "
+                     f"the calendar is the period order, rescaled to mean "
+                     f"exactly 1 (a ~1e-4 correction of the staged "
+                     f"4-decimal candidates)."
+                     + extra),
+        }}
+
+    eu_extra = (" EU27 shape applied to this node whole; the import "
+                "shape, not the consumption shape — see DATA_NOTES.md "
+                "M31 for the antiphase measurement behind that choice.")
+    return {
+        "japan": block("lng_imports_JP", "jodi_gas"),
+        "south_korea": block("lng_imports_KR", "jodi_gas"),
+        "china": block("lng_imports_CN", "jodi_gas"),
+        "europe_nw": block("lng_imports_EU27_2020",
+                           "eurostat_nrg_ti_gasm", eu_extra),
+        "europe_med": block("lng_imports_EU27_2020",
+                            "eurostat_nrg_ti_gasm", eu_extra),
+    }
+
+
+def _us_grain_production_profile():
+    """When the US harvest actually arrives, as monthly weights.
+
+    Crop shares are the circular's own 2024/25 figures — corn 406.7 and
+    wheat 41.7, which sum to EXACTLY this dataset's US grain production
+    of 448.4 (that identity is how we know what the figure contains).
+    Harvest timing is nass_fcdate10's most-active windows: corn Sep-Nov
+    (IL Sep 23-Nov 5, IA Oct 5-Nov 9 -> 25/50/25 across Sep/Oct/Nov),
+    winter wheat Jun-Jul (KS Jun 20-Jul 5 -> 50/50), spring wheat
+    Aug-Sep (ND Aug 8-Sep 13 -> 60/40). The winter/spring wheat split
+    (72/28) is RECOLLECTION, flagged — it moves the blended weights by
+    about one percent of the year, wheat being 9.3% of the blend.
+    """
+    corn = 406.7 / 448.4
+    wheat = 41.7 / 448.4
+    winter = 0.72          # recollection, flagged in the note
+    cal = {m: 0.0 for m in range(1, 13)}       # calendar months
+    cal[9] += corn * 0.25;  cal[10] += corn * 0.50;  cal[11] += corn * 0.25
+    cal[6] += wheat * winter * 0.5;  cal[7] += wheat * winter * 0.5
+    cal[8] += wheat * (1 - winter) * 0.6
+    cal[9] += wheat * (1 - winter) * 0.4
+    weights = _to_origin([cal[m] * 12.0 for m in range(1, 13)])
+    return {"grain": {
+        "weights": weights,
+        "src": "derived",
+        "note": ("US harvest arrival by month: crop shares corn "
+                 "406.7/448.4 + wheat 41.7/448.4 (usda_grain Aug 2026, "
+                 "2024/25 — the exact decomposition of this dataset's US "
+                 "grain production figure); windows from nass_fcdate10 "
+                 "(corn Sep 25%/Oct 50%/Nov 25%; winter wheat Jun-Jul "
+                 "50/50; spring wheat Aug-Sep 60/40); the 72/28 "
+                 "winter/spring wheat split is RECOLLECTION, flagged — "
+                 "wheat is 9.3% of the blend, so it moves the weights by "
+                 "about a percent of the year. Calendar order IS the "
+                 "period order under the 2026-01 origin; mean exactly 1."),
+    }}
+
+
+LNG_STORES = _lng_stores()
+PRODUCTION_PROFILES = {"united_states": _us_grain_production_profile()}
+CONSUMPTION_PROFILES = _lng_demand_profiles()
+
+SOURCES.update({
+    "nass_grst_2025_26": {
+        "title": "USDA NASS Grain Stocks — the four quarterly reports "
+                 "spanning the 2025/26 cycle (Sep 30 2025, Jan 12 2026, "
+                 "Mar 31 2026, Jun 30 2026)",
+        "url": "https://esmis.nal.usda.gov/publication/grain-stocks",
+        "published": "2025-09-30 through 2026-06-30",
+        "retrieved": "2026-08-26",
+        "used_for": "M28 staging: the US quarterly grain stocks cycle — "
+                    "Sep/Dec/Mar/Jun all-positions corn, soybean and wheat "
+                    "stocks. Shape is the M32 backtest yardstick "
+                    "(scorecard); the Dec-1 peak is input to M31's "
+                    "store-capacity curation. Per-release file URLs in "
+                    "data/m28_staging/us_quarterly_grain_stocks.json.",
+    },
+    "nass_fcdate10": {
+        "title": "USDA NASS — Field Crops Usual Planting and Harvesting "
+                 "Dates (October 2010)",
+        "url": "https://www.nass.usda.gov/Publications/Todays_Reports/"
+               "reports/fcdate10.pdf",
+        "published": "2010-10-29",
+        "retrieved": "2026-08-26",
+        "used_for": "M28 staging: US harvest windows (corn IL Sep 23-Nov 5 "
+                    "/ IA Oct 5-Nov 9; soybeans late Sep-Oct; winter wheat "
+                    "KS Jun 20-Jul 5; spring wheat ND Aug 8-Sep 13) "
+                    "anchoring the US grain production profile",
+    },
+    "usda_ah697": {
+        "title": "USDA ERS — Weights, Measures, and Conversion Factors for "
+                 "Agricultural Commodities and Their Products "
+                 "(Agricultural Handbook 697)",
+        "url": "https://ers.usda.gov/sites/default/files/_laserfiche/"
+               "publications/41880/33132_ah697_002.pdf",
+        "published": "1992-06",
+        "retrieved": "2026-08-26",
+        "used_for": "bushel-to-tonne conversions: corn 25.4 kg/bu (56-lb "
+                    "bushel), wheat and soybeans 27.2155 kg/bu (60-lb "
+                    "bushel), p.13 verbatim",
+    },
+    "giignl_2026": {
+        "title": "GIIGNL Annual Report 2026 Edition (International Group "
+                 "of LNG Importers) — end-2025 state of the LNG fleet and "
+                 "terminals",
+        "url": "https://www.americaslngsummit.com/media/anfhb5t1/"
+               "2026-giignl-annual-report.pdf",
+        "published": "2026",
+        "retrieved": "2026-08-26",
+        "used_for": "M28 staging + M31 stores: per-terminal LNG tank "
+                    "capacities (202 rows, 34 markets, world 98.6 Mm3) — "
+                    "the re-hunt of the number M22 could not retrieve; "
+                    "also 2025 LNG trade 428 Mt and per-market imports as "
+                    "cross-checks. Public mirror of "
+                    "https://www.giignl.org/annual-report.",
+    },
+    "clng_physics": {
+        "title": "Center for LNG (liquefiednaturalgas.org) — The Physics "
+                 "of LNG",
+        "url": "https://liquefiednaturalgas.org/basics/physics/",
+        "published": "current",
+        "retrieved": "2026-08-26",
+        "used_for": "LNG density band 420-450 kg/m3, converting GIIGNL "
+                    "tank volumes to tonnes; industry-association page, "
+                    "labelled accordingly. M31 uses the band's BOTTOM.",
+    },
+    "eurostat_nrg_cb_gasm": {
+        "title": "Eurostat — Supply, transformation and consumption of "
+                 "gas, monthly (nrg_cb_gasm), inland consumption observed, "
+                 "via the dissemination API",
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/"
+               "statistics/1.0/data/nrg_cb_gasm",
+        "published": "updated 2026-08-25",
+        "retrieved": "2026-08-26",
+        "used_for": "M28 staging: monthly gas consumption shape for EU27, "
+                    "DE, NL, FR, BE, IT, ES, EL, TR (2023-01 on) — the "
+                    "consumption-shaped candidate for European LNG demand "
+                    "profiles, measured and NOT chosen at M31 (see "
+                    "DATA_NOTES.md M31)",
+    },
+    "eurostat_nrg_ti_gasm": {
+        "title": "Eurostat — Imports of natural gas by partner country, "
+                 "monthly (nrg_ti_gasm), LNG (siec G3200), all partners, "
+                 "via the dissemination API",
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/"
+               "statistics/1.0/data/nrg_ti_gasm",
+        "published": "updated 2026-08-25",
+        "retrieved": "2026-08-26",
+        "used_for": "M28 staging + M31 profiles: monthly LNG import shape "
+                    "for EU27 and members — the import-shaped candidate, "
+                    "measured nearly antiphase to consumption and CHOSEN "
+                    "at M31 for the European nodes",
+    },
+    "jodi_gas": {
+        "title": "JODI-Gas World Database (Joint Organisations Data "
+                 "Initiative) — monthly LNG imports (IMPLNG) and closing "
+                 "stock levels (CLOSTLV)",
+        "url": "https://www.jodidata.org/jodi-publisher/gas/25/"
+               "GAS_world_NewFormat.zip",
+        "published": "updated monthly; retrieved vintage runs to 2026-06 "
+                     "for Japan/Korea",
+        "retrieved": "2026-08-26",
+        "used_for": "M28 staging + M31: monthly LNG import shapes for "
+                    "Japan, South Korea, China, India (winter/summer "
+                    "ratios 1.45 / 1.55 / 1.69 / 1.07), and the November "
+                    "2025 closing stock levels that open the two LNG "
+                    "cycle stores",
+    },
+    "eia_steo_m": {
+        "title": "EIA Short-Term Energy Outlook — full monthly tables "
+                 "workbook (STEO_m.xlsx), Table 3a world liquid fuels, "
+                 "August 2026 edition",
+        "url": "https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx",
+        "published": "2026-08",
+        "retrieved": "2026-08-26",
+        "used_for": "M28 staging: world liquid fuels consumption by month "
+                    "2024-2025 — measured seasonal amplitude ±1.9%, the "
+                    "argument that crude demand stays FLAT "
+                    "(flat-by-measurement, not flat-by-omission)",
+    },
+    "fao_giews_briefs": {
+        "title": "FAO GIEWS Country Briefs — BRA, CHN, RUS, UKR, IND, ARG "
+                 "(harvest-calendar statements, quoted verbatim in the "
+                 "staging table)",
+        "url": "https://www.fao.org/giews/countrybrief/country.jsp",
+        "published": "current (2026 briefs)",
+        "retrieved": "2026-08-26",
+        "used_for": "M28 staging: harvest months per country in "
+                    "data/m28_staging/harvest_calendars.json — each claim "
+                    "carries its own quote and tier; Ukraine's brief "
+                    "states planting only, and no brief exists for Canada",
+    },
+    "jrc_mars_jul2026": {
+        "title": "JRC MARS Bulletin — Crop monitoring in Europe — July "
+                 "2026 — Vol. 34 No 6 (European Commission Joint Research "
+                 "Centre)",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/"
+               "JRC146186",
+        "published": "2026-07",
+        "retrieved": "2026-08-26",
+        "used_for": "M28 staging: the European winter-crop harvest anchor "
+                    "— completed in the south, progressing elsewhere, as "
+                    "of July 2026 (quoted verbatim)",
+    },
+    "elengy_attm7": {
+        "title": "Elengy — Regulated LNG terminals tariffs (ATTM7, 2025), "
+                 "Fos Cavaou and Montoir-de-Bretagne",
+        "url": "https://www.elengy.com/sites/default/files/contents/"
+               "publication/brochureelengyregulated-lng-terminals-tariffs-"
+               "attm7-20252.pdf",
+        "published": "2025 (ATTM7 tariff period)",
+        "retrieved": "2026-08-26",
+        "used_for": "the LNG carrying cost: 'Additional Monthly Storage "
+                    "Space = 1,00 EUR/MWh per month' — a REGULATED "
+                    "published tariff, the strongest basis any carrying "
+                    "cost in this dataset rests on",
+    },
+    "ecb_fxref": {
+        "title": "European Central Bank — Euro foreign exchange reference "
+                 "rates (daily)",
+        "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref.zip",
+        "published": "2026-08-26",
+        "retrieved": "2026-08-26",
+        "used_for": "USD 1.1669 per EUR, converting the Elengy tariff to "
+                    "the dataset's dollar cost units",
+    },
+    "eia_units": {
+        "title": "EIA — Units and calculators (energy conversion "
+                 "explainer)",
+        "url": "https://www.eia.gov/energyexplained/units-and-calculators/",
+        "published": "current",
+        "retrieved": "2026-08-26",
+        "used_for": "natural gas heat content, 1 cubic foot = 1,036 Btu — "
+                    "one link of the LNG carrying-cost chain",
+    },
+})
 
 # Built once. The OECD Europe split reads NODES, so this has to come after
 # it — and rebuilding the whole schedule inside the per-node loop would be
@@ -1668,10 +2141,13 @@ GRAIN_STORES = _grain_stores()
 
 
 def stores_for(node_id):
-    """The store schedule for a node, or None. Crude and grain only."""
+    """The store schedule for a node, or None. M31 adds LNG — the M24
+    caveat's deliberate close; see LNG_STORAGE_NOTE."""
     block = {}
     if node_id in CRUDE_STORES:
         block["crude_oil"] = CRUDE_STORES[node_id]
+    if node_id in LNG_STORES:
+        block["lng"] = LNG_STORES[node_id]
     if node_id in GRAIN_STORES:
         block["grain"] = GRAIN_STORES[node_id]
     return block or None
@@ -2390,6 +2866,12 @@ def build():
         st = stores_for(n["id"])
         if st:
             rec["stores"] = st
+        # M31: the seasons, where the sources support them — see the
+        # profile builders for why each node has (or pointedly lacks) one.
+        if n["id"] in PRODUCTION_PROFILES:
+            rec["production_profile"] = PRODUCTION_PROFILES[n["id"]]
+        if n["id"] in CONSUMPTION_PROFILES:
+            rec["consumption_profile"] = CONSUMPTION_PROFILES[n["id"]]
         # M7: the representative port every sea distance was measured from.
         # Stored rather than left in the build script, because a later phase
         # that wants real geography needs it and should not have to re-derive
@@ -2423,8 +2905,12 @@ def build():
         # this is — dividing by twelve is the solver's job — so setting it
         # to 1 reproduces the pre-clock world bit for bit.
         "periods": PERIODS,
+        # M31: which real month period 1 is. Every phase-sensitive number
+        # — profiles, store openings — is checked against this one clock;
+        # see CALENDAR_ORIGIN for why December 2025 and nothing else.
+        "calendar_origin": CALENDAR_ORIGIN,
         "lng_storage": LNG_STORAGE_NOTE,
-        "built": "2026-08-24",
+        "built": "2026-08-26",
         "sources": SOURCES,
         "conversions": CONVERSIONS_NOTE,
         "war_risk": WAR_RISK,

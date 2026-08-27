@@ -551,10 +551,24 @@ def test_the_2026_timed_scorecard_exists_and_replays_live():
             "`python tools/hormuz_2026.py`.")
 
     assert abs(stored["release_identity_residual_mt"]) < 1e-6
-    assert abs(stored["prebuild_identity_residual_mt"]) < 1e-6
-    assert stored["unmet_lng"]["erased_share"] == 0.0, (
-        "the stored scorecard says storage erased some LNG shortage, and "
-        "the dataset holds no LNG store — one of the two is wrong")
+    # AMENDED at M31: the prebuild 1:1 identity was a FLAT-world property.
+    # On the seasonal dataset the headroom channel carries the seasonal
+    # stores' ordinary work as well as the SPR's spare capacity (measured:
+    # 236.7 Mt erased against the SPR's 26.7 of prebuild), so the
+    # residual is large and MEANS something now. What survives exactly is
+    # the release identity above, and the channel ordering below.
+    assert stored["erased_by_headroom_mt"] > stored["prebuild_mt"] - 1e-6, (
+        "the headroom channel erased less than the SPR's own prebuild — "
+        "storage is losing tonnes somewhere")
+    # AMENDED at M31: the M24 LNG caveat closed — the sourced GIIGNL tanks
+    # bridge a material share of the LNG gap (measured 57.1%), and a
+    # material residual stands (~1.2 months of world tankage against a
+    # 4-month closure). Zero on either side is what now needs a write-up.
+    assert 0.30 < stored["unmet_lng"]["erased_share"] < 0.90, (
+        f"the LNG tanks erased {stored['unmet_lng']['erased_share']:.1%} "
+        "of the LNG gap; M31 measured 57.1%, and either extreme — nothing "
+        "bridged, or everything — means the stores or the strait mix "
+        "moved materially")
 
     mix = data["strait_mix"]
     assert mix["total_spread_mt"] < 1e-3, (

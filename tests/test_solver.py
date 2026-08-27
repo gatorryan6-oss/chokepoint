@@ -240,16 +240,27 @@ def test_exporting_your_own_production_is_not_charged_handling():
 # --------------------------------------------- properties of the real world
 @pytest.mark.skipif(not WORLD_FILE.exists(), reason="world not built yet")
 def test_real_world_has_no_lane_flowing_both_ways_at_once():
-    """Pushing cargo both ways down one lane is physically absurd and always
-    wasteful, so an optimal solve must never do it. When it did, it was the
-    symptom of a missing path inside the node."""
+    """Pushing cargo both ways down one lane AT THE SAME TIME is
+    physically absurd and always wasteful, so an optimal solve must never
+    do it. When it did, it was the symptom of a missing path inside the
+    node.
+
+    AMENDED at M31: 'at once' now means what it says — within one MONTH.
+    A lane reversing across the YEAR is the seasons working, and the
+    seasonal dataset produces exactly one, honestly: canada__united_states
+    grain runs south in the Canadian harvest months and NORTH through the
+    lean spring, the US silo feeding Canada until the new crop lands. The
+    annualised lane list legitimately shows both directions there; no
+    single month may."""
     w = load(WORLD_FILE)
     s = solver.solve(w)
     seen = {}
-    for f in s.flows:
-        seen.setdefault((f["edge"], f["commodity"]), set()).add(f["direction"])
+    for f in s.period_flows:
+        seen.setdefault((f["edge"], f["commodity"], f["month"]),
+                        set()).add(f["direction"])
     both = [k for k, v in seen.items() if len(v) > 1]
-    assert not both, f"lanes carrying both directions at once: {both[:5]}"
+    assert not both, (
+        f"lanes carrying both directions within one month: {both[:5]}")
 
 
 @pytest.mark.skipif(not WORLD_FILE.exists(), reason="world not built yet")

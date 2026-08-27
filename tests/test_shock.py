@@ -604,10 +604,12 @@ def test_the_real_world_case_the_m3_5_price_fix_was_built_for():
     # 1000.0004, with each month's bound dual moving the opposite way so
     # that every month's PRICE is the same 983.2133. The annual figure is
     # the mean of the twelve, which is why it landed 0.0565 below the M19.5
-    # pin when the tanks arrived. What must never move is asserted above:
-    # the sum, and the price it makes.
-    assert rec["dual"] == pytest.approx(1000.6219, abs=1e-4)
-    assert rec["shortage_bound_dual"] == pytest.approx(-17.4086, abs=1e-4)
+    # pin when the tanks arrived — and it moved again by 0.0565 when the
+    # M31 seasons re-tied the months (dual 1000.6784, bound -17.4651).
+    # What must never move is asserted above: the sum, and the price it
+    # makes — and 983.2133 has now survived four datasets unchanged.
+    assert rec["dual"] == pytest.approx(1000.6784, abs=1e-4)
+    assert rec["shortage_bound_dual"] == pytest.approx(-17.4651, abs=1e-4)
     # and the two still make the price, which is the whole point:
     assert rec["dual"] + rec["shortage_bound_dual"] == pytest.approx(
         983.2133, abs=1e-4)

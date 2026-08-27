@@ -838,6 +838,43 @@ dataset renders exactly the pre-Phase-5 console.
 twelve figures in its strip** — M23's conversion rule (quantities sum,
 prices average) checked on screen rather than in a docstring.
 
+## What M31 added (the seasons in the data, and what they moved)
+
+**Origin 2026-01, chosen by a collision**: the shipped scenarios' month
+ranges were authored against a January origin (spr_2022's months 3–12
+REPLAY March–December), so the first cut's December origin silently
+shifted every frozen instrument — caught before commit. January also
+dates the LNG openings to the day (JODI December 2025 closing stocks).
+**Profiles**: US grain production (the circular's own crop shares ×
+fcdate10 windows), JODI shapes for japan/korea/china LNG, the EU27
+IMPORT shape for Europe (the antiphase measurement is the argument);
+india/UK/TR/crude flat with reasons; non-US grain flat because a
+profile without a sourced silo behind it starves the baseline — their
+harvests are real, their silo data is not, both stay out together.
+**The LNG stores close the M24 caveat**: 13 importers at GIIGNL
+capacities × 0.42 t/m³ (band bottom, conservative against the phase's
+own claim), carry $207.06/t-yr (Elengy regulated tariff × eia_units ×
+doe_rglng_uprate × ecb_fxref), japan/korea CYCLE at sourced openings,
+the rest empty floor spare capacity. **The US grain silo cycles**:
+capacity = the observed Dec-1 peak (383.542), opening = the
+interpolated Jan-1 level (343.857) — the first cut opened AT the peak
+and the horizon's December starved beside a full silo (27 Mt, nine
+nodes): the M29 wrap distortion arriving, fixed by curation. **The
+periodic baseline holds**: no month short, nothing saturates, drift
+0.00e+00, and the grain forward curve steps by exactly carry/12.
+**What the seasons moved**: the carrying charge is NO LONGER CONSTANT
+across scenarios (the M24 cancellation clause is dead); one lane
+reverses with the seasons (canada__united_states grain — per-month
+both-ways stays forbidden, annual both-ways is the seasons working);
+the 2026 twin's gap tripled (a stormless world starves without silos)
+and storage bridges 90% of it, the LNG tanks bridging 57.1% of the LNG
+gap; the strait ceiling identity survives EXACTLY (81.3273 Mt, spread
+0.00e+00); the 2022 Asian LNG shortage is 28.9 Mt unchanged to the
+digit. **M25's lesson now shows in the baseline**: japan/korea tanks
+drain first-chance and rebuild last-minute — a riskless model holds
+stock only for arbitrage or a bound; reality fears the tail. Stated,
+not tuned.
+
 ## What M28–M30 added (Phase 6: the seasons — probed, then built)
 
 **M28 (the shapes, sourced).** Staged in `data/m28_staging/`, wired into

@@ -4268,3 +4268,165 @@ matches the kickoff's decision 3: the per-store split — `boundary:
 "floor" | "cycle"`, default `floor` (today's dataset bit-exact by
 construction), `cycle` curated only where a sourced seasonal gradient
 justifies it, `authorize_drawdown` rejected on `cycle` stores.
+**The human chose the per-store split on 2026-08-26.**
+
+---
+
+## M31 — the data: the seasons enter the dataset (2026-08-27)
+
+M28's staged tables became curation. Every choice below is argued here;
+none is a constant in solver code. The reconciliation rule got used
+once, for real, and the periodic baseline now holds: **no month short,
+nothing saturating in any month, year-over-year store drift 0.00e+00.**
+
+### The calendar origin is 2026-01, and a collision chose it
+
+The first build used 2025-12 (every crude store is a December 2025
+reading; NASS's Dec-1 stocks align). It was WRONG, for a reason nobody
+listed in advance: **every shipped scenario's month ranges were
+authored against period 1 = January** — `spr_2022`'s months 3–12
+REPLAY March–December — so a December origin silently shifts every
+frozen instrument's calendar by one month. January restores the
+scenario semantics, dates the two LNG cycle stores' openings TO THE DAY
+(JODI **December** closing stocks = the January 1 level), and drops the
+profile rotation entirely. The one blur it buys: the US grain store's
+opening interpolates between two sourced readings (below). India's
+crude store keeps its M24 nine-months-off caveat.
+
+### The profiles written, and the ones pointedly not
+
+| node | commodity | shape | src |
+|---|---|---|---|
+| united_states | grain production | corn Sep 25/Oct 50/Nov 25 + wheat Jun–Sep, blended 90.7/9.3 | derived: usda_grain shares (the exact decomposition of the dataset's 448.4) x nass_fcdate10 windows; the 72/28 winter/spring wheat split is RECOLLECTION, flagged, worth ~1% of the year |
+| japan, south_korea, china | LNG demand | JODI import shapes, 2023–25 (winter/summer 1.45 / 1.55 / 1.69) | jodi_gas |
+| europe_nw, europe_med | LNG demand | EU27 LNG IMPORT shape (Apr-peak, ratio 1.29) | eurostat_nrg_ti_gasm |
+
+**Europe takes the IMPORT shape, not the consumption shape, and the
+measured antiphase is the argument.** EU gas consumption peaks January
+at ratio 2.53; EU LNG imports peak April at 1.29, because reality's
+underground gas storage absorbs all summer and serves all winter. This
+model has no underground gas storage (M24: Europe holds only its
+strategic crude layer), so demanding the consumption shape of the LNG
+system would hand the missing storage's job to the strait system and
+call the failure a finding. The import shape embeds reality's storage
+cycle into demand at the border — the honest choice GIVEN the model's
+boundary, stated on the profile itself.
+
+**Flat, and why:** india LNG (measured ratio 1.07 — the honest flat
+candidate); UK and Türkiye LNG (no monthly series pulled at M28 — gap,
+not physics); ALL crude (measured amplitude ±1.9%, `eia_steo_m` —
+flat-by-measurement); grain consumption everywhere (eaten year-round);
+and **grain production outside the US** — the harvest calendars exist
+(M28), but a production profile without working silo capacity behind
+it starves the baseline by construction, and no non-US grain store has
+a sourced peak (the kickoff's rule: no sourced peak, no cycle). Their
+harvests are real; their silo data is not; both stay out together.
+
+### The US grain store, re-curated — and the December that starved
+
+`all_positions`, boundary `cycle`: capacity **383.542 Mt** = the
+observed Dec-1 2025 peak (corn 13.3 Gbu × 25.4 kg/bu + wheat 1.68 ×
+27.2155, `nass_grst_2025_26` + `usda_ah697`); opening **343.857 Mt** =
+the January 1 level, interpolated LINEARLY between the two sourced
+readings that bracket it (Dec 1 and Mar 1). Soybeans excluded — the
+dataset's grain commodity is corn + wheat, and the proof is an
+identity: its US production figure 448.4 IS the circular's 2024/25
+corn 406.7 + wheat 41.7. Replaces M24's 77.3 Mt marketing-year
+carryover, which was each crop's own-year TROUGH — the alignment trap.
+
+**The first build opened the store at the Dec-1 peak and the horizon's
+December starved beside a full silo — 27.0 Mt short across nine
+nodes.** Cause, exactly the M29 wrap-around distortion: with opening =
+capacity = the peak, the closing bound freezes the tank in the one
+month that must draw it. The fix was better curation, not a band, and
+the reconcile rule can point to this as its first live catch of the
+phase.
+
+### The LNG stores — the M24 caveat closes
+
+Thirteen importer nodes, capacities = the GIIGNL per-terminal sums ×
+**0.42 t/m³** (the BOTTOM of clng_physics' band, deliberately
+conservative against the phase's own bridging claim and standing in
+for the unretrieved working-volume fraction). Carrying cost
+**$207.06/t-yr**, a four-link sourced chain: 1.00 EUR/MWh-month (the
+Elengy ATTM7 REGULATED tariff — the strongest basis any carrying cost
+in this dataset rests on) × 50.453 MMBtu/t (48.7 Bcf/Mt,
+`doe_rglng_uprate`, × 1,036 Btu/cf, `eia_units`) × 12 × 1.1669 USD/EUR
+(`ecb_fxref`, 2026-08-26). Cryogenic tankage costing ~9× crude tank
+farms is physically right, and it is why the LP holds LNG only as a
+seasonal buffer, never a warehouse. **Japan and South Korea open at
+their sourced December 2025 JODI stock levels (5.31 / 4.90 Mt) and are
+CYCLE stores** — their monthly stock series is the sourced seasonal
+gradient the boundary rule requires. **Everyone else opens EMPTY as
+floor-rule spare capacity** — no inventory reading was retrieved, and
+M29 measured what an opening curated above a store's need does
+(negative baseline prices). Boil-off stays ZERO and stated: the
+0.03–0.05 %/day figure remains unretrieved recollection.
+
+### The periodic baseline, measured
+
+- **US grain**: 343.9 → trough 63.6 (end-Aug) → harvest peak 375.8
+  (end-Nov, under the 383.5 cap) → closes exactly 343.9. Model
+  quarter-points (Feb 259.1, May 141.2, Aug 63.6 vs observed 264.5,
+  159.4, 96.6) — the M32 scorecard's raw material.
+- **The grain forward curve is the theory of storage, emerging**:
+  china's monthly grain price climbs 4.29 → 13.64 in steps of exactly
+  1.57 = the silo's carry/12, while the silo cycles.
+- **One lane REVERSES with the seasons**: canada__united_states grain
+  runs north (US silo feeding Canada) Jan–Aug and south (Canadian
+  harvest) Oct–Dec. No month carries both directions; the annualised
+  lane list legitimately shows two. The both-ways solver test now
+  checks per month, which is what "at once" meant all along.
+- **China's empty tanks do December's work**: fill Jun–Oct to 9.58 Mt,
+  drain through Nov–Dec to 0 — spare capacity bridging the seasonal
+  peak with no authorisation involved (M26's headroom channel, now in
+  the baseline).
+- **Japan/Korea's tanks drain at the first opportunity and refill at
+  the last** (Japan dumps its 5.31 into January, rebuilds Oct–Dec to
+  its closing bound). That is M25's lesson IN THE BASELINE: this
+  winter is not scarce enough to out-pay cryogenic carry, and a model
+  with no risk holds stock only when arbitrage or a bound makes it.
+  Reality holds through winter because reality fears the tail. Stated,
+  not tuned away.
+- **Bill**: 34,110.12, of which carrying 20,911.88 (61%) — and the
+  carrying charge is NO LONGER CONSTANT across scenarios (a shock
+  reshapes stock paths: 20,903.5 under Suez, 20,611.9 under the 2022
+  squeeze). The M24 "cancels out of every delta" clause is dead;
+  `Solution.carrying_charge` still separates the bill exactly.
+
+### The backtests, re-measured on the seasonal world
+
+- **2022 (M25's pins)**: every earned part HOLDS — 100.0% of the
+  authorisation drawn, zero early SPR draw, no shortage, displacement
+  one-for-one, Iraq hardest (−17.87). The guard now reads the
+  AUTHORISED store, because the silo draws 95.0 Mt before March as its
+  ordinary season.
+- **2026 (M26's pins)**: the strait ceiling identity survives the
+  seasons EXACTLY — 81.3273 Mt through contested Hormuz in all three
+  storage worlds, spread 0.00e+00. The SPR's draw shape is unchanged
+  to the second decimal (17.04/12.59/11.40/9.11). The release still
+  erases exactly its own volume (7.1e-15). What changed tells the
+  phase's story: the zero-storage twin of a SEASONAL world starves on
+  the seasons themselves (gap 91.1 → 288.9 Mt), storage erases 90.0%
+  of it — **and the LNG tanks bridge 57.1% of the LNG gap (23.60 →
+  10.13 Mt)**, where the flat dataset's answer was "nothing bridges
+  LNG" for want of this number. The in-window LNG collapse through the
+  strait stays −100% — the Phase 4 overshoot mechanism is untouched.
+- **2022 gas (M20's console case)**: japan's switchable tranche unmet
+  12.8 → 8.55 Mt (its tanks bridge 4.2 of its own squeeze); total
+  Asian LNG shortage **28.9 Mt, unchanged to the digit** — the
+  rationing story survives, the composition improves.
+
+### Housekeeping
+
+`snapshots/current.json` re-frozen (diff captured; headline: +12.0%
+bill = the seasons' carry and reroutes; 42 annual lanes moved, led by
+canada→US grain +20.7). Both scorecards regenerated on the seasonal
+world. Test amendments, each with its reasoning in its docstring: the
+stationary-baseline five-pack now runs on the FLATTENED world (the
+contained case) and the seasonal world got its own periodic invariant;
+neutrality tests likewise flattened; the both-ways rule is per-month;
+the LNG-caveat test guards the CLOSURE's honesty; the M27 stationarity
+and layer-set tests assert the measured NON-stationarity; the price
+strip carries per-month demand and its test uses the weighted mean;
+data pins re-pinned with their flat-world values recorded.

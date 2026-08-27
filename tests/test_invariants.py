@@ -1206,14 +1206,21 @@ def test_the_2022_reserve_release_direction_holds():
         "M25 measured it taking the whole authorisation, and a partial "
         "draw means the economics of holding stock has moved.")
 
-    # Gated by the event: nothing comes out before the disruption starts.
+    # Gated by the event: nothing comes out of THE AUTHORISED STORE
+    # before the disruption starts. AMENDED at M31, deliberately: the
+    # seasonal world's silos and tanks draw all year as their ordinary
+    # work (95.0 Mt of it before month 3, measured — the US grain cycle
+    # doing exactly its job), so the guard narrows to the store the
+    # authorisation names, which is what the claim was always about.
+    auth_stores = {(m["node"], m["store"]) for m in auth_mods}
     early = sum(r["draw_after"] for r in d.stock_changes
-                if r["month"] < first_month)
+                if r["month"] < first_month
+                and (r["node"], r["store"]) in auth_stores)
     assert early < 1e-6, (
-        f"{early:,.3f} Mt came out of the tanks BEFORE month "
+        f"{early:,.3f} Mt came out of the AUTHORISED store BEFORE month "
         f"{first_month}, which no authorisation covers — the boundary "
-        "rule (a store's opening level is a floor in every month) has "
-        "stopped biting.")
+        "rule (a floor store's opening level is a floor in every month) "
+        "has stopped biting.")
 
     # No gap in this event, so the release can only stand in for output.
     unmet = sum(s["volume"] for s in auth.shortages)
@@ -1242,20 +1249,23 @@ def test_the_2026_timed_backtest_direction_holds():
     sourced March-June window, plus the release the US announced on
     2026-03-11. What a clock changes, and what it does not.
 
-    WHAT EMERGED, and is asserted here:
+    WHAT EMERGED, and is asserted here (re-measured at M31 on the
+    seasonal dataset — the flat-world M26 figures stand in DATA_NOTES.md
+    M26 as the record of what the flat world said):
 
-      * STOCKS BRIDGE, and substantially — against the honest denominator
-        (the ZERO-STORAGE TWIN of the same timed scenario, not the baseline
-        and not the permanent shock's 273.3 Mt), storage erases about half
-        the gap and about three quarters of the CRUDE gap,
-      * through TWO channels that each erase exactly their own volume: the
+      * STOCKS BRIDGE, and more than before — against the honest
+        denominator (the ZERO-STORAGE TWIN of the same timed scenario),
+        which in a SEASONAL world starves on the seasons themselves, so
+        storage now erases ~90% of the widened gap and ~69% of the CRUDE
+        gap,
+      * through channels that each erase exactly their own volume: the
         SPR's headroom pre-building before the window, and the authorised
         release inside it,
-      * NOTHING BRIDGES LNG — unmet LNG is identical to the tonne with no
-        tanks, with tanks, and with the release. That follows from the
-        dataset holding NO LNG STORE, which M24 recorded as the phase's
-        weakest link (the capacity hunt came back empty), so it is a
-        statement about an unretrieved number and NOT about physics,
+      * THE LNG TANKS BRIDGE WHAT THEY CAN HOLD — the M24 caveat closed
+        at M31 with the GIIGNL capacities, and "nothing bridges LNG"
+        (always a statement about an unretrieved number) became a
+        measured 57% bridged with a material residual standing, because
+        all the LNG tankage on earth holds ~1.2 months of trade,
       * the Phase 4 overshoot is DATED, NOT CLOSED: LNG through Hormuz is
         -100% inside the window against an observed -93.2%, and back at
         baseline outside it,
@@ -1312,12 +1322,21 @@ def test_the_2026_timed_backtest_direction_holds():
         "testing anything. Did the throttle stop binding?")
 
     # --- (i) bridging -----------------------------------------------------
+    # AMENDED at M31, deliberately, and the amendment IS a finding. The
+    # zero-storage twin of a SEASONAL world starves on the seasons
+    # themselves (its gap grew from 91.1 to 288.9 Mt — 205.9 of it grain
+    # that the silo cycle normally feeds), so the twin's question widened
+    # from "what do the reserves do" to "what does ALL storage do in a
+    # world with a calendar", and storage now erases ~90% (measured
+    # 90.0% at M31, was 55.0% on the flat M24 dataset). The M26 number
+    # stands in DATA_NOTES.md M26 as the flat-world measurement.
     erased = unmet(twin) - unmet(auth)
     share = erased / unmet(twin)
-    assert 0.35 <= share <= 0.75, (
-        f"storage erases {share:.1%} of the zero-storage twin's gap; M26 "
-        "measured 55.0%. Far outside that band and either the stores or "
-        "the window have moved materially — a diff to read.")
+    assert 0.80 <= share <= 0.97, (
+        f"storage erases {share:.1%} of the zero-storage twin's gap; M31 "
+        "measured 90.0% on the seasonal dataset (M26's 55.0% was the "
+        "flat-world figure). Far outside that band and either the stores "
+        "or the window have moved materially — a diff to read.")
     crude_share = ((unmet(twin, "crude_oil") - unmet(auth, "crude_oil"))
                    / unmet(twin, "crude_oil"))
     assert crude_share > 0.5, (
@@ -1334,17 +1353,26 @@ def test_the_2026_timed_backtest_direction_holds():
         "the authorised release did not erase exactly its own volume of "
         "unmet demand — the one-for-one identity M26 measured has broken.")
 
-    # --- (ii) the LNG asymmetry ------------------------------------------
+    # --- (ii) the LNG asymmetry — REVERSED at M31, deliberately, with
+    # the write-up the old assertion demanded. The M24 caveat closed: LNG
+    # stores exist at the sourced GIIGNL tank capacities, so "nothing
+    # bridges LNG" — which was always a statement about an unretrieved
+    # number — became "the tanks bridge what they can hold": measured at
+    # M31, LNG unmet falls from 23.60 (no tanks) to 10.13 Mt (57%
+    # bridged), and a MATERIAL residual still stands because all the LNG
+    # tankage on earth is about 1.2 months of trade. Both halves are the
+    # sourced asymmetry now: crude's reserves dwarf LNG's tanks.
     assert unmet(twin, "lng") > 1.0, "no LNG gap to be asymmetric about"
-    assert unmet(auth, "lng") == pytest.approx(unmet(twin, "lng"),
-                                               abs=1e-6), (
-        f"LNG unmet moved from {unmet(twin, 'lng'):,.4f} to "
-        f"{unmet(auth, 'lng'):,.4f} between a world with no tanks and one "
-        "with tanks and a release. The dataset holds NO LNG STORE, so "
-        "nothing should bridge LNG at all — if this fires, either an LNG "
-        "store appeared (see test_the_dataset_holds_no_lng_and_says_why) "
-        "or crude has started freeing strait capacity for it, which is a "
-        "finding to write up, not a pass.")
+    assert unmet(auth, "lng") < unmet(twin, "lng") - 1.0, (
+        f"LNG unmet stayed at {unmet(auth, 'lng'):,.4f} against the "
+        f"twin's {unmet(twin, 'lng'):,.4f} — the sourced LNG tanks (M31) "
+        "bridged nothing, which would mean the stores or their openings "
+        "have stopped reaching the LP.")
+    assert unmet(auth, "lng") > 1.0, (
+        f"LNG unmet fell to {unmet(auth, 'lng'):,.4f} — the residual has "
+        "vanished, yet the tanks hold ~1.2 months of trade against a "
+        "4-month closure. If LNG is now fully bridged, something beyond "
+        "the tanks moved and it needs a write-up, not a pass.")
 
     # --- like with like, and the trap it guards --------------------------
     shocked_world = shock.apply(world, scn)
@@ -1392,21 +1420,28 @@ def test_the_2026_timed_backtest_direction_holds():
         "about the premium, and it must hold for storage too.")
 
     # --- (iv) the drawdown shape: M25's retrial --------------------------
+    # AMENDED at M31 to read THE AUTHORISED RESERVE's draws (the SPR),
+    # not every tank's: the seasonal world's silo and LNG tanks draw all
+    # year as their ordinary work, and the retrial was always about the
+    # reserve. Measured at M31: 17.04 / 12.59 / 11.40 / 9.11 across the
+    # four shocked months and nothing outside — the same shape M26
+    # measured on the flat dataset, to the second decimal.
     draw = {}
     for r in auth.stock_levels:
-        draw[r["month"]] = draw.get(r["month"], 0.0) + r["draw"]
+        if r["store"] == "spr":
+            draw[r["month"]] = draw.get(r["month"], 0.0) + r["draw"]
     for m in range(lo, hi + 1):
         assert draw.get(m, 0.0) > TOL, (
-            f"nothing was drawn in month {m}, inside the shocked window. "
-            "M25's timing residual was accepted on the express grounds "
-            "that a shock creating real scarcity would draw across the "
-            "whole window — this is that retrial, and it must not "
-            "silently regress to M25's two-month dump.")
+            f"the reserve drew nothing in month {m}, inside the shocked "
+            "window. M25's timing residual was accepted on the express "
+            "grounds that a shock creating real scarcity would draw "
+            "across the whole window — this is that retrial, and it must "
+            "not silently regress to M25's two-month dump.")
     outside = sum(v for m, v in draw.items() if m < lo or m > hi)
     assert outside < TOL, (
-        f"{outside:,.3f} Mt was drawn OUTSIDE the shocked window, which no "
-        "authorisation covers before month "
-        f"{lo} and nothing motivates after month {hi}.")
+        f"{outside:,.3f} Mt came out of the RESERVE outside the shocked "
+        f"window, which no authorisation covers before month {lo} and "
+        f"nothing motivates after month {hi}.")
 
 
 def test_every_tranche_value_clears_the_baseline_price():
@@ -1515,8 +1550,14 @@ def test_the_clock_preserves_the_annual_answer():
     says. With flat seasonality and no stores, the twelve-month solve is
     twelve copies of the static one: the same bill, the same annual lanes,
     the same prices. If this fires, the division by T has drifted somewhere
-    — a ceiling divided but a demand not, or the other way round."""
-    world = _world_or_skip()
+    — a ceiling divided but a demand not, or the other way round.
+
+    AMENDED at M31: runs on the FLATTENED world (profiles stripped, floor
+    rule everywhere), because on the seasonal dataset the clock is
+    SUPPOSED to change the answer — that is Phase 6's whole content (the
+    spec's amendment 3). The division-by-T drift this test hunts is
+    exactly as visible on the flat world as it ever was."""
+    world = _flattened(_world_or_skip())
     solver = _module_or_skip("engine.solver", "M2")
     static = solver.solve(world.collapsed())
     timed = solver.solve(world if solver.periods_of(world) >= 2
@@ -1941,6 +1982,33 @@ def _carrying_charge(world):
                for st in n.stores_of(c))
 
 
+def _flattened(world):
+    """The seasonal dataset with its seasons stripped: profiles removed,
+    every store forced under the floor rule. This is the CONTAINED flat
+    case (M31) — the world the M24 stationary invariants keep their full
+    force on, exactly as the Phase 6 spec's amendment 1 says. It is a
+    test instrument, never scenario vocabulary."""
+    from engine.world import Node, Store, World as _W
+    nodes = []
+    for n in world.nodes:
+        stores = {c: [Store(label=s.label, capacity=s.capacity,
+                            initial=s.initial, carry_cost=s.carry_cost,
+                            loss_rate=s.loss_rate, src=s.src,
+                            boundary="floor",
+                            authorizations=s.authorizations)
+                      for s in held]
+                  for c, held in (n.stores or {}).items()}
+        nodes.append(Node(id=n.id, name=n.name, xy=tuple(n.xy),
+                          production=n.production,
+                          consumption=n.consumption,
+                          tranches=n.tranches, stores=stores))
+    return _W(commodities=world.commodities, nodes=nodes,
+              edges=world.edges, chokepoints=world.chokepoints,
+              raw=world.raw, war_risk_premium=world.war_risk_premium,
+              periods=world.periods,
+              calendar_origin=world.calendar_origin)
+
+
 def test_the_stationary_baseline_is_twelve_flat_months():
     """THE NEW 'BASELINE FEEDS ITSELF' (M24), and it is five claims at
     once. The undisturbed twelve-month world must be twelve copies of the
@@ -1957,6 +2025,13 @@ def test_the_stationary_baseline_is_twelve_flat_months():
     dataset alone, which is what makes this an exact test rather than a
     band.
 
+    AMENDED at M31, deliberately, per the Phase 6 spec's amendment 1:
+    the dataset now carries SEASONS, so these five claims hold with full
+    force on the FLATTENED world — profiles stripped, every store under
+    the floor rule — which is the contained case the amendment names.
+    The real seasonal baseline has its own invariant
+    (test_the_periodic_baseline_breathes_and_returns).
+
     If this fires, the dataset or the boundary rule is wrong — reconcile,
     never tune (the M9.5 rule, now with a time axis)."""
     world = _world_or_skip()
@@ -1964,6 +2039,7 @@ def test_the_stationary_baseline_is_twelve_flat_months():
     if solver.periods_of(world) < 2:
         pytest.skip("the dataset has no clock yet (it arrives at M24)")
 
+    world = _flattened(world)
     timed = solver.solve(world)
     static = solver.solve(world.collapsed())
 
@@ -2005,9 +2081,65 @@ def test_the_stationary_baseline_is_twelve_flat_months():
     assert len(moved) == solver.periods_of(world)
     spread = max(moved.values()) - min(moved.values())
     assert spread < TOL, (
-        f"the months are not identical (spread {spread:g} Mt). Seasonality "
-        "is deliberately flat this phase, so an undisturbed year has no "
-        "reason to prefer one month to another.")
+        f"the months are not identical (spread {spread:g} Mt). With the "
+        "seasons stripped an undisturbed year has no reason to prefer "
+        "one month to another.")
+
+
+def test_the_periodic_baseline_breathes_and_returns():
+    """THE PERIODIC BASELINE (M31) — the seasonal world's own version of
+    'the baseline feeds itself', per the Phase 6 spec's amendment 1. Four
+    claims: no month goes short, nothing saturates in any month, every
+    store ends the year within tolerance of its opening (cycle stores by
+    their closing bound, floor stores by their frozen floor, empty spare
+    capacity by having no reason to hold anything at the horizon's end —
+    no secular drift anywhere), and the year actually BREATHES: the
+    months are measurably different, because a dataset that carries
+    harvests and winters and produces twelve identical months would mean
+    the profiles are not reaching the LP.
+
+    If a month goes short or a chokepoint saturates, the data is
+    inconsistent — reconcile the figures, never tune a share or a
+    profile until it stops (the M9.5 rule). The first M31 build measured
+    exactly such a failure: the US grain store curated to open at the
+    Dec-1 PEAK starved the horizon's December beside a full silo, and
+    the fix was better curation (the interpolated Jan-1 opening), not a
+    band."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    if solver.periods_of(world) < 2:
+        pytest.skip("the dataset has no clock yet")
+    if not any(n.production_profile or n.consumption_profile
+               for n in world.nodes):
+        pytest.skip("the dataset has no seasons yet (they arrive at M31)")
+
+    sol = solver.solve(world)
+    assert not sol.period_shortages, (
+        "the undisturbed seasonal world goes short in months "
+        f"{sorted({s['month'] for s in sol.period_shortages})} — "
+        "reconcile the data, never tune a profile until it stops")
+    hot = [u for u in sol.period_utilizations if u["utilization"] > 0.999]
+    assert not hot, (
+        f"a chokepoint saturates in the undisturbed seasonal baseline: "
+        f"{[(u['chokepoint'], u['month']) for u in hot[:3]]}")
+    opens = {(n.id, c, st.label): st.initial for n in world.nodes
+             for c, held in (n.stores or {}).items() for st in held}
+    closings = {(r["node"], r["commodity"], r["store"]): r["closing"]
+                for r in sol.stock_levels
+                if r["month"] == solver.periods_of(world)}
+    worst = max(abs(v - opens[k]) for k, v in closings.items())
+    assert worst < TOL, (
+        f"a store drifted year-over-year by {worst:g} Mt — the periodic "
+        "baseline must end where it began or every later year would "
+        "start from a different world")
+    moved = {}
+    for f in sol.period_flows:
+        moved[f["month"]] = moved.get(f["month"], 0.0) + f["volume"]
+    spread = max(moved.values()) - min(moved.values())
+    assert spread > 1.0, (
+        f"the seasonal baseline's months differ by only {spread:g} Mt — "
+        "the world has harvests and winters in its dataset and is not "
+        "breathing, so the profiles are not reaching the LP")
 
 
 def test_the_collapsed_world_is_the_static_world():
@@ -2016,7 +2148,14 @@ def test_the_collapsed_world_is_the_static_world():
     with no rent in it, because at one period a store emits no column at
     all. This is what lets the severity sweeps and the sensitivity records
     keep measuring the thing they were built to measure after the dataset
-    grew a clock."""
+    grew a clock.
+
+    AMENDED at M31: the annual-agreement half runs against the FLATTENED
+    world (profiles stripped, floor rule everywhere) — a SEASONAL world's
+    annual answer legitimately differs from the static one, and that
+    difference is Phase 6's content, not a bug (the spec's amendment 3).
+    collapsed() itself strips profiles, so the static side is unchanged
+    either way."""
     world = _world_or_skip()
     solver = _module_or_skip("engine.solver", "M2")
     static = solver.solve(world.collapsed())
@@ -2029,8 +2168,8 @@ def test_the_collapsed_world_is_the_static_world():
     assert static.carrying_charge == 0.0, (
         "the collapsed world paid rent on tanks that are not in its LP")
 
-    # and the annual figures agree with the twelve-month world's
-    timed = solver.solve(world)
+    # and the annual figures agree with the FLATTENED twelve-month world's
+    timed = solver.solve(_flattened(world))
     fs = {(f["edge"], f["commodity"], f["direction"]): f["volume"]
           for f in static.flows}
     ft = {(f["edge"], f["commodity"], f["direction"]): f["volume"]
@@ -2055,7 +2194,12 @@ def test_a_whole_horizon_shock_reproduces_its_static_answer():
 
     Measured across all eleven shipped scenarios at M24: worst freight-bill
     gap 1.4e-09, worst price gap 1.1e-13, worst unmet-demand gap 2.3e-13.
-    Any REAL deviation here is a bug in the clock, not a finding."""
+    Any REAL deviation here is a bug in the clock, not a finding.
+
+    AMENDED at M31: neutrality is a property of the FLAT world, so this
+    runs on the flattened dataset (profiles stripped, floor rule
+    everywhere — the spec's amendment 3). On the seasonal world the
+    clock legitimately changes the answer; that is the phase's content."""
     world = _world_or_skip()
     solver = _module_or_skip("engine.solver", "M2")
     shock = _module_or_skip("engine.shock", "M3")
@@ -2065,6 +2209,7 @@ def test_a_whole_horizon_shock_reproduces_its_static_answer():
     if not path.exists():
         pytest.skip("scenarios/suez_closed.json is missing")
 
+    world = _flattened(world)
     scn = shock.load_scenario(path)
     timed = solver.solve(shock.apply(world, scn))
     static = solver.solve(shock.apply(world.collapsed(), scn))
@@ -2124,26 +2269,52 @@ def test_every_store_in_the_dataset_says_where_it_came_from():
 
 
 def test_the_dataset_holds_no_lng_and_says_why():
-    """The phase's locked decision was that LNG storage is near-nil. M22
-    hunted global terminal tank capacity and did NOT retrieve it, so the
-    dataset writes no LNG store at all — and the honest consequence, which
-    this test exists to keep visible, is that 'nothing bridges an LNG
-    shock' is a consequence of an unretrieved capacity rather than of
-    sourced physics. If an LNG store ever appears, that caveat has to be
-    revisited rather than silently inherited."""
+    """REVISITED AND CLOSED at M31, exactly as the original demanded.
+    M22 hunted global terminal tank capacity and did NOT retrieve it
+    (the GIIGNL mirror 404'd), so from M24 to M30 the dataset wrote no
+    LNG store and this test kept the consequence visible: 'nothing
+    bridges an LNG shock' was a statement about an unretrieved number.
+    M28's re-hunt LANDED the number — the GIIGNL 2026 per-terminal
+    tables, parsed whole — and M31 wrote the stores, deliberately, with
+    the write-up in DATA_NOTES.md M31. What this test now guards is the
+    closure's honesty: the stores exist at SOURCED capacities, Japan and
+    Korea open at their sourced JODI stock readings under the cycle rule
+    (their monthly stock series is the sourced seasonal gradient the
+    boundary rule requires), everything else opens EMPTY (no inventory
+    reading was retrieved, and empty adds no unsourced stock), and the
+    dataset's lng_storage note says the caveat closed rather than
+    letting the old one linger as a false confession."""
     world = _world_or_skip()
-    lng_stores = [(n.id, st.label) for n in world.nodes
-                  for st in n.stores_of("lng")]
+    lng_stores = {n.id: n.stores_of("lng") for n in world.nodes
+                  if n.stores_of("lng")}
+    assert lng_stores, (
+        "the LNG stores are gone. Removing them reopens the M24 caveat "
+        "and changes the phase's headline asymmetry — that is a decision "
+        "for the human, made in DATA_NOTES, not a quiet edit.")
+    for nid in ("japan", "south_korea"):
+        held = lng_stores.get(nid)
+        assert held, f"{nid} lost its LNG store"
+        assert held[0].boundary == "cycle", (
+            f"{nid}'s LNG tanks are no longer a cycle store — their "
+            "sourced monthly stock series is the seasonal gradient that "
+            "justified the rule, so changing it needs the argument "
+            "re-made")
+        assert held[0].initial > 1.0, (
+            f"{nid}'s tanks no longer open at their sourced JODI stock "
+            "reading")
+    for nid, held in lng_stores.items():
+        if nid in ("japan", "south_korea"):
+            continue
+        for st in held:
+            assert st.initial == 0.0, (
+                f"{nid}'s LNG tanks open at {st.initial} Mt with no "
+                "sourced inventory reading behind it — empty is the only "
+                "claim that adds no unsourced stock")
     note = world.raw.get("lng_storage")
-    if lng_stores:
-        pytest.fail(
-            f"the dataset now carries LNG stores {lng_stores}. That is a "
-            "real change to the phase's headline asymmetry — update "
-            "DATA_NOTES.md M24 and this test deliberately.")
-    assert note and note.get("note"), (
-        "the dataset holds no LNG store and does not say why. An absent "
-        "store that nobody explained reads as a modelling decision when "
-        "it is actually an unretrieved number.")
+    assert note and "CLOSED" in str(note.get("note", "")), (
+        "the dataset's lng_storage note no longer says the M24 caveat "
+        "closed — an LNG store the note disowns reads as a mistake, and "
+        "a closed caveat nobody recorded reads as if it never existed")
 
 
 # ===================================================================== #

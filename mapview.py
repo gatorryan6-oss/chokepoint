@@ -780,8 +780,14 @@ def _price_strip(sol, node_id, commodity):
     rows = sorted((p for p in sol.period_prices
                    if p["node"] == node_id and p["commodity"] == commodity),
                   key=lambda p: p["month"])
+    # M31: each month carries its DEMAND beside its price, because the
+    # annual price is the demand-share-weighted mean of the strip (the
+    # M30 identity) and the panel must ship everything that identity
+    # needs — a strip that averaged plainly would quote a different
+    # price than the figure above it wherever a profile shapes the year.
     return [{"month": p["month"],
              "price": round(p["price"], 2) if p["determinate"] else None,
+             "demand": round(p["demand"], 4),
              "determinate": bool(p["determinate"])}
             for p in rows]
 
