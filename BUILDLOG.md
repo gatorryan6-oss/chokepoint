@@ -543,6 +543,43 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-27 — M39: The mechanism — solve_hedged, one builder, no duplication
+
+- Shipped: the M39 refactor first — `solver.solve()` split into
+  `_build` (the matrices) / `_extract` (the read-out, with a
+  `dual_scale` divisor) with `solve()` their composition, ZERO
+  snapshot differences — then `shock.solve_hedged(world, branches,
+  branch_month)`: the one-branch-point stochastic LP assembled
+  BLOCK-WISE through the same builder (a `_head_world` front-slice +
+  S `_remaining_world` tails, the seam stock a VARIABLE with +retain
+  coefficients into every branch's first month, objective p-scaled,
+  ONE HiGHS call, the M3.5 canonical tie-break over the joint
+  columns). Cycle stores' closing bounds bite per branch
+  (`year_opening` does the head-suppression trick: 0.0 turns the
+  head's closing bound off). Hedged Solutions carry EXPECTED values in
+  the locked shapes (stated) with per-branch conditional Solutions in
+  `branch_detail` beside them and the 2x2's realized cells in
+  `branches`. S=1 delegates literally (bit-exact both flavours). CLI:
+  `--contemplate --probability P --branch-month B`. Four invariants:
+  the delegation reductions; knowing <= hedging <= fearless on the
+  shipped scenario (the fearless event cell IS solve_surprise — the
+  Phase 7 cross-check free); the rejections (sum != 1, p <= 0, branch
+  rewriting the shared past, branch month < 3, signature pins,
+  VALID_OPS 8); expected-shape consistency. Full suite green; verify
+  PASS. Real numbers: at p=0.2 the event branch's unmet equals the
+  PERFECT-FORESIGHT figure (28.764 — fear buys complete
+  pre-positioning), premium 605 in the quiet branch; joint solve 2.2 s.
+- Deferred: nothing.
+- Open bugs: none.
+- Decisions:
+  * **branch_month >= 3 is a stated v1 limit**: at 2 the shared block
+    is a single-period world and the M23 no-store-columns rule severs
+    the stock link. The rejection says so in plain English and points
+    at solve_surprise for at-onset questions.
+  * **The S=1 reduction is the delegation, not the assembly** (the M35
+    a=1 pattern): a block matrix cannot be column-identical to the
+    monolith, so certainty returns the ordinary solve literally.
+
 ## 2026-08-27 — M38: The probe — the branch on trial (PHASE 8 BEGINS)
 
 - Shipped: the Phase 8 kickoff (the human said "go" on the deferred

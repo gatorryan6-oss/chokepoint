@@ -59,6 +59,8 @@ import argparse
 import json
 import sys
 import time
+
+import numpy as np
 from dataclasses import dataclass, field
 from heapq import heappop, heappush
 from pathlib import Path
@@ -1827,6 +1829,504 @@ def solve_surprise(world, scenario, announced):
 
 
 # ===================================================================== #
+#  4.6  THE HEDGE (M39) — the same world under a distribution of futures
+# ===================================================================== #
+
+def _head_world(world, branch_month):
+    """Months 1..b-1 as their own world — the SHARED block of the hedge
+    LP (M39, probed at M38). The front-slice twin of _remaining_world:
+    every annual RATE scaled by (b-1)/T, profiles sliced from the front,
+    period state re-keyed, loss rates compounding-exact. Stores keep
+    their real openings (the year's opening IS the head's opening) and
+    their floors — but a CYCLE store's closing bound must NOT bite at
+    the head's last month (the year ends in the branches, not at the
+    seam), so cycle stores get `year_opening=0.0`, which turns the
+    solver's closing bound into `>= 0`, i.e. off. Floor stores keep
+    `year_opening=None` (floor = initial, unchanged). The baseline
+    world carries no authorizations, and the hedge validates that every
+    branch's physics starts at or after the branch month, so the shared
+    block is scenario-free by construction."""
+    T = solver.periods_of(world)
+    b = branch_month
+    Th = b - 1
+    scale = Th / T
+
+    def rekey(by_period, scaled):
+        if by_period is None:
+            return None
+        out = {}
+        for t, v in by_period.items():
+            if t >= Th:
+                continue
+            if not scaled or v is None:
+                out[t] = v
+            elif isinstance(v, dict):
+                out[t] = {k: x * scale for k, x in v.items()}
+            elif isinstance(v, list):
+                out[t] = list(v)
+            else:
+                out[t] = v * scale
+        return out or None
+
+    nodes = []
+    for n in world.nodes:
+        stores = {}
+        for comm, held in (n.stores or {}).items():
+            copies = []
+            for st in held:
+                assert not st.authorizations, (
+                    "the baseline world carries an authorization — the "
+                    "hedge's shared block must be scenario-free")
+                copies.append(Store(
+                    label=st.label, capacity=st.capacity,
+                    initial=st.initial,
+                    carry_cost=st.carry_cost * scale,
+                    loss_rate=1.0 - (1.0 - st.loss_rate) ** scale,
+                    src=st.src, boundary=st.boundary,
+                    year_opening=(0.0 if st.boundary == "cycle" else None),
+                ))
+            stores[comm] = copies
+        nodes.append(Node(
+            id=n.id, name=n.name, xy=tuple(n.xy),
+            production={c: v * scale for c, v in n.production.items()},
+            consumption={c: v * scale for c, v in n.consumption.items()},
+            tranches=n.tranches, stores=stores,
+            production_by_period=rekey(n.production_by_period, True),
+            consumption_by_period=rekey(n.consumption_by_period, True),
+            production_profile={c: list(p[:Th]) for c, p in
+                                (n.production_profile or {}).items()},
+            consumption_profile={c: list(p[:Th]) for c, p in
+                                 (n.consumption_profile or {}).items()},
+        ))
+
+    edges = []
+    for e in world.edges:
+        edges.append(Edge(
+            id=e.id, frm=e.frm, to=e.to, cost=e.cost,
+            capacity=None if e.capacity is None else e.capacity * scale,
+            chokepoints=list(e.chokepoints),
+            commodities=list(e.commodities), mode=e.mode,
+            distance_km=e.distance_km,
+            capacity_by_period=rekey(e.capacity_by_period, True),
+            commodities_by_period=rekey(e.commodities_by_period, False),
+        ))
+
+    chokepoints = []
+    for c in world.chokepoints:
+        chokepoints.append(Chokepoint(
+            id=c.id, name=c.name, xy=tuple(c.xy),
+            capacity=c.capacity * scale,
+            capacity_real=c.capacity_real,
+            modelled_share=c.modelled_share,
+            capacity_basis=c.capacity_basis,
+            contested_severity=c.contested_severity,
+            capacity_by_period=rekey(c.capacity_by_period, True),
+            severity_by_period=rekey(c.severity_by_period, False),
+        ))
+
+    return World(commodities=list(world.commodities), nodes=nodes,
+                 edges=edges, chokepoints=chokepoints, raw=world.raw,
+                 warnings=["shared-block world built by solve_hedged — "
+                           "instrumentation, never a dataset"],
+                 war_risk_premium=world.war_risk_premium, periods=Th,
+                 calendar_origin=getattr(world, "calendar_origin", None))
+
+
+def solve_hedged(world, branches, branch_month):
+    """The world under a DISTRIBUTION of futures (M39, probed at M38).
+
+    `branches` is a list of {"probability": p, "scenario": scn-or-None};
+    at month `branch_month` reality picks one. Months before it are
+    decided ONCE, shared across every future (non-anticipativity);
+    months from it on get their own recourse per branch, the stores
+    linking the shared block to every branch — and the seam level is a
+    VARIABLE the LP chooses knowing every future pulls on it, which is
+    the whole difference from solve_surprise's stitch. One LP, one
+    HiGHS call, the M3.5 canonical tie-break over the joint columns.
+    Expectation only: a small probability of shortage at tranche values
+    dwarfs a carrying cost, which is how precautionary storage emerges
+    with no policy rule anywhere (the M38 staircase).
+
+    THE ANSWER'S SHAPES: annual aggregates and period records are
+    EXPECTED values (the shared months plus the probability-weighted
+    branches); every per-branch conditional Solution rides in
+    `branch_detail`, ADDED beside the locked shapes. Branch prices are
+    CONDITIONAL — the joint LP's duals come back probability-scaled
+    (it prices an expected tonne) and are divided by p on extraction,
+    labelled by their branch. The M38 identities: (dual+bound)/p equals
+    the penalty at fully-cut branch months, exactly.
+
+    REDUCTIONS AND THEOREMS (test-armed): a single certain future
+    delegates literally to the ordinary solve (bit-exact — a
+    block-assembled matrix cannot be column-identical to the monolith,
+    so the reduction IS the delegation, the M35 a=1 pattern); knowing
+    beats hedging beats not hedging (sum_s p_s x foresight_s <=
+    E[hedged] <= E[the fearless plan]).
+
+    v1 LIMITS, stated: `branch_month >= 3` — at 2 the shared block is a
+    single-period world, and the M23 rule (one period emits no store
+    columns) would sever the stock link to the branches; probabilities
+    strictly positive and summing to 1 (rejected, never renormalised);
+    every branch's PHYSICS must start at or after the branch month."""
+    from scipy.optimize import linprog
+    from scipy.sparse import block_diag, coo_matrix as _coo
+
+    T = solver.periods_of(world)
+    if T < 2:
+        raise ScenarioError(
+            "the hedge needs a clock: this world has a single period, "
+            "so there is no month for a future to branch at.")
+    try:
+        b = int(branch_month)
+    except (TypeError, ValueError):
+        raise ScenarioError(
+            f"branch_month={branch_month!r} is not a month") from None
+    if not (3 <= b <= T):
+        raise ScenarioError(
+            f"branch_month {b} is outside [3, {T}]. Below 3 the shared "
+            "block is a single-period world and the M23 rule (one period "
+            "emits no store columns) would sever the stock link to the "
+            "branches — a v1 limit, stated in the Phase 8 spec. For "
+            "at-onset questions with no shared planning, solve_surprise "
+            "already answers them.")
+    if not branches:
+        raise ScenarioError("the hedge needs at least one future")
+    probs = []
+    for i, br in enumerate(branches, 1):
+        try:
+            p = float(br["probability"])
+        except (KeyError, TypeError, ValueError):
+            raise ScenarioError(
+                f"branch {i} has no usable 'probability'") from None
+        if p <= 0.0:
+            raise ScenarioError(
+                f"branch {i} has probability {p:g}. A future that cannot "
+                "happen is not a future — drop the branch rather than "
+                "zero-weighting it, or the tie-break would quietly "
+                "depend on a world nobody believes in.")
+        probs.append(p)
+    if abs(sum(probs) - 1.0) > 1e-9:
+        raise ScenarioError(
+            f"branch probabilities sum to {sum(probs):.12f}, not 1 — "
+            "REJECTED, never renormalised (the M30 rule): a wrong sum is "
+            "an input bug, and quiet fixing is how it survives.")
+    for i, br in enumerate(branches, 1):
+        scn = br.get("scenario")
+        if scn is None:
+            continue
+        s = first_physical_month(world, scn)
+        if s is not None and s < b:
+            raise ScenarioError(
+                f"branch {i} ({scn.get('name', '?')!r}) physically "
+                f"changes month {s}, before the branch month {b}. The "
+                "shared months are COMMON to every future — a branch "
+                "that rewrites them is not a future, it is a different "
+                "past.")
+
+    if len(branches) == 1:
+        scn = branches[0].get("scenario")
+        sol = solver.solve(apply(world, scn) if scn is not None else world)
+        sol.branches = [{"name": (scn or {}).get("name", "certain"),
+                         "probability": 1.0, "branch_month": b,
+                         "realized_cost": sol.total_cost,
+                         "unmet_mt": sum(x["volume"]
+                                         for x in sol.shortages)}]
+        return sol
+
+    # ---- build the blocks through the ONE builder --------------------
+    head_world = _head_world(world, b)
+    head = solver._build(head_world)
+    tails, tail_worlds, names = [], [], []
+    zero_seam = {(n.id, comm, st.label): 0.0
+                 for n in world.nodes
+                 for comm, held in (n.stores or {}).items()
+                 for st in held}
+    for i, br in enumerate(branches):
+        scn = br.get("scenario")
+        w = apply(world, scn) if scn is not None else world
+        tw = _remaining_world(w, b, zero_seam)
+        tails.append(solver._build(tw))
+        tail_worlds.append(tw)
+        names.append((scn or {}).get("name") or
+                     ("nothing happens" if scn is None else f"branch {i+1}"))
+
+    blocks = [head] + tails
+    col_off, row_off = [0], [0]
+    for lp in blocks:
+        col_off.append(col_off[-1] + lp.n_cols)
+        row_off.append(row_off[-1] + lp.A_eq.shape[0])
+    n_cols = col_off[-1]
+
+    cost = np.concatenate(
+        [head.cost] + [p * lp.cost for p, lp in zip(probs, tails)])
+    bounds = list(head.bounds)
+    for lp in tails:
+        bounds.extend(lp.bounds)
+
+    A_eq = block_diag([lp.A_eq for lp in blocks], format="csr")
+    b_eq = np.concatenate([lp.b_eq for lp in blocks])
+    # THE SEAM: each branch's month-1 balance reads the head's closing
+    # stock — a variable, +retain, per store. This is the hedge.
+    Th = b - 1
+    rr, cc, vv = [], [], []
+    for (nid, comm, j, t), col in head.stock_cols.items():
+        if t != Th - 1:
+            continue
+        for s, lp in enumerate(tails):
+            st = lp.store_of[(nid, comm, j)]
+            retain = st.retain_per_period(lp.T)
+            rr.append(row_off[1 + s] + lp.in_of[(nid, comm, 0)])
+            cc.append(col)
+            vv.append(retain)
+    if rr:
+        A_eq = (A_eq + _coo((vv, (rr, cc)),
+                            shape=A_eq.shape).tocsr())
+
+    ub_blocks = [lp for lp in blocks if lp.A_ub is not None]
+    if ub_blocks:
+        parts, b_parts, ub_row_meta = [], [], []
+        for k, lp in enumerate(blocks):
+            if lp.A_ub is None:
+                continue
+            m = lp.A_ub.shape[0]
+            grown = _coo((lp.A_ub.tocoo().data,
+                          (lp.A_ub.tocoo().row,
+                           lp.A_ub.tocoo().col + col_off[k])),
+                         shape=(m, n_cols)).tocsr()
+            parts.append(grown)
+            b_parts.append(lp.b_ub)
+            ub_row_meta.append((k, m))
+        from scipy.sparse import vstack as _vstack
+        A_ub = _vstack(parts).tocsr()
+        b_ub = np.concatenate(b_parts)
+    else:
+        A_ub, b_ub, ub_row_meta = None, None, []
+
+    res = linprog(c=cost, A_eq=A_eq, b_eq=b_eq, A_ub=A_ub, b_ub=b_ub,
+                  bounds=bounds, method="highs")
+    if not res.success:
+        raise SolverError(f"the hedge LP did not solve: {res.message}")
+    x, tie_broken = solver._break_ties(cost, A_eq, b_eq, A_ub, b_ub,
+                                       bounds, res)
+
+    eq = np.asarray(res.eqlin.marginals, dtype=float)
+    ubm = np.asarray(res.upper.marginals, dtype=float)
+    ineq = (np.asarray(res.ineqlin.marginals, dtype=float)
+            if A_ub is not None else None)
+
+    def block_slice(arr, k, offsets):
+        return arr[offsets[k]:offsets[k + 1]]
+
+    ineq_by_block = {k: None for k in range(len(blocks))}
+    if ineq is not None:
+        pos = 0
+        for k, m in ub_row_meta:
+            ineq_by_block[k] = ineq[pos:pos + m]
+            pos += m
+
+    def extract_block(k, wrld, lp, dual_scale, fun):
+        return solver._extract(
+            wrld, lp, x[col_off[k]:col_off[k + 1]],
+            eq_marginals=block_slice(eq, k, row_off),
+            upper_marginals=ubm[col_off[k]:col_off[k + 1]],
+            ineq_marginals=ineq_by_block[k],
+            fun=fun, message=str(res.message), tie_broken=tie_broken,
+            dual_scale=dual_scale)
+
+    x_head = x[col_off[0]:col_off[1]]
+    head_cost = float(head.cost @ x_head)
+    head_sol = extract_block(0, head_world, head, 1.0, head_cost)
+    tail_sols, realized = [], []
+    for s, (lp, tw) in enumerate(zip(tails, tail_worlds)):
+        xs = x[col_off[1 + s]:col_off[2 + s]]
+        fun_s = float(lp.cost @ xs)          # UNscaled: the realized cost
+        tail_sols.append(extract_block(1 + s, tw, lp, probs[s], fun_s))
+        realized.append(head_cost + fun_s)
+
+    # ---- merge: expected shapes + conditional detail ------------------
+    def re_month(records):
+        out = []
+        for r in records:
+            r2 = dict(r)
+            r2["month"] = r["month"] + (b - 1)
+            out.append(r2)
+        return out
+
+    def expected_period(records_by_branch, keys, fields):
+        """Probability-weighted merge of per-branch period records."""
+        agg = {}
+        for p, records in zip(probs, records_by_branch):
+            for r in records:
+                key = tuple(r[k] for k in keys)
+                rec = agg.setdefault(key, dict(r))
+                if rec is not r and rec.get("_seen"):
+                    for f in fields:
+                        rec[f] += p * r[f]
+                else:
+                    rec = agg[key] = dict(r)
+                    for f in fields:
+                        rec[f] = p * r[f]
+                    rec["_seen"] = True
+        out = []
+        for rec in agg.values():
+            rec.pop("_seen", None)
+            out.append(rec)
+        return out
+
+    period_flows = [dict(r) for r in head_sol.period_flows]
+    period_flows += expected_period(
+        [re_month(ts.period_flows) for ts in tail_sols],
+        ("edge", "commodity", "direction", "month"), ("volume", "cost"))
+
+    period_shortages = [dict(r) for r in head_sol.period_shortages]
+    period_shortages += expected_period(
+        [re_month(ts.period_shortages) for ts in tail_sols],
+        ("node", "commodity", "month"), ("volume",))
+
+    period_production = [dict(r) for r in head_sol.period_production]
+    period_production += expected_period(
+        [re_month(ts.period_production) for ts in tail_sols],
+        ("node", "commodity", "month"), ("volume", "capacity"))
+
+    period_utils = [dict(r) for r in head_sol.period_utilizations]
+    period_utils += expected_period(
+        [re_month(ts.period_utilizations) for ts in tail_sols],
+        ("chokepoint", "month"),
+        ("used", "capacity", "congestion_rent", "utilization"))
+
+    stock_levels = [dict(r) for r in head_sol.stock_levels]
+    stock_levels += expected_period(
+        [re_month(ts.stock_levels) for ts in tail_sols],
+        ("node", "commodity", "store", "month"),
+        ("opening", "closing", "draw", "fill", "loss"))
+
+    period_prices = []
+    for r in head_sol.period_prices:
+        r2 = dict(r)
+        r2["branch"] = None
+        period_prices.append(r2)
+    exp_prices = expected_period(
+        [re_month(ts.period_prices) for ts in tail_sols],
+        ("node", "commodity", "month"),
+        ("price", "dual", "shortage_bound_dual", "demand"))
+    for r in exp_prices:
+        r["determinate"] = all(
+            rec["determinate"]
+            for ts in tail_sols for rec in ts.period_prices
+            if rec["node"] == r["node"] and rec["commodity"] == r["commodity"]
+            and rec["month"] + (b - 1) == r["month"])
+        r["branch"] = None
+        period_prices.append(r)
+
+    flows_agg = {}
+    for f in period_flows:
+        key = (f["edge"], f["commodity"], f["direction"])
+        rec = flows_agg.setdefault(key, {
+            "edge": f["edge"], "commodity": f["commodity"],
+            "volume": 0.0, "from": f["from"], "to": f["to"],
+            "direction": f["direction"],
+            "chokepoints": list(f["chokepoints"]), "cost": 0.0})
+        rec["volume"] += f["volume"]
+        rec["cost"] += f["cost"]
+    flows = [rec for _, rec in sorted(flows_agg.items())
+             if rec["volume"] > solver.EPS]
+
+    short_agg = {}
+    for r in period_shortages:
+        key = (r["node"], r["commodity"])
+        short_agg[key] = short_agg.get(key, 0.0) + r["volume"]
+    shortages = [{"node": n, "commodity": c, "volume": v}
+                 for (n, c), v in sorted(short_agg.items())
+                 if v > solver.EPS]
+
+    prod_agg = {}
+    for r in period_production:
+        key = (r["node"], r["commodity"])
+        rec = prod_agg.setdefault(key, {"volume": 0.0, "capacity": 0.0})
+        rec["volume"] += r["volume"]
+        rec["capacity"] += r["capacity"]
+    production_used = [{"node": n, "commodity": c, **rec}
+                       for (n, c), rec in sorted(prod_agg.items())
+                       if rec["volume"] > solver.EPS]
+
+    prices, duals = [], []
+    by_nc = {}
+    for r in period_prices:
+        by_nc.setdefault((r["node"], r["commodity"]), []).append(r)
+    for (nid, c), rows in sorted(by_nc.items()):
+        rows.sort(key=lambda r: r["month"])
+        dems = [r["demand"] for r in rows]
+        total = sum(dems)
+        if total > solver.EPS and any(d != dems[0] for d in dems):
+            wts = [d / total for d in dems]
+        else:
+            wts = [1.0 / T] * len(rows)
+        value = sum(w * r["dual"] for w, r in zip(wts, rows))
+        bound = sum(w * r["shortage_bound_dual"] for w, r in zip(wts, rows))
+        short = short_agg.get((nid, c), 0.0)
+        duals.append({"node": nid, "commodity": c, "value": value,
+                      "shortage_bound": bound})
+        prices.append({
+            "node": nid, "commodity": c, "price": value + bound,
+            "dual": value, "shortage_bound_dual": bound, "demand": total,
+            "determinate": all(r["determinate"] for r in rows),
+            "cut_off": total > solver.EPS and short >= total - solver.EPS})
+
+    util_agg = {}
+    for r in period_utils:
+        rec = util_agg.setdefault(r["chokepoint"], {
+            "chokepoint": r["chokepoint"], "name": r["name"],
+            "used": 0.0, "capacity": 0.0, "congestion_rent": 0.0})
+        rec["used"] += r["used"]
+        rec["capacity"] += r["capacity"]
+        rec["congestion_rent"] += r["congestion_rent"] / T
+    utilizations = []
+    for _, rec in sorted(util_agg.items()):
+        rec["utilization"] = (rec["used"] / rec["capacity"]
+                              if rec["capacity"] else 0.0)
+        utilizations.append(rec)
+
+    shortage_detail = []
+    for p, ts in zip(probs, tail_sols):
+        for r in ts.shortage_detail:
+            shortage_detail.append({**r, "unmet": p * r["unmet"],
+                                    "served": p * r["served"],
+                                    "bound_dual": p * r["bound_dual"]})
+
+    expected_cost = float(res.fun)
+    period_costs = list(head_sol.period_costs) + [
+        sum(p * ts.period_costs[i] for p, ts in zip(probs, tail_sols))
+        for i in range(T - b + 1)]
+    carrying = head_sol.carrying_charge + sum(
+        p * ts.carrying_charge for p, ts in zip(probs, tail_sols))
+
+    branch_meta = [{
+        "name": names[s], "probability": probs[s], "branch_month": b,
+        "realized_cost": realized[s],
+        "unmet_mt": sum(xr["volume"] for xr in tail_sols[s].shortages),
+    } for s in range(len(tails))]
+
+    return solver.Solution(
+        total_cost=expected_cost,
+        flows=flows, shortages=shortages, prices=prices, duals=duals,
+        utilizations=utilizations, production_used=production_used,
+        shortage_detail=shortage_detail,
+        period_flows=period_flows, period_prices=period_prices,
+        period_shortages=period_shortages,
+        period_utilizations=period_utils,
+        period_production=period_production,
+        stock_levels=stock_levels, period_costs=period_costs,
+        carrying_charge=carrying, periods=T,
+        status=f"hedged over {len(tails)} futures at month {b}: "
+               f"[{res.message}]",
+        tie_broken=tie_broken,
+        branches=branch_meta,
+        branch_detail={names[s]: tail_sols[s]
+                       for s in range(len(tails))},
+    )
+
+
+# ===================================================================== #
 #  5. THE REPORT
 # ===================================================================== #
 
@@ -2223,6 +2723,19 @@ def main(argv=None):
                    help="list the scenario files in scenarios/")
     p.add_argument("--json", action="store_true",
                    help="dump the whole Diff as JSON instead")
+    p.add_argument("--contemplate", action="store_true",
+                   help="the HEDGE mode (M39): treat the scenario "
+                        "file(s) as a FEARED future contemplated at "
+                        "--probability, branching at --branch-month; "
+                        "the report shows the EXPECTED world and each "
+                        "branch's realized cost.")
+    p.add_argument("--probability", type=float, default=None, metavar="P",
+                   help="with --contemplate: the feared future's "
+                        "probability (0 < P < 1); the null future gets "
+                        "1-P")
+    p.add_argument("--branch-month", type=int, default=None, metavar="B",
+                   help="with --contemplate: the month reality reveals "
+                        "which future came (>= 3)")
     p.add_argument("--announced", type=int, default=None, metavar="N",
                    help="the SURPRISE mode (M35): the world learns this "
                         "scenario's truth only at month N (1 = full "
@@ -2275,7 +2788,23 @@ def main(argv=None):
     t0 = time.perf_counter()
     try:
         base = solver.solve(world)
-        if args.announced is not None:
+        if args.contemplate:
+            if args.probability is None or args.branch_month is None:
+                print("FAIL: --contemplate needs --probability and "
+                      "--branch-month", file=sys.stderr)
+                return 2
+            if not (0.0 < args.probability < 1.0):
+                print("FAIL: --probability must be strictly between 0 "
+                      "and 1 (a certain future is the ordinary solve; "
+                      "an impossible one is not a future)",
+                      file=sys.stderr)
+                return 2
+            shot = solve_hedged(world, [
+                {"probability": 1.0 - args.probability, "scenario": None},
+                {"probability": args.probability, "scenario": combined},
+            ], args.branch_month)
+            shocked = apply(world, combined)
+        elif args.announced is not None:
             shot = solve_surprise(world, combined, args.announced)
             shocked = apply(world, combined)
         else:
@@ -2284,6 +2813,17 @@ def main(argv=None):
         print(f"FAIL: {e}", file=sys.stderr)
         return 2
     elapsed = time.perf_counter() - t0
+
+    if args.contemplate:
+        print(f"HEDGED — the world plans against a {args.probability:.1%} "
+              f"chance of this scenario, revealed at month "
+              f"{args.branch_month}. Every figure below is an EXPECTED "
+              "value over the two futures; the branches' realized costs:")
+        for bm in shot.branches:
+            print(f"  {bm['name'][:52]:<52} p={bm['probability']:.3f}  "
+                  f"realized {bm['realized_cost']:12,.1f}  unmet "
+                  f"{bm['unmet_mt']:8.3f} Mt")
+        print()
 
     if args.announced is not None and args.announced > 1:
         print("SURPRISE — the world learns this scenario's truth at "

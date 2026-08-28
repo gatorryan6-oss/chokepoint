@@ -2895,3 +2895,136 @@ def test_the_foresight_backtest_direction_holds():
         "2022 stopped being knowledge-insensitive — the no-scarcity "
         "reading (M25) needs revisiting, with a write-up")
     assert not stored["sensitivity"]["sign_flips"]
+
+
+# ===================================================================== #
+#  M39 — THE HEDGE: solve_hedged, its reductions, its theorems.
+#  Probed at M38 (tools/m38_probe.py) before any of this existed.
+# ===================================================================== #
+
+def test_a_single_certain_future_is_the_ordinary_solve():
+    """THE REDUCTION (M39): one branch at probability 1 IS certainty,
+    and solve_hedged delegates to the ordinary solve literally (the M35
+    a=1 pattern — a block-assembled matrix cannot be column-identical
+    to the monolith, so the reduction IS the delegation). Both flavours:
+    the null future is solve(world); a certain scenario is
+    solve(apply(world, scenario)). Bit for bit."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    base = solver.solve(world)
+    h = shock.solve_hedged(world, [{"probability": 1.0,
+                                    "scenario": None}], 3)
+    assert h.total_cost == base.total_cost
+    assert h.flows == base.flows
+    assert h.prices == base.prices
+    scn = _hormuz_scn()
+    fore = solver.solve(shock.apply(world, scn))
+    hs = shock.solve_hedged(world, [{"probability": 1.0,
+                                     "scenario": scn}], 3)
+    assert hs.total_cost == fore.total_cost
+    assert hs.flows == fore.flows
+
+
+def test_knowing_beats_hedging_beats_not_hedging():
+    """THE TWO PREMIUM INEQUALITIES (M39), armed on the shipped backtest
+    scenario at p = 0.05: the probability-weighted foresight mix bounds
+    the hedge from below (information has value), and the fearless
+    plan's expected realized cost bounds it from above (the hedge is
+    optimal among committed plans, and fearlessness is one of them —
+    its event cell is exactly solve_surprise, which is the Phase 7
+    cross-check riding along for free). Feasibility theorems, not
+    measurements; a violation is an assembly bug, full stop."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+    p = 0.05
+    base = solver.solve(world)
+    fore = solver.solve(shock.apply(world, scn))
+    surp = shock.solve_surprise(world, scn, 3)
+    h = shock.solve_hedged(world, [
+        {"probability": 1 - p, "scenario": None},
+        {"probability": p, "scenario": scn}], 3)
+    know = (1 - p) * base.total_cost + p * fore.total_cost
+    fearless = (1 - p) * base.total_cost + p * surp.total_cost
+    assert know - 1e-6 <= h.total_cost <= fearless + 1e-6, (
+        f"E[hedge] {h.total_cost:.2f} escaped "
+        f"[{know:.2f}, {fearless:.2f}]")
+    # the expected cost decomposes into the branches' realized costs
+    mix = sum(b["probability"] * b["realized_cost"] for b in h.branches)
+    assert mix == pytest.approx(h.total_cost, abs=1e-4)
+    # and period_costs stays the bill's decomposition, now in expectation
+    assert sum(h.period_costs) == pytest.approx(h.total_cost, abs=1e-4)
+
+
+def test_the_hedge_rejects_what_it_cannot_mean():
+    """Probabilities must be strictly positive and sum to 1 (rejected,
+    never renormalised — the M30 rule); a branch whose physics starts
+    before the branch month would rewrite the shared past; branch
+    months below 3 would sever the store link through the M23
+    single-period rule; and the signature stays a question, not world
+    state."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+    two = [{"probability": 0.6, "scenario": None},
+           {"probability": 0.5, "scenario": scn}]
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.solve_hedged(world, two, 3)
+    assert "sum" in str(e.value)
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.solve_hedged(world, [
+            {"probability": 1.0, "scenario": None},
+            {"probability": 0.0, "scenario": scn}], 3)
+    assert "cannot happen" in str(e.value)
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.solve_hedged(world, [
+            {"probability": 0.5, "scenario": None},
+            {"probability": 0.5, "scenario": scn}], 5)
+    assert "before the branch month" in str(e.value)
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.solve_hedged(world, [
+            {"probability": 0.5, "scenario": None},
+            {"probability": 0.5, "scenario": scn}], 2)
+    assert "single-period" in str(e.value) or "M23" in str(e.value)
+    assert set(inspect.signature(shock.solve_hedged).parameters) == \
+        {"world", "branches", "branch_month"}
+    assert set(inspect.signature(solver.solve).parameters) == {"world"}
+    assert len(shock.VALID_OPS) == 8
+
+
+def test_the_hedged_solution_carries_expected_shapes_and_branch_detail():
+    """The locked shapes hold EXPECTED values on a hedged Solution —
+    stated, and pinned here: annual flows are the expected annual
+    flows, every branch's conditional Solution rides in branch_detail
+    beside them (detail added, never substituted), and the branch
+    metadata prices the 2x2's realized cells."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+    p = 0.2
+    h = shock.solve_hedged(world, [
+        {"probability": 1 - p, "scenario": None},
+        {"probability": p, "scenario": scn}], 3)
+    assert h.branches and len(h.branches) == 2
+    assert set(h.branch_detail) == {b["name"] for b in h.branches}
+    # expected unmet == p-weighted branch unmet (head is shortage-free,
+    # the periodic-baseline invariant again)
+    exp_unmet = sum(s["volume"] for s in h.shortages)
+    mix_unmet = sum(b["probability"] * b["unmet_mt"] for b in h.branches)
+    assert exp_unmet == pytest.approx(mix_unmet, abs=1e-6)
+    # a branch's detail is a full Solution with its own consistent bill
+    for b in h.branches:
+        det = h.branch_detail[b["name"]]
+        assert det.periods == solver.periods_of(world) - 2

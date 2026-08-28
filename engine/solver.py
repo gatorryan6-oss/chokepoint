@@ -235,6 +235,15 @@ class Solution:
     # (perfect-foresight) solve. 1 means full warning, which IS perfect
     # foresight, bit-exact (test-pinned).
     announced: int | None = None
+    # M39: the hedge's futures, for a Solution built by
+    # shock.solve_hedged — None for every ordinary solve. Each entry:
+    # {name, probability, branch_month, realized_cost, unmet_mt}. The
+    # ANNUAL aggregates and period records of a hedged Solution are
+    # EXPECTED values (stated in every consumer); the per-branch
+    # conditional detail lives in branch_detail, ADDED beside the
+    # locked shapes, never substituted for them.
+    branches: list | None = None
+    branch_detail: dict | None = None
     status: str = ""
     tie_broken: bool = True
 
@@ -455,27 +464,34 @@ def _index(world):
             transit_cols, domestic_cols, stock_cols, col)
 
 
-def solve(world):
-    """Solve the world's equilibrium. One programme, however many periods.
+class _LP:
+    """Everything _build produced: the matrices linprog consumes and the
+    index metadata _extract reads them back with. A plain namespace so
+    solve_hedged (engine/shock.py, M39) can assemble several worlds'
+    blocks into one joint LP through the SAME builder — one formulation,
+    zero duplication."""
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
 
-    Deliberately takes no time/period/step argument, and the invariants test
-    enforces that it stays that way. Time is a fact about the WORLD — how
-    many periods its horizon carries, what each store holds — and facts
-    about the world live in the World, where every other one already does.
 
-    ONE LP OVER THE WHOLE HORIZON, WITH PERFECT FORESIGHT INSIDE IT (M23).
-    All T periods solve together, so a tonne bought in a cheap month can
-    serve a dear one and the duals come back as a FORWARD CURVE — one price
-    per month at every node. The assumption that everyone knows the shock's
-    duration from the moment it starts is real, and it is stated on screen
-    (FORESIGHT_EXPLAINER in engine/solve.py) rather than buried here.
+def _build(world):
+    """The LP for one world: everything solve() constructs before the
+    HiGHS call, returned instead of solved. Split out at M39 so the
+    hedged solve can reuse the builder block-wise; the composition
+    `solve() == _extract(linprog(_build()))` is bit-exact by snapshot.
+
+    ONE LP OVER THE WHOLE HORIZON, WITH PERFECT FORESIGHT INSIDE IT
+    (M23). All T periods solve together, so a tonne bought in a cheap
+    month can serve a dear one and the duals come back as a FORWARD
+    CURVE — one price per month at every node.
 
     THE DATASET STAYS ANNUAL AND DIVIDING BY T IS THIS FUNCTION'S JOB.
-    Demand, production capacity and every ceiling are Mt/yr in the file and
-    are divided by T here; a store's carry cost is per tonne-year and is
-    divided by T; its loss rate is per year and compounds. So T=1 means the
-    period IS the year and nothing needs converting — which is why the
-    single-period reduction is bit-exact for free instead of engineered.
+    Demand, production capacity and every ceiling are Mt/yr in the file
+    and are divided by T here; a store's carry cost is per tonne-year
+    and is divided by T; its loss rate is per year and compounds. So
+    T=1 means the period IS the year and nothing needs converting —
+    which is why the single-period reduction is bit-exact for free
+    instead of engineered.
     """
     T = periods_of(world)
     (commodities, edges, nodes, flow_cols, prod_cols, short_cols,
@@ -712,9 +728,27 @@ def solve(world):
     else:
         A_ub, b_ub = None, None
 
-    # ---- solve --------------------------------------------------------
-    res = linprog(c=cost, A_eq=A_eq, b_eq=b_eq, A_ub=A_ub, b_ub=b_ub,
-                  bounds=bounds, method="highs")
+    return _LP(T=T, commodities=commodities, edges=edges, nodes=nodes,
+               flow_cols=flow_cols, prod_cols=prod_cols,
+               short_cols=short_cols, transit_cols=transit_cols,
+               domestic_cols=domestic_cols, stock_cols=stock_cols,
+               n_cols=n_cols, edge_by_id=edge_by_id, node_by_id=node_by_id,
+               store_of=store_of, cost=cost, war_extra=war_extra,
+               bounds=bounds, in_of=in_of, out_of=out_of, A_eq=A_eq,
+               b_eq=b_eq, ub_rows=ub_rows, A_ub=A_ub, b_ub=b_ub)
+
+
+def solve(world):
+    """Solve the world's equilibrium. One programme, however many periods.
+
+    Deliberately takes no time/period/step argument, and the invariants
+    test enforces that it stays that way (see _build for the formulation
+    story, which lived here until the M39 split). This function is now
+    the composition build -> linprog -> canonical tie-break -> extract,
+    and the snapshot suite pins that the split changed nothing."""
+    lp = _build(world)
+    res = linprog(c=lp.cost, A_eq=lp.A_eq, b_eq=lp.b_eq, A_ub=lp.A_ub,
+                  b_ub=lp.b_ub, bounds=lp.bounds, method="highs")
     if not res.success:
         raise SolverError(
             f"the LP did not solve: {res.message} (status {res.status}). "
@@ -728,7 +762,38 @@ def solve(world):
     # solver was indifferent about. `total_cost` stays the first solve's
     # exact optimum and the duals stay the first solve's duals — for a given
     # LP, any optimal primal pairs correctly with any optimal dual.
-    x, tie_broken = _break_ties(cost, A_eq, b_eq, A_ub, b_ub, bounds, res)
+    x, tie_broken = _break_ties(lp.cost, lp.A_eq, lp.b_eq, lp.A_ub,
+                                lp.b_ub, lp.bounds, res)
+    return _extract(
+        world, lp, x,
+        eq_marginals=np.asarray(res.eqlin.marginals, dtype=float),
+        upper_marginals=np.asarray(res.upper.marginals, dtype=float),
+        ineq_marginals=(np.asarray(res.ineqlin.marginals, dtype=float)
+                        if lp.ub_rows else None),
+        fun=float(res.fun), message=str(res.message),
+        tie_broken=tie_broken)
+
+
+def _extract(world, lp, x, eq_marginals, upper_marginals, ineq_marginals,
+             fun, message, tie_broken, dual_scale=1.0):
+    """Read a solved LP back out as a Solution (the second half of the
+    old solve(), split at M39). `dual_scale` divides every dual — the
+    hedged solve passes a branch's probability so its prices come back
+    CONDITIONAL (the LP prices an expected tonne; the report prices a
+    tonne in that future, labelled)."""
+    T = lp.T
+    commodities, edges, nodes = lp.commodities, lp.edges, lp.nodes
+    flow_cols, prod_cols = lp.flow_cols, lp.prod_cols
+    short_cols, stock_cols = lp.short_cols, lp.stock_cols
+    transit_cols, domestic_cols = lp.transit_cols, lp.domestic_cols
+    edge_by_id, node_by_id = lp.edge_by_id, lp.node_by_id
+    store_of, cost, war_extra = lp.store_of, lp.cost, lp.war_extra
+    in_of, ub_rows = lp.in_of, lp.ub_rows
+    if dual_scale != 1.0:
+        eq_marginals = eq_marginals / dual_scale
+        upper_marginals = upper_marginals / dual_scale
+        if ineq_marginals is not None:
+            ineq_marginals = ineq_marginals / dual_scale
 
     # ---- read the answer back out ------------------------------------
     # QUANTITIES SUM OVER THE MONTHS; PRICES AND RENTS AVERAGE OVER THEM.
@@ -795,7 +860,7 @@ def solve(world):
             else:
                 dem_weights[(n.id, c)] = None
 
-    bound_marginals_all = np.asarray(res.upper.marginals, dtype=float)
+    bound_marginals_all = upper_marginals
     period_shortages, annual_short, tranche_unmet, tranche_dual = [], {}, {}, {}
     for (nid, c, t), cols in sorted(short_cols.items()):
         node = node_by_id[nid]
@@ -928,7 +993,7 @@ def solve(world):
     # dual that month, and averaging it in would launder an arbitrary
     # number into an annual price — so `determinate` asks about every
     # month, not the annual total.
-    marginals = np.asarray(res.eqlin.marginals, dtype=float)
+    marginals = eq_marginals
     duals, prices, period_prices = [], [], []
     for n in nodes:
         for c in commodities:
@@ -978,7 +1043,7 @@ def solve(world):
     # capacity is an extra 1/T of capacity in every month.
     rents = {}
     if ub_rows:
-        ub_marg = np.asarray(res.ineqlin.marginals, dtype=float)
+        ub_marg = ineq_marginals
         for i, key in enumerate(ub_rows):
             rents[key] = abs(float(ub_marg[i]))
 
@@ -1033,7 +1098,7 @@ def solve(world):
         period_costs[t] += float(cost[col] * x[col])
 
     return Solution(
-        total_cost=float(res.fun),
+        total_cost=fun,
         flows=flows,
         shortages=shortages,
         prices=prices,
@@ -1050,7 +1115,7 @@ def solve(world):
         period_costs=period_costs,
         carrying_charge=carrying_charge,
         periods=T,
-        status=str(res.message),
+        status=message,
         tie_broken=tie_broken,
     )
 
