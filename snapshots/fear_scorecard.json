@@ -1,0 +1,183 @@
+{
+ "what": "M40 \u2014 the implied fear: the disruption probability at which the hedged model holds the observed winter stock",
+ "built_with": "tools/m40_fear.py",
+ "event_definition": "the frozen hormuz_2026_timed scenario exactly as shipped (sourced contested ops months 3-6, WITH its authorised release), contemplated as one feared future against the null, revealed at month 3. One event-shape among many consistent with the same stocks \u2014 the implied p is model-conditional and event-conditional, and is NOT a hazard-rate claim about the world.",
+ "target": {
+  "quantity": "WORLD total LNG in store at the seam (end-February closings, every node) \u2014 the quantity the planner actually chooses; see japan_extraction for why not japan's own tanks",
+  "observed_mt": 4.803,
+  "src": "jodi_gas \u2014 japan's end-February holding, the one fear-priced stock this project sourced (scorecard side, snapshots/seasons_scorecard.json); the location concession is stated in the rescore"
+ },
+ "japan_extraction": {
+  "verdict": "FLAT AT ZERO \u2014 no disruption probability prices japan's own tanks (see the curve's japan column)",
+  "foresight_japan_path": [
+   1.1,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   2.5,
+   5.31
+  ],
+  "foresight_japan_unmet_mt": 3.051,
+  "foresight_seam_by_node": {
+   "brazil": 0.562,
+   "china": 9.42,
+   "europe_med": 0.949,
+   "india": 1.605
+  },
+  "why": "even p=1 drains japan by February and parks the pre-build in other nations' spare tanks: a world planner insures COLLECTIVELY at the cheapest tank, reality's stocks are NATIONAL. Owned by the central-planner design; no p can close what p=1 leaves open."
+ },
+ "curve_p_to_seam": {
+  "columns": [
+   "p",
+   "world_lng_seam_mt",
+   "japan_lng_seam_mt",
+   "world_all_seam_mt",
+   "event_unmet_mt"
+  ],
+  "rows": [
+   [
+    0.001,
+    0.0,
+    0.0,
+    1039.6369,
+    67.9833
+   ],
+   [
+    0.002,
+    0.0,
+    0.0,
+    1039.6369,
+    67.9833
+   ],
+   [
+    0.005,
+    0.0,
+    0.0,
+    1045.5372,
+    62.083
+   ],
+   [
+    0.01,
+    0.0,
+    0.0,
+    1053.4179,
+    54.2023
+   ],
+   [
+    0.02,
+    0.0,
+    0.0,
+    1065.2035,
+    42.4167
+   ],
+   [
+    0.05,
+    0.2984,
+    0.0,
+    1066.6178,
+    41.0024
+   ],
+   [
+    0.1,
+    4.4414,
+    0.0,
+    1070.7608,
+    36.8594
+   ],
+   [
+    0.2,
+    12.5366,
+    0.0,
+    1078.856,
+    28.7642
+   ]
+  ]
+ },
+ "implied_p_interval": [
+  0.10322,
+  0.10332
+ ],
+ "implied_p_midpoint": 0.10327,
+ "plateau_identity": {
+  "lng_plateau_mt": 12.537,
+  "lng_seam_gain_mt": 12.537,
+  "all_seam_gain_mt": 39.219,
+  "crude_grain_share_mt": 26.682,
+  "unmet_erased_mt": 39.219,
+  "statement": "the ALL-COMMODITY seam gain equals the unmet erased, tonne for tonne \u2014 M26's identity on the fear axis, and the total is M36's value-of-foresight pre-build wearing probability. The decomposition is the finding: the cheap-carry crude channel (M26's SPR-headroom figure) prices in at p ~ 0.005, long before a single LNG tonne is stored \u2014 the fear threshold is per-commodity, ordered by the rent on the tank."
+ },
+ "target_robustness": {
+  "target_halved": [
+   0.09717,
+   0.09722
+  ],
+  "target_doubled": [
+   0.13125,
+   0.13135
+  ]
+ },
+ "rescore_at_implied_p": {
+  "world_seam_mt": 4.441,
+  "japan_seam_mt": 0.0,
+  "observed_japan_end_feb_mt": 4.803,
+  "where_the_fear_sits": {
+   "europe_nw": 1.05,
+   "india": 1.238,
+   "mexico": 0.125,
+   "southeast_asia": 1.348,
+   "united_kingdom": 0.681
+  },
+  "divergence_verdict": "the QUANTITY of fear-priced stock is reproduced at the implied p; the LOCATION is not \u2014 japan's own tanks stay near empty while the hedge holds other nations'. The M32 divergence stands for japan and moves to the world's ledger.",
+  "null_branch_japan_after_reveal": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rolling_fear_gap": "once the branch resolves quiet, the model retires its fear for the year and the tanks dump \u2014 reality rolls the fear forward month after month. A one-branch model holds through the SHARED months only; the observed March level needs next month's fear, which is rolling-horizon territory, recorded as out of scope."
+ },
+ "insurance_table": {
+  "p": 0.10327,
+  "hedged_no_event": 34437.83,
+  "hedged_event": 54430.54,
+  "fearless_no_event": 34110.12,
+  "fearless_event_solve_surprise": 75478.6,
+  "premium_paid_in_quiet_years": 327.71,
+  "loss_avoided_in_the_loud_one": 21048.06,
+  "break_even_p": 0.01533,
+  "unmet_hedged_event_mt": 36.859,
+  "unmet_fearless_event_mt": 67.983
+ },
+ "sensitivity": {
+  "lng_carry_+20%": {
+   "implied_p_interval": [
+    0.12715,
+    0.12725
+   ]
+  },
+  "lng_carry_-20%": {
+   "implied_p_interval": [
+    0.0793,
+    0.07935
+   ]
+  },
+  "window_-1_month": {
+   "implied_p_interval": [
+    0.10322,
+    0.10332
+   ]
+  },
+  "window_+1_month": {
+   "implied_p_interval": [
+    0.10322,
+    0.10332
+   ]
+  }
+ }
+}

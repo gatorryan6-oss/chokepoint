@@ -3028,3 +3028,126 @@ def test_the_hedged_solution_carries_expected_shapes_and_branch_detail():
     for b in h.branches:
         det = h.branch_detail[b["name"]]
         assert det.periods == solver.periods_of(world) - 2
+
+
+def test_the_implied_fear_extraction_direction_holds():
+    """THE SEVENTH BACKTEST (M40): the probability behind the winter
+    tanks. Guards the earned parts, states the unearned.
+
+    WHAT EMERGED, and is asserted here:
+
+      * THE JAPAN-TARGET EXTRACTION FAILS IDENTIFIABLY, AND THE FAILURE
+        IS THE FINDING: no disruption probability prices japan's OWN
+        tanks (flat at zero through p = 0.2), because even FULL
+        FORESIGHT of the event drains japan by February, parks the
+        pre-build in other nations' spare tanks, and eats japan's ~3 Mt
+        unmet. A cost-minimising WORLD planner insures COLLECTIVELY at
+        the cheapest tank; reality's stocks are NATIONAL. No p can
+        close what p = 1 leaves open — owned by the central-planner
+        design, never tuned,
+      * THE FEAR PRICES THE WORLD'S TANKS: the world LNG seam stock
+        rises from ~0.3 Mt at p = 0.05 to ~12.5 at p = 0.2, and over
+        that leg each stored tonne erases one event-branch unmet tonne
+        (M26's identity on the fear axis),
+      * THE IMPLIED FEAR IS A TIGHT INTERVAL near p = 0.10 — bracketed
+        here, its exact value deliberately unpinned (event-conditional,
+        model-conditional, moves with carry BY DESIGN),
+      * THE HEDGE AT THE IMPLIED P IS DEEP IN THE MONEY: break-even p
+        well below the implied p. This is a THEOREM, not a measurement:
+        the fearless plan is feasible for the hedged programme (its
+        event cell is exactly solve_surprise), so E[hedge] <= E[fear-
+        less] forces break_even <= p at every p where the target holds,
+      * SENSITIVITY HAS THE RIGHT SHAPE: the implied p RISES with the
+        rent on the tank (carry +/-20% moves it to ~0.127 / ~0.079 —
+        fear must pay the carry) and does NOT move with the window
+        length (+/-1 month: identical to the digit — the seam decision
+        prices the event's ONSET, and the pre-build saturates on
+        logistics before duration matters).
+
+    WHAT THIS DELIBERATELY DOES NOT PIN: the implied midpoint itself,
+    the insurance magnitudes (freight-mixed, data-sensitive), and the
+    rolling-fear gap (the null branch dumps after the reveal; reality
+    rolls its fear forward — rolling-horizon territory, out of scope).
+    See DATA_NOTES.md M40 and snapshots/fear_scorecard.json."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+
+    def seam(sol, commodity=None, node=None):
+        return sum(r["closing"] for r in sol.stock_levels
+                   if r["month"] == 2
+                   and (commodity is None or r["commodity"] == commodity)
+                   and (node is None or r["node"] == node))
+
+    lo = shock.solve_hedged(world, [
+        {"probability": 0.95, "scenario": None},
+        {"probability": 0.05, "scenario": scn}], 3)
+    hi = shock.solve_hedged(world, [
+        {"probability": 0.8, "scenario": None},
+        {"probability": 0.2, "scenario": scn}], 3)
+    assert seam(lo, "lng", "japan") < 0.5 and seam(hi, "lng", "japan") < 0.5, (
+        "the hedge has started filling japan's own tanks — the "
+        "national-vs-collective finding (M40) has changed; re-run "
+        "tools/m40_fear.py and re-read the scorecard before believing "
+        "either result")
+    gain = seam(hi, "lng") - seam(lo, "lng")
+    assert gain > 5.0, (
+        f"the fear stopped pricing the world's tanks (LNG seam gain "
+        f"{gain:.2f} Mt from p=0.05 to p=0.2) — the hedge's "
+        "pre-build channel broke")
+    erased = lo.branches[1]["unmet_mt"] - hi.branches[1]["unmet_mt"]
+    assert gain == pytest.approx(erased, abs=0.1), (
+        f"a seam tonne no longer erases an unmet tonne ({gain:.3f} "
+        f"stored vs {erased:.3f} erased) — M26's identity broke on "
+        "the fear axis")
+
+    fore = solver.solve(shock.apply(world, scn))
+    assert seam(fore, "lng", "japan") < 0.05, (
+        "foresight now HOLDS japan's tanks through February — the "
+        "M40 diagnosis (no p can close what p=1 leaves open) no "
+        "longer stands; the japan extraction may now succeed")
+    jp_unmet = sum(s["volume"] for s in fore.shortages
+                   if s["node"] == "japan" and s["commodity"] == "lng")
+    assert jp_unmet > 2.0
+
+    card = ROOT / "snapshots" / "fear_scorecard.json"
+    assert card.exists(), "snapshots/fear_scorecard.json is missing"
+    stored = json.loads(card.read_text(encoding="utf-8"))
+    p_lo, p_hi = stored["implied_p_interval"]
+    assert 0.05 < p_lo <= p_hi < 0.2 and p_hi - p_lo < 0.02, (
+        "the implied fear left its bracket — re-run "
+        "`python tools/m40_fear.py` and re-read the write-up")
+    rows = stored["curve_p_to_seam"]["rows"]
+    cols = stored["curve_p_to_seam"]["columns"]
+    jp_col = cols.index("japan_lng_seam_mt")
+    assert max(r[jp_col] for r in rows) < 0.5
+    lng_col = cols.index("world_lng_seam_mt")
+    live_02 = next(r[lng_col] for r in rows if r[0] == 0.2)
+    assert abs(live_02 - seam(hi, "lng")) < 0.05, (
+        "the stored scorecard is stale — re-run "
+        "`python tools/m40_fear.py`")
+    ident = stored["plateau_identity"]
+    assert abs(ident["all_seam_gain_mt"] - ident["unmet_erased_mt"]) \
+        < 0.05, ("the all-commodity seam gain stopped equalling the "
+                 "unmet erased")
+    table = stored["insurance_table"]
+    assert table["premium_paid_in_quiet_years"] > 0
+    assert table["loss_avoided_in_the_loud_one"] > 0
+    assert table["break_even_p"] < p_lo, (
+        "break-even crossed the implied p — the feasibility theorem "
+        "(E[hedge] <= E[fearless]) says this cannot happen; an "
+        "assembly bug, full stop")
+    assert table["unmet_hedged_event_mt"] <= \
+        table["unmet_fearless_event_mt"] + 1e-6
+    sens = stored["sensitivity"]
+    mid = lambda k: sum(sens[k]["implied_p_interval"]) / 2
+    assert mid("lng_carry_+20%") > mid("lng_carry_-20%"), (
+        "the implied p stopped rising with the rent on the tank")
+    base_mid = (p_lo + p_hi) / 2
+    for k in ("window_-1_month", "window_+1_month"):
+        assert abs(mid(k) - base_mid) < 5e-3, (
+            f"the implied p became window-length sensitive ({k}) — "
+            "the onset-pricing reading (M40) needs revisiting")

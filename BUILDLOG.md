@@ -543,6 +543,54 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-27 — M40: The backtest — the implied fear, extracted
+
+- Shipped: `tools/m40_fear.py` + `snapshots/fear_scorecard.json` — the
+  extraction the kickoff promised, run against the frozen
+  `hormuz_2026_timed` (WITH its release — the feared future includes
+  the known policy response), revealed at month 3; and the direction
+  test (`test_the_implied_fear_extraction_direction_holds`). TWO
+  findings, not one:
+  * **The japan-target extraction FAILS IDENTIFIABLY** — flat at zero
+    through p = 0.2, and the diagnosis is measured: even FORESIGHT
+    drains japan by February (path 1.10 → 0.00, unmet 3.051) and parks
+    the pre-build in china/india/europe_med's spare tanks. A world
+    planner insures COLLECTIVELY at the cheapest tank; reality's
+    stocks are NATIONAL. No p can close what p = 1 leaves open — owned
+    by the central-planner design, never tuned.
+  * **Re-targeted on the world's seam stock, the fear prices the
+    tanks**: implied p ∈ [0.10322, 0.10332] — a ~10% chance of the
+    four-month closure holds the world's LNG at Japan's observed
+    4.803 Mt. Robust to the target (halved → 0.097, doubled → 0.131),
+    and explained first-order by arithmetic: p* = two months' cryo
+    rent / switchable tranche value = 34.51/303.01 = 0.114, less a
+    freight wedge.
+- The decomposition is the depth finding: across the curve the unmet
+  erased is **39.219 Mt — M36's value-of-foresight to the digit** —
+  equal to the all-commodity seam gain tonne for tonne (M26's identity
+  on the fear axis), splitting into LNG 12.537 + crude 26.68 (M26's
+  SPR-headroom figure), and the crude channel prices in at p ≈ 0.005:
+  **the fear threshold is per-commodity, ordered by the rent on the
+  tank**. Insurance table at the implied p: premium 327.71 buys
+  21,048.06; break-even 0.0153 ≤ implied p is a THEOREM (fearless is
+  feasible for the hedged programme; its event cell IS solve_surprise,
+  75,478.60 to the digit — the Phase 7 cross-check). Sensitivity:
+  carry ±20% → 0.127/0.079 (near one-for-one with the rent); window
+  ±1 month → IDENTICAL to the digit (the seam prices the ONSET;
+  logistics saturate before duration matters).
+- Deferred: the ROLLING-FEAR GAP, stated not modelled — the null
+  branch dumps the moment the branch resolves quiet ([0,0,0,0]);
+  reality rolls its fear forward month after month, so the observed
+  MARCH level needs next month's fear. Rolling-horizon territory.
+- Open bugs: none.
+- Decisions:
+  * **The failed extraction is reported AS a failure**, with its
+    measured cause, and the salvage (the world-total target) is
+    labelled a re-targeting, never a fix. The scorecard carries both.
+  * **The honesty clause on every output**: the implied p is model-
+    and event-conditional — an implied volatility, not a hazard rate —
+    and is never written into the dataset as fact.
+
 ## 2026-08-27 — M39: The mechanism — solve_hedged, one builder, no duplication
 
 - Shipped: the M39 refactor first — `solver.solve()` split into

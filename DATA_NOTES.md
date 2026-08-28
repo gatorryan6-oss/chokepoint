@@ -4676,3 +4676,112 @@ where it was a solved constant).
   winter event (S=2, branch month 11), ×1.58 at mid-year, ×1.83 at
   month 3, ×1.33 for S=3 at month 11. Real milliseconds are M39's to
   measure.
+
+---
+
+## M40 — the fear backtest: the price of the winter tanks (2026-08-27)
+
+The extraction the Phase 8 kickoff promised — find the disruption
+probability at which the HEDGED model holds Japan's observed winter
+stock — run against the frozen `hormuz_2026_timed` scenario (contested
+ops months 3–6, WITH its authorised release: the feared future includes
+the known policy response), revealed at month 3, target 4.803 Mt (the
+JODI end-February holding, scorecard side). Built by
+`tools/m40_fear.py`; results in `snapshots/fear_scorecard.json`. No new
+data consulted; every observed figure was sourced at M28/M31.
+
+### (a) The extraction AS ASKED fails identifiably — and the failure is the finding
+
+The curve p → japan's own end-February holding is **flat at zero
+through p = 0.2** (a diagnostic probe at p = 0.9 found 0.76 Mt — a
+sixth of observed, at nine-in-ten odds of catastrophe). The diagnosis
+is measured, not guessed: even FULL FORESIGHT of the event drains
+japan's tanks by February (path 1.10 → 0.00), eats japan's 3.051 Mt of
+LNG unmet, and parks the pre-build in OTHER nations' spare tanks
+(china 9.42, india 1.61, europe_med 0.95, brazil 0.56 at the seam). A
+cost-minimising WORLD planner insures collectively at whichever tank is
+cheapest to fill and serve from; reality's stocks are national — each
+country buys its own insurance, a constraint this model's single
+planner does not have. **No p can close what p = 1 leaves open.**
+Owned by the central-planner design; recorded, never tuned.
+
+### (b) Re-targeted on the quantity the planner actually chooses, the fear prices the tanks
+
+The world's total LNG in store at the seam (end-February, every node)
+slopes: 0.000 fearless → 0.298 (p=0.05) → 4.441 (p=0.10) → 12.537
+(p=0.20, the plateau). Against the same 4.803 target — conceding the
+location, keeping the sourced quantity — the bisection lands a TIGHT
+interval:
+
+    implied fear  p ∈ [0.10322, 0.10332]   (midpoint 0.1033)
+
+**A ~10% chance of a four-month Hormuz closure prices the world's LNG
+tanks at Japan's observed level.** Target robustness: halve the target
+→ 0.097, double it → 0.131; the answer is "about one in ten" across a
+4× target range, so the location concession is not doing the work.
+
+**The first-order arithmetic explains the number.** A seam tonne is
+two months of cryogenic rent (207.06/6 = 34.51) against p × the
+switchable LNG tranche's value (303.01, `iea_fuelswitch`-derived at
+M18): p* = 34.51/303.01 = **0.114**, against the measured 0.1033 — the
+same object within the freight wedge (the stored tonne also moves
+purchases across months). The implied fear IS the carry-to-value ratio
+of the marginal buyer it protects.
+
+### (c) The decomposition: the fear threshold is per-commodity, ordered by carry
+
+Across the full curve the event branch's unmet falls 67.983 → 28.764:
+**the unmet erased is 39.219 Mt — M36's value-of-foresight figure to
+the digit** — and it equals the all-commodity seam gain tonne for
+tonne (M26's each-tonne-erases-its-own identity, now on the fear
+axis). Its split is the finding: LNG tanks account for 12.537, and the
+remaining 26.68 is the cheap-carry crude channel — **M26's
+SPR-headroom pre-build figure, reappearing as the fear channel that
+prices in at p ≈ 0.005**, long before a single LNG tonne is stored
+(unmet falls 67.98 → 42.42 with the LNG seam still at zero). Crude's
+rent is 21.99/t-yr against LNG's 207.06: the cheap tank hedges at a
+two-hundredth of the fear the cold one needs.
+
+### (d) The divergence re-scored, and what stands
+
+At the implied p the world holds 4.441 Mt at the seam — the QUANTITY
+of fear-priced stock is reproduced — but japan's own tanks hold 0.0
+against the observed 4.803: the M32 divergence stands for japan and
+moves to the world's ledger. The fear sits in southeast_asia (1.35),
+india (1.24), europe_nw (1.05), united_kingdom (0.68), mexico (0.13).
+And the NULL branch dumps the moment the branch resolves quiet
+(japan's post-reveal path 0, 0, 0, 0): a one-shot model retires its
+fear for the year; reality rolls it forward month after month. The
+observed MARCH level needs next month's fear — rolling-horizon
+territory, out of scope, stated.
+
+### (e) The insurance table at the implied p
+
+    hedged, no event      34,437.83     premium     327.71
+    hedged, event         54,430.54     avoided  21,048.06
+    fearless, no event    34,110.12     break-even p 0.01533
+    fearless, event       75,478.60     (= solve_surprise to the digit
+                                         — the Phase 7 cross-check)
+
+At p = 0.1033 the hedge is deep in the money: expected net saving
+≈ 1,880/yr. Break-even ≤ implied p is a THEOREM here (the fearless
+plan is feasible for the hedged programme, so E[hedge] ≤ E[fearless]),
+and the gap between 0.015 and 0.103 is the crude channel again — the
+bundle breaks even long before its dearest component does.
+
+### (f) Sensitivity — the implied p pays the rent and ignores the duration
+
+LNG carry ±20% moves the implied p to **0.127 / 0.079** — near
+one-for-one with the rent (predicted 0.137/0.091 first-order), as the
+carry-to-value reading demands. Event window ±1 month moves it **not
+at all** (identical interval to the digit): the seam decision prices
+the event's ONSET, and the pre-build saturates on two months'
+logistics slack before duration matters — M36's bound, wearing
+probability.
+
+**The honesty clause, stated on every output**: the contemplated event
+is ONE feared future among many consistent with the same stocks. The
+implied p is model-conditional and event-conditional — the same
+epistemic object as an implied volatility — and is NOT a hazard-rate
+claim about the Strait of Hormuz. It is never written into the dataset
+as fact.
