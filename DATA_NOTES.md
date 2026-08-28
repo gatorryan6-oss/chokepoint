@@ -4626,3 +4626,53 @@ ceiling), and by nothing else the sensitivity moved. Zero sign flips.
 bound; a property of the seasonal dataset the surprise inherits, not
 of the stitch), and the cost-side value of foresight (23,030 —
 freight- and penalty-mixed, data-sensitive by nature).
+
+---
+
+## M38 — the probe: the branch on trial (2026-08-27)
+
+Hand-built one-branch-point stochastic LPs (`tools/m38_probe.py`), on
+the SAME toy the M34 probe used — imported, not copied — so every
+cross-check against the surprise stitch is apples to apples. The
+shared block feeds S recourse blocks through the silo, whose seam
+level is now a VARIABLE (the whole difference from Phase 7's stitch,
+where it was a solved constant).
+
+**Every identity the kickoff promised, measured:**
+
+- **The S=1 collapses are exact**: a single certain future — null or
+  shocked — reproduces the plain LP at 0.00e+00 in cost and stock
+  path.
+- **PRECAUTIONARY STORAGE EMERGES, and the threshold is arithmetic.**
+  The last marginal tonne's indifference point (one month's certain
+  carry against p × avoided loss) predicts p* ≈ 0.00202; measured, the
+  hedge holdings are a STAIRCASE — 0 tonnes at p ≤ 0.002, 10 at
+  0.005, the full 30 at 0.01 and beyond — staggered exactly as the
+  tonnes' differing carry vintages demand. In this toy, a one-percent
+  fear buys full insurance.
+- **The conditional price identity is exact in both determinate
+  regimes** (the M29/M34 vertex discipline): at fully-cut event
+  months, (balance dual + shortage-bound dual)/p == PENALTY at
+  0.00e+00 — the M3.5 two-dual identity wearing a probability — and
+  at strictly-interior shortage under a partial (40%) throttle,
+  dual/p == PENALTY at 0.00e+00. Shared months' duals are
+  unconditional and ascend by the carry (the pre-build ladder).
+- **The hedge's echo, worth its own line**: the NULL branch's first
+  month prices NEGATIVE (−1.00 conditional) — insurance gluts the
+  quiet state, M29's surplus-relief mechanism appearing as the price
+  of fear in the future where nothing happens. Real economics
+  (hedged inventories depress calm-state prices), emerging unasked.
+- **Knowing beats hedging beats not hedging**, at every probability
+  tried: Σ p_s × foresight_s ≤ E[hedged] ≤ E[fearless], both
+  feasibility theorems, both to hold on every scenario anyone writes.
+- **The insurance table** at p=0.05: a premium of 160 in the quiet
+  years buys 29,600 of avoided loss in the loud one — break-even
+  p ≈ 0.0054, consistent with the staircase, and the
+  fearless-surprised cell IS the M34 stitch by construction (the
+  engine-level cross-check is M40's).
+- **The year-end cycle bound bites in EVERY branch** (closings 40.0
+  and 40.0 against the year's opening 40.0).
+- **Sizing**: the branched LP is ×1.17 of today's columns for a
+  winter event (S=2, branch month 11), ×1.58 at mid-year, ×1.83 at
+  month 3, ×1.33 for S=3 at month 11. Real milliseconds are M39's to
+  measure.

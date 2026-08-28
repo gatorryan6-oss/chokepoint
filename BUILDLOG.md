@@ -543,6 +543,35 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-27 — M38: The probe — the branch on trial (PHASE 8 BEGINS)
+
+- Shipped: the Phase 8 kickoff (the human said "go" on the deferred
+  list's headline — stochastic risk — and confirmed both structural
+  recommendations: the one-branch-point expected-cost LP, and
+  probabilities as inputs with the implied-fear backtest) and
+  `tools/m38_probe.py` — hand-built branched LPs on the SAME toy M34
+  used (imported, so the stitch cross-checks are apples to apples).
+  Every kickoff identity measured: the S=1 collapses exact
+  (0.00e+00); PRECAUTIONARY STORAGE EMERGES as a staircase (0/10/30
+  tonnes held as p crosses 0.002/0.005/0.01) with the first step
+  landing on the arithmetic indifference point p* = carry/avoided-loss
+  ≈ 0.002; the conditional price identity exact in both determinate
+  regimes — (dual+ub)/p == PENALTY at fully-cut months (the M3.5
+  two-dual identity wearing a probability) and dual/p == PENALTY at
+  interior shortage; knowing <= hedging <= fearless at every p; the
+  insurance table (premium 160 buys 29,600, break-even ~0.0054); the
+  year-end cycle bound biting in EVERY branch; sizing ×1.17–1.83.
+- Deferred: engine work to M39, per the spec.
+- Open bugs: none.
+- Decisions:
+  * **The seam is a VARIABLE now** — the LP chooses the shared closing
+    stock knowing every branch pulls on it; that one change is the
+    whole formulation difference from Phase 7's stitch.
+  * **The hedge's echo recorded**: the null branch's first month
+    prices NEGATIVE — insurance gluts the quiet state (M29's surplus
+    relief as the price of fear where nothing happens). Real
+    economics, emerging unasked; the M40 write-up owns it.
+
 ## 2026-08-27 — M37: The console — the surprise on screen (PHASE 7 COMPLETE)
 
 - Shipped: the "the world learns:" control (from the start / at month
