@@ -25,6 +25,29 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
+- **PHASE 8 IS COMPLETE (M38–M41 all committed, 2026-08-27), and it
+  STOPS HERE for the human's confirmation before Phase 9.** The fear:
+  spec `chokepoint_phase8_kickoff.md`, subject chosen by the human
+  ("go" on the deferred list's headline), both structural
+  recommendations confirmed (one-branch expected-cost LP;
+  probabilities as inputs plus the implied-fear backtest). M38 (the
+  probe — hand-built branched LPs on the M34 toy; precautionary
+  storage emerges as a staircase at the arithmetic indifference point;
+  the conditional price identity exact in both determinate regimes),
+  M39 (the mechanism — `solve_hedged` through the `_build`/`_extract`
+  refactor, ordinary solves bit-exact by snapshot; the seam is a
+  VARIABLE; S=1 delegates literally; knowing <= hedging <= fearless
+  test-armed), M40 (the backtest — the implied fear p in
+  [0.10322, 0.10332]: a ~10% chance of the four-month Hormuz closure
+  prices the world's tanks at Japan's observed 4.803 Mt; the
+  japan-target extraction FAILS IDENTIFIABLY — a world planner insures
+  collectively, reality's stocks are national — and the unmet erased
+  across the curve is M36's 39.219 tonne for tonne, splitting LNG
+  12.537 + crude 26.68: the fear threshold is per-commodity, ordered
+  by the rent on the tank; carry moves the implied p near
+  one-for-one, window length not at all), M41 (the console — "the
+  world fears:", the HEDGED badge, the amended explainer, driven live
+  to the digit).
 - **PHASE 7 IS COMPLETE (M34–M37 all committed, 2026-08-27), and it
   STOPS HERE for the human's confirmation before Phase 8.** The
   surprise: spec `chokepoint_phase7_kickoff.md`, subject chosen by the
@@ -542,6 +565,50 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-27 — M41: The console — the fear on screen (PHASE 8 COMPLETE)
+
+- Shipped: the "the world fears:" row in the console's existing style —
+  the modification list becomes a FEARED future at a probability
+  (default 10.3%, M40's implied fear), revealed at a branch month;
+  POSTed through /api/shock, which STAYS a pure stateless pipe
+  (solve_hedged is deterministic given its inputs, like the other two
+  modes); `vm.contemplated` server-computed in mapview from the
+  SOLUTION's own branch records, with the HEDGED badge following the
+  SERVER's answer, never the inputs; the two knowledge modes refuse to
+  combine (plain-English 400; the client switches the other off
+  visibly); the FORESIGHT_EXPLAINER (shared CLI/console, the M15 rule)
+  now names the hedge mode. Two app tests (the pipe's numbers checked
+  against a direct solve_hedged call, refusals as 400s; the control
+  and explainer shipped). Driven in the live browser:
+  hormuz_2026_timed contemplated at 10.3% / month 3 — expected bill
+  36,497.1 against the 34,110.1 baseline (the premium on screen),
+  branch realized costs 34,437.83 / 54,430.54 and event unmet 36.859
+  matching the M40 scorecard TO THE DIGIT, southeast_asia's stock
+  strip filling 1.348 Mt at the seam (M40's rescore figure for that
+  node), badge swap on mode change with the surprise bill 75,478.6
+  reproduced, zero console errors. Full suite green;
+  `verify.py --restart` PASS.
+- Deferred: nothing new. The Phase 9 leading candidate remains THE
+  VISUAL REDESIGN (named by the Phase 8 kickoff).
+- Open bugs: none.
+- Decisions:
+  * **The checkpoint's japan-strip prediction was OVERTAKEN by M40's
+    finding, and is recorded as such rather than reinterpreted**: the
+    kickoff (written before M40 ran) expected the contemplated winter
+    event to hold stock in JAPAN's strip; M40 measured that the world
+    planner holds its fear in southeast_asia/india/europe_nw and
+    japan's own tanks stay empty at any p. The checkpoint's substance
+    — precautionary holdings visible in the strips, the premium in
+    the bill — is verified on the nodes that DO hold.
+  * **In contemplate mode the view model draws the BASELINE world**:
+    nothing physical changed today, so lanes render open and Hormuz is
+    not greyed — the feared ops still appear as chips, and the
+    only thing that moves is the expected plan. A fear is not a
+    closure.
+
+**PHASE 8 IS COMPLETE (M38–M41 all committed, 2026-08-27), and it
+STOPS HERE for the human's confirmation before Phase 9.**
 
 ## 2026-08-27 — M40: The backtest — the implied fear, extracted
 

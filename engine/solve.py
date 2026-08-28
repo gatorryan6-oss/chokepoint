@@ -69,7 +69,11 @@ FORESIGHT_EXPLAINER = (
     "in and learns a scenario's truth only at its announcement month, "
     "re-planning from the stocks it actually has. Full warning is "
     "exactly this perfect-foresight solve; either way, opening stocks "
-    "are data."
+    "are data. THE HEDGE MODE (M39) prices fear itself: one shared "
+    "present planned against contemplated futures at stated "
+    "probabilities — precautionary stock appears when a feared future "
+    "is likely enough to pay the rent on the tank, and every figure "
+    "it reports is an EXPECTED value over those futures."
 )
 # M23. A store is DATA with provenance, and the rule about when it may be
 # drawn is a statement about the LP rather than about the tank — so the

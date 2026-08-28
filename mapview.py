@@ -1129,6 +1129,11 @@ def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
     # solve. Server-computed like every on-screen number; the JS only
     # shows the badge.
     vm["announced"] = getattr(shocked_sol, "announced", None)
+    # M41: the hedge's futures — None for every ordinary solve, the
+    # Solution's own branch records for a hedged one (name, probability,
+    # branch_month, realized cost, unmet). The badge follows THIS, the
+    # server's answer, never the console's inputs.
+    vm["contemplated"] = getattr(shocked_sol, "branches", None)
 
     # tag each shocked arc with how it changed, for tooltips
     by_key = {(r["edge"], r["commodity"]): r for r in d.flow_changes}

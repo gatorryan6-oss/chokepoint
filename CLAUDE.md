@@ -1025,3 +1025,80 @@ Headless engine CLI (arrives by milestone):
   utilizations, prices (M2).
 - `python -m engine.shock scenarios/suez_closed.json` — impact report
   ranked by who got hurt (M3).
+
+## What M38–M41 added (Phase 8: the fear — probed, then built)
+
+**The mode is a HEDGE: one shared present, several contemplated
+futures.** `shock.solve_hedged(world, branches, branch_month)` —
+branches `{"probability": p, "scenario": ... | None}`, probabilities
+strictly positive summing to 1 (reject, never renormalise), every
+branch's physics starting AT or AFTER the branch month (a branch that
+rewrites the shared past is refused). ONE LP: the head block is the
+BASELINE world's months `1..b-1`, each branch a tail block from
+`_remaining_world(apply(world, scn), b, zero seam)`, and **the seam is
+a VARIABLE** — the shared closing stock, chosen knowing every branch
+pulls on it (the whole formulation difference from Phase 7's stitch,
+where it was a solved constant). Tail objectives and duals are
+p-scaled; `_extract(..., dual_scale=p)` divides them back so a branch's
+conditional prices obey the M17 identity per branch (probed exact at
+M38 in both determinate regimes). The hedged Solution's locked shapes
+carry EXPECTED values, stated everywhere; per-branch conditional
+Solutions ride in `branch_detail`, realized costs in `branches` —
+detail added, never substituted. S=1 DELEGATES literally (bit-exact
+both flavours, test-pinned); v1 limit `branch_month >= 3` (at 2 the
+shared block is a single period, and M23's no-store-columns rule would
+sever the link). `VALID_OPS` stays 8 — fear is a parameter of the
+QUESTION, like the announcement. Theorems test-armed on the real
+dataset: sum_s p_s x foresight_s <= E[hedged] <= E[fearless], the
+fearless event cell being exactly `solve_surprise` (the Phase 7
+cross-check rides along for free). **M39 refactored `solver.solve` into
+`_build` + `linprog` + `_extract` to make block assembly possible
+without duplication — proven bit-exact by a ZERO-differences
+snapshot.** CLI: `--contemplate --probability p --branch-month b`.
+
+**M40 (the backtest; snapshots/fear_scorecard.json): THE IMPLIED FEAR
+IS ~10%, AND THE FAILED HALF IS A FINDING.** The kickoff's extraction —
+what p makes the hedged model hold Japan's observed 4.803 Mt end-Feb
+(JODI) — **fails identifiably**: japan's own tanks stay at ZERO for
+every p (0.76 Mt at p=0.9), because even FORESIGHT drains japan by
+February and parks the pre-build in other nations' spare tanks. A
+world planner insures COLLECTIVELY at the cheapest tank; reality's
+stocks are NATIONAL. **No p can close what p=1 leaves open** — owned
+by the central-planner design. Re-targeted on the world's total LNG
+seam stock (conceding the location, keeping the sourced quantity), the
+extraction lands **p in [0.10322, 0.10332]**, robust to halving or
+doubling the target (0.097/0.131), and explained first-order by
+arithmetic: two months' cryo rent over the switchable tranche value,
+34.51/303.01 = 0.114, less a freight wedge. **The decomposition is the
+depth finding**: across the curve the unmet erased is 39.219 Mt —
+M36's value-of-foresight TO THE DIGIT — equal to the all-commodity
+seam gain tonne for tonne (M26's identity on the fear axis), splitting
+into LNG 12.537 + crude 26.682 (M26's SPR-headroom figure), with the
+cheap-carry crude channel pricing in at p ~ 0.005 long before any LNG
+tonne is stored: **the fear threshold is per-commodity, ordered by the
+rent on the tank.** Insurance at the implied p: premium 327.71 buys
+21,048.06; break-even 0.0153 <= implied p is a THEOREM (fearless is
+feasible for the hedged programme). Sensitivity: carry ±20% moves the
+implied p near one-for-one (0.127/0.079); window ±1 month moves it
+NOT AT ALL — the seam prices the event's ONSET, and the pre-build
+saturates on two months' logistics before duration matters. The
+honesty clause on every output: the implied p is model- and
+event-conditional — an implied volatility, NOT a hazard rate — and is
+never written into the dataset as fact. **The rolling-fear gap is
+recorded, not modelled**: the null branch dumps the moment the branch
+resolves quiet; reality rolls its fear forward — rolling-horizon
+territory, out of scope.
+
+**M41 (the console)**: "the world fears: [nothing / these shocks, at a
+probability]" (default 10.3% — the implied fear) POSTs `contemplate`
+through /api/shock, which STAYS a pure stateless pipe; in contemplate
+mode the view model draws the BASELINE world (a fear is not a closure
+— lanes stay open, the feared ops still chip) with the expected
+Solution on it; the HEDGED badge follows the SERVER's
+`vm.contemplated` (the Solution's own branch records), never the
+inputs; the two knowledge modes refuse to combine in plain English.
+Driven live: branch realized costs and the seam fill match the M40
+scorecard to the digit. **The checkpoint's japan-strip prediction was
+overtaken by M40's finding and recorded as such** — the strips that
+hold are southeast_asia/india/europe_nw, exactly where M40 said the
+fear sits.

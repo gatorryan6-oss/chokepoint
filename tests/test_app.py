@@ -1116,3 +1116,74 @@ def test_the_surprise_control_ships_and_the_explainer_names_the_mode(client):
     assert 'id="surprise-badge"' in html
     assert "SURPRISE MODE" in FORESIGHT_EXPLAINER
     assert "first shocked month" not in FORESIGHT_EXPLAINER
+
+
+# ===================================================================== #
+#  M41 — the fear on screen
+# ===================================================================== #
+
+def test_the_shock_pipe_takes_a_contemplated_risk(client):
+    """M41: /api/shock accepts `contemplate` and stays a pure stateless
+    pipe — the modification list becomes a FEARED future at a
+    probability, the server runs solve_hedged, and the numbers the
+    console shows are its own (checked against a direct engine call).
+    Nothing physical changes today, so the lanes render open; the vm
+    carries `contemplated` (the Solution's own branch records) so the
+    badge follows the SERVER's answer, never the inputs."""
+    import app as appmod
+    from engine import shock as shock_mod
+    if appmod._world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn_path = ROOT / "scenarios" / "hormuz_2026_timed.json"
+    if not scn_path.exists():
+        pytest.skip("hormuz_2026_timed.json is missing")
+    import json as _json
+    mods = _json.loads(scn_path.read_text(encoding="utf-8"))[
+        "modifications"]
+
+    r = client.post("/api/shock", json={
+        "modifications": mods,
+        "contemplate": {"probability": 0.103, "branch_month": 3}})
+    assert r.status_code == 200
+    vm = r.get_json()["vm"]
+    assert vm["contemplated"] and len(vm["contemplated"]) == 2
+    probs = sorted(b["probability"] for b in vm["contemplated"])
+    assert probs == pytest.approx([0.103, 0.897])
+    assert all(b["branch_month"] == 3 for b in vm["contemplated"])
+    assert vm["announced"] is None
+    direct = shock_mod.solve_hedged(appmod._world, [
+        {"probability": 0.897, "scenario": None},
+        {"probability": 0.103, "scenario":
+         {"name": "t", "modifications": mods}}], 3)
+    assert vm["report"]["bill"]["after"] == pytest.approx(
+        direct.total_cost, abs=0.1)
+    # the feared closure has NOT happened: the chokepoint renders open
+    hormuz = next(c for c in vm["chokepoints"] if c["id"] == "hormuz")
+    assert not hormuz.get("closed")
+    # an ordinary run of the same mods: no contemplated branches
+    r2 = client.post("/api/shock", json={"modifications": mods})
+    assert r2.get_json()["vm"]["contemplated"] is None
+    # the two knowledge modes cannot combine — plain-English 400
+    r3 = client.post("/api/shock", json={
+        "modifications": mods, "announced": 3,
+        "contemplate": {"probability": 0.1, "branch_month": 3}})
+    assert r3.status_code == 400
+    assert "cannot combine" in r3.get_json()["error"]
+    # an impossible fear is refused by the engine, as a 400
+    r4 = client.post("/api/shock", json={
+        "modifications": mods,
+        "contemplate": {"probability": 1.0, "branch_month": 3}})
+    assert r4.status_code == 400
+
+
+def test_the_fear_control_ships_and_the_explainer_names_the_mode(client):
+    """The control is in the page, the badge exists to be shown, and the
+    FORESIGHT explainer — shared by CLI and console via engine/solve.py,
+    the M15 rule — now names the hedge mode beside the surprise mode."""
+    from engine.solve import FORESIGHT_EXPLAINER
+    html = client.get("/").get_data(as_text=True)
+    assert 'id="fears-select"' in html
+    assert 'id="fears-prob"' in html
+    assert 'id="hedged-badge"' in html
+    assert "HEDGE MODE" in FORESIGHT_EXPLAINER
+    assert "EXPECTED value" in FORESIGHT_EXPLAINER

@@ -193,6 +193,12 @@ def api_shock():
         "modifications": body.get("modifications"),
     }
     announced = body.get("announced")
+    contemplate = body.get("contemplate")
+    if contemplate and announced is not None and int(announced) > 1:
+        return jsonify({"error":
+                        "a contemplated risk and a late announcement "
+                        "cannot combine — the hedge already reveals its "
+                        "truth at the branch month. Pick one."}), 400
     try:
         actions = shock.plan(_world, scenario)
         shocked = shock.apply(_world, scenario)
@@ -201,14 +207,28 @@ def api_shock():
 
     t0 = time.perf_counter()
     try:
+        # M41: the hedge mode. The modification list becomes a FEARED
+        # future at a probability, revealed at the branch month —
+        # nothing physical changes today, so the view model draws the
+        # BASELINE world and the expected Solution on it. Still a pure
+        # stateless pipe: solve_hedged is deterministic given its
+        # inputs, exactly like the other two modes.
+        if contemplate:
+            p = float(contemplate.get("probability"))
+            b = int(contemplate.get("branch_month"))
+            shot = shock.solve_hedged(_world, [
+                {"probability": 1.0 - p, "scenario": None},
+                {"probability": p, "scenario": scenario}], b)
+            shocked = _world
         # M37: the surprise mode. The pipe stays pure and stateless —
         # solve_surprise is deterministic given (world, scenario,
         # announced), exactly like the ordinary plan -> apply -> solve.
-        if announced is not None and int(announced) > 1:
+        elif announced is not None and int(announced) > 1:
             shot = shock.solve_surprise(_world, scenario, int(announced))
         else:
             shot = solver.solve(shocked)
-    except (solver.SolverError, shock.ScenarioError, ValueError) as e:
+    except (solver.SolverError, shock.ScenarioError,
+            ValueError, TypeError) as e:
         return jsonify({"error": str(e)}), 400
     solve_ms = (time.perf_counter() - t0) * 1000.0
 

@@ -38,6 +38,10 @@ const state = {
   announced: null,   /* M37: when the world learns the scenario's truth.
      null = perfect foresight; 2..T = the surprise mode. POSTed with the
      modification list; the server does everything, this only selects. */
+  contemplate: null, /* M41: the hedge mode. null = the shocks are real;
+     {probability, branch_month} = they are a FEARED future the world
+     plans against. POSTed like `announced`; the server runs
+     solve_hedged and the badge follows ITS answer (vm.contemplated). */
   sel: null,         // {kind, id} of the open panel, so a month change redraws it
 };
 
@@ -793,7 +797,8 @@ async function applyMods() {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({modifications: state.mods,
-                            announced: state.announced}),
+                            announced: state.announced,
+                            contemplate: state.contemplate}),
     });
     const data = await resp.json();
     if (seq !== applySeq) return;   // a newer click superseded this one
@@ -803,6 +808,7 @@ async function applyMods() {
     }
     state.shocked = data;
     updateSurpriseBadge(data.vm.announced);
+    updateHedgedBadge(data.vm.contemplated);
     renderReport(data.vm.report);
     setMode(state.mode === "baseline" ? "shocked" : state.mode);
     setStatus(`re-solved in ${data.solve_ms} ms`);
@@ -1071,7 +1077,63 @@ if (learnsSelect) {
   learnsSelect.addEventListener("change", () => {
     state.announced = learnsSelect.value ? parseInt(learnsSelect.value, 10)
                                          : null;
+    if (state.announced && state.contemplate) {
+      // the two knowledge modes cannot combine (the server refuses the
+      // pair); picking one switches the other off visibly
+      state.contemplate = null;
+      if (fearsSelect) fearsSelect.value = "";
+      syncFearsUI();
+    }
     if (state.mods.length) applyMods();   // re-solve under the new knowledge
     else updateSurpriseBadge(null);
   });
+}
+
+
+/* ---------------- M41: the fear control ---------------- */
+const fearsSelect = document.getElementById("fears-select");
+const fearsParams = document.getElementById("fears-params");
+const fearsProb   = document.getElementById("fears-prob");
+const fearsMonth  = document.getElementById("fears-month");
+const hedgedBadge = document.getElementById("hedged-badge");
+
+function updateHedgedBadge(contemplated) {
+  /* the badge follows the SERVER's answer (vm.contemplated — the hedged
+     Solution's own branch records), never these inputs. A single
+     certain branch is the ordinary solve, so only real hedges badge. */
+  if (hedgedBadge) {
+    hedgedBadge.hidden = !(contemplated && contemplated.length >= 2);
+  }
+}
+
+function syncFearsUI() {
+  if (fearsParams) fearsParams.hidden = !fearsSelect || !fearsSelect.value;
+}
+
+function readFears() {
+  /* build state.contemplate from the inputs; the server validates for
+     real (probability bounds, branch month, past-rewriting branches)
+     and refuses in plain English, which the status line shows */
+  if (!fearsSelect || !fearsSelect.value) { state.contemplate = null; return; }
+  state.contemplate = {
+    probability: parseFloat(fearsProb.value) / 100.0,
+    branch_month: parseInt(fearsMonth.value, 10),
+  };
+  if (state.announced) {
+    state.announced = null;
+    if (learnsSelect) learnsSelect.value = "";
+    updateSurpriseBadge(null);
+  }
+}
+
+if (fearsSelect) {
+  const onFears = () => {
+    readFears();
+    syncFearsUI();
+    if (state.mods.length) applyMods();   // re-solve under the new fear
+    else updateHedgedBadge(null);
+  };
+  fearsSelect.addEventListener("change", onFears);
+  fearsProb.addEventListener("change", onFears);
+  fearsMonth.addEventListener("change", onFears);
 }
