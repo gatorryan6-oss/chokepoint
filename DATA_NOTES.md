@@ -4563,3 +4563,66 @@ M36 backtest must not accidentally build.
   T'-period tail world with every annual rate scaled by T'/T
   reproduces the full LP's monthly quantities to 0.0e+00 — the M35
   constructor's whole job, stated as one line.
+
+---
+
+## M36 — the foresight backtest: what knowing was worth (2026-08-27)
+
+Instrument `tools/m36_foresight.py`; stored product
+`snapshots/foresight_scorecard.json`; earned parts pinned by
+`test_the_foresight_backtest_direction_holds`. Like-with-like, new
+axis: a surprise figure may only be compared against its SAME-WINDOW
+foresight twin — never across windows, never against the permanent
+shock.
+
+### (a) The 2026 strait, told when
+
+| announced | unmet Mt | no-release | pre-build before the window |
+|---|---|---|---|
+| month 1 (full warning) | 28.76 | 52.23 | **39.22** |
+| month 2 | 52.58 | 76.04 | 15.41 |
+| month 3 (at onset) | 67.98 | 91.45 | 0.00 |
+
+**THE VALUE OF FORESIGHT IS THE PRE-BUILD, TONNE FOR TONNE**: losing
+all warning costs 39.2191 Mt of unmet demand, and full warning
+pre-built 39.2191 Mt — residual 0.0. M26's
+each-channel-erases-exactly-its-own-volume identity, reappearing on
+the information axis: under a binding ceiling every pre-built tonne is
+a served tonne, so the warning is worth exactly what you build with
+it. **The release channel survives surprise fully** — the
+authorisation arrives with the news and erases exactly its own volume
+(23.4652) at every announcement month, residual 0.0. The knowledge
+term is the same with or without the release (39.22 both ways —
+the two channels stay independent under the information axis too).
+
+**The M32 separation delivered**: M32's window sweep moved season and
+lead together; holding this window (3–6) fixed and moving only the
+knowledge, the shock-alone pair is foreseen 52.23 vs surprise 91.45 —
+a pure knowledge term of 39.22 Mt, season removed.
+
+### (b) The 2022 release, under its sourced announcement calendar
+
+Reality announced on March 1 (`doe_spr_history`), the month the
+scenario's physical ops begin — so `announced = 3` is the historically
+honest run, and the surprise run is the more faithful backtest.
+Result: **2022 is KNOWLEDGE-INSENSITIVE — foresight and the sourced
+surprise agree to the digit** (cost delta 0.0; 24.5566 Mt drawn, 100.0%
+of the authorisation, peak month 3, both runs). The expectation stated
+in advance (the early-dump stands, being carry-driven) held — and more:
+the whole answer never depended on when the world knew, because a
+no-scarcity event gives the early months nothing worth doing. M25's
+reading, confirmed from a new axis.
+
+### (c) Sensitivity — robust to the point of rigidity
+
+SPR carry ±20% and window length ±1 month all return the value of
+foresight IDENTICAL to the fourth decimal (39.2191). Not a bug, a
+finding: the number is pinned by what the two warning months can
+physically pre-build (their logistics slack against the coming
+ceiling), and by nothing else the sensitivity moved. Zero sign flips.
+
+**Recorded, not pinned**: the December spillover (months short include
+12 in every 2026 run — the tail honouring the silo's year-end closing
+bound; a property of the seasonal dataset the surprise inherits, not
+of the stitch), and the cost-side value of foresight (23,030 —
+freight- and penalty-mixed, data-sensitive by nature).

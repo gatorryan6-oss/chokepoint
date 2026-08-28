@@ -531,6 +531,37 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-27 — M36: The backtest — what knowing was worth
+
+- Shipped: `tools/m36_foresight.py` and
+  `snapshots/foresight_scorecard.json`. (a) The 2026 strait told when:
+  unmet 28.76 / 52.58 / 67.98 Mt at three / one / zero months'
+  warning — and THE VALUE OF FORESIGHT IS THE PRE-BUILD, TONNE FOR
+  TONNE (39.2191 both, residual 0.0): M26's channel identity
+  reappearing on the information axis. The release channel survives
+  surprise fully (erases exactly its own 23.4652 at every announcement
+  month — the authorisation arrives with the news). The M32 separation
+  delivered: same window, shock alone, foreseen 52.23 vs surprise
+  91.45 — a pure knowledge term of 39.22, season removed. (b) 2022
+  under its SOURCED announcement calendar (March 1, doe_spr_history):
+  KNOWLEDGE-INSENSITIVE to the digit — the stated-in-advance
+  expectation (the early-dump is carry-driven) held, and more: a
+  no-scarcity event gives the early months nothing worth doing, so
+  knowing early was worth exactly nothing. (c) Sensitivity: carry
+  ±20%, window ±1 month — the value of foresight identical to the
+  fourth decimal, pinned by the warning months' logistics slack and
+  nothing else; zero sign flips. Direction test added; full suite
+  green.
+- Deferred: nothing.
+- Open bugs: none.
+- Decisions:
+  * **The like-with-like rule gains its information axis**: a surprise
+    figure may only be compared against its SAME-WINDOW foresight
+    twin. The direction test pins the identities, not the raw bands.
+  * **The December spillover is recorded, not pinned**: the tail
+    honours the silo's year-end bound — a property of the seasonal
+    dataset the surprise inherits, owned there.
+
 ## 2026-08-27 — M35: The mechanism — solve_surprise, built as probed
 
 - Shipped: `shock.solve_surprise(world, scenario, announced)` — the

@@ -1,0 +1,147 @@
+{
+ "what": "M36 \u2014 the foresight backtest: the same shocks under less knowledge",
+ "built_with": "tools/m36_foresight.py",
+ "like_with_like": "a surprise figure may only be compared against its SAME-WINDOW foresight twin",
+ "hormuz_2026": {
+  "window": [
+   3,
+   6
+  ],
+  "sweep": {
+   "announced_1": {
+    "cost": 52448.8072,
+    "unmet_mt": 28.7642,
+    "unmet_by_commodity": {
+     "crude_oil": 18.6365,
+     "lng": 10.1277,
+     "grain": 0
+    },
+    "unmet_no_release_mt": 52.2294,
+    "release_erases_mt": 23.4652,
+    "prebuild_before_window_mt": 39.2191,
+    "spr_draw_by_month": {
+     "3": 17.0418,
+     "4": 12.5913,
+     "5": 11.4,
+     "6": 9.1146
+    },
+    "months_short": [
+     3,
+     4,
+     5,
+     6,
+     12
+    ]
+   },
+   "announced_2": {
+    "cost": 64896.9683,
+    "unmet_mt": 52.5769,
+    "unmet_by_commodity": {
+     "crude_oil": 31.9777,
+     "lng": 20.5992,
+     "grain": 0
+    },
+    "unmet_no_release_mt": 76.0421,
+    "release_erases_mt": 23.4652,
+    "prebuild_before_window_mt": 15.4064,
+    "spr_draw_by_month": {
+     "3": 12.1821,
+     "4": 10.3708,
+     "5": 8.5416,
+     "6": 5.7119
+    },
+    "months_short": [
+     3,
+     4,
+     5,
+     6,
+     12
+    ]
+   },
+   "announced_3": {
+    "cost": 75478.6,
+    "unmet_mt": 67.9833,
+    "unmet_by_commodity": {
+     "crude_oil": 45.3189,
+     "lng": 22.6644,
+     "grain": 0
+    },
+    "unmet_no_release_mt": 91.4485,
+    "release_erases_mt": 23.4652,
+    "prebuild_before_window_mt": 0.0,
+    "spr_draw_by_month": {
+     "3": 8.5416,
+     "4": 5.756,
+     "5": 5.7119,
+     "6": 3.4557
+    },
+    "months_short": [
+     3,
+     4,
+     5,
+     6,
+     12
+    ]
+   }
+  },
+  "headline": {
+   "value_of_foresight_unmet_mt": 39.2191,
+   "value_of_foresight_cost": 23029.7928,
+   "authorised_mt": 23.4652,
+   "release_identity_residual_by_a": {
+    "announced_1": 0.0,
+    "announced_2": 0.0,
+    "announced_3": 0.0
+   },
+   "m32_separation": {
+    "note": "M32's window sweep moved season and lead together (82.7 Mt at window 1-4 vs 37.9 at 9-12, shock alone). Holding THIS window (3-6) fixed and moving only knowledge: foreseen shock-alone vs surprise-at-onset shock-alone \u2014 the pure knowledge term, season removed.",
+    "foreseen_no_release_mt": 52.2294,
+    "surprise_no_release_mt": 91.4485
+   }
+  }
+ },
+ "spr_2022": {
+  "foresight": {
+   "cost": 34412.4539,
+   "unmet_mt": 0,
+   "spr_drawn_mt": 24.5566,
+   "share_of_authorisation": 1.0,
+   "spr_draw_by_month": {
+    "3": 16.015,
+    "4": 8.5416
+   },
+   "peak_draw_month": 3
+  },
+  "announced_3_sourced": {
+   "cost": 34412.4539,
+   "unmet_mt": 0,
+   "spr_drawn_mt": 24.5566,
+   "share_of_authorisation": 1.0,
+   "spr_draw_by_month": {
+    "3": 16.015,
+    "4": 8.5416
+   },
+   "peak_draw_month": 3
+  },
+  "value_of_foresight_cost": 0.0,
+  "expectation_stated_in_advance": "the early-dump stands under surprise \u2014 it was carry-driven (M25: no monthly price step covers 1.83/t-month) and surprise does not change the carry. Peak month and share are recorded either way; a move is a finding."
+ },
+ "sensitivity": {
+  "base_value_of_foresight_unmet_mt": 39.2191,
+  "cases": {
+   "spr_carry_+20%": {
+    "value_of_foresight_unmet_mt": 39.2191
+   },
+   "spr_carry_-20%": {
+    "value_of_foresight_unmet_mt": 39.2191
+   },
+   "window_-1_month": {
+    "value_of_foresight_unmet_mt": 39.2191
+   },
+   "window_+1_month": {
+    "value_of_foresight_unmet_mt": 39.2191
+   }
+  },
+  "sign_flips": []
+ }
+}

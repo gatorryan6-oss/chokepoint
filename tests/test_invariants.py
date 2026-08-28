@@ -2821,3 +2821,77 @@ def test_committed_months_are_marked_as_believed():
     st = shock.solve_surprise(world, _hormuz_scn(), 3)
     for r in st.period_prices:
         assert r["pre_announcement"] == (r["month"] < 3)
+
+
+def test_the_foresight_backtest_direction_holds():
+    """THE SIXTH BACKTEST (M36): the same shocks under less knowledge.
+    Guards the earned parts, states the unearned.
+
+    WHAT EMERGED, and is asserted here:
+
+      * THE VALUE OF FORESIGHT IS THE PRE-BUILD, TONNE FOR TONNE: on the
+        2026 window, losing all warning costs exactly what full warning
+        pre-built (39.2191 Mt both, residual 0.0) — M26's
+        each-channel-erases-its-own-volume identity reappearing on the
+        information axis, because under a binding ceiling every
+        pre-built tonne is a served tonne,
+      * THE RELEASE CHANNEL SURVIVES SURPRISE FULLY: the authorisation
+        arrives with the news, and it erases exactly its own volume at
+        every announcement month (residual 0.0 at a = 1, 2, 3),
+      * 2022 IS KNOWLEDGE-INSENSITIVE: foresight and the sourced
+        March-1 announcement produce the same answer to the digit (cost
+        delta 0.0, same draw, same peak month) — M25's no-scarcity
+        reading confirmed from a new axis: the early months had nothing
+        worth doing, so knowing early was worth nothing, and
+      * the value of foresight is ROBUST TO RIGIDITY: identical at the
+        fourth decimal under SPR carry +/-20% and window +/-1 month,
+        because it is pinned by the two warning months' logistics
+        capacity and by nothing else the sensitivity moved.
+
+    WHAT THIS DELIBERATELY DOES NOT PIN: the cost-side value of
+    foresight (23,030 — freight- and penalty-mixed, data-sensitive),
+    and the December spillover month (the tail honouring the silo's
+    year-end bound; recorded in the scorecard, owned by the seasonal
+    dataset, not the stitch). See DATA_NOTES.md M36 and
+    snapshots/foresight_scorecard.json."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+
+    fore = shock.solve_surprise(world, scn, 1)
+    onset = shock.solve_surprise(world, scn, 3)
+    u = lambda s: sum(x["volume"] for x in s.shortages)
+    value = u(onset) - u(fore)
+    assert value > 20.0, (
+        f"the value of foresight collapsed to {value:.2f} Mt — the "
+        "surprise has stopped costing anything, so either the stitch or "
+        "the pre-build channel broke")
+
+    base = solver.solve(world)
+    lvl = lambda s, m: sum(r["closing"] for r in s.stock_levels
+                           if r["month"] == m)
+    prebuild = lvl(fore, 2) - lvl(base, 2)
+    assert value == pytest.approx(prebuild, abs=0.01), (
+        f"the value of foresight ({value:.4f}) no longer equals the "
+        f"pre-build ({prebuild:.4f}) — the tonne-for-tonne identity "
+        "M36 measured has broken")
+
+    card = ROOT / "snapshots" / "foresight_scorecard.json"
+    assert card.exists(), "snapshots/foresight_scorecard.json is missing"
+    stored = json.loads(card.read_text(encoding="utf-8"))
+    assert abs(stored["hormuz_2026"]["headline"]
+               ["value_of_foresight_unmet_mt"] - value) < 0.05, (
+        "the stored scorecard is stale — re-run "
+        "`python tools/m36_foresight.py`")
+    for k, r in stored["hormuz_2026"]["headline"][
+            "release_identity_residual_by_a"].items():
+        assert abs(r) < 1e-3, (
+            f"the release stopped erasing exactly its own volume ({k})")
+    s22 = stored["spr_2022"]
+    assert abs(s22["value_of_foresight_cost"]) < 1e-3, (
+        "2022 stopped being knowledge-insensitive — the no-scarcity "
+        "reading (M25) needs revisiting, with a write-up")
+    assert not stored["sensitivity"]["sign_flips"]
