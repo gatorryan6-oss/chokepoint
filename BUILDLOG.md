@@ -25,8 +25,20 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
-- **PHASE 6 IS COMPLETE (M28–M33 all committed, 2026-08-27), and it
-  STOPS HERE for the human's confirmation before Phase 7.** The
+- **PHASE 7 IS COMPLETE (M34–M37 all committed, 2026-08-27), and it
+  STOPS HERE for the human's confirmation before Phase 8.** The
+  surprise: spec `chokepoint_phase7_kickoff.md`, subject chosen by the
+  human, both structural recommendations confirmed. M34 (the probe —
+  the stitch validated on hand LPs, every identity measured), M35 (the
+  mechanism — `solve_surprise`, the reductions and both theorems
+  test-armed, ordinary solves bit-exact by snapshot), M36 (the
+  backtest — THE VALUE OF FORESIGHT IS THE PRE-BUILD, tonne for tonne:
+  39.2191 Mt both, residual 0.0; the release channel survives surprise
+  fully; 2022 knowledge-insensitive to the digit under its sourced
+  announcement calendar; sensitivity rigid at the fourth decimal), M37
+  (the console — "the world learns:", the SURPRISE badge, the amended
+  explainer, driven live to the digit).
+- **PHASE 6 IS COMPLETE (M28–M33 all committed, 2026-08-27).** The
   seasons: spec `chokepoint_phase6_kickoff.md`, confirmed 2026-08-26.
   M28 (sourcing pass — the shapes, and the LNG tank number LANDED),
   M29 (the probe; the human chose the per-store boundary rule off its
@@ -530,6 +542,33 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 ---
 
 ## Milestones
+
+## 2026-08-27 — M37: The console — the surprise on screen (PHASE 7 COMPLETE)
+
+- Shipped: the "the world learns:" control (from the start / at month
+  N) in the console's existing style, POSTing `announced` through
+  /api/shock — which STAYS a pure stateless pipe (solve_surprise is
+  deterministic given its inputs); `vm.announced` server-computed in
+  mapview (the M4 rule) with the SURPRISE badge following the SERVER's
+  answer, never the select; plain-English refusals arrive as 400s the
+  status line shows; the FORESIGHT_EXPLAINER (shared CLI/console, the
+  M15 rule) now names the surprise mode and DROPS its stale "month 1 is
+  the first shocked month" claim, wrong since M26 measured pre-build.
+  Two app tests (the pipe's numbers checked against a direct
+  solve_surprise call; the control and explainer shipped). Driven in
+  the live browser: hormuz_2026_timed loaded from the picker at
+  52,448.8, "at month 3" selected — 75,478.6, the engine's number to
+  the digit, badge shown, ZERO console errors. verify --restart PASS;
+  full suite green. No restyle.
+- Deferred: nothing.
+- Open bugs: none.
+- Decisions:
+  * **The badge follows vm.announced, never the select** — one source
+    of truth, the solve that actually ran.
+
+**PHASE 7 IS COMPLETE (M34–M37 all committed), and it STOPS HERE for
+the human's confirmation before Phase 8 — the spec says so in as many
+words.**
 
 ## 2026-08-27 — M36: The backtest — what knowing was worth
 

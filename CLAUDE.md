@@ -881,6 +881,70 @@ drain first-chance and rebuild last-minute — a riskless model holds
 stock only for arbitrage or a bound; reality fears the tail. Stated,
 not tuned.
 
+## What M34–M37 added (Phase 7: the surprise — what knowing is worth)
+
+**The mode is a SURPRISE solve, not a myopic one** (the human chose it,
+2026-08-27): the CALENDAR is known to everyone — harvests and winters
+are what a calendar is — but the SHOCK is not. `shock.solve_surprise(
+world, scenario, announced)` stitches two pure LP stages: believe the
+baseline, commit months 1..a-1, learn the WHOLE truth at month `a`
+(shock, duration, authorisation together), re-plan from the seam. No
+hand-written policy rule — the M23 rejection of myopia honoured; pure
+month-by-month myopia kills storage by construction and was never
+built. **`solve()` is untouched** (its one-argument test survives
+verbatim; solve_surprise's own signature is pinned); `VALID_OPS` stays
+8 — the announcement is a parameter of the QUESTION.
+
+**The machinery, probed at M34 before built (tools/m34_probe.py):**
+`_remaining_world` scales every annual RATE by T'/T (levels never),
+slices profiles unrescaled, re-bases period state and authorizations,
+compounds loss rates exactly, and `Store.year_opening`
+(instrumentation-only, default None ≡ today bit-exact) carries the
+YEAR's opening across the seam for BOTH boundary rules — a cycle
+store's closing bound and a floor store's floor are year-scale facts,
+and a spare tank's transient seam stock must not become its floor.
+`Solution.period_costs` (the bill by month, sums to total within tie
+drift) and `Solution.announced` ride beside the locked shapes.
+**Reductions and theorems, all test-armed**: announced=1 IS perfect
+foresight BIT-EXACT; a surprise that never comes changes nothing
+(time-consistency); surprise >= foresight ALWAYS (the stitched plan is
+feasible for the full LP); earlier news never hurts (monotone in a).
+**Prices are STAGE-LOCAL duals**: post-announcement months' duals ARE
+the derivative (3e-08 in determinate regimes; the OLD kink kinds
+survive the stitch unchanged — store-exactly-empty, and the staircase
+corner where pre-build is exactly exhausted); committed months carry
+the BELIEVED plan's duals marked `pre_announcement` — the seam term is
+real and measured, and its "correction" is exactly as vertex-unstable
+as the kinks, so it is labelled, never invented.
+
+**M36 (the backtest; snapshots/foresight_scorecard.json): THE VALUE OF
+FORESIGHT IS THE PRE-BUILD, TONNE FOR TONNE.** On the 2026 window,
+losing all warning costs 39.2191 Mt unmet and full warning pre-built
+39.2191 Mt — residual 0.0: M26's each-channel-erases-its-own-volume
+identity on the information axis. Unmet 28.76 / 52.58 / 67.98 at
+three / one / zero months' warning. The release channel survives
+surprise fully (erases exactly its 23.4652 at every a — the
+authorisation arrives WITH the news). **2022 is KNOWLEDGE-INSENSITIVE
+to the digit** under its sourced announcement calendar (March 1,
+doe_spr_history): a no-scarcity event gives the early months nothing
+worth doing — M25's reading confirmed from a new axis. Sensitivity
+(SPR carry ±20%, window ±1 month): the value of foresight IDENTICAL to
+the fourth decimal — pinned by the warning months' logistics slack and
+nothing else. **Like-with-like gains an information axis: a surprise
+figure may only be compared against its SAME-WINDOW foresight twin.**
+The December spillover (tail honouring the silo's year-end bound) is
+recorded, owned by the seasonal dataset.
+
+**M37 (the console)**: "the world learns: [from the start / at month
+N]" POSTs `announced` through /api/shock, which STAYS a pure stateless
+pipe; the SURPRISE badge follows the SERVER's `vm.announced`, never
+the select; the FORESIGHT_EXPLAINER (shared CLI/console, the M15 rule)
+now names the mode — and its stale "month 1 is the first shocked
+month" claim, wrong since M26's pre-build, is gone. CLI:
+`python -m engine.shock <scenario> --announced N`. Driven live:
+52,448.8 foresight → 75,478.6 at-onset, the engine's number to the
+digit, zero console errors.
+
 ## What M32–M33 added (the backtest, and the seasons on screen)
 
 **M32 — the first backtest to score the BASELINE**

@@ -192,6 +192,7 @@ def api_shock():
         "source_file": "the shock console",
         "modifications": body.get("modifications"),
     }
+    announced = body.get("announced")
     try:
         actions = shock.plan(_world, scenario)
         shocked = shock.apply(_world, scenario)
@@ -200,8 +201,14 @@ def api_shock():
 
     t0 = time.perf_counter()
     try:
-        shot = solver.solve(shocked)
-    except solver.SolverError as e:
+        # M37: the surprise mode. The pipe stays pure and stateless —
+        # solve_surprise is deterministic given (world, scenario,
+        # announced), exactly like the ordinary plan -> apply -> solve.
+        if announced is not None and int(announced) > 1:
+            shot = shock.solve_surprise(_world, scenario, int(announced))
+        else:
+            shot = solver.solve(shocked)
+    except (solver.SolverError, shock.ScenarioError, ValueError) as e:
         return jsonify({"error": str(e)}), 400
     solve_ms = (time.perf_counter() - t0) * 1000.0
 

@@ -339,3 +339,6 @@ button.monthlink {
   color: inherit; font: inherit; text-decoration: underline dotted;
 }
 button.monthlink:hover { color: var(--lng); }
+
+/* M37: the surprise badge — the console's existing amber, no restyle */
+.console-label.warn { color: var(--amber); }

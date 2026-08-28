@@ -1056,3 +1056,63 @@ def test_the_seasonal_page_stays_under_a_measured_ceiling(client):
     assert len(html) < 1_400_000, (
         f"the page is {len(html):,} bytes against M33's measured 868 KB "
         "— re-measure and decide, don't just raise the number")
+
+
+# ===================================================================== #
+#  M37 — the surprise on screen
+# ===================================================================== #
+
+def test_the_shock_pipe_takes_an_announcement(client):
+    """M37: /api/shock accepts `announced` and stays a pure stateless
+    pipe — the surprise solve is deterministic given its inputs, and the
+    numbers the console shows are solve_surprise's own (checked against
+    a direct engine call). The vm carries `announced` so the badge
+    follows the SERVER's answer, never the select."""
+    import app as appmod
+    from engine import shock as shock_mod
+    if appmod._world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn_path = ROOT / "scenarios" / "hormuz_2026_timed.json"
+    if not scn_path.exists():
+        pytest.skip("hormuz_2026_timed.json is missing")
+    import json as _json
+    mods = _json.loads(scn_path.read_text(encoding="utf-8"))[
+        "modifications"]
+
+    r = client.post("/api/shock", json={"modifications": mods,
+                                        "announced": 3})
+    assert r.status_code == 200
+    vm = r.get_json()["vm"]
+    assert vm["announced"] == 3
+    direct = shock_mod.solve_surprise(
+        appmod._world, {"name": "t", "modifications": mods}, 3)
+    assert vm["report"]["bill"]["after"] == pytest.approx(
+        direct.total_cost, abs=0.1)
+    # foresight run: no announced -> vm.announced is None, bill differs
+    r2 = client.post("/api/shock", json={"modifications": mods})
+    vm2 = r2.get_json()["vm"]
+    assert vm2["announced"] is None
+    assert vm2["report"]["bill"]["after"] < vm["report"]["bill"]["after"], (
+        "the surprise bill is not above the foresight bill on screen — "
+        "the theorem holds in the engine, so the console is showing the "
+        "wrong solve")
+    # a refusal arrives as a plain-English 400, not a stack trace
+    r3 = client.post("/api/shock", json={"modifications": mods,
+                                         "announced": 9})
+    assert r3.status_code == 400
+    assert "physically" in r3.get_json()["error"] or "first month" in \
+        r3.get_json()["error"]
+
+
+def test_the_surprise_control_ships_and_the_explainer_names_the_mode(client):
+    """The control is in the page, the badge exists to be shown, and the
+    FORESIGHT explainer — shared by CLI and console via engine/solve.py,
+    the M15 rule — now names the surprise mode instead of claiming
+    'month 1 is the first shocked month', which M26's pre-build had
+    already made stale."""
+    from engine.solve import FORESIGHT_EXPLAINER
+    html = client.get("/").get_data(as_text=True)
+    assert 'id="learns-select"' in html
+    assert 'id="surprise-badge"' in html
+    assert "SURPRISE MODE" in FORESIGHT_EXPLAINER
+    assert "first shocked month" not in FORESIGHT_EXPLAINER

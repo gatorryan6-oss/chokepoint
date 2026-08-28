@@ -35,6 +35,9 @@ const state = {
   shocked: null,     // the last /api/shock response ({vm, svg, solve_ms})
   mode: "baseline",  // baseline | shocked | delta
   month: null,       // null = the whole year; 1..T = one month
+  announced: null,   /* M37: when the world learns the scenario's truth.
+     null = perfect foresight; 2..T = the surprise mode. POSTed with the
+     modification list; the server does everything, this only selects. */
   sel: null,         // {kind, id} of the open panel, so a month change redraws it
 };
 
@@ -789,7 +792,8 @@ async function applyMods() {
     const resp = await fetch("/api/shock", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({modifications: state.mods}),
+      body: JSON.stringify({modifications: state.mods,
+                            announced: state.announced}),
     });
     const data = await resp.json();
     if (seq !== applySeq) return;   // a newer click superseded this one
@@ -798,6 +802,7 @@ async function applyMods() {
       return;
     }
     state.shocked = data;
+    updateSurpriseBadge(data.vm.announced);
     renderReport(data.vm.report);
     setMode(state.mode === "baseline" ? "shocked" : state.mode);
     setStatus(`re-solved in ${data.solve_ms} ms`);
@@ -1050,3 +1055,23 @@ panelReport.addEventListener("click", e => {
 
 refreshScenarioList();
 updateMonthUI();
+
+
+/* ---------------- M37: the surprise control ---------------- */
+const learnsSelect = document.getElementById("learns-select");
+const surpriseBadge = document.getElementById("surprise-badge");
+
+function updateSurpriseBadge(announced) {
+  /* the badge follows the SERVER's answer (vm.announced), never the
+     select — the one source of truth is the solve that actually ran */
+  if (surpriseBadge) surpriseBadge.hidden = !(announced && announced > 1);
+}
+
+if (learnsSelect) {
+  learnsSelect.addEventListener("change", () => {
+    state.announced = learnsSelect.value ? parseInt(learnsSelect.value, 10)
+                                         : null;
+    if (state.mods.length) applyMods();   // re-solve under the new knowledge
+    else updateSurpriseBadge(null);
+  });
+}

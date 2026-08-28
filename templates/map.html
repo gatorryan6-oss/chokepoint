@@ -116,6 +116,27 @@
     <span class="console-label" id="month-readout">the whole year</span>
     <span class="console-label dim" id="month-note"></span>
   </div>
+  {# M37: the surprise mode. The world may learn a scenario's truth
+     late — the value is POSTed with the modification list, the server
+     runs solve_surprise, and everything on screen stays
+     server-computed. The latest legal month is the scenario's first
+     physical month; the server refuses anything later in plain
+     English, which the status line shows. #}
+  <div class="console-row" id="learns-row">
+    <span class="console-label">the world learns:</span>
+    <select id="learns-select"
+            title="when the scenario's truth becomes known — full warning
+is exactly the perfect-foresight solve; anything later commits the
+believed plan's months first (M35)">
+      <option value="" selected>from the start (perfect foresight)</option>
+      {% for m in range(2, vm.periods + 1) %}
+      <option value="{{ m }}">at month {{ m }}</option>
+      {% endfor %}
+    </select>
+    <span class="console-label warn" id="surprise-badge" hidden>
+      SURPRISE — months before the news show the plan the world believed
+    </span>
+  </div>
   {% endif %}
 
   <div class="console-row" id="mods-row" hidden>

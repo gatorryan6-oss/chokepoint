@@ -60,12 +60,16 @@ PREMIUM_EXPLAINER = (
 # the browser and the terminal cannot drift.
 FORESIGHT_EXPLAINER = (
     "This world is solved as ONE programme over its whole horizon, with "
-    "PERFECT FORESIGHT inside it: from the month the trouble starts, "
-    "everyone in the model knows exactly how long it lasts and plans "
-    "optimally. Reality does not work that way — nobody knew in March 2022 "
-    "how long the war would run — so stocks here are drawn down with a "
-    "confidence no real buyer had. There is no pre-shock warm-up either: "
-    "month 1 is the first shocked month, and opening stocks are data."
+    "PERFECT FORESIGHT inside it: everyone in the model knows the whole "
+    "year — including any trouble ahead — from month 1, and plans "
+    "optimally, pre-building stocks in the clear months before a foreseen "
+    "shock. Reality does not work that way — nobody knew in March 2022 "
+    "how long the war would run. THE SURPRISE MODE (M35) prices that "
+    "difference: the world plans against the seasonal year it believes "
+    "in and learns a scenario's truth only at its announcement month, "
+    "re-planning from the stocks it actually has. Full warning is "
+    "exactly this perfect-foresight solve; either way, opening stocks "
+    "are data."
 )
 # M23. A store is DATA with provenance, and the rule about when it may be
 # drawn is a statement about the LP rather than about the tank — so the

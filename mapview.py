@@ -1124,6 +1124,11 @@ def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
     vmax = max((f["volume"] for f in list(base_sol.flows)
                 + list(shocked_sol.flows)), default=0.0)
     vm = view_model(shocked_world, shocked_sol, vmax=vmax, with_months=False)
+    # M37: which month the world learned this scenario's truth — None
+    # for an ordinary (perfect-foresight) solve, 1..T for a surprise
+    # solve. Server-computed like every on-screen number; the JS only
+    # shows the badge.
+    vm["announced"] = getattr(shocked_sol, "announced", None)
 
     # tag each shocked arc with how it changed, for tooltips
     by_key = {(r["edge"], r["commodity"]): r for r in d.flow_changes}
