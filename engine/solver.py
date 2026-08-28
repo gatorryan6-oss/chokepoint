@@ -213,6 +213,15 @@ class Solution:
     period_utilizations: list = field(default_factory=list)
     period_production: list = field(default_factory=list)
     stock_levels: list = field(default_factory=list)
+    # M35: the objective, taken apart BY MONTH — every column group is
+    # period-indexed, so each month's own freight + penalty + relay +
+    # carry is the solver's number, not a reconstruction. Sums to
+    # total_cost exactly (test-pinned; the tie-broken primal can differ
+    # from the first solve's by tie tolerance, so the pin uses the
+    # canonical x for both). The surprise stitch (shock.solve_surprise)
+    # needs it to price a committed month honestly; the timeline could
+    # use it too.
+    period_costs: list = field(default_factory=list)
     # M24: how much of `total_cost` is rent on stock rather than freight on
     # cargo. With the world's tanks curated, this is the majority of the
     # bill and it is CONSTANT unless a scenario authorises a release — so a
@@ -221,6 +230,11 @@ class Solution:
     # levels, never a separate calculation.
     carrying_charge: float = 0.0
     periods: int = 1
+    # M35: which month the world learned the scenario's truth, for a
+    # Solution built by shock.solve_surprise — None for every ordinary
+    # (perfect-foresight) solve. 1 means full warning, which IS perfect
+    # foresight, bit-exact (test-pinned).
+    announced: int | None = None
     status: str = ""
     tie_broken: bool = True
 
@@ -565,7 +579,11 @@ def solve(world):
         st = store_of[(nid, c, j)]
         lo = st.floor_in(t)
         if getattr(st, "boundary", "floor") == "cycle" and t == T - 1:
-            lo = max(lo, st.initial)
+            # the closing bound is the YEAR's opening — on a stitched
+            # remaining-horizon world (M35) that differs from `initial`,
+            # which there holds the seam level the believed path left
+            lo = max(lo, st.opening_of_year()
+                     if hasattr(st, "opening_of_year") else st.initial)
         bounds[col] = (lo, st.capacity)
 
     # ---- balance equalities, TWO rows per (node, commodity, period) ---
@@ -856,7 +874,9 @@ def solve(world):
         closing = float(x[col])
         floor = st.floor_in(t)
         if getattr(st, "boundary", "floor") == "cycle" and t == T - 1:
-            floor = max(floor, st.initial)   # the closing bound, reported
+            floor = max(floor, st.opening_of_year()
+                        if hasattr(st, "opening_of_year")
+                        else st.initial)     # the closing bound, reported
         stock_levels.append({
             "node": nid, "commodity": c, "store": st.label, "month": t + 1,
             "opening": opening, "closing": closing,
@@ -1000,6 +1020,18 @@ def solve(world):
         carrying_charge += (float(x[col])
                             * store_of[(nid, c, j)].carry_cost / T)
 
+    # M35: the bill by month — every column group's period index is its
+    # key's last element, so the decomposition is mechanical.
+    period_costs = [0.0] * T
+    for groups in (flow_cols, prod_cols, transit_cols, domestic_cols):
+        for key, col in groups.items():
+            period_costs[key[-1]] += float(cost[col] * x[col])
+    for (nid, c, t), cols in short_cols.items():
+        for col in cols:
+            period_costs[t] += float(cost[col] * x[col])
+    for (nid, c, j, t), col in stock_cols.items():
+        period_costs[t] += float(cost[col] * x[col])
+
     return Solution(
         total_cost=float(res.fun),
         flows=flows,
@@ -1015,6 +1047,7 @@ def solve(world):
         period_utilizations=period_utilizations,
         period_production=period_production,
         stock_levels=stock_levels,
+        period_costs=period_costs,
         carrying_charge=carrying_charge,
         periods=T,
         status=str(res.message),

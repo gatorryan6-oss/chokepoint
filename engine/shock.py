@@ -1452,6 +1452,381 @@ def verify_prices(world, solution=None, step=0.01, tolerance=1e-4,
 
 
 # ===================================================================== #
+#  4.5  THE SURPRISE (M35) — the same shock under less knowledge
+# ===================================================================== #
+
+def _shift_origin(origin, months):
+    """'YYYY-MM' advanced by `months`, or None passed through."""
+    if not origin:
+        return origin
+    y, m = int(origin[:4]), int(origin[5:7])
+    m0 = (m - 1) + months
+    return f"{y + m0 // 12:04d}-{m0 % 12 + 1:02d}"
+
+
+def _remaining_world(world, announced, seam_levels):
+    """The horizon from month `announced` on, as its own World (M35).
+
+    THE REPRESENTATION RULE, probed at M34 to 0.0e+00: with T' = T-a+1
+    periods, every ANNUAL RATE is scaled by T'/T so that each remaining
+    month's quantity is numerically identical to the full LP's
+    (annual*(T'/T)*w/T' == annual*w/T). Levels — store capacities and
+    openings — are NOT rates and are not scaled. A store opens at the
+    SEAM level the believed path left behind, its per-period carry and
+    retain are preserved exactly (carry scales with the rate rule;
+    loss_rate compounds, so l' = 1-(1-l)**(T'/T)), and `year_opening`
+    carries the ORIGINAL opening so the cycle rule's closing bound and
+    the floor rule's floor keep their YEAR-scale meaning across the
+    seam. Profiles are sliced without rescaling (their mean-1 convention
+    deliberately does not hold here — this world is built
+    programmatically and never touches the loader). Period-ranged
+    scenario state and authorizations are re-based by -(a-1).
+    Instrumentation for solve_surprise, never a thing a dataset says."""
+    T = solver.periods_of(world)
+    a = announced
+    Tp = T - a + 1
+    scale = Tp / T
+
+    def rekey(by_period, scaled):
+        if by_period is None:
+            return None
+        out = {}
+        for t, v in by_period.items():
+            if t < a - 1:
+                continue
+            if not scaled or v is None:
+                out[t - (a - 1)] = v
+            elif isinstance(v, dict):
+                out[t - (a - 1)] = {k: x * scale for k, x in v.items()}
+            elif isinstance(v, list):
+                out[t - (a - 1)] = list(v)
+            else:
+                out[t - (a - 1)] = v * scale
+        return out or None
+
+    nodes = []
+    for n in world.nodes:
+        stores = {}
+        for comm, held in (n.stores or {}).items():
+            copies = []
+            for st in held:
+                seam = seam_levels.get((n.id, comm, st.label))
+                if seam is None:
+                    seam = st.initial
+                copies.append(Store(
+                    label=st.label, capacity=st.capacity, initial=seam,
+                    carry_cost=st.carry_cost * scale,
+                    loss_rate=1.0 - (1.0 - st.loss_rate) ** scale,
+                    src=st.src, boundary=st.boundary,
+                    year_opening=st.opening_of_year(),
+                    authorizations=tuple(
+                        (max(1, frm - (a - 1)), vol)
+                        for frm, vol in st.authorizations),
+                ))
+            stores[comm] = copies
+        nodes.append(Node(
+            id=n.id, name=n.name, xy=tuple(n.xy),
+            production={c: v * scale for c, v in n.production.items()},
+            consumption={c: v * scale for c, v in n.consumption.items()},
+            tranches=n.tranches, stores=stores,
+            production_by_period=rekey(n.production_by_period, True),
+            consumption_by_period=rekey(n.consumption_by_period, True),
+            production_profile={c: list(p[a - 1:]) for c, p in
+                                (n.production_profile or {}).items()},
+            consumption_profile={c: list(p[a - 1:]) for c, p in
+                                 (n.consumption_profile or {}).items()},
+        ))
+
+    edges = []
+    for e in world.edges:
+        edges.append(Edge(
+            id=e.id, frm=e.frm, to=e.to, cost=e.cost,
+            capacity=None if e.capacity is None else e.capacity * scale,
+            chokepoints=list(e.chokepoints),
+            commodities=list(e.commodities), mode=e.mode,
+            distance_km=e.distance_km,
+            capacity_by_period=rekey(e.capacity_by_period, True),
+            commodities_by_period=rekey(e.commodities_by_period, False),
+        ))
+
+    chokepoints = []
+    for c in world.chokepoints:
+        chokepoints.append(Chokepoint(
+            id=c.id, name=c.name, xy=tuple(c.xy),
+            capacity=c.capacity * scale,
+            capacity_real=c.capacity_real,
+            modelled_share=c.modelled_share,
+            capacity_basis=c.capacity_basis,
+            contested_severity=c.contested_severity,
+            capacity_by_period=rekey(c.capacity_by_period, True),
+            severity_by_period=rekey(c.severity_by_period, False),
+        ))
+
+    return World(commodities=list(world.commodities), nodes=nodes,
+                 edges=edges, chokepoints=chokepoints, raw=world.raw,
+                 warnings=["remaining-horizon world built by "
+                           "solve_surprise — instrumentation, never a "
+                           "dataset"],
+                 war_risk_premium=world.war_risk_premium, periods=Tp,
+                 calendar_origin=_shift_origin(
+                     getattr(world, "calendar_origin", None), a - 1))
+
+
+def first_physical_month(world, scenario):
+    """The earliest month any PHYSICAL change bites. Authorizations are
+    news, not physics — a release can be part of the same announcement —
+    so they do not count."""
+    T = solver.periods_of(world)
+    first = None
+    for act in plan(world, scenario):
+        if act["kind"] == "store_authorization":
+            continue
+        start = act.get("periods", [1, T])[0]
+        first = start if first is None else min(first, start)
+    return first
+
+
+def solve_surprise(world, scenario, announced):
+    """The same scenario, solved under LESS knowledge (M35, probed at
+    M34 before a line of this existed).
+
+    THE INFORMATION SPLIT the whole mode rests on: the CALENDAR is known
+    to everyone — harvests and winters are what a calendar is — but the
+    SHOCK is not. The world plans optimally against the seasonal year it
+    believes in (stage 1: the baseline solve), commits those months, and
+    learns the WHOLE truth — the shock, its duration, any authorization
+    — at month `announced`. From there it re-plans optimally (stage 2: a
+    remaining-horizon solve on the shocked world, every store opening at
+    the level the believed path left behind). Both stages are pure cost
+    minimisation; only the information set changes. No hand-written
+    policy rule anywhere — the M23 rejection of myopic solves honoured.
+
+    Two theorems fall out of the construction, and the invariants suite
+    arms them on every scenario: the stitched plan is feasible for the
+    full-foresight LP, so surprise can NEVER be cheaper than foresight;
+    and earlier news never hurts (cost is monotone in `announced`). Two
+    reductions are pinned: `announced=1` IS perfect foresight (this
+    function literally returns the ordinary solve), and a scenario that
+    changes nothing physical reproduces the baseline within tie-break
+    tolerance (perfect-foresight plans are time-consistent).
+
+    PRICES on a stitched Solution are STAGE-LOCAL duals. A month
+    committed before the announcement carries the BELIEVED plan's dual,
+    marked `pre_announcement: True` on its period_prices record — the
+    realized marginal cost of such a month additionally moves the seam
+    stock the tail inherits, and M34 measured that seam term to be
+    exactly as vertex-unstable as the classic kinks, so it is labelled
+    rather than 'corrected'. Post-announcement months' duals ARE the
+    derivative (probed to 3e-08 in determinate regimes; the old kink
+    kinds survive the stitch unchanged and perturb-and-resolve remains
+    the referee at vertices).
+
+    The believed stage is the BASELINE — and the periodic-baseline
+    invariant (no month short) is what guarantees every stitched
+    shortage lives in the tail, which the tranche bookkeeping below
+    relies on and asserts."""
+    T = solver.periods_of(world)
+    where = scenario.get("name") or "scenario"
+    if T < 2:
+        raise ScenarioError(
+            f"{where}: this world has a single period, so there is no "
+            "month for news to arrive in — a surprise needs a clock. "
+            "Load a world with periods >= 2.")
+    try:
+        a = int(announced)
+    except (TypeError, ValueError):
+        raise ScenarioError(
+            f"announced={announced!r} is not a month") from None
+    s = first_physical_month(world, scenario)
+    if s is None:
+        s = T
+    if not (1 <= a <= s):
+        raise ScenarioError(
+            f"{where}: announced month {a} is outside [1, {s}]. The "
+            f"first month this scenario physically changes is {s}, and "
+            "the physics binds whether or not anyone knows about it — a "
+            "shock discovered AFTER it starts would need the believed "
+            "world to carry constraints it does not believe in "
+            "(discovery lags are out of scope, per the Phase 7 spec). "
+            "announced=1 is full warning, which IS perfect foresight.")
+
+    if a == 1:
+        sol = solver.solve(apply(world, scenario))
+        sol.announced = 1
+        return sol
+
+    base = solver.solve(world)
+    seam = {(r["node"], r["commodity"], r["store"]): r["closing"]
+            for r in base.stock_levels if r["month"] == a - 1}
+    shocked = apply(world, scenario)
+    tail_world = _remaining_world(shocked, a, seam)
+    tail = solver.solve(tail_world)
+
+    def re_month(records):
+        out = []
+        for r in records:
+            r2 = dict(r)
+            r2["month"] = r["month"] + (a - 1)
+            out.append(r2)
+        return out
+
+    head = lambda records: [dict(r) for r in records if r["month"] < a]
+
+    period_flows = head(base.period_flows) + re_month(tail.period_flows)
+    period_shortages = (head(base.period_shortages)
+                        + re_month(tail.period_shortages))
+    period_production = (head(base.period_production)
+                         + re_month(tail.period_production))
+    period_utils = (head(base.period_utilizations)
+                    + re_month(tail.period_utilizations))
+    stock_levels = head(base.stock_levels) + re_month(tail.stock_levels)
+
+    period_prices = []
+    for r in head(base.period_prices):
+        r["pre_announcement"] = True
+        period_prices.append(r)
+    for r in re_month(tail.period_prices):
+        r["pre_announcement"] = False
+        period_prices.append(r)
+
+    # annual aggregates, rebuilt from the stitched months under the
+    # standing conversion rule: quantities SUM, prices demand-share-mean
+    flows_agg = {}
+    for f in period_flows:
+        key = (f["edge"], f["commodity"], f["direction"])
+        rec = flows_agg.setdefault(key, {
+            "edge": f["edge"], "commodity": f["commodity"],
+            "volume": 0.0, "from": f["from"], "to": f["to"],
+            "direction": f["direction"],
+            "chokepoints": list(f["chokepoints"]), "cost": 0.0})
+        rec["volume"] += f["volume"]
+        rec["cost"] += f["cost"]
+    flows = [rec for _, rec in sorted(flows_agg.items())
+             if rec["volume"] > solver.EPS]
+
+    short_agg = {}
+    for r in period_shortages:
+        key = (r["node"], r["commodity"])
+        short_agg[key] = short_agg.get(key, 0.0) + r["volume"]
+    shortages = [{"node": n, "commodity": c, "volume": v}
+                 for (n, c), v in sorted(short_agg.items())
+                 if v > solver.EPS]
+
+    head_short = sum(r["volume"] for r in base.period_shortages
+                     if r["month"] < a)
+    assert head_short <= solver.EPS, (
+        "the believed baseline goes short before the announcement — the "
+        "periodic-baseline invariant this stitch relies on has broken")
+
+    prod_agg = {}
+    for r in period_production:
+        key = (r["node"], r["commodity"])
+        rec = prod_agg.setdefault(key, {"volume": 0.0, "capacity": 0.0})
+        rec["volume"] += r["volume"]
+    for (nid, c), rec in prod_agg.items():
+        n_before = world.node(nid)
+        n_after = shocked.node(nid)
+        rec["capacity"] = (
+            sum(n_before.production_in(c, t) / T for t in range(a - 1))
+            + sum(n_after.production_in(c, t) / T for t in range(a - 1, T)))
+    production_used = [{"node": n, "commodity": c, **rec}
+                       for (n, c), rec in sorted(prod_agg.items())
+                       if rec["volume"] > solver.EPS]
+
+    prices, duals = [], []
+    by_nc = {}
+    for r in period_prices:
+        by_nc.setdefault((r["node"], r["commodity"]), []).append(r)
+    for (nid, c), rows in sorted(by_nc.items()):
+        rows.sort(key=lambda r: r["month"])
+        dems = [r["demand"] for r in rows]
+        total = sum(dems)
+        if total > solver.EPS and any(d != dems[0] for d in dems):
+            wts = [d / total for d in dems]
+        else:
+            wts = [1.0 / T] * len(rows)
+        value = sum(w * r["dual"] for w, r in zip(wts, rows))
+        bound = sum(w * r["shortage_bound_dual"]
+                    for w, r in zip(wts, rows))
+        short = short_agg.get((nid, c), 0.0)
+        duals.append({"node": nid, "commodity": c, "value": value,
+                      "shortage_bound": bound})
+        prices.append({
+            "node": nid, "commodity": c, "price": value + bound,
+            "dual": value, "shortage_bound_dual": bound,
+            "demand": total,
+            "determinate": all(r["determinate"] for r in rows),
+            "cut_off": total > solver.EPS and short >= total - solver.EPS})
+
+    # tranche detail: every stitched shortage lives in the tail (asserted
+    # above), so the tail's rows are the year's rows once their demand is
+    # re-based to the full year and their bound duals re-weighted from
+    # tail-demand shares to full-year shares (a scalar per (node,
+    # commodity): tail demand / full demand).
+    shortage_detail = []
+    for r in tail.shortage_detail:
+        rows = by_nc.get((r["node"], r["commodity"]), [])
+        full_dem = sum(x["demand"] for x in rows)
+        tail_dem = sum(x["demand"] for x in rows if x["month"] >= a)
+        factor = (tail_dem / full_dem) if full_dem > solver.EPS else 1.0
+        demand_full = (r["demand"] / factor) if factor > 0 else r["demand"]
+        shortage_detail.append({
+            **r, "demand": demand_full,
+            "served": max(0.0, demand_full - r["unmet"]),
+            "bound_dual": r["bound_dual"] * factor,
+        })
+
+    util_agg = {}
+    for r in period_utils:
+        rec = util_agg.setdefault(r["chokepoint"], {
+            "chokepoint": r["chokepoint"], "name": r["name"],
+            "used": 0.0, "capacity": 0.0, "congestion_rent": 0.0})
+        rec["used"] += r["used"]
+        rec["capacity"] += r["capacity"]
+        rec["congestion_rent"] += r["congestion_rent"] / T
+    utilizations = []
+    for _, rec in sorted(util_agg.items()):
+        rec["utilization"] = (rec["used"] / rec["capacity"]
+                              if rec["capacity"] else 0.0)
+        utilizations.append(rec)
+
+    committed_cost = sum(base.period_costs[: a - 1])
+    carry_by_store = {(n.id, comm, st.label): st.carry_cost
+                      for n in world.nodes
+                      for comm, held in (n.stores or {}).items()
+                      for st in held}
+    committed_carry = sum(
+        r["closing"] * carry_by_store[(r["node"], r["commodity"],
+                                       r["store"])] / T
+        for r in base.stock_levels if r["month"] < a)
+
+    return solver.Solution(
+        total_cost=committed_cost + tail.total_cost,
+        flows=flows,
+        shortages=shortages,
+        prices=prices,
+        duals=duals,
+        utilizations=utilizations,
+        production_used=production_used,
+        shortage_detail=shortage_detail,
+        period_flows=period_flows,
+        period_prices=period_prices,
+        period_shortages=period_shortages,
+        period_utilizations=period_utils,
+        period_production=period_production,
+        stock_levels=stock_levels,
+        period_costs=list(base.period_costs[: a - 1]) + list(
+            tail.period_costs),
+        carrying_charge=committed_carry + tail.carrying_charge,
+        periods=T,
+        status=f"stitched at month {a}: [{base.status}] then "
+               f"[{tail.status}]",
+        tie_broken=base.tie_broken and tail.tie_broken,
+        announced=a,
+    )
+
+
+# ===================================================================== #
 #  5. THE REPORT
 # ===================================================================== #
 
@@ -1848,6 +2223,13 @@ def main(argv=None):
                    help="list the scenario files in scenarios/")
     p.add_argument("--json", action="store_true",
                    help="dump the whole Diff as JSON instead")
+    p.add_argument("--announced", type=int, default=None, metavar="N",
+                   help="the SURPRISE mode (M35): the world learns this "
+                        "scenario's truth only at month N (1 = full "
+                        "warning, which IS perfect foresight; the latest "
+                        "allowed is the first month the scenario "
+                        "physically changes). Prices before N are the "
+                        "believed plan's, marked as such.")
     p.add_argument("--verify-prices", action="store_true",
                    help="measure every price in the shocked world by adding "
                         "a tonne of demand and re-solving (slow, exact)")
@@ -1893,11 +2275,24 @@ def main(argv=None):
     t0 = time.perf_counter()
     try:
         base = solver.solve(world)
-        shot = solver.solve(shocked)
-    except solver.SolverError as e:
+        if args.announced is not None:
+            shot = solve_surprise(world, combined, args.announced)
+            shocked = apply(world, combined)
+        else:
+            shot = solver.solve(shocked)
+    except (solver.SolverError, ScenarioError) as e:
         print(f"FAIL: {e}", file=sys.stderr)
         return 2
     elapsed = time.perf_counter() - t0
+
+    if args.announced is not None and args.announced > 1:
+        print("SURPRISE — the world learns this scenario's truth at "
+              f"month {args.announced}. Months 1-{args.announced - 1} "
+              "are the plan it believed in (their prices are the "
+              "believed plan's duals); everything after is optimal "
+              "under the news. Full warning (--announced 1) is exactly "
+              "the perfect-foresight report.")
+        print()
 
     if args.json:
         out = diff(base, shot).as_dict()

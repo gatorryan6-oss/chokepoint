@@ -2685,3 +2685,139 @@ def test_the_seasons_backtest_direction_holds():
     assert abs(t["months_5-8"] - t["months_9-12"]) < 1e-3, (
         "the saturation-of-warning finding broke: windows with >= 4 "
         "months of lead time were measured identical to a tonne")
+
+
+# ===================================================================== #
+#  M35 — THE SURPRISE: solve_surprise, its reductions, its theorems.
+#  Probed at M34 (tools/m34_probe.py) before any of this existed.
+# ===================================================================== #
+
+def _hormuz_scn():
+    path = ROOT / "scenarios" / "hormuz_2026_timed.json"
+    if not path.exists():
+        pytest.skip("hormuz_2026_timed.json is missing")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_full_warning_is_perfect_foresight_bit_exact():
+    """THE REDUCTION (M35): announced=1 means the world knew everything
+    from the start, which IS the perfect-foresight model — so
+    solve_surprise at month 1 must return the ordinary solve's answer
+    identically, not approximately. The containment pattern, sixth
+    appearance."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+    fore = solver.solve(shock.apply(world, scn))
+    a1 = shock.solve_surprise(world, scn, 1)
+    assert a1.announced == 1
+    assert a1.total_cost == fore.total_cost
+    assert a1.flows == fore.flows
+    assert a1.prices == fore.prices
+    assert a1.shortages == fore.shortages
+    assert a1.stock_levels == fore.stock_levels
+
+
+def test_a_surprise_that_never_comes_changes_nothing():
+    """TIME-CONSISTENCY (M35, probed at M34 at 0.00e+00 on toys): the
+    tail of an optimal plan is optimal for the tail problem, so a
+    'surprise' carrying no physical change must reproduce the baseline.
+    Ties may legitimately re-break across the seam (the M18 rule), so
+    the pin is the BILL and the PRICES, not the primal bit for bit."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    base = solver.solve(world)
+    noop = {"name": "nothing happens", "modifications": [
+        {"op": "scale_demand", "node": "china", "commodity": "grain",
+         "factor": 1.0}]}
+    st = shock.solve_surprise(world, noop, 4)
+    assert st.total_cost == pytest.approx(base.total_cost, abs=1e-6), (
+        "a surprise that never came changed the bill — the stitch has "
+        "broken time-consistency, which means the seam or the "
+        "remaining-horizon world is wrong")
+    ps = {(p["node"], p["commodity"]): p["price"]
+          for p in base.prices if p["determinate"]}
+    pt = {(p["node"], p["commodity"]): p["price"]
+          for p in st.prices if p["determinate"]}
+    worst = max(abs(pt[k] - v) for k, v in ps.items())
+    assert worst < 1e-6, (
+        f"prices moved by {worst:g} under a non-event")
+
+
+def test_surprise_is_never_cheaper_and_earlier_news_never_hurts():
+    """THE TWO THEOREMS (M35), armed on the shipped backtest scenario.
+    The stitched plan is feasible for the full-foresight LP (nothing
+    physical changes before the announcement), so restricting
+    information cannot cheapen the plan; and a later-announced plan is
+    feasible for every earlier-announced problem, so cost is monotone
+    in the announcement month. A violation is a stitch bug, full stop
+    — these are theorems, not measurements."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+    costs = [shock.solve_surprise(world, scn, a).total_cost
+             for a in (1, 2, 3)]
+    for earlier, later in zip(costs, costs[1:]):
+        assert later >= earlier - 1e-6, (
+            f"earlier news HURT: costs by announcement month are "
+            f"{[round(c, 2) for c in costs]}")
+    assert costs[-1] >= costs[0] - 1e-6
+
+
+def test_the_bill_decomposes_by_month():
+    """period_costs (M35): the objective taken apart by month, the
+    solver's own numbers, summing back to the bill within the tie-break
+    drift M3.5 documented (the canonical primal may differ from the
+    first solve's optimum by 1e-12..1e-10)."""
+    world, sol = _solved_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    assert len(sol.period_costs) == solver.periods_of(world)
+    assert sum(sol.period_costs) == pytest.approx(sol.total_cost,
+                                                  abs=1e-6)
+
+
+def test_the_surprise_rejects_what_it_cannot_mean():
+    """Announced after the physics started would need the believed
+    world to carry constraints it does not believe in (discovery lags
+    are out of scope, per the Phase 7 spec) — refused in plain English,
+    naming the first physical month. And the signature discipline
+    holds: solve() still takes exactly one argument, and
+    solve_surprise's announcement stays a parameter of the QUESTION,
+    never world state."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.solve_surprise(world, scn, 4)
+    assert "first month" in str(e.value) or "physically" in str(e.value)
+    assert set(inspect.signature(solver.solve).parameters) == {"world"}
+    assert set(inspect.signature(shock.solve_surprise).parameters) == \
+        {"world", "scenario", "announced"}
+
+
+def test_committed_months_are_marked_as_believed():
+    """A stitched month's price is the dual of the stage that COMMITTED
+    it. Months before the announcement carry the believed plan's duals
+    — the M34 probe measured the seam term and found its 'correction'
+    exactly as vertex-unstable as the classic kinks, so the honest
+    treatment is a pre_announcement marker, not an invented number."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    st = shock.solve_surprise(world, _hormuz_scn(), 3)
+    for r in st.period_prices:
+        assert r["pre_announcement"] == (r["month"] < 3)

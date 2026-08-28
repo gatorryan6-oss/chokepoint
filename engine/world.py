@@ -73,6 +73,24 @@ class Store:
     # way two contests do. `load()` never reads this from a file; only the
     # `authorize_drawdown` op sets it.
     authorizations: tuple = ()
+    # M35 INSTRUMENTATION state, never dataset state: the YEAR's opening
+    # level, where that differs from `initial`. On a normal world it is
+    # None and everything reads `initial`, bit-exact. The surprise stitch
+    # (shock.solve_surprise) sets it on its remaining-horizon worlds,
+    # where `initial` must hold the SEAM level (what the believed path
+    # left in the tank) while two rules still need the original opening:
+    # a cycle store's closing bound is the YEAR's opening, not the
+    # seam's, and a floor store's floor is likewise the year's opening —
+    # a spare-capacity tank holding transient stock at the seam must not
+    # have that stock frozen into a floor. The loader never reads this
+    # from a file.
+    year_opening: float | None = None
+
+    def opening_of_year(self):
+        """The year's opening level — `initial` except on a stitched
+        remaining-horizon world, where `initial` is the seam."""
+        return self.initial if self.year_opening is None else \
+            self.year_opening
 
     def floor_in(self, period):
         """The lowest level this store may sit at in `period` (0-indexed).
@@ -107,7 +125,7 @@ class Store:
             return 0.0
         allowance = sum(vol for frm, vol in self.authorizations
                         if period + 1 >= frm)
-        return max(0.0, self.initial - allowance)
+        return max(0.0, self.opening_of_year() - allowance)
 
     def retain_per_period(self, periods):
         """The fraction of held stock that survives one period."""

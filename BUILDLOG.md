@@ -531,6 +531,41 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-27 — M35: The mechanism — solve_surprise, built as probed
+
+- Shipped: `shock.solve_surprise(world, scenario, announced)` — the
+  stitch, exactly as M34 validated it: stage 1 believes the baseline
+  and commits months 1..a-1; stage 2 re-solves the remaining horizon on
+  the shocked world via `_remaining_world` (T'/T rate scaling, sliced
+  profiles, re-based period state and authorizations, compounding-exact
+  loss rates, a shifted calendar_origin). `Store.year_opening`
+  (instrumentation-only, default None ≡ today bit-exact — snapshot:
+  ZERO differences) carries the YEAR's opening across the seam for BOTH
+  boundary rules — generalised from the kickoff's `closing_floor` when
+  the build found floor stores need it too (a spare-capacity tank's
+  transient seam stock must not become its floor).
+  `Solution.period_costs` (the bill by month, the solver's own numbers,
+  sum == total within tie drift) and `Solution.announced` added beside
+  the locked shapes. Committed months' prices are the BELIEVED duals,
+  marked `pre_announcement` per the M34 decision. CLI: `--announced N`
+  with a SURPRISE header. Six new invariants: the a=1 bit-exact
+  reduction, no-op time-consistency, both theorems on the shipped
+  backtest, the bill decomposition, plain-English rejections +
+  signature pins, the pre_announcement marking. Full suite green;
+  verify PASS.
+- Deferred: nothing.
+- Open bugs: none.
+- Decisions:
+  * **First real numbers, ahead of M36**: on hormuz_2026_timed,
+    foresight leaves 28.8 Mt unmet; one month's warning 52.6; surprise
+    at onset 68.0 — and the surprise's shortage months include
+    DECEMBER, the tail scrambling to honour the silo's year-end bound
+    with fewer planning months. M36 decomposes all of it.
+  * **The believed stage is the baseline, and the periodic-baseline
+    invariant is what makes the tranche bookkeeping exact**: no month
+    short before the announcement means every stitched shortage lives
+    in the tail (asserted in code, not assumed).
+
 ## 2026-08-27 — M34: The probe — the surprise stitch on trial (PHASE 7 BEGINS)
 
 - Shipped: the Phase 7 kickoff (the human chose the subject and
