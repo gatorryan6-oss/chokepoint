@@ -531,6 +531,41 @@ or a dict, so dataclass-vs-dict is still an open choice at M1.
 
 ## Milestones
 
+## 2026-08-27 — M34: The probe — the surprise stitch on trial (PHASE 7 BEGINS)
+
+- Shipped: the Phase 7 kickoff (the human chose the subject and
+  confirmed both structural recommendations: the SURPRISE STITCH over
+  pure myopia, and minimal console exposure at M37) and
+  `tools/m34_probe.py` — hand-built LPs, the M29 method, no engine code
+  touched. Every kickoff identity measured: a=1 ≡ foresight 0.00e+00;
+  no-shock time-consistency 0.00e+00; the seam exact with the cycle
+  store's year-end bound biting at the ORIGINAL opening (the
+  `closing_floor` design validated); both theorems (surprise >=
+  foresight; earlier news never hurts) across the whole announcement
+  range; the value-of-warning STAIRCASE (unmet 0/0/0/0/20/30 as
+  warning shrinks, saturating at the import channel's spare capacity);
+  an authorisation re-based across the seam correctly; stage-2 prices
+  = duals to 3e-08 in determinate regimes; the engine T'/T
+  representation identity exact.
+- Deferred: engine work to M35, per the spec.
+- Open bugs: none.
+- Decisions:
+  * **Toy-design lesson, the M29 genre**: the first toy's silo covered
+    the whole lean season, so the "strait closure" closed an idle lane
+    and foresight measured worth exactly NOTHING — a null instrument.
+    The M36 backtest must check its shock actually binds on the
+    believed path.
+  * **The old kinks survive the stitch unchanged, and nothing new
+    breaks**: store-exactly-empty (gap = one carry step) and the
+    staircase corner (dual 12 vs measured 996 — the M3 kink wearing
+    the stitch, kept as a labelled exhibit). verify_prices-style
+    perturbation stays the referee.
+  * **Committed months report BELIEVED duals, labelled, not
+    "corrected"**: the seam term is real (+2 to +4 on the toy,
+    measured) and its correction is exactly as vertex-unstable as the
+    exhibit — M35 marks pre-announcement months rather than inventing
+    a number.
+
 ## 2026-08-27 — M33: The console — the seasons on screen (PHASE 6 COMPLETE)
 
 - Shipped: month NAMES, because the dataset earned them — M27's "no

@@ -4507,3 +4507,59 @@ winter overlap** — the no-lead window also sits on the LNG demand
 peak (13.9 vs the constant 10.1). Perfect foresight makes "lead time"
 mean *foreseen* lead time; a real surprise would land like months 1–4
 everywhere, which is the M23 foresight caveat pointed at this table.
+
+---
+
+## M34 — the probe: the surprise stitch on trial (2026-08-27)
+
+Hand-built LPs (`tools/m34_probe.py`), the M29 method pointed at the
+Phase 7 mechanism BEFORE the engine is touched. The toy: a harvest
+world whose silo covers only HALF the lean season, an import channel
+standing in for the world's lanes, and a "strait closure" (imports
+zeroed, calendar months 6–9) the world may learn about early or late.
+The first toy design was a NULL — the silo covered the whole lean
+season, the closure closed an idle lane, and foresight measured worth
+exactly nothing; the redesigned toy is the record because the failure
+mode (a shock the believed plan wasn't exposed to) is exactly what the
+M36 backtest must not accidentally build.
+
+**Every identity the kickoff promised, measured:**
+
+- **a=1 ≡ perfect foresight: 0.00e+00**, stock paths identical — the
+  containment reduction, exact.
+- **A surprise that never comes changes nothing: 0.00e+00** across
+  a ∈ {2,4,6,9} (time-consistency of the optimal plan; on this toy the
+  ties did not even re-break — the engine invariant will still allow
+  tie re-breaks at freight zero, the M18 rule).
+- **The seam is exact**, and the cycle silo's year-end obligation
+  bites at the ORIGINAL opening (closing 40.0000 = the year's opening,
+  while the seam handed over a mid-season level) — the `closing_floor`
+  design validated.
+- **Both theorems hold across the whole announcement range**: surprise
+  ≥ foresight everywhere, cost monotone in the announcement month. And
+  the toy's value-of-warning curve is a STAIRCASE — unmet 0/0/0/0/20/30
+  as warning shrinks from five months to none — saturating exactly
+  where the import channel's spare monthly capacity says it must.
+- **An authorisation re-bases across the seam correctly**: "from month
+  7" announced at month 5 first dips below the pre-auth floor in
+  calendar month 7, never earlier.
+- **Stage-2 (post-announcement) prices ARE the duals** in determinate
+  regimes: worst gap 3.0e-08 (interior shortage) and 7.7e-10 (interior
+  harvest). The gaps elsewhere are the OLD kink kinds surviving the
+  stitch unchanged — a draining cycle store grazing exactly-empty
+  (gap = one carry step, M29's kind 2) and the staircase CORNER where
+  pre-build capacity is exactly exhausted (dual 12 vs measured 996 —
+  the M3 kink wearing the stitch, kept as a labelled exhibit). Nothing
+  NEW breaks; `verify_prices`-style perturbation remains the referee
+  at vertices.
+- **A committed month's price answers the BELIEVED question**, and the
+  realized marginal cost differs by a measured SEAM TERM (+2 to +4 on
+  the toy — carry-scale: the bumped month's draw moves the seam stock
+  the tail inherits). The M35 design decision, made on this
+  measurement: stage-1 months are REPORTED as believed-plan duals with
+  a `pre_announcement` marker — labelled, not "corrected", because the
+  correction is exactly as vertex-unstable as the exhibit above.
+- **The engine representation identity is exact arithmetic**: a
+  T'-period tail world with every annual rate scaled by T'/T
+  reproduces the full LP's monthly quantities to 0.0e+00 — the M35
+  constructor's whole job, stated as one line.
