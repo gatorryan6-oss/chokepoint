@@ -1,81 +1,170 @@
-/* Chokepoint — schematic map styling. Fully offline: system fonts only,
+/* Chokepoint — THE STATISTICAL ATLAS (Phase 9, M42).
+   The map as a printed plate: Minard's flow grammar, engraved hairlines,
+   spot inks on aged paper, every control as printed marginalia.
+   Fully offline: locally-installed faces only, probed on this machine
+   2026-08-29 (Perpetua Titling MT, Century Schoolbook, Franklin Gothic
+   Book, Cambria, Consolas — all present in the Windows font registry);
    no imports, no external anything (enforced by tests/test_invariants.py). */
 
 :root {
-  --ocean: #0c1524;
-  --ocean-deep: #091019;
-  --panel-bg: #111c2e;
-  --line: #22334d;
-  --ink: #dbe4f0;
-  --ink-dim: #8fa1ba;
-  --crude: #e08543;   /* burnt orange — crude oil */
-  --lng: #45c6d0;     /* teal — LNG */
-  --grain: #e6c95c;   /* gold — grain */
-  --good: #6fd08c;
-  --bad: #e26d5c;
-  --amber: #e0b34a;
+  /* the plate's materials */
+  --paper: #ece4cf;        /* aged plate paper */
+  --paper-deep: #e3d9bd;   /* the apparatus margin, one tone recessed */
+  --paper-lift: #f5efdf;   /* a raised / selected surface */
+  --ink: #221c12;          /* engraving ink */
+  --ink-soft: #57503f;     /* secondary text, tinted from the paper hue */
+  --rule: #b3a67f;         /* hairline rules */
+  --rule-soft: #d0c5a1;
+  /* the spot inks */
+  --crude: #a34a26;        /* engraved vermilion — crude oil */
+  --lng: #1f6376;          /* Prussian teal — LNG */
+  --grain: #9c7b1f;        /* ochre — grain (bands); */
+  --grain-ink: #79600f;    /*   darker cut for ochre as TEXT */
+  /* the second ink: only shocked states may print in it */
+  --alarm: #a02818;
+  --sound: #3f6b35;        /* engraver's green — relief, gains */
+  --rev: #6b4a7a;          /* reversed-lane violet */
+  /* the type cases */
+  --titling: "Perpetua Titling MT", Perpetua, Georgia, serif;
+  --text: "Century Schoolbook", Georgia, serif;
+  --gothic: "Franklin Gothic Book", Bahnschrift, "Segoe UI", sans-serif;
+  --figures: Cambria, Georgia, serif;
+  --mono: Consolas, "Cascadia Mono", monospace;
 }
 
 * { box-sizing: border-box; }
 
+/* the `hidden` attribute always wins — several containers carry display:flex,
+   which would otherwise silently defeat it (mods-row, panel-tabs, badges) */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
-  background: var(--ocean-deep);
+  background: var(--paper);
   color: var(--ink);
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: var(--text);
   font-size: 14px;
+  line-height: 1.45;
   display: flex;
   flex-direction: column;
   height: 100vh;
 }
 
-/* ---------------- header ---------------- */
+/* the browser surfaces carry the plate too */
+::selection { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--lng); outline-offset: 2px; }
+input, select, button { caret-color: var(--ink); accent-color: var(--ink); }
+* { scrollbar-width: thin; scrollbar-color: var(--rule) var(--paper); }
+
+/* ================= the title block ================= */
 header {
+  padding: 10px 22px 8px;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
   display: flex;
-  align-items: center;
-  gap: 28px;
-  padding: 10px 18px;
-  background: var(--panel-bg);
-  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+  gap: 26px;
+  flex-wrap: wrap;
+  position: relative;
+}
+/* the plate's top rule — a double rule, as a cartouche is drawn */
+header::before {
+  content: "";
+  position: absolute;
+  left: 22px; right: 22px; top: 4px;
+  border-top: 1px solid var(--ink);
+}
+h1 {
+  margin: 0;
+  font-family: var(--titling);
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+h1 .dim {
+  color: var(--ink-soft);
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  font-weight: 400;
+}
+.sub {
+  margin: 1px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* the figures line — a printed sentence with headline numerals, not tiles */
+.stats {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
   flex-wrap: wrap;
 }
-h1 { margin: 0; font-size: 20px; letter-spacing: 0.4px; }
-h1 .dim { color: var(--ink-dim); font-weight: 400; }
-.sub { margin: 2px 0 0; color: var(--ink-dim); font-size: 12px; }
+.stat { display: flex; align-items: baseline; gap: 7px; }
+.stat-label {
+  font-family: var(--gothic);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+.stat-value {
+  font-family: var(--figures);
+  font-size: 25px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.stat-value.good { color: var(--sound); }
+.stat-value.bad { color: var(--alarm); }
 
-.stats { display: flex; gap: 22px; }
-.stat { display: flex; flex-direction: column; }
-.stat-label { color: var(--ink-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; }
-.stat-value { font-size: 17px; font-variant-numeric: tabular-nums; }
-.stat-value.good { color: var(--good); }
-.stat-value.bad { color: var(--bad); }
-
-.filters { margin-left: auto; display: flex; gap: 6px; }
-.filters button {
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 6px 12px;
-  cursor: pointer;
-  font: inherit;
+/* the ink key — the legend as the plate's printed key, still buttons */
+.filters {
+  margin-left: auto;
   display: flex;
-  align-items: center;
+  align-items: stretch;
+  border: 1px solid var(--ink);
+}
+.filters button {
+  background: var(--paper);
+  color: var(--ink);
+  border: none;
+  border-left: 1px solid var(--rule);
+  padding: 5px 12px;
+  cursor: pointer;
+  font-family: var(--gothic);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  display: flex;
+  align-items: baseline;
   gap: 7px;
 }
-.filters button:hover { border-color: var(--ink-dim); }
-.filters button.active { background: #1c2c47; border-color: #3d5579; }
-.filters .mt { color: var(--ink-dim); font-size: 11px; }
-.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.filters button:first-child { border-left: none; }
+.filters button:hover { background: var(--paper-lift); }
+.filters button.active { background: var(--ink); color: var(--paper); }
+.filters button.active .mt { color: var(--rule-soft); }
+.filters .mt {
+  font-family: var(--figures);
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.swatch { width: 10px; height: 10px; display: inline-block; align-self: center; }
 .swatch.c-crude_oil { background: var(--crude); }
 .swatch.c-lng { background: var(--lng); }
 .swatch.c-grain { background: var(--grain); }
 
-/* ---------------- shock console ---------------- */
+/* ================= the printed apparatus (the console) ================= */
 #console {
-  background: #0e1930;
-  border-bottom: 1px solid var(--line);
-  padding: 7px 18px;
+  background: var(--paper-deep);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding: 7px 22px;
   font-size: 12.5px;
 }
 .console-row {
@@ -83,58 +172,92 @@ h1 .dim { color: var(--ink-dim); font-weight: 400; }
   padding: 2px 0;
 }
 .console-title {
-  font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px;
-  color: var(--ink-dim); font-weight: 600;
+  font-family: var(--gothic);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+  color: var(--ink);
 }
-.console-label { color: var(--ink-dim); font-size: 12px; }
+.console-label {
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-style: italic;
+}
 #console button, #console select, #console input {
-  background: #16233c; color: var(--ink);
-  border: 1px solid var(--line); border-radius: 5px;
-  padding: 4px 9px; font: inherit; font-size: 12.5px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink-soft);
+  border-radius: 0;
+  padding: 3px 9px;
+  font-family: var(--gothic);
+  font-size: 12px;
 }
-#console button { cursor: pointer; }
-#console button:hover { border-color: var(--ink-dim); }
-#console input[type="number"] { width: 62px; text-align: right; }
+#console select, #console input { border-color: var(--rule); }
+#console button { cursor: pointer; text-transform: uppercase; letter-spacing: 0.07em; font-size: 11px; }
+#console button:hover { background: var(--paper-lift); border-color: var(--ink); }
+#console input[type="number"] {
+  width: 62px; text-align: right;
+  font-family: var(--figures); font-variant-numeric: tabular-nums;
+}
 #console input[type="text"] { width: 110px; }
 .cp-toggles, .scale-form, .contest-form, .scenario-io, .view-modes {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
 }
 .scenario-io { margin-left: auto; }
 .cp-toggle.active {
-  background: #3a1420; border-color: var(--bad); color: var(--bad);
+  background: var(--alarm); border-color: var(--alarm); color: var(--paper);
   text-decoration: line-through;
 }
-.view-modes button.active { background: #1c2c47; border-color: #3d5579; }
+.view-modes button.active,
+#month-year.active,
+#panel-tabs button.active {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+/* an active shock, printed as a specimen label */
 .mod-chip {
   display: inline-flex; align-items: center; gap: 6px;
-  background: #16233c; border: 1px solid var(--line);
-  border-radius: 12px; padding: 2px 6px 2px 10px; margin: 2px 3px 2px 0;
-  font-size: 12px;
+  background: var(--paper);
+  border: 1px solid var(--ink-soft);
+  padding: 1px 4px 1px 9px; margin: 2px 3px 2px 0;
+  font-family: var(--gothic);
+  font-size: 11.5px;
 }
 .mod-chip .x {
-  cursor: pointer; color: var(--ink-dim); border: none; background: none;
+  cursor: pointer; color: var(--ink-soft); border: none; background: none;
   font-size: 13px; padding: 0 3px; font-family: inherit;
 }
-.mod-chip .x:hover { color: var(--bad); }
-#console-status { color: var(--ink-dim); font-size: 12px; }
-#console-status.err { color: var(--bad); }
+.mod-chip .x:hover { color: var(--alarm); }
+#console-status { color: var(--ink-soft); font-size: 12px; font-style: italic; }
+#console-status.err { color: var(--alarm); font-style: normal; }
 
-/* ---------------- layout ---------------- */
-main { flex: 1; display: flex; min-height: 0; }
-#mapwrap { flex: 1; position: relative; display: flex; flex-direction: column; min-width: 0; }
-#map { flex: 1; width: 100%; height: 100%; background: var(--ocean); }
-.mapnote {
-  margin: 0; padding: 6px 14px;
-  color: var(--ink-dim); font-size: 11.5px;
-  background: var(--ocean); border-top: 1px solid var(--line);
+/* the knowledge stamps — SURPRISE / HEDGED print in the second ink */
+.console-label.warn {
+  color: var(--alarm);
+  font-style: normal;
+  font-family: var(--gothic);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  border: 1px solid var(--alarm);
+  box-shadow: inset 0 0 0 1.5px var(--paper-deep), inset 0 0 0 2.5px var(--alarm);
+  padding: 3px 9px;
 }
 
-/* ---------------- arcs ---------------- */
+/* ================= the plate ================= */
+main { flex: 1; display: flex; min-height: 0; }
+#mapwrap { flex: 1; position: relative; display: flex; flex-direction: column; min-width: 0; }
+#map { flex: 1; width: 100%; height: 100%; background: var(--paper); }
+.mapnote {
+  margin: 0; padding: 5px 22px;
+  color: var(--ink-soft); font-size: 11.5px; font-style: italic;
+  background: var(--paper); border-top: 1px solid var(--rule);
+}
+
+/* ---- flow bands: spot inks that MULTIPLY where they overlap, as ink does */
 .arc {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.62;
+  opacity: 0.85;
+  mix-blend-mode: multiply;
   cursor: pointer;
   transition: opacity 0.15s;
 }
@@ -157,158 +280,190 @@ main { flex: 1; display: flex; min-height: 0; }
    (scoped to the flow layer, so the delta layer keeps its own colors) */
 #map[data-filter="crude_oil"] #arcs .arc:not(.c-crude_oil),
 #map[data-filter="lng"] #arcs .arc:not(.c-lng),
-#map[data-filter="grain"] #arcs .arc:not(.c-grain) { opacity: 0.05; }
+#map[data-filter="grain"] #arcs .arc:not(.c-grain) { opacity: 0.06; }
 
-/* ---------------- delta arcs (the "changes only" view) ---------------- */
+/* ---- delta arcs: the second-ink register (the "changes only" view) */
 #map:not([data-mode="delta"]) #delta-arcs { display: none; }
 #map[data-mode="delta"] #arcs { display: none; }
-.darc.d-up { stroke: var(--good); }
-.darc.d-down { stroke: var(--bad); }
-.darc.d-rev { stroke: #b48ead; }
+.darc { mix-blend-mode: multiply; }
+.darc.d-up { stroke: var(--sound); }
+.darc.d-down { stroke: var(--alarm); }
+.darc.d-rev { stroke: var(--rev); }
 
-/* ---------------- chokepoint badges ---------------- */
+/* ---- chokepoint badges (full redraw lands at M43; recolored here) */
 .cp { cursor: pointer; }
 .cp-hit { fill: transparent; }
-.cp-ring-bg { fill: var(--ocean-deep); stroke: var(--line); stroke-width: 4; }
+.cp-ring-bg { fill: var(--paper); stroke: var(--rule); stroke-width: 4; }
 .cp-ring { fill: none; stroke-width: 4; }
-.cp-low .cp-ring { stroke: var(--good); }
-.cp-mid .cp-ring { stroke: var(--amber); }
-.cp-high .cp-ring { stroke: var(--bad); }
+.cp-low .cp-ring { stroke: var(--ink-soft); }
+.cp-mid .cp-ring { stroke: var(--grain-ink); }
+.cp-high .cp-ring { stroke: var(--alarm); }
 .cp-closed .cp-ring { stroke: none; }
-.cp-closed .cp-ring-bg { stroke: var(--bad); stroke-dasharray: 3 4; }
+.cp-closed .cp-ring-bg { stroke: var(--alarm); stroke-dasharray: 3 4; }
 .cp-x {
-  fill: var(--bad); font-size: 15px; text-anchor: middle;
+  fill: var(--alarm); font-size: 15px; text-anchor: middle;
   font-weight: 700; pointer-events: none;
 }
 .cp-pct {
   fill: var(--ink); font-size: 8.5px; text-anchor: middle;
+  font-family: var(--figures);
   font-variant-numeric: tabular-nums; pointer-events: none;
 }
 .cp-name {
-  fill: var(--ink-dim); font-size: 9.5px; text-anchor: middle;
-  paint-order: stroke; stroke: var(--ocean); stroke-width: 3px;
+  fill: var(--ink); font-size: 9.5px; text-anchor: middle;
+  font-family: var(--gothic); letter-spacing: 0.08em;
+  paint-order: stroke; stroke: var(--paper); stroke-width: 3px;
   pointer-events: none;
 }
 .cp:hover .cp-name, .cp.sel .cp-name { fill: var(--ink); }
-.cp.sel .cp-ring-bg { stroke: var(--ink-dim); }
+.cp.sel .cp-ring-bg { stroke: var(--ink); }
 
-/* ---------------- nodes ---------------- */
+/* ---- place marks */
 .node { cursor: pointer; }
 .node-hit { fill: transparent; }
 .node-dot {
-  fill: #cfd9e8; stroke: var(--ocean-deep); stroke-width: 1.5;
+  fill: var(--ink); stroke: var(--paper); stroke-width: 1.5;
 }
-.node:hover .node-dot, .node.sel .node-dot { fill: #ffffff; stroke: var(--lng); }
-.node.short .node-dot { stroke: var(--bad); stroke-width: 2.5; }
+.node:hover .node-dot, .node.sel .node-dot { fill: var(--lng); stroke: var(--ink); }
+.node.short .node-dot { fill: var(--alarm); stroke: var(--alarm); }
 .node-name {
-  fill: var(--ink-dim); font-size: 10px; text-anchor: middle;
-  paint-order: stroke; stroke: var(--ocean); stroke-width: 3px;
+  fill: var(--ink-soft); font-size: 10px; text-anchor: middle;
+  font-family: var(--gothic); letter-spacing: 0.04em;
+  paint-order: stroke; stroke: var(--paper); stroke-width: 3px;
   pointer-events: none;
 }
 .node:hover .node-name, .node.sel .node-name { fill: var(--ink); }
 
-/* ---------------- tooltip ---------------- */
+/* ---- tooltip: a printed slip */
 #tooltip {
   position: absolute;
   pointer-events: none;
-  background: #060b13;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  background: var(--paper-lift);
+  color: var(--ink);
+  border: 1px solid var(--ink);
   padding: 7px 10px;
   font-size: 12px;
   max-width: 280px;
   z-index: 10;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  box-shadow: 2px 3px 8px rgba(34, 28, 18, 0.25);
 }
-#tooltip .t-head { font-weight: 600; margin-bottom: 2px; }
-#tooltip .t-dim { color: var(--ink-dim); }
+#tooltip .t-head {
+  font-family: var(--gothic); font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  font-size: 11px; margin-bottom: 2px;
+}
+#tooltip .t-dim { color: var(--ink-soft); }
 
-/* ---------------- panel ---------------- */
+/* ================= the annotations (the panel) ================= */
 #panel {
   width: 360px;
-  background: var(--panel-bg);
-  border-left: 1px solid var(--line);
+  background: var(--paper);
+  border-left: 1px solid var(--ink);
   overflow-y: auto;
   padding: 16px 18px;
   flex-shrink: 0;
 }
-#panel h2 { margin: 0 0 10px; font-size: 17px; }
+#panel h2 {
+  margin: 0 0 10px;
+  font-family: var(--titling);
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
 #panel h3 {
-  margin: 18px 0 6px; font-size: 12px; text-transform: uppercase;
-  letter-spacing: 0.7px; color: var(--ink-dim);
+  margin: 20px 0 6px;
+  font-family: var(--gothic);
+  font-weight: 400;
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.13em; color: var(--ink);
   display: flex; align-items: center; gap: 7px;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 3px;
 }
 #panel .explainer {
-  color: var(--ink-dim); font-size: 12px; line-height: 1.5;
-  border-left: 2px solid var(--line); padding-left: 10px;
+  color: var(--ink-soft); font-size: 12px; line-height: 1.55;
+  font-style: italic;
+  border-left: 1px solid var(--rule); padding-left: 10px;
 }
 #panel table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 #panel td, #panel th { padding: 3px 4px; text-align: left; }
-#panel td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-#panel tr + tr td { border-top: 1px solid #1a2940; }
-#panel .via { color: var(--ink-dim); font-size: 11px; }
+#panel th {
+  font-family: var(--gothic); font-weight: 400; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft);
+}
+#panel td.num {
+  text-align: right; white-space: nowrap;
+  font-family: var(--figures); font-variant-numeric: tabular-nums;
+}
+#panel tr + tr td { border-top: 1px solid var(--rule-soft); }
+#panel .via { color: var(--ink-soft); font-size: 11px; font-style: italic; }
 .kv { display: flex; justify-content: space-between; padding: 2px 0; font-size: 13px; }
-.kv .k { color: var(--ink-dim); }
-.kv .v { font-variant-numeric: tabular-nums; }
-.kv .v.bad { color: var(--bad); }
-.kv .v.good { color: var(--good); }
+.kv .k { color: var(--ink-soft); }
+.kv .v { font-family: var(--figures); font-variant-numeric: tabular-nums; }
+.kv .v.bad { color: var(--alarm); }
+.kv .v.good { color: var(--sound); }
 .price-line { font-size: 15px; }
 .pill {
-  display: inline-block; padding: 1px 8px; border-radius: 9px;
-  font-size: 11px; border: 1px solid var(--line); color: var(--ink-dim);
+  display: inline-block; padding: 0 8px;
+  font-family: var(--gothic);
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em;
+  border: 1px solid var(--rule); color: var(--ink-soft);
 }
-.pill.bad { color: var(--bad); border-color: var(--bad); }
+.pill.bad { color: var(--alarm); border-color: var(--alarm); }
 #panel .backlink {
   color: var(--lng); cursor: pointer; font-size: 12.5px;
   background: none; border: none; padding: 0; font-family: inherit;
 }
 #panel .backlink:hover { text-decoration: underline; }
 
-/* ---------------- panel tabs + report ---------------- */
-#panel-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+/* ---- panel tabs + report */
+#panel-tabs { display: flex; gap: 0; margin-bottom: 12px; border: 1px solid var(--ink); }
 #panel-tabs button {
-  background: transparent; color: var(--ink-dim);
-  border: 1px solid var(--line); border-radius: 6px;
-  padding: 4px 12px; cursor: pointer; font: inherit; font-size: 12.5px;
+  flex: 1;
+  background: var(--paper); color: var(--ink-soft);
+  border: none; border-left: 1px solid var(--rule);
+  padding: 4px 12px; cursor: pointer;
+  font-family: var(--gothic); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.08em;
 }
-#panel-tabs button.active { background: #1c2c47; color: var(--ink); border-color: #3d5579; }
+#panel-tabs button:first-child { border-left: none; }
 #panel-tabs button:disabled { opacity: 0.4; cursor: default; }
-.delta-up { color: var(--bad); }      /* costs rising = bad */
-.delta-down { color: var(--good); }
+.delta-up { color: var(--alarm); }      /* costs rising = the second ink */
+.delta-down { color: var(--sound); }
 .verdict {
-  padding: 6px 10px; border-radius: 6px; font-size: 12.5px;
-  border: 1px solid var(--line); margin: 8px 0;
+  padding: 6px 10px; font-size: 12.5px;
+  border: 1px solid var(--ink); margin: 8px 0;
+  box-shadow: inset 0 0 0 1.5px var(--paper), inset 0 0 0 2.5px var(--ink);
 }
-.verdict.ok { border-color: var(--good); color: var(--good); }
-.verdict.fail { border-color: var(--bad); color: var(--bad); }
-/* M15: contested is its own state, not a mild closure. It uses the existing
-   --amber token rather than --bad on purpose — a red badge would say the
-   strait is shut, and the whole point of the contest op is that it is open
-   and expensive. No other rule changes; the deferred redesign stays deferred. */
-.verdict.warn { border-color: var(--amber); color: var(--amber); }
-.report-action { color: var(--ink-dim); font-size: 12.5px; padding: 1px 0; }
-/* M21: tranche composition rows sit under their parent shortage line, one
-   step quieter, using existing tokens only. Nothing else is restyled; the
-   deferred redesign stays deferred. */
-.tranche-row { font-size: 11.5px; color: var(--ink-dim); }
-.tranche-row em { font-style: normal; color: var(--ink-dim); }
-.rank { color: var(--ink-dim); font-variant-numeric: tabular-nums; }
-.before-after { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.verdict.ok { border-color: var(--sound); color: var(--sound);
+  box-shadow: inset 0 0 0 1.5px var(--paper), inset 0 0 0 2.5px var(--sound); }
+.verdict.fail { border-color: var(--alarm); color: var(--alarm);
+  box-shadow: inset 0 0 0 1.5px var(--paper), inset 0 0 0 2.5px var(--alarm); }
+/* M15: contested is its own state, not a mild closure — open but expensive.
+   In the plate's grammar it prints in the ochre text ink, never the alarm. */
+.verdict.warn { border-color: var(--grain-ink); color: var(--grain-ink);
+  box-shadow: inset 0 0 0 1.5px var(--paper), inset 0 0 0 2.5px var(--grain-ink); }
+.report-action { color: var(--ink-soft); font-size: 12.5px; padding: 1px 0; }
+/* M21: tranche composition rows sit under their parent shortage line */
+.tranche-row { font-size: 11.5px; color: var(--ink-soft); }
+.tranche-row em { font-style: normal; color: var(--ink-soft); }
+.rank { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.before-after {
+  white-space: nowrap;
+  font-family: var(--figures); font-variant-numeric: tabular-nums;
+}
 
-/* ---- M27: the clock on screen -------------------------------------- */
-/* No restyling: these are new elements only, borrowing the console's and
-   the panel's existing type and colours. The visual redesign stays
-   deferred, so nothing above this line was touched. */
-
+/* ---- M27: the clock on screen ---- */
 #month-row { gap: 10px; }
-#month-scrub { width: 190px; accent-color: var(--lng); }
-#month-row .dim { color: var(--ink-dim); }
-#month-year.active { border-color: var(--lng); color: var(--ink); }
+#month-scrub { width: 190px; accent-color: var(--ink); }
+#month-row .dim { color: var(--ink-soft); }
 
 /* the per-month strips: twelve figures, numbers only */
 table.strip {
   border-collapse: collapse;
   margin: 2px 0 8px;
+  font-family: var(--figures);
   font-variant-numeric: tabular-nums;
   font-size: 11px;
   width: 100%;
@@ -316,29 +471,31 @@ table.strip {
 table.strip th, table.strip td {
   padding: 1px 3px;
   text-align: right;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--rule-soft);
 }
-table.strip th { color: var(--ink-dim); font-weight: 500; }
+table.strip th {
+  color: var(--ink-soft); font-weight: 400;
+  font-family: var(--gothic); font-size: 10px;
+}
 table.strip th.sel, table.strip td.sel {
-  background: var(--line);
-  border-radius: 2px;
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 table.strip td.sel { font-weight: 700; }
-.strip-label { font-size: 11px; color: var(--ink-dim); margin-top: 6px; }
-.strip-note { font-size: 11px; color: var(--ink-dim); }
+.strip-label {
+  font-size: 10.5px; color: var(--ink-soft); margin-top: 6px;
+  font-family: var(--gothic); text-transform: uppercase; letter-spacing: 0.08em;
+}
+.strip-note { font-size: 11px; color: var(--ink-soft); font-style: italic; }
 
-/* the impact report's timeline */
-table.timeline { width: 100%; border-collapse: collapse; font-size: 12px;
-                 font-variant-numeric: tabular-nums; }
-table.timeline th { color: var(--ink-dim); font-weight: 500; text-align: right; }
+/* the impact report's timeline — the CLI's block, so it keeps the mono case */
+table.timeline { width: 100%; border-collapse: collapse; font-size: 11.5px;
+                 font-family: var(--mono); font-variant-numeric: tabular-nums; }
+table.timeline th { color: var(--ink-soft); font-weight: 400; text-align: right; }
 table.timeline th:first-child { text-align: left; }
-table.timeline tr.sel { background: var(--line); }
+table.timeline tr.sel { background: var(--rule-soft); }
 button.monthlink {
   background: none; border: 0; padding: 0 2px; cursor: pointer;
   color: inherit; font: inherit; text-decoration: underline dotted;
 }
 button.monthlink:hover { color: var(--lng); }
-
-/* M37: the surprise badge — the console's existing amber, no restyle */
-.console-label.warn { color: var(--amber); }

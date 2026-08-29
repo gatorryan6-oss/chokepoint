@@ -3687,3 +3687,37 @@ words.**
     required by kickoff §2. The probes live in the session scratchpad;
     the conclusion is recorded in `CLAUDE.md` because that is what survives.
   * **Model pin raised from Sonnet to Opus 5** at the human's instruction.
+## 2026-08-29 — M42: The plate's materials (Phase 9 — tokens, type, chrome)
+
+- Shipped: the atlas world's foundation. The machine's installed faces
+  PROBED against the Windows font registry (the M0 rule applied to
+  typography) and the plate's cases chosen from what is actually
+  there: Perpetua Titling MT for the cartouche, Century Schoolbook
+  for annotations, Franklin Gothic Book for marginalia, Cambria for
+  figures, Consolas for the timeline's CLI block. Full token
+  replacement (aged paper / engraving ink / vermilion-Prussian-ochre
+  spot inks / one ALARM second ink only shocked states print); the
+  header rebuilt as a letterpress title block with the figures set as
+  a printed sentence at headline scale (NOT stat tiles — the KPI-tile
+  rut refused deliberately); every console control restyled as
+  printed marginalia (square corners, gothic caps, ink-fill active
+  states, double-rule stamps for SURPRISE/HEDGED); the console moved
+  below the map — the apparatus prints in the plate's bottom margin
+  per the direction contract, whose full text now opens
+  templates/map.html; flow arcs get mix-blend-mode: multiply so
+  overlapping spot inks darken like real ink; browser surfaces themed
+  (selection, focus rings, scrollbars, caret). Driven live: baseline
+  and a Hormuz closure — the second-ink register already reads (the
+  bill's delta and unmet demand print in alarm at headline scale),
+  zero console errors. Suite green; verify PASS.
+- Deferred: the cartography itself (M43); panels/report deep pass (M44).
+- Open bugs: none.
+- Decisions:
+  * **A global `[hidden] { display:none !important }` rule** — several
+    containers carry display:flex, which had silently defeated the
+    `hidden` attribute since M5 (the impact-report tabs and the
+    active-shocks row rendered at baseline). Longstanding, exposed by
+    the redesign, fixed for the whole class of conflict.
+  * The design detector ran in degraded (regex) mode — its only
+    finding is the advisory em-dash count, which is the project's
+    established prose voice; recorded, not changed.

@@ -7,6 +7,25 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+<!-- DIRECTION CONTRACT (Phase 9, seed baff7a22)
+THESIS: the world's plumbing as an atlas plate — flow bands whose width
+IS the tonnage, engraved on paper, annotated like evidence; refuses the
+dark glowing control room.
+OWN-WORLD: aged plate paper, engraving ink, three spot inks (vermilion
+crude, Prussian LNG, ochre grain), one alarm second ink only shocked
+states may print; hairline rules, Perpetua Titling cartouche, Century
+Schoolbook annotations, Franklin Gothic marginalia, Cambria figures;
+every control is printed marginalia; absence is drawn (ghost bands).
+STORY: read the plate as Minard's readers did — width is quantity, ink
+is commodity — then shock the world from the margins and watch the
+plate reprint its deltas in the second ink.
+FIRST VIEWPORT: one full-bleed plate; letterpress title block with
+headline figures; the map is the page; annotations right, apparatus in
+the bottom margin.
+FORM: the statistical atlas, candidate 4 of 7, seed baff7a22.
+FINISH: unreviewed and undocumented is unfinished; this build ends with
+the finish review, the verdict, DESIGN.md, and every shipping raster
+carrying its provenance. -->
 {% import "_layers.html" as layers %}
 
 <header>
@@ -40,6 +59,47 @@
       <span class="mt">{{ "{:,.0f}".format(vm.meta.moved.grain) }} Mt</span></button>
   </nav>
 </header>
+
+<main>
+  <div id="mapwrap">
+    <svg id="map" viewBox="0 0 {{ vm.canvas.w }} {{ vm.canvas.h }}"
+         data-filter="all" data-mode="baseline" role="img"
+         aria-label="Schematic map of world trade flows">
+
+      <g id="arcs">{{ layers.arcs(vm.arcs) }}</g>
+      <g id="delta-arcs"></g>
+      <g id="chokepoints">{{ layers.chokepoints(vm.chokepoints) }}</g>
+      <g id="nodes">{{ layers.nodes(vm.nodes) }}</g>
+    </svg>
+    <div id="tooltip" hidden></div>
+    <p class="mapnote" id="mapnote">{{ vm.explainers.width }}
+      Click a region or a chokepoint to open its balance sheet.</p>
+  </div>
+
+  <aside id="panel">
+    <div id="panel-tabs" hidden>
+      <button id="tab-report" class="active">impact report</button>
+      <button id="tab-detail" disabled>details</button>
+    </div>
+    <div id="panel-empty">
+      <h2>The world's plumbing, solved</h2>
+      <p>This is the cheapest way to satisfy the world's demand for crude
+        oil, LNG and grain — one minimum-cost flow across
+        {{ vm.meta.n_edges }} lanes, squeezed through
+        {{ vm.meta.n_chokepoints }} chokepoints.</p>
+      <p>Click any <strong>region</strong> for its balance sheet —
+        production, consumption, imports by route, and its price proxy.
+        Click a <strong>chokepoint ring</strong> for how full it is and
+        what passes through.</p>
+      <p>Or break something: close a chokepoint above, halve a harvest,
+        and read the damage.</p>
+      <p class="explainer">{{ vm.explainers.dual }}</p>
+      <p class="explainer">{{ vm.explainers.rent }}</p>
+    </div>
+    <div id="panel-report" hidden></div>
+    <div id="panel-content" hidden></div>
+  </aside>
+</main>
 
 <section id="console">
   <div class="console-row">
@@ -186,46 +246,6 @@ world commits one shared plan">
   </div>
 </section>
 
-<main>
-  <div id="mapwrap">
-    <svg id="map" viewBox="0 0 {{ vm.canvas.w }} {{ vm.canvas.h }}"
-         data-filter="all" data-mode="baseline" role="img"
-         aria-label="Schematic map of world trade flows">
-
-      <g id="arcs">{{ layers.arcs(vm.arcs) }}</g>
-      <g id="delta-arcs"></g>
-      <g id="chokepoints">{{ layers.chokepoints(vm.chokepoints) }}</g>
-      <g id="nodes">{{ layers.nodes(vm.nodes) }}</g>
-    </svg>
-    <div id="tooltip" hidden></div>
-    <p class="mapnote" id="mapnote">{{ vm.explainers.width }}
-      Click a region or a chokepoint to open its balance sheet.</p>
-  </div>
-
-  <aside id="panel">
-    <div id="panel-tabs" hidden>
-      <button id="tab-report" class="active">impact report</button>
-      <button id="tab-detail" disabled>details</button>
-    </div>
-    <div id="panel-empty">
-      <h2>The world's plumbing, solved</h2>
-      <p>This is the cheapest way to satisfy the world's demand for crude
-        oil, LNG and grain — one minimum-cost flow across
-        {{ vm.meta.n_edges }} lanes, squeezed through
-        {{ vm.meta.n_chokepoints }} chokepoints.</p>
-      <p>Click any <strong>region</strong> for its balance sheet —
-        production, consumption, imports by route, and its price proxy.
-        Click a <strong>chokepoint ring</strong> for how full it is and
-        what passes through.</p>
-      <p>Or break something: close a chokepoint above, halve a harvest,
-        and read the damage.</p>
-      <p class="explainer">{{ vm.explainers.dual }}</p>
-      <p class="explainer">{{ vm.explainers.rent }}</p>
-    </div>
-    <div id="panel-report" hidden></div>
-    <div id="panel-content" hidden></div>
-  </aside>
-</main>
 
 <script>window.CHOKEPOINT = {{ vm | tojson }};
 window.CHOKEPOINT_MONTHS = {{ month_layers | tojson }};</script>
