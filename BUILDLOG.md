@@ -25,6 +25,29 @@ Entry format:
   build/apply/stack scenarios in the browser, comparison views, impact
   report, save/load scenario files).
   **PHASE 1 IS COMPLETE, and the human confirmed it on 2026-08-24.**
+- **PHASE 9 IS COMPLETE (M42–45 all committed, 2026-08-29), and it
+  STOPS HERE for the human's confirmation before Phase 10.** The
+  visual redesign: spec `chokepoint_phase9_kickoff.md`; the world THE
+  STATISTICAL ATLAS (Minard's flow maps — width IS quantity, the
+  grammar this model has spoken since M4), chosen by the human from a
+  structured hand over the ECDIS watchstation and the category
+  standard. M42 (the materials — probed local faces: Perpetua Titling
+  cartouche, Century Schoolbook annotations, Franklin Gothic
+  marginalia, Cambria figures; paper/ink/spot-ink tokens, headline
+  figures as a printed sentence, the console in the plate's bottom
+  margin, multiply-blended inks, the since-M5 [hidden]-vs-flex bug
+  fixed), M43 (the cartography — graticule + double-rule frame,
+  deliberately NOT a coastline because node xy is schematic; engraved
+  marks, italic place names vs gothic straits, and the GHOST BANDS:
+  emptied lanes print hatched at their old width, M3's intent reaching
+  the lanes; 37 labels, zero collisions measured), M44 (every mode
+  driven live to the digit — second-ink deltas, HEDGED/SURPRISE
+  stamps), M45 (the finish — fresh reviewer: FIX with six findings,
+  all applied — grain material with embedded provenance, engraved
+  scrubber, marginalia selects, 1000px stack, imprint line — then
+  SHIP; DESIGN.md written from the built world; the protected spine:
+  overprint blending, tonnage widths, the alarm ink only for shocked
+  states). PRODUCT.md and DESIGN.md now anchor future visual work.
 - **PHASE 8 IS COMPLETE (M38–M41 all committed, 2026-08-27), and it
   STOPS HERE for the human's confirmation before Phase 9.** The fear:
   spec `chokepoint_phase8_kickoff.md`, subject chosen by the human
@@ -3768,3 +3791,45 @@ words.**
 - Deferred: the finish review (M45).
 - Open bugs: none.
 - Decisions: none — the drive found nothing left in the old look.
+## 2026-08-29 — M45: The finish (Phase 9 — review, verdict, DESIGN.md) — PHASE 9 COMPLETE
+
+- Shipped: the finish per the impeccable skill's protocol. Screenshots
+  captured at 1440/800/375 (headless Edge into .impeccable/review/); a
+  FRESH finish reviewer (general-purpose agent running the skill's
+  degraded reviewer role — the shipped reviewer type is not registered
+  in this harness; substitution disclosed) returned disposition FIX
+  with six ranked findings; all six applied in one batch: (1) the
+  column breakpoint raised 760→1000px so the analyst's own 800px width
+  gets the plate at full page width — the reviewer overturning my own
+  earlier judgment with the contract's words ('the map is the page');
+  (2) the month scrubber authored as an engraved rule with a square
+  ink thumb; (3) the paper became a MATERIAL — a seeded procedural
+  ink-speckle tile (static/grain.png, tools/make_grain.py, seed 1861,
+  provenance embedded as PNG tEXt and verified by the skill's scan);
+  (4) selects joined the marginalia (appearance:none, gradient-drawn
+  ink caret, zero assets); (5) a 420px title step-down; (6) the
+  frame's slack band now carries the plate's imprint line. The
+  verdict pass scored five resolved and VACATED the sixth: the 375px
+  headless capture is a CROP of a wider layout (both headless modes
+  clamp below ~500px — proven by the reviewer's own internally
+  contradictory round-one measurements), while live mobile emulation
+  measured the fix working (matchMedia true, 21px, zero overflow).
+  Final disposition: SHIP, scoped to the fix batch; the protected
+  spine (multiply-blend overprint, tonnage-width grammar, alarm-ink
+  reservation) held throughout. DESIGN.md + .impeccable/design.json
+  written from the BUILT world by the documenter role. Full suite
+  green; verify PASS.
+- Deferred: nothing. The deferred list (multistage/rolling fear, risk
+  aversion, duration surprise, floating storage, per-buyer
+  stop-prices, recollection pipeline capacities, uncapped overland
+  lanes) survives intact to Phase 10.
+- Open bugs: none. One tooling caveat recorded: headless Edge cannot
+  produce valid captures below ~500px width — any future mobile claim
+  needs real device emulation with exportable capture.
+- Decisions: the mobile.png in .impeccable/review/ is flagged
+  known-invalid at 375 (capture-tool artifact, not build truth); the
+  375 floor stands inspected by measurement.
+
+**PHASE 9 IS COMPLETE (M42–M45 all committed, 2026-08-29), and it
+STOPS HERE for the human's confirmation before Phase 10.**
+

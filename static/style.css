@@ -40,7 +40,9 @@
 
 body {
   margin: 0;
-  background: var(--paper);
+  /* the paper is a MATERIAL, not a flat hex: a seeded ink-speckle tile
+     (static/grain.png, made by tools/make_grain.py) over the ground */
+  background: url("grain.png") var(--paper);
   color: var(--ink);
   font-family: var(--text);
   font-size: 14px;
@@ -59,7 +61,7 @@ input, select, button { caret-color: var(--ink); accent-color: var(--ink); }
 /* ================= the title block ================= */
 header {
   padding: 10px 22px 8px;
-  background: var(--paper);
+  background: transparent;
   border-bottom: 2px solid var(--ink);
   display: flex;
   align-items: baseline;
@@ -161,7 +163,7 @@ h1 .dim {
 
 /* ================= the printed apparatus (the console) ================= */
 #console {
-  background: var(--paper-deep);
+  background: url("grain.png") var(--paper-deep);
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--rule);
   padding: 7px 22px;
@@ -191,6 +193,16 @@ h1 .dim {
   font-size: 12px;
 }
 #console select, #console input { border-color: var(--rule); }
+#console select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 20px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 11px) 55%, calc(100% - 7px) 55%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+}
 #console button { cursor: pointer; text-transform: uppercase; letter-spacing: 0.07em; font-size: 11px; }
 #console button:hover { background: var(--paper-lift); border-color: var(--ink); }
 #console input[type="number"] {
@@ -242,13 +254,13 @@ h1 .dim {
 }
 
 /* ================= the plate ================= */
-main { flex: 1; display: flex; min-height: 0; }
+main { flex: 1; display: flex; min-height: 260px; }
 #mapwrap { flex: 1; position: relative; display: flex; flex-direction: column; min-width: 0; }
-#map { flex: 1; width: 100%; height: 100%; background: var(--paper); }
+#map { flex: 1; width: 100%; height: 100%; background: transparent; }
 .mapnote {
   margin: 0; padding: 5px 22px;
   color: var(--ink-soft); font-size: 11.5px; font-style: italic;
-  background: var(--paper); border-top: 1px solid var(--rule);
+  background: transparent; border-top: 1px solid var(--rule);
 }
 
 /* ---- the plate's ground: graticule and frame (display only, M43) */
@@ -256,6 +268,12 @@ main { flex: 1; display: flex; min-height: 0; }
 .plate-frame { fill: none; stroke: var(--ink); }
 .plate-frame.outer { stroke-width: 1.75; }
 .plate-frame.inner { stroke-width: 0.6; }
+.plate-imprint {
+  fill: var(--ink-soft);
+  font-family: var(--gothic);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
 
 /* ---- absence, drawn: a lane the shock emptied prints as a hatched
    ghost band along its old route at its old width (M43) */
@@ -382,7 +400,7 @@ main { flex: 1; display: flex; min-height: 0; }
 /* ================= the annotations (the panel) ================= */
 #panel {
   width: 360px;
-  background: var(--paper);
+  background: transparent;
   border-left: 1px solid var(--ink);
   overflow-y: auto;
   padding: 16px 18px;
@@ -482,7 +500,24 @@ main { flex: 1; display: flex; min-height: 0; }
 
 /* ---- M27: the clock on screen ---- */
 #month-row { gap: 10px; }
-#month-scrub { width: 190px; accent-color: var(--ink); }
+#month-scrub {
+  width: 190px;
+  -webkit-appearance: none; appearance: none;
+  background: transparent; height: 16px;
+}
+#month-scrub::-webkit-slider-runnable-track {
+  height: 0; border-top: 1px solid var(--ink);
+}
+#month-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 8px; height: 13px; margin-top: -7px;
+  background: var(--ink); border: 1px solid var(--paper); border-radius: 0;
+}
+#month-scrub::-moz-range-track { height: 1px; background: var(--ink); }
+#month-scrub::-moz-range-thumb {
+  width: 8px; height: 13px;
+  background: var(--ink); border: 1px solid var(--paper); border-radius: 0;
+}
 #month-row .dim { color: var(--ink-soft); }
 
 /* the per-month strips: twelve figures, numbers only */
@@ -525,3 +560,22 @@ button.monthlink {
   color: inherit; font: inherit; text-decoration: underline dotted;
 }
 button.monthlink:hover { color: var(--lng); }
+
+@media (max-width: 420px) {
+  h1 { font-size: 21px; letter-spacing: 0.1em; }
+  h1 .dim { letter-spacing: 0.1em; font-size: 10.5px; }
+}
+
+/* ---- the narrow floor: this is a desk instrument (PRODUCT.md), but a
+   narrow window still deserves a working column, not a collapsed plate */
+@media (max-width: 1000px) {
+  body { height: auto; }
+  main { flex-direction: column; }
+  #mapwrap { min-height: 340px; }
+  #map { min-height: 300px; }
+  #panel {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--ink);
+  }
+}

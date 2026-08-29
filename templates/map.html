@@ -85,6 +85,11 @@ carrying its provenance. -->
               width="{{ gw - 12 }}" height="{{ gh - 12 }}"/>
         <rect class="plate-frame inner" x="14" y="14"
               width="{{ gw - 28 }}" height="{{ gh - 28 }}"/>
+        {# the frame's slack band carries the plate's imprint (M45) #}
+        <text class="plate-imprint" x="26" y="{{ gh - 24 }}">PLATE I
+          · THE WORLD'S TRADE IN CRUDE OIL, LNG &amp; GRAIN · DRAWN FROM
+          THE SOLVER'S OWN FIGURES · WIDTH IS TONNAGE, INK IS
+          COMMODITY</text>
       </g>
       <g id="ghost-arcs">{{ layers.ghost_arcs(vm.ghost_arcs) }}</g>
       <g id="arcs">{{ layers.arcs(vm.arcs) }}</g>

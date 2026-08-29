@@ -1102,3 +1102,46 @@ scorecard to the digit. **The checkpoint's japan-strip prediction was
 overtaken by M40's finding and recorded as such** — the strips that
 hold are southeast_asia/india/europe_nw, exactly where M40 said the
 fear sits.
+
+## What M42–M45 added (Phase 9: the visual redesign — the atlas)
+
+**The world is THE STATISTICAL ATLAS** (human's choice 2026-08-29 from
+a structured hand; seed baff7a22; PRODUCT.md and DESIGN.md are now the
+design authorities — read DESIGN.md before touching anything visual).
+The map is a printed plate: aged-paper ground with a REAL grain
+material (static/grain.png, seeded, provenance embedded as PNG tEXt,
+regenerable by tools/make_grain.py), engraving ink, three spot inks,
+hairline rules, and type from LOCALLY-INSTALLED faces probed against
+the font registry (the M0 rule applied to typography): Perpetua
+Titling MT cartouche, Century Schoolbook annotations (italic = place
+names), Franklin Gothic Book marginalia/controls, Cambria tabular
+figures, Consolas only for the CLI-matching timeline.
+
+**The protected spine — never soften these:** (1) flow bands carry
+`mix-blend-mode: multiply`, so overlapping spot inks print honest
+near-black where the world's plumbing converges; (2) width is
+tonnage (√volume, unchanged since M4); (3) **the ALARM second ink
+(#a02818) prints ONLY in shocked states** — the baseline may never
+show it. Deltas print green (grew) / alarm (shrank) / violet
+(reversed); SURPRISE and HEDGED are double-rule printed stamps.
+
+**The cartography:** a graticule + double-rule frame, DELIBERATELY not
+a coastline — node xy is schematic (canvas + DISPLAY_NUDGE), so real
+coasts would put countries off their shores. **Ghost bands (M43):** a
+lane the shock empties prints as a hatched ghost along its OLD route
+at its OLD width (shared vmax) in the shocked view only —
+`mapview._ghost_arcs` → the `ghost_arcs` macro → `#ghost-arcs`; month
+layer sets carry no ghost key so the annual ghosts persist under the
+scrub. The plate's bottom band carries the imprint line. The console
+is the plate's printed apparatus and lives BELOW the map.
+
+**Traps and rules this phase left behind:** `[hidden] { display:none
+!important }` exists because flex containers silently defeated the
+hidden attribute since M5 — keep it. The column stacks at 1000px ('the
+map is the page' — the finish reviewer's ruling); the title steps down
+at 420px. Headless Edge CANNOT produce valid captures below ~500px
+width (it clamps the layout and crops — proven at M45); mobile claims
+need real device emulation. The direction contract is the opening
+comment of templates/map.html; the finish review's protocol artifacts
+live in .impeccable/. All behavioural pins survived: suite green
+throughout, every mode driven live to the digit.
