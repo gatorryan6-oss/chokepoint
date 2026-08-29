@@ -764,7 +764,7 @@ function updateHeader() {
     const bill = state.shocked.vm.report.bill;
     const cls = bill.delta > 0 ? "delta-up" : "delta-down";
     costEl.innerHTML = `${fmt(bill.after)}
-      <span class="${cls}" style="font-size:13px">${signed(bill.delta)}
+      <span class="${cls} bill-delta">${signed(bill.delta)}
       (${signed(bill.pct, 1)}%)</span>`;
     solveLabel.textContent = "re-solved in";
     solveEl.textContent = `${state.shocked.solve_ms} ms`;

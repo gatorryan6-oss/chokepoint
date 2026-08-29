@@ -3749,3 +3749,22 @@ words.**
 - Decisions: ghosts are decoration (no pointer events, no tooltip) —
   the delta view and the report carry the numbers; a baseline has
   nothing to ghost so `view_model` ships an empty layer.
+## 2026-08-29 — M44: The annotations (Phase 9 — report, panels, timeline, modes)
+
+- Shipped: the annotation pass, and the honest finding is that M42's
+  grammar already carried most of it — the milestone's work was the
+  DRIVE. Every mode driven live in the plate: node balance sheet
+  (Titling heading, hairline section rules, Cambria strips), the
+  shocked details panel (tranche rows, the dual-sum price line
+  9.27 → 381.79 with its +372.52 in alarm), the impact report (bill
+  block, monotonicity verdict in its double-rule box, the Consolas
+  timeline matching the CLI's block), the delta view (second-ink
+  register: growth green / shrinkage alarm, multiply-blended), the
+  HEDGED stamp (expected bill 36,497.1, +7.0%, unmet 3.8 = p x 36.86
+  exactly), and the SURPRISE stamp (75,478.6 — the M36 at-onset
+  figure to the digit). One cleanup: the report's lone inline style
+  became a `.bill-delta` class. Zero console errors in every mode;
+  suite green.
+- Deferred: the finish review (M45).
+- Open bugs: none.
+- Decisions: none — the drive found nothing left in the old look.

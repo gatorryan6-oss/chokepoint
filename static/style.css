@@ -470,6 +470,7 @@ main { flex: 1; display: flex; min-height: 0; }
 .verdict.warn { border-color: var(--grain-ink); color: var(--grain-ink);
   box-shadow: inset 0 0 0 1.5px var(--paper), inset 0 0 0 2.5px var(--grain-ink); }
 .report-action { color: var(--ink-soft); font-size: 12.5px; padding: 1px 0; }
+.bill-delta { font-size: 13px; font-family: var(--figures); font-variant-numeric: tabular-nums; }
 /* M21: tranche composition rows sit under their parent shortage line */
 .tranche-row { font-size: 11.5px; color: var(--ink-soft); }
 .tranche-row em { font-style: normal; color: var(--ink-soft); }
