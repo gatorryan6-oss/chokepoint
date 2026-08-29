@@ -489,6 +489,9 @@ def view_model(world, sol, solve_ms=None, vmax=None, with_months=True):
 
     vm = {
         "canvas": {"w": CANVAS_W, "h": CANVAS_H},
+        # M43: absence drawn — populated by shock_view_model (a baseline
+        # has nothing to ghost); present here so every consumer may index.
+        "ghost_arcs": [],
         "meta": {
             "baseline_year": world.raw.get("baseline_year"),
             "unit": world.raw.get("unit"),
@@ -943,6 +946,30 @@ def _delta_arcs(world, d, base_sol, shocked_sol):
     return arcs
 
 
+def _ghost_arcs(world, d, base_sol, vmax):
+    """M43: absence, drawn. A lane that carried cargo in the baseline and
+    carries none in the shocked world prints as a hatched ghost band along
+    its OLD route at its OLD width (the shared vmax, so the ghost is the
+    exact width the cargo used to be). The M3 intent — 'Suez greyed out
+    rather than vanish' — finally reaching the lanes themselves. Decoration
+    for the shocked view only; the delta view and the report carry the
+    numbers, so ghosts take no pointer events and no tooltip."""
+    fb = {(f["edge"], f["commodity"]): f for f in base_sol.flows}
+    ghosts = []
+    for r in d.flow_changes:
+        if r["before"] > EPS and r["after"] <= EPS:
+            f = fb.get((r["edge"], r["commodity"]))
+            if not f:
+                continue
+            ghosts.append({
+                "edge": r["edge"],
+                "commodity": r["commodity"],
+                "width": _width(r["before"], vmax) if vmax else MIN_ARC_WIDTH,
+                "path": _rounded_path(arc_points(world, f)),
+            })
+    return ghosts
+
+
 def _report(world, d, actions, scenario, restriction, shocked_sol=None,
             carrying_charge=0.0):
     """The impact report as data — the same content as the M3 CLI report,
@@ -1182,6 +1209,7 @@ def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
             }
 
     vm["delta_arcs"] = _delta_arcs(world, d, base_sol, shocked_sol)
+    vm["ghost_arcs"] = _ghost_arcs(world, d, base_sol, vmax)
     vm["report"] = _report(world, d, actions, scenario, restriction,
                            shocked_sol=shocked_sol,
                            carrying_charge=getattr(shocked_sol,

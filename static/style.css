@@ -251,10 +251,30 @@ main { flex: 1; display: flex; min-height: 0; }
   background: var(--paper); border-top: 1px solid var(--rule);
 }
 
-/* ---- flow bands: spot inks that MULTIPLY where they overlap, as ink does */
+/* ---- the plate's ground: graticule and frame (display only, M43) */
+.graticule { stroke: var(--rule-soft); stroke-width: 0.5; opacity: 0.55; }
+.plate-frame { fill: none; stroke: var(--ink); }
+.plate-frame.outer { stroke-width: 1.75; }
+.plate-frame.inner { stroke-width: 0.6; }
+
+/* ---- absence, drawn: a lane the shock emptied prints as a hatched
+   ghost band along its old route at its old width (M43) */
+#map:not([data-mode="shocked"]) #ghost-arcs { display: none; }
+.garc {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+  stroke-dasharray: 2 5;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* ---- flow bands: spot inks that MULTIPLY where they overlap, as ink
+   does; butt caps — an atlas band ends flat, it does not lozenge */
 .arc {
   fill: none;
-  stroke-linecap: round;
+  stroke-linecap: butt;
   stroke-linejoin: round;
   opacity: 0.85;
   mix-blend-mode: multiply;
@@ -290,16 +310,17 @@ main { flex: 1; display: flex; min-height: 0; }
 .darc.d-down { stroke: var(--alarm); }
 .darc.d-rev { stroke: var(--rev); }
 
-/* ---- chokepoint badges (full redraw lands at M43; recolored here) */
+/* ---- strait gauges: an engraved dial — hairline ring, the utilization
+   as an ink-weight arc filling it clockwise from noon (M43) */
 .cp { cursor: pointer; }
 .cp-hit { fill: transparent; }
-.cp-ring-bg { fill: var(--paper); stroke: var(--rule); stroke-width: 4; }
-.cp-ring { fill: none; stroke-width: 4; }
+.cp-ring-bg { fill: var(--paper); stroke: var(--rule); stroke-width: 1; }
+.cp-ring { fill: none; stroke-width: 3.5; }
 .cp-low .cp-ring { stroke: var(--ink-soft); }
 .cp-mid .cp-ring { stroke: var(--grain-ink); }
 .cp-high .cp-ring { stroke: var(--alarm); }
 .cp-closed .cp-ring { stroke: none; }
-.cp-closed .cp-ring-bg { stroke: var(--alarm); stroke-dasharray: 3 4; }
+.cp-closed .cp-ring-bg { stroke: var(--alarm); stroke-dasharray: 3 4; stroke-width: 1.5; }
 .cp-x {
   fill: var(--alarm); font-size: 15px; text-anchor: middle;
   font-weight: 700; pointer-events: none;
@@ -318,21 +339,25 @@ main { flex: 1; display: flex; min-height: 0; }
 .cp:hover .cp-name, .cp.sel .cp-name { fill: var(--ink); }
 .cp.sel .cp-ring-bg { stroke: var(--ink); }
 
-/* ---- place marks */
+/* ---- place marks: an engraved point — ink dot inside a hairline ring;
+   place names in the atlas's italic serif, straits in gothic caps (M43) */
 .node { cursor: pointer; }
 .node-hit { fill: transparent; }
+.node-ring { fill: none; stroke: var(--ink); stroke-width: 0.6; }
 .node-dot {
-  fill: var(--ink); stroke: var(--paper); stroke-width: 1.5;
+  fill: var(--ink); stroke: var(--paper); stroke-width: 1;
 }
-.node:hover .node-dot, .node.sel .node-dot { fill: var(--lng); stroke: var(--ink); }
-.node.short .node-dot { fill: var(--alarm); stroke: var(--alarm); }
+.node:hover .node-dot, .node.sel .node-dot { fill: var(--lng); }
+.node:hover .node-ring, .node.sel .node-ring { stroke: var(--lng); stroke-width: 1.2; }
+.node.short .node-dot { fill: var(--alarm); }
+.node.short .node-ring { stroke: var(--alarm); stroke-width: 1.2; }
 .node-name {
-  fill: var(--ink-soft); font-size: 10px; text-anchor: middle;
-  font-family: var(--gothic); letter-spacing: 0.04em;
+  fill: var(--ink); font-size: 10.5px; text-anchor: middle;
+  font-family: var(--text); font-style: italic;
   paint-order: stroke; stroke: var(--paper); stroke-width: 3px;
   pointer-events: none;
 }
-.node:hover .node-name, .node.sel .node-name { fill: var(--ink); }
+.node:hover .node-name, .node.sel .node-name { fill: var(--lng); }
 
 /* ---- tooltip: a printed slip */
 #tooltip {

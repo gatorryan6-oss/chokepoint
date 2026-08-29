@@ -99,6 +99,7 @@ def _svg_layers(vm):
     return {
         "arcs": str(layers.arcs(vm["arcs"])),
         "delta_arcs": str(layers.delta_arcs(vm["delta_arcs"])),
+        "ghost_arcs": str(layers.ghost_arcs(vm.get("ghost_arcs") or [])),
         "chokepoints": str(layers.chokepoints(vm["chokepoints"])),
         "nodes": str(layers.nodes(vm["nodes"])),
     }

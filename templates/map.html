@@ -66,6 +66,27 @@ carrying its provenance. -->
          data-filter="all" data-mode="baseline" role="img"
          aria-label="Schematic map of world trade flows">
 
+      {# M43: the plate's ground — a graticule and a double-rule frame,
+         DISPLAY ONLY. Deliberately a graticule and not a coastline: the
+         node positions are schematic (canvas xy + DISPLAY_NUDGE), not
+         geographic, so drawing real coasts would put countries off their
+         shores. The grid is drawn once here and never re-rendered. #}
+      <g id="plate-ground" aria-hidden="true">
+        {% set gw = vm.canvas.w %}{% set gh = vm.canvas.h %}
+        {% for i in range(1, 16) %}
+        <line class="graticule" x1="{{ (gw * i / 16) | round(1) }}" y1="14"
+              x2="{{ (gw * i / 16) | round(1) }}" y2="{{ gh - 14 }}"/>
+        {% endfor %}
+        {% for i in range(1, 9) %}
+        <line class="graticule" x1="14" y1="{{ (gh * i / 9) | round(1) }}"
+              x2="{{ gw - 14 }}" y2="{{ (gh * i / 9) | round(1) }}"/>
+        {% endfor %}
+        <rect class="plate-frame outer" x="6" y="6"
+              width="{{ gw - 12 }}" height="{{ gh - 12 }}"/>
+        <rect class="plate-frame inner" x="14" y="14"
+              width="{{ gw - 28 }}" height="{{ gh - 28 }}"/>
+      </g>
+      <g id="ghost-arcs">{{ layers.ghost_arcs(vm.ghost_arcs) }}</g>
       <g id="arcs">{{ layers.arcs(vm.arcs) }}</g>
       <g id="delta-arcs"></g>
       <g id="chokepoints">{{ layers.chokepoints(vm.chokepoints) }}</g>

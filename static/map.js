@@ -14,14 +14,15 @@ const panelContent = document.getElementById("panel-content");
 const panelTabs = document.getElementById("panel-tabs");
 const statusEl = document.getElementById("console-status");
 
-const LAYER_IDS = ["arcs", "delta-arcs", "chokepoints", "nodes"];
+const LAYER_IDS = ["arcs", "delta-arcs", "ghost-arcs", "chokepoints", "nodes"];
 const BASE_SVG = {};                      // the baseline layers, kept to restore
 LAYER_IDS.forEach(id => { BASE_SVG[id] = document.getElementById(id).innerHTML; });
-/* the same four layers keyed the way the server names them, so one
+/* the same layers keyed the way the server names them, so one
    applyLayers() can take a set from anywhere: the page, /api/shock, or a
    month */
 const BASE_LAYERS = {
   arcs: BASE_SVG["arcs"], delta_arcs: BASE_SVG["delta-arcs"],
+  ghost_arcs: BASE_SVG["ghost-arcs"],
   chokepoints: BASE_SVG["chokepoints"], nodes: BASE_SVG["nodes"],
 };
 /* M27: the baseline's per-month layer sets, server-rendered like every
@@ -631,6 +632,11 @@ document.getElementById("contest-add").addEventListener("click", () => {
 function applyLayers(svgLayers) {
   document.getElementById("arcs").innerHTML = svgLayers.arcs;
   document.getElementById("delta-arcs").innerHTML = svgLayers.delta_arcs;
+  /* M43: month sets carry no ghost key — the annual ghosts persist under
+     the scrub rather than flickering off */
+  if (svgLayers.ghost_arcs !== undefined) {
+    document.getElementById("ghost-arcs").innerHTML = svgLayers.ghost_arcs;
+  }
   document.getElementById("chokepoints").innerHTML = svgLayers.chokepoints;
   document.getElementById("nodes").innerHTML = svgLayers.nodes;
 }

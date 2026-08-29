@@ -18,6 +18,15 @@
 {% endfor %}
 {%- endmacro %}
 
+{# M43: absence, drawn — a lane emptied by the shock prints as a hatched
+   ghost band along its old route at its old width. Decoration only: no
+   pointer events, no data index; the delta view carries the numbers. #}
+{% macro ghost_arcs(arc_list) -%}
+{% for a in arc_list %}
+<path class="garc" d="{{ a.path }}" stroke-width="{{ a.width }}"/>
+{% endfor %}
+{%- endmacro %}
+
 {% macro chokepoints(cp_list) -%}
 {% for cp in cp_list %}
 <g class="cp cp-{{ cp.level }}" data-id="{{ cp.id }}"
@@ -42,6 +51,7 @@
 <g class="node{% if n.has_shortage %} short{% endif %}"
    data-id="{{ n.id }}" transform="translate({{ n.x }},{{ n.y }})">
   <circle class="node-hit" r="{{ [n.r + 6, 12] | max }}"/>
+  <circle class="node-ring" r="{{ n.r + 2.5 }}"/>
   <circle class="node-dot" r="{{ n.r }}"/>
   <text class="node-name" x="{{ n.label_x }}" y="{{ n.label_y }}"
         style="text-anchor: {{ n.anchor }}">{{ n.label }}</text>

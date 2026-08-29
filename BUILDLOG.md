@@ -3721,3 +3721,31 @@ words.**
   * The design detector ran in degraded (regex) mode — its only
     finding is the advisory em-dash count, which is the project's
     established prose voice; recorded, not changed.
+## 2026-08-29 — M43: The cartography (Phase 9 — the plate itself)
+
+- Shipped: the plate's ground and marks. A GRATICULE and double-rule
+  frame, display-only, drawn once in the template — deliberately NOT a
+  coastline, and the reason is honesty rather than effort: node
+  positions are schematic (canvas xy + DISPLAY_NUDGE), so real coasts
+  would put countries off their shores. Flow bands get butt caps (an
+  atlas band ends flat); place marks become engraved points (ink dot
+  in a hairline ring, new `node-ring` circle in the macro); place
+  names set in the atlas's italic serif while straits keep gothic
+  caps — the same voice split real atlases use for cities vs
+  subjects; strait gauges engraved (hairline ring, ink-weight
+  utilization arc). THE GHOST BANDS land (the seven-segment raise,
+  and M3's 'Suez greyed out rather than vanish' intent finally
+  reaching the lanes): a lane emptied by the shock prints as a
+  hatched ghost band along its OLD route at its OLD width (shared
+  vmax), in the shocked view only — `mapview._ghost_arcs` →
+  `ghost_arcs` macro → `<g id="ghost-arcs">` → `_svg_layers` →
+  `applyLayers`, with month sets carrying no ghost key so the annual
+  ghosts persist under the scrub (verified live: 12 ghosts through a
+  Suez closure, still 12 at month 3). Label-collision measurement
+  rerun in the live DOM (the M4 discipline): 37 labels, ZERO
+  collisions. Suite green; verify PASS; zero console errors.
+- Deferred: panels/report deep pass (M44); finish review (M45).
+- Open bugs: none.
+- Decisions: ghosts are decoration (no pointer events, no tooltip) —
+  the delta view and the report carry the numbers; a baseline has
+  nothing to ghost so `view_model` ships an empty layer.
