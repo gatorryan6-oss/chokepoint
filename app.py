@@ -195,11 +195,26 @@ def api_shock():
     }
     announced = body.get("announced")
     contemplate = body.get("contemplate")
+    rolling = body.get("rolling")
     if contemplate and announced is not None and int(announced) > 1:
         return jsonify({"error":
                         "a contemplated risk and a late announcement "
                         "cannot combine — the hedge already reveals its "
                         "truth at the branch month. Pick one."}), 400
+    if rolling and contemplate:
+        return jsonify({"error":
+                        "a renewing fear and a one-shot contemplated "
+                        "risk cannot combine — they are two answers to "
+                        "the same question, and the whole point of the "
+                        "rolling one is that it does NOT stop at a "
+                        "branch month. Pick one."}), 400
+    if rolling and announced is not None and int(announced) > 1:
+        return jsonify({"error":
+                        "a renewing fear and a late announcement cannot "
+                        "combine here: the console rolls a QUIET year, "
+                        "which is what the dread itself costs and buys. "
+                        "A truth arriving mid-roll is a CLI question "
+                        "(--feared with a truth file). Pick one."}), 400
     try:
         actions = shock.plan(_world, scenario)
         shocked = shock.apply(_world, scenario)
@@ -214,7 +229,19 @@ def api_shock():
         # BASELINE world and the expected Solution on it. Still a pure
         # stateless pipe: solve_hedged is deterministic given its
         # inputs, exactly like the other two modes.
-        if contemplate:
+        # M49: the roll. The modification list becomes the event the
+        # world dreads EVERY month, and the console rolls a quiet year:
+        # nothing physical happens, so — like the hedge — the view model
+        # draws the BASELINE world with the realized plan on it. Still a
+        # pure stateless pipe: solve_rolling is deterministic given its
+        # inputs. It is also the SLOWEST mode by a wide margin (~29 s
+        # against ~1 s ordinary), which is why the console says so
+        # before it asks.
+        if rolling:
+            shot = shock.solve_rolling(
+                _world, scenario, float(rolling.get("hazard")))
+            shocked = _world
+        elif contemplate:
             p = float(contemplate.get("probability"))
             b = int(contemplate.get("branch_month"))
             shot = shock.solve_hedged(_world, [

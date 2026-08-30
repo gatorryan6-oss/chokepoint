@@ -3296,3 +3296,76 @@ def test_a_block_keeps_its_store_columns_at_one_period():
     assert len(solver._build(last, as_block=True).stock_cols) > 0, (
         "a one-period BLOCK lost its store columns — the seam has "
         "nowhere to land and the joint LP goes infeasible (M46)")
+
+
+def test_the_implied_hazard_extraction_direction_holds():
+    """M48's earned parts, pinned against the stored scorecard so the
+    findings cannot rot silently. Reads
+    `snapshots/rolling_scorecard.json`; the extraction itself is ~30
+    minutes of solving and does not belong in a test run.
+
+    What is pinned, and only what M48 actually earned:
+      * the implied hazard is BRACKETED (the extraction did not fail
+        the way M40's japan-target extraction did)
+      * the arithmetic explains it FIRST-ORDER — one month's cryo rent
+        over the switchable tranche value, within 25%
+      * the HOLD PERSISTS through every reading month, which is the
+        whole reason the phase exists and the thing M40's one-shot fear
+        could not do
+      * the implied hazard moves with the RENT ON THE TANK and not with
+        the event's depth or duration (M40's finding, on the rolling
+        axis)
+      * a store held flat by fear earns nothing in the forward curve
+
+    NOT pinned: the quiet-year bill's monotonicity in the hazard (no
+    feasibility argument delivers it — measured, and a fall is a
+    STOP-and-report finding), and the raw bands, which are readings
+    rather than theorems."""
+    card = ROOT / "snapshots" / "rolling_scorecard.json"
+    if not card.exists():
+        pytest.skip("M48 has not been run yet")
+    stored = json.loads(card.read_text(encoding="utf-8"))
+
+    lo, hi = stored["implied_hazard_interval"]
+    assert lo is not None, (
+        "the implied-hazard extraction stopped bracketing its target — "
+        "report the failure and its cause, do not widen the grid")
+    implied = (lo + hi) / 2
+    assert 0.0 < implied < 1.0
+
+    ratio = stored["implied_over_predicted"]
+    assert 0.75 <= ratio <= 1.25, (
+        f"the implied hazard stopped tracking its arithmetic "
+        f"(ratio {ratio}) — one month's cryo rent over the switchable "
+        "tranche value is what explains this number first-order, and "
+        "if it no longer does, the write-up is wrong")
+
+    r = stored["rescored"]
+    assert r["held_through_all_reading_months"], (
+        "the renewing fear stopped holding through the reading months — "
+        "that IS the phase's finding, and M40's one-shot dump is what "
+        "it was measured against")
+    for m, v in r["fearless_mt"].items():
+        assert v < 1e-3, "the fearless baseline stopped being empty"
+    for m, v in r["held_mt"].items():
+        assert v > 1.0, f"month {m} holds nothing under the fear"
+
+    sens = stored["sensitivity"]
+    mid = lambda k: (sum(sens[k]) / 2) if sens[k][0] is not None else None
+    assert mid("lng_carry_+20%") > implied > mid("lng_carry_-20%"), (
+        "the implied hazard stopped rising with the rent on the tank")
+    for k in ("throttle_+20%", "throttle_-20%",
+              "window_+1_month", "window_-1_month"):
+        assert abs(mid(k) - implied) < 5e-3, (
+            f"the implied hazard became sensitive to the event's depth "
+            f"or duration ({k}) — M40 measured that the fear prices the "
+            "ONSET and the tank's rent, and that reading needs revisiting")
+
+    fc = stored["forward_curve_on_plateaus"]
+    assert abs(fc["price_step_median"]) < 1.0, (
+        "a store held flat by fear started earning a forward-curve "
+        "return — the convenience-yield reading (the whole carry IS "
+        "the insurance) needs revisiting")
+    assert stored["fear_in_prices"]["plateau_store_months_fearless"] == 0, (
+        "the FEARLESS baseline grew fear-held plateaus, which is a "
+        "contradiction in terms — the classifier is wrong")

@@ -256,6 +256,39 @@ world commits one shared plan">
       HEDGED — every figure is an EXPECTED value over the futures
     </span>
   </div>
+  {# M49: the rolling mode. The same shocks become the event the world
+     dreads EVERY month — it plans against that, executes one month and
+     rolls, dreading it again. Nothing physical happens, so this rolls a
+     QUIET year and the figures are what the dread itself cost and
+     bought. The badge follows the SERVER's answer (vm.rolled), never
+     this input. It is by far the slowest mode (~29 s against ~1 s), so
+     the row says so before it asks. #}
+  <div class="console-row" id="dreads-row">
+    <span class="console-label">the world's fear renews:</span>
+    <select id="dreads-select"
+            title="dread the shocks EVERY month, not once — the world
+re-decides each month under a per-month hazard, so what it holds it
+keeps holding (M47). Slow: about half a minute per solve.">
+      <option value="" selected>no — fear once, or not at all</option>
+      <option value="rolling">yes — dreading these shocks monthly</option>
+    </select>
+    <span id="dreads-params" hidden>
+      <span class="console-label">at</span>
+      {# two decimals, and step 0.01, because the extraction sits on a
+         CLIFF: M48 measured the winter holding jumping 2.8 -> 12.0 Mt
+         between hazards 0.05 and 0.07, so rounding 5.93 to 5.9 is not a
+         cosmetic difference — it moves the bill and the stock. #}
+      <input id="dreads-hazard" type="number" min="0.01" max="99.99"
+             step="0.01" value="{{ '%.2f'|format(vm.implied_hazard_pct) }}"
+             title="the per-month chance the dreaded event begins next
+month, given it has not yet — the default is the implied hazard M48
+extracted from the observed winter stocks, and the curve is steep here">
+      <span class="console-label">% a month · ~½ min to solve</span>
+    </span>
+    <span class="console-label warn" id="rolled-badge" hidden>
+      ROLLED — the realized path of a world that fears every month
+    </span>
+  </div>
   {% endif %}
 
   <div class="console-row" id="mods-row" hidden>

@@ -73,7 +73,17 @@ FORESIGHT_EXPLAINER = (
     "present planned against contemplated futures at stated "
     "probabilities — precautionary stock appears when a feared future "
     "is likely enough to pay the rent on the tank, and every figure "
-    "it reports is an EXPECTED value over those futures."
+    "it reports is an EXPECTED value over those futures. THE ROLLING "
+    "MODE (M47) prices a fear that RENEWS: every month the world "
+    "dreads the same event beginning next month, plans against that, "
+    "executes one month and rolls forward, where it dreads it again. "
+    "That is the difference between insuring once and staying insured "
+    "— a one-shot hedge spends its fear at the branch month and dumps "
+    "what it held, while a rolling one keeps holding, because next "
+    "month is still coming. Its figures are the REALIZED path: what "
+    "the world actually did and paid, month by month. Inside any one "
+    "roll the quiet future is still believed to be quiet forever; the "
+    "renewal comes from the roll, not from the LP."
 )
 # M23. A store is DATA with provenance, and the rule about when it may be
 # drawn is a statement about the LP rather than about the tank — so the

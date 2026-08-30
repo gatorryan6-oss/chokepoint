@@ -18,9 +18,36 @@ Entry format:
 
 ## Current state
 
-- **PHASE 10 IS UNDERWAY (2026-08-30), chosen by the human from a
-  four-option hand: ROLLING FEAR** — over duration surprise, national
-  stockpiles and data hardening round 3. Both structural
+- **PHASE 10 IS COMPLETE (M46–M49 all committed, 2026-08-30), and it
+  STOPS HERE for the human's confirmation before Phase 11.**
+- **THE PHASE 10 RESULT, in one paragraph.** The world's dread now
+  RENEWS: every month it solves one hedged LP over the months it has
+  left, executes that month, and rolls forward to fear again — and
+  nothing carries the fear between rolls but the calendar. Both
+  reductions are bit-exact (a fearless roll IS `solve`; a fearless roll
+  that learns a truth IS `solve_surprise`, parameter for parameter), so
+  the new mode contains the two before it rather than replacing them.
+  **The divergence this project has carried since M25 is closed**:
+  asked what renewing fear holds the world's LNG at JODI's observed
+  winter level, the answer is **5.93% a month** — and at that hazard
+  the model holds 5.55 / 4.17 / 4.58 Mt through January, February and
+  March where the fearless baseline holds NOTHING in any of them. M40's
+  one-shot fear could not produce that shape at any probability. The
+  arithmetic predicts it first-order (one month's cryo rent over the
+  switchable tranche value, 0.05695 against 0.05932 — 4.2%), the rent
+  moves it near one-for-one while the event's depth and duration move
+  it not at all, and the premium's own shape is evidence: front-loaded
+  on the winter it insures, negative in the final month as the
+  year-end unwind returns what fear no longer needs. **And the fear is
+  visible in the PRICES**: where dread holds a store flat, M23's carry
+  identity stops applying and the forward curve goes FLAT (median step
+  +0.001/t, 34 of 40 within 1/t) — the store pays its full
+  17.255/t-month cryo rent and the price never rises to repay it, so
+  the whole carry IS the insurance. A convenience yield, read off the
+  solver's own duals rather than asserted.
+- Phase 10 was **chosen by the human from a four-option hand: ROLLING
+  FEAR** — over duration surprise, national stockpiles and data
+  hardening round 3. Both structural
   recommendations confirmed: the mechanism is ROLLING ONE-BRANCH
   HEDGES (each month one hedged LP over the remaining horizon — "the
   feared closure begins NEXT month at hazard h / it stays quiet" —
@@ -37,15 +64,34 @@ Entry format:
   M40's location concession on its face — plus two approved additions,
   the FEAR-IN-THE-PRICES subsection and the roll-by-roll premium
   path). The plain `chokepoint_phase10_kickoff.md` is the pre-review
-  draft, kept for the record. **M46 (the probe) and M47 (the
-  mechanism) are COMMITTED.** `shock.solve_rolling(world, feared,
-  hazard, truth=None, announced=None)` exists, both reductions are
-  bit-exact (hazard 0 quiet IS `solve`; hazard 0 with a truth IS
-  `solve_surprise`), and the fingerprint is on the REAL dataset: a 5%
-  renewing fear holds 2.2–3.9 Mt of LNG through the winter months the
-  fearless baseline leaves EMPTY, at a quiet-year premium of 1,259.1
-  (+3.7%). A rolled year measures **28.6 s** (the M46 estimate of
-  15–16 s was wrong and is corrected in `DATA_NOTES.md` in place).
+  draft, kept for the record. M46 (the probe), M47 (the mechanism),
+  M48 (the backtest) and M49 (the console) are all COMMITTED.
+  `shock.solve_rolling(world, feared, hazard, truth=None,
+  announced=None)`; a rolled year measures **28.6 s** on the CLI and
+  20–24 s in the warm server (the M46 estimate of 15–16 s was wrong and
+  is corrected in `DATA_NOTES.md` in place). **`VALID_OPS` is still 8**
+  — a renewing fear is a parameter of the QUESTION, like the
+  announcement and the branch, never new scenario vocabulary — and
+  `solve()` still takes exactly one argument, the M23 test surviving
+  verbatim for the fourth phase running.
+- **THE THREE CAVEATS PHASE 10 CARRIES OUT**, all on the scorecard's
+  face: the implied hazard is **model- and event-conditional — an
+  implied volatility, NOT a hazard rate** about the Strait of Hormuz,
+  and is never written into the dataset; **inside any single roll the
+  quiet branch still believes quiet FOREVER** (the renewal comes from
+  the roll, not the LP — the honest twin of M35's "believe the
+  baseline"); and **the planner is still a WORLD planner**, so the
+  fear is held wherever tanks are cheapest — europe_nw, india, mexico,
+  southeast_asia, turkey — and NOT in japan, whose observed stocks
+  supplied the target. M40's owned failure, inherited intact.
+- **The Phase 11 deferred list**, unchanged by this phase except for
+  the item it added: NATIONAL STOCKPILES (M40's owned failure, and now
+  the most load-bearing gap — Phase 10 conceded location to keep
+  quantity), rolling PAST the contemplated event and dreading two
+  things at once (this phase's own stated limits), risk aversion,
+  duration surprise and discovery lags, floating storage, the
+  per-buyer stop-prices, the six recollection pipeline capacities, and
+  the uncapped overland lanes.
 - **NOTE ON THIS FILE'S ORDER, recorded rather than fixed:** the header
   says newest-at-top, and M0–M41 obey it, but M42 onward were appended
   at the BOTTOM. M46 follows that recent practice so Phase 9 and Phase
@@ -4039,3 +4085,123 @@ STOPS HERE for the human's confirmation before Phase 10.**
     ~30 s POST budget — but with almost nothing to spare**, which is a
     different fact about the console decision than the probe reported.
     `DATA_NOTES.md` M46 carries the correction inline.
+
+## 2026-08-30 — M48: The backtest — the implied hazard
+
+- Shipped: `tools/m48_rolling.py` + `snapshots/rolling_scorecard.json`
+  — the extraction the kickoff promised, run against the frozen
+  `hormuz_2026_timed` re-based by the roll, plus the direction test
+  (`test_the_implied_hazard_extraction_direction_holds`).
+  **THE IMPLIED HAZARD IS 5.93% A MONTH** (interval [0.059297,
+  0.059336] — an interval because the curve is a CLIFF: the winter
+  holding goes 0.000 → 2.812 → 6.349 → 11.489 between hazards 0.02 and
+  0.07, then plateaus at 11.985, which is the logistics-feasible
+  maximum, M40's plateau on the rolling axis). **The arithmetic
+  explains it first-order**: one month's cryo rent over the switchable
+  tranche value is (207.06/12)/303.01 = 0.05695 against the measured
+  0.05932 — **ratio 1.042**, a closer fit than M40's two-month twin
+  managed (0.114 predicted, 0.103 measured).
+- **THE DIVERGENCE IS CLOSED, ON LEVEL AND ON SHAPE — the phase's
+  payoff.** Against JODI's observed 4.694 / 4.803 / 4.894 Mt for
+  Jan/Feb/Mar, the rolled world holds **5.550 / 4.165 / 4.576** where
+  the fearless baseline holds **0.000 in every one of them**. M40's
+  one-shot fear could not produce that shape at ANY probability — it
+  dumped the moment its branch resolved quiet. Nothing was fitted to
+  the stocks series but the single scalar being extracted.
+- **What the dread cost and bought**: quiet-year premium **1,532.6
+  (+4.49%)**, and its SHAPE is evidence — 260 / 223 / 263 / 167 / 157 /
+  121 / 83 / 60 / 75 / 75 / 76 / **−27**, front-loaded on the winter it
+  insures and NEGATIVE in the final month as the year-end unwind
+  returns stock the fear no longer needs. When the truth arrives at its
+  onset: fearless 75,478.6 with 67.983 Mt unmet against rolled 54,550.0
+  with 37.136 — **the dread bought 30.847 Mt of demand served**. The
+  fearless cell reproduces M36/M37's at-onset 75,478.6 and M35's 68.0
+  TO THE DIGIT: the Phase 7 cross-check free, and independent proof the
+  hazard-0 delegation is what it claims.
+- **THE FEAR IS IN THE PRICES, measured with M23's own identity.** The
+  fearless baseline: 0 fear-held plateaus, worst interior-drain
+  residual 0.00e+00. The rolled world: 48 plateau store-months whose
+  residuals, read as a forward curve (residual + carry IS the price
+  step), give a **median step of +0.001/t with 34 of 40 within 1.0/t of
+  FLAT**. So **a store held by fear earns nothing in the curve: it pays
+  the full 17.255/t-month cryo rent and the price does not rise to
+  repay it, so the whole carry IS the insurance** — the convenience
+  yield, read off duals rather than asserted. The plateaus sit in
+  europe_nw / india / mexico / north_africa / southeast_asia / turkey,
+  NOT japan — M40's collective-planner finding again, and exactly the
+  strips M41 named.
+- **Sensitivity: the rent moves it, the event does not.** LNG carry
+  ±20% → 0.07246 / 0.04805 (×1.221 / ×0.810, near one-for-one, which is
+  what h* = rent/value demands); event throttle ±20% and window ±1
+  month → **unchanged**. M40's reading extended: the fear prices the
+  ONSET and the rent, not the disaster's depth or duration.
+- Deferred: the console to M49, per the spec.
+- Open bugs: none.
+- Decisions:
+  * **The extraction's framing was CORRECTED after the run, and the
+    correction is the interesting part.** The tool first compared the
+    arithmetic against the HOLDING THRESHOLD (where the first tonne is
+    held, bisected to [0.02866, 0.02871], about half). That is the
+    wrong twin: M40's arithmetic explained its IMPLIED p, so the
+    rolling arithmetic explains the IMPLIED HAZARD. Two questions, two
+    numbers, and only the second has the prediction. The scorecard's
+    interpretation fields were patched in place; not one measured
+    number moved.
+  * **"Unchanged" is qualified on the scorecard's face**: each
+    sensitivity variant is bracketed on four band points and bisected
+    four times, so identical means "lands in the same bracket", not
+    "equal to machine precision".
+  * **The honesty clause, inherited verbatim from M40**: the implied
+    hazard is model- and event-conditional — an implied volatility, NOT
+    a hazard rate about the Strait of Hormuz — and is never written
+    into the dataset as fact.
+
+## 2026-08-30 — M49: The console — the renewing fear on screen (PHASE 10 COMPLETE)
+
+- Shipped: the third knowledge mode in the plate's marginalia — "the
+  world's fear renews: yes — dreading these shocks monthly · at N % a
+  month · ~½ min to solve" — POSTing `rolling` through `/api/shock`,
+  which STAYS a pure stateless pipe (solve_rolling is deterministic
+  given its inputs, like the other two modes). The ROLLED badge follows
+  the SERVER's `vm.rolled` (read off the Solution's own hazard), never
+  the select; the three knowledge modes refuse to combine, in plain
+  English server-side and visibly client-side; the FORESIGHT_EXPLAINER
+  (shared CLI/console, the M15 rule) now names the rolling mode and
+  says what it does NOT do — inside any one roll the quiet future is
+  still believed quiet forever. **Driven in the live browser**: the
+  frozen `hormuz_2026_timed` loaded from the picker as the dreaded
+  event, rolled at the default 5.93% — bill **35,642.8, +1,532.6
+  (+4.5%)**, matching M48's scorecard premium and a direct engine POST
+  TO THE DIGIT; unmet demand "none"; the mode-exclusion drive confirmed
+  each select clearing the others; **zero console errors**. Full suite
+  green; `verify.py --restart` PASS. No restyle.
+- Deferred: nothing.
+- Open bugs: none.
+- Decisions:
+  * **The mode ships LIVE, per the spec's own decision rule**, because
+    M47 measured a rolled year at 28.6 s against the stated ~30 s POST
+    budget. It clears with almost nothing to spare, so the console says
+    the wait BEFORE it starts — the status line reads "rolling the year
+    — twelve solves, about half a minute…" rather than a bare
+    "solving…", or a half-minute pause reads as a hung page. Measured
+    in the warm Flask process: 20.4-23.9 s.
+  * **The hazard input carries TWO decimals and steps by 0.01, and
+    that is not cosmetic.** The first cut used one decimal, which
+    rounded the implied 5.932% to 5.9% — and on a cliff that moved the
+    bill by 65 units (35,578.2 against 35,642.8). Caught by driving it
+    and reading the headline against the scorecard. A control whose
+    precision cannot express the measurement it defaults to is a
+    control that quietly reports a different number.
+  * **The default lives in `mapview.IMPLIED_HAZARD`, not the markup.**
+    It is a MEASUREMENT (M48's extraction), and every on-screen number
+    starts life in mapview (the M4 rule); M41 hardcoded its 10.3% in
+    the template, which is the older habit.
+  * **The monotonicity verdict is suppressed for a rolled world** (see
+    M47) and the report names the FEAR PREMIUM instead. In the console
+    the same rule shows as an unshocked map: a quiet rolled year
+    changes nothing physical, so lanes stay open, no delta arcs print,
+    and the alarm ink appears only on the bill's delta and the mode
+    stamp — a fear is not a closure (the M41 rule, inherited).
+
+**PHASE 10 IS COMPLETE (M46–M49 all committed, 2026-08-30), and it
+STOPS HERE for the human's confirmation before Phase 11.**

@@ -4952,3 +4952,143 @@ budget the kickoff set for the M49 console decision.
 > — 28.6 s is still inside the stated ~30 s POST budget — but it
 > survives with almost nothing to spare, which is a different fact
 > about the console decision than the one the probe reported.
+
+---
+
+## M48 — the rolling backtest: the implied HAZARD (2026-08-30)
+
+`tools/m48_rolling.py`, `snapshots/rolling_scorecard.json`. M40 asked
+what ONE-SHOT fear prices the world's LNG tanks and answered p ~ 0.103,
+then recorded the gap that answer leaves open: a one-shot fear is spent
+the moment its branch resolves, and the null branch dumps its stock
+([0,0,0,0]) where reality holds 4.7-4.9 Mt through January-March. "The
+observed MARCH level needs next month's fear." This is that extraction.
+
+**THE TARGET, with M40's concession carried on its face.** The observed
+series is JAPAN's (JODI); no sourced world-total series exists. M40
+measured that a cost-minimising WORLD planner insures COLLECTIVELY at
+whichever tank is cheapest, so japan's own tanks stay empty at any
+fear — a failure owned by the central-planner design and NOT retried
+here. The target is the world's total LNG in store scored against the
+japan-observed quantity: the LOCATION conceded, the QUANTITY kept.
+Target 4.797 Mt (the Jan-Mar mean). National stockpiles stay deferred.
+
+**THE IMPLIED HAZARD IS 5.93% A MONTH** — interval [0.059297,
+0.059336], and it is an interval because the curve is a CLIFF:
+
+| hazard | winter mean (Mt) | quiet-year bill |
+|---|---|---|
+| 0.0000 | 0.000 | 34,110.1 |
+| 0.0200 | 0.000 | 35,152.4 |
+| 0.0500 | 2.812 | 35,369.2 |
+| 0.0600 | 6.349 | 36,377.3 |
+| 0.0700 | 11.489 | 37,563.8 |
+| 0.0800 | 11.985 | 37,989.2 |
+| 0.1000 | 11.985 | 38,212.9 |
+| 0.2000 | 11.985 | 38,215.1 |
+
+The plateau at 11.985 is the logistics-feasible maximum — M40's
+plateau, on the rolling axis. The bisection's own steps show the
+staircase: 4.698 / 4.764 / 4.764 / 5.378 across a sliver of hazard, so
+the number is reported as a bracket and never as a point. **The
+quiet-year bill is monotone in the hazard across the whole grid —
+MEASURED, never pinned**, because no feasibility argument delivers it
+(each roll optimises a different objective and the realized cost is not
+that objective); a fall would be a STOP-and-report finding.
+
+**THE ARITHMETIC EXPLAINS IT FIRST-ORDER, and the comparison is to the
+IMPLIED HAZARD, not to the threshold.** One month's cryo rent over the
+switchable tranche value is (207.06/12)/303.01 = **0.05695**, against a
+measured 0.05932 — **ratio 1.042, 4.2% high**. That is the rolling twin
+of M40's two-month 34.51/303.01 = 0.114 against its measured 0.103, and
+it is a closer fit. The **HOLDING THRESHOLD** — where the FIRST tonne
+is held rather than where the holding matches the observed level — is a
+different and lower number, bisected to **[0.02866, 0.02871]**, about
+half the level-matching hazard. Two questions, two numbers; the
+arithmetic answers the second.
+
+**THE DIVERGENCE IS CLOSED, ON LEVEL AND ON SHAPE.**
+
+| month | observed (JODI) | rolled at 5.93% | fearless baseline |
+|---|---|---|---|
+| Jan | 4.694 | 5.550 | 0.000 |
+| Feb | 4.803 | 4.165 | 0.000 |
+| Mar | 4.894 | 4.576 | 0.000 |
+
+The fearless baseline holds NOTHING in any reading month; the rolling
+world holds through ALL THREE. That is the shape M40's one-shot fear
+could not produce at any probability, and it is the reason the phase
+exists. Nothing was fitted to the stocks series except the one scalar
+being extracted.
+
+**WHAT THE DREAD COST, AND WHAT IT BOUGHT.** The quiet-year premium is
+**1,532.6 (+4.49%)**, and its SHAPE is evidence rather than decoration:
+month by month it runs 260 / 223 / 263 / 167 / 157 / 121 / 83 / 60 / 75
+/ 75 / 76 / **-27** — front-loaded on the winter it is insuring against
+and NEGATIVE in the final month, where the year-end unwind returns
+stock the fear no longer needs. When the truth actually arrives (the
+same event, learned at its onset month 3):
+
+| | cost | unmet |
+|---|---|---|
+| fearless (IS `solve_surprise`) | 75,478.6 | 67.983 Mt |
+| rolled at the implied hazard | 54,550.0 | 37.136 Mt |
+
+**The dread bought 30.847 Mt of demand served** that would otherwise
+have gone unmet. The fearless cell reproduces M36/M37's at-onset
+surprise figure of 75,478.6 and M35's 68.0 Mt TO THE DIGIT — the Phase
+7 cross-check riding along for free, and independent confirmation that
+the roll's hazard-0 delegation is what it claims to be.
+
+**THE FEAR IS IN THE PRICES, and the instrument is M23's own
+identity.** Along a strictly interior drain the carry identity says
+consecutive duals differ by exactly the carry; where fear holds a store
+FLAT the store is at a bound, the identity does not apply, and its
+residual is the fear term. Measured: the fearless baseline has **48
+fewer** fear-held plateau store-months than the rolled world (0 against
+48) and a worst interior-drain residual of **0.00e+00**. On the
+plateaus the residual runs -23.642 to -15.472/t, which read as a
+forward curve — residual plus carry IS the month-on-month price step —
+means **p(t+1) - p(t) has median +0.001/t, with 34 of 40 within 1.0/t
+of FLAT.** So: **a store held by fear earns NOTHING in the forward
+curve. It pays the full 17.255/t-month cryo rent and the price does not
+rise to repay it, so the whole carry IS the insurance** — the
+convenience yield, measured off duals the solve already computed rather
+than asserted. The plateaus sit in europe_nw, india, mexico,
+north_africa, southeast_asia and turkey — NOT japan, exactly as M40's
+collective-planner finding predicts and exactly the strips M41 named.
+
+**SENSITIVITY: THE RENT MOVES IT, THE EVENT DOES NOT.**
+
+| variant | implied hazard | vs base |
+|---|---|---|
+| LNG carry +20% | 0.07246 | x1.221 |
+| LNG carry -20% | 0.04805 | x0.810 |
+| event throttle +20% | 0.05933 | unchanged |
+| event throttle -20% | 0.05933 | unchanged |
+| window +1 month | 0.05933 | unchanged |
+| window -1 month | 0.05933 | unchanged |
+
+The implied hazard moves **near one-for-one with the rent on the tank**
+— which is what the arithmetic h* = rent/value demands, being linear in
+rent — and NOT AT ALL with how deep or how long the feared event is.
+That is M40's finding (carry near one-for-one, window not at all)
+reproduced on the rolling axis and extended to severity: **the fear
+prices the ONSET and the rent, not the disaster.** Resolution note, so
+"unchanged" is not overread: each variant is bracketed on four band
+points around the base answer and bisected four times, so identical
+means "lands in the same bracket", not "equal to machine precision".
+
+**WHAT ROLLING DOES NOT FIX, stated.** The implied hazard is model- and
+event-conditional — an implied volatility, NOT a hazard rate about the
+Strait of Hormuz — and is never written into the dataset as fact.
+Inside any single roll the quiet branch still believes quiet FOREVER;
+the renewal comes from the roll, not from the LP. One feared event per
+question: rolling PAST the event, and dreading two things at once,
+remain out of scope. Fear beyond the horizon is invisible, the feared
+window being truncated at month 12. And the planner is still a WORLD
+planner — M40's owned failure — so the fear is held wherever tanks are
+cheapest rather than nationally.
+
+Runtime: 1,785 s for the whole instrument (48 rolled years in the
+sensitivity sweep alone).

@@ -43,6 +43,11 @@ const state = {
      {probability, branch_month} = they are a FEARED future the world
      plans against. POSTed like `announced`; the server runs
      solve_hedged and the badge follows ITS answer (vm.contemplated). */
+  rolling: null,     /* M49: the rolling mode. null = fear once or not at
+     all; {hazard} = the shocks are dreaded EVERY month and the world
+     re-decides monthly. POSTed like the other two; the badge follows
+     the server's answer (vm.rolled). ~29 s a solve — the slowest mode
+     by a wide margin, which is why the status line warns first. */
   sel: null,         // {kind, id} of the open panel, so a month change redraws it
 };
 
@@ -797,14 +802,19 @@ async function applyMods() {
     return;
   }
   const seq = ++applySeq;
-  setStatus("solving…");
+  /* a rolled year is twelve hedged solves, ~29 s — say so before the
+     wait rather than during it, or the page reads as hung */
+  setStatus(state.rolling
+            ? "rolling the year — twelve solves, about half a minute…"
+            : "solving…");
   try {
     const resp = await fetch("/api/shock", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({modifications: state.mods,
                             announced: state.announced,
-                            contemplate: state.contemplate}),
+                            contemplate: state.contemplate,
+                            rolling: state.rolling}),
     });
     const data = await resp.json();
     if (seq !== applySeq) return;   // a newer click superseded this one
@@ -815,6 +825,7 @@ async function applyMods() {
     state.shocked = data;
     updateSurpriseBadge(data.vm.announced);
     updateHedgedBadge(data.vm.contemplated);
+    updateRolledBadge(data.vm.rolled);
     renderReport(data.vm.report);
     setMode(state.mode === "baseline" ? "shocked" : state.mode);
     setStatus(`re-solved in ${data.solve_ms} ms`);
@@ -1084,11 +1095,17 @@ if (learnsSelect) {
     state.announced = learnsSelect.value ? parseInt(learnsSelect.value, 10)
                                          : null;
     if (state.announced && state.contemplate) {
-      // the two knowledge modes cannot combine (the server refuses the
-      // pair); picking one switches the other off visibly
+      // the knowledge modes cannot combine (the server refuses the
+      // pair); picking one switches the others off visibly
       state.contemplate = null;
       if (fearsSelect) fearsSelect.value = "";
       syncFearsUI();
+    }
+    if (state.announced && state.rolling) {
+      state.rolling = null;
+      if (dreadsSelect) dreadsSelect.value = "";
+      syncDreadsUI();
+      updateRolledBadge(null);
     }
     if (state.mods.length) applyMods();   // re-solve under the new knowledge
     else updateSurpriseBadge(null);
@@ -1129,6 +1146,67 @@ function readFears() {
     state.announced = null;
     if (learnsSelect) learnsSelect.value = "";
     updateSurpriseBadge(null);
+  }
+  if (state.rolling) {
+    state.rolling = null;
+    if (dreadsSelect) dreadsSelect.value = "";
+    syncDreadsUI();
+    updateRolledBadge(null);
+  }
+}
+
+/* ---------------- M49: the rolling-fear control ---------------- */
+const dreadsSelect = document.getElementById("dreads-select");
+const dreadsParams = document.getElementById("dreads-params");
+const dreadsHazard = document.getElementById("dreads-hazard");
+const rolledBadge  = document.getElementById("rolled-badge");
+
+function updateRolledBadge(rolled) {
+  /* follows the SERVER's answer (vm.rolled — read off the rolled
+     Solution's own hazard), never this input. A hazard of zero is the
+     ordinary solve, so only a real roll badges. */
+  if (rolledBadge) rolledBadge.hidden = !(rolled && rolled.hazard > 0);
+}
+
+function syncDreadsUI() {
+  if (dreadsParams) {
+    dreadsParams.hidden = !dreadsSelect || !dreadsSelect.value;
+  }
+}
+
+function readDreads() {
+  /* build state.rolling from the input; the server validates for real
+     (hazard bounds, a feared scenario that changes nothing) and refuses
+     in plain English, which the status line shows */
+  if (!dreadsSelect || !dreadsSelect.value) { state.rolling = null; return; }
+  state.rolling = {hazard: parseFloat(dreadsHazard.value) / 100.0};
+  /* the three knowledge modes cannot combine; picking this one
+     switches the other two off visibly, exactly as they do each other */
+  if (state.contemplate) {
+    state.contemplate = null;
+    if (fearsSelect) fearsSelect.value = "";
+    syncFearsUI();
+    updateHedgedBadge(null);
+  }
+  if (state.announced) {
+    state.announced = null;
+    if (learnsSelect) learnsSelect.value = "";
+    updateSurpriseBadge(null);
+  }
+}
+
+if (dreadsSelect) {
+  dreadsSelect.addEventListener("change", () => {
+    readDreads();
+    syncDreadsUI();
+    if (state.mods.length) applyMods();
+    else updateRolledBadge(null);
+  });
+  if (dreadsHazard) {
+    dreadsHazard.addEventListener("change", () => {
+      readDreads();
+      if (state.mods.length && state.rolling) applyMods();
+    });
   }
 }
 

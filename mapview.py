@@ -39,6 +39,16 @@ EPS = 1e-9
 
 COMMODITY_LABELS = {"crude_oil": "Crude oil", "lng": "LNG", "grain": "Grain"}
 
+# M49: the console's default dread, and it is a MEASUREMENT, not a
+# preference — the implied per-month hazard M48 extracted by asking what
+# renewing fear holds the world's LNG at the observed winter level
+# (snapshots/rolling_scorecard.json). It lives here rather than in the
+# template because every on-screen number starts life in this file (the
+# M4 rule); M41 hardcoded its 10.3% in the markup, which is the older
+# habit. IMPLIED, model- and event-conditional, and never written into
+# the dataset as fact.
+IMPLIED_HAZARD = 0.05932
+
 # Perpendicular offset (px) per commodity, so three flows on one lane read
 # as three parallel metro lines rather than one smear.
 LANE_OFFSET = {"crude_oil": 0.0, "lng": 5.0, "grain": -5.0}
@@ -538,6 +548,7 @@ def view_model(world, sol, solve_ms=None, vmax=None, with_months=True):
         },
         "commodity_labels": COMMODITY_LABELS,
         "periods": sol.periods,
+        "implied_hazard_pct": IMPLIED_HAZARD * 100.0,
     }
     if with_months and sol.periods > 1:
         vm["months"] = months_view(world, sol, vmax, vm)
@@ -1161,6 +1172,19 @@ def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
     # branch_month, realized cost, unmet). The badge follows THIS, the
     # server's answer, never the console's inputs.
     vm["contemplated"] = getattr(shocked_sol, "branches", None)
+    # M47/M49: the roll. None for every other mode; for a rolled solve,
+    # the hazard the world carried and what each roll committed. Like
+    # the two badges above this follows the SERVER's answer — the solve
+    # that actually ran — never the console's inputs.
+    vm["rolled"] = (
+        None if not getattr(shocked_sol, "hazard", None) else {
+            "hazard": shocked_sol.hazard,
+            "feared_name": getattr(shocked_sol, "feared_name", None),
+            "learned_at": getattr(shocked_sol, "learned_at", None),
+            "rolls": [{"month": r["month"],
+                       "seam_stock": round(r.get("seam_stock") or 0.0, 3)}
+                      for r in getattr(shocked_sol, "rolls", [])],
+        })
 
     # tag each shocked arc with how it changed, for tooltips
     by_key = {(r["edge"], r["commodity"]): r for r in d.flow_changes}
