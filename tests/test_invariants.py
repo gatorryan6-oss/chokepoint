@@ -3151,3 +3151,148 @@ def test_the_implied_fear_extraction_direction_holds():
         assert abs(mid(k) - base_mid) < 5e-3, (
             f"the implied p became window-length sensitive ({k}) — "
             "the onset-pricing reading (M40) needs revisiting")
+
+
+# ===================================================================== #
+#  M47 — THE ROLL: solve_rolling, its reductions, its theorem.
+#  Probed at M46 (tools/m46_probe.py) before any of this existed.
+# ===================================================================== #
+
+def test_a_fearless_roll_is_the_ordinary_solve():
+    """THE FIRST REDUCTION (M47): hazard 0 with nothing to learn IS the
+    baseline — time-consistency composed T times, since the tail of an
+    optimal plan is optimal for the tail problem. Delegation, so it is
+    bit-exact for free (the M35 a=1 and M39 S=1 pattern)."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    base = solver.solve(world)
+    rolled = shock.solve_rolling(world, _hormuz_scn(), 0.0)
+    assert rolled.total_cost == base.total_cost
+    assert rolled.flows == base.flows
+    assert rolled.prices == base.prices
+
+
+def test_a_fearless_roll_with_a_truth_is_the_surprise():
+    """THE SECOND REDUCTION (M47): hazard 0 with a truth learned at
+    month a IS solve_surprise(world, truth, a), parameter for parameter
+    — a fearless roll is the Phase 7 stitch. Measured exact at M46 on
+    the toy before the engine had either."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+    first = shock.first_physical_month(world, scn) or 2
+    for a in (1, max(1, first - 1), first):
+        surprise = shock.solve_surprise(world, scn, a)
+        rolled = shock.solve_rolling(world, scn, 0.0, truth=scn,
+                                     announced=a)
+        assert rolled.total_cost == surprise.total_cost, (
+            f"a fearless roll stopped being the surprise at a={a}")
+        assert rolled.flows == surprise.flows
+
+
+def test_a_renewing_fear_costs_something_and_holds_something():
+    """THE FEASIBILITY THEOREM plus the phase's own fingerprint, on the
+    real dataset.
+
+    The theorem: a rolled plan is FEASIBLE for the full-information LP,
+    so a rolled quiet year can never be cheaper than the foresight
+    baseline. That direction is an argument, not a measurement, and a
+    violation is an assembly bug rather than a finding.
+
+    The fingerprint is the reason Phase 10 exists: a fear that RENEWS
+    holds stock continuously, where M40's one-shot fear dumped
+    everything the moment its branch resolved quiet. Measured on the
+    months the fearless baseline leaves empty.
+
+    NOT asserted here: that the quiet-year bill is monotone in the
+    hazard. It is expected and was measured at M46, but no feasibility
+    argument delivers it — each roll optimises a different objective and
+    the realized cost is not that objective — so it is a
+    STOP-and-report finding, never a pinned band (the Phase 10 spec
+    says so in as many words)."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    base = solver.solve(world)
+    rolled = shock.solve_rolling(world, _hormuz_scn(), 0.05)
+    assert rolled.total_cost >= base.total_cost - 1e-6, (
+        "a rolled quiet year came in CHEAPER than foresight — the "
+        "rolled plan is feasible for the full-information LP, so this "
+        "cannot happen; an assembly bug, full stop")
+
+    def held(sol, commodity="lng"):
+        by_month = {}
+        for r in sol.stock_levels:
+            if r["commodity"] == commodity:
+                by_month[r["month"]] = (by_month.get(r["month"], 0.0)
+                                        + r["closing"])
+        return by_month
+
+    fearless, feared = held(base), held(rolled)
+    empty = [m for m, v in fearless.items() if v < 1e-6]
+    if empty:
+        assert any(feared.get(m, 0.0) > 1e-3 for m in empty), (
+            "the renewing fear held NOTHING in a month the fearless "
+            "baseline leaves empty — the hold-persistence signature "
+            "(M46) has died, and with it the reason for this phase")
+
+
+def test_the_roll_rejects_what_it_cannot_mean():
+    """The plain-English refusals, and the signature pins for all four
+    solve modes. `solve()` still takes exactly one argument (the M23
+    test, alive since the clock), and `VALID_OPS` is still 8 — a fear
+    is a parameter of the QUESTION, never new scenario vocabulary."""
+    import inspect
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+    for bad in (-0.1, 1.5):
+        with pytest.raises(shock.ScenarioError):
+            shock.solve_rolling(world, scn, bad)
+    with pytest.raises(shock.ScenarioError):        # nothing to dread
+        shock.solve_rolling(world, {"name": "empty", "modifications": []},
+                            0.05)
+    with pytest.raises(shock.ScenarioError):        # a discovery lag
+        first = shock.first_physical_month(world, scn) or 1
+        shock.solve_rolling(world, scn, 0.05, truth=scn,
+                            announced=first + 1)
+    assert set(inspect.signature(shock.solve_rolling).parameters) == \
+        {"world", "feared", "hazard", "truth", "announced"}
+    assert set(inspect.signature(solver.solve).parameters) == {"world"}
+    assert len(shock.VALID_OPS) == 8
+
+
+def test_a_block_keeps_its_store_columns_at_one_period():
+    """THE M46 FINDING, pinned: the M23 no-store-columns rule is about
+    standalone WORLDS, and a one-period BLOCK of a joint programme is a
+    different object — a seam feeds it and a cycle store's year-end
+    bound can land on it. `as_block` is that exception, and it must not
+    leak into ordinary solves: a standalone one-period world still
+    emits no store columns, which is what keeps the M23 reduction
+    bit-exact."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    zero = {(n.id, c, st.label): 0.0 for n in world.nodes
+            for c, held in (n.stores or {}).items() for st in held}
+    last = shock._remaining_world(world, solver.periods_of(world), zero)
+    assert solver.periods_of(last) == 1
+    assert len(solver._build(last).stock_cols) == 0, (
+        "a standalone one-period world grew store columns — the M23 "
+        "rule and its bit-exact reduction have been broken")
+    assert len(solver._build(last, as_block=True).stock_cols) > 0, (
+        "a one-period BLOCK lost its store columns — the seam has "
+        "nowhere to land and the joint LP goes infeasible (M46)")

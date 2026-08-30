@@ -2033,22 +2033,55 @@ def solve_hedged(world, branches, branch_month):
                                          for x in sol.shortages)}]
         return sol
 
-    # ---- build the blocks through the ONE builder --------------------
+    scenarios = [br.get("scenario") for br in branches]
+    names = [(scn or {}).get("name") or
+             ("nothing happens" if scn is None else f"branch {i + 1}")
+             for i, scn in enumerate(scenarios)]
+    blk = _hedge_blocks(world, scenarios, probs, b)
+    head_sol, tail_sols = blk["head_sol"], blk["tail_sols"]
+    realized, tie_broken = blk["realized"], blk["tie_broken"]
+    expected_cost, message = blk["expected_cost"], blk["message"]
+    S = len(scenarios)
+    return _merge_hedge(world, b, probs, names, head_sol, tail_sols,
+                        realized, tie_broken, expected_cost, message, S)
+
+
+def _hedge_blocks(world, scenarios, probs, b):
+    """Assemble and solve ONE block-structured hedge LP, and hand back
+    the per-block Solutions (M39's assembly, lifted out at M47).
+
+    The head is months 1..b-1 of `world`; each entry of `scenarios`
+    (a scenario dict, or None for "nothing happens") becomes a tail
+    block over months b..T with its objective scaled by its
+    probability, and every tail's first balance row reads the head's
+    closing stock — a VARIABLE, which is what makes this a hedge.
+
+    Lifted out of `solve_hedged` at M47 so that `solve_rolling` reaches
+    the SAME formulation rather than a second copy of it — the M39
+    discipline (`_build`/`_extract`) applied one level up. It is called
+    with b=2 by the roll, which `solve_hedged`'s public API still
+    refuses: the refusal is a v1 contract, not a property of the
+    matrix, and it does not loosen as a side effect of this lift.
+
+    EVERY BLOCK IS BUILT WITH `as_block=True`, which is the M46 finding
+    in one keyword: a one-period block still needs its store columns,
+    or the seam pours the head's closing stock into a month with
+    nowhere to hold it and the LP is infeasible."""
+    from scipy.optimize import linprog
+    from scipy.sparse import block_diag, coo_matrix as _coo
+
     head_world = _head_world(world, b)
-    head = solver._build(head_world)
-    tails, tail_worlds, names = [], [], []
+    head = solver._build(head_world, as_block=True)
+    tails, tail_worlds = [], []
     zero_seam = {(n.id, comm, st.label): 0.0
                  for n in world.nodes
                  for comm, held in (n.stores or {}).items()
                  for st in held}
-    for i, br in enumerate(branches):
-        scn = br.get("scenario")
+    for scn in scenarios:
         w = apply(world, scn) if scn is not None else world
         tw = _remaining_world(w, b, zero_seam)
-        tails.append(solver._build(tw))
+        tails.append(solver._build(tw, as_block=True))
         tail_worlds.append(tw)
-        names.append((scn or {}).get("name") or
-                     ("nothing happens" if scn is None else f"branch {i+1}"))
 
     blocks = [head] + tails
     col_off, row_off = [0], [0]
@@ -2105,7 +2138,11 @@ def solve_hedged(world, branches, branch_month):
     res = linprog(c=cost, A_eq=A_eq, b_eq=b_eq, A_ub=A_ub, b_ub=b_ub,
                   bounds=bounds, method="highs")
     if not res.success:
-        raise SolverError(f"the hedge LP did not solve: {res.message}")
+        # M46 found this line raising NameError instead of its own error:
+        # `SolverError` lives in `solver` and was never bound here, so a
+        # failed hedge lost its HiGHS message. Fixed at M47, disclosed.
+        raise solver.SolverError(
+            f"the hedge LP did not solve: {res.message}")
     x, tie_broken = solver._break_ties(cost, A_eq, b_eq, A_ub, b_ub,
                                        bounds, res)
 
@@ -2142,6 +2179,19 @@ def solve_hedged(world, branches, branch_month):
         fun_s = float(lp.cost @ xs)          # UNscaled: the realized cost
         tail_sols.append(extract_block(1 + s, tw, lp, probs[s], fun_s))
         realized.append(head_cost + fun_s)
+    return {"head_sol": head_sol, "tail_sols": tail_sols,
+            "head_cost": head_cost, "realized": realized,
+            "tie_broken": tie_broken, "expected_cost": float(res.fun),
+            "message": str(res.message), "head_world": head_world,
+            "tail_worlds": tail_worlds}
+
+
+def _merge_hedge(world, b, probs, names, head_sol, tail_sols, realized,
+                 tie_broken, expected_cost, message, S):
+    """The hedged Solution: EXPECTED values in the locked shapes, with
+    every branch's conditional Solution added beside them (M39's merge,
+    lifted out at M47 alongside the assembly it belongs to)."""
+    T = solver.periods_of(world)
 
     # ---- merge: expected shapes + conditional detail ------------------
     def re_month(records):
@@ -2293,7 +2343,6 @@ def solve_hedged(world, branches, branch_month):
                                     "served": p * r["served"],
                                     "bound_dual": p * r["bound_dual"]})
 
-    expected_cost = float(res.fun)
     period_costs = list(head_sol.period_costs) + [
         sum(p * ts.period_costs[i] for p, ts in zip(probs, tail_sols))
         for i in range(T - b + 1)]
@@ -2304,7 +2353,7 @@ def solve_hedged(world, branches, branch_month):
         "name": names[s], "probability": probs[s], "branch_month": b,
         "realized_cost": realized[s],
         "unmet_mt": sum(xr["volume"] for xr in tail_sols[s].shortages),
-    } for s in range(len(tails))]
+    } for s in range(S)]
 
     return solver.Solution(
         total_cost=expected_cost,
@@ -2317,13 +2366,309 @@ def solve_hedged(world, branches, branch_month):
         period_production=period_production,
         stock_levels=stock_levels, period_costs=period_costs,
         carrying_charge=carrying, periods=T,
-        status=f"hedged over {len(tails)} futures at month {b}: "
-               f"[{res.message}]",
+        status=f"hedged over {S} futures at month {b}: [{message}]",
         tie_broken=tie_broken,
         branches=branch_meta,
-        branch_detail={names[s]: tail_sols[s]
-                       for s in range(len(tails))},
+        branch_detail={names[s]: tail_sols[s] for s in range(S)},
     )
+
+
+# ===================================================================== #
+#  4.7  THE ROLL (M47) — a dread that renews, month after month
+# ===================================================================== #
+
+def _rebase_feared(feared, shift, T):
+    """The feared scenario with every month it names moved by `shift`
+    and truncated at the horizon `T`.
+
+    A roll's fear is always about what happens NEXT, so the same feared
+    event slides forward one month at every roll. Where its window would
+    run off the end of the horizon it is cut there — fear beyond the
+    horizon is invisible to a T-period programme, a stated v1 limit
+    rather than an accident. Modifications naming no months mean the
+    whole horizon (the M23 reading), so they become "from the onset to
+    the end"; an `authorize_drawdown` moves its `from` month, because
+    the policy response travels with the event it answers."""
+    out = {k: v for k, v in feared.items() if k != "modifications"}
+    mods = []
+    for mod in feared.get("modifications", []):
+        m = dict(mod)
+        if m.get("op") == "authorize_drawdown":
+            frm = int(m.get("from", 1)) + shift
+            if frm > T:
+                continue
+            m["from"] = max(1, frm)
+        else:
+            spec = m.get("periods")
+            start, end = (1, T) if spec is None else (int(spec[0]),
+                                                      int(spec[1]))
+            start, end = start + shift, end + shift
+            if start > T:
+                continue
+            m["periods"] = [max(1, start), min(T, end)]
+            if m["periods"][1] < m["periods"][0]:
+                continue
+        mods.append(m)
+    out["modifications"] = mods
+    return out
+
+
+def solve_rolling(world, feared, hazard, truth=None, announced=None):
+    """The world under a fear that RENEWS (M47, probed at M46).
+
+    Every month the world solves ONE hedged LP over the months it has
+    left — "the feared event begins NEXT month at `hazard`, or it stays
+    quiet" — EXECUTES that month, and rolls forward, where it asks the
+    same question again about the month after. Nothing carries the fear
+    between rolls but the calendar: the renewal IS the roll. That is the
+    whole difference from Phase 8's one-shot hedge, which spends its
+    fear at a single branch month and holds nothing afterwards (M40's
+    recorded rolling-fear gap, which this closes).
+
+    THE STATED APPROXIMATION, in the Phase 7 tradition of saying so:
+    inside any single roll the quiet branch believes quiet FOREVER. It
+    is wrong in exactly the way "believe the baseline" was wrong at M35,
+    and it is labelled rather than hidden.
+
+    `feared` is an ORDINARY scenario (fear is a parameter of the
+    QUESTION, so `VALID_OPS` is untouched); `hazard` is the per-month
+    probability that it begins next month given it has not yet; `truth`
+    with `announced` is what ACTUALLY happens and when the world learns
+    it — at that month the world learns the whole truth (shock, duration
+    and any authorisation together) and re-plans the rest of the horizon
+    with foresight, which is Phase 7's stitch reached by rolling.
+
+    THE REDUCTIONS ARE DELEGATIONS (the M35 a=1 and M39 S=1 pattern, so
+    they are bit-exact for free rather than engineered): hazard 0 with
+    no truth IS `solve(world)` — time-consistency composed T times — and
+    hazard 0 with a truth learned at `a` IS `solve_surprise(world,
+    truth, a)`, parameter for parameter.
+
+    THE ANSWER IS THE REALIZED PATH: what the rolled world actually did
+    and paid, month by month, in the locked shapes (quantities summed,
+    prices demand-share-weighted — the M23/M30 conversion rule).
+    `hazard`, `feared_name` and per-roll detail ride BESIDE them.
+    Committed months' prices are the duals of the roll that committed
+    them, marked `rolled_belief`: M46 measured that a committed month's
+    dual is its own roll's LEFT derivative (7.5e-10) while the realized
+    derivative of the whole rolled year differs, because a demand bump
+    is a fact about the KNOWN calendar that every earlier roll re-plans
+    around. Measured and labelled, never invented — the M35
+    `pre_announcement` precedent."""
+    T = solver.periods_of(world)
+    if T < 2:
+        raise ScenarioError(
+            "rolling fear needs a clock: this world has a single period, "
+            "so there is no next month to dread. Load a world with "
+            "periods >= 2.")
+    try:
+        h = float(hazard)
+    except (TypeError, ValueError):
+        raise ScenarioError(
+            f"hazard={hazard!r} is not a number") from None
+    if not (0.0 <= h <= 1.0):
+        raise ScenarioError(
+            f"hazard {h:g} is outside [0, 1]. It is the per-month "
+            "probability that the feared event begins next month given "
+            "it has not yet — a probability, not a rate or a count.")
+
+    f0 = first_physical_month(world, feared)
+    if f0 is None:
+        raise ScenarioError(
+            f"{feared.get('name') or 'the feared scenario'} changes "
+            "nothing physical, so there is nothing to dread. A fear "
+            "needs an event.")
+
+    a = None
+    if truth is not None:
+        a = (int(announced) if announced is not None
+             else first_physical_month(world, truth))
+        if a is None:
+            a = T
+
+    # ---- the reductions, as delegations ------------------------------
+    if h == 0.0:
+        sol = (solver.solve(world) if truth is None
+               else solve_surprise(world, truth, a))
+        sol.hazard = 0.0
+        sol.feared_name = feared.get("name")
+        sol.rolls = []
+        return sol
+    if truth is not None:
+        # the same relation solve_surprise enforces, by delegation to its
+        # own rule rather than a second copy of it
+        s = first_physical_month(world, truth)
+        if s is None:
+            s = T
+        if not (1 <= a <= s):
+            raise ScenarioError(
+                f"the truth is learned at month {a}, outside [1, {s}]. "
+                f"The first month it physically changes is {s}, and the "
+                "physics binds whether or not anyone knows about it — "
+                "discovery lags are out of scope (the Phase 7 rule, "
+                "inherited).")
+
+    # ---- the roll ----------------------------------------------------
+    seam, rolls = {}, []
+    months = {"flows": [], "prices": [], "shortages": [], "utils": [],
+              "production": [], "stock": []}
+    costs, carrying, tie_ok, learned = [], 0.0, True, None
+
+    def absorb(sol, first_month, count):
+        """Take `count` months from `sol` starting at calendar month
+        `first_month`, re-stamping its own month numbering onto the
+        year's."""
+        off = first_month - 1
+        keep = range(1, count + 1)
+        for key, recs in (("flows", sol.period_flows),
+                          ("prices", sol.period_prices),
+                          ("shortages", sol.period_shortages),
+                          ("utils", sol.period_utilizations),
+                          ("production", sol.period_production),
+                          ("stock", sol.stock_levels)):
+            for r in recs:
+                if r["month"] in keep:
+                    months[key].append({**r, "month": r["month"] + off})
+        costs.extend(sol.period_costs[:count])
+
+    for t in range(1, T + 1):
+        if learned is not None:
+            break
+        rw = _remaining_world(world, t, seam) if t > 1 else world
+        Tp = T - t + 1
+        if truth is not None and t == a:
+            # THE WORLD LEARNS EVERYTHING: Phase 7's stitch, reached by
+            # rolling. Whatever the fear had already built is the stock
+            # this plan opens on.
+            tail = solver.solve_block(_remaining_world(
+                apply(world, truth), t, seam))
+            absorb(tail, t, Tp)
+            carrying += tail.carrying_charge
+            tie_ok = tie_ok and tail.tie_broken
+            learned = t
+            rolls.append({"month": t, "learned": True,
+                          "believed_cost": None, "hazard": 0.0})
+            break
+        if Tp >= 2:
+            fear = _rebase_feared(feared, 2 - f0, Tp)
+            blk = _hedge_blocks(rw, [None, fear], [1.0 - h, h], 2)
+            committed = blk["head_sol"]
+            believed = blk["expected_cost"]
+            tie_ok = tie_ok and blk["tie_broken"]
+        else:
+            # the last month: no month left to dread, so nothing to hedge
+            committed = solver.solve_block(rw)
+            believed = committed.total_cost
+            tie_ok = tie_ok and committed.tie_broken
+        absorb(committed, t, 1)
+        carrying += committed.carrying_charge
+        seam = {(r["node"], r["commodity"], r["store"]): r["closing"]
+                for r in committed.stock_levels if r["month"] == 1}
+        rolls.append({"month": t, "learned": False,
+                      "believed_cost": believed, "hazard": h,
+                      "seam_stock": sum(seam.values())})
+
+    for r in months["prices"]:
+        r["rolled_belief"] = not (learned is not None
+                                  and r["month"] >= learned)
+
+    sol = _assemble_path(world, months, costs, carrying, tie_ok, T)
+    sol.hazard = h
+    sol.feared_name = feared.get("name")
+    sol.rolls = rolls
+    sol.learned_at = learned
+    sol.status = (f"rolled at hazard {h:g} over {T} months"
+                  + (f", truth learned at month {learned}"
+                     if learned else ""))
+    return sol
+
+
+def _assemble_path(world, months, costs, carrying, tie_ok, T):
+    """The realized path as a Solution in the locked shapes: quantities
+    SUM over the months, prices take the demand-share-weighted mean
+    (M23's conversion rule as M30 amended it)."""
+    period_flows = months["flows"]
+    period_prices = months["prices"]
+
+    flows_agg = {}
+    for f in period_flows:
+        key = (f["edge"], f["commodity"], f["direction"])
+        rec = flows_agg.setdefault(key, {
+            "edge": f["edge"], "commodity": f["commodity"], "volume": 0.0,
+            "from": f["from"], "to": f["to"], "direction": f["direction"],
+            "chokepoints": list(f["chokepoints"]), "cost": 0.0})
+        rec["volume"] += f["volume"]
+        rec["cost"] += f["cost"]
+    flows = [rec for _, rec in sorted(flows_agg.items())
+             if rec["volume"] > solver.EPS]
+
+    short_agg = {}
+    for r in months["shortages"]:
+        key = (r["node"], r["commodity"])
+        short_agg[key] = short_agg.get(key, 0.0) + r["volume"]
+    shortages = [{"node": n, "commodity": c, "volume": v}
+                 for (n, c), v in sorted(short_agg.items())
+                 if v > solver.EPS]
+
+    prod_agg = {}
+    for r in months["production"]:
+        key = (r["node"], r["commodity"])
+        rec = prod_agg.setdefault(key, {"volume": 0.0, "capacity": 0.0})
+        rec["volume"] += r["volume"]
+        rec["capacity"] += r["capacity"]
+    production_used = [{"node": n, "commodity": c, **rec}
+                       for (n, c), rec in sorted(prod_agg.items())
+                       if rec["volume"] > solver.EPS]
+
+    prices, duals = [], []
+    by_nc = {}
+    for r in period_prices:
+        by_nc.setdefault((r["node"], r["commodity"]), []).append(r)
+    for (nid, c), rows in sorted(by_nc.items()):
+        rows.sort(key=lambda r: r["month"])
+        dems = [r["demand"] for r in rows]
+        total = sum(dems)
+        if total > solver.EPS and any(d != dems[0] for d in dems):
+            wts = [d / total for d in dems]
+        else:
+            wts = [1.0 / len(rows)] * len(rows)
+        value = sum(w * r["dual"] for w, r in zip(wts, rows))
+        bound = sum(w * r["shortage_bound_dual"]
+                    for w, r in zip(wts, rows))
+        short = short_agg.get((nid, c), 0.0)
+        duals.append({"node": nid, "commodity": c, "value": value,
+                      "shortage_bound": bound})
+        prices.append({
+            "node": nid, "commodity": c, "price": value + bound,
+            "dual": value, "shortage_bound_dual": bound, "demand": total,
+            "determinate": all(r["determinate"] for r in rows),
+            "cut_off": total > solver.EPS and short >= total - solver.EPS})
+
+    util_agg = {}
+    for r in months["utils"]:
+        rec = util_agg.setdefault(r["chokepoint"], {
+            "chokepoint": r["chokepoint"], "name": r["name"],
+            "used": 0.0, "capacity": 0.0, "congestion_rent": 0.0})
+        rec["used"] += r["used"]
+        rec["capacity"] += r["capacity"]
+        rec["congestion_rent"] += r["congestion_rent"] / T
+    utilizations = []
+    for _, rec in sorted(util_agg.items()):
+        rec["utilization"] = (rec["used"] / rec["capacity"]
+                              if rec["capacity"] else 0.0)
+        utilizations.append(rec)
+
+    return solver.Solution(
+        total_cost=sum(costs), flows=flows, shortages=shortages,
+        prices=prices, duals=duals, utilizations=utilizations,
+        production_used=production_used, shortage_detail=[],
+        period_flows=period_flows, period_prices=period_prices,
+        period_shortages=months["shortages"],
+        period_utilizations=months["utils"],
+        period_production=months["production"],
+        stock_levels=months["stock"], period_costs=costs,
+        carrying_charge=carrying, periods=T, status="rolled",
+        tie_broken=tie_ok)
 
 
 # ===================================================================== #
@@ -2415,7 +2760,16 @@ def report(world, shocked, before, after, scenario, actions, top=10):
     print(f"  after    {d.total_cost_after:>12,.1f}")
     print(f"  change   {d.total_cost_delta:>+12,.1f}   "
           f"({d.total_cost_pct:+.1%})")
-    if is_restriction(scenario):
+    if getattr(after, "hazard", None):
+        # A rolled world's bill is not a restricted world's bill. Nothing
+        # physical need have changed at all: the difference is what the
+        # DREAD cost — stock held against an event that may never come —
+        # and running the monotonicity verdict over it would pass
+        # trivially while reading as though something had been checked.
+        print("  (rolled under a renewing fear, so this difference is the "
+              "FEAR PREMIUM, not a restriction — the monotonicity verdict "
+              "does not apply and is not claimed)")
+    elif is_restriction(scenario):
         ok = d.total_cost_delta >= -1e-6
         print("  monotonicity check: this scenario only RESTRICTS or TAXES "
               f"the network, so cost cannot fall — {'OK' if ok else 'FAILED'}")
@@ -2736,6 +3090,18 @@ def main(argv=None):
     p.add_argument("--branch-month", type=int, default=None, metavar="B",
                    help="with --contemplate: the month reality reveals "
                         "which future came (>= 3)")
+    p.add_argument("--feared", default=None, metavar="FILE",
+                   help="roll the year under a RENEWING fear of this "
+                        "scenario: every month the world dreads it "
+                        "beginning next month at --hazard, plans against "
+                        "that, executes one month and rolls. Needs "
+                        "--hazard. Any scenario files given positionally "
+                        "become the TRUTH, learned at --announced.")
+    p.add_argument("--hazard", type=float, default=None, metavar="H",
+                   help="with --feared: the per-month probability the "
+                        "feared event begins next month given it has "
+                        "not yet. 0 is fearless (which IS the ordinary "
+                        "solve, or the surprise when a truth is given).")
     p.add_argument("--announced", type=int, default=None, metavar="N",
                    help="the SURPRISE mode (M35): the world learns this "
                         "scenario's truth only at month N (1 = full "
@@ -2756,8 +3122,14 @@ def main(argv=None):
 
     if args.list:
         return _list_scenarios()
-    if not args.scenario:
+    if not args.scenario and not args.feared:
         p.error("give at least one scenario file, or --list to see them")
+    if args.feared and args.hazard is None:
+        p.error("--feared needs --hazard (the per-month probability the "
+                "feared event begins next month)")
+    if args.hazard is not None and not args.feared:
+        p.error("--hazard needs --feared (a hazard is the chance of "
+                "something in particular)")
 
     try:
         world = load(args.world)
@@ -2778,17 +3150,30 @@ def main(argv=None):
     # Stacked files present as one combined scenario, so the report and the
     # monotonicity check see everything that was done.
     combined = {
-        "name": " + ".join(s.get("name", "?") for s in scenarios),
+        "name": " + ".join(s.get("name", "?") for s in scenarios) or
+                "nothing happened",
         "description": "  ".join(s.get("description", "")
                                  for s in scenarios).strip(),
         "source_file": ", ".join(s["source_file"] for s in scenarios),
         "modifications": [m for s in scenarios for m in s["modifications"]],
     }
+    feared_scn = None
+    if args.feared:
+        try:
+            feared_scn = load_scenario(args.feared)
+        except ScenarioError as e:
+            print(f"FAIL: {e}", file=sys.stderr)
+            return 2
 
     t0 = time.perf_counter()
     try:
         base = solver.solve(world)
-        if args.contemplate:
+        if feared_scn is not None:
+            truth = combined if scenarios else None
+            shot = solve_rolling(world, feared_scn, args.hazard,
+                                 truth=truth, announced=args.announced)
+            shocked = apply(world, combined) if scenarios else world
+        elif args.contemplate:
             if args.probability is None or args.branch_month is None:
                 print("FAIL: --contemplate needs --probability and "
                       "--branch-month", file=sys.stderr)
@@ -2813,6 +3198,28 @@ def main(argv=None):
         print(f"FAIL: {e}", file=sys.stderr)
         return 2
     elapsed = time.perf_counter() - t0
+
+    if feared_scn is not None:
+        print(f"ROLLED — every month the world dreads "
+              f"{feared_scn.get('name', '?')[:44]!r} beginning NEXT month "
+              f"at {args.hazard:.1%}, plans against that, executes one "
+              f"month, and rolls. The fear RENEWS because the next roll "
+              f"asks again; nothing carries it but the calendar.")
+        if shot.learned_at:
+            print(f"  The truth arrived and was learned at month "
+                  f"{shot.learned_at}; from there the world re-planned "
+                  f"with full knowledge (Phase 7's stitch, reached by "
+                  f"rolling).")
+        else:
+            print("  The feared event never came: this is the QUIET "
+                  "year, and every figure below is what the dread itself "
+                  "cost and bought.")
+        held = [(r["month"], sum(x["closing"] for x in shot.stock_levels
+                                 if x["month"] == r["month"]))
+                for r in shot.rolls]
+        print("  stock held, by month: "
+              + " ".join(f"{v:,.0f}" for _, v in held))
+        print()
 
     if args.contemplate:
         print(f"HEDGED — the world plans against a {args.probability:.1%} "

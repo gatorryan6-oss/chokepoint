@@ -383,7 +383,7 @@ def _break_ties(cost, A_eq, b_eq, A_ub, b_ub, bounds, res):
     return canonical.x, True
 
 
-def _index(world):
+def _index(world, as_block=False):
     """Lay out the LP's columns in a fixed, sorted order.
 
     The order is deterministic on purpose: identical input must produce
@@ -398,6 +398,17 @@ def _index(world):
     Stores emit NO columns at T=1: with no second period there is nowhere
     to carry a tonne to, so a store cannot change the answer and must not
     change the LP.
+
+    M46/M47 — THAT RULE IS ABOUT STANDALONE WORLDS, AND `as_block` IS THE
+    EXCEPTION IT ALWAYS NEEDED. A one-period BLOCK of a larger programme
+    is a different object: a seam feeds it from the block before, and a
+    cycle store's year-end bound can land on it, so it MUST carry its
+    store columns. M39 met this at the head of a hedge and fenced it off
+    with `branch_month >= 3`; the M46 probe met it again at the tail,
+    where the omission is not a wrong answer but an INFEASIBLE one — the
+    seam pours the previous block's whole closing stock into a month
+    with no column to hold it. One rule, both ends. The flag defaults
+    False, so every standalone solve is bit-exact unchanged.
     """
     T = periods_of(world)
     commodities = sorted(world.commodities)
@@ -453,7 +464,7 @@ def _index(world):
             for t in range(T):
                 domestic_cols[(n.id, c, t)] = col
                 col += 1
-    if T >= 2:
+    if T >= 2 or as_block:
         for n in nodes:
             for c in commodities:
                 for j, _store in enumerate(stores_of(n, c)):
@@ -474,11 +485,16 @@ class _LP:
         self.__dict__.update(kw)
 
 
-def _build(world):
+def _build(world, as_block=False):
     """The LP for one world: everything solve() constructs before the
     HiGHS call, returned instead of solved. Split out at M39 so the
     hedged solve can reuse the builder block-wise; the composition
     `solve() == _extract(linprog(_build()))` is bit-exact by snapshot.
+
+    `as_block=True` says this world is one BLOCK of a joint programme,
+    which changes exactly one thing: stores emit their level columns
+    even at T=1 (see `_index`). Default False — every standalone solve
+    is untouched, bit for bit.
 
     ONE LP OVER THE WHOLE HORIZON, WITH PERFECT FORESIGHT INSIDE IT
     (M23). All T periods solve together, so a tonne bought in a cheap
@@ -495,7 +511,8 @@ def _build(world):
     """
     T = periods_of(world)
     (commodities, edges, nodes, flow_cols, prod_cols, short_cols,
-     transit_cols, domestic_cols, stock_cols, n_cols) = _index(world)
+     transit_cols, domestic_cols, stock_cols, n_cols) = _index(
+        world, as_block=as_block)
 
     edge_by_id = {e.id: e for e in edges}
     node_by_id = {n.id: n for n in nodes}
@@ -746,7 +763,23 @@ def solve(world):
     story, which lived here until the M39 split). This function is now
     the composition build -> linprog -> canonical tie-break -> extract,
     and the snapshot suite pins that the split changed nothing."""
-    lp = _build(world)
+    return _solve_world(world)
+
+
+def solve_block(world):
+    """`solve()` for a world that is ONE BLOCK of a larger programme.
+
+    Identical in every respect but one: its stores keep their level
+    columns at T=1 (see `_index`'s `as_block`). A block's last month
+    still holds stock that can be drawn and can carry a cycle store's
+    year-end obligation, which a standalone one-period WORLD cannot.
+    Used by `solve_rolling`'s final roll (M47); `solve()` itself is
+    untouched, its one-argument signature included."""
+    return _solve_world(world, as_block=True)
+
+
+def _solve_world(world, as_block=False):
+    lp = _build(world, as_block=as_block)
     res = linprog(c=lp.cost, A_eq=lp.A_eq, b_eq=lp.b_eq, A_ub=lp.A_ub,
                   b_ub=lp.b_ub, bounds=lp.bounds, method="highs")
     if not res.success:

@@ -37,7 +37,15 @@ Entry format:
   M40's location concession on its face — plus two approved additions,
   the FEAR-IN-THE-PRICES subsection and the roll-by-roll premium
   path). The plain `chokepoint_phase10_kickoff.md` is the pre-review
-  draft, kept for the record. **M46 (the probe) is COMMITTED.**
+  draft, kept for the record. **M46 (the probe) and M47 (the
+  mechanism) are COMMITTED.** `shock.solve_rolling(world, feared,
+  hazard, truth=None, announced=None)` exists, both reductions are
+  bit-exact (hazard 0 quiet IS `solve`; hazard 0 with a truth IS
+  `solve_surprise`), and the fingerprint is on the REAL dataset: a 5%
+  renewing fear holds 2.2–3.9 Mt of LNG through the winter months the
+  fearless baseline leaves EMPTY, at a quiet-year premium of 1,259.1
+  (+3.7%). A rolled year measures **28.6 s** (the M46 estimate of
+  15–16 s was wrong and is corrected in `DATA_NOTES.md` in place).
 - **NOTE ON THIS FILE'S ORDER, recorded rather than fixed:** the header
   says newest-at-top, and M0–M41 obey it, but M42 onward were appended
   at the BOTTOM. M46 follows that recent practice so Phase 9 and Phase
@@ -3946,3 +3954,88 @@ STOPS HERE for the human's confirmation before Phase 10.**
     either way, unmet 0.000), because the pre-build is drawn exactly as
     it would have been drawn anyway. Recorded as a toy result, not a
     claim about the world.
+
+## 2026-08-30 — M47: The mechanism — solve_rolling, built as probed
+
+- Shipped: `shock.solve_rolling(world, feared, hazard, truth=None,
+  announced=None)` — the roll loop exactly as M46 validated it. Every
+  month the world solves ONE hedged LP over the months it has left
+  ("the feared event begins NEXT month at `hazard`, or it stays
+  quiet"), EXECUTES that month, and rolls; the fear renews because the
+  next roll asks again. Formulation A1 (one-month head, branch at t+1,
+  the head's closing stock the seam VARIABLE). `truth` + `announced`
+  hand off to Phase 7's stitch at the month the world learns
+  everything. **Both reductions BIT-EXACT on the real dataset**
+  (0.000e+00): hazard 0 quiet IS `solve(world)`, hazard 0 with a truth
+  learned at a IS `solve_surprise(world, truth, a)` — delegations, so
+  exact for free (the M35/M39 pattern). Realized-path Solution in the
+  locked shapes with `hazard`, `feared_name`, `rolls`, `learned_at`
+  and the seam stock path beside them; committed months' prices marked
+  `rolled_belief`. CLI: `python -m engine.shock --feared F --hazard H
+  [truth.json --announced N]`, with a ROLLED header. Five invariants.
+  Full suite green; `verify.py --restart` PASS.
+- **THE FINGERPRINT IS ON THE REAL DATASET, not just the toy.** Under a
+  5% renewing fear of `hormuz_2026_timed`, the world holds LNG through
+  the winter months the fearless baseline leaves EMPTY: months 1–5 go
+  0.00 → 3.94 / 2.25 / 2.24 / 2.24 / 2.24 Mt, at a quiet-year premium
+  of 1,259.1 (+3.7%) and zero unmet. That is M40's recorded
+  rolling-fear gap closing — a one-shot fear dumps when its branch
+  resolves; this one does not, because next month is still coming.
+- Deferred: the extraction and its scorecard to M48, per the spec.
+- Open bugs: none. The M46-logged `SolverError` NameError at
+  `engine/shock.py:2108` is FIXED here, disclosed: the name lives in
+  `solver` and was never bound in `shock`, so a failed hedge raised
+  `NameError` and lost its HiGHS message. One token.
+- Decisions:
+  * **`as_block` is the M46 finding in one keyword.** `solver._index`
+    and `_build` take `as_block=False`; when True a block emits its
+    store columns even at T=1. `solver.solve_block()` is the same for a
+    whole one-period block, and `solve()` now delegates to a private
+    `_solve_world` so **its one-argument signature is untouched** (the
+    M23 test survives verbatim). Default False everywhere, so every
+    standalone solve is bit-exact — **snapshot guard green, and the
+    M23 single-period reduction is pinned by a new test asserting a
+    standalone one-period world STILL emits zero store columns.**
+  * **`_hedge_blocks` / `_merge_hedge` lifted out of `solve_hedged`**
+    so the roll reaches the SAME formulation instead of a second copy
+    — the M39 `_build`/`_extract` discipline one level up. Proved
+    bit-exact by reproducing M41's live hedge TO THE DIGIT (expected
+    36,497.0823; branch realized 34,437.8332 / 54,430.5423; event
+    unmet 36.859). **`solve_hedged`'s public `branch_month >= 3` limit
+    is unchanged**: the roll calls the private assembler with b=2, and
+    the refusal is a v1 contract rather than a property of the matrix,
+    so it does not loosen as a side effect (the spec's own words).
+  * **THE CHECKPOINT AS WORDED COULD NOT BE MET, and the substitute is
+    stronger.** The spec asked for "the probe's toy table reproduced
+    through the new API to the digit", which assumed the M46 toy could
+    be expressed as a World; it cannot — it is hand-built LPs with four
+    columns a month. What was verified instead: both reductions exact
+    to 0.000e+00 on the REAL dataset, the hold-persistence signature
+    present on the REAL dataset, and M41's hedge numbers reproduced to
+    the digit through the refactor. Recorded rather than quietly
+    reinterpreted.
+  * **The monotonicity verdict is SUPPRESSED for a rolled world**, and
+    that is a correctness fix, not cosmetics. A quiet rolled year
+    changes nothing physical, so `is_restriction()` is trivially true
+    and the report printed "cost cannot fall — OK" over a bill that
+    rose from DREAD. It now says the difference is the FEAR PREMIUM and
+    that the verdict does not apply. A check that passes vacuously
+    while reading as though something was checked is exactly the
+    plausible-but-wrong output this project keeps almost shipping.
+  * **Monotonicity in the hazard is NOT pinned**, per the spec's §2:
+    expected, measured at M46, but no feasibility argument delivers it,
+    so a fall is a STOP-and-report finding rather than a band to widen.
+    The test says so in its own docstring.
+  * **THE M46 SIZING ESTIMATE WAS WRONG AND IS CORRECTED IN PLACE.**
+    The probe reported ~15–16 s for a rolled year from an A2 proxy and
+    claimed "A1's blocks are strictly smaller". They are LARGER:
+    A1 is `1 + 2(T'-1)` month-blocks per roll against A2's `2(T'-1)`,
+    because shortening the head by a month lengthens BOTH tails by a
+    month — and the proxy also skipped the three tail rolls it could
+    not build. Measured end to end now that the thing exists: **28.6 s**
+    (5,816 / 4,627 / 4,411 / 3,482 / 2,796 / 2,122 / 1,828 / 1,384 /
+    1,074 / 632 / 362 / 93 ms). A 12-step bisection is **~5.7 min**,
+    not ~3.0. **M49's conclusion survives — 28.6 s is inside the stated
+    ~30 s POST budget — but with almost nothing to spare**, which is a
+    different fact about the console decision than the probe reported.
+    `DATA_NOTES.md` M46 carries the correction inline.

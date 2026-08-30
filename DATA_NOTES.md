@@ -4936,3 +4936,19 @@ three blocked tail rolls being the smallest LPs, so **a rolled year is
 12-step bisection at **~3.0 minutes** (the M48 budget, sized from
 measurement, not guessed) and a rolled year INSIDE the ~30 s POST
 budget the kickoff set for the M49 console decision.
+
+> **CORRECTION, measured at M47 once `solve_rolling` existed: the two
+> sentences above are WRONG, and the direction of the error matters.**
+> A1's blocks are NOT strictly smaller than A2's — they are LARGER.
+> Count the month-blocks per roll: A1 (one-month head, branch at t+1)
+> is `1 + 2(T'-1)`; A2 (two-month head, branch at t+2) is
+> `2 + 2(T'-2) = 2(T'-1)`. A1 carries one month MORE per roll, because
+> shortening the head by a month lengthens BOTH tails by a month. The
+> A2 proxy also skipped the three tail rolls it could not build.
+> Measured end to end on the real dataset, A1's rolled year is
+> **28.6 s** (5,816 / 4,627 / 4,411 / 3,482 / 2,796 / 2,122 / 1,828 /
+> 1,384 / 1,074 / 632 / 362 / 93 ms), not 15–16 s, and a 12-step
+> bisection is **~5.7 minutes**, not ~3.0. The M49 conclusion survives
+> — 28.6 s is still inside the stated ~30 s POST budget — but it
+> survives with almost nothing to spare, which is a different fact
+> about the console decision than the one the probe reported.
