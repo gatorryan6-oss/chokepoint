@@ -18,6 +18,31 @@ Entry format:
 
 ## Current state
 
+- **PHASE 10 IS UNDERWAY (2026-08-30), chosen by the human from a
+  four-option hand: ROLLING FEAR** — over duration surprise, national
+  stockpiles and data hardening round 3. Both structural
+  recommendations confirmed: the mechanism is ROLLING ONE-BRANCH
+  HEDGES (each month one hedged LP over the remaining horizon — "the
+  feared closure begins NEXT month at hazard h / it stays quiet" —
+  commit one month, roll, fear again; the renewal is the ROLL, not
+  anything inside a single LP), and the backtest is the WINTER-HOLD
+  IMPLIED-HAZARD extraction, closing M40's recorded rolling-fear gap.
+  The spec is `chokepoint_phase10_kickoff_r2.md` (M46–M49) — **build
+  from the r2**, which survived an adversarial review pass
+  (kickoff-spec-reviewer, 2026-08-30; 5 unconditional fixes, the
+  biggest three: onset and LEARNING are separate parameters so the
+  h=0-with-truth reduction is exactly M35's signature; monotonicity of
+  the quiet-year bill in h is MEASURED, never pinned, because no
+  feasibility argument delivers it; the extraction target carries
+  M40's location concession on its face — plus two approved additions,
+  the FEAR-IN-THE-PRICES subsection and the roll-by-roll premium
+  path). The plain `chokepoint_phase10_kickoff.md` is the pre-review
+  draft, kept for the record. **M46 (the probe) is COMMITTED.**
+- **NOTE ON THIS FILE'S ORDER, recorded rather than fixed:** the header
+  says newest-at-top, and M0–M41 obey it, but M42 onward were appended
+  at the BOTTOM. M46 follows that recent practice so Phase 9 and Phase
+  10 stay contiguous. Old entries are never rewritten, so the wart
+  stands; read the tail for the newest work.
 - **Committed:** M0 (repo scaffolding), M1 (the world, headless), M2 (the
   equilibrium solver, headless), M3 (shocks and deltas, headless), M3.5
   (both of M3's open bugs fixed), M4 (the map — Flask on port 5087,
@@ -3833,3 +3858,91 @@ words.**
 **PHASE 9 IS COMPLETE (M42–M45 all committed, 2026-08-29), and it
 STOPS HERE for the human's confirmation before Phase 10.**
 
+
+## 2026-08-30 — M46: The probe — the roll on trial (PHASE 10 BEGINS)
+
+- Shipped: the Phase 10 kickoff (the human chose ROLLING FEAR from a
+  four-option hand — over duration surprise, national stockpiles and
+  data hardening round 3 — and confirmed both structural
+  recommendations: rolling one-branch hedges, and the winter-hold
+  implied-hazard backtest; spec `chokepoint_phase10_kickoff_r2.md`,
+  which survived an adversarial review pass, 5 unconditional fixes and
+  2 approved additions — **build from the r2**) and
+  `tools/m46_probe.py`: hand-built rolling LPs on the SAME toy M34 and
+  M38 used, imported so every cross-check is apples to apples.
+  **THE ONE-PERIOD-HEAD QUESTION SETTLED WITHOUT A STOP**: A1 (a
+  one-month head whose closing stock IS the seam variable) is well
+  posed, its seam carries stock (+40.0 of lift), and it is the only
+  formulation that can fear the month it is about to enter; A2 (the
+  two-month fallback) fears 10 months where A1 fears 11. Both
+  reductions EXACT at 0.00e+00 (h=0 quiet == foresight; h=0 with a
+  truth learned at a == the M34 stitch, every a in 2..6). The per-roll
+  indifference hazard BISECTED to [0.002016, 0.002016] against the
+  arithmetic's 0.002020 — 0.202%. **THE HOLD PERSISTS**: at matched
+  per-month fear the one-shot hedge's silo is spent once its branch
+  resolves quiet while the rolled silo stays up — 9.00x the mean stock
+  over the post-branch pre-harvest window. Quiet-year bill monotone in
+  h (measured, not pinned). Rolled year at real dimensions **~15-16 s**
+  measured through the shipped engine, so a 12-step bisection is ~3.0
+  min and M49's console mode is inside its ~30 s budget. Suite green
+  (308 passed, 5 skipped); invariants 81 passed; `verify.py --restart`
+  PASS.
+- Deferred: engine work to M47, per the spec.
+- **OPEN BUG (pre-existing, in shipped M39 code, NOT introduced here):
+  `engine/shock.py:2108` raises `SolverError`, a name not bound in
+  `shock.py`** (it lives in `solver`), so a failed hedge LP raises
+  `NameError` and the real HiGHS message is lost. Found because the
+  probe's tail rolls genuinely fail. Flagged loudly rather than quietly
+  patched during a probe milestone, per standing rule 3; **M47 fixes it
+  with disclosure** (one token: `solver.SolverError`).
+- Decisions:
+  * **THE M23 NO-STORE-COLUMNS RULE IS ABOUT STANDALONE WORLDS, AND IT
+    BITES AT BOTH ENDS OF A BLOCK PROGRAMME.** Measured on the real
+    dataset: `_head_world` and `_remaining_world` both emit 0 store
+    columns at T=1 and 66 at T=2. That is RIGHT for a world (a tonne
+    carried to nowhere cannot change the answer) and WRONG for a BLOCK,
+    where the seam feeds it and the year-end bound can bind on it. M39
+    met this at the HEAD and fenced it off with `branch_month >= 3`;
+    rolling meets it again at the TAIL, where the failure is not a
+    wrong answer but an INFEASIBLE one — the seam pours the head's
+    whole closing stock into a month with no column to hold it, and
+    rolls 10-12 cannot be built through the shipped `solve_hedged` at
+    all. **M47's builder must emit store columns for any block of a
+    joint programme whatever its own period count — one rule, both
+    ends**, and `solve_hedged`'s public `branch_month >= 3` limit
+    stands unchanged regardless (rolling reaches the formulation
+    through its own path; public behaviour never loosens as a side
+    effect).
+  * **THE HEAD DUAL IS THE LEFT DERIVATIVE, always** — 7.53e-10 over
+    all 24 rolls, and it is the identity M47 relies on. Measured with
+    BOTH one-sided derivatives, because a gap against the right
+    derivative alone cannot tell a KINK from a MISREAD: this section's
+    first cut called a systematic offset a "draw-now/import-now tie"
+    and the two-sided measurement refuted it. The kinks are ONE-SIDED
+    (12 of 24), the right derivative is the next physical tonne's cost,
+    the left is the store's shadow value, and the solver reports the
+    left end. Widths are regime-dependent and REPORTED, not formula'd —
+    two successive cuts each claimed a width law and each was refused
+    by its own assertion.
+  * **THE CARRY LADDER HOLDS INSIDE A ROLL (0.00e+00), AND WHERE IT
+    DOES NOT IS M48's INSTRUMENT.** Along a strictly interior drain,
+    consecutive duals differ by exactly the carry — M23's forward
+    spread, alive inside a roll. Leaving a plateau the FEAR held flat
+    the store was at a BOUND, the identity does not apply, and its
+    residual is the fear term itself (-13.000 at month 5 in the h=0.02
+    toy). The M48 fear-premium subsection the review pass added is
+    therefore previewed and working before the engine exists.
+  * **TOY-DESIGN LESSON, the M29/M34 genre, and M48 inherits it**: the
+    hold-persistence signature is 9.00x at branch month 3 and 1.00x at
+    branch month 6, because the later window runs into the harvest and
+    the year-end cycle bound refills every silo whatever anyone fears.
+    The same toy, measured two ways, and the second way would have
+    lied. Both the comparison rule (matched per-month fear, cumulative
+    onset quoted beside it) and the window (post-branch, pre-harvest)
+    are stated on the probe's face for that reason.
+  * **Above the threshold this toy's insurance is COMPLETE**: at
+    h >= 0.01 the world enters the shocked month holding exactly what
+    the closure needs and the event costs it nothing at all (1340.0
+    either way, unmet 0.000), because the pre-build is drawn exactly as
+    it would have been drawn anyway. Recorded as a toy result, not a
+    claim about the world.

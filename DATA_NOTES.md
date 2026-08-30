@@ -4785,3 +4785,154 @@ implied p is model-conditional and event-conditional — the same
 epistemic object as an implied volatility — and is NOT a hazard-rate
 claim about the Strait of Hormuz. It is never written into the dataset
 as fact.
+
+---
+
+## M46 — the probe: the roll on trial (2026-08-30)
+
+Hand-built ROLLING LPs (`tools/m46_probe.py`) on the SAME toy M34 and
+M38 used — imported, not copied — so every cross-check against the
+stitch and the one-shot hedge is apples to apples. At each month the
+world solves one two-future hedge over the remaining horizon ("the
+4-month closure begins NEXT month at hazard h / it stays quiet"),
+EXECUTES that month, and rolls forward, where it fears again. Nothing
+carries the fear between rolls but the calendar; the renewal IS the
+roll.
+
+**THE ONE-PERIOD-HEAD QUESTION, settled, and the answer is bigger than
+the question.** Rolling wants to commit one month and branch at the
+next, which is exactly the case M39 fenced off with `branch_month >= 3`.
+Both candidate formulations were built by hand and measured: A1 (a
+one-month head whose closing stock IS the seam variable) is well posed,
+its seam carries stock (+40.0 of lift over the fearless path), and it
+is the only formulation that can fear the month it is about to enter;
+A2 (a two-month head, fear from t+2) works but is structurally
+half-blind — it fears 10 months where A1 fears 11, and it cannot dread
+what happens next. **A1 chosen; no ambiguity, so no stop.**
+
+Asked of the SHIPPED engine, the same question returned a finding
+nobody had written down: **the M23 no-store-columns rule is about
+standalone WORLDS, and it bites at BOTH ends of a block programme.**
+Measured — `_head_world` at T=1 emits 0 store columns and at T=2 emits
+66; `_remaining_world` at T=1 emits 0 and at T=2 emits 66. A tonne
+carried to nowhere cannot change a one-period WORLD's answer, which is
+why the rule is right there; a one-period BLOCK of a larger programme
+is a different object, because the seam feeds it and the year-end bound
+can bind on it. M39 met this at the head and fenced it; **rolling meets
+it again at the TAIL**, and the consequence is not a wrong answer but
+an INFEASIBLE one: with no store column in a single-period branch, the
+seam pours the head's entire closing stock into that month's balance as
+a forced injection with nowhere to go. Measured on the real dataset —
+rolls 10, 11 and 12 (T' = 3, 2, 1) cannot be built through the shipped
+`solve_hedged` at all. **M47's builder must emit store columns for any
+block of a joint programme whatever its own period count — one rule,
+both ends.** The hand LPs do exactly that, which is why A1 is well
+posed here.
+
+**OPEN BUG FOUND IN SHIPPED M39 CODE, not fixed here.**
+`engine/shock.py:2108` raises `SolverError` on a failed hedge LP, but
+that name is not bound in `shock.py` (it lives in `solver`), so the
+error path itself raises `NameError` and the real HiGHS message is
+lost. Found because the tail rolls above genuinely fail. One token
+(`solver.SolverError`); flagged loudly rather than quietly patched
+during a probe milestone, per the standing rule, and M47 fixes it with
+disclosure.
+
+**The reductions, both exact:**
+
+- **h=0, quiet == perfect foresight at 0.00e+00** in cost and in the
+  whole stock path — time-consistency composed twelve times.
+- **h=0 with a truth learned at month a == the M34 stitch at
+  0.00e+00**, for every a in 2..6. A fearless roll IS the surprise,
+  parameter for parameter.
+
+**THE PER-ROLL INDIFFERENCE POINT, bisected rather than read off a
+grid.** A marginal pre-built tonne pays ONE month's certain carry and
+earns h x the avoided loss, predicting h* ~ 0.002020. Bisected to 40
+iterations, the first step of the holding staircase lands in
+**[0.002016, 0.002016] — 0.202% from the arithmetic.** (M38 read its
+one-shot threshold off a grid; this one is bracketed, and the sharpness
+is what makes it a signature rather than an impression.)
+
+**THE HOLD PERSISTS — the phase's own fingerprint, with its comparison
+rule stated on its face.** Two rules had to be fixed in advance, because
+both could have been gamed. (1) MATCHED PER-MONTH FEAR: one-shot p =
+rolling h, with the cumulative onset probability quoted beside it (the
+one-shot dreads one month, the roll dreads every month, and that IS the
+difference under test). (2) THE WINDOW: the months after the one-shot
+branch resolves and BEFORE the harvest, because the year-end cycle
+bound refills every silo in months 9-12 whatever anyone fears.
+
+| one-shot branch | p = h | one-shot mean stock | rolled mean stock | ratio |
+|---|---|---|---|---|
+| month 3 | 0.005 | 1.667 | 15.000 | **9.00x** |
+| month 3 | 0.02 | 10.000 | 23.333 | **2.33x** |
+| month 6 | 0.005 | 0.000 | 10.000 | inf |
+| month 6 | 0.02 | 10.000 | 10.000 | **1.00x** |
+
+Read it at branch month 3, where the window is the lean season: the
+one-shot fear is SPENT once its month resolves quiet and the silo
+drains, while the rolled fear renews and the silo stays up. **At branch
+month 6 the window runs into the harvest and the signature is MASKED
+(1.00x) — the same toy, measured two ways, and the second way is the
+one that would have lied.** Recorded because M48 must choose its window
+the same way.
+
+**The quiet-year bill rises with h and is MEASURED, not pinned**
+(1020.0 at h <= 0.002, 1180.0 at 0.005, 1340.0 at h >= 0.01, flat
+thereafter — monotone across the grid). It is expected monotone but is
+NOT a theorem: each roll optimises a different objective and the
+realized cost is not that objective. A fall would be a STOP-and-report
+finding.
+
+**WHAT A COMMITTED MONTH'S DUAL ANSWERS, measured with BOTH one-sided
+derivatives** — because a gap against the right derivative alone cannot
+tell a KINK from a MISREAD, and this section's first cut called a
+systematic offset a "draw-now/import-now tie" before the two-sided
+measurement refuted it.
+
+- **THE HEAD DUAL IS THE LEFT DERIVATIVE, always: 7.53e-10 over all 24
+  rolls** (two h values x twelve months). That is the identity M47
+  relies on.
+- **The kinks are ONE-SIDED, not ties: 12 of 24 rolls.** The right
+  derivative is what the next physical tonne costs; the left is the
+  store's own shadow value; the solver reports the left end.
+- **The CARRY LADDER holds at 0.00e+00**: along a strictly interior
+  drain, consecutive duals differ by exactly the carry — M23's
+  forward-spread identity, alive inside a roll.
+- **AND WHERE IT DOES NOT HOLD IS THE POINT.** Leaving a plateau the
+  fear held flat, the store was at a BOUND, so the identity does not
+  apply and its residual is the FEAR TERM itself: **-13.000 at month
+  5** in the h=0.02 toy. This is M48's fear-premium instrument,
+  previewed — the carry identity's VIOLATION measures what dread is
+  worth per tonne. Kink widths are regime-dependent and are REPORTED,
+  not formula'd: two successive cuts of this section each claimed a
+  width law and each was refused by its own assertion.
+- Across the WHOLE rolled year the realized derivative differs from the
+  committing roll's dual (terms of +2.0 fearless, up to +15.0 under
+  fear). That is a different question and not an error: a demand bump
+  is a fact about the KNOWN calendar, so every EARLIER roll re-plans
+  around it too. M47 marks a committed month's price as its roll's own
+  belief — the M35 `pre_announcement` precedent.
+
+**WHAT THE FEAR HAD ALREADY BOUGHT when the truth arrived** (the
+closure learned at its onset, month 6): at h <= 0.002 the world is
+fearless enough to be caught empty — cost 30,780.0, unmet 30.000 — and
+at h >= 0.01 it enters month 6 holding exactly 30.0 and the event costs
+it **nothing at all**: cost 1340.0, unmet 0.000, identical to its own
+quiet year. Not a coincidence but a consequence: the pre-build is drawn
+in months 6-8 exactly as it would have been drawn anyway, and the
+harvest covers month 9. Above the threshold, this toy's insurance is
+COMPLETE. The fear also cannot see the truth — pre-announcement stock
+paths are identical to 0.00e+00.
+
+**SIZING, at real dimensions, through the shipped engine.** One
+ordinary solve of the real world is 1,120 ms. Formulation A2 is exactly
+`solve_hedged(remaining_world, branches, 3)`, so it is measurable
+today: rolls 1-9 cost 3,250 / 2,684 / 2,071 / 2,060 / 1,483 / 1,273 /
+939 / 713 / 460 ms — **14.9 s for the nine measurable rolls**, with the
+three blocked tail rolls being the smallest LPs, so **a rolled year is
+~15-16 s** and A1's blocks are strictly smaller still. That puts a
+12-step bisection at **~3.0 minutes** (the M48 budget, sized from
+measurement, not guessed) and a rolled year INSIDE the ~30 s POST
+budget the kickoff set for the M49 console decision.
