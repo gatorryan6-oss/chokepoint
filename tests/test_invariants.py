@@ -3111,7 +3111,14 @@ def test_the_implied_fear_extraction_direction_holds():
         "longer stands; the japan extraction may now succeed")
     jp_unmet = sum(s["volume"] for s in fore.shortages
                    if s["node"] == "japan" and s["commodity"] == "lng")
-    assert jp_unmet > 2.0
+    # RE-PINNED at M53 (was > 2.0 against a measured 3.05): korea's
+    # 9-day gas mandate redistributes LNG flows and japan's foresight
+    # unmet fell to 1.98. The DIAGNOSIS is untouched — japan still goes
+    # materially short while its own tanks sit at zero (the seam check
+    # above), which is what "no p can close what p=1 leaves open"
+    # rests on. The band moves with the measured world; the identity
+    # does not.
+    assert jp_unmet > 1.5
 
     card = ROOT / "snapshots" / "fear_scorecard.json"
     assert card.exists(), "snapshots/fear_scorecard.json is missing"
@@ -3567,16 +3574,75 @@ def test_the_loader_holds_obligations_to_the_same_standard():
             world_mod.load(write(mutate))
 
 
-def test_the_dataset_carries_no_obligation_yet():
-    """M52 lands the MECHANISM with the dataset untouched on purpose —
-    an unchanged dataset is what proves the reduction (the M23/M30
-    pattern). This test is the tripwire that forces the M53 data
-    milestone to retire it deliberately: when the sourced obligations
-    enter `world.json`, replace this with the M53 curation tests."""
+def test_the_dataset_carries_exactly_the_sourced_obligations():
+    """M53 (retiring M52's tripwire deliberately, as it demanded): the
+    dataset carries EXACTLY the three obligations the M50 hunt sourced
+    — japan crude 90d of imports (statutory, meti_aperc_2025), korea
+    crude 40d of sales (korea_papsa_40d, the refiners-vs-strategic
+    caveat on its face), korea gas 9d of demand (argus_kogas_2021, the
+    M54 retrial's subject) — with the loader-computed levels the M50
+    feasibility screen predicted, and NOTHING else. A fourth obligation
+    appearing without an M50-grade sourcing memo is a data bug, not
+    diligence."""
     world = _world_or_skip()
+    found = {}
     for n in world.nodes:
         for comm, held in (n.stores or {}).items():
             for st in held:
-                assert getattr(st, "obligation", None) is None, (
-                    f"{n.id}/{comm}/{st.label} carries an obligation "
-                    "but M53's curation tests have not been written")
+                if getattr(st, "obligation", None) is not None:
+                    found[(n.id, comm, st.label)] = st
+    assert set(found) == {
+        ("japan", "crude_oil", "strategic"),
+        ("south_korea", "crude_oil", "strategic"),
+        ("south_korea", "lng", "terminal_tanks"),
+    }, f"the obligation set drifted: {sorted(found)}"
+    jp = found[("japan", "crude_oil", "strategic")]
+    assert jp.obligation["days"] == 90
+    assert jp.obligation["basis"] == "net_imports"
+    assert jp.obligation_level == pytest.approx(28.60, abs=0.05)
+    assert jp.obligation_level < jp.initial, (
+        "japan's mandate should sit BELOW its curated floor — idle in "
+        "the baseline (M51 reduction ii), teeth only under releases")
+    kc = found[("south_korea", "crude_oil", "strategic")]
+    assert kc.obligation["days"] == 40
+    assert kc.obligation["basis"] == "consumption"
+    assert kc.obligation_level < kc.initial
+    kg = found[("south_korea", "lng", "terminal_tanks")]
+    assert kg.boundary == "cycle"
+    assert kg.obligation["days"] == 9
+    assert kg.obligation_level == pytest.approx(1.128, abs=0.01)
+    assert kg.floor_in(0) == kg.obligation_level, (
+        "the mandate is korea's gas floor — the phase's one LP-visible "
+        "obligation")
+    # the sourced capacity that rode along: ISPRL's built size
+    ind = [s for n in world.nodes if n.id == "india"
+           for s in (n.stores or {}).get("crude_oil", [])][0]
+    assert ind.capacity == pytest.approx(5.33, abs=1e-6)
+
+
+def test_the_mandated_baseline_still_feeds_itself_and_holds_the_floor():
+    """The M53 invariant sweep's heart: with the obligations in the
+    data, the undisturbed baseline must STILL feed itself and nothing
+    may saturate (the standing rules), and korea's gas tank — the one
+    store whose mandate is LP-visible — must sit AT or above its legal
+    floor in every month. The measured shape (the retrial's preview):
+    the cost-minimiser holds the legal MINIMUM, 1.128 flat, where the
+    unmandated model drained to zero — law explains the floor, and
+    whatever reality holds above it needs a different explanation
+    (Phase 10 priced one)."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    sol = solver.solve(world)
+    assert sum(x["volume"] for x in sol.shortages) < 1e-6, (
+        "the mandated baseline goes short — the M9.5 rule: reconcile "
+        "the data, never soften the obligation")
+    assert max(u["utilization"] for u in sol.utilizations) < 1.0 - 1e-9
+    kg = [s for n in world.nodes if n.id == "south_korea"
+          for s in (n.stores or {}).get("lng", [])][0]
+    floor = kg.obligation_level
+    for r in sol.stock_levels:
+        if r["node"] == "south_korea" and r["commodity"] == "lng":
+            assert r["closing"] >= floor - 1e-6, (
+                f"month {r['month']} sits below the mandated floor")

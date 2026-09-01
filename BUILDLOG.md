@@ -4396,3 +4396,45 @@ STOPS HERE for the human's confirmation before Phase 11.**
     also what makes the M54/M55 attribution rule implementable: the
     governing term of max(curated, obligation) is decidable from the
     store's own fields.
+
+## 2026-09-01 — M53: The data — the obligations enter the world
+
+- Shipped: the M50 haul into `data/world.json` (three obligations, the
+  ISPRL capacity, four registry entries with their tiers on their
+  faces); the M52 tripwire RETIRED deliberately and replaced by the two
+  curation tests it existed to force (the exact obligation set with
+  loader-computed levels, and the mandated-baseline sweep);
+  `snapshots/current.json` re-frozen at 34,199.9825. **The cost of the
+  mandate: 89.86, +0.26%** — almost entirely korea's gas floor, the one
+  LP-visible obligation: japan's 90-day and korea's 40-day crude
+  mandates both compute BELOW their stores' curated floors and sit idle
+  (M51 reduction ii in production data — the crude stores already obey
+  their laws, a small validation of M24's curation). **Korea's tank now
+  holds the legal minimum and nothing more** (1.128 x 11 months, then
+  the year-end 4.903) where it used to drain to zero — law explains the
+  floor, and the M54 retrial's shape is already visible. Baseline
+  feeds itself; nothing saturates; loader warning-free. Full suite
+  green (323 passed); `verify.py --restart` PASS.
+- **THE MANDATE MOVED THE KNOWLEDGE INSTRUMENTS BY ITS OWN SIZE.** The
+  value of foresight fell 39.2191 → 38.0910 — **down 1.1281, korea's
+  floor to the digit** (a mandate is warning that never expires; M26's
+  identity on the policy axis). M40's implied one-shot fear eased
+  0.10327 → 0.10229. Both scorecards regenerated (their direction
+  tests demand stored == live); 2022 stays knowledge-insensitive;
+  the japan-target extraction still fails identifiably. The ROLLING
+  scorecard is deliberately NOT regenerated — it is Phase 10's record
+  of the unmandated world, and M54's hazard rider produces the
+  mandated twin as its own deliverable.
+- Deferred: the backtest to M54, per the spec and the M50.5 re-scope.
+- Open bugs: none.
+- Decisions:
+  * **Two app pins and one direction-test band re-pinned WITH
+    REASONING IN PLACE** (the M31 pattern): suez freight 13,206.6 →
+    13,199.2, the 2022 bill 42,675.4 → 42,777.9 (the shock pays the
+    mandate's price too; its 28.9 Mt shortage cargo unchanged), and
+    the fear test's japan-unmet bar 2.0 → 1.5 against a measured
+    3.05 → 1.98 (flows redistributed by korea's floor; the diagnosis
+    the bar guards — japan short while its tanks sit empty — intact).
+    None of these is a band widened to silence a tripwire: each is a
+    data milestone moving a measured world, with the move explained at
+    the pin.

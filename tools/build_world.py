@@ -92,6 +92,65 @@ SOURCES = {
                     "labelled), Japan, OECD Europe, South Korea, the Gulf, "
                     "India",
     },
+    "meti_aperc_2025": {
+        "title": "METI (Japan) — Japan's policy and initiatives (LNG "
+                 "Market / Oil and Gas Stockpiling), Apr 2025 deck, 19 pp",
+        "url": "https://aperc.or.jp/file/2025/7/3/"
+               "1355-1405_JPN_OGSN_updates.pdf",
+        "published": "2025-04",
+        "retrieved": "2026-08-30",
+        "used_for": "japan's statutory oil stockpiling obligation "
+                    "(FY2024-FY2028 target: government stocks ~90-day "
+                    "equivalent to import volume; private 70-day of "
+                    "domestic demand; Oil Stockpiling Act 1975) — and "
+                    "the sourced ABSENCE of any tank-level LNG mandate "
+                    "(the SBL is procurement, ~70 kt/cargo)",
+    },
+    "argus_kogas_2021": {
+        "title": "Argus Media — South Korea to raise natural gas "
+                 "inventory requirements",
+        "url": "https://www.argusmedia.com/en/news-and-insights/"
+               "latest-market-news/2221146-south-korea-to-raise-natural-"
+               "gas-inventory-requirements",
+        "published": "2021",
+        "retrieved": "2026-08-30",
+        "used_for": "KOGAS's mandatory gas inventory: 9 days of demand "
+                    "from October 2021 (up from 7), heel excluded — the "
+                    "one sourced, subject-matched gas mandate this model "
+                    "can carry",
+    },
+    "korea_papsa_40d": {
+        "title": "Korea's refiners' stockpiling mandate — 40 days of "
+                 "average domestic sales (PAPSA 2017 frame; KNOC Act 1979) "
+                 "— via S&P Global / Korea Times / Seoul Economic Daily "
+                 "coverage of the 2026-05-29 cut to 20 days",
+        "url": "https://www.spglobal.com/energy/en/news-research/"
+               "latest-news/crude-oil/052826-south-korea-eases-refiners-"
+               "crude-stockpiling-mandate-under-iea-plan",
+        "published": "2026-05-28",
+        "retrieved": "2026-08-30 (search-result summaries; the IEA policy "
+                     "pages 403'd — one tier below a direct retrieval, "
+                     "and DATA_NOTES M50 says so)",
+        "used_for": "korea's refiner stockholding obligation, 40 days of "
+                    "sales in the 2025 baseline year (cut to 20 days "
+                    "effective 2026-05-29 as part of the IEA action for "
+                    "the 2026 event)",
+    },
+    "isprl_2026": {
+        "title": "India ISPRL strategic reserve capacity — 5.33 MMT "
+                 "(Visakhapatnam 1.33 / Mangalore 1.5 / Padur 2.5), "
+                 "holding ~3.37 MMT per a March 2026 parliament statement "
+                 "— via Deccan Herald / Vision IAS coverage",
+        "url": "https://visionias.in/current-affairs/news-today/"
+               "2026-03-25/economy/indias-strategic-petroleum-reserves-"
+               "sprs-about-two-thirds-full-union-minister",
+        "published": "2026-03",
+        "retrieved": "2026-08-30 (search-result summaries — one tier "
+                     "below a direct retrieval, and DATA_NOTES M50 says "
+                     "so)",
+        "used_for": "the india crude store's sourced CAPACITY — "
+                    "replacing M24's capacity=opening curation",
+    },
     "okenergy_cushing": {
         "title": "Oklahoma Energy Today — Interest surges in Cushing's "
                  "long-term oil storage (trade press reprinting Reuters)",
@@ -1559,13 +1618,56 @@ def _crude_stores():
     out["japan"] = [crude_store(
         "strategic", 263.0, _EIA_67504[0],
         "Japanese government reserves, December 2025")]
+    # M53: the statutory obligation, verbatim from METI's own deck. The
+    # level the loader computes (90 x 116.0/365 = 28.60 Mt) sits BELOW
+    # this store's curated floor (its 35.88 opening), so in the baseline
+    # the mandate is IDLE inside the max — the store already respects
+    # its law — and the obligation is documentation with teeth only
+    # under releases. Honest, and exactly reduction (ii) of M51.
+    out["japan"][0]["obligation"] = {
+        "kind": "days_of_cover", "days": 90, "basis": "net_imports",
+        "src": "meti_aperc_2025",
+        "note": "FY2024-FY2028 target, quoted verbatim: government "
+                "stocks 'about a 90-day equivalent to import volume, "
+                "including one-half of joint storage' (Oil Stockpiling "
+                "Act 1975; days by IEA methodology; japan produces ~no "
+                "crude so imports == net imports). The PRIVATE 70-day "
+                "obligation is also statutory but this model carries "
+                "one japan crude store — the government layer — so "
+                "only the government target lands here.",
+    }
     out["south_korea"] = [crude_store(
         "strategic", 79.0, _EIA_67504[0],
         "South Korean reserves, December 2025")]
+    # M53: the refiners' mandate, with its two caveats ON ITS FACE:
+    # (1) SUBJECT — the 40 days binds REFINERS' stocks and this model's
+    # single korea store is the KNOC/strategic layer, so one store
+    # stands for both layers (the M24 Europe conflation, accepted at
+    # the M50.5 stop); (2) TIER — the figure is from search summaries
+    # over 403'd pages. Level 96.3 x 40/365 = 10.55 vs the 10.78
+    # curated floor: idle in the baseline by 2%, like japan's.
+    out["south_korea"][0]["obligation"] = {
+        "kind": "days_of_cover", "days": 40, "basis": "consumption",
+        "src": "korea_papsa_40d",
+        "note": "refiners obliged to hold 40 days of average domestic "
+                "sales (2025 baseline year; CUT to 20 days effective "
+                "2026-05-29 as part of the IEA collective action for "
+                "the 2026 event this model backtests).",
+    }
     out["india"] = [crude_store(
         "strategic", 21.4, _EIA_67504[0],
         "Indian strategic reserves, March 2025 — the latest figure in the "
         "table, nine months off the December basis the rest of these share")]
+    # M53: the ONE capacity the M50 hunt landed — ISPRL's built size,
+    # replacing M24's capacity=opening curation for this store. Stated
+    # in the source's own unit (MMT) directly; the opening level keeps
+    # its eia_tie_67504 basis untouched.
+    out["india"][0]["capacity"] = q(
+        5.33, "isprl_2026",
+        "ISPRL built capacity: Visakhapatnam 1.33 + Mangalore 1.5 + "
+        "Padur 2.5 = 5.33 MMT. India carries NO days obligation (an IEA "
+        "association country, not bound by the 90-day rule) — this is "
+        "a tank size, not a mandate.")
     out["saudi_arabia"] = [crude_store(
         "on_land", 82.0, _EIA_67504[0],
         "Saudi on-land crude stocks, December 2025. A store at a PRODUCER "
@@ -1830,6 +1932,24 @@ def _lng_stores():
                                  "this calendar origin. National gas stocks "
                                  "held essentially entirely as LNG in "
                                  "terminal tanks at this node.")
+            # M53: THE PHASE'S ONE LP-VISIBLE MANDATE. KOGAS must hold
+            # 9 days of demand in its own tanks — statutory,
+            # subject-matched (the mandate is on tank inventories, and
+            # these ARE the tanks), feasible (1.13 Mt against 6.27 of
+            # GIIGNL capacity) — and it lands on a CYCLE store whose
+            # floor was zero, which is exactly the mechanism M51 probed:
+            # the first-chance drain stops at the mandated floor.
+            if node == "south_korea":
+                store["obligation"] = {
+                    "kind": "days_of_cover", "days": 9,
+                    "basis": "consumption", "src": "argus_kogas_2021",
+                    "note": "KOGAS mandatory inventory: nine days of "
+                            "demand from October 2021 (up from seven), "
+                            "heel excluded. The one sourced, "
+                            "subject-matched gas mandate this model can "
+                            "carry — and the M54 retrial's subject, "
+                            "per the M50.5 re-scope.",
+                }
             # The sourced MONTHLY stock series is the seasonal gradient
             # the boundary rule requires (M29's decision): these tanks
             # cycle — draw through winter, rebuild by autumn, end where

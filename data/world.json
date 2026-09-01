@@ -40,6 +40,34 @@
       "retrieved": "2026-08-25",
       "used_for": "world strategic and commercial crude inventories as of December 2025 — China (EIA's own third-party estimate, labelled), Japan, OECD Europe, South Korea, the Gulf, India"
     },
+    "meti_aperc_2025": {
+      "title": "METI (Japan) — Japan's policy and initiatives (LNG Market / Oil and Gas Stockpiling), Apr 2025 deck, 19 pp",
+      "url": "https://aperc.or.jp/file/2025/7/3/1355-1405_JPN_OGSN_updates.pdf",
+      "published": "2025-04",
+      "retrieved": "2026-08-30",
+      "used_for": "japan's statutory oil stockpiling obligation (FY2024-FY2028 target: government stocks ~90-day equivalent to import volume; private 70-day of domestic demand; Oil Stockpiling Act 1975) — and the sourced ABSENCE of any tank-level LNG mandate (the SBL is procurement, ~70 kt/cargo)"
+    },
+    "argus_kogas_2021": {
+      "title": "Argus Media — South Korea to raise natural gas inventory requirements",
+      "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2221146-south-korea-to-raise-natural-gas-inventory-requirements",
+      "published": "2021",
+      "retrieved": "2026-08-30",
+      "used_for": "KOGAS's mandatory gas inventory: 9 days of demand from October 2021 (up from 7), heel excluded — the one sourced, subject-matched gas mandate this model can carry"
+    },
+    "korea_papsa_40d": {
+      "title": "Korea's refiners' stockpiling mandate — 40 days of average domestic sales (PAPSA 2017 frame; KNOC Act 1979) — via S&P Global / Korea Times / Seoul Economic Daily coverage of the 2026-05-29 cut to 20 days",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/052826-south-korea-eases-refiners-crude-stockpiling-mandate-under-iea-plan",
+      "published": "2026-05-28",
+      "retrieved": "2026-08-30 (search-result summaries; the IEA policy pages 403'd — one tier below a direct retrieval, and DATA_NOTES M50 says so)",
+      "used_for": "korea's refiner stockholding obligation, 40 days of sales in the 2025 baseline year (cut to 20 days effective 2026-05-29 as part of the IEA action for the 2026 event)"
+    },
+    "isprl_2026": {
+      "title": "India ISPRL strategic reserve capacity — 5.33 MMT (Visakhapatnam 1.33 / Mangalore 1.5 / Padur 2.5), holding ~3.37 MMT per a March 2026 parliament statement — via Deccan Herald / Vision IAS coverage",
+      "url": "https://visionias.in/current-affairs/news-today/2026-03-25/economy/indias-strategic-petroleum-reserves-sprs-about-two-thirds-full-union-minister",
+      "published": "2026-03",
+      "retrieved": "2026-08-30 (search-result summaries — one tier below a direct retrieval, and DATA_NOTES M50 says so)",
+      "used_for": "the india crude store's sourced CAPACITY — replacing M24's capacity=opening curation"
+    },
     "okenergy_cushing": {
       "title": "Oklahoma Energy Today — Interest surges in Cushing's long-term oil storage (trade press reprinting Reuters)",
       "url": "http://okenergytoday.com/2020/03/interest-grows-in-cushings-long-term-oil-storage/",
@@ -3944,9 +3972,9 @@
             "label": "strategic",
             "src": "eia_tie_67504",
             "capacity": {
-              "value": 2.9195,
-              "src": "derived",
-              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+              "value": 5.33,
+              "src": "isprl_2026",
+              "note": "ISPRL built capacity: Visakhapatnam 1.33 + Mangalore 1.5 + Padur 2.5 = 5.33 MMT. India carries NO days obligation (an IEA association country, not bound by the 90-day rule) — this is a tank size, not a mandate."
             },
             "initial": {
               "value": 2.9195,
@@ -4454,6 +4482,13 @@
               "value": 0.0,
               "src": "derived",
               "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            },
+            "obligation": {
+              "kind": "days_of_cover",
+              "days": 90,
+              "basis": "net_imports",
+              "src": "meti_aperc_2025",
+              "note": "FY2024-FY2028 target, quoted verbatim: government stocks 'about a 90-day equivalent to import volume, including one-half of joint storage' (Oil Stockpiling Act 1975; days by IEA methodology; japan produces ~no crude so imports == net imports). The PRIVATE 70-day obligation is also statutory but this model carries one japan crude store — the government layer — so only the government target lands here."
             }
           }
         ],
@@ -4668,6 +4703,13 @@
               "value": 0.0,
               "src": "derived",
               "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            },
+            "obligation": {
+              "kind": "days_of_cover",
+              "days": 40,
+              "basis": "consumption",
+              "src": "korea_papsa_40d",
+              "note": "refiners obliged to hold 40 days of average domestic sales (2025 baseline year; CUT to 20 days effective 2026-05-29 as part of the IEA collective action for the 2026 event this model backtests)."
             }
           }
         ],
@@ -4694,6 +4736,13 @@
               "value": 4.9034,
               "src": "jodi_gas",
               "note": "6,762 million m3 gaseous equivalent, JODI closing stock level December 2025, / 1379.0 Mm3 per Mt — the January 1 opening under this calendar origin. National gas stocks held essentially entirely as LNG in terminal tanks at this node."
+            },
+            "obligation": {
+              "kind": "days_of_cover",
+              "days": 9,
+              "basis": "consumption",
+              "src": "argus_kogas_2021",
+              "note": "KOGAS mandatory inventory: nine days of demand from October 2021 (up from seven), heel excluded. The one sourced, subject-matched gas mandate this model can carry — and the M54 retrial's subject, per the M50.5 re-scope."
             },
             "boundary": "cycle"
           }

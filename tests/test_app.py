@@ -584,13 +584,18 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # stock paths, so the carrying charge responds: 20,911.9 in the
     # baseline, 20,903.5 under Suez). The DECOMPOSITION is what this test
     # guards, and it holds by construction either way.
-    assert bill["freight_before"] == pytest.approx(13206.6, abs=0.1)
-    assert bill["freight_after"] == pytest.approx(13696.0, abs=0.1)
+    # RE-PINNED at M53: korea's 9-day gas mandate (the phase's one
+    # LP-visible obligation) holds 1.128 Mt that used to flow, so the
+    # freight half moved 13,206.6 -> 13,199.2 (and the rent half rose
+    # by the mandated stock's carry). The decomposition is still the
+    # test's cargo; the M31 figures stand above as the record.
+    assert bill["freight_before"] == pytest.approx(13199.2, abs=0.1)
+    assert bill["freight_after"] == pytest.approx(13690.3, abs=0.1)
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
         "the freight percentage must be larger than the rent-diluted one; "
         "if they are equal the decomposition is not being applied")
-    assert bill["freight_pct"] == pytest.approx(3.71, abs=0.05)
+    assert bill["freight_pct"] == pytest.approx(3.72, abs=0.05)
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -611,7 +616,11 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # to the digit — and is the test's real cargo — is the SHORTAGE:
     # 28.9 Mt of Asian LNG goes unserved in the 2022 squeeze on the flat
     # world and the seasonal one alike.
-    assert vm["report"]["bill"]["after"] == pytest.approx(42675.4, abs=0.1)
+    # RE-PINNED at M53 (42,675.4 -> 42,777.9): the 2022 squeeze now
+    # works through a world where korea's gas mandate holds 1.128 Mt it
+    # would rather burn — the shock pays the mandate's price too. The
+    # 28.9 Mt Asian LNG shortage, the test's real cargo, is unchanged.
+    assert vm["report"]["bill"]["after"] == pytest.approx(42777.9, abs=0.1)
     b = vm["report"]["bill"]
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (

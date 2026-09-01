@@ -5306,3 +5306,69 @@ equal-to-opening reductions; per-site survival; the release (with
 standards; and a tripwire pinning the dataset obligation-free until
 M53 retires it deliberately. Snapshot guard: zero differences above
 1e-9. `VALID_OPS` still 8.
+
+---
+
+## M53 — the data: the obligations enter the world (2026-09-01)
+
+The M50 haul into `data/world.json` via `tools/build_world.py`: three
+sourced obligations, one sourced capacity, four new registry entries
+(`meti_aperc_2025`, `argus_kogas_2021`, `korea_papsa_40d`, `isprl_2026`
+— the last two carrying their search-summary tier on their faces). The
+census: 57 sources; 418 derived / 156 computed:searoute / 83
+recollection, `isprl_2026` joining the sourced tier at one quantity.
+
+**WHAT THE MANDATE DID TO THE BASELINE, measured:**
+
+- **The cost of the mandate is 89.86 — +0.26% on the bill** (34,110.12
+  → 34,199.98), and it is almost entirely korea's gas floor: the ONE
+  LP-visible obligation. Japan's 90-day crude mandate computes to
+  28.60 Mt against a curated floor of 35.88, and korea's 40-day crude
+  to 10.56 against 10.78 — both IDLE inside the max (M51 reduction ii,
+  arriving in production data on day one): **the model's crude stores
+  already sit above their laws**, which is itself a small validation of
+  M24's curation, and those mandates gain teeth only under releases.
+- **Korea's tank now holds the LEGAL MINIMUM, and nothing more**:
+  monthly closings `1.128 x 11 months, then 4.903` (the year-end cycle
+  bound) where the unmandated world drained to zero. A cost-minimiser
+  holds exactly what the law demands — **law explains the floor;
+  whatever reality holds above it needs a different explanation, and
+  Phase 10 priced one.** This is the M54 retrial's shape, previewed.
+- **The baseline still feeds itself** (unmet 0.000000), **nothing
+  saturates** (worst chokepoint 61.5%), and the loader runs
+  warning-free.
+
+**THE MANDATE MOVED THE KNOWLEDGE INSTRUMENTS, by its own size:**
+
+- **The value of foresight fell 39.219 → 38.091 Mt — down 1.1281,
+  korea's mandated floor TO THE DIGIT.** The mandate pre-positions
+  1.128 Mt whether or not anyone knows the shock is coming, so
+  foresight has exactly that much less left to buy. M26's
+  each-channel-erases-its-own-volume identity, now on the POLICY axis:
+  a mandate is warning that never expires. (`m36_foresight.py` re-run;
+  scorecard regenerated; 2022 stays knowledge-insensitive, 24.5566
+  both ways, peak month 3.)
+- **M40's implied one-shot fear eased 0.10327 → 0.10229** — the
+  mandate absorbed a sliver of the dread, since korea's floor now
+  stands in every future including the quiet one. Carry ±20% still
+  moves it near one-for-one (0.126 / 0.079); the window still moves it
+  not at all. The japan-target extraction STILL fails identifiably
+  (japan seam 0.0 at every p) — the central-planner diagnosis is
+  untouched.
+- Two app pins re-pinned with reasoning in place (suez freight
+  13,206.6 → 13,199.2; the 2022 bill 42,675.4 → 42,777.9 — the shock
+  pays the mandate's price too; **the 28.9 Mt Asian shortage is
+  unchanged**, the test's real cargo). One direction-test band moved
+  with the world (japan foresight unmet 3.05 → 1.98, bar 2.0 → 1.5;
+  the diagnosis it guards — japan short while its tanks sit empty —
+  intact).
+- `snapshots/rolling_scorecard.json` is deliberately NOT regenerated:
+  it is Phase 10's record of the UNMANDATED world, and M54's hazard
+  rider re-runs that extraction on the mandated world as its own
+  deliverable — the pre/post pair IS the measurement.
+
+**The milestone's documentation**: `snapshots/current.json` re-frozen
+(total cost 34,199.9825, 91 flows, 781 quantities, sha b6b974fa49f8);
+the phase1 diff now reads 12,185.04 → 34,199.98 (+180.7%), of which
+this milestone's own step is the 89.86 above — the rest is Phases 2–10
+standing where they stood.
