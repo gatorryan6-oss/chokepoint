@@ -552,15 +552,23 @@ def _evolve(world, scenario):
                     "barrels under different rules."
                 )
             store = held[labels.index(label)]
-            if getattr(store, "boundary", "floor") == "cycle":
+            if getattr(store, "boundary", "floor") == "cycle" and \
+                    getattr(store, "obligation_level", 0.0) <= 0.0:
+                # M52 amends the M30 rejection's SCOPE, not its reason: a
+                # cycle store with no floor still needs no permission to
+                # do its seasonal job. But a cycle store carrying a
+                # sourced OBLIGATION now has a floor — the mandate — and
+                # a real release IS a temporary suspension of it (what
+                # the US and the IEA did in 2022 and 2026), so the op
+                # reaches it.
                 raise ScenarioError(
-                    f"{w}: {label!r} at {nid!r} is a CYCLE store — working "
-                    "stock whose only obligation is to end the year at its "
-                    "opening level. It needs no permission to draw inside "
-                    "the year, so an authorization aimed at it would read "
-                    "like a policy decision and change nothing. "
-                    "authorize_drawdown is for 'floor' stores — the "
-                    "reserves — only."
+                    f"{w}: {label!r} at {nid!r} is a CYCLE store with no "
+                    "obligation — working stock whose only rule is to end "
+                    "the year at its opening level. It needs no permission "
+                    "to draw inside the year, so an authorization aimed at "
+                    "it would read like a policy decision and change "
+                    "nothing. authorize_drawdown is for stores with a "
+                    "FLOOR — curated reserves, or mandated cycle stores."
                 )
             vol = _value(mod.get("volume"), f"{w} volume")
             if vol is None or vol <= 0.0:
@@ -571,12 +579,15 @@ def _evolve(world, scenario):
                     "published in advance, never the drawdown observed "
                     "afterwards."
                 )
-            if vol > store.initial + EPS:
+            releasable = max(store.initial,
+                             getattr(store, "obligation_level", 0.0))
+            if vol > releasable + EPS:
                 raise ScenarioError(
-                    f"{w}: authorising {vol:,.4f} Mt from a store holding "
-                    f"{store.initial:,.4f} Mt. A government cannot release "
-                    "barrels it does not have; cap the authorisation at the "
-                    "opening stock."
+                    f"{w}: authorising {vol:,.4f} Mt against "
+                    f"{releasable:,.4f} Mt of releasable floor (the larger "
+                    "of the opening stock and the mandated level). A "
+                    "government cannot release barrels it does not have, "
+                    "nor suspend more mandate than exists."
                 )
             frm = mod.get("from", 1)
             try:
@@ -742,7 +753,12 @@ def apply(world, scenario):
                       loss_rate=st.loss_rate, src=st.src,
                       boundary=getattr(st, "boundary", "floor"),
                       authorizations=tuple(state["store_auth"].get(
-                          (n.id, comm, st.label), st.authorizations)))
+                          (n.id, comm, st.label), st.authorizations)),
+                      # M52: the mandate survives apply() — the Phase 11
+                      # review named the four construction sites as the
+                      # phase's likeliest silent bug, and this is one
+                      obligation=st.obligation,
+                      obligation_level=st.obligation_level)
                 for st in held]
         # Tranches ride through by reference, like `raw`: read-only data
         # nothing in the engine mutates. They are SHARES of demand, so a
@@ -1524,6 +1540,11 @@ def _remaining_world(world, announced, seam_levels):
                     authorizations=tuple(
                         (max(1, frm - (a - 1)), vol)
                         for frm, vol in st.authorizations),
+                    # M52: the mandate is a LEVEL in Mt (year-scale, like
+                    # `initial` and the floors), so it crosses the seam
+                    # UNSCALED — construction site two of four
+                    obligation=st.obligation,
+                    obligation_level=st.obligation_level,
                 ))
             stores[comm] = copies
         nodes.append(Node(
@@ -1884,6 +1905,12 @@ def _head_world(world, branch_month):
                     loss_rate=1.0 - (1.0 - st.loss_rate) ** scale,
                     src=st.src, boundary=st.boundary,
                     year_opening=(0.0 if st.boundary == "cycle" else None),
+                    # M52: the head's cycle stores disable their closing
+                    # bound (the year ends in the branches) but the
+                    # MANDATE binds in every month it exists, head months
+                    # included — construction site three of four
+                    obligation=st.obligation,
+                    obligation_level=st.obligation_level,
                 ))
             stores[comm] = copies
         nodes.append(Node(

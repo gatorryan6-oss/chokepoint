@@ -85,6 +85,32 @@ class Store:
     # have that stock frozen into a floor. The loader never reads this
     # from a file.
     year_opening: float | None = None
+    # M52: THE NATIONAL RESERVE OBLIGATION — sourced DATA, per store.
+    # `obligation` is the raw sourced dict ({"kind": "days_of_cover",
+    # "days": D, "basis": "net_imports"|"consumption", "src": ...});
+    # `obligation_level` is the Mt figure the LOADER computed from it
+    # (days x the node's annual basis figure / 365), stored here so the
+    # number every bound and every screen uses is inspectable and
+    # traceable — never re-derived at solve time in two places. Both
+    # default to nothing, and an unobligated store is BIT-EXACT today's
+    # (the M17/M23/M30 absent-means-identical pattern). The level is a
+    # LEVEL in Mt, not a rate: remaining-horizon and head worlds carry
+    # it UNSCALED, exactly as they carry `initial` and `capacity`.
+    obligation: dict | None = None
+    obligation_level: float = 0.0
+
+    def obligation_floor_in(self, period):
+        """The mandate's own floor in `period` (0-indexed): the loader's
+        computed level, less whatever an `authorize_drawdown` has
+        released by then — a real release IS a temporary suspension of
+        the mandate, which is what the US and the IEA actually did in
+        2022 and 2026, so the op lowers this floor exactly as it lowers
+        a curated one (probed at M51, `from` month biting)."""
+        if self.obligation_level <= 0.0:
+            return 0.0
+        allowance = sum(vol for frm, vol in self.authorizations
+                        if period + 1 >= frm)
+        return max(0.0, self.obligation_level - allowance)
 
     def opening_of_year(self):
         """The year's opening level — `initial` except on a stitched
@@ -122,10 +148,20 @@ class Store:
         Authorizations never reach a cycle store; plan() rejects them.
         """
         if self.boundary == "cycle":
-            return 0.0
+            # M52: a cycle store still has no CURATED floor — but a
+            # sourced obligation gives it one, which is the mechanism by
+            # which japan's and korea's first-chance-draining tanks stop
+            # draining. Unobligated cycle stores return 0.0, bit-exact.
+            return self.obligation_floor_in(period)
         allowance = sum(vol for frm, vol in self.authorizations
                         if period + 1 >= frm)
-        return max(0.0, self.opening_of_year() - allowance)
+        # M52: the mandate composes with the curated floor BY MAX (the
+        # M51 probe measured both ways round), and the allowance
+        # releases the composed floor — one release, whichever term it
+        # relieves.
+        return max(0.0,
+                   max(self.opening_of_year(), self.obligation_level)
+                   - allowance)
 
     def retain_per_period(self, periods):
         """The fraction of held stock that survives one period."""
@@ -737,9 +773,78 @@ def load(path):
                         "its opening — it admits no harvest bulge, which "
                         "is usually not what 'cycle' was curated to say."
                     )
+                # M52: the sourced reserve obligation. ONE shape in v1
+                # (days_of_cover, per the Phase 11 review's cut); the
+                # loader computes the LEVEL here so the number the
+                # solver bounds with is traceable, and REJECTS what it
+                # cannot mean rather than guessing.
+                ob = st.get("obligation")
+                ob_level = 0.0
+                if ob is not None:
+                    owhere = f"{swhere} #{j} ({label}) obligation"
+                    kind = ob.get("kind")
+                    if kind != "days_of_cover":
+                        problems.append(
+                            f"{owhere}: kind {kind!r} is not a shape this "
+                            "model knows. v1 carries 'days_of_cover' (a "
+                            "statutory reserve in days against an annual "
+                            "basis); a filling-deadline shape would be "
+                            "M52.5, which the M50 haul did not need."
+                        )
+                        ob = None
+                    else:
+                        basis = ob.get("basis")
+                        days = ob.get("days")
+                        if basis not in ("net_imports", "consumption"):
+                            problems.append(
+                                f"{owhere}: basis {basis!r} is not one "
+                                "this model knows — 'net_imports' (the "
+                                "IEA/EU shape) or 'consumption' (the "
+                                "korea/japan-private shape). The basis "
+                                "changes the number, so it is never "
+                                "defaulted."
+                            )
+                            ob = None
+                        elif not isinstance(days, (int, float)) or                                 days <= 0:
+                            problems.append(
+                                f"{owhere}: days {days!r} must be a "
+                                "positive number of days."
+                            )
+                            ob = None
+                        elif not ob.get("src"):
+                            problems.append(
+                                f"{owhere}: no 'src'. An obligation is a "
+                                "quantity like any other, and an "
+                                "unprovenanced mandate is exactly the "
+                                "figure this project refuses to print."
+                            )
+                            ob = None
+                        else:
+                            annual = cons.get(c, 0.0)
+                            if basis == "net_imports":
+                                annual = max(0.0,
+                                             annual - prod.get(c, 0.0))
+                            ob_level = annual * float(days) / 365.0
+                            if cap is not None and ob_level > cap + 1e-9:
+                                problems.append(
+                                    f"{owhere}: {days:g} days of {basis} "
+                                    f"is {ob_level:.2f} Mt against a "
+                                    f"capacity of {cap:g}. An obligation "
+                                    "the tank cannot hold is not data — "
+                                    "carry the store WITHOUT the "
+                                    "obligation and say which cause "
+                                    "(physical or curatorial) in "
+                                    "DATA_NOTES.md; never shrink the "
+                                    "obligation until it fits (the M50 "
+                                    "feasibility-screen rule)."
+                                )
+                                ob = None
+                                ob_level = 0.0
                 parsed.append(Store(label=label, capacity=cap, initial=init,
                                     carry_cost=carry, loss_rate=loss,
-                                    src=str(src or ""), boundary=boundary))
+                                    src=str(src or ""), boundary=boundary,
+                                    obligation=ob,
+                                    obligation_level=ob_level))
             stores[c] = parsed
 
         # ---- M30: seasonal profiles ----------------------------------

@@ -4345,3 +4345,54 @@ STOPS HERE for the human's confirmation before Phase 11.**
     source (a `\\n` in a heredoc-fed script arrived as a newline), so
     exact-match edit scripts are written to the scratchpad with the
     Write tool and run by path — the pattern that worked all session.
+
+## 2026-09-01 — M52: The mechanism — the obligation as data
+
+- Shipped: `obligation` through the store schema, loader and floor
+  logic, built exactly as M51 probed it. The design's one load-bearing
+  choice: **the mandate composes entirely inside `Store.floor_in`**
+  (curated floor and obligation by max, the allowance releasing the
+  composed value; a cycle store's floor is now its obligation floor,
+  0.0 when unobligated — bit-exact), **so the solver needed ZERO
+  changes** and the cycle closing bound's max-composition arises
+  naturally where the solver already applies it. The loader parses ONE
+  shape (`days_of_cover`, per the review's cut), computes the LEVEL in
+  Mt from the node's annual figures (net imports floored at zero, or
+  consumption), stores it on the store (`obligation_level`) so every
+  bound and every screen reads one traceable number, and REJECTS in
+  plain English: unknown kinds (so M52.5 cannot arrive by accident),
+  unknown bases, non-positive days, missing src, and — the M50 rule —
+  **an obligation the tank cannot hold** (never shrunk to fit).
+  `authorize_drawdown` releases an obligation floor with its `from`
+  month biting, the M30 cycle rejection's SCOPE amended (a mandated
+  cycle store has a floor to release; an unmandated one is still
+  refused verbatim in substance), and the volume cap becomes
+  max(opening, mandated level). Seven new invariants; the dataset
+  untouched ON PURPOSE (the M23/M30 pattern) with a tripwire test
+  forcing M53 to retire it deliberately. Snapshot guard: ZERO
+  differences. Full suite green; verify PASS.
+- Deferred: the data to M53, per the spec.
+- Open bugs: none.
+- Decisions:
+  * **THE NAMED SILENT BUG HAPPENED, IN THIS BUILD, AND ITS OWN TEST
+    CAUGHT IT ON THE FIRST RUN.** The review had named the four
+    Store-construction sites as the phase's likeliest silent bug and
+    mandated one test per site. The M52 edit script asserted midway
+    and never wrote its first three edits — so apply(),
+    `_remaining_world` and `_head_world` really did drop every
+    obligation, exactly as predicted, and
+    `test_the_obligation_survives_every_store_construction_site`
+    failed with `obligation=None` on its first run. Without that test
+    the phase would have shipped a mechanism whose backtest measured
+    an unobligated world while reporting an obligated one. The
+    adversarial review pass has now paid for itself twice.
+  * **The obligation level is a LEVEL in Mt** (year-scale, like
+    `initial` and the floors), so `_remaining_world` and `_head_world`
+    carry it UNSCALED, and the head's cycle stores keep their mandate
+    binding in every head month even with their closing bound
+    disabled (`year_opening=0.0`) — asserted in the site test.
+  * **The loader computes the level ONCE and stores it** — never
+    re-derived at solve time in two places (the spec's rule), which is
+    also what makes the M54/M55 attribution rule implementable: the
+    governing term of max(curated, obligation) is decidable from the
+    store's own fields.

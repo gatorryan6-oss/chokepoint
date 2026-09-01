@@ -5256,3 +5256,53 @@ kinks remain kinks and `verify_prices` remains the referee.
 bound 40 → December closes at 40 (the closing bound governs);
 obligation 50 vs closing bound 40 → December closes at 50 (the
 obligation governs). The max composition, measured in both directions.
+
+---
+
+## M52 — the mechanism: the obligation as data (2026-09-01)
+
+Built exactly as M51 probed. A store may carry `obligation`
+(`{"kind": "days_of_cover", "days": D, "basis": "net_imports" |
+"consumption", "src": ...}`); the loader computes the LEVEL in Mt from
+the node's annual figures and stores it beside the raw dict
+(`Store.obligation_level`), so the number every bound and every screen
+uses is one traceable field. The mandate composes inside
+`Store.floor_in` — max with the curated floor, the allowance releasing
+the composed value, a cycle store's floor now its obligation floor —
+**so the solver needed zero changes** and the closing-bound max arises
+where the solver already applies it.
+
+**Rejections, all in plain English**: unknown kind (the M52.5 shape
+cannot arrive by accident), unknown basis (the basis changes the
+number, so it is never defaulted), non-positive days, missing src
+("an unprovenanced mandate is exactly the figure this project refuses
+to print"), and an obligation exceeding capacity — REJECTED, never
+shrunk, per the M50 feasibility-screen rule, with the message pointing
+at the two causes.
+
+**`authorize_drawdown` now releases mandates.** The M30 cycle-store
+rejection's scope is amended, not its reason: an unmandated cycle
+store still needs no permission and is refused; a MANDATED one has a
+floor — the mandate — and a real release is a temporary suspension of
+it (what the US and the IEA did in 2022 and 2026). The volume cap
+becomes max(opening stock, mandated level).
+
+**The four construction sites, and the named bug happening on
+schedule.** The review mandated one survival test per site (loader,
+apply, `_remaining_world`, `_head_world`). The M52 edit script
+asserted midway and silently never wrote its first three edits — so
+the three shock.py sites really did drop every obligation, and the
+survival test failed with `obligation=None` on its FIRST run, exactly
+as the review predicted the failure would look. Fixed; all four sites
+now carry the field, the level crossing seams UNSCALED (it is a
+year-scale Mt level, like `initial`), and the head's cycle stores keep
+their mandate binding with their closing bound disabled.
+
+**Seven invariants**: absent-is-bit-exact (fifth appearance of the
+containment pattern); the mechanism (a mandated cycle store stops
+draining first-chance, through the engine); weaker-than-floor and
+equal-to-opening reductions; per-site survival; the release (with
+`from` biting and the unmandated rejection standing); the loader's
+standards; and a tripwire pinning the dataset obligation-free until
+M53 retires it deliberately. Snapshot guard: zero differences above
+1e-9. `VALID_OPS` still 8.

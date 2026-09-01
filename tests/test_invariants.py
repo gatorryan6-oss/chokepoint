@@ -3369,3 +3369,214 @@ def test_the_implied_hazard_extraction_direction_holds():
     assert stored["fear_in_prices"]["plateau_store_months_fearless"] == 0, (
         "the FEARLESS baseline grew fear-held plateaus, which is a "
         "contradiction in terms — the classifier is wrong")
+
+
+# ===================================================================== #
+#  M52 — THE OBLIGATION: sourced reserve mandates as per-store data.
+#  Probed at M51 (tools/m51_probe.py) before any of this existed.
+# ===================================================================== #
+
+def _obligated_toy(rule="cycle", level=15.0, periods=3):
+    """The M51 toy through the ENGINE: a harvest world whose tank the
+    fearless plan drains, with an obligation set directly on the store
+    (the loader's computation is tested separately, from a file)."""
+    world = _seasonal_toy(rule, periods=periods)
+    st = world.node("C").stores["crude_oil"][0]
+    st.obligation = {"kind": "days_of_cover", "days": 1.0,
+                     "basis": "consumption", "src": "toy"}
+    st.obligation_level = level
+    return world
+
+
+def test_an_absent_obligation_is_bit_exact():
+    """THE CONTAINMENT PATTERN, fifth appearance (M17 tranches, M23 T=1,
+    M24 collapse, M30 profiles, now obligations): a store with no
+    obligation must produce the identical LP — the field defaults are
+    the old model, and the snapshot suite pins the real dataset. Here:
+    a zero-level obligation and no obligation are the same solve."""
+    solver = _module_or_skip("engine.solver", "M2")
+    plain = _seasonal_toy("cycle")
+    zeroed = _obligated_toy("cycle", level=0.0)
+    a, b = solver.solve(plain), solver.solve(zeroed)
+    assert a.total_cost == b.total_cost
+    assert a.flows == b.flows
+    assert a.stock_levels == b.stock_levels
+
+
+def test_an_obligation_floor_stops_a_cycle_store_draining():
+    """THE MECHANISM THE PHASE RESTS ON (M51 section B, through the
+    engine): an unobligated cycle store drains first-chance; a mandated
+    one holds its floor in EVERY month. The obligation is the only
+    difference between the two worlds."""
+    solver = _module_or_skip("engine.solver", "M2")
+    free = solver.solve(_seasonal_toy("cycle"))
+    bound = solver.solve(_obligated_toy("cycle", level=15.0))
+    free_min = min(r["closing"] for r in free.stock_levels)
+    bound_min = min(r["closing"] for r in bound.stock_levels)
+    assert free_min < 1e-6, "the toy stopped draining unaided"
+    assert bound_min >= 15.0 - 1e-9, (
+        "the mandate did not hold the tank — the phase's mechanism")
+    assert bound.total_cost >= free.total_cost - 1e-9
+
+
+def test_an_obligation_weaker_than_the_floor_changes_nothing():
+    """Two reductions from the M51 probe, through the engine: on a
+    FLOOR store (whose curated floor is its opening, 40), an obligation
+    of 10 idles inside the max; an obligation exactly equal to the
+    opening is likewise already the floor."""
+    solver = _module_or_skip("engine.solver", "M2")
+    plain = solver.solve(_seasonal_toy("floor"))
+    for level in (10.0, 40.0):
+        ob = solver.solve(_obligated_toy("floor", level=level))
+        assert ob.total_cost == plain.total_cost, level
+        assert ob.stock_levels == plain.stock_levels, level
+
+
+def test_the_obligation_survives_every_store_construction_site():
+    """THE PHASE'S NAMED SILENT BUG (the review's finding): four places
+    construct a Store — the loader, apply(), _remaining_world and
+    _head_world — and each must carry the mandate, or surprise, hedge
+    and rolling solves silently measure an unobligated world while
+    reporting an obligated one (M23's _evolve trap in its Phase 11
+    costume). One assertion per site; the loader's is the file test
+    below."""
+    shock = _module_or_skip("engine.shock", "M3")
+    world = _obligated_toy("cycle", level=15.0)
+
+    def level_of(w):
+        return w.node("C").stores["crude_oil"][0].obligation_level
+
+    applied = shock.apply(world, {"name": "noop", "modifications": [
+        {"op": "scale_demand", "node": "C", "commodity": "crude_oil",
+         "factor": 1.0}]})
+    assert level_of(applied) == 15.0, "apply() dropped the mandate"
+    assert applied.node("C").stores["crude_oil"][0].obligation, \
+        "apply() dropped the obligation record"
+
+    zero = {("C", "crude_oil", "silo"): 0.0}
+    tail = shock._remaining_world(world, 2, zero)
+    assert level_of(tail) == 15.0, "_remaining_world dropped the mandate"
+
+    head = shock._head_world(world, 3)
+    assert level_of(head) == 15.0, "_head_world dropped the mandate"
+    # and the head's floor still binds even though its cycle closing
+    # bound is disabled (year_opening=0.0)
+    hst = head.node("C").stores["crude_oil"][0]
+    assert hst.floor_in(0) == 15.0
+
+
+def test_an_authorisation_releases_an_obligation_floor():
+    """M51 section D through the engine: `authorize_drawdown` on a
+    MANDATED cycle store is now legal (the M30 rejection's scope
+    amendment — the mandate IS a floor, and a real release is a
+    temporary suspension of it), lowers the floor from its `from` month
+    only, and can only cheapen the world. On an UNMANDATED cycle store
+    the M30 rejection stands verbatim in substance."""
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    world = _obligated_toy("cycle", level=15.0)
+    scn = {"name": "release", "modifications": [
+        {"op": "authorize_drawdown", "node": "C", "commodity": "crude_oil",
+         "store": "silo", "volume": 10.0, "from": 2}]}
+    released = shock.apply(world, scn)
+    st = released.node("C").stores["crude_oil"][0]
+    assert st.floor_in(0) == 15.0, "the release bit before its month"
+    assert st.floor_in(1) == 5.0, "the release did not lower the mandate"
+    a = solver.solve(world)
+    b = solver.solve(released)
+    assert b.total_cost <= a.total_cost + 1e-9, \
+        "an authorisation is a relaxation and cannot cost"
+    with pytest.raises(shock.ScenarioError):
+        shock.plan(_seasonal_toy("cycle"), scn)   # unmandated: rejected
+    assert len(shock.VALID_OPS) == 8
+
+
+def test_the_loader_holds_obligations_to_the_same_standard():
+    """An obligation is a sourced quantity like any other: unknown
+    kinds and bases are rejected in plain English (so the M52.5 shape
+    cannot arrive by accident), non-positive days are rejected, an
+    unprovenanced mandate is rejected, and an obligation the tank
+    cannot hold is REJECTED rather than shrunk (the M50
+    feasibility-screen rule). The good one loads, computes its level
+    from the node's annual figures, and a net exporter's obligation is
+    vacuous by construction."""
+    import copy
+    world_mod = _module_or_skip("engine.world", "M1")
+    base = {
+        "schema_version": 1, "unit": "Mt", "periods": 3,
+        "calendar_origin": "2026-01",
+        "commodities": [{"id": "crude_oil", "unit": "Mt"}],
+        "war_risk": {"rate_of_hull_value": 0.01,
+                     "premium_per_tonne": {"crude_oil": 1.0},
+                     "hull_value_usd": {"crude_oil": 100.0},
+                     "cargo_per_transit_t": {"crude_oil": 1.0}},
+        "nodes": [
+            {"id": "A", "production": {"crude_oil": 100.0},
+             "consumption": {"crude_oil": 0.0}},
+            {"id": "C", "production": {"crude_oil": 20.0},
+             "consumption": {"crude_oil": 93.0},
+             "stores": {"crude_oil": [
+                 {"label": "tank", "capacity": 40.0, "initial": 10.0,
+                  "carry_cost": 6.0, "loss_rate": 0.0, "src": "toy",
+                  "obligation": {"kind": "days_of_cover", "days": 90,
+                                 "basis": "net_imports", "src": "toy"}}
+             ]}},
+        ],
+        "edges": [{"id": "AC", "from": "A", "to": "C", "cost": 5.0,
+                   "capacity": None, "chokepoints": [],
+                   "commodities": ["crude_oil"], "mode": "sea",
+                   "distance_km": 5000}],
+        "chokepoints": [],
+    }
+    tmpdir = ROOT / ".pytest_tmp"
+    tmpdir.mkdir(exist_ok=True)
+    path = tmpdir / "m52_obligation.json"
+
+    def write(mutate):
+        raw = copy.deepcopy(base)
+        mutate(raw)
+        path.write_text(json.dumps(raw), encoding="utf-8")
+        return path
+
+    def ob(r):
+        return r["nodes"][1]["stores"]["crude_oil"][0]["obligation"]
+
+    # the good one: level = (93 - 20) x 90 / 365, computed by the loader
+    world = world_mod.load(write(lambda r: None))
+    st = world.node("C").stores["crude_oil"][0]
+    assert st.obligation_level == pytest.approx(73.0 * 90 / 365.0)
+    assert st.obligation["src"] == "toy"
+
+    # a net exporter's obligation is vacuous by construction
+    def exporter(r):
+        r["nodes"][1]["production"]["crude_oil"] = 200.0
+    world = world_mod.load(write(exporter))
+    assert world.node("C").stores["crude_oil"][0].obligation_level == 0.0
+
+    cases = [
+        (lambda r: ob(r).update(kind="fill_fraction"), "shape"),
+        (lambda r: ob(r).update(basis="sales"), "basis"),
+        (lambda r: ob(r).update(days=0), "days"),
+        (lambda r: ob(r).update(days=-3), "days"),
+        (lambda r: ob(r).pop("src"), "src"),
+        # 90 days of consumption = 22.9 > capacity 40? no: use 200 days
+        (lambda r: ob(r).update(days=300), "cannot hold"),
+    ]
+    for mutate, _why in cases:
+        with pytest.raises(world_mod.WorldIntegrityError):
+            world_mod.load(write(mutate))
+
+
+def test_the_dataset_carries_no_obligation_yet():
+    """M52 lands the MECHANISM with the dataset untouched on purpose —
+    an unchanged dataset is what proves the reduction (the M23/M30
+    pattern). This test is the tripwire that forces the M53 data
+    milestone to retire it deliberately: when the sourced obligations
+    enter `world.json`, replace this with the M53 curation tests."""
+    world = _world_or_skip()
+    for n in world.nodes:
+        for comm, held in (n.stores or {}).items():
+            for st in held:
+                assert getattr(st, "obligation", None) is None, (
+                    f"{n.id}/{comm}/{st.label} carries an obligation "
+                    "but M53's curation tests have not been written")
