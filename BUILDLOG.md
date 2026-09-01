@@ -4310,3 +4310,38 @@ STOPS HERE for the human's confirmation before Phase 11.**
     20.2 — real, quantified, and too big to move mid-phase on a
     search-summary figure.
 - M51 (the probe) proceeds on this re-scope.
+
+## 2026-08-30 — M51: The probe — the obligation on trial
+
+- Shipped: `tools/m51_probe.py` — hand LPs on the M34 toy (constants
+  imported; the one extension, lower-bound duals on store columns,
+  cross-checked against M34's solver at 0.00e+00 before anything leans
+  on it). Every kickoff identity measured: THE MECHANISM (an
+  unobligated cycle silo drains first-chance `[30,20,10,0,...]`; an
+  obligation floor of 15 holds it all year — mandate cost 265.0 on the
+  toy); all FOUR reductions exact at 0.00e+00; an authorisation lowers
+  an obligation floor with its `from` month biting exactly ([7,8,9,10]
+  and no earlier); the M17 price identity survives (1.02e-09, interior
+  regimes); the max composition measured both ways round at the cycle
+  store's last month. Invariants green; verify PASS.
+- Deferred: engine work to M52, per the spec.
+- Open bugs: none.
+- Decisions:
+  * **THE ATTRIBUTION RULE is the probe's real finding, and its first
+    cut got it wrong** — refused by its own assertion, the M46 genre.
+    A store column's floor is max(obligation, curated floor, year-end
+    closing bound), and the LP's lower-bound dual prices WHICHEVER
+    TERM GOVERNS: December's column dual of 9.000 belongs to the
+    closing bound (40 > the obligation's 15), and the mandate's shadow
+    price there is ZERO — relaxing the obligation moves the bill by
+    exactly 0.0000. Attributed correctly, the mandate's dual agrees
+    with perturb-and-resolve to 2.60e-10 across all twelve months.
+    **M52 must store WHICH bound governs each month beside the dual,
+    and M54(e)/M55 must quote the ATTRIBUTED number, never the raw
+    column dual** — the raw dual would price the mandate at 9.000/t in
+    a month where the mandate costs nothing.
+  * **Tooling note, recorded so it is not rediscovered**: Git Bash
+    heredocs on this machine mangle backslash escapes inside Python
+    source (a `\\n` in a heredoc-fed script arrived as a newline), so
+    exact-match edit scripts are written to the scratchpad with the
+    Write tool and run by path — the pattern that worked all session.

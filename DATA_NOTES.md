@@ -5202,3 +5202,57 @@ SUMMARIES over pages that refused direct fetch or were not separately
 fetched — labelled `derived:search_summary` in the staging file, one
 tier below a direct retrieval, and the Eurostat page must be fetched
 directly before any M53 re-curation leans on it.
+
+---
+
+## M51 — the probe: the obligation on trial (2026-08-30)
+
+Hand LPs (`tools/m51_probe.py`) on the SAME toy Phases 7, 8 and 10
+probed — M34's constants imported, and the one extension (the store
+columns' LOWER-bound duals, which the shadow price needs back) proven
+to reproduce M34's solver at **0.00e+00** in cost and path before
+anything leans on it. The toy's silo is a cycle store, floor zero all
+year — exactly the shape of japan's and korea's LNG tanks.
+
+**THE MECHANISM THE PHASE RESTS ON, measured**: the unobligated cycle
+silo drains first-chance (`[30, 20, 10, 0, 0, ...]` — the M25 lesson in
+its smallest form) and an obligation floor of 15 holds it at
+`[30, 20, 15, 15, ..., 15, 50, 40]` all year. The cost of the mandate
+on the toy: 265.0 over an unobligated 1,020.0.
+
+**All four reductions exact at 0.00e+00**: absent ≡ base (bit-exact
+paths); an obligation weaker than an existing floor idles inside the
+max; an obligation equal to a floor store's opening changes nothing;
+a vacuous (zero-level) obligation — the net-exporter case's shape —
+changes nothing.
+
+**An authorisation lowers an obligation floor exactly as it lowers a
+curated one.** 10 Mt authorised from month 7 against a floor of 15,
+under a mid-year import squeeze: the level sits below the obligation in
+months [7, 8, 9, 10] and no earlier, and the authorised bill can only
+fall (measured).
+
+**THE ATTRIBUTION RULE — the probe's real finding, and its first cut
+got it wrong and was refused by its own assertion.** A store column's
+floor is `max(obligation, curated floor, year-end closing bound)`, and
+the LP's lower-bound dual prices WHICHEVER TERM GOVERNS. December's
+column dual came back 9.000 with the obligation at 15 and the closing
+bound at 40 — and relaxing the OBLIGATION there moves the bill by
+exactly 0.0000, because the closing bound governs: that 9.000 is the
+CLOSING BOUND's shadow price, and the mandate's is ZERO. Attributed
+correctly, the mandate's shadow price agrees with perturb-and-resolve
+to **2.60e-10 over all twelve months** (5 mandate-governed-and-binding,
+1 governed by another bound). **M52 must store WHICH bound governs each
+month beside the dual, and M54(e)/M55 must quote the attributed number,
+never the raw column dual** — quoting the raw dual would price the
+mandate at 9.000/t in a month where the mandate costs nothing, the
+exact plausible-but-wrong number this project exists to not print.
+
+**The M17 price identity survives** (the obligation adds bounds, not
+rows): demand-perturbation duals agree to 1.02e-09 in interior regimes;
+kinks remain kinks and `verify_prices` remains the referee.
+
+**Two bounds, one column, both ways round**: obligation 15 vs closing
+bound 40 → December closes at 40 (the closing bound governs);
+obligation 50 vs closing bound 40 → December closes at 50 (the
+obligation governs). The max composition, measured in both directions.
