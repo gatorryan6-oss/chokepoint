@@ -18,8 +18,24 @@ Entry format:
 
 ## Current state
 
-- **PHASE 10 IS COMPLETE (M46–M49 all committed, 2026-08-30), and it
-  STOPS HERE for the human's confirmation before Phase 11.**
+- **PHASE 11 IS UNDERWAY (2026-08-30): NATIONAL STOCKPILES** — spec
+  `chokepoint_phase11_kickoff_r2.md` (M50–M55), reviewed; build from
+  the r2. **M50 (the sourcing pass) is COMMITTED, and the phase STOPS
+  AT ITS STOP CLAUSE for the human**: japan has NO statutory
+  tank-level LNG obligation (METI's own deck, retrieved — the SBL is
+  ~0.07 Mt/cargo procurement, two orders of magnitude below the
+  observed 4.7–4.9 Mt), so the M54 japan-LNG retrial as designed
+  cannot run non-circularly. The haul: THREE statutory, feasible,
+  subject-matched obligations (japan crude 90d of imports; korea gas
+  9d of demand — the only sourced gas mandate this model can carry;
+  korea crude 40d of sales, cut to 20d on 2026-05-29 for the 2026
+  event), one sourced capacity (ISPRL 5.33 MMT), the EU crude
+  obligation verbatim but curatorial-infeasible (the real EU held
+  108.6 Mt in May 2025 vs 20.2 modelled), and the EU gas rule
+  subject-MISMATCHED (underground storage only, by definition).
+  Re-scope options await the human's answer at the stop.
+- **PHASE 10 IS COMPLETE (M46–M49 all committed, 2026-08-30)** — its
+  confirmation was given by launching Phase 11.**
 - **THE PHASE 10 RESULT, in one paragraph.** The world's dread now
   RENEWS: every month it solves one hedged LP over the months it has
   left, executes that month, and rolls forward to fear again — and
