@@ -35,7 +35,7 @@ Entry format:
   subject-MISMATCHED (underground storage only, by definition).
   Re-scope options await the human's answer at the stop.
 - **PHASE 10 IS COMPLETE (M46–M49 all committed, 2026-08-30)** — its
-  confirmation was given by launching Phase 11.**
+  confirmation was given by launching Phase 11.
 - **THE PHASE 10 RESULT, in one paragraph.** The world's dread now
   RENEWS: every month it solves one hedged LP over the months it has
   left, executes that month, and rolls forward to fear again — and
