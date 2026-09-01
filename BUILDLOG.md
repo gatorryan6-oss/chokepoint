@@ -4438,3 +4438,45 @@ STOPS HERE for the human's confirmation before Phase 11.**
     None of these is a band widened to silence a tripwire: each is a
     data milestone moving a measured world, with the move explained at
     the pin.
+
+## 2026-09-01 — M54: The backtest — whose tank held?
+
+- Shipped: `tools/m54_national.py` + `snapshots/national_scorecard.json`
+  + the additive extraction `Solution.store_floor_duals` (lower-bound
+  duals attributed by the M51 rule; empty where lower marginals are not
+  passed) + the direction test. **THE RETRIAL, on korea per the M50.5
+  re-scope: LAW IS A FLOOR, NOT A LEVEL.** The mandated 1.1281 Mt held
+  in all twelve months and the model sat AT the legal minimum in all
+  eleven non-December months; reality holds "well above" nine days
+  (sourced, qualitative), so the observed excess is working stock and
+  dread — the japan finding (no law; the hold is fear, priced at
+  5.93%/month by Phase 10) and the korea finding (law present; the
+  excess still needs fear) are THE SAME SENTENCE. M40's
+  collective-planner failure answered the only honest way: carry the
+  national LAW as data and measure what it does and does not explain.
+- **The control**: against the unmandated twin, the mandate's footprint
+  is perfectly LOCAL (largest determinate price move away from korea:
+  0.0000; cost +89.8595, matching M53 from an independent instrument;
+  japan's idle mandate invisible). **The shadow price, refereed**:
+  months 2–5 price at 17.2542/t — the FULL monthly cryo rent to the
+  digit (M48's convenience yield from a second instrument); December's
+  133.82 belongs to the closing bound with mandate zero (the M51
+  attribution case on production data); d(bill)/d(level) = sum of
+  attributed duals to 1.51e-08. **The rider**: the implied hazard falls
+  0.05932 → [0.057305, 0.057344] — the law absorbed only ~3.4% of the
+  dread despite covering 23.5% of the level, because the fear buys a
+  logistics PRE-BUILD, not a level: **a mandate is cheap insurance
+  against the first tonne and almost no substitute for dread about the
+  rest.** Sensitivity: the rider stays RENT-priced (carry ±20% near
+  one-for-one; the obligation's own size barely moves it).
+- Deferred: the console to M55, per the spec.
+- Open bugs: none. One tool bug caught by the direction test on its
+  first run, fixed with disclosure: the retrial compared a rounded path
+  to the unrounded floor at 1e-6 and read all eleven at-floor months as
+  misses; tolerance corrected, the two retrial fields recomputed in
+  place from a fresh solve, nothing else touched.
+- Decisions:
+  * **The floor-dual extraction rides on the ordinary solve only** and
+    says so where the hedged block extraction declines to pass lower
+    marginals — a rolled or hedged Solution carries an empty list
+    rather than an invented one.

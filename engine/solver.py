@@ -213,6 +213,10 @@ class Solution:
     period_utilizations: list = field(default_factory=list)
     period_production: list = field(default_factory=list)
     stock_levels: list = field(default_factory=list)
+    # M54: the mandate's shadow prices, attributed by the M51 rule
+    # (column dual vs mandate dual, with the governing-bound flag).
+    # Empty on solves that do not pass lower marginals.
+    store_floor_duals: list = field(default_factory=list)
     # M35: the objective, taken apart BY MONTH — every column group is
     # period-indexed, so each month's own freight + penalty + relay +
     # carry is the solver's number, not a reconstruction. Sums to
@@ -804,11 +808,13 @@ def _solve_world(world, as_block=False):
         ineq_marginals=(np.asarray(res.ineqlin.marginals, dtype=float)
                         if lp.ub_rows else None),
         fun=float(res.fun), message=str(res.message),
-        tie_broken=tie_broken)
+        tie_broken=tie_broken,
+        lower_marginals=np.asarray(res.lower.marginals, dtype=float))
 
 
 def _extract(world, lp, x, eq_marginals, upper_marginals, ineq_marginals,
-             fun, message, tie_broken, dual_scale=1.0):
+             fun, message, tie_broken, dual_scale=1.0,
+             lower_marginals=None):
     """Read a solved LP back out as a Solution (the second half of the
     old solve(), split at M39). `dual_scale` divides every dual — the
     hedged solve passes a branch's probability so its prices come back
@@ -827,6 +833,8 @@ def _extract(world, lp, x, eq_marginals, upper_marginals, ineq_marginals,
         upper_marginals = upper_marginals / dual_scale
         if ineq_marginals is not None:
             ineq_marginals = ineq_marginals / dual_scale
+        if lower_marginals is not None:
+            lower_marginals = lower_marginals / dual_scale
 
     # ---- read the answer back out ------------------------------------
     # QUANTITIES SUM OVER THE MONTHS; PRICES AND RENTS AVERAGE OVER THEM.
@@ -962,6 +970,38 @@ def _extract(world, lp, x, eq_marginals, upper_marginals, ineq_marginals,
     # carried IN before boil-off; `loss` is what evaporated on the way;
     # `draw` and `fill` are the two signs of what is left over once the
     # month's level is set, so exactly one of them is ever positive.
+    # M54: THE SHADOW PRICE OF THE MANDATE, attributed by the M51 rule.
+    # A store column's floor is max(curated floor, obligation) — with
+    # the year-end closing bound joining the max on a cycle store's
+    # last month — and the LP's lower-bound dual prices WHICHEVER TERM
+    # GOVERNS. The M51 probe measured the wrong attribution being off
+    # by the other bound's whole price (9.000/t where the mandate cost
+    # nothing), so `mandate_dual` is the column dual ONLY where the
+    # obligation strictly governs, and zero elsewhere — the number
+    # M54's scorecard and the M55 panel quote. Emitted only when the
+    # caller passes `lower_marginals` (the ordinary solve does; the
+    # hedged block extraction does not yet, and says so where it
+    # calls).
+    store_floor_duals = []
+    if lower_marginals is not None:
+        for (nid, c, j, t), col in sorted(stock_cols.items()):
+            st = store_of[(nid, c, j)]
+            ob = getattr(st, "obligation_level", 0.0)
+            if ob <= 0.0:
+                continue
+            other = (st.opening_of_year()
+                     if getattr(st, "boundary", "floor") == "floor"
+                     else 0.0)
+            if getattr(st, "boundary", "floor") == "cycle" and t == T - 1:
+                other = max(other, st.opening_of_year())
+            governs = ob > other + 1e-12
+            col_dual = float(lower_marginals[col])
+            store_floor_duals.append({
+                "node": nid, "commodity": c, "store": st.label,
+                "month": t + 1, "column_dual": col_dual,
+                "mandate_dual": (col_dual if governs else 0.0),
+                "governs": bool(governs)})
+
     stock_levels = []
     for (nid, c, j, t), col in sorted(stock_cols.items()):
         st = store_of[(nid, c, j)]
@@ -1145,6 +1185,7 @@ def _extract(world, lp, x, eq_marginals, upper_marginals, ineq_marginals,
         period_utilizations=period_utilizations,
         period_production=period_production,
         stock_levels=stock_levels,
+        store_floor_duals=store_floor_duals,
         period_costs=period_costs,
         carrying_charge=carrying_charge,
         periods=T,

@@ -3646,3 +3646,78 @@ def test_the_mandated_baseline_still_feeds_itself_and_holds_the_floor():
         if r["node"] == "south_korea" and r["commodity"] == "lng":
             assert r["closing"] >= floor - 1e-6, (
                 f"month {r['month']} sits below the mandated floor")
+
+
+def test_the_national_backtest_direction_holds():
+    """M54's earned parts, pinned against the stored scorecard
+    (`snapshots/national_scorecard.json`; the extraction is minutes of
+    solving and does not belong in a test run).
+
+    What is pinned:
+      * the retrial's verdict — the mandated floor HELD in every month,
+        and the model sat AT it in every non-December month: law is a
+        floor, not a level
+      * the control — the mandate's footprint is LOCAL (no determinate
+        price moved away from korea) and japan's idle mandate changed
+        nothing
+      * the shadow-price referee — d(bill)/d(level) equals the SUM of
+        the attributed mandate duals (the M51 attribution rule, proven
+        by perturbation on the real dataset)
+      * the deep-empty months price at the FULL monthly cryo rent
+        (M48's convenience-yield reading, from a second instrument)
+      * the rider — the implied hazard on the mandated world sits BELOW
+        Phase 10's unmandated 0.05932 (the law absorbs dread, however
+        little) and the rent still moves it while the mandate's own
+        size barely does
+
+    NOT pinned: the raw hazard bands (readings, not theorems), and the
+    quantitative split of korea's observed level into law/fear — the
+    scorecard states it as a reading with its circularity notes."""
+    card = ROOT / "snapshots" / "national_scorecard.json"
+    if not card.exists():
+        pytest.skip("M54 has not been run yet")
+    stored = json.loads(card.read_text(encoding="utf-8"))
+
+    r = stored["retrial"]
+    assert r["floor_held_all_months"], (
+        "the mandated floor broke — the mechanism died in the data")
+    assert r["months_at_floor_exactly"] == 11, (
+        "the model stopped holding the LEGAL MINIMUM — if it now holds "
+        "MORE than the law demands with no fear in the solve, something "
+        "other than cost minimisation is choosing levels; find it")
+
+    c = stored["control"]
+    assert c["japan_crude_path_unchanged"], (
+        "japan's idle mandate changed its stock path — an obligation "
+        "below the curated floor must be invisible (M51 reduction ii)")
+    assert c["largest_price_move_away_from_korea"][0] < 1e-3, (
+        "the korea gas mandate moved a determinate price somewhere "
+        "else — its footprint stopped being local")
+
+    sp = stored["shadow_price"]
+    assert sp["referee_gap"] < 1e-4, (
+        "the attributed mandate duals stopped summing to the measured "
+        "d(bill)/d(level) — the M51 attribution rule broke in the "
+        "engine")
+    rent = 207.06 / 12.0
+    deep = [x["mandate_dual"] for x in sp["records"]
+            if x["governs"] and 2 <= x["month"] <= 5]
+    assert deep and all(abs(d - rent) < 0.01 for d in deep), (
+        "the deep-empty months stopped pricing at the full cryo rent — "
+        "the convenience-yield reading (M48/M54) needs revisiting")
+    dec = next(x for x in sp["records"] if x["month"] == 12)
+    assert not dec["governs"] and dec["mandate_dual"] == 0.0, (
+        "December's closing-bound month read as mandate-governed — "
+        "the attribution rule's canonical case")
+
+    lo, hi = stored["rider"]["implied_hazard_interval"]
+    assert lo is not None, "the rider's extraction stopped bracketing"
+    assert hi < 0.05932, (
+        "the implied hazard on the mandated world is not below Phase "
+        "10's unmandated 0.05932 — a mandate that absorbs no dread at "
+        "all contradicts the seam identity; re-measure before believing "
+        "either number")
+    sens = stored["sensitivity"]
+    mid = lambda k: (sum(sens[k]) / 2 if sens[k][0] is not None else None)
+    assert mid("lng_carry_+20%") > hi > mid("lng_carry_-20%"), (
+        "the rider stopped tracking the rent on the tank")

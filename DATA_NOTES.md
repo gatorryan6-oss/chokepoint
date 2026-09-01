@@ -5372,3 +5372,84 @@ recollection, `isprl_2026` joining the sourced tier at one quantity.
 the phase1 diff now reads 12,185.04 → 34,199.98 (+180.7%), of which
 this milestone's own step is the 89.86 above — the rest is Phases 2–10
 standing where they stood.
+
+---
+
+## M54 — the national backtest: whose tank held? (2026-09-01)
+
+`tools/m54_national.py`, `snapshots/national_scorecard.json`, and one
+additive engine extraction (`Solution.store_floor_duals`: the store
+columns' lower-bound duals, attributed by the M51 rule at extraction —
+column dual, mandate dual, and the governing-bound flag; empty on
+solves that do not pass lower marginals). Run per the M50.5 re-scope:
+the retrial on KOREA's mandate, japan's absence the other half of the
+finding.
+
+**(a) THE RETRIAL: LAW IS A FLOOR, NOT A LEVEL.** The mandated floor
+(1.1281 Mt, the 9-day rule sourced independently of any stock
+observation) HELD in all twelve months, and the model sat AT it — the
+legal minimum, exactly — in all eleven non-December months. Reality
+holds "well above" nine days (S&P, sourced, qualitative; the December
+4.90 in this dataset is curated in and quoted only as context). So the
+law explains the floor and nothing above it, and the observed EXCESS is
+working stock and dread — **the japan finding (no law at all; the hold
+is fear, which Phase 10 priced at 5.93%/month) and the korea finding
+(law present; the hold above it still needs fear) are the same
+sentence.** M40's collective-planner failure is thereby answered the
+only way it honestly could be: not by making the planner national, but
+by carrying the national LAW as data and measuring what it does and
+does not explain.
+
+**(b) THE HONEST CONTROL.** Against the unmandated twin (obligations
+stripped — instrumentation, like M26's zero-storage twin): korea's path
+goes `0 x 11, 4.90` → `1.128 x 11, 4.90`; the cost of the mandate is
+**+89.8595** (M53's baseline figure, from an independent instrument);
+the largest determinate price move anywhere is 0.1961 — **at
+south_korea/lng itself** — and the largest AWAY from korea is
+**0.0000**: the mandate's footprint is perfectly local. Japan's idle
+crude mandate changed its stock path not at all (M51 reduction ii, on
+the real dataset).
+
+**(e) THE SHADOW PRICE, refereed.** The attributed mandate duals: month
+1 at 11.01, months 2–5 at **17.2542/t — the full monthly cryo rent to
+the digit** (M48's convenience-yield reading arriving from a second
+instrument: a mandated tonne in a deep-empty month pays its whole rent
+and the forward curve repays none of it), months 6–11 at zero
+(degenerate-binding: the tank would pass through the floor anyway en
+route to the December rebuild), and **December's column dual of 133.82
+belonging to the year-end CLOSING BOUND, mandate zero** — the M51
+attribution rule's canonical case, on production data. The referee:
+d(bill)/d(mandate level) measured by perturbation = **80.0296** against
+the sum of attributed duals 80.0296 — **gap 1.51e-08**. The panel and
+this scorecard quote only the attributed number.
+
+**(c) THE HAZARD RIDER, and its finding is subtle.** On the mandated
+world the fearless winter mean is 1.128 (the law's share of the 4.797
+target — 23.5% of the level). M48's extraction re-run: the implied
+hazard falls 0.05932 → **[0.057305, 0.057344]** — the law absorbed
+only **0.0020 of the dread, ~3.4%,** despite covering a quarter of the
+level. The cliff explains it: the fear is not buying a LEVEL, it is
+buying a logistics-feasible PRE-BUILD, and the mandate's 1.128 Mt
+overlaps only the first step of that staircase. **A mandate is cheap
+insurance against the first tonne of a shock and almost no substitute
+for dread about the rest.**
+
+**(d) Sensitivity, the reading confirmed**: the obligation's own size
+moved the rider almost not at all (±20% → brackets around 0.0573,
+the −20% bracket widening to 0.0611 as the cliff's step shifts); the
+cryo carry still moves it near one-for-one (0.068–0.072 / 0.045–0.047).
+**The implied hazard remains RENT-priced, not mandate-priced.**
+
+**(f) What this does not fix**: the planner is still a single
+objective — the obligation is a constraint on a collective plan, not a
+nation choosing; the retrial's non-circular content is the RULE, with
+the December level curated and quoted only as context; japan's hold
+remains explained by no law (sourced absence); year-varying obligations
+(korea's 2026-05-29 cut to 20 days) are outside a single-year world.
+
+**One tool bug, caught by the direction test on its first run and
+fixed with disclosure**: the retrial compared a 4-decimal-rounded path
+against the unrounded floor at tolerance 1e-6, reading all eleven
+at-floor months as misses (`months_at_floor_exactly: 0`). Tolerance
+corrected to 1e-3; the retrial fields recomputed in place from a fresh
+solve; no other scorecard field touched.
