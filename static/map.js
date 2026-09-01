@@ -315,7 +315,27 @@ function storeHtml(c) {
         ${row.months_of_cover === null ? ""
           : `· <strong>${fmt(row.months_of_cover, 1)}</strong> months of cover`}</span></div>`;
     }
-    html += head + now + monthStripHtml(
+    /* M55: the mandate, revealed as sent — level, source, whether it
+       BINDS this month, and the ATTRIBUTED shadow price where it does
+       (the server applies the M51 attribution rule; a null price means
+       this solve did not extract floor duals, and the panel says
+       nothing rather than inventing a number). */
+    let mandate = "";
+    if (st.obligation) {
+      const om = st.obligation.binds_by_month.find(
+        r => r.month === state.month);
+      const bindsNow = om && om.binds;
+      const sp = om && om.shadow_price !== null && bindsNow
+        ? ` · shadow price <strong>${fmt(om.shadow_price, 2)}</strong>/t (dual)`
+        : "";
+      mandate = `<div class="kv"><span class="k">&nbsp;&nbsp;mandate</span>
+        <span class="v">${fmt(st.obligation.days, 0)} days of
+        ${esc(st.obligation.basis.replace("_", " "))} =
+        ${fmt(st.obligation.level, 2)} Mt · ${esc(st.obligation.src)} · data
+        ${om ? (bindsNow ? `· <strong>BINDS this month</strong>${sp}`
+                         : "· slack this month") : ""}</span></div>`;
+    }
+    html += head + mandate + now + monthStripHtml(
       st.per_month.map(r => ({month: r.month, text: fmt(r.closing, 0)})),
       "stock by month, Mt held") +
       monthStripHtml(

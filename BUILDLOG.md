@@ -18,22 +18,58 @@ Entry format:
 
 ## Current state
 
-- **PHASE 11 IS UNDERWAY (2026-08-30): NATIONAL STOCKPILES** — spec
-  `chokepoint_phase11_kickoff_r2.md` (M50–M55), reviewed; build from
-  the r2. **M50 (the sourcing pass) is COMMITTED, and the phase STOPS
-  AT ITS STOP CLAUSE for the human**: japan has NO statutory
-  tank-level LNG obligation (METI's own deck, retrieved — the SBL is
-  ~0.07 Mt/cargo procurement, two orders of magnitude below the
-  observed 4.7–4.9 Mt), so the M54 japan-LNG retrial as designed
-  cannot run non-circularly. The haul: THREE statutory, feasible,
-  subject-matched obligations (japan crude 90d of imports; korea gas
-  9d of demand — the only sourced gas mandate this model can carry;
-  korea crude 40d of sales, cut to 20d on 2026-05-29 for the 2026
-  event), one sourced capacity (ISPRL 5.33 MMT), the EU crude
-  obligation verbatim but curatorial-infeasible (the real EU held
-  108.6 Mt in May 2025 vs 20.2 modelled), and the EU gas rule
-  subject-MISMATCHED (underground storage only, by definition).
-  Re-scope options await the human's answer at the stop.
+- **PHASE 11 IS COMPLETE (M50–M55 all committed, 2026-09-01), and it
+  STOPS HERE for the human's confirmation before Phase 12.**
+- **THE PHASE 11 RESULT, in one paragraph.** The model now carries
+  NATIONAL LAW as data: a store may hold a sourced days-of-cover
+  obligation, computed to a level by the loader, composed into its
+  floor by max, released by `authorize_drawdown` exactly as a curated
+  floor is (a real release IS a suspended mandate). The M50 hunt
+  landed three statutory, subject-matched, feasible obligations — and
+  one sourced ABSENCE that fired the circularity guard exactly as
+  designed: japan has NO tank-level LNG mandate (METI's own deck), so
+  the retrial moved to korea at the human's M50.5 re-scope. **The
+  verdict: LAW IS A FLOOR, NOT A LEVEL.** Korea's mandated 1.1281 Mt
+  held in all twelve months, the model sitting AT the legal minimum in
+  every non-December month, while reality holds ~four times that — so
+  the observed excess is dread and working stock, the things Phase 10
+  priced; the japan finding (no law; all fear) and the korea finding
+  (law; the excess still needs fear) are the same sentence. **The
+  mandate's shadow price is on screen and refereed**: deep-empty
+  months price at the full cryo rent 17.2542/t (the M48 convenience
+  yield from a second instrument), December's column dual belongs to
+  the year-end closing bound with the mandate at zero (the M51
+  attribution rule — whose wrong version the probe's own assertion
+  refused), and d(bill)/d(level) equals the attributed duals' sum to
+  1.5e-08. **The knowledge instruments moved by the mandate's own
+  size**: the value of foresight fell 39.2191 → 38.0910 (korea's
+  floor to the digit — a mandate is warning that never expires) and
+  the rolling implied hazard 0.05932 → 0.05732 — the law absorbed
+  only ~3.4% of the dread while covering 23.5% of the level, because
+  fear buys a logistics pre-build, not a level: **a mandate insures
+  the first tonne, and is almost no substitute for dread about the
+  rest.** Cost of the mandate: 89.86, +0.26%, footprint perfectly
+  local. `VALID_OPS` is still 8; `solve()` still takes one argument.
+- **THE CAVEATS PHASE 11 CARRIES OUT**: the planner is still ONE
+  objective — an obligation is a constraint on a collective plan, not
+  a nation choosing, so the mandate explains the level it names and
+  never the motive; the korea crude mandate conflates the refiners'
+  and KNOC layers in one store (said on its face); two sources are
+  search-summary tier (`korea_papsa_40d`, `isprl_2026`) and say so;
+  and the EUROPE RE-CURATION IS THE NAMED PHASE 12 DATA-HARDENING
+  HEADLINE — the sourced 2009/119 obligation (90d NI / 61d
+  consumption, verbatim) against Eurostat's observed 108.6 Mt (May
+  2025) vs the model's 20.2 strategic-layer-only stores, deferred at
+  the M50.5 stop because it moves the baseline by tens of Mt and
+  crosses the crude-vs-products measure trap.
+- Phase 11's spec: `chokepoint_phase11_kickoff_r2.md` (reviewed; the
+  draft kept for the record). The M50 haul: japan crude 90d of imports
+  (Oil Stockpiling Act 1975, METI FY2024-28 target verbatim); korea
+  gas 9d of demand (KOGAS, heel excluded — the retrial's subject);
+  korea crude 40d of sales (cut to 20d on 2026-05-29 for the 2026
+  event); ISPRL capacity 5.33 MMT; the EU gas rule subject-MISMATCHED
+  by definition (2022/1032: underground storage; LNG terminals
+  excluded), so M52.5's fill_fraction shape was never needed.
 - **PHASE 10 IS COMPLETE (M46–M49 all committed, 2026-08-30)** — its
   confirmation was given by launching Phase 11.
 - **THE PHASE 10 RESULT, in one paragraph.** The world's dread now
@@ -4480,3 +4516,33 @@ STOPS HERE for the human's confirmation before Phase 11.**
     says so where the hedged block extraction declines to pass lower
     marginals — a rolled or hedged Solution carries an empty list
     rather than an invented one.
+
+## 2026-09-01 — M55: The console — the mandate on screen (PHASE 11 COMPLETE)
+
+- Shipped: the mandate on the store panel, server-computed in
+  `mapview._stock_lines` where the tests read it (the M4 rule) — the
+  obligation's days, basis, source, computed level, per-month BINDS
+  state, and, where it binds, the ATTRIBUTED shadow price (the M51
+  rule applied server-side; a solve that did not extract floor duals
+  shows the mandate without prices rather than inventing them); the
+  JS reveals, computing nothing; `STORE_EXPLAINER` gains the mandate's
+  sentence (the M15 rule, shared CLI/console). One app test reading
+  the panel where mapview computes it. **Driven in the live browser**:
+  korea's LNG strip at February — "9 days of consumption = 1.13 Mt ·
+  argus_kogas_2021 · data · BINDS this month · shadow price 17.25/t
+  (dual)", the scorecard's 17.2542 to the rendered digit; December —
+  "slack this month" (the closing bound governs; the attribution rule
+  on screen); korea's crude strip shows its idle 40-day mandate with
+  no binds claim; japan's crude mandate present, binding nowhere.
+  Zero console errors; no restyle; the alarm ink untouched at
+  baseline. Full suite green; `verify.py --restart` PASS.
+- Deferred: nothing.
+- Open bugs: none.
+- Decisions:
+  * **The panel says `· data` after the source**, in the rent/premium
+    register M15 set: a mandate is an INPUT with provenance, and its
+    shadow price is a DUAL — two kinds of number, labelled apart on
+    one line.
+
+**PHASE 11 IS COMPLETE (M50–M55 all committed, 2026-09-01), and it
+STOPS HERE for the human's confirmation before Phase 12.**

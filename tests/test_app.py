@@ -1196,3 +1196,44 @@ def test_the_fear_control_ships_and_the_explainer_names_the_mode(client):
     assert 'id="hedged-badge"' in html
     assert "HEDGE MODE" in FORESIGHT_EXPLAINER
     assert "EXPECTED value" in FORESIGHT_EXPLAINER
+
+
+def test_the_mandate_reaches_the_store_panel(client):
+    """M55: the obligation is on the store panel's view model —
+    server-computed in mapview (the M4 rule), the shadow price
+    ATTRIBUTED per the M51 rule. Korea's gas mandate is the one
+    LP-visible obligation, so its strip is where every claim is
+    checked: the level, the source, the binding months, the attributed
+    price where it binds — and December NOT binding, because the
+    year-end closing bound governs there and quoting the raw column
+    dual would price the law at the rebuild's cost."""
+    vm = client.get("/api/map").get_json()
+    st = vm["panel"]["south_korea"]["commodities"]["lng"]["stores"][0]
+    ob = st["obligation"]
+    assert ob is not None, "the mandate never reached the panel"
+    assert ob["days"] == 9
+    assert ob["basis"] == "consumption"
+    assert ob["src"] == "argus_kogas_2021"
+    assert ob["level"] == pytest.approx(1.128, abs=0.01)
+    by_month = {r["month"]: r for r in ob["binds_by_month"]}
+    assert len(by_month) == 12
+    assert by_month[2]["binds"], "month 2 must bind (the tank sits at " \
+        "the legal minimum)"
+    assert by_month[2]["shadow_price"] == pytest.approx(17.25, abs=0.01), (
+        "the attributed shadow price in a deep-empty month is the full "
+        "monthly cryo rent — the M48 convenience-yield reading")
+    assert not by_month[12]["binds"], (
+        "December is the year-end closing bound's month; the mandate "
+        "does not govern there (the M51 attribution rule)")
+    # and an unmandated store shows no obligation block at all
+    us_stores = vm["panel"]["united_states"]["commodities"][
+        "crude_oil"]["stores"]
+    assert all(s["obligation"] is None for s in us_stores)
+    # japan's crude mandate is carried but IDLE below the curated floor:
+    # present on the panel, binding nowhere
+    job = vm["panel"]["japan"]["commodities"]["crude_oil"][
+        "stores"][0]["obligation"]
+    assert job is not None and job["days"] == 90
+    assert not any(r["binds"] for r in job["binds_by_month"]), (
+        "japan's mandate computes below its curated floor and must "
+        "never read as binding")

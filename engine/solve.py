@@ -96,7 +96,15 @@ STORE_EXPLAINER = (
     "`authorize_drawdown` is that decision, and it is the only thing that "
     "lowers the floor. A store curated to open EMPTY has a floor of zero "
     "and is freely usable, which is how the dataset says 'spare capacity' "
-    "rather than 'somebody's reserve'."
+    "rather than 'somebody's reserve'. A store may also carry a sourced "
+    "NATIONAL RESERVE OBLIGATION (M52) — a statutory days-of-cover "
+    "mandate that raises its floor in every month, composing with the "
+    "curated floor by max. Where the mandate is the binding term, its "
+    "shadow price is the marginal cost per tonne of the last unit of "
+    "mandated cover, read off the solver's own dual (attributed to the "
+    "GOVERNING bound, never the raw column dual — the M51 rule); an "
+    "authorize_drawdown suspends a mandate exactly as it lowers a "
+    "curated floor, which is what a real release is."
 )
 TRANCHE_EXPLAINER = (
     "A tranche value is DATA, not a dual: what an unserved tonne costs "

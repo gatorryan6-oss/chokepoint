@@ -848,12 +848,42 @@ def _stock_lines(world, sol, node, commodity):
                        if r["node"] == node.id and r["commodity"] == commodity
                        and r["store"] == st.label),
                       key=lambda r: r["month"])
+        # M55: the mandate on the panel, server-computed (the M4 rule).
+        # The shadow price is the ATTRIBUTED dual (the M51 rule: the
+        # column dual belongs to whichever bound governs, so a raw dual
+        # would price the law at the year-end rebuild's cost in
+        # December). Shown per month where the mandate BINDS; the
+        # Solution's store_floor_duals is empty on solves that do not
+        # extract lower marginals, and the panel then shows the mandate
+        # without prices rather than inventing them.
+        obligation = None
+        ob = getattr(st, "obligation", None)
+        if ob is not None:
+            fd = {r["month"]: r for r in
+                  getattr(sol, "store_floor_duals", [])
+                  if r["node"] == node.id and r["commodity"] == commodity
+                  and r["store"] == st.label}
+            level = st.obligation_level
+            obligation = {
+                "days": ob.get("days"),
+                "basis": ob.get("basis"),
+                "src": ob.get("src"),
+                "level": round(level, 3),
+                "binds_by_month": [
+                    {"month": r["month"],
+                     "binds": abs(r["closing"] - level) < 1e-6
+                              and level > r["floor"] - 1e-9,
+                     "shadow_price": (round(fd[r["month"]]["mandate_dual"], 2)
+                                      if r["month"] in fd else None)}
+                    for r in rows],
+            }
         out.append({
             "store": st.label,
             "capacity": round(st.capacity, 2),
             "opening": round(st.initial, 2),
             "carry_cost": round(st.carry_cost, 2),
             "src": st.src,
+            "obligation": obligation,
             "headroom": round(st.capacity - st.initial, 2),
             "per_month": [
                 {"month": r["month"],
