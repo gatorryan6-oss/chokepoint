@@ -4289,3 +4289,24 @@ STOPS HERE for the human's confirmation before Phase 11.**
     `derived:search_summary` in the staging file — one tier below
     retrieval, and the Eurostat page must be fetched directly before
     any M53 re-curation leans on it.
+
+## 2026-08-30 — M50.5: The stop's answer (the human's re-scope, recorded)
+
+- The human answered the M50 stop clause the same day, three decisions:
+  * **THE RETRIAL MOVES TO KOREA.** M54(a) becomes: does the sourced
+    9-day KOGAS mandate hold korea's tanks at its floor, scored against
+    observed KOGAS levels — non-circular, subject-matched, feasible.
+    **Japan's absence becomes the headline finding, not a failure**:
+    its winter hold is FEAR (Phase 10's 5.93%/month implied hazard),
+    korea's floor is LAW — the two phases partition the observed
+    winter holds between dread and statute. The hazard rider survives
+    intact.
+  * **Korea crude (40 days of sales) is CARRIED, caveat on its face**:
+    one korea store stands for both the refiners' and the KNOC layers,
+    the same one-store conflation M24 accepted for Europe.
+  * **The Europe re-curation is DEFERRED to Phase 12** and recorded as
+    the next data-hardening headline: the sourced 2009/119 obligation
+    plus Eurostat's observed 108.6 Mt (May 2025) against the model's
+    20.2 — real, quantified, and too big to move mid-phase on a
+    search-summary figure.
+- M51 (the probe) proceeds on this re-scope.
