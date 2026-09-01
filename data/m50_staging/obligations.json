@@ -1,0 +1,154 @@
+{
+  "_readme": [
+    "M50 staging (2026-08-30): sourced reserve obligations and capacities,",
+    "wired into NOTHING. Every entry names the document actually consulted",
+    "this session; sources that refused automated fetch are in",
+    "failed_hunts. Figures quoted from the retrieved text, never memory.",
+    "kind='statutory' means a rule that exists independently of observed",
+    "stock levels (the circularity guard's requirement);",
+    "kind='sourced_absence' means the hunt POSITIVELY established no such",
+    "obligation exists, which is a finding, not a failure."
+  ],
+  "sources_consulted": {
+    "meti_aperc_2025": {
+      "url": "https://aperc.or.jp/file/2025/7/3/1355-1405_JPN_OGSN_updates.pdf",
+      "what": "METI deck 'Japan's policy and initiatives (LNG Market/Oil and Gas Stockpiling)', Apr 2025, 19 pp — retrieved whole and read via pypdf",
+      "date_consulted": "2026-08-30"
+    },
+    "eurlex_2009_119": {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32009L0119",
+      "what": "Council Directive 2009/119/EC, Article 3(1) quoted verbatim",
+      "date_consulted": "2026-08-30"
+    },
+    "eurlex_2022_1032": {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R1032",
+      "what": "Regulation (EU) 2022/1032 — filling targets and the underground-storage definition, quoted verbatim",
+      "date_consulted": "2026-08-30"
+    },
+    "argus_kogas_2021": {
+      "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2221146-south-korea-to-raise-natural-gas-inventory-requirements",
+      "what": "Argus: Kogas inventory requirement raised 7 -> 9 days of demand from Oct 2021, heel excluded",
+      "date_consulted": "2026-08-30"
+    },
+    "p54_china_spr": {
+      "url": "https://projectfifty4.com/china-iea-90-day-oil-stockholding-benchmark/",
+      "what": "China: not IEA-bound, no published statutory obligation, no official reserve data — the sourced absence",
+      "date_consulted": "2026-08-30"
+    },
+    "eurostat_oilstk_2025": {
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Emergency_oil_stocks_statistics (via search summary)",
+      "what": "EU emergency oil stocks May 2025: 108.6 Mt total (crude 43.5, gas/diesel 39.0, gasoline 10.4); 25 members on the 90-day-NI leg, DK/EE/NL on 61-day-consumption; commercial 45.7 Mt beside them",
+      "date_consulted": "2026-08-30",
+      "caveat": "figures from the search-result summary of the Eurostat page, not a direct page fetch — label derived:search_summary until fetched directly"
+    },
+    "search_iea_obligation": {
+      "url": "web search summary over iea.org pages (direct fetches 403)",
+      "what": "IEA 90-day rule: days of net imports of ALL oil (primary + refined products, excluding naphtha and international marine bunkers), previous calendar year's average daily net imports; net exporters (US, Canada, Mexico, Norway) exempt",
+      "date_consulted": "2026-08-30",
+      "caveat": "the iea.org definition pages refused automated fetch; the definition here is from the search-result summary and is corroborated by eurlex_2009_119's parallel wording — label derived:search_summary"
+    },
+    "search_korea_oil": {
+      "url": "web search summary (S&P Global 2026-05-28, Korea Times, Seoul Economic Daily; IEA pages 403)",
+      "what": "Korea refiners' mandate: 40 days of average domestic sales (PAPSA 2017 frame; KNOC Act 1979 for government stocks); CUT TO 20 DAYS effective 2026-05-29 as part of the IEA collective action for the 2026 event",
+      "date_consulted": "2026-08-30"
+    },
+    "search_isprl": {
+      "url": "web search summary (Deccan Herald, Vision IAS quoting a March 2026 parliament statement)",
+      "what": "India ISPRL: capacity 5.33 MMT (Vizag 1.33 / Mangalore 1.5 / Padur 2.5); holding ~3.37 MMT (64%) per Minister of State, March 2026; no statutory days obligation (IEA association country)",
+      "date_consulted": "2026-08-30"
+    },
+    "search_sbl": {
+      "url": "web search summary (S&P Global 2023-11-29, Reuters via theedgemalaysia) + meti_aperc_2025 pp.8-9,19",
+      "what": "Japan Strategic Buffer LNG: ~1 cargo (~70,000 t)/month over Dec-Feb, JERA approved 2023-11-24, operation from Dec 2023; mid-term ambition ~840,000 t/yr; a PROCUREMENT mechanism under the Economic Security Promotion Act, not a tank-level mandate",
+      "date_consulted": "2026-08-30"
+    }
+  },
+  "obligations": [
+    {
+      "node": "japan", "commodity": "crude_oil", "store": "strategic",
+      "kind": "statutory",
+      "shape": {"kind": "days_of_cover", "days": 90, "basis": "net_imports"},
+      "src": "meti_aperc_2025",
+      "quote": "government stocks: about a 90-day equivalent to import volume, including one-half of joint storage (FY2024-FY2028 target; Oil Stockpiling Act 1975; days by IEA methodology)",
+      "notes": "japan produces ~0 crude so imports == net imports here. The PRIVATE obligation (70-day equivalent to domestic demand) is ALSO statutory but the model carries one japan crude store; see the memo's subject-match discussion. Observed: govt 120 days (~260 Mbbl) end-Jan 2025."
+    },
+    {
+      "node": "south_korea", "commodity": "lng", "store": "terminal_tanks",
+      "kind": "statutory",
+      "shape": {"kind": "days_of_cover", "days": 9, "basis": "consumption"},
+      "src": "argus_kogas_2021",
+      "quote": "Kogas required to hold natural gas inventories equivalent to nine days of demand from October 2021, up from seven days; heel excluded",
+      "notes": "SUBJECT-MATCHED: the mandate is on KOGAS's own LNG tank inventories — the same asset class as the model's terminal_tanks (GIIGNL). Basis is DEMAND, not net imports — the schema needs a second legal basis value, flagged in the memo."
+    },
+    {
+      "node": "south_korea", "commodity": "crude_oil", "store": "strategic",
+      "kind": "statutory",
+      "shape": {"kind": "days_of_cover", "days": 40, "basis": "consumption"},
+      "src": "search_korea_oil",
+      "quote": "refiners obliged to hold 40 days of stocks based on average daily sales in the domestic market (cut to 20 days from 2026-05-29; baseline year 2025 keeps 40)",
+      "notes": "SUBJECT CAVEAT: the 40-day mandate is on REFINERS' stocks; the model's single korea crude store is labelled 'strategic' (the KNOC government layer). Enforcing the refiner mandate on the strategic store conflates two layers exactly as M24's Europe caveat does. Carried as a candidate, decision at the stop."
+    },
+    {
+      "node": "europe_nw", "commodity": "crude_oil", "store": "strategic",
+      "kind": "statutory",
+      "shape": {"kind": "days_of_cover", "days": 90, "basis": "net_imports"},
+      "src": "eurlex_2009_119",
+      "quote": "at the very least, 90 days of average daily net imports or 61 days of average daily inland consumption, whichever of the two quantities is greater",
+      "notes": "INFEASIBLE AT CURRENT CURATION: needs 67.7 Mt against 12.13 of modelled tankage — the M24 strategic-layer-only caveat, now with a sourced observed level (eurostat_oilstk_2025: the real EU holds 108.6 Mt) proving the tankage exists in reality. Carrying it requires re-curating the Europe stores' capacity/opening, an M53 decision for the human. Same applies to europe_med (needs 47.6 vs 8.08) and united_kingdom (post-Brexit: retains a 90-day-class obligation as an IEA member; needs 5.4 vs 2.26)."
+    },
+    {
+      "node": "japan", "commodity": "lng", "store": "terminal_tanks",
+      "kind": "sourced_absence",
+      "shape": null,
+      "src": "meti_aperc_2025",
+      "quote": "Based on the characteristics of LNG, which is difficult to stockpile in a tank for a long time like oil, Japan has prepared a mechanism for securing LNG in the event of an emergency (Strategic Buffer LNG)",
+      "notes": "THE CIRCULARITY GUARD'S VERDICT: Japan has NO statutory tank-level LNG obligation. The SBL is a procurement commitment (~0.07 Mt/cargo, one cargo/month Dec-Feb — two orders of magnitude below the observed 4.7-4.9 Mt tank levels). The observed winter level is commercial/utility working stock plus prudence, NOT law. The M54 retrial as designed cannot run non-circularly on this node."
+    },
+    {
+      "node": "china", "commodity": "crude_oil", "store": "strategic",
+      "kind": "sourced_absence",
+      "shape": null,
+      "src": "p54_china_spr",
+      "quote": "China is not a member of the International Energy Agency and is therefore not bound by the 90-day stockholding obligation ... Beijing publishes no official reserve data",
+      "notes": "No obligation carried; the early ~90-days-by-2020 framing was aspirational, not codified."
+    },
+    {
+      "node": "india", "commodity": "crude_oil", "store": "strategic",
+      "kind": "sourced_absence",
+      "shape": null,
+      "src": "search_isprl",
+      "quote": "IEA association country; reserves fall significantly short of the 90-day requirement (which does not bind it)",
+      "notes": "No obligation; but the hunt landed a SOURCED CAPACITY — see capacities below."
+    },
+    {
+      "node": "europe_nw", "commodity": "lng", "store": "terminal_tanks",
+      "kind": "subject_mismatch",
+      "shape": null,
+      "src": "eurlex_2022_1032",
+      "quote": "'underground gas storage facility' ... excluding above-ground spherical or linepack storage; filling target means a binding target for the filling level of the aggregated capacity of the underground gas storage facilities",
+      "notes": "THE SUBJECT-MATCH RULE'S VERDICT, exactly as scoped: the EU 90%-by-November rule governs UNDERGROUND storage this model does not carry; LNG terminals are excluded (Art. 6a(5) allows only partial offset). No obligation lands on the model's terminal tanks. The M52.5 fill_fraction shape is therefore NOT needed for the EU; Korea's gas mandate is days-of-cover shaped."
+    }
+  ],
+  "capacities": [
+    {
+      "node": "india", "commodity": "crude_oil", "store": "strategic",
+      "capacity_mt": 5.33, "src": "search_isprl",
+      "quote": "combined capacity of 5.33 MMT (Vishakhapatnam 1.33, Mangalore 1.5, Padur 2.5); holding about 3.37 MMT (64% full), March 2026",
+      "notes": "replaces M24's capacity=opening curation (2.92) with a sourced ceiling; the 3.37 observed fill is also a candidate opening, one year later than the model's baseline year"
+    },
+    {
+      "node": "eu_emergency_stocks_observed", "commodity": "crude_oil",
+      "capacity_mt": null, "src": "eurostat_oilstk_2025",
+      "quote": "EU emergency stocks May 2025: 108.6 Mt (crude component 43.5 Mt), commercial 45.7 Mt beside them",
+      "notes": "NOT a tank-capacity figure — an observed LEVEL, which bounds real tankage from below. Recorded as the sourced basis for any M53 re-curation of the Europe stores; the crude-vs-products mapping (the model's oil commodity is crude with a demand basis of 0.7587) is the measure trap to resolve BEFORE using it."
+    }
+  ],
+  "failed_hunts": [
+    "iea.org (netimports explanation, oil-security pages, Japan/Korea policy articles): HTTP 403 on every attempt — the M11 genre; definitions taken from search summaries + eur-lex corroboration instead",
+    "meti.go.jp and enecho.meti.go.jp (press releases and stockpiling explainer): HTTP 403 — superseded by the retrieved APERC deck, which is METI's own",
+    "aip.com.au IEA-obligation explainer: HTTP 404",
+    "opengov.jp petroleum reserves: HTTP 403",
+    "dcceew.gov.au fuel-security page: fetch timeout",
+    "no direct Eurostat page fetch attempted after the search summary sufficed for staging — fetch nrg_stk_oilm directly before any M53 re-curation"
+  ]
+}

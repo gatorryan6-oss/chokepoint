@@ -5092,3 +5092,113 @@ cheapest rather than nationally.
 
 Runtime: 1,785 s for the whole instrument (48 rolled years in the
 sensitivity sweep alone).
+
+---
+
+## M50 findings memo — Phase 11 sourcing pass: the obligations (2026-08-30)
+
+The hunt list: the IEA 90-day rule's exact definition, the EU
+instruments, the statutory reserves of japan / south_korea / china /
+india, and the tank capacities that make an obligation enforceable.
+Staged in `data/m50_staging/obligations.json`, wired into nothing;
+`tools/m50_screen.py` is the feasibility screen. Sources named below
+were RETRIEVED this session; iea.org and meti.go.jp refused every
+automated fetch (403 — the M11 genre) and the failed hunts are recorded
+in the staging file so they are not repeated.
+
+**THE HAUL, in one table:**
+
+| node · commodity | obligation | kind | verdict |
+|---|---|---|---|
+| japan · crude | 90 days of imports (govt target) | statutory (`meti_aperc_2025`) | **FEASIBLE** (28.60 vs 35.88 Mt) |
+| south_korea · LNG | 9 days of demand (KOGAS) | statutory (`argus_kogas_2021`) | **FEASIBLE** (1.13 vs 6.27 Mt) |
+| south_korea · crude | 40 days of sales (refiners) | statutory (`search_korea_oil`) | **FEASIBLE, barely** (10.56 vs 10.78 Mt), subject caveat |
+| europe_nw/med, UK · crude | max(90d NI, 61d cons) (2009/119 Art. 3(1), verbatim) | statutory (`eurlex_2009_119`) | **INFEASIBLE at current curation** (5.6x / 5.9x / 2.4x) — CURATORIAL |
+| japan · LNG | — | **sourced ABSENCE** (`meti_aperc_2025`) | no tank-level mandate exists |
+| europe · LNG | — | **subject MISMATCH** (`eurlex_2022_1032`, verbatim) | the 90%-by-Nov rule governs UNDERGROUND storage; LNG terminals excluded |
+| china · crude | — | sourced absence (`p54_china_spr`) | not IEA-bound; no published data |
+| india · crude | — | sourced absence; **capacity LANDED**: ISPRL 5.33 MMT | closes an M24 curation gap |
+
+**THE HEADLINE FINDING, and it fires the circularity guard exactly as
+the spec designed it: JAPAN HAS NO STATUTORY TANK-LEVEL LNG
+OBLIGATION.** METI's own deck (retrieved whole, read via pypdf) says in
+as many words that LNG "is difficult to stockpile in a tank for a long
+time like oil", and what Japan built instead — the Strategic Buffer LNG
+under the Economic Security Promotion Act, JERA approved 2023-11-24 —
+is a PROCUREMENT commitment: about one 70,000-tonne cargo per month
+over December–February, ~0.07 Mt per cargo, with a mid-term ambition of
+~0.84 Mt/yr. That is two orders of magnitude below the observed 4.7–4.9
+Mt the M54 retrial was to target. **The observed japanese winter tank
+level is commercial and utility working stock plus prudence — NOT
+law.** The retrial as designed (does a MANDATE hold japan's observed
+LNG?) cannot run non-circularly, because there is no mandate to source;
+relabelling the observed level as one is precisely what the guard
+forbids. Per the stop clause, THE PHASE STOPS HERE for the human.
+
+**What the hunt DID land is better than nothing by a wide margin —
+three genuinely statutory, subject-matched, feasible obligations:**
+
+1. **Japan crude, 90 days of imports** — the Oil Stockpiling Act (1975),
+   FY2024–FY2028 target quoted verbatim from METI: government stocks
+   "about a 90-day equivalent to import volume, including one-half of
+   joint storage"; private stocks "70-day equivalent to domestic
+   demand"; observed end-Jan 2025: government 120 days (~260 Mbbl),
+   private 76, joint 7, total 204 days, "days calculated by IEA
+   methodology". Japan produces ~no crude, so imports == net imports
+   and the model's basis fits. 28.60 Mt needed against 35.88 modelled.
+2. **Korea gas, 9 days of demand** — KOGAS's mandatory inventory,
+   raised from 7 in Oct 2021, heel excluded (Argus). SUBJECT-MATCHED:
+   the mandate is on KOGAS's own tank inventories, the same asset the
+   model's `terminal_tanks` store is. 1.13 Mt against 6.27. **This is
+   the only sourced, feasible, subject-matched GAS mandate on earth
+   that this model can carry — and korea is one of the two nodes whose
+   cycle stores drain first-chance in the baseline.**
+3. **Korea crude, 40 days of sales** — the refiners' mandate (PAPSA
+   2017 frame), 10.56 against 10.78 Mt — feasible by 2%. Subject
+   caveat: the mandate is on REFINERS' stocks and the model's single
+   korea store is the KNOC strategic layer; carrying it conflates two
+   layers the way M24's Europe caveat does. **And a detail that lands
+   directly on this project's backtest year: the mandate was CUT to 20
+   days effective 2026-05-29 as part of the IEA collective action for
+   the 2026 Hormuz event** — the same doe_spr_2026 action M22 sourced.
+   The baseline year 2025 keeps 40.
+
+**The schema needs a second legal basis, and the sourced texts are the
+argument**: Japan's government target is against IMPORTS, but Korea's
+gas mandate is against DEMAND and Korea's refiner mandate against
+SALES, and Japan's private obligation against DOMESTIC DEMAND. So
+`basis: "net_imports" | "consumption"` — both computed from annual
+figures, both days-of-cover shaped. No `fill_fraction` obligation
+survived the subject-match rule anywhere (the EU's is underground-only,
+Art. 6a(5) allowing LNG only as partial offset), so **M52.5 is not
+needed on this haul**.
+
+**Europe's crude obligation is real, verbatim, and unenforceable at
+current curation** — Directive 2009/119 Art. 3(1): "90 days of average
+daily net imports or 61 days of average daily inland consumption,
+whichever of the two quantities is greater" (25 members on the first
+leg; DK/EE/NL on the second). The screen needs 67.7 Mt at europe_nw
+against 12.13 of modelled tankage — but Eurostat reports the real EU
+held **108.6 Mt of emergency stocks in May 2025** (crude component
+43.5; commercial stocks 45.7 beside), so the tankage exists in reality
+and not in the dataset: the M24 strategic-layer-only caveat, now
+quantified with a sourced observed level. Re-curating the Europe
+stores from it is possible but is an M53-scale decision (it moves the
+baseline's stock by tens of Mt and crosses the crude-vs-products
+measure trap — the model's oil is crude with a 0.7587 demand basis,
+while the Directive counts products too). Brought to the human at the
+stop, not decided here.
+
+**One capacity landed**: India's ISPRL at a sourced 5.33 MMT
+(Vizag 1.33 / Mangalore 1.5 / Padur 2.5), holding ~3.37 MMT per a
+March 2026 parliament statement — replacing M24's capacity=opening
+curation (2.92) with a real ceiling, obligation or no obligation.
+
+**Sourcing-tier honesty**: `meti_aperc_2025`, `eurlex_2009_119`,
+`eurlex_2022_1032` and `argus_kogas_2021` were fetched and read
+directly (the METI deck whole, via pypdf). The IEA definition, Korea's
+oil mandate, ISPRL and the Eurostat figures come from SEARCH-RESULT
+SUMMARIES over pages that refused direct fetch or were not separately
+fetched — labelled `derived:search_summary` in the staging file, one
+tier below a direct retrieval, and the Eurostat page must be fetched
+directly before any M53 re-curation leans on it.

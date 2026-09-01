@@ -4205,3 +4205,71 @@ STOPS HERE for the human's confirmation before Phase 10.**
 
 **PHASE 10 IS COMPLETE (M46–M49 all committed, 2026-08-30), and it
 STOPS HERE for the human's confirmation before Phase 11.**
+
+## 2026-08-30 — M50: The sourcing pass — the obligations (PHASE 11 BEGINS, AND STOPS HERE)
+
+- Shipped: the Phase 11 kickoff (the human said "go" on the deferred
+  list's headline — NATIONAL STOCKPILES, M40's owned failure — and
+  confirmed all three structural recommendations: sourced obligations
+  as data, the japan retrial with a hazard rider, a sourcing pass
+  first; spec `chokepoint_phase11_kickoff_r2.md`, which survived an
+  adversarial review — 5 unconditional fixes, the biggest: the FOUR
+  Store-construction sites named as the likeliest silent bug, the
+  subject-match rule, and the circularity guard — plus 3 approved
+  choices: days_of_cover only in v1, the shadow price promoted, and
+  the M50 stop clause. **Build from the r2.**) Then the pass itself:
+  `data/m50_staging/obligations.json` (sourced obligations, sourced
+  absences, capacities, failed hunts — wired into nothing) and
+  `tools/m50_screen.py` (the feasibility screen). Retrieved and read
+  directly: METI's own Apr-2025 stockpiling deck (whole, via pypdf),
+  Directive 2009/119 Art. 3(1) verbatim, Regulation 2022/1032's
+  underground-storage definition verbatim, and Argus on the KOGAS
+  mandate. iea.org and meti.go.jp 403'd every fetch (the M11 genre;
+  recorded). Suite green; verify PASS.
+- **THE HAUL: three statutory, subject-matched, FEASIBLE obligations**
+  — japan crude 90 days of imports (Oil Stockpiling Act 1975,
+  FY2024-28 target verbatim; 28.60 needed vs 35.88 Mt modelled), korea
+  gas 9 days of demand (KOGAS, heel excluded; 1.13 vs 6.27 — the only
+  sourced, feasible, subject-matched GAS mandate this model can carry,
+  and korea is one of the two first-chance-draining cycle stores),
+  korea crude 40 days of sales (10.56 vs 10.78 — feasible by 2%,
+  refiners-vs-strategic subject caveat; CUT to 20 days on 2026-05-29
+  as part of the IEA action for the 2026 event this model backtests).
+  Plus one sourced capacity: India's ISPRL 5.33 MMT. Europe's crude
+  obligation is real and verbatim but INFEASIBLE at current curation
+  (5.6x tankage needed at europe_nw) — CURATORIAL, and now quantified:
+  the real EU held 108.6 Mt of emergency stocks in May 2025.
+- **THE STOP CLAUSE FIRED, exactly as designed: JAPAN HAS NO STATUTORY
+  TANK-LEVEL LNG OBLIGATION.** METI's own deck says LNG "is difficult
+  to stockpile in a tank for a long time like oil"; what Japan built —
+  the Strategic Buffer LNG, JERA approved 2023-11-24 — is a
+  PROCUREMENT commitment of ~one 70 kt cargo/month over Dec-Feb, two
+  orders of magnitude below the observed 4.7-4.9 Mt. The observed
+  winter level is commercial working stock plus prudence, NOT law. The
+  M54 japan-LNG retrial cannot run non-circularly (the circularity
+  guard's exact scenario), so **the phase stops here for the human's
+  re-scope decision** rather than building toward an unrunnable
+  headline.
+- Deferred: M51-M55 pending the human's answer at the stop.
+- Open bugs: none.
+- Decisions:
+  * **The subject-match rule earned its keep on its first outing**: the
+    EU 90%-by-November gas rule governs UNDERGROUND storage by
+    definition (2022/1032, verbatim: "excluding above-ground spherical
+    or linepack storage"; LNG terminals allowed only as partial offset
+    under Art. 6a(5)), so NO obligation lands on the model's terminal
+    tanks and the M52.5 `fill_fraction` shape is NOT needed on this
+    haul — the overengineering cut at review was correct.
+  * **The schema needs `basis: "consumption"` beside `"net_imports"`**,
+    and the sourced texts are the argument: japan's government target
+    is against imports, but korea's gas mandate is against demand,
+    korea's refiner mandate against sales, japan's private obligation
+    against domestic demand. Both bases are annual figures; both
+    obligations stay days-of-cover shaped. A spec amendment in the
+    patch-don't-regenerate sense, recorded here.
+  * **Sourcing tiers kept honest**: four documents retrieved directly;
+    the IEA definition, korea oil, ISPRL and Eurostat figures are from
+    search-result summaries over 403'd or unfetched pages, labelled
+    `derived:search_summary` in the staging file — one tier below
+    retrieval, and the Eurostat page must be fetched directly before
+    any M53 re-curation leans on it.
