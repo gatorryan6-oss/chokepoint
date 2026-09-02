@@ -1990,12 +1990,26 @@ def _flattened(world):
     test instrument, never scenario vocabulary."""
     from engine.world import Node, Store, World as _W
     nodes = []
+    # M52 named the four ENGINE sites that construct a Store and made each
+    # carry every field. This is the FIFTH — a test instrument — and it
+    # was missed by that audit because it is not in engine/. It dropped
+    # `obligation` and `year_opening` silently. Measured when found: zero
+    # change to any flat-world result, because this flattener forces every
+    # store to `boundary="floor"` and all three of the dataset's mandates
+    # compute BELOW their stores' openings, so max(opening, mandate) picks
+    # the opening either way. Inert by coincidence, not by design — an
+    # obligation above its store's opening would have made this instrument
+    # quietly stop measuring what it claims. Carried now; the field-parity
+    # test below keeps the next field from slipping through.
     for n in world.nodes:
         stores = {c: [Store(label=s.label, capacity=s.capacity,
                             initial=s.initial, carry_cost=s.carry_cost,
                             loss_rate=s.loss_rate, src=s.src,
                             boundary="floor",
-                            authorizations=s.authorizations)
+                            authorizations=s.authorizations,
+                            obligation=s.obligation,
+                            obligation_level=s.obligation_level,
+                            year_opening=s.year_opening)
                       for s in held]
                   for c, held in (n.stores or {}).items()}
         nodes.append(Node(id=n.id, name=n.name, xy=tuple(n.xy),
@@ -3721,3 +3735,48 @@ def test_the_national_backtest_direction_holds():
     mid = lambda k: (sum(sens[k]) / 2 if sens[k][0] is not None else None)
     assert mid("lng_carry_+20%") > hi > mid("lng_carry_-20%"), (
         "the rider stopped tracking the rent on the tank")
+
+
+def test_the_flattener_carries_every_store_field():
+    """THE FIFTH STORE-CONSTRUCTION SITE, pinned generically.
+
+    M52's review named the four places in engine/ that build a Store and
+    demanded one survival test each, because a new field silently dropped
+    at any of them makes a solve measure one world while reporting
+    another. `_flattened` is the fifth — a test instrument — and it was
+    missed by that audit precisely because it is not in engine/: it
+    dropped `obligation` and `year_opening` from M52 until this test was
+    written.
+
+    Rather than name today's fields, this compares the flattener's output
+    against its input field by field, so the NEXT field added to Store is
+    caught without anyone remembering to come back. `boundary` is the one
+    thing the instrument deliberately changes (that is what flattening
+    IS), so it is the only exemption."""
+    import dataclasses
+    from engine.world import Store
+    world = _world_or_skip()
+    flat = _flattened(world)
+    deliberate = {"boundary"}
+    names = [f.name for f in dataclasses.fields(Store)]
+    assert "obligation" in names and "year_opening" in names, (
+        "Store lost a field this test was written to guard")
+    seen = 0
+    for n_in, n_out in zip(sorted(world.nodes, key=lambda n: n.id),
+                           sorted(flat.nodes, key=lambda n: n.id)):
+        assert n_in.id == n_out.id
+        for comm, held in (n_in.stores or {}).items():
+            out = (n_out.stores or {}).get(comm) or []
+            assert len(out) == len(held), f"{n_in.id}/{comm}: stores lost"
+            for a, b in zip(held, out):
+                for name in names:
+                    if name in deliberate:
+                        continue
+                    assert getattr(a, name) == getattr(b, name), (
+                        f"_flattened dropped {name!r} on "
+                        f"{n_in.id}/{comm}/{a.label} — a Store field added "
+                        "without updating the flattener, which is how a "
+                        "flat-world test quietly stops measuring what it "
+                        "claims")
+                seen += 1
+    assert seen > 0, "no stores compared — the guard proved nothing"

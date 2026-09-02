@@ -4546,3 +4546,51 @@ STOPS HERE for the human's confirmation before Phase 11.**
 
 **PHASE 11 IS COMPLETE (M50–M55 all committed, 2026-09-01), and it
 STOPS HERE for the human's confirmation before Phase 12.**
+
+## 2026-09-01 — M23 reduction proof, re-run against today's engine (no milestone)
+
+- Asked for by the human after Phase 11: does M23's containment claim
+  still hold, eight milestones and one unrecognisable dataset later?
+  **Both halves hold; the numbers are below.** No milestone — a
+  measurement plus one latent-trap fix.
+- **HALF 1, THE T=1 LAYOUT — exact, and provable in one line.** The
+  flattened world at T=1 emits **1,003 columns and ZERO store columns**;
+  at T=12, **12,432 columns and 396 store columns** (33 stores x 12
+  months). And `1003 x 12 + 396 == 12432` EXACTLY — so the period index
+  is still innermost everywhere and stores still add nothing but their
+  own columns, which is the whole M23 layout discipline, intact through
+  profiles, three knowledge modes, `_build`/`_extract`, `as_block` and
+  obligations. M52's exception behaves: the same T=1 world built with
+  `as_block=True` emits 33 store columns.
+- **HALF 2, THE ANNUAL ANSWER — holds, and reproduces M23's own
+  figures.** Static bill **13,008.496798180**, timed freight half
+  **13,008.496798180** — M23's 2026-08-25 number to the digit;
+  |gap| 1.20e-10 (relative 9.2e-15) against M23's 1e-11. Lane sets
+  identical (79 both sides), worst annual lane gap **3.650e-07 Mt** —
+  which is not drift but M24/M27's measured stationarity noise floor to
+  three figures, and sits under the 1e-6 tolerance M27 established for
+  exactly this comparison. Worst determinate price gap **1.776e-15**
+  against M23's 1.8e-15, over 73 prices. Twelve months at
+  **209.2588 Mt each**, spread 3.646e-07 — M23's figure to the digit.
+  Solve times: static 59 ms, timed **622 ms** against M23's 701 ms, on a
+  world that has since gained seasons, tranches, 33 stores and three
+  mandates.
+- **THE FIFTH STORE-CONSTRUCTION SITE, found and closed.** M52's review
+  named the four sites in `engine/` and demanded a survival test each;
+  the test instrument `_flattened` is a fifth, missed precisely because
+  it is not in engine/, and it had been dropping `obligation` and
+  `year_opening` since M52. **Measured before fixing: ZERO effect on
+  any current result** — the flattener forces every store to
+  `boundary="floor"`, and all three mandates compute below their
+  stores' openings (japan 28.60 < 35.88, korea crude 10.56 < 10.78,
+  korea lng 1.13 < 4.90), so `max(opening, mandate)` picks the opening
+  whether the mandate is carried or not. Inert **by coincidence, not by
+  design**: an obligation above its store's opening would have made
+  three flat-world invariants quietly stop measuring what they claim.
+  Fixed, and pinned GENERICALLY by
+  `test_the_flattener_carries_every_store_field`, which compares the
+  instrument's output against its input field by field (exempting only
+  `boundary`, which is what flattening IS) so the NEXT field added to
+  Store is caught without anyone remembering to come back.
+- Suite green (326 passed, 5 skipped — one more test than Phase 11
+  closed with). Open bugs: none.
