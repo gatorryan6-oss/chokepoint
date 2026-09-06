@@ -4594,3 +4594,37 @@ STOPS HERE for the human's confirmation before Phase 12.**
   Store is caught without anyone remembering to come back.
 - Suite green (326 passed, 5 skipped — one more test than Phase 11
   closed with). Open bugs: none.
+
+## 2026-09-06 — Phase 12 scoped: data hardening round 3 (no milestone; spec drafted, awaiting the human's answers)
+
+- The human chose Phase 12 from a four-option hand (over duration
+  surprise, nations as choosers, and Phase 10's stated limits): **data
+  hardening round 3 — the Europe re-curation (the M50.5 deferral), the
+  six recollection pipeline capacities, and the five uncapped overland
+  lanes.** Draft `chokepoint_phase12_kickoff.md`; adversarial review
+  pass applied six unconditional fixes into
+  `chokepoint_phase12_kickoff_r2.md`; **build from the r2.** The human
+  answered the three scoping questions and the kit deviation the same
+  day, all as recommended: (i) if the double count below is CONFIRMED,
+  M57 re-curates the demand figures rather than deferring them; (ii)
+  the leverage census stays as M56's opener; (iii) Europe gets two
+  store layers where the hunt lands both; (iv) NO console milestone
+  this phase — the first since Phase 3 — with the live drive folded
+  into the M57 and M58 checkpoints. The M56 stop therefore asks ONE
+  question (the mapping) and reports the rest.
+- **SUSPECTED DATA BUG, unverified, found by the review — verify at
+  M56 before computing any European obligation.** europe_nw +
+  europe_med consume 100% of STEO's OECD Europe (13.43 Mb/d, 507.4 Mt
+  crude-basis) while united_kingdom, turkey and norway are separate
+  nodes consuming another 105.8 Mt. If EIA's OECD Europe aggregate
+  includes those three (recollection says yes; check EIA's definition,
+  not memory), European crude demand is double counted by ~a fifth.
+  The arithmetic fits: the model's 2009/119 obligation for nw + med
+  computes to 115.3 Mt, ABOVE Eurostat's 108.6 Mt observed for the
+  whole EU-27; subtract the three and it falls to ~89 Mt, under it.
+- Measured this session, for the record: `caspian__china__pipe` sits AT
+  its recollection ceiling in the baseline (19.92 of 19.92) with 34.16
+  Mt/yr of crude on the uncapped overland twin; `russia__europe_nw__pipe`
+  at 97.5%. Bill 34,199.98, carry 21,009.20; 83 recollection entries;
+  suite green.
+- Open bugs: none confirmed; the suspected double count above.
