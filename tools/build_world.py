@@ -136,6 +136,25 @@ SOURCES = {
                     "effective 2026-05-29 as part of the IEA action for "
                     "the 2026 event)",
     },
+    "gem_druzhba_2026": {
+        "title": "Global Energy Monitor — Druzhba Oil Pipeline: overall "
+                 "1.2-1.4 million b/d; NORTHERN branch (Belarus, Poland, "
+                 "Germany) 49.8 mtpa and SOUTHERN branch (Belarus, "
+                 "Ukraine, Hungary, Slovakia, Czechia) 16.7 mtpa; status "
+                 "Operating; operated in sections by Transneft, "
+                 "Gomeltransneft Druzhba, UkrTransNafta, PERN, "
+                 "Transpetrol, Mero and MOL",
+        "url": "https://www.gem.wiki/Druzhba_Oil_Pipeline",
+        "published": "GEM pipeline database entry",
+        "retrieved": "2026-09-07",
+        "used_for": "the russia__europe_nw__pipe and russia__ukraine__pipe "
+                    "ceilings, both replacing recollections. TIER: a "
+                    "documented secondary database, fetched and read "
+                    "directly this session; the branch split is cited "
+                    "there to an Izvestia article of October 2022. "
+                    "Transneft's own pages were not retrieved. Same tier "
+                    "and same caveat as gem_espo_2026.",
+    },
     "gem_espo_2026": {
         "title": "Global Energy Monitor — Skovorodino-Mohe Oil pipeline: "
                  "capacity 30 mtpa, length 63 km, start year 2010, owner "
@@ -2832,10 +2851,32 @@ PIPELINES = [
      "BTC-scale crude capacity to the Mediterranean"),
     ("canada", "united_states", 1500, 4.0, "recollection",
      "aggregate cross-border crude pipeline capacity"),
-    ("russia", "europe_nw", 2000, 1.5, "recollection",
-     "residual Druzhba/Baltic crude capacity"),
-    ("russia", "ukraine", 1000, 0.3, "recollection",
-     "Druzhba transit crude — the reason Ukraine has refineries at all"),
+    # M58.6: THE SAME TRAP AS ESPO, A SECOND TIME — and the old note
+    # confessed it. "Residual Druzhba/BALTIC crude capacity" folded the
+    # Baltic Pipeline System into a pipeline-to-Europe ceiling, but BPS
+    # terminates at the MARITIME TERMINALS at Primorsk (BPS-1) and
+    # Ust-Luga (BPS-2), where crude leaves by TANKER. That is the
+    # Kozmino error wearing different geography: a pipeline-to-PORT
+    # counted as a pipeline-to-DESTINATION. Baltic crude belongs on the
+    # uncapped russia__europe_nw SEA lane, where the model already
+    # carries it.
+    #
+    # What actually pipes into northwest Europe is the NORTHERN branch
+    # of Druzhba (Belarus -> Poland -> Germany) at 49.8 mtpa, and the
+    # southern branch through Ukraine at 16.7 — one sourced sentence,
+    # so both are taken rather than leaving the same pipeline system
+    # half-remembered. 49.8 + 16.7 = 66.5 mtpa, which is the 1.2-1.4
+    # million b/d the same page gives for Druzhba as a whole.
+    ("russia", "europe_nw", 2000, 49.8, "gem_druzhba_2026",
+     "Druzhba NORTHERN branch (Belarus -> Poland -> Germany). Replaces "
+     "a recollection of 1.5 million b/d that had folded in the Baltic "
+     "Pipeline System, which runs to tanker terminals rather than into "
+     "Europe.", "mtyr"),
+    ("russia", "ukraine", 1000, 16.7, "gem_druzhba_2026",
+     "Druzhba SOUTHERN branch (Belarus -> Ukraine -> Hungary, Slovakia, "
+     "Czechia) — the reason Ukraine has refineries at all. Replaces a "
+     "recollection of 0.3 million b/d from the same sourced sentence as "
+     "the northern branch above.", "mtyr"),
 ]
 
 # --------------------------------------------------------------------------

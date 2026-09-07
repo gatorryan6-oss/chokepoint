@@ -10,7 +10,7 @@
   "erased_share_of_twin_gap": 1.0,
   "crude_erased_share": 1.0,
   "lng_erased_share": 1.0,
-  "crude_in_window_pct": -0.7659811753850517,
+  "crude_in_window_pct": -0.7605685782071779,
   "lng_in_window_pct": -0.643772657565341,
   "grain_in_window_pct": 0.0,
   "peak_month": 5,
@@ -99,9 +99,9 @@
    "authorised": 0,
    "erased_share": 1.0
   },
-  "stock_draw_2q26_model_mt": 148.89197970956846,
+  "stock_draw_2q26_model_mt": 148.8919797096947,
   "stock_draw_2q26_observed_mt": 52.141882673942696,
-  "stock_draw_2q26_model_mbd": 11.993167156825681,
+  "stock_draw_2q26_model_mbd": 11.993167156835847,
   "stock_draw_2q26_observed_mbd": 4.2
  },
  "through_the_strait": {
@@ -112,11 +112,11 @@
   "commodities": {
    "crude_oil": {
     "in_window_mt": 61.81621293333335,
-    "in_window_baseline_mt": 264.1506,
-    "in_window_pct": -0.7659811753850517,
-    "blended_year_mt": 596.5750962666667,
-    "blended_year_baseline_mt": 792.4518,
-    "blended_year_pct": -0.24717806651878804,
+    "in_window_baseline_mt": 258.1792,
+    "in_window_pct": -0.7605685782071779,
+    "blended_year_mt": 587.6179962666668,
+    "blended_year_baseline_mt": 774.5376,
+    "blended_year_pct": -0.2413305741817224,
     "per_month": [
      68.06124166666666,
      70.47174166666667,
@@ -124,15 +124,15 @@
      17.169276438115,
      12.602942747464791,
      14.058007181086886,
-     66.03765,
-     66.03765,
-     66.03765,
-     66.03765,
-     66.03765,
-     66.03765
+     64.5448,
+     64.5448,
+     64.5448,
+     64.5448,
+     64.5448,
+     64.5448
     ],
     "pre_window_mt": 138.53298333333333,
-    "post_window_mt": 396.2259
+    "post_window_mt": 387.26879999999994
    },
    "grain": {
     "in_window_mt": 9.383333333333333,
@@ -256,20 +256,20 @@
    {
     "case": "IEA-wide (DERIVED)",
     "mix_in_window_mt": {
-     "crude_oil": 36.14706058435647,
+     "crude_oil": 36.72862725102314,
      "grain": 9.38333333333333,
      "lng": 10.127733333333323
     },
-    "total_in_window_mt": 55.65812725102312,
-    "per_shocked_month_mt": 13.91453181275578,
+    "total_in_window_mt": 56.23969391768979,
+    "per_shocked_month_mt": 14.059923479422448,
     "min_utilization": 0.14602931175219905,
     "max_utilization": 1.0,
     "stores_that_drew_mt": {
      "united_states/all_positions": 312.16881967350577,
-     "united_states/spr": 35.804191666666696,
+     "united_states/spr": 35.22262500000002,
      "china/terminal_tanks": 17.054239342102097,
      "europe_nw/emergency": 9.979205318028512,
-     "europe_med/emergency": 7.661142591683607,
+     "europe_med/emergency": 7.079575925016933,
      "japan/strategic": 5.332977192085888,
      "japan/terminal_tanks": 5.3132,
      "europe_nw/commercial": 4.147174220548585,
@@ -295,7 +295,7 @@
    "IEA-wide (DERIVED)"
   ],
   "total_spread_mt": 0.0,
-  "total_spread_all_cases_mt": 25.66915234897688,
+  "total_spread_all_cases_mt": 25.087585682310205,
   "condition_note": "the spread is over cases where the ceiling binds in EVERY month (min_utilization > 0.99). A case listed in non_binding_cases has slack somewhere in the window, so the identity says nothing about it \u2014 see DATA_NOTES M57.",
   "verdict": "the ceiling pins the total and storage picks the mix (in the 3 binding cases; IEA-wide (DERIVED) has slack and is excluded)"
  },
@@ -330,18 +330,18 @@
      21.6679,
      23.5004,
      25.332900000000002,
-     8.6526,
-     8.6526,
-     8.6526,
-     8.6526,
-     8.6526,
-     8.6526
+     8.202200000000001,
+     8.202200000000001,
+     8.202200000000001,
+     8.202200000000001,
+     8.202200000000001,
+     8.202200000000001
     ],
     "mean_pre_window": 9.2726,
     "mean_in_window": 22.547425,
-    "mean_post_window": 8.6526,
-    "ratio_in_over_post": 2.6058554654092414,
-    "ratio_pre_over_post": 1.0716547627302777
+    "mean_post_window": 8.202200000000001,
+    "ratio_in_over_post": 2.748948452854112,
+    "ratio_pre_over_post": 1.1305015727487746
    },
    "china": {
     "per_month": [
@@ -468,11 +468,11 @@
   ],
   "all_stores_draw_per_month_mt": [
    52.10172150282211,
-   41.95268363321668,
+   41.95268363309043,
    55.4937022206591,
    54.32699688665235,
    50.840507252535204,
-   43.72447557038091,
+   43.72447557050716,
    19.129397111535468,
    27.06967083913173,
    0.18077500000000002,
@@ -500,11 +500,11 @@
     "erased_share_of_twin_gap": 1.0,
     "crude_erased_share": 1.0,
     "lng_erased_share": 1.0,
-    "crude_in_window_pct": -0.8900724939990045,
+    "crude_in_window_pct": -0.8830248525055466,
     "lng_in_window_pct": -0.942546970964198,
     "grain_in_window_pct": 0.0,
     "peak_month": 3,
-    "centre_of_mass": 3.456636013055268,
+    "centre_of_mass": 3.4641756068246847,
     "months_drawn": 2,
     "drew_in_every_shocked_month": true,
     "months_still_short": []
@@ -519,8 +519,8 @@
      "case": 2
     },
     "crude_in_window_pct": {
-     "reference": -0.7659811753850517,
-     "case": -0.8900724939990045
+     "reference": -0.7605685782071779,
+     "case": -0.8830248525055466
     },
     "lng_in_window_pct": {
      "reference": -0.643772657565341,
@@ -528,7 +528,7 @@
     },
     "centre_of_mass": {
      "reference": 4.610557136223411,
-     "case": 3.456636013055268
+     "case": 3.4641756068246847
     }
    }
   },
@@ -538,7 +538,7 @@
     "erased_share_of_twin_gap": 0.9717926365478947,
     "crude_erased_share": 1.0,
     "lng_erased_share": 0.7627646856156823,
-    "crude_in_window_pct": -0.7695160765613758,
+    "crude_in_window_pct": -0.764185237747012,
     "lng_in_window_pct": -0.6109295780592687,
     "grain_in_window_pct": 0.0,
     "peak_month": 5,
@@ -579,7 +579,7 @@
     "erased_share_of_twin_gap": 1.0,
     "crude_erased_share": 1.0,
     "lng_erased_share": 1.0,
-    "crude_in_window_pct": -0.7659811753850517,
+    "crude_in_window_pct": -0.7605685782071779,
     "lng_in_window_pct": -0.643772657565341,
     "grain_in_window_pct": 0.0,
     "peak_month": 5,
@@ -596,7 +596,7 @@
     "erased_share_of_twin_gap": 1.0,
     "crude_erased_share": 1.0,
     "lng_erased_share": 1.0,
-    "crude_in_window_pct": -0.7659811753850517,
+    "crude_in_window_pct": -0.7605685782071779,
     "lng_in_window_pct": -0.643772657565341,
     "grain_in_window_pct": 0.0,
     "peak_month": 5,
@@ -613,11 +613,11 @@
     "erased_share_of_twin_gap": 1.0,
     "crude_erased_share": 1.0,
     "lng_erased_share": 1.0,
-    "crude_in_window_pct": -0.8631573784638139,
+    "crude_in_window_pct": -0.8577397898396806,
     "lng_in_window_pct": -0.643772657565341,
     "grain_in_window_pct": 0.0,
     "peak_month": 3,
-    "centre_of_mass": 4.102182749328885,
+    "centre_of_mass": 4.103869905834626,
     "months_drawn": 4,
     "drew_in_every_shocked_month": true,
     "months_still_short": []
@@ -628,12 +628,12 @@
      "case": 3
     },
     "crude_in_window_pct": {
-     "reference": -0.7659811753850517,
-     "case": -0.8631573784638139
+     "reference": -0.7605685782071779,
+     "case": -0.8577397898396806
     },
     "centre_of_mass": {
      "reference": 4.610557136223411,
-     "case": 4.102182749328885
+     "case": 4.103869905834626
     }
    }
   }

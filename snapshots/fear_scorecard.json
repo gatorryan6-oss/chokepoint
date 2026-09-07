@@ -60,8 +60,8 @@
     0.005,
     1.1281,
     0.0,
-    1186.8189,
-    23.735
+    1186.2373,
+    24.3165
    ],
    [
     0.01,
@@ -115,10 +115,10 @@
   ]
  },
  "implied_p_interval": [
-  0.17119,
-  0.17129
+  0.17354,
+  0.17363
  ],
- "implied_p_midpoint": 0.17124,
+ "implied_p_midpoint": 0.17358,
  "plateau_identity": {
   "lng_plateau_mt": 12.537,
   "lng_seam_gain_mt": 11.409,
@@ -138,15 +138,14 @@
   ]
  },
  "rescore_at_implied_p": {
-  "world_seam_mt": 5.073,
+  "world_seam_mt": 4.441,
   "japan_seam_mt": 0.0,
   "observed_japan_end_feb_mt": 4.803,
   "where_the_fear_sits": {
-   "europe_nw": 0.554,
-   "india": 0.417,
-   "mexico": 0.125,
-   "south_korea": 1.613,
+   "mexico": 0.047,
+   "south_korea": 1.586,
    "southeast_asia": 1.684,
+   "turkey": 0.443,
    "united_kingdom": 0.681
   },
   "divergence_verdict": "the QUANTITY of fear-priced stock is reproduced at the implied p; the LOCATION is not \u2014 japan's own tanks stay near empty while the hedge holds other nations'. The M32 divergence stands for japan and moves to the world's ledger.",
@@ -159,28 +158,28 @@
   "rolling_fear_gap": "once the branch resolves quiet, the model retires its fear for the year and the tanks dump \u2014 reality rolls the fear forward month after month. A one-branch model holds through the SHARED months only; the observed March level needs next month's fear, which is rolling-horizon territory, recorded as out of scope."
  },
  "insurance_table": {
-  "p": 0.17124,
-  "hedged_no_event": 36622.84,
-  "hedged_event": 39145.45,
-  "fearless_no_event": 36327.38,
-  "fearless_event_solve_surprise": 51018.79,
-  "premium_paid_in_quiet_years": 295.45,
-  "loss_avoided_in_the_loud_one": 11873.33,
-  "break_even_p": 0.02428,
+  "p": 0.17358,
+  "hedged_no_event": 36622.67,
+  "hedged_event": 39202.16,
+  "fearless_no_event": 36335.45,
+  "fearless_event_solve_surprise": 51024.17,
+  "premium_paid_in_quiet_years": 287.22,
+  "loss_avoided_in_the_loud_one": 11822.01,
+  "break_even_p": 0.02372,
   "unmet_hedged_event_mt": 0,
   "unmet_fearless_event_mt": 31.594
  },
  "sensitivity": {
   "lng_carry_+20%": {
    "implied_p_interval": [
-    0.24648,
-    0.24658
+    0.24873,
+    0.24883
    ]
   },
   "lng_carry_-20%": {
    "implied_p_interval": [
-    0.0958,
-    0.09585
+    0.09844,
+    0.09849
    ]
   },
   "window_-1_month": {

@@ -514,9 +514,41 @@ def test_the_2022_reserve_scorecard_exists_and_replays_live():
         "ones, one for one) no longer holds")
 
     assert data["sensitivity"], "no sensitivity records"
-    assert data["carry_bisection"]["bracketed"], (
-        "the carry bisection no longer brackets the flip — M25's "
-        "diagnosis rests on it")
+    # AMENDED AT M58.6, and the amendment RETIRES A CLAIM rather than
+    # loosening a band.
+    #
+    # This asserted that the bisection brackets a flip, on the reading
+    # that M25's diagnosis rested on it. It does not, and the bisection
+    # was bisecting a TIE. Measured: at zero carry the US crude dual is
+    # 5.5500 in all twelve months, every step exactly +0.0000 — in the
+    # pre-M58.5 world and the current one alike. With no carry and a
+    # flat price path, holding a tonne costs nothing and gains nothing,
+    # so every drawdown schedule is exactly as cheap as every other and
+    # the peak month is whatever the tie-break picks.
+    #
+    # So M25's "at zero carry the peak lands on month 6, the month
+    # reality peaked" — read there as the timing mechanism being alive
+    # and swamped — was the tie-break's doing. M58.6's pipeline reroute
+    # shifted the column layout and re-broke the tie to month 3, which
+    # is the M18 layout-shift warning arriving inside a stored finding
+    # instead of a flow list.
+    #
+    # M25's PRIMARY diagnosis is untouched and is asserted elsewhere in
+    # this file: waiting pays only when the month-on-month price rise
+    # covers the carry; the carry is 1.8325/t-month and no month rises
+    # that far. That is a statement about the SOURCED world and it
+    # holds. What is retired is the secondary zero-carry claim.
+    bis = data["carry_bisection"]
+    assert bis["zero_carry_price_path_flat"], (
+        "the zero-carry price path is no longer flat, so the zero-carry "
+        "endpoint has stopped being degenerate — the bisection can carry "
+        "information again and M58.6's retirement of the month-6 claim "
+        "needs revisiting")
+    assert bis["zero_carry_worst_price_step"] == pytest.approx(0.0, abs=1e-9)
+    assert not bis["bracketed"], (
+        "the bisection now brackets a flip against a DEGENERATE "
+        "endpoint; a flip measured against a tie is the tie-break "
+        "speaking, not the carry")
 
 
 def test_the_2026_timed_scorecard_exists_and_replays_live():

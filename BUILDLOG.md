@@ -18,6 +18,24 @@ Entry format:
 
 ## Current state
 
+- **M58.6 (2026-09-07) closed the successor M58.5 created, and there is
+  no successor to it.** "Residual Druzhba/BALTIC crude capacity" had
+  folded the Baltic Pipeline System into a pipeline-to-Europe ceiling,
+  but BPS ends at the TANKER TERMINALS at Primorsk and Ust-Luga —
+  **exactly the ESPO/Kozmino error of M58.5, twice in two independent
+  recollections, both found by the same diagnostic.** Druzhba's sourced
+  branches (`gem_druzhba_2026`): northern **49.8** mtpa, southern
+  **16.7**, summing inside the 1.2-1.4 Mb/d the same page gives the
+  system. Bill 36,327.3832 -> **36,335.4518**, +8.07 all freight, carry
+  unmoved; 17.914 Mt of Russian crude sails to Japan instead of piping
+  west. **EVERY BINDING PIPELINE IN THE MODEL IS NOW SOURCED** — three
+  ceilings bind and all three are published figures; the two remaining
+  recollection ceilings run at 61% and 36% and bind nothing.
+  **A STORED FINDING WAS ALSO RETIRED**: M25's zero-carry drawdown
+  timing turns out to have been a TIE-BREAK (the price path is flat at
+  5.5500 with every step 0.0000), so its month-6 agreement with reality
+  was an artifact; M25's primary carry-vs-gradient diagnosis is
+  untouched.
 - **M58.5 (2026-09-07) closed M58's top hunt item**, at the human's
   "fix russia__china__pipe next". **The recollection was the WRONG
   PIPE**: 79.67 Mt/yr is the ESPO TRUNK's 80 mtpa, which feeds both the
@@ -5114,3 +5132,89 @@ STOPS HERE for the human's confirmation before Phase 13.**
   * **The Kazakhstan transit is refused for a modelling reason, not a
     sourcing one**, and the distinction is written at the entry so the
     next person does not "complete" the figure to 40.
+
+
+## 2026-09-07 — M58.6: The Druzhba ceilings — the same trap, a second time
+
+- Shipped: `russia__europe_nw__pipe` **74.693 → 49.8** and
+  `russia__ukraine__pipe` **14.9386 → 16.7**, both from
+  `gem_druzhba_2026`, fetched and read this session; the registry entry
+  states its tier; four pins re-pinned; `snapshots/current.json`
+  re-frozen at **36,335.4518**; every scorecard regenerated. Suite
+  green; `verify.py --restart` PASS.
+- **THE BALTIC SYSTEM RUNS TO TANKER TERMINALS, NOT INTO EUROPE — and
+  the old note confessed it.** "Residual Druzhba/BALTIC crude capacity"
+  folded the Baltic Pipeline System into a pipeline-to-Europe ceiling,
+  but BPS terminates at the maritime terminals at Primorsk (BPS-1) and
+  Ust-Luga (BPS-2), where crude is loaded onto ships. **That is exactly
+  the ESPO/Kozmino error of M58.5, wearing different geography**: a
+  pipeline-to-PORT counted as a pipeline-to-DESTINATION. Both times the
+  model let crude reach a customer overland that reality sends by sea,
+  and both times an uncapped SEA lane to that same customer was sitting
+  right beside the inflated pipe. **Two independent recollections, the
+  same mistake, both found by the same diagnostic — a remembered
+  ceiling that saturates under a corrected baseline.** That is a
+  pattern, and it is the argument for keeping the leverage census as a
+  standing instrument.
+- **What actually pipes west**: Druzhba's NORTHERN branch (Belarus →
+  Poland → Germany) at **49.8 mtpa** and its SOUTHERN branch (Belarus →
+  Ukraine → Hungary, Slovakia, Czechia) at **16.7**, against 1.2–1.4
+  million b/d for the system as a whole — 49.8 + 16.7 = 66.5 sits
+  inside that band, which is the internal check. **Both branches taken
+  from one sourced sentence**: the human asked for the Europe pipe, and
+  sourcing one branch of a pipeline while leaving the other remembered
+  would make the system inconsistent for no reason. The Ukraine change
+  is a RELAXATION and binds nothing.
+- **WHAT IT MOVED: bill 36,327.3832 → 36,335.4518** (+8.0686,
+  +0.022%), **all freight; carrying charge −0.0000**, no store touched.
+  Nine lanes, 17.914 Mt: the Russian crude that can no longer pipe west
+  **sails east to Japan** (russia__japan 212.323 → 230.237) and West
+  African cargo returns to northwest Europe (0.420 → 18.334) — the
+  reverse of M58.5's swap, because the two corrections push in opposite
+  directions on the same customer.
+- **EVERY BINDING PIPELINE IN THE MODEL IS NOW SOURCED.** Three
+  ceilings bind the baseline — `caspian__china__pipe` 17.500/17.500
+  (`kaztransoil_2026`), `russia__china__pipe` 30.000/30.000
+  (`gem_espo_2026`), `russia__europe_nw__pipe` 49.800/49.800
+  (`gem_druzhba_2026`) — and all three are published figures. The two
+  remaining recollection ceilings run at 61.2% and 35.6% and bind
+  nothing. **M58's warning is fully discharged and has no successor:
+  this is the first time since the model gained pipelines that no
+  unsourced ceiling constrains the undisturbed world.**
+- **THE HONEST LIMITS, both recorded rather than implied.** (1) The
+  five UNCAPPED OVERLAND lanes are untouched and still matter more —
+  M56 measured them at ~3.5x the six pipeline ceilings, and no
+  throughput figure has been retrieved for any. What changed here is
+  which numbers BIND, not which are MISSING. (2) A ceiling at its own
+  capacity is not a forecast of trade: Druzhba north runs full because
+  this baseline is an UNSANCTIONED world (the 2022 embargo is a
+  scenario, not the base case), so the model pipes far more Russian
+  crude west than reality has since 2022. That was true before and
+  remains true; the ceiling is now the right ceiling, which is a
+  different claim.
+- Deferred: nothing.
+- Open bugs: none.
+- Decisions:
+  * **Both branches of one pipeline were taken together**, slightly
+    beyond the literal request, because they come from the same sourced
+    sentence and splitting them would leave the Druzhba system
+    half-remembered. Flagged rather than done quietly.
+  * **The pipeline-to-port confusion is now a NAMED failure mode** —
+    twice seen, both times in a recollection whose note mentioned the
+    port system by name. The next capacity hunt should check the
+    endpoint before the number: a pipeline that ends at a berth belongs
+    on a sea lane.
+  * **A STORED FINDING WAS RETIRED, not just a pin moved.** The 2022
+    scorecard's carry bisection stopped bracketing, and chasing it
+    showed the bisection had been bisecting a TIE: at zero carry the US
+    crude dual is 5.5500 in all twelve months, every step exactly
+    +0.0000, in the pre-M58.5 world and this one alike. With no carry
+    and a flat price path every drawdown schedule is equally cheap, so
+    M25's "at zero carry the peak lands on month 6, the month reality
+    peaked" was the TIE-BREAK speaking — the M18 layout-shift warning
+    arriving inside a stored finding rather than a flow list. M25's
+    PRIMARY diagnosis is untouched (no month-on-month rise covers the
+    1.8325/t-month carry; the verdict string is identical before and
+    after). `carry_bisection()` now measures the degeneracy and refuses
+    to read a flip off a tie; the test asserts the degeneracy, so a
+    zero-carry path that ever stops being flat is itself a finding.

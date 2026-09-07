@@ -297,11 +297,62 @@ def carry_bisection(world, scn, lo=0.0, hi=1.0, rounds=22):
     first_month = min((m["from"] for m in scn["modifications"]
                        if m["op"] == "authorize_drawdown"), default=1)
     carry = _spr_carry_cost(world)
+    # M58.6: MEASURE WHETHER THE ZERO-CARRY ENDPOINT IS DEGENERATE
+    # BEFORE READING ANYTHING INTO IT.
+    #
+    # The bisection asks where the peak draw month moves off the first
+    # authorised month, and its lower endpoint is a world with NO
+    # carrying cost. But if the price path is also FLAT there, holding a
+    # tonne costs nothing and gains nothing — every drawdown schedule is
+    # exactly as cheap as every other, and which month the peak lands on
+    # is the TIE-BREAK's choice, not economics.
+    #
+    # Measured 2026-09-07: at zero carry the US crude dual is 5.5500 in
+    # all twelve months, every step exactly +0.0000, in the pre-M58.5
+    # world and the current one alike. So the zero-carry endpoint has
+    # ALWAYS been a tie here. M25 read "at zero carry the peak lands on
+    # month 6, the month reality peaked" as the timing mechanism being
+    # alive and swamped; that agreement was the tie-break's doing, and
+    # M58.6's pipeline reroute re-broke the tie to month 3 — the M18
+    # layout-shift warning arriving in a stored finding rather than in a
+    # flow list.
+    #
+    # M25's PRIMARY diagnosis is untouched and lives in
+    # spread_diagnosis(): waiting pays only when the month-on-month
+    # price rise covers the carry, the carry is 1.8325/t-month, and no
+    # month rises that far. That is a statement about the SOURCED world
+    # and it still holds.
+    def price_path(factor):
+        w = _scaled_carry(world, factor)
+        sol = solver.solve(shock.apply(w, scn))
+        return [r["dual"] for r in sorted(
+            (r for r in sol.period_prices
+             if r["node"] == "united_states"
+             and r["commodity"] == "crude_oil"),
+            key=lambda r: r["month"])]
+
+    zero_path = price_path(lo)
+    zero_steps = [b - a for a, b in zip(zero_path, zero_path[1:])]
+    zero_flat = bool(zero_steps) and max(abs(x) for x in zero_steps) < 1e-9
+
     p_lo, p_hi = peak_at(lo), peak_at(hi)
     head = {"first_authorised_month": first_month,
             "peak_at_zero_carry": p_lo,
             "peak_at_sourced_carry": p_hi,
-            "sourced_carry_per_tonne_year": carry}
+            "sourced_carry_per_tonne_year": carry,
+            "zero_carry_price_path_flat": zero_flat,
+            "zero_carry_worst_price_step": (max((abs(x) for x in zero_steps),
+                                                default=0.0)),
+            "degenerate_note": (
+                "at zero carry the price path is FLAT, so holding costs "
+                "nothing and gains nothing: every drawdown schedule is "
+                "equally cheap and the peak month is the tie-break's "
+                "choice, not a timing signal. A flip found by bisecting "
+                "against this endpoint would be bisecting a tie."
+                if zero_flat else
+                "the zero-carry price path is not flat, so its peak "
+                "month carries information"),
+            }
     if (p_lo == first_month) == (p_hi == first_month):
         return dict(head, bracketed=False)
     for _ in range(rounds):

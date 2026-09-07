@@ -2,8 +2,8 @@
  "what": "M25 \u2014 the 2022 SPR backtest: does the LP draw, draw DURING the disruption, and send the barrels where the gap is? Scored on shape and timing against EIA's retrieved monthly SPR series (scorecard, anchors nothing).",
  "scenario": "spr_2022.json",
  "world_periods": 12,
- "baseline_cost": 36327.38321002396,
- "baseline_carrying_charge": 24048.109989329463,
+ "baseline_cost": 36335.45176570396,
+ "baseline_carrying_charge": 24048.109989328135,
  "reference_conclusions": {
   "drew": true,
   "net_drawdown_mt": 24.5566,
@@ -13,9 +13,9 @@
   "monthly_draw_mt": [
    0.0,
    0.0,
-   11.798083333333352,
-   8.541633333333323,
-   4.216883333333325,
+   13.834533333333319,
+   6.2912999999999855,
+   4.430766666666695,
    0.0,
    0.0,
    0.0,
@@ -25,17 +25,17 @@
    0.0
   ],
   "peak_month": 3,
-  "centre_of_mass": 3.6912764796429465,
+  "centre_of_mass": 3.617057464524135,
   "share_in_disruption_window_3_12": 1.0,
-  "share_in_observed_heavy_window_5_9": 0.17172097657384675,
+  "share_in_observed_heavy_window_5_9": 0.18043078710679392,
   "commercial_store_moved": false,
   "unmet_total_twin": 0,
   "unmet_total_authorised": 0,
-  "cost_twin": 37178.3715966223,
-  "cost_authorised": 36649.8023773323,
-  "benefit_of_release": 528.5692192900024,
-  "carry_saved": 418.892274507165,
-  "carry_share_of_benefit": 0.7925022101548775
+  "cost_twin": 37200.340828727305,
+  "cost_authorised": 36664.432607255636,
+  "benefit_of_release": 535.9082214716691,
+  "carry_saved": 422.2321279238313,
+  "carry_share_of_benefit": 0.7878814151503974
  },
  "scorecard": {
   "observed_monthly_draw_mt": [
@@ -59,9 +59,9 @@
   "model_monthly_draw_mt": [
    0.0,
    0.0,
-   11.798083333333352,
-   8.541633333333323,
-   4.216883333333325,
+   13.834533333333319,
+   6.2912999999999855,
+   4.430766666666695,
    0.0,
    0.0,
    0.0,
@@ -72,10 +72,10 @@
   ],
   "model_total_mt": 24.5566,
   "model_peak_month": 3,
-  "model_centre_of_mass": 3.6912764796429465,
-  "model_share_in_heavy_window_5_9": 0.17172097657384675,
-  "centre_of_mass_residual_months": -3.271507524110685,
-  "shape_correlation": -0.12039302468521576,
+  "model_centre_of_mass": 3.617057464524135,
+  "model_share_in_heavy_window_5_9": 0.18043078710679392,
+  "centre_of_mass_residual_months": -3.345726539229496,
+  "shape_correlation": -0.13958543953612895,
   "months_drawn_model": 3,
   "months_drawn_observed": 12
  },
@@ -106,13 +106,13 @@
  },
  "carry_bisection": {
   "first_authorised_month": 3,
-  "peak_at_zero_carry": 6,
+  "peak_at_zero_carry": 3,
   "peak_at_sourced_carry": 3,
   "sourced_carry_per_tonne_year": 21.99,
-  "bracketed": true,
-  "flip_factor": 0.2791632413864136,
-  "flip_carry_per_tonne_year": 6.138799678087234,
-  "flip_carry_per_tonne_month": 0.5115666398406028
+  "zero_carry_price_path_flat": true,
+  "zero_carry_worst_price_step": 0.0,
+  "degenerate_note": "at zero carry the price path is FLAT, so holding costs nothing and gains nothing: every drawdown schedule is equally cheap and the peak month is the tie-break's choice, not a timing signal. A flip found by bisecting against this endpoint would be bisecting a tie.",
+  "bracketed": false
  },
  "where_the_barrels_went": {
   "production_displaced": [
@@ -120,15 +120,15 @@
     "node": "kuwait",
     "commodity": "crude_oil",
     "before": 122.12161666666663,
-    "after": 110.95984999999992,
-    "delta": -11.161766666666708
+    "after": 106.63509999999992,
+    "delta": -15.486516666666702
    },
    {
     "node": "west_africa",
     "commodity": "crude_oil",
-    "before": 86.86916666666666,
-    "after": 77.64249166666664,
-    "delta": -9.226675000000014
+    "before": 89.85486666666667,
+    "after": 84.95294166666666,
+    "delta": -4.901925000000006
    },
    {
     "node": "venezuela",
@@ -140,70 +140,62 @@
    {
     "node": "iraq",
     "commodity": "crude_oil",
-    "before": 42.502483333333295,
-    "after": 40.97563333333334,
+    "before": 39.516783333333294,
+    "after": 37.98993333333334,
     "delta": -1.5268499999999534
    }
   ],
-  "production_displaced_total_mt": 24.556600000000003,
+  "production_displaced_total_mt": 24.55659999999999,
   "net_drawdown_mt": 24.5566,
-  "displacement_identity_residual_mt": 3.552713678800501e-15,
+  "displacement_identity_residual_mt": -1.0658141036401503e-14,
   "biggest_lane_changes": [
    {
     "edge": "canada__united_states__pipe",
     "commodity": "crude_oil",
     "before": 70.80389999999986,
-    "after": 3.2564500000000365,
-    "delta": -67.54744999999983,
-    "cost_delta": -60.79270499999984
-   },
-   {
-    "edge": "canada__japan",
-    "commodity": "crude_oil",
-    "before": 16.34545000000004,
-    "after": 29.034066666666696,
-    "delta": 12.688616666666658,
-    "cost_delta": 101.54573032166661
+    "after": 5.2929,
+    "delta": -65.51099999999985,
+    "cost_delta": -58.95989999999988
    },
    {
     "edge": "uae__japan",
     "commodity": "crude_oil",
-    "before": 80.30821666666662,
-    "after": 67.65756666666665,
-    "delta": -12.65064999999997,
-    "cost_delta": -153.71298788999957
+    "before": 86.53146666666663,
+    "after": 69.51809999999995,
+    "delta": -17.013366666666684,
+    "cost_delta": -206.72261302000004
+   },
+   {
+    "edge": "canada__japan",
+    "commodity": "crude_oil",
+    "before": 10.122200000000035,
+    "after": 27.1355666666667,
+    "delta": 17.013366666666666,
+    "cost_delta": 136.15627209666667
    },
    {
     "edge": "kuwait__southeast_asia",
     "commodity": "crude_oil",
     "before": 107.00971666666663,
-    "after": 95.84794999999991,
-    "delta": -11.161766666666722,
-    "cost_delta": -80.53103032333354
+    "after": 91.52319999999992,
+    "delta": -15.486516666666716,
+    "cost_delta": -111.73366909833362
    },
    {
-    "edge": "west_africa__europe_nw",
+    "edge": "uae__southeast_asia",
     "commodity": "crude_oil",
-    "before": 49.089266666666646,
-    "after": 39.862591666666646,
-    "delta": -9.226675,
-    "cost_delta": -76.32305560000003
+    "before": 0.0,
+    "after": 8.639567265609887,
+    "delta": 8.639567265609887,
+    "cost_delta": 58.01383023184383
    },
    {
     "edge": "uae__china",
     "commodity": "crude_oil",
-    "before": 62.13418333333338,
-    "after": 70.50798333333337,
-    "delta": 8.373799999999989,
+    "before": 55.91093333333337,
+    "after": 64.28473333333335,
+    "delta": 8.373799999999981,
     "cost_delta": 88.70031387999973
-   },
-   {
-    "edge": "saudi_arabia__europe_med",
-    "commodity": "crude_oil",
-    "before": 9.168483333333349,
-    "after": 17.292799404662833,
-    "delta": 8.124316071329485,
-    "cost_delta": 71.67840340251864
    },
    {
     "edge": "saudi_arabia__china",
@@ -212,6 +204,14 @@
     "after": 31.14703333333339,
     "delta": -8.086350000000024,
     "cost_delta": -87.59053456500033
+   },
+   {
+    "edge": "saudi_arabia__europe_med",
+    "commodity": "crude_oil",
+    "before": 9.168483333333349,
+    "after": 17.254832734390178,
+    "delta": 8.086349401056829,
+    "cost_delta": 71.34343486070408
    }
   ],
   "unmet_relieved_mt": 0
@@ -222,16 +222,16 @@
    "conclusions": {
     "drew": true,
     "net_drawdown_mt": 24.5566,
-    "gross_drawn_mt": 20.339716667191677,
+    "gross_drawn_mt": 21.182533334284873,
     "authorised_mt": 24.5566,
     "share_of_authorisation_taken": 1.0,
     "monthly_draw_mt": [
      0.0,
      0.0,
-     11.760116666666647,
-     8.541633333333323,
-     4.216883333333321,
-     0.03796666666670845,
+     11.193224999999984,
+     7.072075000000034,
+     6.291299999999982,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -240,35 +240,35 @@
      0.0
     ],
     "peak_month": 3,
-    "centre_of_mass": 3.6959147438977746,
+    "centre_of_mass": 3.8003825855370854,
     "share_in_disruption_window_3_12": 1.0,
-    "share_in_observed_heavy_window_5_9": 0.17326706465878947,
+    "share_in_observed_heavy_window_5_9": 0.2561958903105471,
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 32365.041880391716,
-    "cost_authorised": 31920.554889040046,
-    "benefit_of_release": 444.48699135167044,
-    "carry_saved": 341.1287931739571,
-    "carry_share_of_benefit": 0.7674663146757019
+    "cost_twin": 32387.06901400172,
+    "cost_authorised": 31935.008166721716,
+    "benefit_of_release": 452.06084728000496,
+    "carry_saved": 336.13238419654226,
+    "carry_share_of_benefit": 0.7435556213704634
    },
    "flips_vs_reference": {},
-   "shape_correlation": -0.11886864612976147
+   "shape_correlation": -0.07600325866237953
   },
   {
    "case": "carry cost x1.2",
    "conclusions": {
     "drew": true,
     "net_drawdown_mt": 24.5566,
-    "gross_drawn_mt": 24.5566000006387,
+    "gross_drawn_mt": 24.55660000062829,
     "authorised_mt": 24.5566,
     "share_of_authorisation_taken": 1.0,
     "monthly_draw_mt": [
      0.0,
      0.0,
-     11.798083333333352,
+     13.834533333333319,
      8.541633333333323,
-     4.216883333333325,
+     2.180433333333358,
      0.0,
      0.0,
      0.0,
@@ -278,20 +278,20 @@
      0.0
     ],
     "peak_month": 3,
-    "centre_of_mass": 3.6912764796429465,
+    "centre_of_mass": 3.5254188283394297,
     "share_in_disruption_window_3_12": 1.0,
-    "share_in_observed_heavy_window_5_9": 0.17172097657384675,
+    "share_in_observed_heavy_window_5_9": 0.08879215092208849,
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 41983.566816618266,
-    "cost_authorised": 41371.219142428214,
-    "benefit_of_release": 612.3476741900522,
-    "carry_saved": 502.6707294096341,
-    "carry_share_of_benefit": 0.8208910568240714
+    "cost_twin": 42005.53604872326,
+    "cost_authorised": 41384.60329103488,
+    "benefit_of_release": 620.9327576883807,
+    "carry_saved": 511.62703650947515,
+    "carry_share_of_benefit": 0.8239652847663719
    },
    "flips_vs_reference": {},
-   "shape_correlation": -0.12039302468521576
+   "shape_correlation": -0.17134463204458528
   },
   {
    "case": "authorisation x0.8",
@@ -304,9 +304,9 @@
     "monthly_draw_mt": [
      0.0,
      0.0,
-     11.760116666666647,
-     5.900324999999988,
-     1.9848383333333643,
+     13.353980000000014,
+     6.2912999999999855,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -316,20 +316,20 @@
      0.0
     ],
     "peak_month": 3,
-    "centre_of_mass": 3.502410842027536,
+    "centre_of_mass": 3.3202448628881847,
     "share_in_disruption_window_3_12": 1.0,
-    "share_in_observed_heavy_window_5_9": 0.10103385308498349,
+    "share_in_observed_heavy_window_5_9": 0.0,
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 37178.3715966223,
-    "cost_authorised": 36748.719399796304,
-    "benefit_of_release": 429.65219682599854,
-    "carry_saved": 341.91297795299033,
-    "carry_share_of_benefit": 0.795790130898502
+    "cost_twin": 37200.340828727305,
+    "cost_authorised": 36763.81661887831,
+    "benefit_of_release": 436.524209848998,
+    "carry_saved": 348.4709487571563,
+    "carry_share_of_benefit": 0.7982855037472011
    },
    "flips_vs_reference": {},
-   "shape_correlation": -0.1752307477738897
+   "shape_correlation": -0.2147819694930644
   },
   {
    "case": "authorisation x1.2",
@@ -342,10 +342,10 @@
     "monthly_draw_mt": [
      0.0,
      0.0,
-     16.349483333333318,
+     14.634986666666684,
      8.541633333333323,
-     4.216883333333321,
-     0.359920000000038,
+     6.291299999999993,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -354,20 +354,20 @@
      0.0
     ],
     "peak_month": 3,
-    "centre_of_mass": 3.6127056134264,
+    "centre_of_mass": 3.71685525593029,
     "share_in_disruption_window_3_12": 1.0,
-    "share_in_observed_heavy_window_5_9": 0.15531477394174273,
+    "share_in_observed_heavy_window_5_9": 0.21349657525878965,
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 37178.3715966223,
-    "cost_authorised": 36555.87258940029,
-    "benefit_of_release": 622.4990072220098,
-    "carry_saved": 506.91355330717124,
-    "carry_share_of_benefit": 0.8143202598335778
+    "cost_twin": 37200.340828727305,
+    "cost_authorised": 36566.4347631093,
+    "benefit_of_release": 633.9060656180081,
+    "carry_saved": 501.2894764238372,
+    "carry_share_of_benefit": 0.7907945729074539
    },
    "flips_vs_reference": {},
-   "shape_correlation": -0.1440278775925547
+   "shape_correlation": -0.1083507009890445
   }
  ]
 }

@@ -27,7 +27,7 @@
    "label": "centre of mass",
    "path": "reference_conclusions.centre_of_mass",
    "before": 3.3478345264952525,
-   "after": 3.6912764796429465,
+   "after": 3.617057464524135,
    "expectation": "moves",
    "why": "the release still empties early, but the demand correction reshapes the price path it is emptying into.",
    "verdict": "moved as predicted"
@@ -47,7 +47,7 @@
    "label": "crude through the strait, in window",
    "path": "reference_conclusions.crude_in_window_pct",
    "before": -0.7430061195528728,
-   "after": -0.7659811753850517,
+   "after": -0.7605685782071779,
    "expectation": "moves",
    "why": "EXPECTATION CORRECTED AT M58, and the correction is the finding. It was written as `unmoved`, on the reasoning that the depth of crude's fall is set by the throttle rather than by Europe. That is wrong, and the run caught it: this figure is a PERCENTAGE OF BASELINE, and BOTH of its ends move. The baseline fell 279.944 -> 247.593 Mt (Europe buys less Gulf crude), and the shocked level fell 71.944 -> 61.816 because the ceiling is fixed and LNG took berth space crude used to have (61.816 + 10.128 + 9.383 = 81.327, the ceiling exactly). A ratio of two moving things is not a measurement of the throttle \u2014 M26's like-with-like rule wearing a new costume.",
    "verdict": "moved as predicted"
@@ -137,7 +137,7 @@
    "label": "implied fear (midpoint)",
    "path": "implied_p_midpoint",
    "before": 0.10229,
-   "after": 0.17124,
+   "after": 0.17358,
    "expectation": "moves",
    "why": "PREDICTED at M57: a world with a fifth less European crude demand needs a bigger fright to justify holding the same LNG.",
    "verdict": "moved as predicted"
@@ -197,7 +197,7 @@
    "label": "the mandate's shadow price, referee gap",
    "path": "shadow_price.referee_gap",
    "before": 1.5142859410843812e-08,
-   "after": 2.2418817025027238e-08,
+   "after": 1.5142859410843812e-08,
    "expectation": "unmoved",
    "why": "an identity between a dual and a perturbation, not a level.",
    "verdict": "held"
@@ -239,17 +239,17 @@
    "asian_draw_mt": 52.1135
   },
   "after": {
-   "total_in_window_mt": 55.65812725102312,
+   "total_in_window_mt": 56.23969391768979,
    "min_utilization": 0.14602931175219905,
    "mix": {
-    "crude_oil": 36.14706058435647,
+    "crude_oil": 36.72862725102314,
     "grain": 9.38333333333333,
     "lng": 10.127733333333323
    },
-   "european_draw_mt": 27.4499,
+   "european_draw_mt": 26.8683,
    "european_stores": {
     "europe_nw/emergency": 9.979205318028512,
-    "europe_med/emergency": 7.661142591683607,
+    "europe_med/emergency": 7.079575925016933,
     "europe_nw/commercial": 4.147174220548585,
     "europe_med/commercial": 2.76477290475804,
     "europe_med/terminal_tanks": 2.2713918840424805,
@@ -261,17 +261,17 @@
   }
  },
  "standing_identities": {
-  "clock_neutrality_freight_gap": 182.28158251450077,
+  "clock_neutrality_freight_gap": 182.28158251582863,
   "clock_neutrality_status": "EXPIRED since Phase 6 \u2014 M24's precondition was 'no store may move', and cycle stores move by design. Not a regression.",
   "cycle_stores": [
    "united_states/grain/all_positions",
    "japan/lng/terminal_tanks",
    "south_korea/lng/terminal_tanks"
   ],
-  "freight_timed": 12279.273220694497,
-  "freight_flat": 12096.991638179996,
-  "carrying_charge": 24048.109989329463,
-  "price_referee_worst_gap": 1.603689625540028e-09,
+  "freight_timed": 12287.341776375826,
+  "freight_flat": 12105.060193859998,
+  "carrying_charge": 24048.109989328135,
+  "price_referee_worst_gap": 1.4064212017217415e-09,
   "prices_checked": 73,
   "prices_disagreeing": 0,
   "kinks": 0
