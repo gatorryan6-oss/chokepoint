@@ -18,8 +18,31 @@ Entry format:
 
 ## Current state
 
-- **PHASE 11 IS COMPLETE (M50–M55 all committed, 2026-09-01), and it
-  STOPS HERE for the human's confirmation before Phase 12.**
+- **PHASE 12 IS UNDERWAY. M56 is committed and STOPS at its stop
+  clause** (2026-09-06): the sourcing pass landed the Europe
+  re-curation's evidence and reordered its own hunt. **THE DOUBLE
+  COUNT IS CONFIRMED** — europe_nw + europe_med carry 100% of STEO's
+  OECD Europe while united_kingdom, turkey and norway are separate
+  nodes inside that same aggregate, overstating European crude demand
+  by 105.8 Mt/yr; two independent EIA documents say so, and the
+  corrected 2009/119 obligation (89.20 Mt) lands 4.6% from the EU's
+  own published minimum (93.5 Mt) where the uncorrected one was 1.23x
+  it. Eurostat is fetched DIRECTLY at the dataset's own December 2025
+  baseline (emergency 107.7 Mt, crude component 43.7, total 154.2,
+  cover 1.15x), the measure trap is resolved by the Directive's own
+  Annex III factor of 1.065, and of four candidate mappings only two
+  reproduce a compliant Europe — **(iii) crude oil equivalent, 111.9
+  Mt, is recommended**. **The leverage census overturned the phase's
+  own prediction**: the six remembered pipeline ceilings rank 25, 26,
+  27, 78, 80 and 83 of 83 (worth 0.04% of the bill) while remembered
+  PRODUCTION figures dominate (norway alone 20% of the bill), and the
+  five uncapped overland lanes — invisible to the census, since an
+  absent ceiling has no leaf to perturb — are worth 3.5x the pipelines
+  under their own probe. **Awaiting the human on the mapping, and on
+  whether to re-scope toward production.** Spec:
+  `chokepoint_phase12_kickoff_r2.md` (build from the r2).
+- **PHASE 11 IS COMPLETE (M50–M55 all committed, 2026-09-01), and the
+  human confirmed it on 2026-09-06 by launching Phase 12.**
 - **THE PHASE 11 RESULT, in one paragraph.** The model now carries
   NATIONAL LAW as data: a store may hold a sourced days-of-cover
   obligation, computed to a level by the loader, composed into its
@@ -4628,3 +4651,128 @@ STOPS HERE for the human's confirmation before Phase 12.**
   at 97.5%. Bill 34,199.98, carry 21,009.20; 83 recollection entries;
   suite green.
 - Open bugs: none confirmed; the suspected double count above.
+
+
+## 2026-09-06 — M56: The sourcing pass — the census, then the hunt (PHASE 12 BEGINS, AND STOPS HERE)
+
+- Shipped: `tools/m56_leverage.py` (+ `snapshots/leverage_census.json`),
+  `tools/m56_stage.py` (+ `data/m56_staging/europe.json`),
+  `tools/m56_reconcile.py` (+ `data/m56_staging/reconciliation.json`),
+  an `--m56` re-screen appended to `tools/m50_screen.py` (M50's own
+  screen left byte-identical — it is the record of what M50 saw), and
+  the M56 findings memo in `DATA_NOTES.md`. **The dataset is
+  untouched**; that is M57's job. Suite green (320 passed, 5 skipped);
+  `verify.py --restart` PASS.
+- **THE DOUBLE COUNT IS CONFIRMED, and it was the real cause of M50's
+  INFEASIBLE verdict.** Two independent EIA documents say so —
+  `eia_ieo_appm` (Region 4 OECD Europe's membership, read via pypdf)
+  and STEO Table 3a's own footnote (d), **the very table the dataset's
+  13.43 Mb/d came from** — both listing Norway, Türkiye and the United
+  Kingdom as OECD members. The dataset gives europe_nw + europe_med
+  100% of OECD Europe and then gives those three their own consumption
+  on top: **European crude demand overstated by 105.8 Mt/yr.** The
+  law's arithmetic confirms it a third time: the model's 2009/119
+  obligation falls 115.29 → **89.20 Mt** once corrected, against the
+  EU's own published minimum of **93.5 Mt** (Eurostat `STK_MIN_CAL`,
+  summed over 27 member states) — **4.6% apart from wholly independent
+  data**, where the uncorrected figure is 1.23x the real obligation.
+  A bug invisible since M1, made legible by asking a sourced law of it.
+- **EUROSTAT FETCHED DIRECTLY, closing M50's own failed hunt**, at
+  **December 2025 — the dataset's baseline month**, not May 2025:
+  emergency stock 107.7 Mt all-oil (crude component 43.7, 40.6%), total
+  stock 154.2, the EU's own minimum 93.5, cover ratio **1.15x**. Sweden
+  does not report that month and is carried from November, stated.
+- **THE MEASURE TRAP, SEVENTH APPEARANCE, resolved by the Directive
+  itself.** Annex III(a) verbatim: product stocks enter crude oil
+  equivalent at **1.065** (method (b): a narrower list at 1.2); Annex I
+  nets imports less **4% naphtha yield**. Four mappings scored against
+  the corrected obligation: (i) all-oil 1:1 = 107.7 COMPLIANT; (ii)
+  crude only = 43.7 **NON-COMPLIANT**; (iii) **crude oil equivalent =
+  111.9 COMPLIANT — RECOMMENDED**; (iv) x0.7587 = 81.7
+  **NON-COMPLIANT**. Since the real EU IS compliant, (ii) and (iv) are
+  WRONG MAPPINGS rather than findings about Europe — decision 2's rule
+  doing exactly the work it was written for. Under (iii): europe_nw
+  **67.2**, europe_med **44.7** (60/40, M24's own share), against 12.1
+  and 8.1 today — Europe's crude stock **x5.5**, the M24
+  strategic-layer-only gap quantified and closed, with a 46.5 Mt
+  `commercial` second layer beside it.
+- **THE CENSUS OVERTURNED THIS PHASE'S OWN PREDICTION, which is what
+  it was built to do.** Every one of the 83 recollection figures
+  perturbed ±20% and re-solved **in two worlds** (baseline + the frozen
+  2026 Hormuz scenario — the second is not optional, since no tranche
+  sits at its bound when nobody is short). **The six remembered
+  pipeline ceilings rank 25, 26, 27, 78, 80 and 83 of 83**, worth at
+  most 14.93 on a 34,200 bill (0.04%). What is load-bearing is
+  remembered **PRODUCTION**: norway **6,829 — 20% of the bill** — then
+  argentina 2,955, united_kingdom 2,661, india 2,625, qatar 1,592,
+  australia 1,148, then the LNG switchable stop-price at 614 as a
+  group. **47 of 83 leaves move the bill by less than 1e-6 in both
+  worlds** and are recorded as inert so they are never hunted again —
+  including the crude core stop-price (1,000/t, copied to 31 nodes),
+  which never binds even as a group. **6 leaves are UNPERTURBABLE**
+  (LNG tranche shares must sum to 1) and are rows carrying the loader's
+  own message, never a crash.
+- **THE CENSUS'S BLIND SPOT, MEASURED WITH ITS OWN PROBE: an absent
+  ceiling has no leaf to perturb.** The five overland lanes have
+  carried no capacity since M13, so the census cannot see them. Given a
+  ceiling at half what they carry: canada__united_states +49.63,
+  russia__china +24.67, caspian__china +23.25, and two carrying nothing
+  at all. **~97.5 between them, about 3.5x the ~28 the six PIPELINE
+  ceilings are worth** — the blind spot is bigger than what the census
+  could see. It also explains the paradox in the ranking: **you cannot
+  make a pipeline ceiling bite while its overland twin has none.**
+  `caspian__china__pipe` is SATURATED in the baseline (19.92 of 19.92)
+  yet ±20% on it moves the bill only ±7.17, because the cargo rides the
+  uncapped rail beside it.
+- **The lanes: one primary source landed.** `caspian__china__pipe`
+  **17.5 Mt/yr** from KazTransOil's own press release (fetched
+  directly) — BELOW the model's 19.92 and below what the baseline
+  pushes through it, so a **re-baseline** under decision 6, not a free
+  swap. `russia__china__pipe` **30 Mt/yr** for the Skovorodino–Mohe
+  branch against the model's 79.67 (2.7x too high) — but
+  SEARCH-SUMMARY tier, so not carried. No overland throughput figure
+  was retrieved for any of the five corridors.
+- Deferred: the data to M57 and the re-run to M58, per the spec — plus
+  the census's own top finding (see the stop below).
+- Open bugs: none. **One BUILDLOG discrepancy recorded rather than
+  fixed**: the M23 re-run entry (2026-09-01) logs "326 passed, 5
+  skipped", but the suite collects **325 tests total** today and the
+  test files are BYTE-IDENTICAL at that commit (`test_invariants.py` 97
+  defs, `test_shock.py` 57, both at HEAD and 7e94266). 320 + 5 = 325
+  accounts for every collected test, so nothing vanished; that entry's
+  figure simply does not reproduce. Old entries are never rewritten, so
+  the wart stands with its correction here.
+- Decisions:
+  * **The census measures TWO worlds, not one.** A baseline-only census
+    would have ranked every demand stop-price at exactly zero and aimed
+    the hunt away from the numbers a shock makes load-bearing. Ranked
+    on the larger of the two moves, both reported.
+  * **A leaf the loader refuses is a ROW, not a crash** — the mutant
+    world comes back with the loader's plain-English message attached.
+  * **Groups are measured beside leaves, never mixed into them.** 31
+    nodes carrying the same remembered stop-price is ONE decision
+    copied 31 times, and its leverage is what happens when it all
+    moves.
+  * **The Energy Institute Statistical Review was REJECTED as a
+    source** even though it would close every missing producer in one
+    workbook: its oil-production series is crude+NGL, the M1 measure
+    trap exactly. A wrong-measure figure is worse than a remembered
+    one.
+  * **The UK and Türkiye obligations are NOT carried.** Both rules were
+    found (the UK left the Directive at Brexit and sits under the IEA's
+    90-day rule discounted 25% for North Sea production; Türkiye holds
+    90 days of net imports under Petroleum Market Law No. 5015 Art. 16)
+    but only at search-summary tier, because iea.org returned 403 for
+    the third phase running. A mandate is not carried without a sourced
+    subject.
+
+**M56 STOPS HERE, per the spec's stop clause. The human's ONE question
+is the MAPPING** — (iii) crude oil equivalent recommended, (i) all-oil
+1:1 the live alternative; (ii) and (iv) are ruled out by the compliance
+rule, not by preference. **And one question the spec did not
+anticipate**: the census says the phase's second headline (the lanes)
+is worth ~125 of bill in total while remembered PRODUCTION figures are
+worth thousands — but the one known route to crude-only production by
+country (EIA IES) has changed shape and is now a recorded failed hunt.
+So the choice is whether M57 proceeds as scoped (Europe + the one
+sourced lane) or the phase re-scopes to chase production first.

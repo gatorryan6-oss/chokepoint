@@ -78,5 +78,65 @@ def main():
     print("  underground storage, and Japan's SBL is procurement).")
 
 
+# ===================================================================== #
+#  M56: the same screen, re-run against what the M56 hunt landed
+# ===================================================================== #
+
+def m56():
+    """The M56(e) re-screen. M50's screen above is left EXACTLY as it was
+    — it is the record of what M50 saw — and this re-runs the same
+    arithmetic against two things M56 landed: the CORRECTED European
+    demand (the double count, confirmed) and the sourced Eurostat
+    openings under the recommended Annex III mapping.
+
+    The dataset itself is unchanged; that is M57's job. This says what
+    the verdict BECOMES, which is what the stop needs.
+    """
+    world = load(ROOT / "data" / "world.json")
+    stage = ROOT / "data" / "m56_staging"
+    recon = json.loads((stage / "reconciliation.json").read_text("utf-8"))
+    mapping = recon["recommended"]
+    openings = recon["split"]["by_mapping"][mapping]
+
+    print()
+    print("M56(e) RE-SCREEN — the same rows, after the M56 hunt")
+    print("=" * 72)
+    print(f"  demand corrected for the double count; openings from "
+          f"Eurostat under mapping ({mapping})")
+    print()
+    print(f"{'node':14s} {'comm':9s} {'level was':>10s} {'level now':>10s} "
+          f"{'tank was':>9s} {'tank now':>9s}  verdict")
+
+    three = sum(world.node(n).consumption.get("crude_oil", 0.0)
+                for n in ("united_kingdom", "turkey", "norway"))
+    eu = ("europe_nw", "europe_med")
+    cons_now = sum(world.node(n).consumption.get("crude_oil", 0.0)
+                   for n in eu)
+    for nid in eu:
+        n = world.node(nid)
+        cons = n.consumption["crude_oil"]
+        prod = n.production.get("crude_oil", 0.0)
+        share = cons / cons_now
+        fixed = cons - three * share
+        was = max(max(0.0, cons - prod) * 90 / 365, cons * 61 / 365)
+        now = max(max(0.0, fixed - prod) * 90 / 365, fixed * 61 / 365)
+        tank_was = sum(s.capacity for s in n.stores.get("crude_oil", []))
+        tank_now = openings[nid]
+        verdict = ("FEASIBLE" if now <= tank_now + 1e-9
+                   else f"INFEASIBLE (needs {now / tank_now:.1f}x)")
+        print(f"{nid:14s} {'crude_oil':9s} {was:10.2f} {now:10.2f} "
+              f"{tank_was:9.2f} {tank_now:9.2f}  {verdict}")
+
+    print()
+    print("  united_kingdom / turkey: obligations NOT carried — their rules")
+    print("  are IEA-based (the UK left the Directive at Brexit) and only")
+    print("  search-summary tier this session; iea.org refused every fetch.")
+    print("  norway: net exporter, vacuous by construction.")
+    print("  The M50 CURATORIAL cause above is now CLOSED for the two EU")
+    print("  nodes and stands open for the UK and Türkiye.")
+
+
 if __name__ == "__main__":
     main()
+    if "--m56" in sys.argv:
+        m56()

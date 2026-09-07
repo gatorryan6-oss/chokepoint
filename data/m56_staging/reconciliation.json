@@ -1,0 +1,87 @@
+{
+ "what": "M56(c): the reconciliation table. The human's ONE choice at the M56 stop is which mapping M57 carries.",
+ "generated": "2026-09-06",
+ "eurostat": {
+  "month": "2025-12",
+  "held_all_oil_mt": 107.737996,
+  "held_crude_mt": 43.722249000000005,
+  "products_mt": 64.01574699999999,
+  "total_stock_mt": 154.24107899999998,
+  "commercial_mt": 46.50308299999999,
+  "eu_own_minimum_mt": 93.49959600000001,
+  "eu_cover_ratio": 1.1522830109340791
+ },
+ "obligation": {
+  "double_counted_mt": 115.28580821917808,
+  "corrected_mt": 89.20215616438357,
+  "eu_published_minimum_mt": 93.49959600000001,
+  "corrected_vs_published": 0.9540378780287303,
+  "note": "the corrected figure and the EU's own published minimum agree from independent data, which is the double count confirmed a third time \u2014 in the law's arithmetic, after EIA's two documents."
+ },
+ "annex_iii_factor": 1.065,
+ "mappings": [
+  {
+   "key": "i",
+   "name": "all-oil tonnage, 1:1",
+   "mt": 107.737996,
+   "ratio_to_obligation": 1.2077958721250885,
+   "compliant": true,
+   "rationale": "the Directive's subject as Eurostat reports it, taken at face value into the model's single oil commodity"
+  },
+  {
+   "key": "ii",
+   "name": "crude component only",
+   "mt": 43.722249000000005,
+   "ratio_to_obligation": 0.4901478941767702,
+   "compliant": false,
+   "rationale": "only the barrels that ARE crude; the strictest reading of the model's commodity"
+  },
+  {
+   "key": "iii",
+   "name": "crude oil equivalent (Annex III)",
+   "mt": 111.899019555,
+   "ratio_to_obligation": 1.2544429906917294,
+   "compliant": true,
+   "rationale": "crude + products x 1.065, the Directive's OWN unit, quoted verbatim in the staging"
+  },
+  {
+   "key": "iv",
+   "name": "all-oil scaled by the demand basis",
+   "mt": 81.7408175652,
+   "ratio_to_obligation": 0.9163547281813048,
+   "compliant": false,
+   "rationale": "x0.7587 \u2014 stock treated the way M1 treated demand"
+  }
+ ],
+ "recommended": "iii",
+ "split": {
+  "europe_nw_share": 0.6001488418147743,
+  "by_mapping": {
+   "i": {
+    "europe_nw": 64.65883351884479,
+    "europe_med": 43.07916248115521
+   },
+   "ii": {
+    "europe_nw": 26.239857098887178,
+    "europe_med": 17.482391901112827
+   },
+   "iii": {
+    "europe_nw": 67.15606698614204,
+    "europe_med": 44.74295256885796
+   },
+   "iv": {
+    "europe_nw": 49.05665699074755,
+    "europe_med": 32.684160574452456
+   }
+  }
+ },
+ "commercial_layer": {
+  "total_mt": 46.50308299999999,
+  "europe_nw": 27.908771403266314,
+  "europe_med": 18.594311596733675
+ },
+ "current_model": {
+  "europe_nw_mt": 12.1273,
+  "europe_med_mt": 8.0799
+ }
+}

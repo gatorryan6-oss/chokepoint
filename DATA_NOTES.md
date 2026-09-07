@@ -5453,3 +5453,232 @@ against the unrounded floor at tolerance 1e-6, reading all eleven
 at-floor months as misses (`months_at_floor_exactly: 0`). Tolerance
 corrected to 1e-3; the retrial fields recomputed in place from a fresh
 solve; no other scorecard field touched.
+
+
+## M56 findings memo — Phase 12 sourcing pass: Europe, the lanes, and the census that reordered the hunt (2026-09-06)
+
+The Phase 12 hunt, staged in `data/m56_staging/` and wired into
+NOTHING. Three things landed and one of them was not on the list.
+
+### THE DOUBLE COUNT IS CONFIRMED — and it is why Europe never fitted its own law
+
+The M50 screen said the EU's 2009/119 obligation was INFEASIBLE at
+current curation, and read the cause as CURATORIAL (Europe carries only
+its strategic layer). That was half right. The other half is an
+arithmetic error in the demand side, suspected when this phase was
+scoped and now confirmed from **two independent EIA documents**:
+
+* `eia_ieo_appm` (retrieved as PDF, read via pypdf), verbatim:
+  "Region 4—OECD Europe: Austria, Belgium, Czech Republic, Denmark,
+  Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Ireland,
+  Italy, Luxembourg, Netherlands, **Norway**, Poland, Portugal,
+  Slovakia, Slovenia, Spain, Sweden, Switzerland, **Turkey**, **United
+  Kingdom**."
+* `eia_steo_3a_2026_08` footnote (d) — **the very table the dataset's
+  13.43 Mb/d came from** — lists the same three among OECD's members.
+
+The dataset assigns 100% of OECD Europe's 13.43 Mb/d to europe_nw
+(60%) and europe_med (40%), and then gives united_kingdom, turkey and
+norway their own consumption on top. Those three are INSIDE the
+aggregate. European crude demand is overstated by 105.8 Mt/yr.
+
+**The law's own arithmetic confirms it a third time.** The obligation
+this model computes for its two EU nodes:
+
+| | consumption | net imports | 90d NI | 61d cons | obligation |
+|---|---:|---:|---:|---:|---:|
+| as it stands | 507.4 | 467.5 | 115.29 | 84.80 | **115.29** |
+| corrected | 401.6 | 361.8 | 89.20 | 67.12 | **89.20** |
+
+The EU publishes its own answer: summing every member state's
+`STK_MIN_CAL` at December 2025 gives **93.5 Mt**. The corrected model
+lands at 89.20 — **4.6% apart, from wholly independent data** — while
+the uncorrected figure is **1.23x** the real obligation. A dataset bug
+invisible since M1 becomes legible the moment a sourced law is asked of
+it, which is the argument for carrying laws as data.
+
+*Note in the opposite direction, stated not fixed*: OECD Europe also
+covers Switzerland, Iceland and Israel, for which this model has no
+node. Adding nodes is a graph change, so the residual is a curation
+call at M57.
+
+### EUROSTAT, FETCHED DIRECTLY — the M50 failed hunt, closed
+
+M50 saw Europe's stocks only through a search-result summary, and its
+own failed-hunts note demanded a direct fetch before any re-curation.
+Done: Eurostat's dissemination API, pulled per member state at
+**December 2025 — the dataset's own baseline month**, not May 2025.
+
+| | Mt |
+|---|---:|
+| emergency stock, all oil | 107.7 |
+| of which crude | 43.7 (40.6%) |
+| of which products | 64.0 |
+| total stock (emergency + commercial) | 154.2 |
+| the EU's own calculated minimum | 93.5 |
+
+The EU is compliant, cover ratio **1.15x**. That fact is what makes the
+mapping decidable rather than arguable. Sweden does not report at the
+baseline month and is carried from November 2025, stated rather than
+interpolated.
+
+### THE MEASURE TRAP, SEVENTH APPEARANCE — and the Directive resolves it itself
+
+`eurlex_2009_119` Annex III, verbatim, method (a): "include all other
+stocks of the petroleum products ... and calculate the crude oil
+equivalent by multiplying the quantities by a factor of **1,065**";
+method (b) uses a narrower product list at **1,2**. Annex I computes net
+imports as crude + NGL + feedstocks, less **4% for naphtha yield**, plus
+other products at 1,065, marine bunkers excluded.
+
+So the Directive's unit IS crude oil equivalent, and the four candidate
+mappings score like this against the corrected 89.20 Mt obligation:
+
+| | mapping | Mt | vs obligation | verdict |
+|---|---|---:|---:|---|
+| i | all-oil tonnage, 1:1 | 107.7 | 1.21x | COMPLIANT |
+| ii | crude component only | 43.7 | 0.49x | **NON-COMPLIANT** |
+| iii | **crude oil equivalent (Annex III)** | **111.9** | **1.25x** | **COMPLIANT** |
+| iv | all-oil x the 0.7587 demand basis | 81.7 | 0.92x | **NON-COMPLIANT** |
+
+**(ii) and (iv) make a compliant Europe read as non-compliant, so by
+the phase's decision 2 they are wrong mappings, not findings about
+Europe.** (i) and (iii) both reproduce compliance; **(iii) is
+recommended** because it is the Directive's own unit, computed with the
+Directive's own factor, on the Directive's own subject.
+
+Under (iii), split by the same demand share M24 used (60/40):
+europe_nw **67.2 Mt**, europe_med **44.7 Mt** — against 12.1 and 8.1
+today, so Europe's crude stock rises **5.5x**. That is the M24
+strategic-layer-only gap, quantified and closed. A second `commercial`
+layer of 46.5 Mt (27.9 / 18.6) sits beside it, carrying no obligation,
+exactly as the US and China already have two layers.
+
+### THE LEVERAGE CENSUS — and it overturned this phase's own prediction
+
+`tools/m56_leverage.py` perturbs every one of the 83 recollection
+figures by ±20% and re-solves, **in two worlds**: the baseline and the
+frozen 2026 Hormuz scenario. The second world is not optional — no
+tranche sits at its bound when nobody is short, so a baseline-only
+census would rank the entire Phase 4 sourcing effort at exactly zero.
+
+**The spec predicted the lanes would be near the top. They are not.**
+The six remembered pipeline ceilings rank **25, 26, 27, 78, 80 and 83
+of 83**, and the largest moves the bill by 14.93 on 34,200 — 0.04%.
+What is actually load-bearing is remembered **production**:
+
+| figure | value | worst bill move | of which baseline |
+|---|---:|---:|---:|
+| norway.production.crude_oil | 89.63 | **6,829.48** | 157.89 |
+| argentina.production.crude_oil | 39.84 | 2,954.51 | 0.00 |
+| united_kingdom.production.crude_oil | 34.86 | 2,661.13 | 66.88 |
+| india.production.crude_oil | 34.86 | 2,624.67 | 24.27 |
+| qatar.production.crude_oil | 64.73 | 1,592.29 | 6.66 |
+| australia.production.crude_oil | 14.94 | 1,147.62 | 33.68 |
+| LNG switchable stop-price (group of 4) | 303.01 | 613.76 | 0.00 |
+
+Norway alone is **20% of the bill**. And the baseline column is the
+argument for the two-world design: argentina and the LNG stop-prices
+move the undisturbed world by exactly nothing.
+
+Two further readings. **47 of 83 leaves move the bill by less than
+1e-6 in both worlds** — genuinely inert, recorded so they are never
+hunted again; the crude core stop-price (1,000/t, copied to 31 nodes)
+is among them even as a group, so M19.5's value never binds in either
+world. And **6 leaves are UNPERTURBABLE**: the LNG tranche shares,
+where the loader refuses a mutant whose shares no longer sum to 1. They
+are rows carrying the loader's own message, never a crash — the
+behaviour the phase spec required.
+
+### THE CENSUS'S BLIND SPOT, MEASURED — an absent ceiling has no leaf to perturb
+
+The five overland lanes have carried no capacity since M13, so the
+census cannot see them at all. Their own probe — give each a ceiling at
+half what it carries, re-solve:
+
+| lane | carries Mt/yr | bill at half ceiling |
+|---|---:|---:|
+| canada__united_states | 24.72 | +49.63 |
+| russia__china | 27.81 | +24.67 |
+| caspian__china | 46.08 | +23.25 |
+| caspian__europe_med | 0.00 | nothing to bind |
+| caspian__turkey | 0.00 | nothing to bind |
+
+**The three that carry anything are worth ~97.5 between them, about
+3.5x the ~28 the six remembered PIPELINE ceilings are worth.** The blind
+spot is bigger than what the census could see — and it explains why a
+pipeline ceiling barely bites: `caspian__china__pipe` is SATURATED in
+the baseline (19.92 of 19.92) yet moving it ±20% moves the bill only
+±7.17, because the cargo simply rides its uncapped overland twin. **You
+cannot make a pipeline ceiling bite while its overland twin has none.**
+
+### THE LANES — one primary source, one search-tier, five still absent
+
+* **`caspian__china__pipe`: 17.5 Mt/yr**, from KazTransOil's own press
+  release (`kaztransoil_2026`, fetched directly): "the actual
+  throughput capacity of the Atasu-Alashankou trunk oil pipeline
+  reached 17.5 million tonnes of crude oil per year". The often-quoted
+  20 Mt/yr is the design aspiration. This is BELOW the model's 19.92
+  ceiling and below what the baseline currently pushes through it, so
+  it is a **re-baseline** under decision 6, not a free swap.
+* **`russia__china__pipe`: 30 Mt/yr** for the Skovorodino–Mohe branch
+  (15 from 2011, doubled from 1 January 2018) — the model carries
+  **79.67**, 2.7x too high. Baseline flow is 24.86, under 30, so the
+  correction does not move the baseline; it roughly halves how much
+  crude can escape east when a strait shuts, which is the regime this
+  model exists to run. **SEARCH-SUMMARY TIER — not carried without an
+  operator figure.**
+* No throughput figure was retrieved for any of the five overland
+  corridors. They keep `capacity: null` and the failed hunt is recorded.
+
+### FAILED HUNTS, recorded so they are not repeated
+
+* **EIA International Energy Statistics: M9's route is GONE.** The
+  series ids M9 recorded (`INTL.<product>-<activity>-<ISO3>-<unit>.A`)
+  now return empty, and the page's own API has moved to opaque bitmask
+  parameters (`location32=…`, `products32=g`) — watched live in the
+  browser to confirm. The `products/` and `activities/` endpoints still
+  answer, so the host is fine; the series addressing changed. **This
+  blocks the census's top finding.** Re-open it by capturing a request
+  from the page with a single country selected.
+* **`iea.org`: HTTP 403 on the UK and Türkiye legislation pages** —
+  third phase running (M11, M50, M56). Treat as unfetchable and stop
+  trying.
+* **STEO Table 3d does NOT break out non-OPEC+ countries.** Read via
+  pypdf, row by row: Norway, the UK, Argentina, India, Qatar and
+  Australia sit inside "Non-OPEC+ excluding United States". This is WHY
+  those figures were left on the recollection tier at M1, and it means
+  3d can never close them.
+* **The Energy Institute Statistical Review** would cover every missing
+  producer in one workbook, but its oil-production series is crude+NGL
+  — total liquids, the M1 measure trap exactly. **Not used**: a
+  wrong-measure figure is worse than a remembered one.
+* **No European crude tank capacity retrieved**, so the Europe stores
+  keep M24's `capacity = opening` rule and stay frozen — the phase's
+  decision 5 prediction stands, and M57 will measure it.
+
+### The UK and Türkiye: rules found, tier insufficient, obligations NOT carried
+
+The UK left the Directive at Brexit and is governed by the IEA's
+90-day net-import rule, discounted 25% to 67.5 days for North Sea
+production; Türkiye holds 90 days of net imports under Petroleum Market
+Law No. 5015 Art. 16. **Both are search-summary tier only**, because
+iea.org refused every fetch. Under the phase's own rule a mandate is not
+carried without a sourced subject, so neither is carried — the M50
+CURATORIAL cause closes for the two EU nodes and stays open for these
+two.
+
+### The M56(e) re-screen, and what the stop asks
+
+Re-running M50's screen against the corrected demand and the mapping
+(iii) openings (`python tools/m50_screen.py --m56`):
+
+| node | level was | level now | tank was | tank now | verdict |
+|---|---:|---:|---:|---:|---|
+| europe_nw | 67.72 | 52.06 | 12.13 | 67.16 | **FEASIBLE** |
+| europe_med | 47.57 | 37.14 | 8.08 | 44.74 | **FEASIBLE** |
+
+Both European rows flip from INFEASIBLE to FEASIBLE. **The human's one
+question at the stop is the mapping** — (iii) recommended, (i) the
+live alternative; (ii) and (iv) are ruled out by the compliance rule
+rather than by preference.
