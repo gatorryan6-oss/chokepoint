@@ -6009,3 +6009,111 @@ cover read 3.3 where M24 measured 0.5**, which is the strategic-layer
 caveat closed on screen. The 2026 timed scenario through `/api/shock`
 returns the engine's own figures: bill 36,296.6 → 38,648.9, shortage
 after **0**. Zero console errors.
+
+
+## M58.5 — the ESPO ceiling: the recollection was the wrong pipe (2026-09-07)
+
+M58 left one item at the top of its hunt list: `russia__china__pipe` ran
+SATURATED in the baseline at a `recollection` ceiling of 1.6 Mb/d
+(79.6726 Mt/yr), and the M56 hunt had measured the real figure at
+roughly a third of that but reached it only at search-summary tier, so
+it was not carried. This closes it.
+
+### WHY THE REMEMBERED NUMBER WAS SO FAR OUT — it was a different pipe
+
+79.67 Mt/yr is almost exactly **80 mtpa, the ESPO TRUNK line's phase-I
+capacity** (Tayshet to Skovorodino, entirely inside Russia). That trunk
+feeds two things: the spur into China, and the Pacific port at Kozmino,
+from which crude leaves **by sea**. The recollection took the trunk's
+throughput and labelled it "ESPO-scale overland crude capacity", which
+let the whole ESPO system reach China overland.
+
+The pipeline that actually crosses into China is the **Skovorodino–Mohe
+spur: 30 mtpa, 63 km, owner Transneft, operator Transneft-Vostok,
+status Operating** (`gem_espo_2026`, fetched and read directly). Its
+companion page gives the structure that corroborates it: the trunk at
+80 mtpa phase I and 50 mtpa phase II, and the two Chinese-side lines at
+15 mtpa (2011) + 15 mtpa (2018), summing to the same 30.
+
+**Sourcing tier, stated plainly**: Global Energy Monitor is a
+documented secondary database, retrieved and read this session, citing
+energybase.ru and S&P Global Commodity Insights for the capacity.
+Transneft's own pages were not retrieved. That is materially better
+than the search-summary tier which kept this figure out at M56 — a
+named database entry with named citations, consulted directly — and it
+is labelled for exactly what it is rather than dressed as the operator.
+
+### WHY 30 AND NOT 40 — the transit route rides a line already capped
+
+Russia also pipes roughly 10 Mt/yr to China **in transit through
+Kazakhstan**, which is real Russia-to-China pipeline flow and would
+argue for ~40. It is deliberately not carried, for a reason about the
+graph rather than the geology: that crude physically rides the
+Atasu–Alashankou line, which this model caps separately at 17.5
+(`caspian__china__pipe`, M57), and there is no `russia → caspian` edge
+to carry it. Folding it in here would invent capacity the ground does
+not have — **30 + 17.5 = 47.5 matches reality's direct-plus-shared
+total, where 40 + 17.5 would overstate it by ten million tonnes a
+year.** The transit route is out of scope, said on the face of the
+entry rather than absorbed into the wrong asset.
+
+### WHAT IT MOVED
+
+| | before | after |
+|---|---:|---:|
+| bill | 36,296.5862 | **36,327.3832** (+30.7970, +0.085%) |
+| carrying charge | 24,048.1100 | 24,048.1100 (**+0.0000**) |
+| freight | 12,248.4762 | **12,279.2732** (+30.7970) |
+| unmet demand | 0.000000 | 0.000000 |
+
+Eight lanes moved, and they tell one story:
+
+| lane | before | after |
+|---|---:|---:|
+| russia__china__pipe | 79.673 | **30.000** |
+| russia__europe_nw__pipe | 18.042 | **67.714** |
+| west_africa__europe_nw | 50.093 | 0.420 |
+| iraq__europe_med | 12.453 | 62.126 |
+| qatar__china | 7.390 | 53.400 |
+| qatar__europe_med | 46.010 | 0.000 |
+| oman__china | 0.000 | 3.663 |
+| oman__europe_med | 38.342 | 34.679 |
+
+**The 49.673 Mt that can no longer reach China overland goes WEST
+instead** — Russian crude to Europe by pipe rises by exactly that
+figure — and the West African and Qatari cargoes it displaces in Europe
+sail east to serve China. Every quantity in the chain is 49.673 or its
+partner, because the ceiling is what moved and the LP simply re-sorted
+around it. The whole cost of that re-sorting is **30.80, all freight**:
+the alternatives existed and were barely dearer, which is why a ceiling
+this wrong went unnoticed for so long.
+
+### THE MODEL'S BINDING PIPELINES ARE NOW BOTH SOURCED
+
+| lane | flow / ceiling | tier |
+|---|---:|---|
+| caspian__china__pipe | 17.500 / 17.500 (SATURATED) | `kaztransoil_2026` |
+| russia__china__pipe | 30.000 / 30.000 (SATURATED) | `gem_espo_2026` |
+| russia__europe_nw__pipe | 67.714 / 74.693 (90.7%) | **`recollection`** |
+| caspian__turkey__pipe | 36.578 / 59.754 (61.2%) | `recollection` |
+| canada__united_states__pipe | 70.804 / 199.181 (35.6%) | `recollection` |
+| russia__ukraine__pipe | 5.066 / 14.939 (33.9%) | `recollection` |
+
+M58's warning is discharged: no remembered ceiling binds the baseline
+any more. **The new top of the hunt is `russia__europe_nw__pipe`**,
+which this very reroute pushed from 24% to **90.7%** of a recollection
+ceiling — the residual Druzhba/Baltic figure. Fixing one wrong pipe
+moved the load onto the next unsourced one, which is what a hunt list
+is for.
+
+### What did NOT move
+
+**No direction test failed.** Every backtest's finding survived: the
+strait's ceiling identity, the grain cycle, the mandate's cost and
+floor, the value of foresight, the implied fear, the rolling hazard.
+Four pins moved and all four are the same arithmetic — the freight half
+of the bill rose by 30.80 and the documentary dual split moved with it
+(the invariant sum is **983.2133 for the sixth dataset running**). The
+baseline still feeds itself, nothing saturates among chokepoints, and
+the carrying charge did not move by a single unit, because no store was
+touched.

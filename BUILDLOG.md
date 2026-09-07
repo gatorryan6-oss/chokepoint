@@ -18,8 +18,24 @@ Entry format:
 
 ## Current state
 
-- **PHASE 12 IS COMPLETE (M56-M58 all committed, 2026-09-06), and it
-  STOPS HERE for the human's confirmation before Phase 13.** The
+- **M58.5 (2026-09-07) closed M58's top hunt item**, at the human's
+  "fix russia__china__pipe next". **The recollection was the WRONG
+  PIPE**: 79.67 Mt/yr is the ESPO TRUNK's 80 mtpa, which feeds both the
+  China spur and the Pacific port at Kozmino — the pipe that actually
+  crosses the border is the Skovorodino-Mohe spur at **30 mtpa**
+  (`gem_espo_2026`, a consulted database citing energybase.ru and S&P
+  Global; tier stated). Kazakhstan transit refused for a graph reason,
+  written at the entry: 30 + 17.5 matches reality, 40 + 17.5 would
+  invent capacity. Bill 36,296.5862 -> **36,327.3832**, +30.80 ALL
+  FREIGHT, carry moved 0.0000; 49.673 Mt of Russian crude goes west
+  instead of east and the cargoes it displaces sail to China. **Both
+  binding pipelines are now SOURCED and no recollection ceiling binds
+  the baseline** — the new top of the hunt is `russia__europe_nw__pipe`,
+  which this reroute pushed from 24% to **90.7%** of its recollection
+  ceiling. No direction test failed.
+- **PHASE 12 IS COMPLETE (M56-M58 all committed, 2026-09-06; M58.5
+  2026-09-07), and it STOPS HERE for the human's confirmation before
+  Phase 13.** The
   re-run's verdict: **12 rows held, 9 moved as predicted, 0
   unexplained**, with the expectation written per row BEFORE the number
   was read. Two rows caught the expectation out and both are recorded:
@@ -5024,3 +5040,77 @@ sourced lane) or the phase re-scopes to chase production first.
 
 **PHASE 12 IS COMPLETE (M56–M58 all committed, 2026-09-06), and it
 STOPS HERE for the human's confirmation before Phase 13.**
+
+
+## 2026-09-07 — M58.5: The ESPO ceiling — the recollection was the wrong pipe
+
+- Shipped: `russia__china__pipe` re-ceilinged **79.6726 → 30.0 Mt/yr**
+  from `gem_espo_2026`, retrieved and read this session; a source
+  registry entry stating its tier on its face; four pins re-pinned with
+  reasoning; `snapshots/current.json` re-frozen at **36,327.3832**;
+  every scorecard regenerated. Suite green; `verify.py --restart` PASS.
+  A decimal milestone after a completed phase, at the human's "fix
+  russia__china__pipe next" — the first item on M58's own hunt list.
+- **THE REMEMBERED NUMBER WAS A DIFFERENT PIPE, which is why it was 2.7x
+  out.** 79.67 Mt/yr is almost exactly **80 mtpa, the ESPO TRUNK's
+  phase-I capacity** (Tayshet–Skovorodino, inside Russia) — and that
+  trunk feeds BOTH the China spur AND the Pacific port at Kozmino, from
+  which crude leaves BY SEA. The recollection took the trunk's
+  throughput and called it "ESPO-scale overland crude capacity", so the
+  model let the whole ESPO system reach China overland. The pipe that
+  actually crosses the border is the **Skovorodino–Mohe spur: 30 mtpa,
+  63 km, Transneft, operated by Transneft-Vostok, Operating**. The
+  companion page corroborates the structure: trunk 80 mtpa phase I / 50
+  phase II, and the two Chinese-side lines 15 mtpa (2011) + 15 (2018),
+  summing to the same 30.
+- **THE TIER IS STATED, not dressed up.** Global Energy Monitor is a
+  documented secondary database, fetched and read directly, citing
+  energybase.ru and S&P Global Commodity Insights. Transneft's own
+  pages were not retrieved. Materially better than the search-summary
+  tier that kept this figure out at M56 — a named entry with named
+  citations, consulted — and labelled as exactly that.
+- **WHY 30 AND NOT 40, a graph argument rather than a geological one.**
+  Russia also pipes ~10 Mt/yr to China in TRANSIT THROUGH KAZAKHSTAN,
+  real Russia-to-China pipeline flow. Not carried: that crude rides the
+  Atasu–Alashankou line, capped separately at 17.5 since M57, and there
+  is no `russia → caspian` edge to carry it. **30 + 17.5 = 47.5 matches
+  reality's direct-plus-shared total; 40 + 17.5 would invent ten
+  million tonnes a year of capacity the ground does not have.** Out of
+  scope, said on the entry.
+- **WHAT IT MOVED: bill 36,296.5862 → 36,327.3832** (+30.7970,
+  +0.085%), **all freight — the carrying charge moved by 0.0000**, no
+  store having been touched. Eight lanes moved and every quantity in
+  the chain is 49.673 or its partner: the crude that can no longer
+  reach China overland goes WEST (`russia__europe_nw__pipe` 18.042 →
+  67.714, +49.673 exactly), and the West African and Qatari cargoes it
+  displaces in Europe sail east to China (`qatar__china` 7.390 →
+  53.400, `west_africa__europe_nw` 50.093 → 0.420). The whole cost of
+  that re-sorting is 30.80, which is why a ceiling this wrong survived
+  so long: the alternatives existed and were barely dearer.
+- **M58'S WARNING IS DISCHARGED — both binding pipelines are now
+  SOURCED.** `caspian__china__pipe` 17.500/17.500 (`kaztransoil_2026`)
+  and `russia__china__pipe` 30.000/30.000 (`gem_espo_2026`) are the two
+  saturated lanes, and no recollection ceiling binds the baseline any
+  more. **The new top of the hunt is `russia__europe_nw__pipe`**, which
+  this very reroute pushed from 24% to **90.7%** of its recollection
+  ceiling (the residual Druzhba/Baltic figure). Fixing one wrong pipe
+  moved the load onto the next unsourced one, which is what a hunt list
+  is for.
+- **NO DIRECTION TEST FAILED.** Every backtest's finding survived: the
+  strait ceiling identity, the grain cycle, the mandate's cost and
+  floor, the value of foresight, the implied fear, the rolling hazard.
+  Four pins moved and all four are the same arithmetic — the freight
+  half rose by 30.80 and the documentary dual split moved with it, the
+  invariant sum landing on **983.2133 for the sixth dataset running**.
+  Baseline feeds itself; no chokepoint saturates.
+- Deferred: nothing.
+- Open bugs: none.
+- Decisions:
+  * **A capacity correction is carried at the tier that is actually
+    available, with the tier named** — the M56 rule ("a ceiling is not
+    changed on a search summary") is satisfied by a consulted database
+    with citations, not only by an operator page. What the rule forbids
+    is an unlabelled figure, not a secondary one.
+  * **The Kazakhstan transit is refused for a modelling reason, not a
+    sourcing one**, and the distinction is written at the entry so the
+    next person does not "complete" the figure to 40.

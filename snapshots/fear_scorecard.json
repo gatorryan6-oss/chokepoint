@@ -115,10 +115,10 @@
   ]
  },
  "implied_p_interval": [
-  0.17432,
-  0.17441
+  0.17119,
+  0.17129
  ],
- "implied_p_midpoint": 0.17437,
+ "implied_p_midpoint": 0.17124,
  "plateau_identity": {
   "lng_plateau_mt": 12.537,
   "lng_seam_gain_mt": 11.409,
@@ -159,28 +159,28 @@
   "rolling_fear_gap": "once the branch resolves quiet, the model retires its fear for the year and the tanks dump \u2014 reality rolls the fear forward month after month. A one-branch model holds through the SHARED months only; the observed March level needs next month's fear, which is rolling-horizon territory, recorded as out of scope."
  },
  "insurance_table": {
-  "p": 0.17437,
-  "hedged_no_event": 36593.21,
-  "hedged_event": 39112.33,
-  "fearless_no_event": 36296.59,
-  "fearless_event_solve_surprise": 50980.53,
-  "premium_paid_in_quiet_years": 296.62,
-  "loss_avoided_in_the_loud_one": 11868.2,
-  "break_even_p": 0.02438,
+  "p": 0.17124,
+  "hedged_no_event": 36622.84,
+  "hedged_event": 39145.45,
+  "fearless_no_event": 36327.38,
+  "fearless_event_solve_surprise": 51018.79,
+  "premium_paid_in_quiet_years": 295.45,
+  "loss_avoided_in_the_loud_one": 11873.33,
+  "break_even_p": 0.02428,
   "unmet_hedged_event_mt": 0,
   "unmet_fearless_event_mt": 31.594
  },
  "sensitivity": {
   "lng_carry_+20%": {
    "implied_p_interval": [
-    0.24941,
-    0.24951
+    0.24648,
+    0.24658
    ]
   },
   "lng_carry_-20%": {
    "implied_p_interval": [
-    0.09922,
-    0.09927
+    0.0958,
+    0.09585
    ]
   },
   "window_-1_month": {

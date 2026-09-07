@@ -168,7 +168,7 @@
     ],
     "referee_measured": 80.029633,
     "referee_dual_sum": 80.029633,
-    "referee_gap": 1.5142859410843812e-08,
+    "referee_gap": 2.2418817025027238e-08,
     "reading": "deep-empty months price at the full cryo rent (17.2542/t-month); December's column dual belongs to the closing bound, mandate 0"
   },
   "rider": {
@@ -190,7 +190,7 @@
           12.471,
           10.217
         ],
-        "cost": 36296.5862,
+        "cost": 36327.3832,
         "unmet_mt": 0
       },
       {
@@ -210,7 +210,7 @@
           12.471,
           10.217
         ],
-        "cost": 37256.9896,
+        "cost": 37277.8644,
         "unmet_mt": 0
       },
       {
@@ -230,7 +230,7 @@
           12.471,
           10.217
         ],
-        "cost": 37493.8493,
+        "cost": 37481.5505,
         "unmet_mt": 0
       },
       {
@@ -250,7 +250,7 @@
           18.423,
           10.217
         ],
-        "cost": 38536.9269,
+        "cost": 38561.0828,
         "unmet_mt": 0
       },
       {
@@ -265,12 +265,12 @@
           15.213,
           18.298,
           20.36,
-          22.811,
-          24.476,
-          25.772,
+          22.83,
+          24.495,
+          25.791,
           10.217
         ],
-        "cost": 39740.6563,
+        "cost": 39754.1602,
         "unmet_mt": 0
       },
       {
@@ -290,7 +290,7 @@
           28.643,
           10.217
         ],
-        "cost": 40178.8444,
+        "cost": 40203.8065,
         "unmet_mt": 0
       },
       {
@@ -310,7 +310,7 @@
           30.774,
           10.217
         ],
-        "cost": 40478.2275,
+        "cost": 40505.756,
         "unmet_mt": 0
       }
     ],
@@ -343,5 +343,5 @@
     "japan's observed hold remains explained by NO law (sourced absence, meti_aperc_2025) \u2014 fear and commerce, which Phase 10 priced and this phase does not touch",
     "obligations that change with the year (korea's 2026-05-29 cut to 20 days) are outside a single-year world"
   ],
-  "runtime_seconds": 432.1
+  "runtime_seconds": 617.8
 }

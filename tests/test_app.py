@@ -599,8 +599,13 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # number by EXACTLY zero: a store whose capacity equals its opening
     # is frozen, so all 3,038.9 of its cost is rent (tools/
     # m57_decompose.py measures the two apart). See DATA_NOTES M56/M57.
-    assert bill["freight_before"] == pytest.approx(12256.9, abs=0.1)
-    assert bill["freight_after"] == pytest.approx(12563.8, abs=0.1)
+    # RE-PINNED at M58.5 (12,256.9 -> 12,287.7): the sourced ESPO spur
+    # ceiling (30 Mt/yr, gem_espo_2026) replaced a recollection that was
+    # the ESPO TRUNK's 80 mtpa, so 49.673 Mt of Russian crude that used
+    # to reach China overland now sails or goes west instead. Freight
+    # rises 30.80; the rent half does not move at all.
+    assert bill["freight_before"] == pytest.approx(12287.7, abs=0.1)
+    assert bill["freight_after"] == pytest.approx(12572.3, abs=0.1)
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
         "the freight percentage must be larger than the rent-diluted one; "
@@ -611,7 +616,10 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # (-942.3), so the SAME reroute is now a smaller share of a
     # differently-composed bill. The inequality above is the invariant;
     # this figure is the record.
-    assert bill["freight_pct"] == pytest.approx(2.50, abs=0.05)
+    # RE-PINNED at M58.5 (2.50 -> 2.32): Suez still costs the same
+    # detour, but the freight half of the bill grew by the ESPO
+    # reroute, so the same detour is a smaller share of it.
+    assert bill["freight_pct"] == pytest.approx(2.32, abs=0.05)
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -643,7 +651,10 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # same figure the undisturbed bill moved by, because neither change
     # is about gas. THE 28.9 Mt ASIAN LNG SHORTAGE IS AGAIN UNCHANGED,
     # which is the whole reason this pin is allowed to move.
-    assert vm["report"]["bill"]["after"] == pytest.approx(44874.5, abs=0.1)
+    # RE-PINNED at M58.5 (44,874.5 -> 44,905.3): +30.80, the same
+    # freight the ESPO ceiling costs the undisturbed world. The 28.9 Mt
+    # Asian LNG shortage, this test's real cargo, is unchanged AGAIN.
+    assert vm["report"]["bill"]["after"] == pytest.approx(44905.3, abs=0.1)
     b = vm["report"]["bill"]
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (

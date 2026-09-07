@@ -61,6 +61,13 @@
       "retrieved": "2026-08-30 (search-result summaries; the IEA policy pages 403'd — one tier below a direct retrieval, and DATA_NOTES M50 says so)",
       "used_for": "korea's refiner stockholding obligation, 40 days of sales in the 2025 baseline year (cut to 20 days effective 2026-05-29 as part of the IEA action for the 2026 event)"
     },
+    "gem_espo_2026": {
+      "title": "Global Energy Monitor — Skovorodino-Mohe Oil pipeline: capacity 30 mtpa, length 63 km, start year 2010, owner Transneft, operator Transneft-Vostok, status Operating. The companion ESPO page gives the trunk's phase I at 80 mtpa and phase II at 50 mtpa, and the Chinese-side pair as 15 mtpa (2011) + 15 mtpa (2018).",
+      "url": "https://www.gem.wiki/Skovorodino-Mohe_Oil_pipeline",
+      "published": "GEM pipeline database entry",
+      "retrieved": "2026-09-07",
+      "used_for": "the russia__china__pipe ceiling, replacing a recollection that was the ESPO TRUNK's capacity rather than the China spur's. TIER: a documented secondary database, fetched and read directly this session, citing energybase.ru and S&P Global Commodity Insights for the capacity figure — not the operator itself. Transneft's own pages were not retrieved. Better than the search-summary tier that kept this figure out of the dataset at M56, and labelled for what it is."
+    },
     "eurostat_nrg_stk": {
       "title": "Eurostat — emergency and total oil stock levels by member state (nrg_stk_oilm, nrg_stk_oem), December 2025, thousand tonnes; and each member state's own calculated minimum stock level for compliance",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_stk_oilm",
@@ -7726,15 +7733,15 @@
       ],
       "mode": "pipeline",
       "capacity": {
-        "value": 79.6726,
-        "src": "recollection",
-        "note": "ESPO-scale overland crude capacity",
+        "value": 30.0,
+        "src": "gem_espo_2026",
+        "note": "Skovorodino-Mohe spur, 63 km, Transneft-Vostok, operating: the only crude pipeline from Russia into China. Replaces a recollection of 1.6 million b/d, which was the ESPO trunk's capacity rather than the China branch's.",
         "original": {
-          "value": 1.6,
-          "unit": "million_bbl_per_day"
+          "value": 30.0,
+          "unit": "million_tonnes_per_year"
         }
       },
-      "note": "ESPO-scale overland crude capacity"
+      "note": "Skovorodino-Mohe spur, 63 km, Transneft-Vostok, operating: the only crude pipeline from Russia into China. Replaces a recollection of 1.6 million b/d, which was the ESPO trunk's capacity rather than the China branch's."
     },
     {
       "id": "caspian__china__pipe",

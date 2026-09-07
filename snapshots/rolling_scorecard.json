@@ -30,7 +30,7 @@
         12.471,
         10.217
       ],
-      "cost": 36296.5862,
+      "cost": 36327.3832,
       "unmet_mt": 0
     },
     {
@@ -50,7 +50,7 @@
         12.471,
         10.217
       ],
-      "cost": 37256.9896,
+      "cost": 37277.8644,
       "unmet_mt": 0
     },
     {
@@ -70,7 +70,7 @@
         12.471,
         10.217
       ],
-      "cost": 37493.8493,
+      "cost": 37481.5505,
       "unmet_mt": 0
     },
     {
@@ -90,7 +90,7 @@
         18.423,
         10.217
       ],
-      "cost": 38536.9269,
+      "cost": 38561.0828,
       "unmet_mt": 0
     },
     {
@@ -105,12 +105,12 @@
         15.213,
         18.298,
         20.36,
-        22.811,
-        24.476,
-        25.772,
+        22.83,
+        24.495,
+        25.791,
         10.217
       ],
-      "cost": 39740.6563,
+      "cost": 39754.1602,
       "unmet_mt": 0
     },
     {
@@ -130,7 +130,7 @@
         28.643,
         10.217
       ],
-      "cost": 40178.8444,
+      "cost": 40203.8065,
       "unmet_mt": 0
     },
     {
@@ -150,7 +150,7 @@
         30.774,
         10.217
       ],
-      "cost": 40478.2275,
+      "cost": 40505.756,
       "unmet_mt": 0
     },
     {
@@ -170,7 +170,7 @@
         30.774,
         10.217
       ],
-      "cost": 40480.4182,
+      "cost": 40508.1798,
       "unmet_mt": 0
     }
   ],
@@ -257,12 +257,12 @@
   "threshold_predicted": 0.056945,
   "threshold_note": "TWO DIFFERENT NUMBERS, and the arithmetic belongs to the second. The THRESHOLD is where the first tonne is held; the IMPLIED HAZARD is where the holding equals the observed level, and it is the implied hazard that the one-month rent-over-value arithmetic predicts \u2014 exactly as M40's two-month twin predicted its one-shot p (0.114 against a measured 0.103).",
   "insurance": {
-    "quiet_year_premium": 1505.2465,
+    "quiet_year_premium": 1487.0312,
     "premium_path": [
-      227.3351,
-      202.2408,
-      215.2174,
-      165.336,
+      224.7687,
+      186.7495,
+      210.7162,
+      167.8152,
       144.6717,
       158.8796,
       102.8219,
@@ -270,13 +270,13 @@
       70.2404,
       78.8386,
       82.2913,
-      -23.7216
+      -21.8572
     ],
-    "truth_fearless_cost": 50980.5325,
+    "truth_fearless_cost": 51018.7871,
     "truth_fearless_unmet_mt": 31.5939,
-    "truth_rolled_cost": 39216.4459,
-    "truth_rolled_unmet_mt": 0.001,
-    "unmet_erased_mt": 31.5929
+    "truth_rolled_cost": 39420.7124,
+    "truth_rolled_unmet_mt": 1.0568,
+    "unmet_erased_mt": 30.5371
   },
   "forward_curve_on_plateaus": {
     "monthly_carry": 17.255,
@@ -491,7 +491,7 @@
         "node": "southeast_asia",
         "store": "terminal_tanks",
         "month": 2,
-        "residual": -16.396006,
+        "residual": -16.504632,
         "held_mt": 1.5115,
         "held_by": "fear"
       },
@@ -563,7 +563,7 @@
         "node": "turkey",
         "store": "terminal_tanks",
         "month": 2,
-        "residual": -16.396006,
+        "residual": -16.504632,
         "held_mt": 0.3042,
         "held_by": "fear"
       },
@@ -684,5 +684,5 @@
     "fear beyond the horizon is invisible \u2014 the feared window is truncated at month 12",
     "the planner is still a WORLD planner (M40's owned failure): the fear is held wherever tanks are cheapest, not nationally"
   ],
-  "runtime_seconds": 672.1
+  "runtime_seconds": 989.2
 }

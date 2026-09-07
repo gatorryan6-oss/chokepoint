@@ -136,6 +136,27 @@ SOURCES = {
                     "effective 2026-05-29 as part of the IEA action for "
                     "the 2026 event)",
     },
+    "gem_espo_2026": {
+        "title": "Global Energy Monitor — Skovorodino-Mohe Oil pipeline: "
+                 "capacity 30 mtpa, length 63 km, start year 2010, owner "
+                 "Transneft, operator Transneft-Vostok, status Operating. "
+                 "The companion ESPO page gives the trunk's phase I at 80 "
+                 "mtpa and phase II at 50 mtpa, and the Chinese-side pair "
+                 "as 15 mtpa (2011) + 15 mtpa (2018).",
+        "url": "https://www.gem.wiki/Skovorodino-Mohe_Oil_pipeline",
+        "published": "GEM pipeline database entry",
+        "retrieved": "2026-09-07",
+        "used_for": "the russia__china__pipe ceiling, replacing a "
+                    "recollection that was the ESPO TRUNK's capacity "
+                    "rather than the China spur's. TIER: a documented "
+                    "secondary database, fetched and read directly this "
+                    "session, citing energybase.ru and S&P Global "
+                    "Commodity Insights for the capacity figure — not the "
+                    "operator itself. Transneft's own pages were not "
+                    "retrieved. Better than the search-summary tier that "
+                    "kept this figure out of the dataset at M56, and "
+                    "labelled for what it is.",
+    },
     "eurostat_nrg_stk": {
         "title": "Eurostat — emergency and total oil stock levels by "
                  "member state (nrg_stk_oilm, nrg_stk_oem), December 2025, "
@@ -2769,8 +2790,32 @@ PIPELINES = [
      "in 2019) — crude to the Red Sea coast, bypassing Hormuz entirely"),
     ("uae", "oman", 400, 1.8, "eia_hormuz",
      "UAE Fujairah pipeline, 1.8 million b/d, bypassing Hormuz"),
-    ("russia", "china", 5800, 1.6, "recollection",
-     "ESPO-scale overland crude capacity"),
+    # M58.5: THE RECOLLECTION WAS THE WRONG PIPE, and that is why it was
+    # so far out. 1.6 Mb/d = 79.67 Mt/yr is almost exactly the ESPO TRUNK
+    # line's 80 mtpa (Tayshet-Skovorodino, inside Russia) — but that
+    # trunk feeds BOTH the China spur AND the Pacific port at Kozmino,
+    # from which crude leaves by SEA. The pipeline that actually reaches
+    # China is the Skovorodino-Mohe spur, and it is 30 mtpa.
+    #
+    # The model was therefore letting the whole ESPO system reach China
+    # overland, and M57's demand correction pushed it to exactly that
+    # ceiling — the lane ran SATURATED at 79.673 in the baseline, which
+    # is what promoted this figure to the top of the M58 hunt list.
+    #
+    # WHY 30 AND NOT 40: Russia also pipes ~10 Mt/yr to China in TRANSIT
+    # THROUGH KAZAKHSTAN, which is real Russia-to-China pipeline flow.
+    # But that crude physically rides the Atasu-Alashankou line, which
+    # this model caps separately at 17.5 (caspian__china__pipe), and the
+    # graph has no russia->caspian edge to carry it. Adding it here
+    # would invent capacity the ground does not have: 30 + 17.5 = 47.5
+    # matches reality's direct-plus-shared total, where 40 + 17.5 would
+    # not. The transit route is out of scope, stated rather than folded
+    # into the wrong asset.
+    ("russia", "china", 5800, 30.0, "gem_espo_2026",
+     "Skovorodino-Mohe spur, 63 km, Transneft-Vostok, operating: the "
+     "only crude pipeline from Russia into China. Replaces a "
+     "recollection of 1.6 million b/d, which was the ESPO trunk's "
+     "capacity rather than the China branch's.", "mtyr"),
     # M57: the one lane capacity the M56 hunt landed at primary tier.
     # KazTransOil, the operator, on the line's 20th year: "the actual
     # throughput capacity of the Atasu-Alashankou trunk oil pipeline

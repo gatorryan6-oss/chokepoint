@@ -9,7 +9,7 @@
   ],
   "sweep": {
    "announced_1": {
-    "cost": 38648.9267,
+    "cost": 38682.0483,
     "unmet_mt": 0,
     "unmet_by_commodity": {
      "crude_oil": 0,
@@ -28,7 +28,7 @@
     "months_short": []
    },
    "announced_2": {
-    "cost": 40617.3863,
+    "cost": 40653.0744,
     "unmet_mt": 7.3722,
     "unmet_by_commodity": {
      "crude_oil": 0,
@@ -52,7 +52,7 @@
     ]
    },
    "announced_3": {
-    "cost": 50980.5325,
+    "cost": 51018.7871,
     "unmet_mt": 31.5939,
     "unmet_by_commodity": {
      "crude_oil": 10.0577,
@@ -79,7 +79,7 @@
   },
   "headline": {
    "value_of_foresight_unmet_mt": 31.5939,
-   "value_of_foresight_cost": 12331.6058,
+   "value_of_foresight_cost": 12336.7388,
    "authorised_mt": 23.4652,
    "release_identity_residual_by_a": {
     "announced_1": 0.0,
@@ -96,7 +96,7 @@
  },
  "spr_2022": {
   "foresight": {
-   "cost": 36548.6358,
+   "cost": 36649.8024,
    "unmet_mt": 0,
    "spr_drawn_mt": 24.5566,
    "share_of_authorisation": 1.0,
@@ -108,7 +108,7 @@
    "peak_draw_month": 3
   },
   "announced_3_sourced": {
-   "cost": 36548.6358,
+   "cost": 36649.8024,
    "unmet_mt": 0,
    "spr_drawn_mt": 24.5566,
    "share_of_authorisation": 1.0,
