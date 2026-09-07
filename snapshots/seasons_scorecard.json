@@ -65,7 +65,7 @@
     0.0,
     0.0,
     0.0,
-    3.81,
+    2.69,
     5.31
    ],
    "observed_vs_model": {
@@ -86,31 +86,31 @@
   },
   "south_korea": {
    "monthly_closing_path_mt": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
     4.9
    ],
    "observed_vs_model": {
     "month_1": {
      "observed_mt": 3.201,
-     "model_mt": 0.0
+     "model_mt": 1.128
     },
     "month_2": {
      "observed_mt": 2.706,
-     "model_mt": 0.0
+     "model_mt": 1.128
     },
     "month_3": {
      "observed_mt": 2.439,
-     "model_mt": 0.0
+     "model_mt": 1.128
     }
    },
    "finding": "the model DUMPS the opening stock at the first opportunity and rebuilds at the last month the closing bound allows; reality holds through winter. The same mechanism M25 measured on the SPR: waiting pays only when the month-on-month price rise covers the carry, and cryogenic carry (17.25/t-month) dwarfs this baseline's gradients. A riskless model holds stock for arbitrage or a bound, never for fear; the gap between these rows is the price of assuming away the tail."
@@ -172,43 +172,39 @@
   "note": "the frozen hormuz_2026_contested ops, values untouched, four months long, landed at five different starting months \u2014 no authorisation, so this is the shock alone. Before the seasons every window was the same window.",
   "sweep": {
    "months_1-4": {
-    "unmet_total_mt": 82.688,
+    "unmet_total_mt": 48.555,
     "unmet_by_commodity": {
-     "crude_oil": 68.784,
-     "lng": 13.904
+     "crude_oil": 33.523,
+     "lng": 15.032
     }
    },
    "months_3-6": {
-    "unmet_total_mt": 52.229,
+    "unmet_total_mt": 0.239,
     "unmet_by_commodity": {
-     "crude_oil": 42.102,
-     "lng": 10.128
+     "lng": 0.239
     }
    },
    "months_5-8": {
-    "unmet_total_mt": 37.911,
+    "unmet_total_mt": 0.239,
     "unmet_by_commodity": {
-     "crude_oil": 27.783,
-     "lng": 10.128
+     "lng": 0.239
     }
    },
    "months_7-10": {
-    "unmet_total_mt": 37.911,
+    "unmet_total_mt": 0.239,
     "unmet_by_commodity": {
-     "crude_oil": 27.783,
-     "lng": 10.128
+     "lng": 0.239
     }
    },
    "months_9-12": {
-    "unmet_total_mt": 37.911,
+    "unmet_total_mt": 0.239,
     "unmet_by_commodity": {
-     "crude_oil": 27.783,
-     "lng": 10.128
+     "lng": 0.239
     }
    }
   },
   "worst_window": "months_1-4",
-  "best_window": "months_5-8",
-  "spread_mt": 44.777
+  "best_window": "months_3-6",
+  "spread_mt": 48.316
  }
 }

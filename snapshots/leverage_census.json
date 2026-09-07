@@ -9,22 +9,128 @@
  "shock": "scenarios/hormuz_2026_timed.json",
  "baseline": {
   "baseline": {
-   "bill": 34199.98251902397,
-   "carry": 21009.204138336525,
+   "bill": 36296.58619802395,
+   "carry": 24048.10998932739,
    "saturated": [],
    "unmet": 0,
    "determinate_prices": 73
   },
   "shocked": {
-   "bill": 52574.47672092618,
-   "carry": 21187.537699989494,
+   "bill": 38648.92665000358,
+   "carry": 24242.061029192624,
    "saturated": [],
-   "unmet": 28.764203733333275,
+   "unmet": 0,
    "determinate_prices": 73
   }
  },
- "seconds": 354.0,
+ "seconds": 212.5,
  "leaves": [
+  {
+   "path": "nodes/21/production/lng",
+   "name": "north_africa.production.lng",
+   "value": 13.4908,
+   "note": "Algerian LNG; Egypt was a net importer in 2025 per eia_lng_2025. STAYS RECALLED BY MEASUREMENT: Algeria's total gas exports are 4.73 Bcf/d and Egypt's 0.08 (EIA IES 2024), but the Medgaz and Transmed ",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 104.1438944653346,
+      "carry_delta": 81.47037908407583,
+      "worst_price_delta": 1.4210854715202004e-14,
+      "worst_price_at": "europe_nw/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 373.3137298565998,
+      "carry_delta": 75.34639760719801,
+      "worst_price_delta": 5.575776160000004,
+      "worst_price_at": "south_korea/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 373.3137298565998
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": -84.03719772451586,
+      "carry_delta": -61.416583310430724,
+      "worst_price_delta": 9.52273085638889,
+      "worst_price_at": "china/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -216.00402530131396,
+      "carry_delta": -44.41419906725423,
+      "worst_price_delta": 70.70612249972223,
+      "worst_price_at": "china/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 216.00402530131396
+    }
+   },
+   "unperturbable": false,
+   "leverage": 373.3137298565998,
+   "leverage_baseline": 104.1438944653346
+  },
+  {
+   "path": "nodes/13/consumption/lng",
+   "name": "turkey.consumption.lng",
+   "value": 11.2423,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": -82.39316208550736,
+      "carry_delta": -51.71758487231273,
+      "worst_price_delta": 9.52273085638889,
+      "worst_price_at": "china/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -196.50174720691575,
+      "carry_delta": -38.83971595253388,
+      "worst_price_delta": 69.29127901305557,
+      "worst_price_at": "china/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 196.50174720691575
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 98.5769083713385,
+      "carry_delta": 67.8917812721993,
+      "worst_price_delta": 1.4210854715202004e-14,
+      "worst_price_at": "europe_nw/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 322.5376761845764,
+      "carry_delta": 62.1450793583972,
+      "worst_price_delta": 5.575776160000004,
+      "worst_price_at": "south_korea/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 322.5376761845764
+    }
+   },
+   "unperturbable": false,
+   "leverage": 322.5376761845764,
+   "leverage_baseline": 98.5769083713385
+  },
   {
    "path": "nodes/8/production/crude_oil",
    "name": "norway.production.crude_oil",
@@ -33,29 +139,29 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": 157.89347556397843,
-      "carry_delta": -9.677023626863956e-10,
-      "worst_price_delta": 1.1394000000000006,
-      "worst_price_at": "canada/crude_oil",
+      "bill_delta": 134.14729416801856,
+      "carry_delta": 4.372850526124239e-09,
+      "worst_price_delta": 0.6200000000000028,
+      "worst_price_at": "south_korea/crude_oil",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": 6829.479513311904,
-      "carry_delta": -11.96156129278097,
-      "worst_price_delta": 1.2315000000000396,
-      "worst_price_at": "mexico/crude_oil",
+      "bill_delta": 213.22616629037657,
+      "carry_delta": 34.464683399750356,
+      "worst_price_delta": 1.8325000000000387,
+      "worst_price_at": "turkey/lng",
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 8.963169999999963
+      "unmet_delta": 0
      },
-     "moved": 6829.479513311904
+     "moved": 213.22616629037657
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": -139.56014216801123,
-      "carry_delta": 4.33283275924623e-09,
+      "bill_delta": -128.44581136797933,
+      "carry_delta": 1.7644197214394808e-09,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -63,20 +169,497 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": -6805.416582987898,
-      "carry_delta": 20.139734890904947,
-      "worst_price_delta": 1.1887000000000398,
-      "worst_price_at": "caspian/crude_oil",
+      "bill_delta": -199.92390214009356,
+      "carry_delta": -23.743776531580806,
+      "worst_price_delta": 1.1040700799999854,
+      "worst_price_at": "south_korea/lng",
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": -8.963170000000016
+      "unmet_delta": 0
      },
-     "moved": 6805.416582987898
+     "moved": 199.92390214009356
     }
    },
    "unperturbable": false,
-   "leverage": 6829.479513311904,
-   "leverage_baseline": 157.89347556397843
+   "leverage": 213.22616629037657,
+   "leverage_baseline": 134.14729416801856
+  },
+  {
+   "path": "nodes/8/production/lng",
+   "name": "norway.production.lng",
+   "value": 4.4969,
+   "note": "Hammerfest/Snohvit LNG. STAYS RECALLED BY MEASUREMENT, not by neglect: Norway's total gas exports are 12.19 Bcf/d (EIA IES 2024) and almost all of it is piped to Europe, so the exports series cannot s",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 35.932247110155004,
+      "carry_delta": 27.156591728191415,
+      "worst_price_delta": 1.4210854715202004e-14,
+      "worst_price_at": "europe_nw/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 124.72333015582262,
+      "carry_delta": 24.753935532709875,
+      "worst_price_delta": 3.7071719099999996,
+      "worst_price_at": "south_korea/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 124.72333015582262
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": -31.40222281325987,
+      "carry_delta": -22.621020914019027,
+      "worst_price_delta": 9.418876195555555,
+      "worst_price_at": "china/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -88.97418305262545,
+      "carry_delta": -18.291541201608197,
+      "worst_price_delta": 69.16825060472223,
+      "worst_price_at": "china/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 88.97418305262545
+    }
+   },
+   "unperturbable": false,
+   "leverage": 124.72333015582262,
+   "leverage_baseline": 35.932247110155004
+  },
+  {
+   "path": "nodes/9/production/crude_oil",
+   "name": "united_kingdom.production.crude_oil",
+   "value": 34.8568,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 56.70225369599939,
+      "carry_delta": 7.021299097687006e-10,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 85.98971924137004,
+      "carry_delta": 11.043849074310856,
+      "worst_price_delta": 1.8325000000000387,
+      "worst_price_at": "turkey/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 85.98971924137004
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": -56.70225369599939,
+      "carry_delta": 2.473825588822365e-09,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -85.39862713583716,
+      "carry_delta": -10.645847664858593,
+      "worst_price_delta": 0.017525000000002677,
+      "worst_price_at": "united_kingdom/crude_oil",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 85.39862713583716
+    }
+   },
+   "unperturbable": false,
+   "leverage": 85.98971924137004,
+   "leverage_baseline": 56.70225369599939
+  },
+  {
+   "path": "nodes/25/production/crude_oil",
+   "name": "india.production.crude_oil",
+   "value": 34.8568,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 24.26800129601179,
+      "carry_delta": 8.36735125631094e-10,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 58.063179600037984,
+      "carry_delta": 11.043849075769685,
+      "worst_price_delta": 1.8325000000000387,
+      "worst_price_at": "turkey/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 58.063179600037984
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": -24.268001295997237,
+      "carry_delta": -2.6921043172478676e-10,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -57.60347625999566,
+      "carry_delta": -10.645847666804912,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 57.60347625999566
+    }
+   },
+   "unperturbable": false,
+   "leverage": 58.063179600037984,
+   "leverage_baseline": 24.26800129601179
+  },
+  {
+   "path": "nodes/30/production/crude_oil",
+   "name": "australia.production.crude_oil",
+   "value": 14.9386,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 33.68206141998962,
+      "carry_delta": -1.2369127944111824e-09,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 47.98160176201782,
+      "carry_delta": 4.562497414452082,
+      "worst_price_delta": 0.012241666666668038,
+      "worst_price_at": "east_africa/crude_oil",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 47.98160176201782
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": -33.68206141998235,
+      "carry_delta": 1.280568540096283e-09,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -47.96866622298694,
+      "carry_delta": -4.562497418261046,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 47.96866622298694
+    }
+   },
+   "unperturbable": false,
+   "leverage": 47.98160176201782,
+   "leverage_baseline": 33.68206141998962
+  },
+  {
+   "path": "nodes/3/consumption/lng",
+   "name": "brazil.consumption.lng",
+   "value": 1.499,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": -12.169853851664811,
+      "carry_delta": -9.05239854109459,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -40.94000095834781,
+      "carry_delta": -8.251495333825005,
+      "worst_price_delta": 2.842170943040401e-14,
+      "worst_price_at": "brazil/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 40.94000095834781
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 12.169853851679363,
+      "carry_delta": 9.052398541927687,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 41.40975192733458,
+      "carry_delta": 8.251495334083302,
+      "worst_price_delta": 3.7071719099999996,
+      "worst_price_at": "south_korea/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 41.40975192733458
+    }
+   },
+   "unperturbable": false,
+   "leverage": 41.40975192733458,
+   "leverage_baseline": 12.169853851679363
+  },
+  {
+   "path": "nodes/2/consumption/lng",
+   "name": "mexico.consumption.lng",
+   "value": 1.499,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": -9.44769983166043,
+      "carry_delta": -9.052398540472495,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -38.21784693833615,
+      "carry_delta": -8.251495332100603,
+      "worst_price_delta": 2.842170943040401e-14,
+      "worst_price_at": "brazil/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 38.21784693833615
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 9.447699831689533,
+      "carry_delta": 9.052398542906303,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 38.68759790734475,
+      "carry_delta": 8.251495334083302,
+      "worst_price_delta": 3.7071719099999996,
+      "worst_price_at": "south_korea/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 38.68759790734475
+    }
+   },
+   "unperturbable": false,
+   "leverage": 38.68759790734475,
+   "leverage_baseline": 9.447699831689533
+  },
+  {
+   "path": "nodes/7/production/crude_oil",
+   "name": "europe_med.production.crude_oil",
+   "value": 9.9591,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 18.2506482960016,
+      "carry_delta": -1.7462298274040222e-10,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 27.77576104569016,
+      "carry_delta": 3.041675125485199,
+      "worst_price_delta": 0.012241666666668038,
+      "worst_price_at": "east_africa/crude_oil",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 27.77576104569016
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": -18.2506482960016,
+      "carry_delta": 1.7462298274040222e-10,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -27.775016982501256,
+      "carry_delta": -3.041675124914036,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 27.775016982501256
+    }
+   },
+   "unperturbable": false,
+   "leverage": 27.77576104569016,
+   "leverage_baseline": 18.2506482960016
+  },
+  {
+   "path": "nodes/15/consumption/grain",
+   "name": "iraq.consumption.grain",
+   "value": 5.0,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": -14.984945833341044,
+      "carry_delta": 0.26245416761230445,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -21.648654166667257,
+      "carry_delta": -1.2646291687269695,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 21.648654166667257
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 14.98667338334053,
+      "carry_delta": -0.26245416675374145,
+      "worst_price_delta": 0.052350000000004115,
+      "worst_price_at": "kuwait/grain",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 21.650381716681295,
+      "carry_delta": 1.2646291656928952,
+      "worst_price_delta": 0.052350000000004115,
+      "worst_price_at": "iran/grain",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 21.650381716681295
+    }
+   },
+   "unperturbable": false,
+   "leverage": 21.650381716681295,
+   "leverage_baseline": 14.98667338334053
+  },
+  {
+   "path": "nodes/4/consumption/lng",
+   "name": "argentina.consumption.lng",
+   "value": 0.7495,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": -6.563632575824158,
+      "carry_delta": -4.526199268759228,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -20.948706129151105,
+      "carry_delta": -4.1257476665850845,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 20.948706129151105
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 6.563632575831434,
+      "carry_delta": 4.526199270167126,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 20.948706129165657,
+      "carry_delta": 4.125747666221287,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 20.948706129165657
+    }
+   },
+   "unperturbable": false,
+   "leverage": 20.948706129165657,
+   "leverage_baseline": 6.563632575831434
   },
   {
    "path": "nodes/4/production/crude_oil",
@@ -95,15 +678,15 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": 2954.5086215921838,
-      "carry_delta": -6.93631804020697,
-      "worst_price_delta": 0.5554500000000075,
-      "worst_price_at": "mexico/crude_oil",
+      "bill_delta": 20.71347779368807,
+      "carry_delta": 13.17300028246973,
+      "worst_price_delta": 1.8325000000000387,
+      "worst_price_at": "turkey/lng",
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 3.983630000000012
+      "unmet_delta": 0
      },
-     "moved": 2954.5086215921838
+     "moved": 20.71347779368807
     },
     "x1.2": {
      "baseline": {
@@ -116,1133 +699,20 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": -2950.039937719899,
-      "carry_delta": 10.139897164328431,
-      "worst_price_delta": 0.3608000000000402,
-      "worst_price_at": "caspian/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -3.9836299999999767
-     },
-     "moved": 2950.039937719899
-    }
-   },
-   "unperturbable": false,
-   "leverage": 2954.5086215921838,
-   "leverage_baseline": 0.0
-  },
-  {
-   "path": "nodes/9/production/crude_oil",
-   "name": "united_kingdom.production.crude_oil",
-   "value": 34.8568,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 66.87572607999027,
-      "carry_delta": -8.803908713161945e-10,
-      "worst_price_delta": 1.1394000000000006,
-      "worst_price_at": "canada/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 2661.1341584173642,
-      "carry_delta": -6.936318042262428,
-      "worst_price_delta": 1.1251500000000192,
-      "worst_price_at": "mexico/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 3.485679999999995
-     },
-     "moved": 2661.1341584173642
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -61.024496896025084,
-      "carry_delta": 7.057678885757923e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -2654.5699592014207,
-      "carry_delta": 9.68365047881889,
-      "worst_price_delta": 0.3608000000000402,
-      "worst_price_at": "caspian/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -3.485679999999988
-     },
-     "moved": 2654.5699592014207
-    }
-   },
-   "unperturbable": false,
-   "leverage": 2661.1341584173642,
-   "leverage_baseline": 66.87572607999027
-  },
-  {
-   "path": "nodes/25/production/crude_oil",
-   "name": "india.production.crude_oil",
-   "value": 34.8568,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 24.26800129601179,
-      "carry_delta": 7.967173587530851e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 2624.671189894725,
-      "carry_delta": -6.936318043142819,
-      "worst_price_delta": 0.5554500000000075,
-      "worst_price_at": "mexico/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 3.485679999999995
-     },
-     "moved": 2624.671189894725
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -24.268001295997237,
-      "carry_delta": -8.731149137020111e-11,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -2620.2406035684253,
-      "carry_delta": 10.032918623495789,
-      "worst_price_delta": 0.5100828333332856,
-      "worst_price_at": "east_africa/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -3.485680000000002
-     },
-     "moved": 2620.2406035684253
-    }
-   },
-   "unperturbable": false,
-   "leverage": 2624.671189894725,
-   "leverage_baseline": 24.26800129601179
-  },
-  {
-   "path": "nodes/19/production/crude_oil",
-   "name": "qatar.production.crude_oil",
-   "value": 64.734,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 6.659833920006349,
-      "carry_delta": -5.748006515204906e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 1592.290973550087,
-      "carry_delta": -12.867570790338505,
-      "worst_price_delta": 0.5554500000000075,
-      "worst_price_at": "mexico/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 2.157799999999991
-     },
-     "moved": 1592.290973550087
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -6.659833920006349,
-      "carry_delta": 1.5934347175061703e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -1589.903842368214,
-      "carry_delta": 14.560848032066133,
-      "worst_price_delta": 0.27245000000004893,
-      "worst_price_at": "caspian/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -2.157800000000016
-     },
-     "moved": 1589.903842368214
-    }
-   },
-   "unperturbable": false,
-   "leverage": 1592.290973550087,
-   "leverage_baseline": 6.659833920006349
-  },
-  {
-   "path": "nodes/30/production/crude_oil",
-   "name": "australia.production.crude_oil",
-   "value": 14.9386,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 33.68206141998962,
-      "carry_delta": -3.5797711461782455e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 1147.6163058063757,
-      "carry_delta": -5.597920085827354,
-      "worst_price_delta": 0.20785000000000764,
-      "worst_price_at": "mexico/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 1.4938599999999944
-     },
-     "moved": 1147.6163058063757
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -33.68206141998962,
-      "carry_delta": -1.0550138540565968e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -1146.4792641926542,
-      "carry_delta": 3.2982114416954573,
-      "worst_price_delta": 0.3904924999999366,
-      "worst_price_at": "australia/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -1.4938599999999944
-     },
-     "moved": 1146.4792641926542
-    }
-   },
-   "unperturbable": false,
-   "leverage": 1147.6163058063757,
-   "leverage_baseline": 33.68206141998962
-  },
-  {
-   "path": "nodes/7/production/crude_oil",
-   "name": "europe_med.production.crude_oil",
-   "value": 9.9591,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 18.250648295994324,
-      "carry_delta": -3.965396899729967e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 760.8174592125652,
-      "carry_delta": -4.077097794888687,
-      "worst_price_delta": 0.20785000000000764,
-      "worst_price_at": "mexico/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.9959099999999808
-     },
-     "moved": 760.8174592125652
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -18.2506482960016,
-      "carry_delta": 9.458744898438454e-11,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -760.4564207256772,
-      "carry_delta": 1.6838165057779406,
-      "worst_price_delta": 0.2544500000000198,
-      "worst_price_at": "caspian/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.9959100000000163
-     },
-     "moved": 760.4564207256772
-    }
-   },
-   "unperturbable": false,
-   "leverage": 760.8174592125652,
-   "leverage_baseline": 18.2506482960016
-  },
-  {
-   "path": "nodes/21/production/lng",
-   "name": "north_africa.production.lng",
-   "value": 13.4908,
-   "note": "Algerian LNG; Egypt was a net importer in 2025 per eia_lng_2025. STAYS RECALLED BY MEASUREMENT: Algeria's total gas exports are 4.73 Bcf/d and Egypt's 0.08 (EIA IES 2024), but the Medgaz and Transmed ",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 104.14389446532732,
-      "carry_delta": 81.47037908245329,
-      "worst_price_delta": 1.4210854715202004e-14,
-      "worst_price_at": "europe_nw/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 724.2017225965683,
-      "carry_delta": -81.47037908338098,
-      "worst_price_delta": 0.5386271110592702,
-      "worst_price_at": "europe_med/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 2.6981600000000014
-     },
-     "moved": 724.2017225965683
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -84.03719772452314,
-      "carry_delta": -61.416583311129216,
-      "worst_price_delta": 9.52273085638889,
-      "worst_price_at": "china/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -486.1215336364694,
-      "carry_delta": -17.372085016962956,
-      "worst_price_delta": 115.40311344888886,
-      "worst_price_at": "china/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -1.535901853283896
-     },
-     "moved": 486.1215336364694
-    }
-   },
-   "unperturbable": false,
-   "leverage": 724.2017225965683,
-   "leverage_baseline": 104.14389446532732
-  },
-  {
-   "path": "nodes/13/consumption/lng",
-   "name": "turkey.consumption.lng",
-   "value": 11.2423,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -82.39316208551463,
-      "carry_delta": -51.7175848733641,
-      "worst_price_delta": 9.52273085638889,
-      "worst_price_at": "china/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -424.6368936052313,
-      "carry_delta": -12.979200716908963,
-      "worst_price_delta": 111.1496694672222,
-      "worst_price_at": "china/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -1.3110518532838995
-     },
-     "moved": 424.6368936052313
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 98.57690837133123,
-      "carry_delta": 67.89178126968545,
-      "worst_price_delta": 1.4210854715202004e-14,
-      "worst_price_at": "europe_nw/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 615.3813158472476,
-      "carry_delta": -67.89178126884872,
-      "worst_price_delta": 0.22778406000003315,
-      "worst_price_at": "china/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 2.2484600000000015
-     },
-     "moved": 615.3813158472476
-    }
-   },
-   "unperturbable": false,
-   "leverage": 615.3813158472476,
-   "leverage_baseline": 98.57690837133123
-  },
-  {
-   "path": "nodes/26/tranches/lng/1/value",
-   "name": "china.tranches.lng.switchable.value",
-   "value": 303.01,
-   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) \u2014 $6 is the recalled middle of the pre-202",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -409.2671316707783,
-      "carry_delta": 94.45018010826243,
-      "worst_price_delta": 45.66849381311107,
-      "worst_price_at": "china/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 3.552713678800501e-15
-     },
-     "moved": 409.2671316707783
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 31.20385655820428,
-      "carry_delta": 28.11183404062467,
-      "worst_price_delta": 4.329847365394755,
-      "worst_price_at": "europe_nw/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 3.552713678800501e-15
-     },
-     "moved": 31.20385655820428
-    }
-   },
-   "unperturbable": false,
-   "leverage": 409.2671316707783,
-   "leverage_baseline": 0.0
-  },
-  {
-   "path": "nodes/13/production/crude_oil",
-   "name": "turkey.production.crude_oil",
-   "value": 4.9795,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 7.720216800000344,
-      "carry_delta": 3.004970494657755e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 378.9626054897526,
-      "carry_delta": -2.252196190151153,
-      "worst_price_delta": 0.05905000000007021,
-      "worst_price_at": "brazil/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.49794999999999234
-     },
-     "moved": 378.9626054897526
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -7.720216800000344,
-      "carry_delta": 5.748006515204906e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -378.90525118415826,
-      "carry_delta": 0.4562466846546158,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.4979500000000101
-     },
-     "moved": 378.90525118415826
-    }
-   },
-   "unperturbable": false,
-   "leverage": 378.9626054897526,
-   "leverage_baseline": 7.720216800000344
-  },
-  {
-   "path": "nodes/28/tranches/lng/1/value",
-   "name": "south_korea.tranches.lng.switchable.value",
-   "value": 303.01,
-   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) \u2014 $6 is the recalled middle of the pre-202",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -310.4874805246436,
-      "carry_delta": 154.1432627600807,
-      "worst_price_delta": 44.45739070416667,
+      "bill_delta": -19.55579237771599,
+      "carry_delta": -12.16666995900232,
+      "worst_price_delta": 0.028270079999998643,
       "worst_price_at": "south_korea/lng",
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 310.4874805246436
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
       "unmet_delta": 0
      },
-     "shocked": {
-      "bill_delta": 16.74182486731297,
-      "carry_delta": 13.125718084327673,
-      "worst_price_delta": 1.3938124498259867,
-      "worst_price_at": "europe_med/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 3.552713678800501e-15
-     },
-     "moved": 16.74182486731297
+     "moved": 19.55579237771599
     }
    },
    "unperturbable": false,
-   "leverage": 310.4874805246436,
+   "leverage": 20.71347779368807,
    "leverage_baseline": 0.0
-  },
-  {
-   "path": "nodes/25/tranches/lng/1/value",
-   "name": "india.tranches.lng.switchable.value",
-   "value": 303.01,
-   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) \u2014 $6 is the recalled middle of the pre-202",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -293.2017665078747,
-      "carry_delta": 65.8285258055148,
-      "worst_price_delta": 43.071127222222174,
-      "worst_price_at": "india/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 3.552713678800501e-15
-     },
-     "moved": 293.2017665078747
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 17.834112673343043,
-      "carry_delta": 15.6268583328565,
-      "worst_price_delta": 1.7577888888889106,
-      "worst_price_at": "india/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 3.552713678800501e-15
-     },
-     "moved": 17.834112673343043
-    }
-   },
-   "unperturbable": false,
-   "leverage": 293.2017665078747,
-   "leverage_baseline": 0.0
-  },
-  {
-   "path": "nodes/15/consumption/grain",
-   "name": "iraq.consumption.grain",
-   "value": 5.0,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -14.984945833341044,
-      "carry_delta": 0.2624541676414083,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -267.0365624999831,
-      "carry_delta": -0.042962504041497596,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.3333333333333286
-     },
-     "moved": 267.0365624999831
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 14.986673383333255,
-      "carry_delta": -0.2624541669501923,
-      "worst_price_delta": 0.052350000000004115,
-      "worst_price_at": "kuwait/grain",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 267.07620312726795,
-      "carry_delta": -1.1496669216212467,
-      "worst_price_delta": 0.09171666666668443,
-      "worst_price_at": "iran/grain",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.33333333333333215
-     },
-     "moved": 267.07620312726795
-    }
-   },
-   "unperturbable": false,
-   "leverage": 267.07620312726795,
-   "leverage_baseline": 14.986673383333255
-  },
-  {
-   "path": "nodes/8/production/lng",
-   "name": "norway.production.lng",
-   "value": 4.4969,
-   "note": "Hammerfest/Snohvit LNG. STAYS RECALLED BY MEASUREMENT, not by neglect: Norway's total gas exports are 12.19 Bcf/d (EIA IES 2024) and almost all of it is piped to Europe, so the exports series cannot s",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 35.93224711014773,
-      "carry_delta": 27.15659172802043,
-      "worst_price_delta": 1.4210854715202004e-14,
-      "worst_price_at": "europe_nw/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 242.36951497077098,
-      "carry_delta": -27.15659172992673,
-      "worst_price_delta": 0.05856470999998464,
-      "worst_price_at": "south_korea/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.8993800000000007
-     },
-     "moved": 242.36951497077098
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -31.402222813267144,
-      "carry_delta": -22.621020914055407,
-      "worst_price_delta": 9.418876195555555,
-      "worst_price_at": "china/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -188.87783678541018,
-      "carry_delta": 4.478737653935241,
-      "worst_price_delta": 111.13813708638887,
-      "worst_price_at": "china/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.6365118532838991
-     },
-     "moved": 188.87783678541018
-    }
-   },
-   "unperturbable": false,
-   "leverage": 242.36951497077098,
-   "leverage_baseline": 35.93224711014773
-  },
-  {
-   "path": "nodes/27/tranches/lng/1/value",
-   "name": "japan.tranches.lng.switchable.value",
-   "value": 303.01,
-   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) \u2014 $6 is the recalled middle of the pre-202",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -217.64122113974008,
-      "carry_delta": 100.87259783440823,
-      "worst_price_delta": 39.67292644205736,
-      "worst_price_at": "japan/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 3.552713678800501e-15
-     },
-     "moved": 217.64122113974008
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 8.951962799852481,
-      "carry_delta": 4.7904158673518396,
-      "worst_price_delta": 1.6989036647528337,
-      "worst_price_at": "europe_nw/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 8.951962799852481
-    }
-   },
-   "unperturbable": false,
-   "leverage": 217.64122113974008,
-   "leverage_baseline": 0.0
-  },
-  {
-   "path": "nodes/10/production/crude_oil",
-   "name": "ukraine.production.crude_oil",
-   "value": 2.4898,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 4.129084319989488,
-      "carry_delta": -6.621121428906918e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 189.62039066691796,
-      "carry_delta": -1.1116023808972386,
-      "worst_price_delta": 0.05905000000007021,
-      "worst_price_at": "brazil/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.2489800000000031
-     },
-     "moved": 189.62039066691796
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -4.12908432000404,
-      "carry_delta": -7.057678885757923e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -189.5924397182971,
-      "carry_delta": 0.22812792179684038,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.2489800000000173
-     },
-     "moved": 189.5924397182971
-    }
-   },
-   "unperturbable": false,
-   "leverage": 189.62039066691796,
-   "leverage_baseline": 4.12908432000404
-  },
-  {
-   "path": "nodes/18/consumption/grain",
-   "name": "uae.consumption.grain",
-   "value": 2.0,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -5.762218333329656,
-      "carry_delta": 0.10498166644902085,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -106.58286500001122,
-      "carry_delta": -0.017185002310725395,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.1333333333333293
-     },
-     "moved": 106.58286500001122
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 5.76221833332238,
-      "carry_delta": -0.10498166820980259,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 106.59715807725297,
-      "carry_delta": -0.4424444210526417,
-      "worst_price_delta": 0.05905000000007021,
-      "worst_price_at": "brazil/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.1333333333333364
-     },
-     "moved": 106.59715807725297
-    }
-   },
-   "unperturbable": false,
-   "leverage": 106.59715807725297,
-   "leverage_baseline": 5.762218333329656
-  },
-  {
-   "path": "nodes/3/consumption/lng",
-   "name": "brazil.consumption.lng",
-   "value": 1.499,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -12.169853851672087,
-      "carry_delta": -9.05239854188767,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -80.97073350000574,
-      "carry_delta": 9.05239854130923,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.2998000000000012
-     },
-     "moved": 80.97073350000574
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 12.169853851672087,
-      "carry_delta": 9.052398541138245,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 80.97815447478933,
-      "carry_delta": -9.052398542025912,
-      "worst_price_delta": 0.05856470999998464,
-      "worst_price_at": "south_korea/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.2997999999999976
-     },
-     "moved": 80.97815447478933
-    }
-   },
-   "unperturbable": false,
-   "leverage": 80.97815447478933,
-   "leverage_baseline": 12.169853851672087
-  },
-  {
-   "path": "nodes/2/consumption/lng",
-   "name": "mexico.consumption.lng",
-   "value": 1.499,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -9.447699831667705,
-      "carry_delta": -9.052398540559807,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -78.24857947999408,
-      "carry_delta": 9.052398541753064,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.2998000000000154
-     },
-     "moved": 78.24857947999408
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 9.447699831682257,
-      "carry_delta": 9.05239854300089,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 78.25600045480678,
-      "carry_delta": -9.052398540919967,
-      "worst_price_delta": 0.05856470999998464,
-      "worst_price_at": "south_korea/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.29979999999999407
-     },
-     "moved": 78.25600045480678
-    }
-   },
-   "unperturbable": false,
-   "leverage": 78.25600045480678,
-   "leverage_baseline": 9.447699831682257
-  },
-  {
-   "path": "nodes/17/consumption/grain",
-   "name": "kuwait.consumption.grain",
-   "value": 1.0,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -4.239603750000242,
-      "carry_delta": 0.18371791579920682,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -54.64992708333739,
-      "carry_delta": 0.12263458306551911,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.06666666666666998
-     },
-     "moved": 54.64992708333739
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 4.239603750000242,
-      "carry_delta": -0.1837179171234311,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 54.65658863216231,
-      "carry_delta": -0.33793067048463854,
-      "worst_price_delta": 0.05670000000009168,
-      "worst_price_at": "brazil/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.06666666666666643
-     },
-     "moved": 54.65658863216231
-    }
-   },
-   "unperturbable": false,
-   "leverage": 54.65658863216231,
-   "leverage_baseline": 4.239603750000242
-  },
-  {
-   "path": "nodes/19/consumption/grain",
-   "name": "qatar.consumption.grain",
-   "value": 0.8,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -2.315287333338347,
-      "carry_delta": 0.04199266797149903,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -42.64354599999933,
-      "carry_delta": -0.006874002709082561,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.053333333333334565
-     },
-     "moved": 42.64354599999933
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 2.315287333331071,
-      "carry_delta": -0.0419926656250027,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 42.64869554883626,
-      "carry_delta": -0.15955542002120637,
-      "worst_price_delta": 0.05670000000009168,
-      "worst_price_at": "brazil/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.053333333333334565
-     },
-     "moved": 42.64869554883626
-    }
-   },
-   "unperturbable": false,
-   "leverage": 42.64869554883626,
-   "leverage_baseline": 2.315287333338347
-  },
-  {
-   "path": "nodes/4/consumption/lng",
-   "name": "argentina.consumption.lng",
-   "value": 0.7495,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -6.563632575831434,
-      "carry_delta": -4.526199271007499,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -40.96407240002736,
-      "carry_delta": 4.526199271313089,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.1498999999999988
-     },
-     "moved": 40.96407240002736
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 6.563632575831434,
-      "carry_delta": 4.526199270174402,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 40.964072399969155,
-      "carry_delta": -4.526199270832876,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.14990000000000236
-     },
-     "moved": 40.964072399969155
-    }
-   },
-   "unperturbable": false,
-   "leverage": 40.96407240002736,
-   "leverage_baseline": 6.563632575831434
   },
   {
    "path": "nodes/30/consumption/grain",
@@ -1253,7 +723,7 @@
     "x0.8": {
      "baseline": {
       "bill_delta": -17.265176666667685,
-      "carry_delta": 1.4697433341061696,
+      "carry_delta": 1.469743333374936,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -1261,20 +731,20 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": -17.265176666653133,
-      "carry_delta": 1.469743332338112,
+      "bill_delta": -17.265176666667685,
+      "carry_delta": 1.4697433333094523,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 17.265176666667685
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 17.299674558322295,
-      "carry_delta": -1.4697433284018189,
+      "bill_delta": 17.29967455831502,
+      "carry_delta": -1.4697433402907336,
       "worst_price_delta": 0.05549166666666849,
       "worst_price_at": "india/grain",
       "prices_lost": [],
@@ -1282,52 +752,52 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": 17.299674558344122,
-      "carry_delta": -1.4697433186265698,
-      "worst_price_delta": 0.05549166666673955,
-      "worst_price_at": "kuwait/grain",
+      "bill_delta": 17.299674558322295,
+      "carry_delta": -1.4697433284709405,
+      "worst_price_delta": 0.05549166666666849,
+      "worst_price_at": "india/grain",
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
-     "moved": 17.299674558344122
+     "moved": 17.299674558322295
     }
    },
    "unperturbable": false,
-   "leverage": 17.299674558344122,
-   "leverage_baseline": 17.299674558322295
+   "leverage": 17.299674558322295,
+   "leverage_baseline": 17.29967455831502
   },
   {
-   "path": "edges/107/capacity",
-   "name": "russia__europe_nw__pipe.capacity",
-   "value": 74.693,
-   "note": "residual Druzhba/Baltic crude capacity",
+   "path": "nodes/13/production/crude_oil",
+   "name": "turkey.production.crude_oil",
+   "value": 4.9795,
+   "note": "",
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": 14.929102439993585,
-      "carry_delta": -2.8303475119173527e-09,
-      "worst_price_delta": 1.1394000000000006,
-      "worst_price_at": "canada/crude_oil",
+      "bill_delta": 7.720216800000344,
+      "carry_delta": -1.1059455573558807e-09,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": 10.301391359993431,
-      "carry_delta": -1.8590071704238653e-09,
-      "worst_price_delta": 0.5697000000000116,
-      "worst_price_at": "canada/crude_oil",
+      "bill_delta": 12.482353325831355,
+      "carry_delta": 1.520822294492973,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
-     "moved": 14.929102439993585
+     "moved": 12.482353325831355
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
+      "bill_delta": -7.720216800000344,
+      "carry_delta": -1.0622898116707802e-09,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -1335,73 +805,20 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": -2.8368401400075527,
-      "carry_delta": -1.7462298274040222e-10,
+      "bill_delta": -12.482353325831355,
+      "carry_delta": -1.5208222912660858,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
-     "moved": 2.8368401400075527
+     "moved": 12.482353325831355
     }
    },
    "unperturbable": false,
-   "leverage": 14.929102439993585,
-   "leverage_baseline": 14.929102439993585
-  },
-  {
-   "path": "edges/104/capacity",
-   "name": "caspian__china__pipe.capacity",
-   "value": 19.9181,
-   "note": "Kazakhstan-China crude pipeline",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 7.170515999998315,
-      "carry_delta": -2.295564627274871e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 7.170515999998315,
-      "carry_delta": -5.0495145842432976e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -4.973799150320701e-14
-     },
-     "moved": 7.170515999998315
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -7.170516000005591,
-      "carry_delta": -2.117303665727377e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -7.170516000005591,
-      "carry_delta": -2.9976945370435715e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -2.1316282072803006e-14
-     },
-     "moved": 7.170516000005591
-    }
-   },
-   "unperturbable": false,
-   "leverage": 7.170516000005591,
-   "leverage_baseline": 7.170516000005591
+   "leverage": 12.482353325831355,
+   "leverage_baseline": 7.720216800000344
   },
   {
    "path": "edges/103/capacity",
@@ -1411,8 +828,8 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
+      "bill_delta": 9.879402400001709,
+      "carry_delta": 3.4924596548080444e-10,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -1420,20 +837,52 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": 5.685436735999247,
-      "carry_delta": -6.83940015733242e-10,
+      "bill_delta": 10.625137936018291,
+      "carry_delta": -1.1059455573558807e-09,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
-     "moved": 5.685436735999247
+     "moved": 10.625137936018291
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
+      "bill_delta": -5.412847999970836,
+      "carry_delta": 1.1496013030409813e-09,
+      "worst_price_delta": 0.6200000000000028,
+      "worst_price_at": "south_korea/crude_oil",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -8.391860735988303,
+      "carry_delta": 1.7680577002465725e-09,
+      "worst_price_delta": 0.3100000000000005,
+      "worst_price_at": "europe_nw/crude_oil",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 8.391860735988303
+    }
+   },
+   "unperturbable": false,
+   "leverage": 10.625137936018291,
+   "leverage_baseline": 9.879402400001709
+  },
+  {
+   "path": "nodes/18/consumption/grain",
+   "name": "uae.consumption.grain",
+   "value": 2.0,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": -5.762218333351484,
+      "carry_delta": 0.104981666423555,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -1441,20 +890,200 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": -5.685436735999247,
-      "carry_delta": -5.493347998708487e-10,
+      "bill_delta": -8.427701666674693,
+      "carry_delta": -0.5058516674216662,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": -1.4210854715202004e-14
+      "unmet_delta": 0
      },
-     "moved": 5.685436735999247
+     "moved": 8.427701666674693
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 5.762218333315104,
+      "carry_delta": -0.10498166805700748,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 8.427701666660141,
+      "carry_delta": 0.5058516653662082,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 8.427701666660141
     }
    },
    "unperturbable": false,
-   "leverage": 5.685436735999247,
-   "leverage_baseline": 0.0
+   "leverage": 8.427701666674693,
+   "leverage_baseline": 5.762218333351484
+  },
+  {
+   "path": "nodes/19/production/crude_oil",
+   "name": "qatar.production.crude_oil",
+   "value": 64.734,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 6.659833919999073,
+      "carry_delta": -1.7462298274040222e-10,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 4.753911160521966,
+      "carry_delta": -1.7826096154749393e-10,
+      "worst_price_delta": 0.06412302000001091,
+      "worst_price_at": "south_korea/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 6.659833919999073
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": -6.659833919999073,
+      "carry_delta": -4.474713932722807e-10,
+      "worst_price_delta": 1.5265566588595902e-16,
+      "worst_price_at": "kuwait/crude_oil",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -4.520293304907682,
+      "carry_delta": -3.5652192309498787e-10,
+      "worst_price_delta": 0.014516666666668954,
+      "worst_price_at": "iran/grain",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 6.659833919999073
+    }
+   },
+   "unperturbable": false,
+   "leverage": 6.659833919999073,
+   "leverage_baseline": 6.659833919999073
+  },
+  {
+   "path": "nodes/10/production/crude_oil",
+   "name": "ukraine.production.crude_oil",
+   "value": 2.4898,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 3.8203491200110875,
+      "carry_delta": 7.021299097687006e-10,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 6.178160672345257,
+      "carry_delta": 0.7604264161345782,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 6.178160672345257
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": -3.8203491199965356,
+      "carry_delta": 1.4115357771515846e-09,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -6.178160672316153,
+      "carry_delta": -0.7604264158326259,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 6.178160672316153
+    }
+   },
+   "unperturbable": false,
+   "leverage": 6.178160672345257,
+   "leverage_baseline": 3.8203491200110875
+  },
+  {
+   "path": "nodes/17/consumption/grain",
+   "name": "kuwait.consumption.grain",
+   "value": 1.0,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": -4.239603750007518,
+      "carry_delta": 0.18371791579556884,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -5.572345416680037,
+      "carry_delta": -0.12169875071776914,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 5.572345416680037
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 4.239603750000242,
+      "carry_delta": -0.1837179162685061,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 5.572345416665485,
+      "carry_delta": 0.12169874998289743,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 5.572345416665485
+    }
+   },
+   "unperturbable": false,
+   "leverage": 5.572345416680037,
+   "leverage_baseline": 4.239603750007518
   },
   {
    "path": "nodes/12/consumption/grain",
@@ -1464,8 +1093,8 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": -3.447607499998412,
-      "carry_delta": 0.15747249836931587,
+      "bill_delta": -3.447607500005688,
+      "carry_delta": 0.15747249955529696,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -1473,20 +1102,20 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": -3.447607500012964,
-      "carry_delta": 0.15747249646301498,
+      "bill_delta": -3.447607500005688,
+      "carry_delta": 0.15747249655396445,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
-     "moved": 3.447607500012964
+     "moved": 3.447607500005688
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 3.447607499991136,
-      "carry_delta": -0.15747249910782557,
+      "bill_delta": 3.44760749998386,
+      "carry_delta": -0.15747250088315923,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -1494,20 +1123,126 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": 3.447607500012964,
-      "carry_delta": -0.15747249947162345,
+      "bill_delta": 3.44760749998386,
+      "carry_delta": -0.15747249897685833,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
-     "moved": 3.447607500012964
+     "moved": 3.44760749998386
     }
    },
    "unperturbable": false,
-   "leverage": 3.447607500012964,
-   "leverage_baseline": 3.447607499998412
+   "leverage": 3.447607500005688,
+   "leverage_baseline": 3.447607500005688
+  },
+  {
+   "path": "nodes/19/consumption/grain",
+   "name": "qatar.consumption.grain",
+   "value": 0.8,
+   "note": "",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": -2.3152873333456228,
+      "carry_delta": 0.04199266794967116,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -3.3814806666850927,
+      "carry_delta": -0.2023406669977703,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 3.3814806666850927
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 2.315287333323795,
+      "carry_delta": -0.04199266477371566,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 3.381480666670541,
+      "carry_delta": 0.2023406679254549,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 3.381480666670541
+    }
+   },
+   "unperturbable": false,
+   "leverage": 3.3814806666850927,
+   "leverage_baseline": 2.3152873333456228
+  },
+  {
+   "path": "edges/107/capacity",
+   "name": "russia__europe_nw__pipe.capacity",
+   "value": 74.693,
+   "note": "residual Druzhba/Baltic crude capacity",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 2.8368401400002767,
+      "carry_delta": -7.057678885757923e-10,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 2.8368401400002767
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": -2.8368401400002767,
+      "carry_delta": -3.5652192309498787e-10,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 2.8368401400002767
+    }
+   },
+   "unperturbable": false,
+   "leverage": 2.8368401400002767,
+   "leverage_baseline": 0.0
   },
   {
    "path": "nodes/20/consumption/grain",
@@ -1517,8 +1252,8 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": -2.783729166672856,
-      "carry_delta": 0.05249083417947986,
+      "bill_delta": -2.783729166680132,
+      "carry_delta": 0.052490834172203904,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -1527,19 +1262,19 @@
      },
      "shocked": {
       "bill_delta": -2.783729166680132,
-      "carry_delta": 0.05249083333546878,
-      "worst_price_delta": 8.881784197001252e-16,
-      "worst_price_at": "europe_med/grain",
+      "carry_delta": 0.05249083399758092,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 2.783729166680132
     },
     "x1.2": {
      "baseline": {
       "bill_delta": 2.783729166658304,
-      "carry_delta": -0.052490833619231125,
+      "carry_delta": -0.052490833466436015,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -1547,20 +1282,20 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": 2.783729166687408,
-      "carry_delta": -0.052490834659693064,
+      "bill_delta": 2.78372916666558,
+      "carry_delta": -0.052490834750642534,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
-     "moved": 2.783729166687408
+     "moved": 2.78372916666558
     }
    },
    "unperturbable": false,
-   "leverage": 2.783729166687408,
-   "leverage_baseline": 2.783729166672856
+   "leverage": 2.783729166680132,
+   "leverage_baseline": 2.783729166680132
   },
   {
    "path": "nodes/5/consumption/grain",
@@ -1571,7 +1306,7 @@
     "x0.8": {
      "baseline": {
       "bill_delta": -1.5392383333310136,
-      "carry_delta": -0.31494500001281267,
+      "carry_delta": -0.314945000129228,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -1580,19 +1315,19 @@
      },
      "shocked": {
       "bill_delta": -1.5392383333237376,
-      "carry_delta": -0.31494499951804755,
+      "carry_delta": -0.3149450000601064,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 1.5392383333310136
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 1.5392383333310136,
-      "carry_delta": 0.31494499980908586,
+      "bill_delta": 1.5392383333382895,
+      "carry_delta": 0.3149449998672935,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -1600,20 +1335,20 @@
       "unmet_delta": 0
      },
      "shocked": {
-      "bill_delta": 1.5392383333455655,
-      "carry_delta": 0.314945000474836,
+      "bill_delta": 1.5392383333382895,
+      "carry_delta": 0.31494500007102033,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
-     "moved": 1.5392383333455655
+     "moved": 1.5392383333382895
     }
    },
    "unperturbable": false,
-   "leverage": 1.5392383333455655,
-   "leverage_baseline": 1.5392383333310136
+   "leverage": 1.5392383333382895,
+   "leverage_baseline": 1.5392383333382895
   },
   {
    "path": "nodes/0/tranches/crude_oil/0/value",
@@ -1638,7 +1373,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -1659,7 +1394,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -1691,7 +1426,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -1712,7 +1447,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -1744,7 +1479,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -1765,7 +1500,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -1797,7 +1532,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -1818,7 +1553,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -1850,7 +1585,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -1871,7 +1606,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -1903,7 +1638,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -1924,7 +1659,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -1956,7 +1691,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -1977,7 +1712,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2009,7 +1744,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2030,7 +1765,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2062,7 +1797,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2083,7 +1818,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2115,7 +1850,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2136,7 +1871,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2168,7 +1903,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2189,7 +1924,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2221,7 +1956,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2242,7 +1977,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2274,7 +2009,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2295,7 +2030,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2327,7 +2062,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2348,7 +2083,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2380,7 +2115,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2401,7 +2136,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2433,7 +2168,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2454,7 +2189,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2486,7 +2221,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2507,7 +2242,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2539,7 +2274,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2560,7 +2295,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2592,7 +2327,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2613,7 +2348,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2645,7 +2380,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2666,7 +2401,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2698,7 +2433,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2719,7 +2454,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2751,7 +2486,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2772,7 +2507,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2804,7 +2539,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2825,7 +2560,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2857,7 +2592,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2878,7 +2613,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2910,7 +2645,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -2931,7 +2666,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -2975,6 +2710,59 @@
    "leverage_baseline": 0.0
   },
   {
+   "path": "nodes/25/tranches/lng/1/value",
+   "name": "india.tranches.lng.switchable.value",
+   "value": 303.01,
+   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) \u2014 $6 is the recalled middle of the pre-202",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0
+  },
+  {
    "path": "nodes/25/tranches/crude_oil/0/value",
    "name": "india.tranches.crude_oil.inelastic core.value",
    "value": 1000.0,
@@ -2997,7 +2785,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3018,7 +2806,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3062,6 +2850,59 @@
    "leverage_baseline": 0.0
   },
   {
+   "path": "nodes/26/tranches/lng/1/value",
+   "name": "china.tranches.lng.switchable.value",
+   "value": 303.01,
+   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) \u2014 $6 is the recalled middle of the pre-202",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0
+  },
+  {
    "path": "nodes/26/tranches/crude_oil/0/value",
    "name": "china.tranches.crude_oil.inelastic core.value",
    "value": 1000.0,
@@ -3084,7 +2925,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3105,7 +2946,60 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0
+  },
+  {
+   "path": "nodes/27/tranches/lng/1/value",
+   "name": "japan.tranches.lng.switchable.value",
+   "value": 303.01,
+   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) \u2014 $6 is the recalled middle of the pre-202",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3137,7 +3031,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3158,7 +3052,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3202,6 +3096,59 @@
    "leverage_baseline": 0.0
   },
   {
+   "path": "nodes/28/tranches/lng/1/value",
+   "name": "south_korea.tranches.lng.switchable.value",
+   "value": 303.01,
+   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) \u2014 $6 is the recalled middle of the pre-202",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0
+  },
+  {
    "path": "nodes/28/tranches/crude_oil/0/value",
    "name": "south_korea.tranches.crude_oil.inelastic core.value",
    "value": 1000.0,
@@ -3224,7 +3171,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3245,7 +3192,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3277,7 +3224,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3298,7 +3245,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3330,7 +3277,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3351,7 +3298,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3383,7 +3330,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3404,7 +3351,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3436,7 +3383,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3457,7 +3404,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3489,7 +3436,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3510,7 +3457,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3542,7 +3489,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3563,7 +3510,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3595,7 +3542,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3616,7 +3563,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3648,7 +3595,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3669,7 +3616,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3701,7 +3648,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3722,7 +3669,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3754,7 +3701,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3775,7 +3722,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3807,7 +3754,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3828,7 +3775,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3860,7 +3807,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3881,7 +3828,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3913,7 +3860,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3934,7 +3881,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -3966,7 +3913,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -3987,7 +3934,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -4019,7 +3966,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -4040,7 +3987,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -4072,7 +4019,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -4093,7 +4040,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -4125,7 +4072,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -4146,7 +4093,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -4178,7 +4125,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -4199,7 +4146,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     }
@@ -4210,64 +4157,6 @@
   }
  ],
  "groups": [
-  {
-   "members": 4,
-   "value": 303.01,
-   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) \u2014 $6 is the recalled middle of the pre-202",
-   "names": [
-    "india.tranches.lng.switchable.value",
-    "china.tranches.lng.switchable.value",
-    "japan.tranches.lng.switchable.value",
-    "south_korea.tranches.lng.switchable.value"
-   ],
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": -613.7608954666721,
-      "carry_delta": 2.6193447411060333e-10,
-      "worst_price_delta": 60.60200000000003,
-      "worst_price_at": "turkey/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 613.7608954666721
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "shocked": {
-      "bill_delta": 613.7608954666575,
-      "carry_delta": 4.3655745685100555e-11,
-      "worst_price_delta": 60.60200000000009,
-      "worst_price_at": "europe_nw/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 613.7608954666575
-    }
-   },
-   "unperturbable": false,
-   "leverage": 613.7608954666721,
-   "leverage_baseline": 0.0
-  },
   {
    "members": 31,
    "value": 1000.0,
@@ -4323,7 +4212,7 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
      },
      "moved": 0.0
     },
@@ -4344,7 +4233,65 @@
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": 0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0
+  },
+  {
+   "members": 4,
+   "value": 303.01,
+   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) \u2014 $6 is the recalled middle of the pre-202",
+   "names": [
+    "india.tranches.lng.switchable.value",
+    "china.tranches.lng.switchable.value",
+    "japan.tranches.lng.switchable.value",
+    "south_korea.tranches.lng.switchable.value"
+   ],
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "shocked": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
      },
      "moved": 0.0
     }

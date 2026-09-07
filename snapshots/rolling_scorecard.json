@@ -15,13 +15,13 @@
   "curve": [
     {
       "hazard": 0.0,
-      "winter_mean_mt": 0.0,
+      "winter_mean_mt": 1.1281,
       "lng_path": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
+        1.128,
+        1.128,
+        1.128,
+        1.128,
+        1.128,
         1.315,
         4.4,
         6.463,
@@ -30,18 +30,18 @@
         12.471,
         10.217
       ],
-      "cost": 34110.1231,
+      "cost": 36296.5862,
       "unmet_mt": 0
     },
     {
       "hazard": 0.02,
-      "winter_mean_mt": 0.0,
+      "winter_mean_mt": 1.1281,
       "lng_path": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
+        1.128,
+        1.128,
+        1.128,
+        1.128,
+        1.128,
         1.315,
         4.4,
         6.463,
@@ -50,19 +50,19 @@
         12.471,
         10.217
       ],
-      "cost": 35152.4402,
+      "cost": 37256.9896,
       "unmet_mt": 0
     },
     {
       "hazard": 0.05,
-      "winter_mean_mt": 2.8115,
+      "winter_mean_mt": 3.2751,
       "lng_path": [
         3.938,
-        2.253,
-        2.244,
-        2.244,
-        2.244,
-        2.244,
+        2.944,
+        2.944,
+        2.944,
+        2.944,
+        2.944,
         4.4,
         6.463,
         9.509,
@@ -70,47 +70,47 @@
         12.471,
         10.217
       ],
-      "cost": 35369.2167,
+      "cost": 37493.8493,
       "unmet_mt": 0
     },
     {
       "hazard": 0.06,
-      "winter_mean_mt": 6.3492,
+      "winter_mean_mt": 7.0946,
       "lng_path": [
-        5.55,
-        6.749,
-        6.749,
-        6.749,
-        6.749,
+        6.171,
+        7.557,
+        7.557,
+        7.557,
+        7.557,
         8.171,
         11.256,
         13.319,
         15.996,
-        17.661,
-        18.958,
+        17.127,
+        18.423,
         10.217
       ],
-      "cost": 36377.2791,
+      "cost": 38536.9269,
       "unmet_mt": 0
     },
     {
       "hazard": 0.07,
-      "winter_mean_mt": 11.4889,
+      "winter_mean_mt": 11.8649,
       "lng_path": [
         10.471,
         12.537,
-        11.459,
-        12.046,
+        12.587,
+        13.174,
         12.362,
         15.213,
         18.298,
         20.36,
-        22.83,
-        24.495,
-        25.791,
+        22.811,
+        24.476,
+        25.772,
         10.217
       ],
-      "cost": 37563.8081,
+      "cost": 39740.6563,
       "unmet_mt": 0
     },
     {
@@ -121,7 +121,7 @@
         12.537,
         12.948,
         14.527,
-        14.855,
+        15.003,
         18.221,
         21.306,
         23.231,
@@ -130,7 +130,7 @@
         28.643,
         10.217
       ],
-      "cost": 37989.1856,
+      "cost": 40178.8444,
       "unmet_mt": 0
     },
     {
@@ -150,7 +150,7 @@
         30.774,
         10.217
       ],
-      "cost": 38212.8901,
+      "cost": 40478.2275,
       "unmet_mt": 0
     },
     {
@@ -170,14 +170,16 @@
         30.774,
         10.217
       ],
-      "cost": 38215.0807,
+      "cost": 40480.4182,
       "unmet_mt": 0
     }
   ],
   "implied_hazard_interval": [
-    0.059296875,
-    0.0593359375
+    0.0592578125,
+    0.059296875
   ],
+  "arithmetic_prediction": 0.056945,
+  "implied_over_predicted": 1.041,
   "quiet_year_bill_monotone_in_h": true,
   "steepness": [
     {
@@ -188,22 +190,22 @@
     {
       "from": 0.02,
       "to": 0.05,
-      "d_winter_mt": 2.8115
+      "d_winter_mt": 2.147
     },
     {
       "from": 0.05,
       "to": 0.06,
-      "d_winter_mt": 3.5377
+      "d_winter_mt": 3.8195
     },
     {
       "from": 0.06,
       "to": 0.07,
-      "d_winter_mt": 5.1397
+      "d_winter_mt": 4.7703
     },
     {
       "from": 0.07,
       "to": 0.08,
-      "d_winter_mt": 0.4965
+      "d_winter_mt": 0.1205
     },
     {
       "from": 0.08,
@@ -218,14 +220,14 @@
   ],
   "rescored": {
     "held_mt": {
-      "1": 5.55,
-      "2": 4.165,
-      "3": 4.576
+      "1": 5.359,
+      "2": 4.329,
+      "3": 4.74
     },
     "fearless_mt": {
-      "1": 0.0,
-      "2": 0.0,
-      "3": 0.0
+      "1": 1.128,
+      "2": 1.128,
+      "3": 1.128
     },
     "observed_mt": {
       "1": 4.694,
@@ -234,14 +236,14 @@
     },
     "held_through_all_reading_months": true,
     "lng_path": [
-      5.55,
-      4.165,
-      4.576,
-      4.994,
-      4.994,
-      4.994,
-      6.136,
-      6.569,
+      5.359,
+      4.329,
+      4.74,
+      5.158,
+      5.158,
+      5.983,
+      7.126,
+      7.558,
       9.509,
       11.174,
       12.471,
@@ -249,345 +251,430 @@
     ]
   },
   "threshold_interval": [
-    0.028662109375,
-    0.028710937500000002
+    0.0,
+    4.8828125e-05
   ],
   "threshold_predicted": 0.056945,
   "threshold_note": "TWO DIFFERENT NUMBERS, and the arithmetic belongs to the second. The THRESHOLD is where the first tonne is held; the IMPLIED HAZARD is where the holding equals the observed level, and it is the implied hazard that the one-month rent-over-value arithmetic predicts \u2014 exactly as M40's two-month twin predicted its one-shot p (0.114 against a measured 0.103).",
   "insurance": {
-    "quiet_year_premium": 1532.6385,
+    "quiet_year_premium": 1505.2465,
     "premium_path": [
-      260.0954,
-      222.606,
-      263.2557,
-      166.9644,
-      156.8889,
-      120.824,
-      83.1932,
-      59.6288,
-      74.9168,
-      75.1037,
-      76.0631,
-      -26.9015
+      227.3351,
+      202.2408,
+      215.2174,
+      165.336,
+      144.6717,
+      158.8796,
+      102.8219,
+      81.0954,
+      70.2404,
+      78.8386,
+      82.2913,
+      -23.7216
     ],
-    "truth_fearless_cost": 75478.6,
-    "truth_fearless_unmet_mt": 67.9833,
-    "truth_rolled_cost": 54550.003,
-    "truth_rolled_unmet_mt": 37.1363,
-    "unmet_erased_mt": 30.847
+    "truth_fearless_cost": 50980.5325,
+    "truth_fearless_unmet_mt": 31.5939,
+    "truth_rolled_cost": 39216.4459,
+    "truth_rolled_unmet_mt": 0.001,
+    "unmet_erased_mt": 31.5929
+  },
+  "forward_curve_on_plateaus": {
+    "monthly_carry": 17.255,
+    "price_step_median": 0.0008,
+    "price_step_min": -3.1973,
+    "price_step_max": 1.5779,
+    "within_1_per_t_of_flat": 40,
+    "of": 49
   },
   "fear_in_prices": {
-    "worst_interior_drain_residual_rolled": 17.306869,
-    "worst_interior_drain_residual_fearless": 0.0,
-    "plateau_store_months_rolled": 48,
+    "worst_interior_drain_residual_rolled": 17.132257,
+    "worst_interior_drain_residual_fearless": 11.012967,
+    "plateau_store_months_rolled": 49,
     "plateau_store_months_fearless": 0,
+    "mandate_held_store_months_rolled": 4,
+    "mandate_held_store_months_fearless": 10,
+    "mandate_held_note": "a store flat AT its obligation level is held by statute, not by dread; counted apart since M58 so the fearless baseline cannot show fear-held plateaus",
     "plateaus": [
       {
+        "node": "china",
+        "store": "terminal_tanks",
+        "month": 11,
+        "residual": -17.391745,
+        "held_mt": 2.1911,
+        "held_by": "fear"
+      },
+      {
         "node": "europe_nw",
         "store": "terminal_tanks",
         "month": 5,
         "residual": -17.254167,
-        "held_mt": 0.4615
+        "held_mt": 0.6288,
+        "held_by": "fear"
       },
       {
         "node": "europe_nw",
         "store": "terminal_tanks",
         "month": 6,
         "residual": -17.254167,
-        "held_mt": 0.4615
+        "held_mt": 0.6288,
+        "held_by": "fear"
       },
       {
         "node": "europe_nw",
         "store": "terminal_tanks",
         "month": 7,
         "residual": -17.254167,
-        "held_mt": 0.4615
+        "held_mt": 0.6288,
+        "held_by": "fear"
       },
       {
         "node": "europe_nw",
         "store": "terminal_tanks",
         "month": 8,
         "residual": -17.254167,
-        "held_mt": 0.4615
+        "held_mt": 0.6288,
+        "held_by": "fear"
+      },
+      {
+        "node": "europe_nw",
+        "store": "terminal_tanks",
+        "month": 9,
+        "residual": -15.677098,
+        "held_mt": 0.6288,
+        "held_by": "fear"
       },
       {
         "node": "europe_nw",
         "store": "terminal_tanks",
         "month": 10,
-        "residual": -17.306869,
-        "held_mt": 0.5193
+        "residual": -17.132257,
+        "held_mt": 0.6288,
+        "held_by": "fear"
       },
       {
         "node": "europe_nw",
         "store": "terminal_tanks",
         "month": 11,
-        "residual": -18.984119,
-        "held_mt": 0.5193
+        "residual": -18.953145,
+        "held_mt": 0.6288,
+        "held_by": "fear"
       },
       {
         "node": "india",
         "store": "terminal_tanks",
         "month": 3,
-        "residual": -17.320361,
-        "held_mt": 1.6052
+        "residual": -17.308955,
+        "held_mt": 0.78,
+        "held_by": "fear"
       },
       {
         "node": "india",
         "store": "terminal_tanks",
         "month": 4,
         "residual": -17.254167,
-        "held_mt": 1.6052
+        "held_mt": 0.78,
+        "held_by": "fear"
       },
       {
         "node": "india",
         "store": "terminal_tanks",
         "month": 5,
         "residual": -17.254167,
-        "held_mt": 1.6052
-      },
-      {
-        "node": "india",
-        "store": "terminal_tanks",
-        "month": 6,
-        "residual": -17.254167,
-        "held_mt": 1.6052
+        "held_mt": 0.78,
+        "held_by": "fear"
       },
       {
         "node": "india",
         "store": "terminal_tanks",
         "month": 7,
-        "residual": -17.236018,
-        "held_mt": 1.6052
+        "residual": -17.247378,
+        "held_mt": 1.6052,
+        "held_by": "fear"
       },
       {
         "node": "india",
         "store": "terminal_tanks",
         "month": 8,
-        "residual": -17.251216,
-        "held_mt": 1.6052
+        "residual": -17.239855,
+        "held_mt": 1.6052,
+        "held_by": "fear"
       },
       {
         "node": "india",
         "store": "terminal_tanks",
         "month": 9,
-        "residual": -15.471512,
-        "held_mt": 1.6052
+        "residual": -15.677098,
+        "held_mt": 1.6052,
+        "held_by": "fear"
       },
       {
         "node": "india",
         "store": "terminal_tanks",
         "month": 10,
-        "residual": -17.306869,
-        "held_mt": 1.6052
+        "residual": -17.132257,
+        "held_mt": 1.6052,
+        "held_by": "fear"
       },
       {
         "node": "india",
         "store": "terminal_tanks",
         "month": 11,
-        "residual": -17.085919,
-        "held_mt": 1.6052
+        "residual": -17.391745,
+        "held_mt": 1.6052,
+        "held_by": "fear"
       },
       {
         "node": "mexico",
         "store": "terminal_tanks",
         "month": 4,
         "residual": -17.254167,
-        "held_mt": 0.1249
+        "held_mt": 0.1249,
+        "held_by": "fear"
       },
       {
         "node": "mexico",
         "store": "terminal_tanks",
         "month": 5,
         "residual": -17.254167,
-        "held_mt": 0.1249
+        "held_mt": 0.1249,
+        "held_by": "fear"
       },
       {
         "node": "mexico",
         "store": "terminal_tanks",
         "month": 6,
         "residual": -17.254167,
-        "held_mt": 0.1249
+        "held_mt": 0.1249,
+        "held_by": "fear"
       },
       {
         "node": "mexico",
         "store": "terminal_tanks",
         "month": 7,
         "residual": -17.254167,
-        "held_mt": 0.1249
+        "held_mt": 0.1249,
+        "held_by": "fear"
       },
       {
         "node": "mexico",
         "store": "terminal_tanks",
         "month": 8,
         "residual": -17.254167,
-        "held_mt": 0.1249
+        "held_mt": 0.1249,
+        "held_by": "fear"
+      },
+      {
+        "node": "mexico",
+        "store": "terminal_tanks",
+        "month": 9,
+        "residual": -15.677098,
+        "held_mt": 0.1249,
+        "held_by": "fear"
       },
       {
         "node": "mexico",
         "store": "terminal_tanks",
         "month": 10,
-        "residual": -17.306869,
-        "held_mt": 0.3581
+        "residual": -17.132257,
+        "held_mt": 0.1249,
+        "held_by": "fear"
       },
       {
         "node": "mexico",
         "store": "terminal_tanks",
         "month": 11,
-        "residual": -23.642319,
-        "held_mt": 0.3581
+        "residual": -20.282245,
+        "held_mt": 0.1249,
+        "held_by": "fear"
       },
       {
-        "node": "north_africa",
+        "node": "southeast_asia",
         "store": "terminal_tanks",
-        "month": 11,
-        "residual": -17.085919,
-        "held_mt": 0.3747
+        "month": 2,
+        "residual": -16.396006,
+        "held_mt": 1.5115,
+        "held_by": "fear"
       },
       {
         "node": "southeast_asia",
         "store": "terminal_tanks",
         "month": 3,
-        "residual": -17.320361,
-        "held_mt": 1.6788
+        "residual": -17.308955,
+        "held_mt": 1.5115,
+        "held_by": "fear"
       },
       {
         "node": "southeast_asia",
         "store": "terminal_tanks",
         "month": 4,
         "residual": -17.254167,
-        "held_mt": 1.6788
+        "held_mt": 1.5115,
+        "held_by": "fear"
       },
       {
         "node": "southeast_asia",
         "store": "terminal_tanks",
         "month": 5,
         "residual": -17.254167,
-        "held_mt": 1.6788
+        "held_mt": 1.5115,
+        "held_by": "fear"
       },
       {
         "node": "southeast_asia",
         "store": "terminal_tanks",
         "month": 6,
         "residual": -17.254167,
-        "held_mt": 1.6788
+        "held_mt": 1.5115,
+        "held_by": "fear"
       },
       {
         "node": "southeast_asia",
         "store": "terminal_tanks",
         "month": 8,
-        "residual": -17.251216,
-        "held_mt": 1.6844
+        "residual": -17.239855,
+        "held_mt": 1.6844,
+        "held_by": "fear"
       },
       {
         "node": "southeast_asia",
         "store": "terminal_tanks",
         "month": 9,
-        "residual": -15.471512,
-        "held_mt": 1.6844
+        "residual": -15.677098,
+        "held_mt": 1.6844,
+        "held_by": "fear"
       },
       {
         "node": "southeast_asia",
         "store": "terminal_tanks",
         "month": 10,
-        "residual": -17.306869,
-        "held_mt": 1.6844
+        "residual": -17.132257,
+        "held_mt": 1.6844,
+        "held_by": "fear"
       },
       {
         "node": "southeast_asia",
         "store": "terminal_tanks",
         "month": 11,
-        "residual": -17.085919,
-        "held_mt": 1.6844
+        "residual": -17.391745,
+        "held_mt": 1.6844,
+        "held_by": "fear"
       },
       {
         "node": "turkey",
         "store": "terminal_tanks",
         "month": 2,
-        "residual": -15.78055,
-        "held_mt": 0.4431
+        "residual": -16.396006,
+        "held_mt": 0.3042,
+        "held_by": "fear"
       },
       {
         "node": "turkey",
         "store": "terminal_tanks",
         "month": 3,
-        "residual": -17.320361,
-        "held_mt": 0.4431
+        "residual": -17.308955,
+        "held_mt": 0.3042,
+        "held_by": "fear"
       },
       {
         "node": "turkey",
         "store": "terminal_tanks",
         "month": 4,
         "residual": -17.254167,
-        "held_mt": 0.4431
+        "held_mt": 0.3042,
+        "held_by": "fear"
       },
       {
         "node": "turkey",
         "store": "terminal_tanks",
         "month": 5,
         "residual": -17.254167,
-        "held_mt": 0.4431
+        "held_mt": 0.3042,
+        "held_by": "fear"
       },
       {
         "node": "turkey",
         "store": "terminal_tanks",
         "month": 6,
         "residual": -17.254167,
-        "held_mt": 0.4431
+        "held_mt": 0.3042,
+        "held_by": "fear"
       },
       {
         "node": "turkey",
         "store": "terminal_tanks",
         "month": 7,
-        "residual": -17.236018,
-        "held_mt": 0.4431
-      },
-      {
-        "node": "turkey",
-        "store": "terminal_tanks",
-        "month": 8,
-        "residual": -17.251216,
-        "held_mt": 0.4431
+        "residual": -17.247378,
+        "held_mt": 0.3042,
+        "held_by": "fear"
       },
       {
         "node": "turkey",
         "store": "terminal_tanks",
         "month": 9,
-        "residual": -15.471512,
-        "held_mt": 0.4431
+        "residual": -15.677098,
+        "held_mt": 0.4431,
+        "held_by": "fear"
+      }
+    ],
+    "mandate_plateaus": [
+      {
+        "node": "south_korea",
+        "store": "terminal_tanks",
+        "month": 3,
+        "residual": -17.308955,
+        "held_mt": 1.1281,
+        "held_by": "mandate"
       },
       {
-        "node": "turkey",
+        "node": "south_korea",
         "store": "terminal_tanks",
-        "month": 10,
-        "residual": -17.306869,
-        "held_mt": 0.4431
+        "month": 4,
+        "residual": -17.254167,
+        "held_mt": 1.1281,
+        "held_by": "mandate"
+      },
+      {
+        "node": "south_korea",
+        "store": "terminal_tanks",
+        "month": 5,
+        "residual": -17.254167,
+        "held_mt": 1.1281,
+        "held_by": "mandate"
+      },
+      {
+        "node": "south_korea",
+        "store": "terminal_tanks",
+        "month": 6,
+        "residual": -17.254167,
+        "held_mt": 1.1281,
+        "held_by": "mandate"
       }
     ]
   },
   "sensitivity": {
     "lng_carry_+20%": [
-      0.0705859375,
-      0.07433593749999999
+      0.07054687500000001,
+      0.074296875
     ],
     "lng_carry_-20%": [
-      0.046796875,
-      0.049296875
+      0.0442578125,
+      0.046757812499999996
     ],
     "throttle_+20%": [
-      0.059326171875,
-      0.05932861328125
+      0.059296875,
+      0.063046875
     ],
     "throttle_-20%": [
-      0.059326171875,
-      0.05932861328125
+      0.056757812500000004,
+      0.0592578125
     ],
     "window_+1_month": [
-      0.059326171875,
-      0.05932861328125
+      0.056757812500000004,
+      0.0592578125
     ],
     "window_-1_month": [
-      0.059326171875,
-      0.05932861328125
+      0.059296875,
+      0.063046875
     ]
   },
   "what_rolling_does_not_fix": [
@@ -597,17 +684,5 @@
     "fear beyond the horizon is invisible \u2014 the feared window is truncated at month 12",
     "the planner is still a WORLD planner (M40's owned failure): the fear is held wherever tanks are cheapest, not nationally"
   ],
-  "runtime_seconds": 1785.3,
-  "arithmetic_prediction": 0.056945,
-  "implied_over_predicted": 1.0416,
-  "forward_curve_on_plateaus": {
-    "monthly_carry": 17.255,
-    "price_step_median": 0.0008,
-    "price_step_min": -6.3873,
-    "price_step_max": 1.7835,
-    "within_1_per_t_of_flat": 34,
-    "of": 40,
-    "reading": "a store held by fear earns NOTHING in the forward curve: it pays the full cryo rent and the price does not rise to repay it, so the whole carry IS the insurance \u2014 the convenience yield, measured off duals"
-  },
-  "sensitivity_resolution": "each variant is bracketed on 4 band points around the base answer and bisected 4 times, so 'identical' means 'lands in the same bracket', not 'equal to machine precision'"
+  "runtime_seconds": 672.1
 }

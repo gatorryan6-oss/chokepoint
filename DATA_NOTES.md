@@ -5851,3 +5851,161 @@ unmet erased. That matched only while crude contributed nothing over
 the sampled p range. M40's identity is all-commodity on both sides —
 its own words — and measured that way it is exact: **15.4024 stored
 against 15.4024 erased, residual 6.0e-14.**
+
+
+## M58 — the re-run: what the data moved (2026-09-06)
+
+Every instrument this project has built was measured on the world
+before Phase 12. `tools/m58_rerun.py` reads each one's pre-M57
+scorecard, archived under `snapshots/pre_m57/`, against the regenerated
+one beside it, and writes `snapshots/hardening_scorecard.json`.
+
+**THE EXPECTATION IS WRITTEN PER ROW, BEFORE THE NUMBER IS READ, and
+that is the whole design.** A data phase is not licensed to move every
+figure it touches. Most of these instruments measure things a European
+re-curation has no business changing, and for those the row says
+`unmoved` and the run checks it. Two rows disagreed with their
+expectation on the first pass; both are below, because a caught
+expectation is worth more than a quiet one.
+
+### The headline table: 12 held, 9 moved as predicted, 0 unexplained
+
+**Held** — the rows a crude re-curation must not touch, and did not:
+the 2022 release still draws 100% of its authorisation and still peaks
+in month 3 (it is carry-driven, and the carry did not move); the
+reserve still draws in exactly 4 months; **the US grain cycle still
+troughs in month 8 with an amplitude ratio of 1.0878**, unchanged to
+the digit, because a harvest is not European crude; 2022 is still
+knowledge-insensitive at exactly 0.0; korea's mandate is still 1.1281
+Mt and still binds in exactly 11 months; the mandate's shadow-price
+referee still closes to 1.5e-08; and the rolling hazard's arithmetic
+prediction is still 0.056945.
+
+**Moved as predicted**, each with the sentence written in advance:
+
+| instrument | figure | before | after |
+|---|---|---:|---:|
+| hormuz_2026 | storage erases the twin's gap | 0.9004 | **1.0000** |
+| hormuz_2026 | LNG through the strait, in window | −1.0000 | **−0.6438** |
+| foresight | value of foresight, unmet | 38.0910 | **31.5939** |
+| fear | implied fear | 0.10229 | **0.17437** |
+| fear | japan's own unmet under foresight | 1.9790 | **0** |
+| seasons | window sweep spread | 44.777 | **48.316** |
+| spr_2022 | centre of mass | 3.3478 | **3.6913** |
+
+### THE TWO ROWS THAT CAUGHT ME OUT
+
+**(1) Crude through the strait moved when I said it would not, and the
+reason is a lesson about the figure itself.** I wrote `unmoved`,
+reasoning that the depth of crude's fall is set by the throttle rather
+than by Europe. Wrong: this is a **percentage of baseline**, and both
+of its ends move. The baseline fell 279.944 → 247.593 Mt because Europe
+buys less Gulf crude, and the shocked level fell 71.944 → 61.816
+because the ceiling is fixed and LNG took berth space crude used to
+have — 61.816 + 10.128 + 9.383 = 81.327, the ceiling exactly. A ratio
+of two moving things is not a measurement of the throttle. That is
+M26's like-with-like rule wearing a new costume, and it is now written
+at the row.
+
+**(2) The mandate's cost did NOT move, and the measurement is stronger
+than my guess.** I wrote `moves`, reasoning that the mandate's price is
+paid in a world whose freight bill shifted by 2,096.60. It did not
+move: **89.8595 before and after, difference exactly 0.00e+00**. M54
+measured the mandate's footprint as "perfectly local" *within* one
+world; this measures the same claim *across* two, and a re-curation
+that moved a fifth of European crude demand left korea's gas mandate
+costing the same to the tenth decimal. That is what local means.
+
+### THE ROW THE SPEC NAMED IN ADVANCE — the IEA-wide split
+
+The alliance case splits 400 Mbbl pro-rata by what each member store
+HOLDS, so Europe's 5.5× re-curation hands Europe far more of it. This
+is the sharpest available test of M26's geography finding, and the spec
+named it before the data landed as the row that *should* move.
+
+| | before | after |
+|---|---:|---:|
+| strait total, contested window | 81.3273 | **55.6581** |
+| slackest month's utilisation | 1.0000 | **0.1460** |
+| crude in window | 61.8162 | 36.1471 |
+| LNG in window | 10.1277 | 10.1277 |
+| European draw | 12.9582 | **27.4499** |
+| Asian draw | 52.1135 | 37.8438 |
+
+**Europe's draw more than doubles and the strait then EMPTIES rather
+than re-mixing.** The total falls below the ceiling and the slackest
+month drops to 14.6% used. This is M26's geography finding arriving
+from the other side: Atlantic-basin stock serves its own region, and
+enough of it removes Europe's pull through Hormuz altogether. The split
+**stays DERIVED** — no source gives the alliance's own country
+allocation, and the M56 hunt found none.
+
+### A STORED IDENTITY FOUND EXPIRED, and nothing was checking it
+
+Two standing identities were re-verified live rather than trusted from
+a file. The **price referee holds**: worst gap 1.406e-09 over 73
+prices, 0 disagreeing, 0 kinks — perturb-and-resolve against the
+solver's own duals, the check that has needed no change since M17.
+
+**Clock neutrality has EXPIRED, and the re-run is what noticed.** M24
+measured the static and twelve-month worlds giving the same freight
+answer, on the precondition it stated in as many words: *no store may
+move*. That was true of the M24 dataset. It has not been true since
+Phase 6, which added three CYCLE stores — the US grain silo, japan's
+and south_korea's LNG tanks — whose entire purpose is to move stock
+across months, and `World.collapsed()` strips the seasonal profiles as
+well. Measured: the freight gap is 182.3; with seasons removed from
+both sides it is still 249.8, which is the cycle stores; the seasons'
+own freight contribution is −67.5. `snapshots/clock_neutrality.json`
+remains M24's honest record of a property the dataset has since
+outgrown. It has no direction test, so nothing would ever have failed.
+
+### THE NEXT HUNT — and the naive reading of the census is wrong
+
+The M56 leverage census, re-run on the hardened world:
+
+| figure | rank | leverage now | was |
+|---|---:|---:|---:|
+| north_africa.production.lng | 1 (was 8) | 373.31 | 724.20 |
+| turkey.consumption.lng | 2 (was 9) | 322.54 | 615.38 |
+| norway.production.crude_oil | 3 (was 1) | **213.23** | **6,829.48** |
+| united_kingdom.production.crude_oil | 5 (was 3) | 85.99 | 2,661.13 |
+| argentina.production.crude_oil | 13 (was 2) | 20.71 | 2,954.51 |
+
+**Almost everything got LESS load-bearing — norway by a factor of 32 —
+and that is NOT the data getting better.** The census ranks each leaf
+on the larger of its effect in two worlds, and the 2026 shock no longer
+goes short. **Shortage is what priced those perturbations**: with the
+gap gone, a wrong production figure moves freight instead of moving
+penalty-priced unserved tonnes, and freight is two orders of magnitude
+cheaper. The four LNG switchable stop-prices went fully inert for the
+same reason — they only bite when someone is short. Inert leaves rose
+47 → 51; **nothing became load-bearing**.
+
+So the numbers are not less wrong. **This pair of worlds has stopped
+exposing them**, which is a fact about the instrument, not the dataset.
+
+**The next hunt, unchanged in substance and now aimed:**
+
+1. **`russia__china__pipe`** — SATURATED in the baseline at a
+   recollection ceiling M56 measured as **2.7× too high**. The single
+   most urgent unsourced number in the dataset, promoted by M57's own
+   demand correction.
+2. **Crude production by country on a crude-only measure** — still the
+   biggest unsourced block (norway, the UK, argentina, india, qatar,
+   australia). Its one known route, EIA's international series, changed
+   shape and is a recorded failed hunt.
+3. **The census's own shocked world** must be a scenario that still
+   produces a gap, or the instrument will keep under-ranking everything
+   that only bites under scarcity.
+
+### The console, driven live
+
+`europe_nw`'s panel now shows **two store layers** where it showed one:
+`emergency` 67.1 Mt with its mandate line — "90 days of net imports =
+52.05 Mt · eurlex_2009_119 · data", the M55 format on a European store
+for the first time — and `commercial` 27.9 Mt beside it. **Months of
+cover read 3.3 where M24 measured 0.5**, which is the strategic-layer
+caveat closed on screen. The 2026 timed scenario through `/api/shock`
+returns the engine's own figures: bill 36,296.6 → 38,648.9, shortage
+after **0**. Zero console errors.

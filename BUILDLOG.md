@@ -18,8 +18,26 @@ Entry format:
 
 ## Current state
 
-- **PHASE 12 IS UNDERWAY. M56 and M57 are committed; M58 (the re-run)
-  is the phase's last milestone.** The human chose mapping (iii),
+- **PHASE 12 IS COMPLETE (M56-M58 all committed, 2026-09-06), and it
+  STOPS HERE for the human's confirmation before Phase 13.** The
+  re-run's verdict: **12 rows held, 9 moved as predicted, 0
+  unexplained**, with the expectation written per row BEFORE the number
+  was read. Two rows caught the expectation out and both are recorded:
+  crude-through-the-strait moved because it is a percentage of a
+  baseline that Europe moves (M26's like-with-like rule in a new
+  costume), and the mandate's cost did NOT move — **89.8595 before and
+  after, exactly 0.00e+00** — which measures M54's "perfectly local"
+  across two worlds rather than within one. The IEA-wide split, named
+  in advance as the row that should move, confirms M26 from the other
+  side: Europe's draw more than doubles and the strait EMPTIES rather
+  than re-mixing (total 81.3273 -> 55.6581, slackest month 1.0000 ->
+  0.1460). **Clock neutrality was found EXPIRED** — M24's precondition
+  was "no store may move" and Phase 6 added three cycle stores; nothing
+  had been checking it. The census re-run says almost every remembered
+  figure got LESS load-bearing, and the naive reading is wrong:
+  shortage was what priced those perturbations, and this pair of worlds
+  has stopped exposing them.
+- **M56 and M57 (see below).** The human chose mapping (iii),
   crude oil equivalent, and "proceed as scoped" on 2026-09-06.
   **M57's headline: the frozen-store prediction held to 5.4e-10** —
   Europe's real tanks (5.5x the stock) moved ZERO flow and cost
@@ -4907,3 +4925,102 @@ sourced lane) or the phase re-scopes to chase production first.
     instead of being converted to barrels a day and back. The name
     avoids a pre-existing local `oil_mtyr` inside `build()` that
     shadowed the first attempt — caught immediately by a TypeError.
+
+
+## 2026-09-06 — M58: The re-run — what the data moved (PHASE 12 COMPLETE)
+
+- Shipped: `tools/m58_rerun.py` + `snapshots/hardening_scorecard.json`
+  — every instrument re-run on the hardened world against its pre-M57
+  archive, with **the expectation written per row before the number was
+  read**; the remaining five scorecards regenerated (seasons, national,
+  rolling, and the two already done at M57); the leverage census re-run
+  and compared; two standing identities re-verified live; the console
+  driven. Suite green; `verify.py --restart` PASS.
+- **THE HEADLINE TABLE: 12 rows held, 9 moved as predicted, 0
+  unexplained.** Held are the rows a European re-curation must not
+  touch and did not — the 2022 release still draws 100% and peaks in
+  month 3, the reserve still draws in exactly 4 months, **the US grain
+  cycle still troughs in month 8 at an amplitude ratio of 1.0878**,
+  2022 is still knowledge-insensitive at exactly 0.0, korea's mandate
+  is still 1.1281 Mt binding in 11 months, and the rolling hazard's
+  arithmetic prediction is still 0.056945.
+- **TWO ROWS CAUGHT THE EXPECTATION OUT, which is the design working.**
+  (1) *Crude through the strait* moved where I predicted it would not,
+  and the lesson is about the figure: it is a PERCENTAGE OF BASELINE
+  and both ends move — the baseline fell 279.944 → 247.593 (Europe buys
+  less Gulf crude) and the shocked level 71.944 → 61.816 (the ceiling
+  is fixed and LNG took the berth space; 61.816 + 10.128 + 9.383 =
+  81.327 exactly). M26's like-with-like rule in a new costume. (2) *The
+  cost of the mandate* did NOT move where I predicted it would:
+  **89.8595 before and after, difference exactly 0.00e+00**. M54
+  measured the mandate's footprint as "perfectly local" WITHIN one
+  world; this measures it ACROSS two, and a re-curation that moved a
+  fifth of European crude demand left korea's gas mandate costing the
+  same to the tenth decimal.
+- **THE ROW THE SPEC NAMED IN ADVANCE — the IEA-wide split — moved, and
+  it confirms M26 from the other side.** Europe's share of the alliance
+  release more than doubles (12.96 → 27.45) with its re-curated stock,
+  and **the strait then EMPTIES rather than re-mixing**: total 81.3273
+  → 55.6581, slackest month's utilisation 1.0000 → **0.1460**.
+  Atlantic-basin stock serves its own region, so enough of it removes
+  Europe's pull through Hormuz altogether. The split STAYS DERIVED — no
+  source gives the alliance's country allocation and M56 found none.
+- **A STORED IDENTITY FOUND EXPIRED, and nothing was checking it.** The
+  price referee holds on the hardened world (worst gap **1.406e-09**
+  over 73 prices, 0 disagreeing, 0 kinks). **Clock neutrality has
+  EXPIRED, not regressed**: M24's precondition was stated as "no store
+  may move", and Phase 6 added three CYCLE stores whose purpose is to
+  move stock across months, while `collapsed()` strips the seasons too.
+  Freight gap 182.3; with seasons removed from both sides still 249.8
+  (the cycle stores); the seasons' own contribution −67.5.
+  `snapshots/clock_neutrality.json` is M24's record of a property the
+  dataset outgrew at Phase 6, it has no direction test, and nothing
+  would ever have failed.
+- **THE CENSUS RE-RUN, and the naive reading is wrong.** Almost every
+  recollection figure got LESS load-bearing — norway's crude production
+  6,829 → **213**, a factor of 32 — and that is NOT the data improving.
+  The census ranks on the larger effect across two worlds and the 2026
+  shock no longer goes short; **shortage was what priced these
+  perturbations**. With the gap gone a wrong production figure moves
+  freight rather than penalty-priced unserved tonnes. The four LNG
+  switchable stop-prices went fully inert for the same reason. Inert
+  leaves 47 → 51; **nothing became load-bearing**.
+- **THE NEXT HUNT, aimed**: (1) `russia__china__pipe`, saturated in the
+  baseline at a recollection ceiling M56 measured 2.7x too high — the
+  most urgent unsourced number, promoted by M57's own correction; (2)
+  crude production by country on a crude-only measure, whose one known
+  route (EIA's international series) changed shape and is a recorded
+  failed hunt; (3) **the census's own shocked world**, which must be a
+  scenario that still produces a gap or the instrument will keep
+  under-ranking everything that only bites under scarcity.
+- **Driven live**: europe_nw's panel shows TWO store layers where it
+  showed one — `emergency` 67.1 Mt carrying "mandate 90 days of net
+  imports = 52.05 Mt · eurlex_2009_119 · data" (the M55 format on a
+  European store for the first time) and `commercial` 27.9 Mt beside
+  it — with **months of cover reading 3.3 where M24 measured 0.5**, the
+  strategic-layer caveat closed on screen. The 2026 timed scenario
+  through `/api/shock`: bill 36,296.6 → 38,648.9, shortage after 0.
+  Zero console errors.
+- Deferred: nothing. The deferred list carried to Phase 13 below.
+- Open bugs: none.
+- Decisions:
+  * **The plateau classifier now separates LAW from DREAD.** Written at
+    M48, before obligations existed, it counted any flat store-month as
+    a fear-held plateau — so korea's mandated floor put ten of them in
+    the FEARLESS baseline, a contradiction in terms, caught by the test
+    that says so. A store flat AT its obligation level is now counted
+    apart. It is the M51 attribution rule (whose bound owns which dual)
+    applied to the plateau classifier.
+  * **The rolling scorecard's fearless baseline is no longer EMPTY**,
+    and that is a milestone boundary rather than a regression: M53
+    deliberately left this instrument on Phase 10's unmandated numbers
+    and the Phase 12 spec asked M58 to re-run it, so it is seeing
+    korea's mandate for the first time. The fearless world now holds
+    exactly the legal minimum, 1.1281 Mt — M54's "law is a floor, not a
+    level", arriving in the rolling instrument.
+  * **`snapshots/pre_m57/` is kept, not cleaned up.** It is the phase's
+    before-measurement and the only thing that makes the headline table
+    checkable later.
+
+**PHASE 12 IS COMPLETE (M56–M58 all committed, 2026-09-06), and it
+STOPS HERE for the human's confirmation before Phase 13.**

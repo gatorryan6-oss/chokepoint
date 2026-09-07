@@ -3556,8 +3556,32 @@ def test_the_implied_hazard_extraction_direction_holds():
         "the renewing fear stopped holding through the reading months — "
         "that IS the phase's finding, and M40's one-shot dump is what "
         "it was measured against")
+    # AMENDED AT M58, and the cause is a milestone boundary rather than
+    # a regression. M53 deliberately left the rolling scorecard on
+    # Phase 10's UNMANDATED numbers ("it is Phase 10's record of the
+    # unmandated world"), and the Phase 12 spec asked M58 to re-run it.
+    # So this instrument is seeing korea's 9-day gas mandate for the
+    # first time, and the fearless baseline is no longer EMPTY — it
+    # holds exactly the legal minimum, 1.1281 Mt, in every reading
+    # month. That is M54's "law is a floor, not a level" arriving in the
+    # rolling instrument: without fear the world holds what statute
+    # requires and not one tonne more.
+    #
+    # The phase's finding is untouched and is asserted below: renewing
+    # fear holds 5.36 / 4.33 / 4.74 Mt against JODI's observed 4.69 /
+    # 4.80 / 4.89, where the fearless world holds only the mandate.
+    mandate = 1.1281
     for m, v in r["fearless_mt"].items():
-        assert v < 1e-3, "the fearless baseline stopped being empty"
+        assert abs(v - mandate) < 1e-3, (
+            f"the fearless baseline holds {v:,.4f} Mt in month {m}, where "
+            f"M58 measured korea's mandated floor of {mandate}. Empty "
+            "would mean the mandate stopped reaching the LP; more would "
+            "mean the fearless world started storing on its own.")
+    for m, v in r["held_mt"].items():
+        assert v > mandate + 1.0, (
+            f"renewing fear holds {v:,.4f} Mt in month {m}, barely above "
+            "the mandate — the dread has stopped doing work the law was "
+            "not already doing, which is the phase's whole finding")
     for m, v in r["held_mt"].items():
         assert v > 1.0, f"month {m} holds nothing under the fear"
 

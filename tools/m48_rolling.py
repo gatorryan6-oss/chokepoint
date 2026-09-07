@@ -149,11 +149,24 @@ def carry_residuals(sol, world, commodity="lng"):
     Along a STRICTLY INTERIOR drain the identity says consecutive duals
     differ by exactly the carry. Where a store is held FLAT the store is
     at a BOUND, the identity does not apply, and its residual is what
-    the dread is worth per tonne (M46 measured both on the toy)."""
-    carry = {}
+    the dread is worth per tonne (M46 measured both on the toy).
+
+    AMENDED AT M58: a store sitting flat AT ITS MANDATED FLOOR is held
+    by STATUTE, not by dread, and counting it as a fear-held plateau
+    attributes to fear what M54 showed belongs to law. This classifier
+    was written at M48, before obligations existed, and the Phase 12
+    re-run is the first time it has seen one — korea's 9-day gas floor
+    put ten store-months of plateau into the FEARLESS baseline, which
+    is a contradiction in terms and was caught by the test that says
+    so. Mandate-held months are now classified apart. It is the M51
+    attribution rule (whose bound owns which dual) applied to the
+    plateau classifier.
+    """
+    carry, floor = {}, {}
     for n in world.nodes:
         for st in (n.stores or {}).get(commodity, []):
             carry[(n.id, st.label)] = st.carry_cost / 12.0
+            floor[(n.id, st.label)] = (st.obligation_level or 0.0)
     price = {}
     for r in sol.period_prices:
         if r["commodity"] == commodity:
@@ -163,7 +176,7 @@ def carry_residuals(sol, world, commodity="lng"):
         if r["commodity"] == commodity:
             lvl[(r["node"], r["store"], r["month"])] = (r["opening"],
                                                         r["closing"])
-    drains, plateaus = [], []
+    drains, plateaus, mandated = [], [], []
     for (nid, label), cpm in sorted(carry.items()):
         for m in range(1, 12):
             a, b = lvl.get((nid, label, m)), lvl.get((nid, label, m + 1))
@@ -178,10 +191,14 @@ def carry_residuals(sol, world, commodity="lng"):
                 drains.append({"node": nid, "store": label, "month": m,
                                "residual": round(resid, 6)})
             elif flat:
-                plateaus.append({"node": nid, "store": label, "month": m,
-                                 "residual": round(resid, 6),
-                                 "held_mt": round(closing, 4)})
-    return drains, plateaus
+                at_mandate = (floor.get((nid, label), 0.0) > 1e-9
+                              and abs(closing - floor[(nid, label)]) < 1e-6)
+                (mandated if at_mandate else plateaus).append(
+                    {"node": nid, "store": label, "month": m,
+                     "residual": round(resid, 6),
+                     "held_mt": round(closing, 4),
+                     "held_by": "mandate" if at_mandate else "fear"})
+    return drains, plateaus, mandated
 
 
 def main():
@@ -306,8 +323,8 @@ def main():
     # -- (d) the fear in the prices -------------------------------------
     print("\n(d) THE FEAR IN THE PRICES — M23's carry identity, and where "
           "it fails")
-    d_roll, p_roll = carry_residuals(sol, world)
-    d_base, p_base = carry_residuals(base, world)
+    d_roll, p_roll, m_roll = carry_residuals(sol, world)
+    d_base, p_base, m_base = carry_residuals(base, world)
     worst_drain = max((abs(r["residual"]) for r in d_roll), default=0.0)
     worst_base = max((abs(r["residual"]) for r in d_base), default=0.0)
     print(f"   along interior drains, worst |resid|: rolled "
@@ -315,6 +332,9 @@ def main():
           "(M23's identity, alive)")
     print(f"   fear-held plateaus: rolled {len(p_roll)} store-months, "
           f"fearless {len(p_base)}")
+    print(f"   mandate-held plateaus (statute, not dread): rolled "
+          f"{len(m_roll)}, fearless {len(m_base)} — M54's 'law is a "
+          "floor, not a level', in the price identity")
     if p_roll:
         vals = sorted(r["residual"] for r in p_roll)
         print(f"     residual range {vals[0]:+.3f} .. {vals[-1]:+.3f} /t "
@@ -349,7 +369,14 @@ def main():
         "worst_interior_drain_residual_fearless": worst_base,
         "plateau_store_months_rolled": len(p_roll),
         "plateau_store_months_fearless": len(p_base),
+        "mandate_held_store_months_rolled": len(m_roll),
+        "mandate_held_store_months_fearless": len(m_base),
+        "mandate_held_note": (
+            "a store flat AT its obligation level is held by statute, not "
+            "by dread; counted apart since M58 so the fearless baseline "
+            "cannot show fear-held plateaus"),
         "plateaus": p_roll[:40],
+        "mandate_plateaus": m_roll[:20],
     }
 
     # -- (e) sensitivity -------------------------------------------------
