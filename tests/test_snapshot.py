@@ -564,20 +564,50 @@ def test_the_2026_timed_scorecard_exists_and_replays_live():
     # bridge a material share of the LNG gap (measured 57.1%), and a
     # material residual stands (~1.2 months of world tankage against a
     # 4-month closure). Zero on either side is what now needs a write-up.
-    assert 0.30 < stored["unmet_lng"]["erased_share"] < 0.90, (
+    # AMENDED AGAIN at M57, and this IS the write-up the M31 assertion
+    # asked for. The LNG gap now closes completely (57.1% -> 100%), and
+    # the tanks did not grow: all the LNG tankage on earth is still ~1.2
+    # months of trade against a 4-month closure. THE STRAIT MIX MOVED.
+    # M56 found a fifth of European crude demand did not exist, so crude
+    # stops competing so hard for Hormuz — crude through the contested
+    # months falls 75.0% and LNG keeps 10.13 of 28.43 Mt where it used to
+    # keep almost nothing. The strait TOTAL is unmoved at 81.3273 Mt
+    # across three storage worlds, spread 0.00e+00, which is M26's
+    # ceiling identity holding while its mix re-sorts underneath.
+    assert stored["unmet_lng"]["erased_share"] > 0.90, (
         f"the LNG tanks erased {stored['unmet_lng']['erased_share']:.1%} "
-        "of the LNG gap; M31 measured 57.1%, and either extreme — nothing "
-        "bridged, or everything — means the stores or the strait mix "
-        "moved materially")
+        "of the LNG gap; M57 measured 100% once the double count was out "
+        "(M31's 57.1% was the figure before it). A residual REAPPEARING "
+        "means the strait competition moved back — a write-up, not a "
+        "band to widen.")
 
     mix = data["strait_mix"]
+    # AMENDED AT M57: the identity is CONDITIONAL and the condition
+    # finally bit. "The ceiling pins the total" says nothing about a case
+    # where the ceiling does not bind, and with Europe's real emergency
+    # stocks the IEA-wide release hands Europe so large an Atlantic-basin
+    # draw that Europe stops pulling cargo through Hormuz at all — the
+    # strait falls to 14.6% used in its slackest month and the total
+    # drops below the ceiling. That is M26's geography finding from the
+    # other side (Atlantic-basin stock serves its own region), not the
+    # identity failing. The tool now takes the spread over binding cases
+    # and names the rest.
     assert mix["total_spread_mt"] < 1e-3, (
-        "the stored ceiling identity no longer holds: the total through "
-        "the strait moved with the amount of storage")
+        "the stored ceiling identity no longer holds among the cases "
+        "where the ceiling actually binds: the total through the strait "
+        "moved with the amount of storage")
+    assert mix["binding_cases"], "no case binds — the identity is vacuous"
     for row in mix["rows"]:
+        binding = row["case"] in mix["binding_cases"]
+        assert (row["min_utilization"] > 0.99) == binding, (
+            f"case {row['case']!r} is listed as "
+            f"{'binding' if binding else 'non-binding'} but its slackest "
+            f"month runs at {row['min_utilization']:.1%} — the tool's "
+            "condition and its bookkeeping disagree")
         assert row["max_utilization"] > 0.99, (
             f"the strait is only {row['max_utilization']:.1%} used in case "
-            f"{row['case']!r}, so the ceiling identity is vacuous there")
+            f"{row['case']!r} even at its fullest, so the ceiling plays no "
+            "part in that case at all")
 
     crude = data["through_the_strait"]["commodities"]["crude_oil"]
     assert crude["blended_year_pct"] > crude["in_window_pct"] + 0.25, (

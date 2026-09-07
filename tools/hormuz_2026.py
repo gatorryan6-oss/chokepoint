@@ -273,8 +273,20 @@ def bridging(world, scn):
         # THE IDENTITY: with the strait as the binding constraint, a tonne
         # of stock made available inside the window is a tonne of demand
         # served. Both channels should erase exactly their own volume.
+        #
+        # GENERALISED AT M57. M26 measured this where the gap was far
+        # larger than the authorisation, so the release could always
+        # spend itself in full. After M56's double-count fix the gap
+        # without the release is 0.2393 Mt against a 23.4652 Mt
+        # authorisation — a release cannot erase demand that is already
+        # served. The identity's content is that a released tonne is
+        # neither wasted nor double-counted, which is what min() states,
+        # and it reduces to M26's form exactly whenever the gap binds.
         "release_identity_residual_mt": (_unmet(noauth) - _unmet(auth)
-                                         - authorised),
+                                         - min(authorised, _unmet(noauth))),
+        "release_identity_note": (
+            "residual = erased - min(authorised, gap without the release); "
+            "M57 generalised the denominator, see DATA_NOTES M57"),
         "prebuild_mt": prebuild,
         "prebuild_identity_residual_mt": (_unmet(twin) - _unmet(noauth)
                                           - prebuild),
@@ -392,16 +404,52 @@ def strait_mix(world, scn):
             "stores_that_drew_mt": dict(sorted(drew.items(),
                                                key=lambda kv: -kv[1])),
         })
-    totals = [r["total_in_window_mt"] for r in rows]
+    # THE IDENTITY IS CONDITIONAL, and M57 made the condition bite for
+    # the first time, so it is now measured instead of assumed.
+    #
+    # "The ceiling pins the total" only means anything where the ceiling
+    # BINDS — in every month of the window, not just the worst one. Until
+    # M57 every case here was saturated in every month, so the condition
+    # was invisible. With Europe's real emergency stocks in the dataset
+    # (5.5x the old curation) the IEA-wide release hands Europe a large
+    # Atlantic-basin draw, Europe stops pulling cargo through Hormuz at
+    # all, and the strait falls to 14.6% used in its slackest month. The
+    # total then drops BELOW the ceiling — which is not the identity
+    # breaking but its precondition failing, and it is M26's geography
+    # finding arriving from the other side: Atlantic-basin stock serves
+    # its own region, and enough of it can empty the strait rather than
+    # re-mix it.
+    #
+    # So the spread is taken over BINDING cases only, and the non-binding
+    # ones are named rather than quietly averaged in.
+    binding = [r for r in rows
+               if r["min_utilization"] is not None
+               and r["min_utilization"] > 0.99]
+    slack = [r["case"] for r in rows if r not in binding]
+    totals = [r["total_in_window_mt"] for r in binding]
+    spread = (max(totals) - min(totals)) if len(totals) > 1 else 0.0
     return {
         "window": [lo, hi],
         "rows": rows,
-        "total_spread_mt": max(totals) - min(totals),
+        "binding_cases": [r["case"] for r in binding],
+        "non_binding_cases": slack,
+        "total_spread_mt": spread,
+        "total_spread_all_cases_mt": (
+            max(r["total_in_window_mt"] for r in rows)
+            - min(r["total_in_window_mt"] for r in rows)),
+        "condition_note": (
+            "the spread is over cases where the ceiling binds in EVERY "
+            "month (min_utilization > 0.99). A case listed in "
+            "non_binding_cases has slack somewhere in the window, so the "
+            "identity says nothing about it — see DATA_NOTES M57."),
         "verdict": ("the ceiling pins the total and storage picks the mix"
-                    if max(totals) - min(totals) < 1e-3 else
-                    "the total through the strait MOVED with storage — the "
-                    "ceiling is not binding in every case, so this table is "
-                    "not the identity it claims to be"),
+                    + (f" (in the {len(binding)} binding cases; "
+                       f"{', '.join(slack)} has slack and is excluded)"
+                       if slack else "")
+                    if spread < 1e-3 else
+                    "the total through the strait MOVED with storage even "
+                    "among binding cases — this table is not the identity "
+                    "it claims to be"),
     }
 
 

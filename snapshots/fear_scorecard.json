@@ -20,10 +20,10 @@
    0.0,
    0.0,
    0.0,
-   2.5,
+   2.69,
    5.31
   ],
-  "foresight_japan_unmet_mt": 1.979,
+  "foresight_japan_unmet_mt": 0,
   "foresight_seam_by_node": {
    "brazil": 0.375,
    "china": 8.603,
@@ -46,93 +46,107 @@
     0.001,
     1.1281,
     0.0,
-    1040.765,
-    66.8552
+    1178.9599,
+    31.5939
    ],
    [
     0.002,
     1.1281,
     0.0,
-    1040.765,
-    66.8552
+    1178.9599,
+    31.5939
    ],
    [
     0.005,
     1.1281,
     0.0,
-    1049.0758,
-    58.5444
+    1186.8189,
+    23.735
    ],
    [
     0.01,
     1.1281,
     0.0,
-    1056.9565,
-    50.6637
+    1189.316,
+    21.2379
    ],
    [
     0.02,
     1.1281,
     0.0,
-    1066.3316,
-    41.2886
+    1189.316,
+    21.2379
    ],
    [
     0.05,
-    1.4265,
+    1.1281,
     0.0,
-    1067.7458,
-    39.8743
+    1195.1514,
+    15.4024
    ],
    [
     0.1,
-    4.4414,
+    3.1933,
     0.0,
-    1070.7608,
-    36.8594
+    1210.367,
+    0.1868
    ],
    [
     0.2,
+    6.0029,
+    0.0,
+    1210.5538,
+    0
+   ],
+   [
+    0.3,
+    10.43,
+    0.0,
+    1210.5538,
+    0
+   ],
+   [
+    0.5,
     12.5366,
     0.0,
-    1078.856,
-    28.7642
+    1210.5538,
+    0
    ]
   ]
  },
  "implied_p_interval": [
-  0.10225,
-  0.10234
+  0.17432,
+  0.17441
  ],
- "implied_p_midpoint": 0.10229,
+ "implied_p_midpoint": 0.17437,
  "plateau_identity": {
   "lng_plateau_mt": 12.537,
   "lng_seam_gain_mt": 11.409,
-  "all_seam_gain_mt": 38.091,
-  "crude_grain_share_mt": 26.682,
-  "unmet_erased_mt": 38.091,
+  "all_seam_gain_mt": 31.594,
+  "crude_grain_share_mt": 20.185,
+  "unmet_erased_mt": 31.594,
   "statement": "the ALL-COMMODITY seam gain equals the unmet erased, tonne for tonne \u2014 M26's identity on the fear axis, and the total is M36's value-of-foresight pre-build wearing probability. The decomposition is the finding: the cheap-carry crude channel (M26's SPR-headroom figure) prices in at p ~ 0.005, long before a single LNG tonne is stored \u2014 the fear threshold is per-commodity, ordered by the rent on the tank."
  },
  "target_robustness": {
   "target_halved": [
-   0.05757,
-   0.05762
+   0.05986,
+   0.05991
   ],
   "target_doubled": [
-   0.12998,
-   0.13008
+   0.28721,
+   0.2873
   ]
  },
  "rescore_at_implied_p": {
-  "world_seam_mt": 5.021,
+  "world_seam_mt": 5.073,
   "japan_seam_mt": 0.0,
   "observed_japan_end_feb_mt": 4.803,
   "where_the_fear_sits": {
-   "europe_nw": 0.501,
-   "india": 1.238,
+   "europe_nw": 0.554,
+   "india": 0.417,
    "mexico": 0.125,
-   "south_korea": 1.128,
-   "southeast_asia": 1.348,
+   "south_korea": 1.613,
+   "southeast_asia": 1.684,
    "united_kingdom": 0.681
   },
   "divergence_verdict": "the QUANTITY of fear-priced stock is reproduced at the implied p; the LOCATION is not \u2014 japan's own tanks stay near empty while the hedge holds other nations'. The M32 divergence stands for japan and moves to the world's ledger.",
@@ -145,40 +159,40 @@
   "rolling_fear_gap": "once the branch resolves quiet, the model retires its fear for the year and the tanks dump \u2014 reality rolls the fear forward month after month. A one-branch model holds through the SHARED months only; the observed March level needs next month's fear, which is rolling-horizon territory, recorded as out of scope."
  },
  "insurance_table": {
-  "p": 0.10229,
-  "hedged_no_event": 34489.76,
-  "hedged_event": 54429.11,
-  "fearless_no_event": 34199.98,
-  "fearless_event_solve_surprise": 75358.5,
-  "premium_paid_in_quiet_years": 289.78,
-  "loss_avoided_in_the_loud_one": 20929.38,
-  "break_even_p": 0.01366,
-  "unmet_hedged_event_mt": 36.28,
-  "unmet_fearless_event_mt": 66.855
+  "p": 0.17437,
+  "hedged_no_event": 36593.21,
+  "hedged_event": 39112.33,
+  "fearless_no_event": 36296.59,
+  "fearless_event_solve_surprise": 50980.53,
+  "premium_paid_in_quiet_years": 296.62,
+  "loss_avoided_in_the_loud_one": 11868.2,
+  "break_even_p": 0.02438,
+  "unmet_hedged_event_mt": 0,
+  "unmet_fearless_event_mt": 31.594
  },
  "sensitivity": {
   "lng_carry_+20%": {
    "implied_p_interval": [
-    0.12598,
-    0.12607
+    0.24941,
+    0.24951
    ]
   },
   "lng_carry_-20%": {
    "implied_p_interval": [
-    0.07852,
-    0.07856
+    0.09922,
+    0.09927
    ]
   },
   "window_-1_month": {
    "implied_p_interval": [
-    0.10225,
-    0.10234
+    0.23623,
+    0.23633
    ]
   },
   "window_+1_month": {
    "implied_p_interval": [
-    0.10225,
-    0.10234
+    0.13164,
+    0.13174
    ]
   }
  }

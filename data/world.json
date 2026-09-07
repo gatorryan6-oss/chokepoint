@@ -61,6 +61,27 @@
       "retrieved": "2026-08-30 (search-result summaries; the IEA policy pages 403'd — one tier below a direct retrieval, and DATA_NOTES M50 says so)",
       "used_for": "korea's refiner stockholding obligation, 40 days of sales in the 2025 baseline year (cut to 20 days effective 2026-05-29 as part of the IEA action for the 2026 event)"
     },
+    "eurostat_nrg_stk": {
+      "title": "Eurostat — emergency and total oil stock levels by member state (nrg_stk_oilm, nrg_stk_oem), December 2025, thousand tonnes; and each member state's own calculated minimum stock level for compliance",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_stk_oilm",
+      "published": "December 2025 reference month",
+      "retrieved": "2026-09-06",
+      "used_for": "the europe_nw and europe_med crude stores, both layers. Pulled DIRECTLY from the dissemination API, per member state — M50 had seen these figures only through a search-result summary and recorded the direct fetch as required before any re-curation. The EU-27 total is sourced; the 60/40 split across the two nodes is derived, the same allocation M24 used. Sweden does not report at December 2025 and is carried from November, stated rather than interpolated."
+    },
+    "eia_ieo_appm": {
+      "title": "EIA International Energy Outlook, Appendix M — Regional definitions: 'Region 4-OECD Europe: Austria, Belgium, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Luxembourg, Netherlands, Norway, Poland, Portugal, Slovakia, Slovenia, Spain, Sweden, Switzerland, Turkey, United Kingdom.'",
+      "url": "https://www.eia.gov/outlooks/ieo/pdf/appm.pdf",
+      "published": "International Energy Outlook, Appendix M",
+      "retrieved": "2026-09-06",
+      "used_for": "the M56 double-count finding: OECD Europe INCLUDES the United Kingdom, Türkiye and Norway, which this model carries as their own nodes. Retrieved as PDF and read via pypdf. Corroborated by STEO Table 3a's own footnote (d), on the very table the 13.43 Mb/d figure comes from."
+    },
+    "kaztransoil_2026": {
+      "title": "KazTransOil JSC — 'Atasu-Alashankou trunk oil pipeline marks 20 years': initial capacity 7 Mt/yr, actual throughput capacity now 17.5 million tonnes of crude oil per year, over 200 Mt cumulative since 2006",
+      "url": "https://kaztransoil.kz/en/press_centre/news/6066-atasu-alashankou-trunk-oil-pipeline-marks-20-years",
+      "published": "2026",
+      "retrieved": "2026-09-06",
+      "used_for": "the caspian__china__pipe ceiling, replacing a recollection. The operator's own figure for what the line actually does, as against the 20 Mt/yr design aspiration quoted elsewhere."
+    },
     "isprl_2026": {
       "title": "India ISPRL strategic reserve capacity — 5.33 MMT (Visakhapatnam 1.33 / Mangalore 1.5 / Padur 2.5), holding ~3.37 MMT per a March 2026 parliament statement — via Deccan Herald / Vision IAS coverage",
       "url": "https://visionias.in/current-affairs/news-today/2026-03-25/economy/indias-strategic-petroleum-reserves-sprs-about-two-thirds-full-union-minister",
@@ -1380,11 +1401,11 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 304.5061,
+          "value": 240.9603,
           "src": "derived",
-          "note": "60% of STEO OECD Europe 13.43 | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "note": "60% of STEO OECD Europe's 13.43 Mb/d MINUS the 2.8000000000000003 Mb/d consumed by united_kingdom, turkey and norway, which are inside that aggregate (eia_ieo_appm and eia_steo_3a footnote d, both verbatim in DATA_NOTES M56) and are separate nodes here. M1 assigned the whole aggregate to the two EU nodes and counted those three twice; M57 corrects it. Switzerland, Iceland and Israel remain inside this figure — OECD Europe covers them and this model has no node for them. | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
           "original": {
-            "value": 8.06,
+            "value": 6.378,
             "unit": "million_bbl_per_day"
           }
         },
@@ -1439,21 +1460,48 @@
       "stores": {
         "crude_oil": [
           {
-            "label": "strategic",
-            "src": "eia_tie_67504",
+            "label": "emergency",
+            "src": "eurostat_nrg_stk",
             "capacity": {
-              "value": 12.1273,
+              "value": 67.1394,
               "src": "derived",
               "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
             },
             "initial": {
-              "value": 12.1273,
-              "src": "eia_tie_67504",
-              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated by this node's share of the region's crude demand: 401.4 of 808.2 Mt/yr = 49.7%. The regional total is sourced; the split across 5 nodes is derived.",
-              "original": {
-                "value": 88.893,
-                "unit": "million_barrels"
-              }
+              "value": 67.1394,
+              "src": "eurostat_nrg_stk",
+              "note": "60% of the EU-27's emergency oil stocks at December 2025 — the dataset's own baseline month — pulled per member state from Eurostat's dissemination API and converted to the Directive's own unit: crude 43.7 Mt plus products 64.0 Mt x 1.065, the factor Annex III(a) states verbatim. The EU-27 total is sourced; the 60%/40% split across the two nodes is derived, the same allocation M24 used. Sweden does not report at December and is carried from November 2025."
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            },
+            "obligation": {
+              "kind": "days_of_cover",
+              "days": 90,
+              "basis": "net_imports",
+              "src": "eurlex_2009_119",
+              "note": "Directive 2009/119/EC Art. 3(1), verbatim: 'at the very least, 90 days of average daily net imports or 61 days of average daily inland consumption, whichever of the two quantities is greater'. NET IMPORTS is the greater leg for both EU nodes on this dataset's figures (52.06 vs 40.27 at europe_nw, 37.14 vs 26.83 at europe_med) and a curation test pins that it stays so. The subject is the EMERGENCY layer, which is what this store holds; the commercial layer beside it carries no obligation."
+            }
+          },
+          {
+            "label": "commercial",
+            "src": "eurostat_nrg_stk",
+            "capacity": {
+              "value": 27.9019,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 27.9019,
+              "src": "eurostat_nrg_stk",
+              "note": "60% of the EU-27's COMMERCIAL stocks at December 2025 (46.5 Mt = total reported stock 154.2 less the emergency layer). A second layer, as the US and China have had since M24, and it carries no obligation: the Directive governs emergency stock."
             },
             "carry_cost": {
               "value": 21.99,
@@ -1565,11 +1613,11 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 202.8782,
+          "value": 160.6402,
           "src": "derived",
-          "note": "40% of STEO OECD Europe 13.43 | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "note": "40% of STEO OECD Europe's 13.43 Mb/d MINUS the 2.8000000000000003 Mb/d consumed by united_kingdom, turkey and norway, which are inside that aggregate (eia_ieo_appm and eia_steo_3a footnote d, both verbatim in DATA_NOTES M56) and are separate nodes here. M1 assigned the whole aggregate to the two EU nodes and counted those three twice; M57 corrects it. Switzerland, Iceland and Israel remain inside this figure — OECD Europe covers them and this model has no node for them. | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
           "original": {
-            "value": 5.37,
+            "value": 4.252,
             "unit": "million_bbl_per_day"
           }
         },
@@ -1625,21 +1673,48 @@
       "stores": {
         "crude_oil": [
           {
-            "label": "strategic",
-            "src": "eia_tie_67504",
+            "label": "emergency",
+            "src": "eurostat_nrg_stk",
             "capacity": {
-              "value": 8.0799,
+              "value": 44.7596,
               "src": "derived",
               "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
             },
             "initial": {
-              "value": 8.0799,
-              "src": "eia_tie_67504",
-              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated by this node's share of the region's crude demand: 267.4 of 808.2 Mt/yr = 33.1%. The regional total is sourced; the split across 5 nodes is derived.",
-              "original": {
-                "value": 59.226,
-                "unit": "million_barrels"
-              }
+              "value": 44.7596,
+              "src": "eurostat_nrg_stk",
+              "note": "40% of the EU-27's emergency oil stocks at December 2025 — the dataset's own baseline month — pulled per member state from Eurostat's dissemination API and converted to the Directive's own unit: crude 43.7 Mt plus products 64.0 Mt x 1.065, the factor Annex III(a) states verbatim. The EU-27 total is sourced; the 60%/40% split across the two nodes is derived, the same allocation M24 used. Sweden does not report at December and is carried from November 2025."
+            },
+            "carry_cost": {
+              "value": 21.99,
+              "src": "derived",
+              "note": "$0.25/bbl-month x 7.33 bbl/t x 12 months = $21.99/t-year. The rate is the normal-times reading of okenergy_cushing's March 2020 squeeze report (rates had 'doubled' to ~50c, so ~25c before it); trade press reprinting Reuters, the weakest sourced tier."
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "No loss rate was sourced for a tank or a silo. Crude in steel does not meaningfully evaporate; grain shrink is real but unsourced and unmodelled, which flatters grain storage slightly. Stated, not measured."
+            },
+            "obligation": {
+              "kind": "days_of_cover",
+              "days": 90,
+              "basis": "net_imports",
+              "src": "eurlex_2009_119",
+              "note": "Directive 2009/119/EC Art. 3(1), verbatim: 'at the very least, 90 days of average daily net imports or 61 days of average daily inland consumption, whichever of the two quantities is greater'. NET IMPORTS is the greater leg for both EU nodes on this dataset's figures (52.06 vs 40.27 at europe_nw, 37.14 vs 26.83 at europe_med) and a curation test pins that it stays so. The subject is the EMERGENCY layer, which is what this store holds; the commercial layer beside it carries no obligation."
+            }
+          },
+          {
+            "label": "commercial",
+            "src": "eurostat_nrg_stk",
+            "capacity": {
+              "value": 18.6012,
+              "src": "derived",
+              "note": "No tank size was retrieved for this store, so its capacity is set to its opening level: the model may draw it down but never build it up. That understates flexibility rather than overstating it, which is the conservative direction for a phase claiming stocks bridge."
+            },
+            "initial": {
+              "value": 18.6012,
+              "src": "eurostat_nrg_stk",
+              "note": "40% of the EU-27's COMMERCIAL stocks at December 2025 (46.5 Mt = total reported stock 154.2 less the emergency layer). A second layer, as the US and China have had since M24, and it carries no obligation: the Directive governs emergency stock."
             },
             "carry_cost": {
               "value": 21.99,
@@ -1845,7 +1920,7 @@
             "initial": {
               "value": 0.301,
               "src": "eia_tie_67504",
-              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated by this node's share of the region's crude demand: 10.0 of 808.2 Mt/yr = 1.2%. The regional total is sourced; the split across 5 nodes is derived.",
+              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated at M24 by this node's share of the region's crude demand and FROZEN at that value by M57. The two EU nodes have moved to Eurostat's emergency-layer figures, so this allocation is no longer recomputed; this node still carries only the government-agency layer, which understates it.",
               "original": {
                 "value": 2.206,
                 "unit": "million_barrels"
@@ -1985,7 +2060,7 @@
             "initial": {
               "value": 2.2569,
               "src": "eia_tie_67504",
-              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated by this node's share of the region's crude demand: 74.7 of 808.2 Mt/yr = 9.2%. The regional total is sourced; the split across 5 nodes is derived.",
+              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated at M24 by this node's share of the region's crude demand and FROZEN at that value by M57. The two EU nodes have moved to Eurostat's emergency-layer figures, so this allocation is no longer recomputed; this node still carries only the government-agency layer, which understates it.",
               "original": {
                 "value": 16.543,
                 "unit": "million_barrels"
@@ -2486,7 +2561,7 @@
             "initial": {
               "value": 1.6551,
               "src": "eia_tie_67504",
-              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated by this node's share of the region's crude demand: 54.8 of 808.2 Mt/yr = 6.8%. The regional total is sourced; the split across 5 nodes is derived.",
+              "note": "share of OECD Europe's 179 million barrels (December 2025), allocated at M24 by this node's share of the region's crude demand and FROZEN at that value by M57. The two EU nodes have moved to Eurostat's emergency-layer figures, so this allocation is no longer recomputed; this node still carries only the government-agency layer, which understates it.",
               "original": {
                 "value": 12.132,
                 "unit": "million_barrels"
@@ -7681,15 +7756,15 @@
       ],
       "mode": "pipeline",
       "capacity": {
-        "value": 19.9181,
-        "src": "recollection",
-        "note": "Kazakhstan-China crude pipeline",
+        "value": 17.5,
+        "src": "kaztransoil_2026",
+        "note": "Atasu-Alashankou actual throughput capacity, from the operator's own press release. Replaces a recollection of 0.4 million b/d (19.92 Mt/yr), which the baseline was sitting exactly on.",
         "original": {
-          "value": 0.4,
-          "unit": "million_bbl_per_day"
+          "value": 17.5,
+          "unit": "million_tonnes_per_year"
         }
       },
-      "note": "Kazakhstan-China crude pipeline"
+      "note": "Atasu-Alashankou actual throughput capacity, from the operator's own press release. Replaces a recollection of 0.4 million b/d (19.92 Mt/yr), which the baseline was sitting exactly on."
     },
     {
       "id": "caspian__turkey__pipe",

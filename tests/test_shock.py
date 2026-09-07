@@ -608,8 +608,14 @@ def test_the_real_world_case_the_m3_5_price_fix_was_built_for():
     # M31 seasons re-tied the months (dual 1000.6784, bound -17.4651).
     # What must never move is asserted above: the sum, and the price it
     # makes — and 983.2133 has now survived four datasets unchanged.
-    assert rec["dual"] == pytest.approx(1000.6784, abs=1e-4)
-    assert rec["shortage_bound_dual"] == pytest.approx(-17.4651, abs=1e-4)
+    # RE-PINNED at M57 (1000.6784 -> 1000.0255), the fifth dataset this
+    # documentary split has moved on and exactly what the paragraph above
+    # says will keep happening: the M56 double-count fix changed what
+    # south_africa's marginal tonne competes against. The INVARIANTS —
+    # the sum, and the 983.2133 price it makes — are asserted above and
+    # are unmoved, which is the whole point of splitting the assertions.
+    assert rec["dual"] == pytest.approx(1000.0255, abs=1e-4)
+    assert rec["shortage_bound_dual"] == pytest.approx(-16.8122, abs=1e-4)
     # and the two still make the price, which is the whole point:
     assert rec["dual"] + rec["shortage_bound_dual"] == pytest.approx(
         983.2133, abs=1e-4)

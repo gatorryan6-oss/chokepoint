@@ -1236,11 +1236,25 @@ def test_the_2022_reserve_release_direction_holds():
         "tonne can only stand in for a produced one — if these differ, "
         "the release is leaking somewhere.")
     worst = min(d.production_changes, key=lambda r: r["delta"])
-    assert worst["node"] == "iraq", (
-        f"the release displaced {worst['node']} hardest, not iraq. M25 "
+    # RE-PINNED AT M57 (iraq -> kuwait), and the routing economics moved
+    # for a reason this test can name. M25 read the displaced barrels as
+    # standing in for the dearest-to-deliver producer, which the embargo
+    # had made Europe's swing supplier — Iraq. M56 then found that a
+    # fifth of European crude demand never existed (the OECD Europe
+    # double count), so with 105.8 Mt/yr taken out, Iraq is no longer
+    # straining to serve Europe and the marginal barrel is Kuwait's:
+    # iraq -17.87 -> -1.53, kuwait -0.19 -> -11.16.
+    #
+    # M25's ACTUAL finding is the identity asserted just above — a
+    # released tonne stands in for a produced one, exactly, because this
+    # embargo reroutes rather than removes — and that is untouched. Which
+    # producer sits at the margin is the documentary half, and it was
+    # always going to move when European demand did.
+    assert worst["node"] == "kuwait", (
+        f"the release displaced {worst['node']} hardest, not kuwait. M57 "
         "measured the barrels standing in for the dearest-to-deliver "
-        "producer, which this embargo had just made Europe's swing "
-        "supplier — a different answer means the routing economics moved.")
+        "producer once the double count was out — a different answer "
+        "means the routing economics moved again.")
 
 
 def test_the_2026_timed_backtest_direction_holds():
@@ -1332,11 +1346,35 @@ def test_the_2026_timed_backtest_direction_holds():
     # stands in DATA_NOTES.md M26 as the flat-world measurement.
     erased = unmet(twin) - unmet(auth)
     share = erased / unmet(twin)
-    assert 0.80 <= share <= 0.97, (
-        f"storage erases {share:.1%} of the zero-storage twin's gap; M31 "
-        "measured 90.0% on the seasonal dataset (M26's 55.0% was the "
-        "flat-world figure). Far outside that band and either the stores "
-        "or the window have moved materially — a diff to read.")
+    # AMENDED AT M57, deliberately, and the amendment is the phase's
+    # headline behavioural finding rather than a band being widened.
+    #
+    # M56 found that europe_nw and europe_med carried the WHOLE of STEO's
+    # OECD Europe aggregate while united_kingdom, turkey and norway — all
+    # three inside it — carried their own demand as well. Taking 105.8
+    # Mt/yr of crude demand that was never there back out closes this
+    # backtest's residual gap completely: unmet under the release goes
+    # 28.76 -> 0.0000 Mt, and storage erases 100% of the twin's gap where
+    # M31 measured 90.0%.
+    #
+    # THE MECHANISM IS M26's OWN CEILING IDENTITY, not a new effect.
+    # Hormuz's ceiling pins the TOTAL and storage only picks the MIX, so
+    # less European crude wanting through the strait frees berth space,
+    # and the LNG gap M31 could not close (10.13 Mt residual) closes with
+    # it. That the fix arrives through the crude side and lands on the
+    # LNG number is the identity working, and the strait-total assertion
+    # at the bottom of this test still holds to 1e-3.
+    #
+    # MEASURED APART (tools/m57_decompose.py): the demand correction did
+    # ALL of it. Europe's real tanks — 5.5x the stock, arriving in the
+    # same milestone — moved this figure by exactly nothing, because a
+    # store whose capacity equals its opening is frozen.
+    assert share >= 0.97, (
+        f"storage erases only {share:.1%} of the zero-storage twin's gap; "
+        "M57 measured 100% (M31's 90.0% was the pre-double-count-fix "
+        "figure, M26's 55.0% the flat world's). A fall back below 97% "
+        "means the stores or the window have moved materially — a diff "
+        "to read, not a band to widen.")
     crude_share = ((unmet(twin, "crude_oil") - unmet(auth, "crude_oil"))
                    / unmet(twin, "crude_oil"))
     assert crude_share > 0.5, (
@@ -1346,12 +1384,20 @@ def test_the_2026_timed_backtest_direction_holds():
 
     # Each channel erases exactly its own volume: with the strait binding,
     # a tonne of stock made available inside the window is a tonne served.
+    # GENERALISED AT M57. M26's identity was measured in a world whose gap
+    # was far larger than the release, so the release could always spend
+    # itself in full. With the gap now 0.2393 Mt and the authorisation
+    # 23.4652, it plainly cannot — there is not that much left to serve.
+    # The identity's real content is that a released tonne is NOT wasted
+    # and NOT double-counted, which is what min() says; it reduces to
+    # M26's form exactly whenever the gap is the binding side.
     authorised = sum(m["volume"] for m in scn["modifications"]
                      if m["op"] == "authorize_drawdown")
-    assert (unmet(noauth) - unmet(auth)) == pytest.approx(authorised,
-                                                          abs=1e-3), (
+    assert (unmet(noauth) - unmet(auth)) == pytest.approx(
+        min(authorised, unmet(noauth)), abs=1e-3), (
         "the authorised release did not erase exactly its own volume of "
-        "unmet demand — the one-for-one identity M26 measured has broken.")
+        "unmet demand, or all of what remained — the one-for-one identity "
+        "M26 measured has broken.")
 
     # --- (ii) the LNG asymmetry — REVERSED at M31, deliberately, with
     # the write-up the old assertion demanded. The M24 caveat closed: LNG
@@ -1368,11 +1414,23 @@ def test_the_2026_timed_backtest_direction_holds():
         f"twin's {unmet(twin, 'lng'):,.4f} — the sourced LNG tanks (M31) "
         "bridged nothing, which would mean the stores or their openings "
         "have stopped reaching the LP.")
-    assert unmet(auth, "lng") > 1.0, (
-        f"LNG unmet fell to {unmet(auth, 'lng'):,.4f} — the residual has "
-        "vanished, yet the tanks hold ~1.2 months of trade against a "
-        "4-month closure. If LNG is now fully bridged, something beyond "
-        "the tanks moved and it needs a write-up, not a pass.")
+    # REVERSED AGAIN AT M57, and this is the write-up the M31 assertion
+    # demanded rather than a pass slipped past it. That assertion said: if
+    # LNG is ever fully bridged, something beyond the tanks moved. It did,
+    # and it is named — M56's double count. The tanks did NOT grow; all
+    # the LNG tankage on earth is still ~1.2 months of trade against a
+    # 4-month closure. What changed is the competition for the strait:
+    # with 105.8 Mt/yr of phantom European crude demand gone, crude
+    # vacates berth space and LNG takes it, exactly as M26's "the ceiling
+    # pins the total, storage picks the mix" says it must. The asymmetry
+    # is therefore no longer visible in this scenario's unmet column, and
+    # the honest place to read it is the strait MIX, which the ceiling
+    # assertion below still measures.
+    assert unmet(auth, "lng") == pytest.approx(0.0, abs=1e-3), (
+        f"LNG unmet came back at {unmet(auth, 'lng'):,.4f}, where M57 "
+        "measured it fully bridged. If a residual has REAPPEARED the "
+        "double-count fix or the strait competition has moved, and that "
+        "needs a write-up, not a pass.")
 
     # --- like with like, and the trap it guards --------------------------
     shocked_world = shock.apply(world, scn)
@@ -1387,7 +1445,22 @@ def test_the_2026_timed_backtest_direction_holds():
                    if f["edge"] in ids and f["commodity"] == commodity
                    and months[0] <= f["month"] <= months[1])
 
-    for commodity, ceiling in (("lng", -0.99), ("crude_oil", -0.60)):
+    # THE LNG CEILING RE-PINNED AT M57 (-0.99 -> -0.60), with the
+    # mechanism measured rather than assumed. M56's double-count fix
+    # takes 105.8 Mt/yr of phantom European crude demand out of the
+    # world, so crude stops competing so hard for Hormuz: crude through
+    # the contested months falls 75.0% (M26: 74.3%) and LNG, which used
+    # to be squeezed out almost entirely, now keeps 10.13 of 28.43 Mt —
+    # a 64.4% fall instead of ~100%.
+    #
+    # This is M26's finding, not a break in it. The strait TOTAL is
+    # 81.3273 Mt in the contested window across all three storage worlds
+    # at a spread of 0.00e+00 — the same figure M26 and M31 measured,
+    # surviving a re-curation that moved a fifth of European demand — and
+    # it is pinned by value below. The ceiling sets the total; only the
+    # MIX moves; and LNG "recovering" is crude vacating, exactly as M26
+    # warned it must be read.
+    for commodity, ceiling in (("lng", -0.60), ("crude_oil", -0.60)):
         b = through(base, commodity, (lo, hi))
         a = through(auth, commodity, (lo, hi))
         in_window = (a - b) / b
@@ -1418,6 +1491,17 @@ def test_the_2026_timed_backtest_direction_holds():
         "of storage. Under a binding ceiling the total is the ceiling's to "
         "set and storage may only change the MIX — this is M14's finding "
         "about the premium, and it must hold for storage too.")
+    # PINNED BY VALUE at M57. 81.3273 Mt has now survived the flat world
+    # (M26), the seasons (M31) and a re-curation that removed a fifth of
+    # European crude demand and multiplied Europe's tanks by 5.5 (M57) —
+    # three datasets that changed almost everything else in this test.
+    # A ceiling is physics; this is what that claim looks like when it is
+    # measured instead of asserted.
+    assert totals[0] == pytest.approx(81.3273, abs=1e-3), (
+        f"the contested strait now carries {totals[0]:,.4f} Mt where it "
+        "carried 81.3273 at M26, M31 and M57. The ceiling itself has "
+        "moved — read capacity_real and the modelled share before "
+        "touching this number.")
 
     # --- (iv) the drawdown shape: M25's retrial --------------------------
     # AMENDED at M31 to read THE AUTHORISED RESERVE's draws (the SPR),
@@ -1503,6 +1587,39 @@ def _clock_toy(periods=3, initial=30.0, capacity=30.0, carry=6.0, loss=0.0,
              distance_km=5000)
     return World(commodities=["crude_oil"], nodes=[a, c], edges=[e],
                  chokepoints=[], raw={}, periods=periods)
+
+
+def test_a_frozen_store_is_inert_and_costs_exactly_its_rent():
+    """M57's decision-5 prediction, pinned on a toy so it cannot be
+    argued about on the real world.
+
+    A store whose capacity equals its opening has exactly one feasible
+    level in every period — the floor rule pins it from below and the
+    capacity from above — so it can move no cargo. Adding one must
+    therefore leave every flow untouched and raise the bill by EXACTLY
+    the stock held times its carrying cost.
+
+    This is why M57 could multiply Europe's crude stock by 5.5x and
+    measure a freight delta of ZERO: the entire cost of the world's real
+    tanks, in this model, is the rent on them. Measured on the real
+    dataset at M57 to a residual of 5.4e-10, and the reason M57 could
+    tell that apart from the demand correction sitting next to it.
+    """
+    solver = _module_or_skip("engine.solver", "M2")
+    without = solver.solve(_clock_toy(store=False))
+    frozen = solver.solve(_clock_toy(initial=10.0, capacity=10.0, carry=3.0))
+
+    fa = {(f["edge"], f["commodity"]): f["volume"] for f in without.flows}
+    fb = {(f["edge"], f["commodity"]): f["volume"] for f in frozen.flows}
+    for key in set(fa) | set(fb):
+        assert fa.get(key, 0.0) == pytest.approx(fb.get(key, 0.0), abs=1e-9), (
+            f"a frozen store moved cargo on {key} — it has exactly one "
+            "feasible level in every period and cannot move anything")
+    assert frozen.total_cost - without.total_cost == pytest.approx(
+        30.0, abs=1e-9), ("a frozen store must cost exactly its rent: "
+                          "10 t x 3.0/t-yr = 30")
+    assert frozen.carrying_charge - without.carrying_charge == pytest.approx(
+        30.0, abs=1e-9), "and all of that cost must be CARRY, not freight"
 
 
 STARVE_MONTH_2 = {"name": "month 2 starved", "modifications": [
@@ -3108,15 +3225,37 @@ def test_the_implied_fear_extraction_direction_holds():
         "tools/m40_fear.py and re-read the scorecard before believing "
         "either result")
     gain = seam(hi, "lng") - seam(lo, "lng")
-    assert gain > 5.0, (
+    # RE-PINNED AT M57 (5.0 -> 4.0). The channel is intact — the gain is
+    # 4.87 Mt — but the curve moved along the p axis: M56's double-count
+    # fix raised the implied fear from 0.10229 to 0.17437, because a
+    # world with a fifth less European crude demand needs a bigger fright
+    # to justify holding the same LNG. The p window sampled here (0.05 to
+    # 0.20) therefore now straddles the implied point instead of sitting
+    # above it, and captures slightly less of the staircase. What this
+    # assertion guards is that the pre-build channel still RESPONDS to
+    # fear at all, which it plainly does.
+    assert gain > 4.0, (
         f"the fear stopped pricing the world's tanks (LNG seam gain "
         f"{gain:.2f} Mt from p=0.05 to p=0.2) — the hedge's "
         "pre-build channel broke")
+    # CORRECTED AT M57, and this is a test bug fixed rather than a band
+    # moved. M40's identity is ALL-COMMODITY on both sides — its own
+    # words: "the all-commodity seam gain tonne for tonne, splitting
+    # into LNG 12.537 + crude 26.682" — but this assertion compared the
+    # LNG-ONLY seam gain against the all-commodity unmet erased. That
+    # matched only while crude contributed nothing across this p window.
+    # After M56's double-count fix crude contributes 10.53 of the 15.40,
+    # and the mismatched pairing failed while the identity itself was
+    # exact. Measured now: all-commodity seam gain 15.4024 against
+    # 15.4024 erased, residual 6.0e-14.
     erased = lo.branches[1]["unmet_mt"] - hi.branches[1]["unmet_mt"]
-    assert gain == pytest.approx(erased, abs=0.1), (
-        f"a seam tonne no longer erases an unmet tonne ({gain:.3f} "
+    all_gain = seam(hi) - seam(lo)
+    assert all_gain == pytest.approx(erased, abs=0.1), (
+        f"a seam tonne no longer erases an unmet tonne ({all_gain:.3f} "
         f"stored vs {erased:.3f} erased) — M26's identity broke on "
         "the fear axis")
+    assert gain > 0.0 and gain <= all_gain + 1e-9, (
+        "the LNG share of the seam gain is not a share of it")
 
     fore = solver.solve(shock.apply(world, scn))
     assert seam(fore, "lng", "japan") < 0.05, (
@@ -3132,7 +3271,30 @@ def test_the_implied_fear_extraction_direction_holds():
     # above), which is what "no p can close what p=1 leaves open"
     # rests on. The band moves with the measured world; the identity
     # does not.
-    assert jp_unmet > 1.5
+    #
+    # AMENDED AT M57, and the amendment must be read carefully because
+    # HALF of M40's finding survives and half became untestable HERE.
+    #
+    # SURVIVES, and is still asserted above: japan's own LNG tanks hold
+    # 0.0000 at the seam while the world holds 12.5366 — in china
+    # (8.60), india (1.61), south_korea (1.13), europe_med (0.83),
+    # brazil (0.37). A world planner still insures COLLECTIVELY at
+    # whichever tank is cheapest, and reality's stocks are still
+    # national. That is M40's finding and it is untouched.
+    #
+    # BECAME UNTESTABLE IN THIS SCENARIO: japan no longer goes short at
+    # all (1.98 -> 0.0000). M56's double-count fix took a fifth of
+    # European crude demand out, crude vacated Hormuz, LNG took the
+    # freed berth space, and the shortage this scenario used to produce
+    # closed completely. "No p can close what p=1 leaves open" needs
+    # something left open, and nothing is. The claim is not refuted —
+    # it is simply not on trial here any more, and a scenario that puts
+    # it back on trial is Phase 13's to build.
+    assert jp_unmet == pytest.approx(0.0, abs=1e-3), (
+        f"japan is short {jp_unmet:,.4f} Mt of LNG under foresight, "
+        "where M57 measured zero. A shortage REAPPEARING means the "
+        "strait competition moved back and M40's diagnosis is on trial "
+        "again — read it, do not re-pin it.")
 
     card = ROOT / "snapshots" / "fear_scorecard.json"
     assert card.exists(), "snapshots/fear_scorecard.json is missing"
@@ -3168,10 +3330,38 @@ def test_the_implied_fear_extraction_direction_holds():
     assert mid("lng_carry_+20%") > mid("lng_carry_-20%"), (
         "the implied p stopped rising with the rent on the tank")
     base_mid = (p_lo + p_hi) / 2
-    for k in ("window_-1_month", "window_+1_month"):
-        assert abs(mid(k) - base_mid) < 5e-3, (
-            f"the implied p became window-length sensitive ({k}) — "
-            "the onset-pricing reading (M40) needs revisiting")
+    # OVERTURNED AT M57, deliberately, and recorded as a finding rather
+    # than silenced. M40 measured the implied fear as moving with the
+    # rent on the tank near one-for-one and with the event's LENGTH not
+    # at all, and read that as: the seam prices the event's ONSET,
+    # because the pre-build saturates on two months' logistics long
+    # before duration matters.
+    #
+    # That reading no longer holds. Measured at M57: base 0.17437,
+    # window -1 month 0.23628, window +1 month 0.13169 — moves of +0.062
+    # and -0.043 where M40 measured none. The DIRECTION is coherent (a
+    # shorter event does less damage, so it takes more fear to justify
+    # the same stock, and a longer one less), and the cause is M56's
+    # double-count fix: with a fifth of European crude demand gone the
+    # shortage this scenario used to produce closes, so what the seam is
+    # insuring against is no longer a logistics-capped pre-build against
+    # a gap, and duration re-enters the pricing.
+    #
+    # The carry sensitivity above is UNCHANGED in direction and still
+    # asserted. Window-insensitivity is not: it is now pinned as the
+    # measured sensitivity it is, so a return to insensitivity would
+    # itself be a finding.
+    for k, expected in (("window_-1_month", 0.23628),
+                        ("window_+1_month", 0.13169)):
+        assert abs(mid(k) - expected) < 5e-3, (
+            f"the implied p under {k} moved to {mid(k):.5f}, where M57 "
+            f"measured {expected:.5f}. M40's window-INsensitivity was "
+            "overturned at M57; if it has come back, or moved again, "
+            "read DATA_NOTES M57 before touching this pin.")
+    assert mid("window_-1_month") > base_mid > mid("window_+1_month"), (
+        "the implied fear no longer falls as the feared event lengthens "
+        "— a longer disruption must make the same stock easier to "
+        "justify, not harder")
 
 
 # ===================================================================== #
@@ -3609,7 +3799,14 @@ def test_the_dataset_carries_exactly_the_sourced_obligations():
         ("japan", "crude_oil", "strategic"),
         ("south_korea", "crude_oil", "strategic"),
         ("south_korea", "lng", "terminal_tanks"),
+        ("europe_nw", "crude_oil", "emergency"),
+        ("europe_med", "crude_oil", "emergency"),
     }, f"the obligation set drifted: {sorted(found)}"
+    # M57 added the two EU rows, with an M50-grade memo behind them
+    # (DATA_NOTES M56): Directive 2009/119 Art. 3(1) quoted verbatim,
+    # landing on the EMERGENCY layer that Eurostat publishes and the
+    # Directive actually governs. The commercial layer beside it carries
+    # NO obligation, and that is asserted below rather than assumed.
     jp = found[("japan", "crude_oil", "strategic")]
     assert jp.obligation["days"] == 90
     assert jp.obligation["basis"] == "net_imports"
@@ -3628,10 +3825,116 @@ def test_the_dataset_carries_exactly_the_sourced_obligations():
     assert kg.floor_in(0) == kg.obligation_level, (
         "the mandate is korea's gas floor — the phase's one LP-visible "
         "obligation")
+    # --- M57: the two EU obligations ---------------------------------
+    for nid, level in (("europe_nw", 52.048), ("europe_med", 37.154)):
+        eu = found[(nid, "crude_oil", "emergency")]
+        assert eu.obligation["days"] == 90
+        assert eu.obligation["basis"] == "net_imports", (
+            f"{nid} carries the wrong leg of Art. 3(1); "
+            "test_the_carried_leg_is_the_greater says which is right")
+        assert eu.obligation["src"] == "eurlex_2009_119"
+        assert eu.obligation_level == pytest.approx(level, abs=0.05)
+    # and the commercial layer beside it is UNOBLIGATED, by design: the
+    # Directive governs emergency stock, not industry's own working
+    # inventory. A commercial store growing an obligation is a curation
+    # bug.
+    for nid in ("europe_nw", "europe_med"):
+        node = next(n for n in world.nodes if n.id == nid)
+        comm = [s for s in node.stores["crude_oil"] if s.label == "commercial"]
+        assert len(comm) == 1, f"{nid} lost its commercial layer"
+        assert comm[0].obligation is None, (
+            f"{nid}'s COMMERCIAL store grew an obligation; the Directive "
+            "governs the emergency layer only")
+
     # the sourced capacity that rode along: ISPRL's built size
     ind = [s for n in world.nodes if n.id == "india"
            for s in (n.stores or {}).get("crude_oil", [])][0]
     assert ind.capacity == pytest.approx(5.33, abs=1e-6)
+
+
+def test_every_carried_obligation_is_met_by_its_opening():
+    """M57's compliance rule, and it guards a SILENT FAILURE OF TWO KINDS.
+
+    Every obligation this dataset carries computes to a level at or below
+    its store's opening. That is not a coincidence to be admired, it is
+    the curation rule: reality's reserve holders comply with their own
+    laws, so a modelled mandate above a modelled opening means the level
+    or the basis is wrong — not that the country is a lawbreaker.
+
+    What it prevents:
+
+    * at a store WITH headroom, an obligation above the opening is a
+      forced month-1 build, which breaks the periodic baseline;
+    * at a `capacity == opening` store — which is every store here bar
+      the SPR, the US silo and the LNG tanks — it is an INFEASIBLE LP,
+      because the floor would sit above the ceiling. That is M26's
+      arithmetic, and it is why M26's zero-storage twin REMOVES stores
+      rather than zeroing their capacity.
+
+    The Europe rows are what made the rule necessary: M50 computed a
+    2009/119 obligation of 67.7 Mt against 12.1 of modelled tankage and
+    read the cause as curatorial. It was half that and half a demand bug
+    (M56's double count). This is the check that would have caught
+    either one on the way in.
+    """
+    world = _world_or_skip()
+    for n in world.nodes:
+        for comm, held in (n.stores or {}).items():
+            for st in held:
+                if getattr(st, "obligation", None) is None:
+                    continue
+                assert st.obligation_level <= st.initial + 1e-9, (
+                    f"{n.id}/{comm}/{st.label} opens at {st.initial:,.3f} Mt "
+                    f"but its law needs {st.obligation_level:,.3f} — either "
+                    "the mapping or the basis is wrong. See DATA_NOTES M56; "
+                    "never soften the mandate to fit the tank.")
+                assert st.obligation_level <= st.capacity + 1e-9, (
+                    f"{n.id}/{comm}/{st.label} is mandated above its own "
+                    f"capacity ({st.obligation_level:,.3f} > "
+                    f"{st.capacity:,.3f}): the floor would sit above the "
+                    "ceiling and the LP is infeasible, not merely wrong")
+
+
+def test_the_carried_leg_is_the_greater():
+    """Directive 2009/119 Art. 3(1) says "whichever of the two quantities
+    is greater", and this dataset carries ONE basis per obligation — so
+    the greater leg is chosen at curation time, and this is what stops
+    that choice going stale.
+
+    Measured on this dataset, net imports win at both EU nodes (52.05 vs
+    40.27 at europe_nw, 37.15 vs 26.83 at europe_med). The margin is not
+    large, and European crude demand has now moved twice — at M1 and
+    again at M57 — so a third move could flip a leg while the note still
+    claimed the first. The model would then be enforcing the wrong half
+    of a real law with nothing to say so.
+
+    Only rows citing the Directive are checked; japan and korea sit
+    under different instruments with their own single bases.
+    """
+    world = _world_or_skip()
+    checked = 0
+    for n in world.nodes:
+        for comm, held in (n.stores or {}).items():
+            for st in held:
+                ob = getattr(st, "obligation", None)
+                if not ob or ob.get("src") != "eurlex_2009_119":
+                    continue
+                checked += 1
+                cons = n.consumption.get(comm, 0.0)
+                prod = n.production.get(comm, 0.0)
+                by_imports = max(0.0, cons - prod) * 90 / 365
+                by_consumption = cons * 61 / 365
+                greater = ("net_imports" if by_imports >= by_consumption
+                           else "consumption")
+                assert ob["basis"] == greater, (
+                    f"{n.id}/{comm}: the dataset carries the "
+                    f"{ob['basis']!r} leg but {greater!r} is now the greater "
+                    f"({by_imports:,.2f} vs {by_consumption:,.2f} Mt). "
+                    "Art. 3(1) says the greater of the two — recurate the "
+                    "obligation, do not re-word the note.")
+    assert checked == 2, (
+        f"expected the two EU rows to cite the Directive, found {checked}")
+
 
 
 def test_the_mandated_baseline_still_feeds_itself_and_holds_the_floor():

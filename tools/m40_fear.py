@@ -76,7 +76,15 @@ BRANCH_MONTH = 3
 # snapshots/seasons_scorecard.json lng divergence)
 OBSERVED = {1: 4.694, 2: 4.803, 3: 4.894}
 TARGET = OBSERVED[2]          # the end-February holding — the seam
-GRID = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2]
+# EXTENDED AT M57 (top was 0.2). M56's double-count fix raised the
+# implied p from 0.10229 to 0.17437 — a world with a fifth less European
+# crude demand needs a bigger fright to justify holding the same LNG —
+# which pushed the base case near the old ceiling and put two of the four
+# sensitivity cases (carry +20%, window -1) OUTSIDE it entirely, where
+# they came back as null rather than as numbers. The grid is the search's
+# reach, not a claim about plausible hazards; a bracket that cannot
+# contain the answer reports "no answer" and looks like a finding.
+GRID = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5]
 
 
 def jp_seam(sol):

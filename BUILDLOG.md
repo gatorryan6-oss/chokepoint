@@ -18,8 +18,26 @@ Entry format:
 
 ## Current state
 
-- **PHASE 12 IS UNDERWAY. M56 is committed and STOPS at its stop
-  clause** (2026-09-06): the sourcing pass landed the Europe
+- **PHASE 12 IS UNDERWAY. M56 and M57 are committed; M58 (the re-run)
+  is the phase's last milestone.** The human chose mapping (iii),
+  crude oil equivalent, and "proceed as scoped" on 2026-09-06.
+  **M57's headline: the frozen-store prediction held to 5.4e-10** —
+  Europe's real tanks (5.5x the stock) moved ZERO flow and cost
+  exactly their rent, 3,038.9059 predicted against 3,038.9059
+  measured — which is what made the three changes separable. **And
+  removing 105.8 Mt/yr of phantom European demand closed the shortage
+  the 2026 scenario used to produce** (unmet 28.76 -> 0.0000), with
+  four consequences: storage now erases 100% of the twin's gap (was
+  90.0%); the LNG asymmetry closed without the tanks growing, because
+  crude vacated the strait (total unmoved at 81.3273 Mt, spread
+  0.00e+00, now pinned by value); the ceiling identity's PRECONDITION
+  bit for the first time under the IEA-wide release; and **M40's
+  window-insensitivity is OVERTURNED** (implied fear 0.10229 ->
+  0.17437; window -1 0.23628, +1 0.13169). One warning left standing:
+  `russia__china__pipe` now runs SATURATED at a recollection ceiling
+  M56 measured as 2.7x too high, not carried because that figure is
+  search-summary tier.
+- **M56 stopped at its stop clause** (2026-09-06): the sourcing pass landed the Europe
   re-curation's evidence and reordered its own hunt. **THE DOUBLE
   COUNT IS CONFIRMED** — europe_nw + europe_med carry 100% of STEO's
   OECD Europe while united_kingdom, turkey and norway are separate
@@ -4776,3 +4794,116 @@ worth thousands — but the one known route to crude-only production by
 country (EIA IES) has changed shape and is now a recorded failed hunt.
 So the choice is whether M57 proceeds as scoped (Europe + the one
 sourced lane) or the phase re-scopes to chase production first.
+
+
+## 2026-09-06 — M57: The data — Europe's tanks and the lanes enter the world
+
+- Shipped: the M56 haul into `data/world.json` (the demand correction,
+  Europe's two sourced store layers, the two 2009/119 obligations, the
+  sourced pipeline ceiling, three new source registry entries);
+  `tools/m57_decompose.py` + `snapshots/m57_decomposition.json`; three
+  new invariant tests; five scorecards regenerated with the pre-M57 set
+  archived under `snapshots/pre_m57/` so M58 can measure before against
+  after; `snapshots/current.json` re-frozen at **36,296.5862**. Suite
+  **323 passed, 5 skipped**; `verify.py --restart` PASS.
+- **THE FROZEN-STORE PREDICTION HOLDS TO 5.4e-10.** The spec predicted
+  before the data landed that Europe's real tanks would move no flow
+  and cost exactly their rent. Measured: 138.1949 Mt added ×
+  21.99/t-yr = **3,038.9059 predicted, 3,038.9059 measured**, freight
+  delta 0.0000, lanes moved **0**. Multiplying Europe's crude stock by
+  5.5 changed nothing about how the world ships oil, and the entire
+  cost of the world's real tanks in this model is the rent on them.
+  That is also what makes the decomposition trustworthy: with the store
+  step provably inert, every flow that moved belongs to the demand
+  correction or the pipe.
+- **THE DECOMPOSITION, because the three changes push opposite ways**:
+  demand correction −946.65 freight (8 lanes); Europe's stores
+  +3,038.91 ALL carry (0 lanes); pipeline ceiling +4.35 (2 lanes). Net
+  +2,096.60.
+- **THE REROUTE, and it demonstrates the M56 finding rather than
+  arguing it**: the sourced 17.5 Mt/yr ceiling is below what the
+  baseline pushed, so 2.418 Mt moves off `caspian__china__pipe` (19.918
+  → 17.500) onto its UNCAPPED overland twin `caspian__china` (34.163 →
+  36.581) at a freight cost of +4.35. You cannot make a pipeline
+  ceiling bite while its overland twin has none.
+- **A REMEMBERED CEILING BECAME LOAD-BEARING — the warning this
+  milestone leaves.** The demand correction sends Russian crude east
+  that used to go to Europe, and `russia__china__pipe` now runs
+  **saturated at 79.673 of 79.673** (was 24.857). That ceiling is a
+  RECOLLECTION and M56 measured the sourced ESPO branch at **30 Mt/yr,
+  2.7x lower** — so the model pushes crude through a pipe reality could
+  not fill. NOT carried, because M56 reached that figure only at
+  search-summary tier and a ceiling is not changed on a search summary.
+  No invariant fires (only chokepoint saturation is forbidden, not edge
+  saturation), so this note is the tripwire. First item on the next
+  hunt.
+- **WHAT THE DATA MOVED — four consequences, one root cause.** Removing
+  105.8 Mt/yr of phantom European crude demand closes the shortage the
+  2026 scenario used to produce: crude stops competing for Hormuz and
+  LNG takes the freed berth space. (1) The 2026 backtest's residual is
+  GONE — unmet 28.76 → **0.0000**, storage erasing 100% of the twin's
+  gap against M31's 90.0%, and measured apart the demand correction did
+  ALL of it. (2) The LNG asymmetry closed in this scenario WITHOUT the
+  tanks growing: crude through the contested months −75.0%, LNG keeping
+  10.128 of 28.431 Mt where it kept almost nothing, and **the strait
+  total unmoved at 81.3273 Mt, spread 0.00e+00** — now pinned by value,
+  a figure that has survived the flat world, the seasons and this
+  re-curation. (3) **The ceiling identity's PRECONDITION bit for the
+  first time**: under the IEA-wide release Europe's larger stocks give
+  it so big an Atlantic-basin draw that it stops pulling cargo through
+  Hormuz, the strait falls to 14.6% used in its slackest month and the
+  total drops below the ceiling — the condition failing, not the
+  identity, and M26's geography finding from the other side.
+  `strait_mix` now takes its spread over BINDING cases and names the
+  rest. (4) **M40's window-INsensitivity is OVERTURNED**: base 0.17437,
+  window −1 month **0.23628**, window +1 month **0.13169**, where M40
+  measured no movement at all. Direction coherent (a shorter event does
+  less damage, so it takes more fear to justify the same stock); cause
+  is that the pre-build is no longer logistics-capped against a gap,
+  because there is no gap. Carry sensitivity unchanged in direction.
+  The implied fear itself moved **0.10229 → 0.17437**, and the value of
+  foresight 38.0910 → **31.5939**.
+- Deferred: the re-run and its headline table to M58, per the spec.
+- Open bugs: none. The saturated recollection ceiling above is a
+  recorded warning, not a bug.
+- Decisions:
+  * **Two identities GENERALISED, not weakened.** M26's and M36's
+    "each channel erases exactly its own volume" were measured where
+    the gap always exceeded the authorisation. With the gap now 0.2393
+    against a 23.4652 authorisation a release cannot spend itself in
+    full — it cannot erase demand already served. The content is that a
+    released tonne is neither wasted nor double-counted, which is what
+    `min(authorised, gap)` says, and it reduces to the original form
+    exactly whenever the gap binds.
+  * **One TEST BUG fixed rather than re-pinned**: the fear direction
+    test compared the LNG-ONLY seam gain against the ALL-COMMODITY
+    unmet erased, which matched only while crude contributed nothing
+    over the sampled p range. M40's identity is all-commodity on both
+    sides — its own words — and measured that way it is exact:
+    **15.4024 against 15.4024, residual 6.0e-14.**
+  * **The fear extraction's search GRID was extended** (top 0.2 → 0.5).
+    Two of four sensitivity cases had come back `null` — not a finding
+    but a bracket too short to contain the answer once the implied p
+    rose. A search range that cannot reach the answer reports "no
+    answer" and reads like a result.
+  * **united_kingdom, turkey and norway FROZEN at their M24 store
+    values** rather than re-allocated: they shared the 179 Mbbl OECD
+    Europe pool the EU nodes have just left, so recomputing the split
+    would hand them a bigger share of a pool whose EU portion is now
+    sourced separately — a silent move with no source. They stay on the
+    government-agency subject while the EU nodes move to the
+    emergency-layer subject, stated rather than hidden.
+  * **Switzerland, Iceland and Israel stay INSIDE the EU nodes'
+    demand.** OECD Europe covers them and this model has no node for
+    them; removing their demand would delete it from the world rather
+    than relocate it. Stated on the figure.
+  * **`searoute` 1.6.0 was installed to rebuild, and reproduced M7's
+    distances EXACTLY** — zero distance leaves changed across the whole
+    rebuild, which independently confirms the `computed:searoute@1.6.0`
+    provenance label. The builder rightly refuses to run without it
+    rather than falling back to estimates.
+  * **`oil_annual_mt()` added** so a source that publishes annual
+    tonnage (pipeline operators do) keeps its own unit in `original`
+    instead of being converted to barrels a day and back. The name
+    avoids a pre-existing local `oil_mtyr` inside `build()` that
+    shadowed the first attempt — caught immediately by a TypeError.

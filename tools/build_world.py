@@ -136,6 +136,58 @@ SOURCES = {
                     "effective 2026-05-29 as part of the IEA action for "
                     "the 2026 event)",
     },
+    "eurostat_nrg_stk": {
+        "title": "Eurostat — emergency and total oil stock levels by "
+                 "member state (nrg_stk_oilm, nrg_stk_oem), December 2025, "
+                 "thousand tonnes; and each member state's own calculated "
+                 "minimum stock level for compliance",
+        "url": "https://ec.europa.eu/eurostat/api/dissemination/"
+               "statistics/1.0/data/nrg_stk_oilm",
+        "published": "December 2025 reference month",
+        "retrieved": "2026-09-06",
+        "used_for": "the europe_nw and europe_med crude stores, both "
+                    "layers. Pulled DIRECTLY from the dissemination API, "
+                    "per member state — M50 had seen these figures only "
+                    "through a search-result summary and recorded the "
+                    "direct fetch as required before any re-curation. The "
+                    "EU-27 total is sourced; the 60/40 split across the "
+                    "two nodes is derived, the same allocation M24 used. "
+                    "Sweden does not report at December 2025 and is "
+                    "carried from November, stated rather than "
+                    "interpolated.",
+    },
+    "eia_ieo_appm": {
+        "title": "EIA International Energy Outlook, Appendix M — Regional "
+                 "definitions: 'Region 4-OECD Europe: Austria, Belgium, "
+                 "Czech Republic, Denmark, Estonia, Finland, France, "
+                 "Germany, Greece, Hungary, Iceland, Ireland, Italy, "
+                 "Luxembourg, Netherlands, Norway, Poland, Portugal, "
+                 "Slovakia, Slovenia, Spain, Sweden, Switzerland, Turkey, "
+                 "United Kingdom.'",
+        "url": "https://www.eia.gov/outlooks/ieo/pdf/appm.pdf",
+        "published": "International Energy Outlook, Appendix M",
+        "retrieved": "2026-09-06",
+        "used_for": "the M56 double-count finding: OECD Europe INCLUDES "
+                    "the United Kingdom, Türkiye and Norway, which this "
+                    "model carries as their own nodes. Retrieved as PDF "
+                    "and read via pypdf. Corroborated by STEO Table 3a's "
+                    "own footnote (d), on the very table the 13.43 Mb/d "
+                    "figure comes from.",
+    },
+    "kaztransoil_2026": {
+        "title": "KazTransOil JSC — 'Atasu-Alashankou trunk oil pipeline "
+                 "marks 20 years': initial capacity 7 Mt/yr, actual "
+                 "throughput capacity now 17.5 million tonnes of crude oil "
+                 "per year, over 200 Mt cumulative since 2006",
+        "url": "https://kaztransoil.kz/en/press_centre/news/"
+               "6066-atasu-alashankou-trunk-oil-pipeline-marks-20-years",
+        "published": "2026",
+        "retrieved": "2026-09-06",
+        "used_for": "the caspian__china__pipe ceiling, replacing a "
+                    "recollection. The operator's own figure for what the "
+                    "line actually does, as against the 20 Mt/yr design "
+                    "aspiration quoted elsewhere.",
+    },
     "isprl_2026": {
         "title": "India ISPRL strategic reserve capacity — 5.33 MMT "
                  "(Visakhapatnam 1.33 / Mangalore 1.5 / Padur 2.5), "
@@ -887,6 +939,19 @@ def oil(mbd, src, note=None):
     return rec
 
 
+def oil_annual_mt(mt, src, note=None):
+    """Crude already in Mt/yr, for a source that publishes annual tonnage.
+
+    Pipeline operators state throughput that way, and converting it to
+    barrels a day just to convert back would bury the source's own unit —
+    which is how this project has walked into the measure trap seven times.
+    """
+    rec = q(mt, src, note)
+    rec["original"] = {"value": round(float(mt), 4),
+                       "unit": "million_tonnes_per_year"}
+    return rec
+
+
 def lng(bcfd, src, note=None):
     """LNG in Bcf/d -> Mt/yr, keeping the original figure visible."""
     rec = q(bcfd * BCFD_TO_MTYR, src, note)
@@ -955,6 +1020,61 @@ def grain(kt, src, note=None):
 # the TOTAL is what is now sourced, not the split. Türkiye is excluded:
 # eia_lng_2024 says "Europe (including Türkiye)" when it means to include it,
 # so plain "European countries" reads as excluding it.
+# --------------------------------------------------------------------------
+# M57 — THE DOUBLE COUNT, CORRECTED (the M56 finding)
+#
+# STEO Table 3a's "OECD Europe" consumption row is 13.43 Mb/d for 2025, and
+# M1 handed 100% of it to europe_nw (60%) and europe_med (40%). But OECD
+# Europe INCLUDES the United Kingdom, Türkiye and Norway, which this model
+# carries as their own nodes with their own consumption — so those three
+# were counted TWICE, overstating European crude demand by 105.8 Mt/yr.
+#
+# Two independent EIA documents say so, quoted verbatim in DATA_NOTES M56:
+# the IEO's Appendix M regional definitions, and STEO 3a's OWN footnote (d)
+# — the footnote on the very table this 13.43 comes from. The law's
+# arithmetic agrees: corrected, the model's 2009/119 obligation falls to
+# 89.20 Mt against the EU's own published minimum of 93.50, where the
+# uncorrected figure was 1.23x it.
+#
+# The three modelled countries are subtracted. Switzerland, Iceland and
+# Israel are NOT, because this model has no node for them and their demand
+# still has to be served somewhere; that residual (~0.55 Mb/d) stays inside
+# the two EU nodes and is stated rather than removed, since dropping it
+# would delete real demand from the world rather than relocate it.
+#
+# THE DOUBLE COUNT IS CRUDE-ONLY. The LNG total is a separate sourced
+# figure that gives the UK its own explicit slice, and europe_med's grain
+# is the EU-27, which excludes all three. Checked, not assumed.
+OECD_EUROPE_MBD = 13.43
+OECD_EUROPE_MODELLED_APART = {"united_kingdom": 1.5, "turkey": 1.1,
+                              "norway": 0.2}
+EU_NODES_MBD = OECD_EUROPE_MBD - sum(OECD_EUROPE_MODELLED_APART.values())
+EU_NW_SHARE = 0.60
+
+_EU_CRUDE_NOTE = (
+    "{pct:.0f}% of STEO OECD Europe's {oecd} Mb/d MINUS the "
+    "{apart} Mb/d consumed by united_kingdom, turkey and norway, which "
+    "are inside that aggregate (eia_ieo_appm and eia_steo_3a footnote d, "
+    "both verbatim in DATA_NOTES M56) and are separate nodes here. M1 "
+    "assigned the whole aggregate to the two EU nodes and counted those "
+    "three twice; M57 corrects it. Switzerland, Iceland and Israel remain "
+    "inside this figure — OECD Europe covers them and this model has no "
+    "node for them.")
+
+
+def eu_crude_mbd(node_id):
+    """That EU node's share of OECD Europe after the double count is out."""
+    share = EU_NW_SHARE if node_id == "europe_nw" else 1.0 - EU_NW_SHARE
+    return EU_NODES_MBD * share
+
+
+def eu_crude_note(node_id):
+    share = EU_NW_SHARE if node_id == "europe_nw" else 1.0 - EU_NW_SHARE
+    return _EU_CRUDE_NOTE.format(
+        pct=share * 100, oecd=OECD_EUROPE_MBD,
+        apart=sum(OECD_EUROPE_MODELLED_APART.values()))
+
+
 EUROPE_LNG_TOTAL_BCFD = 16.9
 _EU_SPLIT = {"europe_nw": 12.0, "europe_med": 6.0, "united_kingdom": 2.0}
 _EU_SPLIT_TOTAL = sum(_EU_SPLIT.values())
@@ -1081,8 +1201,8 @@ NODES = [
                          lng=lng(0.0, "derived"),
                          grain=grain(0, "derived",
                                      "EU totals held at europe_med")),
-         consumption=dict(crude_oil=oil(8.06, "derived",
-                                        "60% of STEO OECD Europe 13.43"),
+         consumption=dict(crude_oil=oil(eu_crude_mbd("europe_nw"), "derived",
+                                        eu_crude_note("europe_nw")),
                           lng=lng(europe_lng("europe_nw"), "derived",
                                   _EU_LNG_NOTE.format(60, 12.0)
                                   + " Europe's LNG imports concentrate in "
@@ -1094,8 +1214,8 @@ NODES = [
                          grain=grain(134492 + 50200, "usda_grain",
                                      "EU wheat 134,492 + EU corn 50,200; the "
                                      "whole EU is held at this node")),
-         consumption=dict(crude_oil=oil(5.37, "derived",
-                                        "40% of STEO OECD Europe 13.43"),
+         consumption=dict(crude_oil=oil(eu_crude_mbd("europe_med"), "derived",
+                                        eu_crude_note("europe_med")),
                           lng=lng(europe_lng("europe_med"), "derived",
                                   _EU_LNG_NOTE.format(30, 6.0)),
                           grain=grain(109000 + 74700, "usda_grain",
@@ -1578,6 +1698,55 @@ OECD_EUROPE_NODES = ("europe_nw", "europe_med", "united_kingdom", "turkey",
                      "norway")
 OECD_EUROPE_STOCK_MBBL = 179.0
 
+# --------------------------------------------------------------------------
+# M57 — EUROPE'S REAL STOCKS (Eurostat, December 2025, fetched directly)
+#
+# Pulled per member state from Eurostat's dissemination API and staged in
+# data/m56_staging/europe.json; the reconciliation that chose between four
+# candidate mappings is data/m56_staging/reconciliation.json, and the human
+# chose (iii), crude oil equivalent, on 2026-09-06.
+#
+# The mapping mattered: the real EU IS compliant with its own law (it holds
+# 107.7 Mt against a published minimum of 93.5), so a mapping that makes
+# Europe read as NON-compliant has broken the measure somewhere. Two of the
+# four did exactly that and were ruled out as wrong mappings rather than
+# recorded as findings about Europe.
+EU27_EMERGENCY_ALL_OIL_MT = 107.7380
+EU27_EMERGENCY_CRUDE_MT = 43.7222
+EU27_EMERGENCY_PRODUCTS_MT = EU27_EMERGENCY_ALL_OIL_MT - EU27_EMERGENCY_CRUDE_MT
+EU27_TOTAL_STOCK_MT = 154.2411
+EU27_COMMERCIAL_MT = EU27_TOTAL_STOCK_MT - EU27_EMERGENCY_ALL_OIL_MT
+# Directive 2009/119 Annex III(a), verbatim: product stocks enter crude oil
+# equivalent "by multiplying the quantities by a factor of 1,065".
+ANNEX_III_FACTOR = 1.065
+EU27_EMERGENCY_CRUDE_EQUIV_MT = (EU27_EMERGENCY_CRUDE_MT
+                                 + EU27_EMERGENCY_PRODUCTS_MT
+                                 * ANNEX_III_FACTOR)
+
+# The three OECD Europe members this model carries as their own nodes,
+# frozen at the M24 allocation. See the comment at their construction.
+FROZEN_OECD_EUROPE_MBBL = {"united_kingdom": 16.543, "turkey": 12.132,
+                           "norway": 2.206}
+
+
+def eu_store(label, mt, src, note):
+    """A European crude store stated in the TONNES its source published.
+
+    Eurostat publishes thousand tonnes, so unlike crude_store() this keeps
+    the original in tonnes rather than barrels. M24's rule is unchanged:
+    with no published tank size, capacity is the opening level — the store
+    may be drawn but never built up, which understates flexibility rather
+    than overstating it.
+    """
+    return {
+        "label": label,
+        "src": src,
+        "capacity": q(mt, "derived", _CAP_AT_LEVEL_NOTE),
+        "initial": q(mt, src, note),
+        "carry_cost": q(CRUDE_CARRY_PER_T_YEAR, "derived", _CARRY_CRUDE_NOTE),
+        "loss_rate": q(NO_LOSS, "derived", _LOSS_NOTE),
+    }
+
 
 def _oecd_europe_split():
     """{node id: million barrels}, by share of the region's crude demand."""
@@ -1681,16 +1850,72 @@ def _crude_stores():
         "on_land", 71.0, _EIA_67504[0],
         "Iranian crude stocks, December 2025")]
 
-    split, demand, total = _oecd_europe_split()
-    for nid, mbbl in split.items():
+    # ---- M57: Europe's two layers, from Eurostat ---------------------
+    # M24 gave every European node a slice of EIA's 179 Mbbl for OECD
+    # Europe, which is the GOVERNMENT-AGENCY layer and all that table
+    # publishes. Eurostat publishes the layer the Directive actually
+    # governs — agency stock PLUS industry's obligated share — and it is
+    # 4.4x larger. That gap IS the M24 "Europe holds only its strategic
+    # layer" caveat, and this closes it for the two EU nodes.
+    for nid in ("europe_nw", "europe_med"):
+        share = EU_NW_SHARE if nid == "europe_nw" else 1.0 - EU_NW_SHARE
+        emergency = eu_store(
+            "emergency", EU27_EMERGENCY_CRUDE_EQUIV_MT * share,
+            "eurostat_nrg_stk",
+            f"{share:.0%} of the EU-27's emergency oil stocks at December "
+            f"2025 — the dataset's own baseline month — pulled per member "
+            f"state from Eurostat's dissemination API and converted to the "
+            f"Directive's own unit: crude {EU27_EMERGENCY_CRUDE_MT:.1f} Mt "
+            f"plus products {EU27_EMERGENCY_PRODUCTS_MT:.1f} Mt x "
+            f"{ANNEX_III_FACTOR}, the factor Annex III(a) states verbatim. "
+            f"The EU-27 total is sourced; the {EU_NW_SHARE:.0%}/"
+            f"{1 - EU_NW_SHARE:.0%} split across the two nodes is derived, "
+            "the same allocation M24 used. Sweden does not report at "
+            "December and is carried from November 2025.")
+        emergency["obligation"] = {
+            "kind": "days_of_cover", "days": 90, "basis": "net_imports",
+            "src": "eurlex_2009_119",
+            "note": "Directive 2009/119/EC Art. 3(1), verbatim: 'at the "
+                    "very least, 90 days of average daily net imports or "
+                    "61 days of average daily inland consumption, "
+                    "whichever of the two quantities is greater'. NET "
+                    "IMPORTS is the greater leg for both EU nodes on this "
+                    "dataset's figures (52.06 vs 40.27 at europe_nw, "
+                    "37.14 vs 26.83 at europe_med) and a curation test "
+                    "pins that it stays so. The subject is the EMERGENCY "
+                    "layer, which is what this store holds; the "
+                    "commercial layer beside it carries no obligation.",
+        }
+        out.setdefault(nid, []).append(emergency)
+        out[nid].append(eu_store(
+            "commercial", EU27_COMMERCIAL_MT * share, "eurostat_nrg_stk",
+            f"{share:.0%} of the EU-27's COMMERCIAL stocks at December "
+            f"2025 ({EU27_COMMERCIAL_MT:.1f} Mt = total reported stock "
+            f"{EU27_TOTAL_STOCK_MT:.1f} less the emergency layer). A "
+            "second layer, as the US and China have had since M24, and it "
+            "carries no obligation: the Directive governs emergency stock."))
+
+    # ---- the three OECD Europe nodes that are NOT in the EU -----------
+    # FROZEN at their M24 values, deliberately. They came from the same
+    # 179 Mbbl allocation the two EU nodes have just left, so recomputing
+    # that split would hand them a bigger share of a pool whose EU portion
+    # is now sourced separately — a silent move with no source behind it.
+    # They stay on the government-agency subject while the EU nodes move
+    # to the emergency-layer subject, and that inconsistency is stated
+    # rather than hidden. Their own obligations are NOT carried: the UK
+    # left the Directive at Brexit and Türkiye is IEA-bound, and both
+    # rules reached M56 only at search-summary tier because iea.org
+    # refused every fetch. Norway is a net exporter and owes nothing.
+    for nid, mbbl in FROZEN_OECD_EUROPE_MBBL.items():
         out.setdefault(nid, []).append(crude_store(
-            "strategic", round(mbbl, 3), _EIA_67504[0],
+            "strategic", mbbl, _EIA_67504[0],
             f"share of OECD Europe's {OECD_EUROPE_STOCK_MBBL:,.0f} million "
-            f"barrels (December 2025), allocated by this node's share of "
-            f"the region's crude demand: {demand[nid]:,.1f} of "
-            f"{total:,.1f} Mt/yr = {demand[nid] / total:.1%}. The regional "
-            "total is sourced; the split across "
-            f"{len(OECD_EUROPE_NODES)} nodes is derived."))
+            "barrels (December 2025), allocated at M24 by this node's "
+            "share of the region's crude demand and FROZEN at that value "
+            "by M57. The two EU nodes have moved to Eurostat's "
+            "emergency-layer figures, so this allocation is no longer "
+            "recomputed; this node still carries only the "
+            "government-agency layer, which understates it."))
     return out
 
 
@@ -2546,8 +2771,18 @@ PIPELINES = [
      "UAE Fujairah pipeline, 1.8 million b/d, bypassing Hormuz"),
     ("russia", "china", 5800, 1.6, "recollection",
      "ESPO-scale overland crude capacity"),
-    ("caspian", "china", 4500, 0.4, "recollection",
-     "Kazakhstan-China crude pipeline"),
+    # M57: the one lane capacity the M56 hunt landed at primary tier.
+    # KazTransOil, the operator, on the line's 20th year: "the actual
+    # throughput capacity of the Atasu-Alashankou trunk oil pipeline
+    # reached 17.5 million tonnes of crude oil per year". The 20 Mt/yr
+    # often quoted is the DESIGN aspiration, not what the line does. This
+    # is BELOW the 19.92 the recollection carried and below what the
+    # baseline was pushing through it, so it re-baselines the world —
+    # tabled in DATA_NOTES M57 rather than absorbed quietly.
+    ("caspian", "china", 4500, 17.5, "kaztransoil_2026",
+     "Atasu-Alashankou actual throughput capacity, from the operator's "
+     "own press release. Replaces a recollection of 0.4 million b/d "
+     "(19.92 Mt/yr), which the baseline was sitting exactly on.", "mtyr"),
     ("caspian", "turkey", 1800, 1.2, "recollection",
      "BTC-scale crude capacity to the Mediterranean"),
     ("canada", "united_states", 1500, 4.0, "recollection",
@@ -2921,7 +3156,9 @@ def build():
 
     # Pipelines are their own edges: crude only, discounted per tonne-km,
     # and carrying a real throughput ceiling.
-    for frm, to, km, mbd, src, why in PIPELINES:
+    for entry in PIPELINES:
+        frm, to, km, cap, src, why = entry[:6]
+        unit = entry[6] if len(entry) > 6 else "mbd"
         assert frm in node_ids, f"pipeline from unknown node {frm}"
         assert to in node_ids, f"pipeline to unknown node {to}"
         cost = km / 1000.0 * COST_PER_1000KM * PIPELINE_COST_FACTOR
@@ -2938,7 +3175,8 @@ def build():
             "chokepoints": [],
             "commodities": ["crude_oil"],
             "mode": "pipeline",
-            "capacity": oil(mbd, src, why),
+            "capacity": (oil(cap, src, why) if unit == "mbd"
+                         else oil_annual_mt(cap, src, why)),
             "note": why,
         })
 

@@ -95,9 +95,23 @@ def sweep_2026(world, scn, base):
             onset["unmet_mt"] - fore["unmet_mt"], 4),
         "value_of_foresight_cost": round(onset["cost"] - fore["cost"], 4),
         "authorised_mt": authorised,
+        # GENERALISED AT M57. M36 measured this in a world whose gap was
+        # always larger than the authorisation, so the release could
+        # always spend itself in full and the residual was
+        # erases - authorised. M56's double-count fix closes most of the
+        # gap, and a release cannot erase demand that is already served:
+        # at full foresight there is only 0.24 Mt left for a 23.47 Mt
+        # authorisation to erase. The identity's content is that a
+        # released tonne is neither wasted nor double-counted, which is
+        # what min() states, and it reduces to M36's form exactly
+        # whenever the gap is the binding side.
         "release_identity_residual_by_a": {
-            k: round(r["release_erases_mt"] - authorised, 6)
+            k: round(r["release_erases_mt"]
+                     - min(authorised, r["unmet_no_release_mt"]), 6)
             for k, r in rows.items()},
+        "release_identity_note": (
+            "residual = erased - min(authorised, gap without the release). "
+            "M57 generalised the denominator; see DATA_NOTES M57."),
         "m32_separation": {
             "note": ("M32's window sweep moved season and lead together "
                      "(82.7 Mt at window 1-4 vs 37.9 at 9-12, shock "

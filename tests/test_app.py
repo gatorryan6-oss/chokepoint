@@ -589,13 +589,29 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # freight half moved 13,206.6 -> 13,199.2 (and the rent half rose
     # by the mandated stock's carry). The decomposition is still the
     # test's cargo; the M31 figures stand above as the record.
-    assert bill["freight_before"] == pytest.approx(13199.2, abs=0.1)
-    assert bill["freight_after"] == pytest.approx(13690.3, abs=0.1)
+    # RE-PINNED at M57 (13,199.2 -> 12,256.9), and the cause is a DATA
+    # BUG FIXED rather than a world reshaped: europe_nw and europe_med
+    # were carrying the whole of STEO's OECD Europe aggregate while
+    # united_kingdom, turkey and norway — all three INSIDE it — carried
+    # their own demand as well. Removing 105.8 Mt/yr of crude demand
+    # that was never there removes the freight that was serving it.
+    # Europe's real tanks arrived in the same milestone and moved this
+    # number by EXACTLY zero: a store whose capacity equals its opening
+    # is frozen, so all 3,038.9 of its cost is rent (tools/
+    # m57_decompose.py measures the two apart). See DATA_NOTES M56/M57.
+    assert bill["freight_before"] == pytest.approx(12256.9, abs=0.1)
+    assert bill["freight_after"] == pytest.approx(12563.8, abs=0.1)
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
         "the freight percentage must be larger than the rent-diluted one; "
         "if they are equal the decomposition is not being applied")
-    assert bill["freight_pct"] == pytest.approx(3.72, abs=0.05)
+    # RE-PINNED at M57 (3.72 -> 2.50): Suez costs the same tonnes the same
+    # detour, but the rent half of the bill grew by Europe's real tanks
+    # (+3,038.9) while the freight half shrank with the phantom demand
+    # (-942.3), so the SAME reroute is now a smaller share of a
+    # differently-composed bill. The inequality above is the invariant;
+    # this figure is the record.
+    assert bill["freight_pct"] == pytest.approx(2.50, abs=0.05)
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -620,7 +636,14 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # works through a world where korea's gas mandate holds 1.128 Mt it
     # would rather burn — the shock pays the mandate's price too. The
     # 28.9 Mt Asian LNG shortage, the test's real cargo, is unchanged.
-    assert vm["report"]["bill"]["after"] == pytest.approx(42777.9, abs=0.1)
+    # RE-PINNED at M57 (42,777.9 -> 44,874.5): the M56 double-count fix
+    # took 105.8 Mt/yr of phantom European crude demand out (freight
+    # down) and Europe's real emergency tanks came in frozen (rent up by
+    # 3,038.9, freight by exactly nothing) — the net is +2,096.6, the
+    # same figure the undisturbed bill moved by, because neither change
+    # is about gas. THE 28.9 Mt ASIAN LNG SHORTAGE IS AGAIN UNCHANGED,
+    # which is the whole reason this pin is allowed to move.
+    assert vm["report"]["bill"]["after"] == pytest.approx(44874.5, abs=0.1)
     b = vm["report"]["bill"]
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (
