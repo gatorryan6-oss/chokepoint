@@ -6564,3 +6564,56 @@ M8's shares were.
 achieves less than it appears to** — which is the honest verdict on
 this milestone and the reason the remaining four are logged as an open
 problem rather than a deferral.
+
+
+### M58.9 REVERTED (2026-09-08) — the human's call, and it was the right one
+
+The cap above is **out of the dataset**. `caspian__china` is uncapped
+again, `data/world.json` is byte-identical to its M58.8 state (zero
+numeric leaves differing), the four pins are back to their M58.8 values,
+and the fixture is re-frozen at **36,335.4518**.
+
+**Why reverting beats keeping it.** M58.9 shipped the partial cap on the
+argument that the 28 Mt figure is sourced and correct, so removing
+correct information because other information is missing would be worse.
+That argument was wrong, and the reason is that a ceiling is not a fact
+sitting on its own — **it is a constraint whose effect is decided by
+what sits beside it.** With four neighbours uncapped, the sourced
+ceiling did not bound the system; it relocated 20.5 Mt of crude onto the
+Middle Corridor, a route that moves about 5 Mt of everything. The
+dataset then asserted a flow no source supports, in its own undisturbed
+baseline, and every backtest measured against it.
+
+A partial cap is not a partial fix. It is a different error, and one
+this project would have had to carry through every scenario until the
+set was completed.
+
+**What survives the revert**, because it cost real work and is all still
+true:
+
+* the sourced figure — Dostyk-Alashankou 20 Mt/yr, with Khorgos-Altynkol
+  28 Mt/yr combined — held in `OVERLAND_CAPACITY`'s comment in
+  `tools/build_world.py`, wired into nothing, ready for the pass that
+  completes the set;
+* the measurement that made the case: `caspian__china` carries **48.5 Mt
+  of crude and grain against a corridor that moves 28 Mt of
+  everything** — the lane is physically impossible and remains so;
+* **the structural finding**, which is the real deliverable and is
+  unaffected by the revert: *the overland lanes must be capped as a SET,
+  because an uncapped neighbour absorbs whatever a capped one sheds* —
+  M56's pipeline-versus-overland-twin result, one level up;
+* the share problem: a corridor capacity covers all freight, no sourced
+  commodity split was found, and M8's `capacity_real × modelled_share`
+  is the pattern that would answer it;
+* the failed hunts, so they are not repeated — `railfreight.com` (403,
+  twice), `portseurope.com` (403), Kazakhstan Temir Zholy (403) — and
+  the near-miss worth remembering: the CER's directly-fetched 1.2 MMb/d
+  is **crude** rail loading capacity, and `canada__united_states` carries
+  **grain**, so a perfectly sourced number can still be the wrong
+  number.
+
+**The standing position on the overland lanes is therefore unchanged
+from M56**: five uncapped lanes, measured at ~3.5× the pipeline
+ceilings' worth, and the largest known gap in the dataset. What closes
+it is one milestone that sources all five and re-baselines once — not
+five milestones that each move the problem along by one lane.

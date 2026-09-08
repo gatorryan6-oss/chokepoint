@@ -609,11 +609,7 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # folded in the Baltic Pipeline System — which runs to TANKER
     # TERMINALS, not into Europe. 17.914 Mt of Russian crude sails
     # instead of piping. Freight +8.07; the rent half unmoved again.
-    # RE-PINNED at M58.9 (12,295.7 -> 12,316.4): the first OVERLAND
-    # ceiling (Kazakhstan-China rail, 28 Mt/yr, timesca_kz_rail_2026)
-    # binds exactly, pushing 20.5 Mt of crude off that corridor. Freight
-    # +20.69; the rent half unmoved for the fifth data milestone running.
-    assert bill["freight_before"] == pytest.approx(12316.4, abs=0.1)
+    assert bill["freight_before"] == pytest.approx(12295.7, abs=0.1)
     assert bill["freight_after"] == pytest.approx(12572.1, abs=0.1)
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
@@ -628,7 +624,7 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # RE-PINNED at M58.5 (2.50 -> 2.32): Suez still costs the same
     # detour, but the freight half of the bill grew by the ESPO
     # reroute, so the same detour is a smaller share of it.
-    assert bill["freight_pct"] == pytest.approx(2.08, abs=0.05)
+    assert bill["freight_pct"] == pytest.approx(2.25, abs=0.05)
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -667,10 +663,7 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # the Druzhba ceilings cost the undisturbed world. The 28.9 Mt Asian
     # LNG shortage, this test's real cargo, is unchanged for the fourth
     # data milestone running.
-    # RE-PINNED at M58.9 (44,913.4 -> 44,934.1): +20.69, the same freight
-    # the overland ceiling costs the undisturbed world. The 28.9 Mt Asian
-    # LNG shortage is unchanged for the fifth data milestone running.
-    assert vm["report"]["bill"]["after"] == pytest.approx(44934.1, abs=0.1)
+    assert vm["report"]["bill"]["after"] == pytest.approx(44913.4, abs=0.1)
     b = vm["report"]["bill"]
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (

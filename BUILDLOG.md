@@ -18,6 +18,20 @@ Entry format:
 
 ## Current state
 
+- **M58.9 WAS REVERTED on 2026-09-08 at the human's instruction, and
+  the call was right.** A ceiling is not a fact standing on its own —
+  it is a constraint whose effect is decided by what sits beside it.
+  With four neighbours uncapped the sourced 28 Mt ceiling did not
+  bound the system, it RELOCATED 20.5 Mt of crude onto the Middle
+  Corridor (a route moving ~5 Mt of everything), so the dataset
+  asserted a flow no source supports in its own baseline. **A partial
+  cap is not a partial fix; it is a different error.** The world is
+  byte-identical to M58.8 again. What survives: the sourced figure
+  (held in the builder's comment, wired into nothing), the
+  measurement that the lane is physically impossible, the failed
+  hunts, and **the structural finding — the overland lanes must be
+  capped as a SET.** Sourcing a ceiling is necessary and NOT
+  sufficient; it also needs its neighbours.
 - **M58.9 (2026-09-07): ONE OVERLAND LANE OF FIVE IS CAPPED, and the
   lesson is bigger than the cap.** `caspian__china` ceilinged at **28.0
   Mt/yr** (`timesca_kz_rail_2026`, direct fetch) — the first overland
@@ -5455,3 +5469,65 @@ STOPS HERE for the human's confirmation before Phase 13.**
   * **`OVERLAND_CAPACITY` is a table keyed by edge id**, so each
     remaining lane is one sourced figure away from a ceiling — no
     further builder or engine work is needed.
+
+
+## 2026-09-08 — M58.9 REVERTED: a partial cap is a different error, not a partial fix
+
+- Shipped: the M58.9 overland ceiling is **out of the dataset**.
+  `caspian__china` is uncapped again; `data/world.json` is
+  **byte-identical to its M58.8 state** (zero numeric leaves differing,
+  hash back to 95f97041731a); the four pins are back to their M58.8
+  values; `snapshots/current.json` re-frozen at **36,335.4518**. Suite
+  green (323 passed, 5 skipped); `verify.py --restart` PASS. **No
+  scorecard regeneration needed** — the world is the one they were all
+  generated against.
+- **THE HUMAN CALLED IT, AND THE CALL WAS RIGHT.** M58.9 shipped the
+  partial cap arguing that the 28 Mt figure is sourced and correct, so
+  removing correct information because other information is missing
+  would be worse. **That argument was wrong.** A ceiling is not a fact
+  standing on its own — **it is a constraint whose effect is decided by
+  what sits beside it.** With four neighbours uncapped, the sourced
+  ceiling did not bound the system; it relocated 20.5 Mt of crude onto
+  the Middle Corridor, a route moving ~5 Mt of everything. The dataset
+  then asserted a flow no source supports, **in its own undisturbed
+  baseline**, and every backtest would have measured against it.
+  **A partial cap is not a partial fix — it is a different error**, and
+  one the project would have carried through every scenario until the
+  set was completed.
+- **WHAT SURVIVES THE REVERT**, all of it still true: the sourced figure
+  (Dostyk-Alashankou 20 Mt/yr; with Khorgos-Altynkol 28 Mt/yr combined)
+  held in `OVERLAND_CAPACITY`'s comment, wired into nothing and ready;
+  the measurement that made the case (`caspian__china` carries **48.5 Mt
+  of crude and grain against a corridor moving 28 Mt of everything** —
+  the lane is physically impossible and remains so); **the structural
+  finding, which is the real deliverable and is unaffected — the
+  overland lanes must be capped as a SET, because an uncapped neighbour
+  absorbs whatever a capped one sheds** (M56's pipeline-vs-overland-twin
+  result, one level up); the share problem and M8's
+  `capacity_real x modelled_share` as its answer; and the failed hunts
+  (railfreight.com 403 twice, portseurope.com 403, Kazakhstan Temir
+  Zholy 403) plus the near-miss worth remembering — the CER's
+  directly-fetched 1.2 MMb/d is CRUDE rail loading capacity and
+  `canada__united_states` carries GRAIN, so a perfectly sourced number
+  can still be the wrong number.
+- Deferred: **capping the overland lanes, as ONE milestone that sources
+  all five and re-baselines once.** Not five milestones that each move
+  the problem along by a lane.
+- **Open problem, restored to its M56 statement**: five uncapped
+  overland lanes, measured at ~3.5x the pipeline ceilings' worth, the
+  largest known gap in the dataset. The M58.9-created flow is gone with
+  the revert.
+- Open bugs: none.
+- Decisions:
+  * **A sourced figure is not automatically shippable.** M58.5-M58.8
+    established that a ceiling needs a source; M58.9 and this revert add
+    the other half — **a ceiling also needs its neighbours.** Sourcing
+    is necessary and not sufficient.
+  * **The revert kept the DOCUMENTATION and dropped only the DATA.**
+    The M58.9 memo stands in `DATA_NOTES.md` with a revert section
+    appended, because the findings cost real work and none of them
+    depended on the cap being live.
+  * **The orphaned source registry entry was removed** along with the
+    figure it backed, so the provenance census cannot count a source
+    nothing uses. The figure itself lives in the builder's comment,
+    which is the M50/M56 "staged, wired into nothing" pattern.

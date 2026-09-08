@@ -136,27 +136,6 @@ SOURCES = {
                     "effective 2026-05-29 as part of the IEA action for "
                     "the 2026 event)",
     },
-    "timesca_kz_rail_2026": {
-        "title": "The Times of Central Asia — 'Transforming Kazakhstan's "
-                 "Railways': the Dostyk-Alashankou junction has a 'current "
-                 "capacity of 20 million tons annually', and 'Together with "
-                 "Dostyk, the two stations handle 28 million tons annually' "
-                 "(Dostyk and Altynkol)",
-        "url": "https://timesca.com/transforming-kazakhstans-railways-"
-               "strategic-infrastructure-for-regional-and-global-"
-               "connectivity/",
-        "published": "Times of Central Asia feature",
-        "retrieved": "2026-09-07",
-        "used_for": "the caspian__china OVERLAND ceiling — the first "
-                    "overland lane in the dataset to carry one. TIER: a "
-                    "named publication, fetched and read directly; not a "
-                    "railway operator or regulator. Kazakhstan Temir Zholy "
-                    "and railfreight.com both returned HTTP 403. The "
-                    "modelled share is 1.0 by construction (no sourced "
-                    "commodity split was found for the corridor), which "
-                    "OVERSTATES the access of crude and grain and is said "
-                    "so at the edge.",
-    },
     "cer_pipelines_2026": {
         "title": "Canada Energy Regulator, Pipeline Profiles — Enbridge "
                  "Canadian Mainline ('The nameplate capacity from Gretna "
@@ -3105,20 +3084,38 @@ NOT_SEA = {
 # still a vast improvement on infinity, and the overstatement is on the face
 # of the note rather than hidden. Narrowing it is a curation decision for the
 # human, exactly as M8's shares were.
-OVERLAND_CAPACITY = {
-    "caspian__china": (
-        28.0, "timesca_kz_rail_2026",
-        "Kazakhstan-China rail: the Dostyk-Alashankou and Khorgos-Altynkol "
-        "border crossings together, 'Together with Dostyk, the two stations "
-        "handle 28 million tons annually'; Dostyk alone has a 'current "
-        "capacity of 20 million tons annually'. SHARE 1.0 BY CONSTRUCTION: "
-        "this is the corridor's capacity for ALL freight and the model may "
-        "spend all of it on crude and grain, which overstates their access "
-        "(reality moves Kazakh crude to China by PIPELINE, not rail). "
-        "Reporting since has put 2025 volume at ~32 Mt, above this stated "
-        "capacity, so the figure may be stale on the low side — it is "
-        "carried because it was fetched directly and 32 was not."),
-}
+OVERLAND_CAPACITY = {}
+
+# M58.9 REVERTED on 2026-09-08, at the human's instruction, and the
+# instruction was right. The Kazakhstan-China ceiling below is SOURCED and
+# CORRECT — it is kept here, wired into nothing, so the next pass has it
+# ready — but capping ONE lane of five did not bound the system. Every
+# tonne it squeezed off caspian__china reappeared on caspian__europe_med
+# (0.000 -> 20.498 Mt), which has no ceiling, so the implausibility MOVED
+# instead of reducing: 20.5 Mt of crude on a corridor that moves ~5 Mt of
+# everything. A partial cap creates a flow that is no better than the one
+# it removes, and it does so in the model's own baseline.
+#
+# THE SOURCED FIGURE, held for when the set can be completed:
+#
+#   caspian__china  28.0 Mt/yr  timesca_kz_rail_2026 (fetched directly)
+#     "Together with Dostyk, the two stations handle 28 million tons
+#     annually" (Dostyk-Alashankou + Khorgos-Altynkol); Dostyk alone has
+#     a "current capacity of 20 million tons annually". Share 1.0 by
+#     construction — a corridor figure covering ALL freight, which
+#     overstates crude and grain's access. Reporting since puts 2025
+#     volume at ~32 Mt, above the stated capacity, so it may be stale on
+#     the low side.
+#
+# WHAT IT WOULD TAKE to switch this back on: directly-fetched capacities
+# for the other four — the Middle Corridor (caspian__europe_med), the
+# Baku-Tbilisi-Kars rail link (caspian__turkey), the Russia-China rail
+# crossings (russia__china), and Canada-US GRAIN by rail
+# (canada__united_states — note the CER's directly-fetched 1.2 MMb/d is
+# CRUDE rail loading capacity, the wrong commodity for that lane, which
+# carries grain). Then cap all five in one milestone and re-baseline once.
+# The table above is keyed by edge id and the wiring below still reads it,
+# so each lane is one sourced figure away.
 
 # searoute's passage names -> this project's chokepoint ids. searoute also
 # reports 'gibraltar' and 'northwest'; this model carries neither, so they are
