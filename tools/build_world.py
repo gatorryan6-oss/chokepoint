@@ -136,6 +136,30 @@ SOURCES = {
                     "effective 2026-05-29 as part of the IEA action for "
                     "the 2026 event)",
     },
+    "cer_pipelines_2026": {
+        "title": "Canada Energy Regulator, Pipeline Profiles — Enbridge "
+                 "Canadian Mainline ('The nameplate capacity from Gretna "
+                 "(ex-Gretna) is 3.22 million barrels per day'), Keystone "
+                 "('nameplate capacity pipeline is 591 thousand barrels "
+                 "per day'), Express ('approximately 310 thousand barrels "
+                 "per day', Hardisty to Casper, Wyoming), and the Trans "
+                 "Mountain System ('nameplate capacity of approximately "
+                 "890 thousand barrels per day', to Kamloops, Sumas and "
+                 "Burnaby BC and the Westridge Marine Terminal)",
+        "url": "https://apps.cer-rec.gc.ca/PPS/en/pipeline-profiles/"
+               "enbridge-canadian-mainline",
+        "published": "CER pipeline profiles",
+        "retrieved": "2026-09-07",
+        "used_for": "the canada__united_states__pipe ceiling, replacing "
+                    "the last recollection ceiling in the dataset. TIER: "
+                    "a GOVERNMENT REGULATOR's own pipeline profiles, "
+                    "fetched and read directly, one page per pipeline. "
+                    "Trans Mountain is excluded because it runs to the BC "
+                    "coast rather than into the US; its Puget Sound spur "
+                    "does cross the border but the CER does not publish "
+                    "that spur's capacity, so the ~240 Mb/d it is worth "
+                    "is left out and the ceiling is conservative by ~6%.",
+    },
     "azmoe_btc_2026": {
         "title": "Ministry of Energy of the Republic of Azerbaijan — "
                  "Baku-Tbilisi-Ceyhan oil pipeline: capacity 1.2 million "
@@ -2889,8 +2913,43 @@ PIPELINES = [
      "Baku-Tbilisi-Ceyhan, 1,768 km, in operation since 13 July 2006: "
      "Caspian crude to the Mediterranean. The recollection's 1.2 "
      "million b/d was correct and is now sourced."),
-    ("canada", "united_states", 1500, 4.0, "recollection",
-     "aggregate cross-border crude pipeline capacity"),
+    # M58.8: the last recollection ceiling, and the ENDPOINT TEST pays
+    # off a third time — this time by explaining what to LEAVE OUT.
+    #
+    # Canada's total takeaway capacity from the WCSB is ~5.22 million
+    # b/d (CER), and using that would have repeated M58.5/M58.6's error
+    # in its purest form: Trans Mountain's 890 Mb/d runs to the BC coast
+    # — the Westridge MARINE TERMINAL and the Burnaby refinery — so most
+    # of it never crosses into the United States at all. A
+    # pipeline-to-port in the ORIGIN country, exactly as Kozmino and
+    # Primorsk were.
+    #
+    # So this is the sum of the CER's own nameplate figures for the
+    # lines that actually cross the border:
+    #     Enbridge Mainline, ex-Gretna   3.220 MMb/d
+    #     Keystone                       0.591
+    #     Express (Hardisty -> Casper)   0.310
+    #                                    -----
+    #                                    4.121 MMb/d
+    #
+    # DELIBERATELY EXCLUDED: Trans Mountain's Puget Sound spur to the
+    # Washington refineries, which does cross the border and is worth
+    # roughly 240 Mb/d — but the CER does not publish its capacity in
+    # text, and the figure reached only search-summary tier. The M56
+    # rule holds: a ceiling is not set from a search summary. The
+    # omission makes this ceiling CONSERVATIVE by ~6%, and the lane runs
+    # at 35% so it changes no answer.
+    #
+    # The recollection (4.0) was in the right ballpark and, notably, did
+    # NOT make the port error: 4.0 is well below total takeaway. Third
+    # remembered pipeline ceiling examined, third one whose endpoints
+    # were right.
+    ("canada", "united_states", 1500, 4.121, "cer_pipelines_2026",
+     "Sum of the Canada Energy Regulator's nameplate capacities for the "
+     "three crude lines that cross into the US: Enbridge Mainline "
+     "ex-Gretna 3.220 + Keystone 0.591 + Express 0.310 MMb/d. Excludes "
+     "Trans Mountain, whose 890 Mb/d runs to the BC coast, and its "
+     "Puget Sound spur, whose capacity the CER does not publish."),
     # M58.6: THE SAME TRAP AS ESPO, A SECOND TIME — and the old note
     # confessed it. "Residual Druzhba/BALTIC crude capacity" folded the
     # Baltic Pipeline System into a pipeline-to-Europe ceiling, but BPS

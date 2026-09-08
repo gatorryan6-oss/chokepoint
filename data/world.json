@@ -61,6 +61,13 @@
       "retrieved": "2026-08-30 (search-result summaries; the IEA policy pages 403'd — one tier below a direct retrieval, and DATA_NOTES M50 says so)",
       "used_for": "korea's refiner stockholding obligation, 40 days of sales in the 2025 baseline year (cut to 20 days effective 2026-05-29 as part of the IEA action for the 2026 event)"
     },
+    "cer_pipelines_2026": {
+      "title": "Canada Energy Regulator, Pipeline Profiles — Enbridge Canadian Mainline ('The nameplate capacity from Gretna (ex-Gretna) is 3.22 million barrels per day'), Keystone ('nameplate capacity pipeline is 591 thousand barrels per day'), Express ('approximately 310 thousand barrels per day', Hardisty to Casper, Wyoming), and the Trans Mountain System ('nameplate capacity of approximately 890 thousand barrels per day', to Kamloops, Sumas and Burnaby BC and the Westridge Marine Terminal)",
+      "url": "https://apps.cer-rec.gc.ca/PPS/en/pipeline-profiles/enbridge-canadian-mainline",
+      "published": "CER pipeline profiles",
+      "retrieved": "2026-09-07",
+      "used_for": "the canada__united_states__pipe ceiling, replacing the last recollection ceiling in the dataset. TIER: a GOVERNMENT REGULATOR's own pipeline profiles, fetched and read directly, one page per pipeline. Trans Mountain is excluded because it runs to the BC coast rather than into the US; its Puget Sound spur does cross the border but the CER does not publish that spur's capacity, so the ~240 Mb/d it is worth is left out and the ceiling is conservative by ~6%."
+    },
     "azmoe_btc_2026": {
       "title": "Ministry of Energy of the Republic of Azerbaijan — Baku-Tbilisi-Ceyhan oil pipeline: capacity 1.2 million barrels per day, 1,768 km through three countries, in operation since 13 July 2006, Caspian to the Mediterranean",
       "url": "https://minenergy.gov.az/en/maariflendirici-melumat/baki-tbilisi-ceyhan-neft-kemeri",
@@ -7837,15 +7844,15 @@
       ],
       "mode": "pipeline",
       "capacity": {
-        "value": 199.1814,
-        "src": "recollection",
-        "note": "aggregate cross-border crude pipeline capacity",
+        "value": 205.2067,
+        "src": "cer_pipelines_2026",
+        "note": "Sum of the Canada Energy Regulator's nameplate capacities for the three crude lines that cross into the US: Enbridge Mainline ex-Gretna 3.220 + Keystone 0.591 + Express 0.310 MMb/d. Excludes Trans Mountain, whose 890 Mb/d runs to the BC coast, and its Puget Sound spur, whose capacity the CER does not publish.",
         "original": {
-          "value": 4.0,
+          "value": 4.121,
           "unit": "million_bbl_per_day"
         }
       },
-      "note": "aggregate cross-border crude pipeline capacity"
+      "note": "Sum of the Canada Energy Regulator's nameplate capacities for the three crude lines that cross into the US: Enbridge Mainline ex-Gretna 3.220 + Keystone 0.591 + Express 0.310 MMb/d. Excludes Trans Mountain, whose 890 Mb/d runs to the BC coast, and its Puget Sound spur, whose capacity the CER does not publish."
     },
     {
       "id": "russia__europe_nw__pipe",

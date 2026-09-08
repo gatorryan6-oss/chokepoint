@@ -18,6 +18,20 @@ Entry format:
 
 ## Current state
 
+- **M58.8 (2026-09-07): THE PIPELINE LEDGER IS CLOSED — zero
+  recollection pipeline ceilings remain.** `canada__united_states__pipe`
+  4.0 → **4.121 million b/d** from the Canada Energy Regulator's own
+  pipeline profiles (Enbridge Mainline ex-Gretna 3.220 + Keystone 0.591
+  + Express 0.310). **The endpoint test paid off a third time by saying
+  what to LEAVE OUT**: Canada's 5.22 MMb/d total takeaway would have
+  repeated the port error, because Trans Mountain's 890 Mb/d runs to the
+  BC coast. Trans Mountain's Puget Sound spur (~240 Mb/d, crosses the
+  border) is excluded because the CER does not publish it and the figure
+  is search-summary tier — the ceiling is conservative by ~6%, stated.
+  Solve bit-identical; census recollection 78 → 77 (83 at M56).
+  **Base rate across the four hunts: two badly wrong, both the SAME
+  port error; two sound.** The reusable rule is to check whether the
+  pipe's terminal port sits in the DESTINATION country or the ORIGIN's.
 - **M58.7 (2026-09-07): THE RECOLLECTION WAS RIGHT.** BTC's ceiling
   moved from `recollection` to `azmoe_btc_2026` — Azerbaijan's Ministry
   of Energy, a GOVERNMENT PRIMARY SOURCE fetched directly — **with its
@@ -5295,3 +5309,71 @@ STOPS HERE for the human's confirmation before Phase 13.**
     snapshot diff, re-freeze, full suite — because the claim being made
     is precisely that nothing moved, and that claim has to be measured
     rather than asserted.
+
+
+## 2026-09-07 — M58.8: The Canada-US ceiling, and the pipeline ledger closes
+
+- Shipped: `canada__united_states__pipe` **4.0 → 4.121 million b/d**
+  (199.1814 → 205.2067 Mt/yr) from `cer_pipelines_2026`, the Canada
+  Energy Regulator's own pipeline profiles fetched one page per line;
+  a registry entry; `snapshots/current.json` re-frozen. Suite green
+  (323 passed, 5 skipped); `verify.py --restart` PASS. No scorecard
+  regeneration needed — the solve is bit-identical.
+- **THE ENDPOINT TEST PAID OFF A THIRD TIME, this time by saying what
+  to LEAVE OUT.** Canada's total takeaway from the WCSB is ~5.22
+  million b/d, and reaching for that would have repeated M58.5/M58.6's
+  error in its purest form: **Trans Mountain's 890 Mb/d runs to the BC
+  coast** — the Westridge MARINE TERMINAL and the Burnaby refinery — so
+  most of it never crosses into the US. A pipeline-to-port in the
+  ORIGIN country, exactly as Kozmino and Primorsk were. The ceiling is
+  instead the CER's nameplate figures for the lines that DO cross:
+  **Enbridge Mainline ex-Gretna 3.220 + Keystone 0.591 + Express 0.310
+  = 4.121 MMb/d.**
+- **DELIBERATELY EXCLUDED**: Trans Mountain's Puget Sound spur to the
+  Washington refineries, which does cross the border and is worth ~240
+  Mb/d — but the CER does not publish its capacity in text and the
+  figure reached only search-summary tier, so the M56 rule holds. The
+  omission makes the ceiling **conservative by ~6%** on a lane running
+  at 35%, changing no answer.
+- **The recollection was roughly right AND its endpoints were right**:
+  4.0 against a sourced 4.121, 3% low, and well below the 5.22 the port
+  error would have produced.
+- **WHAT IT MOVED: NOTHING.** Total cost 36,335.4518 → 36,335.4518
+  (+0.0000); the snapshot diff reports "no change" for flows, monthly
+  flows, unmet, stock, determinate prices, shortages, production used
+  and utilizations. Raising a ceiling on a slack lane cannot move
+  anything. Census: recollection **78 → 77**.
+- **THE PIPELINE LEDGER IS CLOSED: ZERO recollection pipeline ceilings
+  remain.** All seven are published figures, and the three that bind
+  the baseline are sourced. Recollection leaves across the dataset:
+  **83 at M56 → 77**.
+- **THE SEQUENCE'S BASE RATE** (four ceilings, each promoted by the
+  same diagnostic): ESPO **badly wrong** (2.7x, the trunk not the
+  branch); Druzhba/Baltic **badly wrong** (1.5x, a tanker terminal
+  folded in); BTC **right**; Canada-US **roughly right** (3% low). Two
+  of four badly wrong, **both failing the same way**. The reusable rule
+  is not "remembered figures are wrong" but **check the endpoint before
+  the number** — specifically, *is the port at the end of this pipe in
+  the DESTINATION country or the ORIGIN's?* Kozmino and Primorsk are
+  Russian and both ceilings including them were inflated; Ceyhan is
+  Turkish and BTC was fine; Westridge is Canadian and the recollection
+  that left it out was fine too.
+- Deferred: nothing. **The five UNCAPPED OVERLAND lanes are untouched
+  and remain the larger gap** — M56 measured them at ~3.5x the pipeline
+  ceilings' worth and no throughput figure has been retrieved for any.
+  This sequence changed which ceilings are SOURCED, not which are
+  MISSING.
+- Open bugs: none.
+- Decisions:
+  * **AN INSTRUMENT LIMITATION RECORDED, not fixed mid-sequence**: the
+    snapshot diff's `capacities` map is built from the utilizations
+    record, which covers CHOKEPOINTS only — so an EDGE ceiling change
+    is invisible to it by construction, showing up only in the dataset
+    hash and the provenance census. Pre-existing scope, not introduced
+    here, and it hid nothing across M58.5-M58.8 because those ceilings'
+    FLOW consequences were tracked in full. Recorded because three of
+    those four milestones changed an edge ceiling and a reader of
+    "capacities: no change" should know what it covers.
+  * **The Puget Sound spur is left out rather than estimated.** A
+    ceiling conservative by a known, stated 6% is worth more than one
+    completed from a search summary.
