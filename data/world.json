@@ -61,6 +61,13 @@
       "retrieved": "2026-08-30 (search-result summaries; the IEA policy pages 403'd — one tier below a direct retrieval, and DATA_NOTES M50 says so)",
       "used_for": "korea's refiner stockholding obligation, 40 days of sales in the 2025 baseline year (cut to 20 days effective 2026-05-29 as part of the IEA action for the 2026 event)"
     },
+    "azmoe_btc_2026": {
+      "title": "Ministry of Energy of the Republic of Azerbaijan — Baku-Tbilisi-Ceyhan oil pipeline: capacity 1.2 million barrels per day, 1,768 km through three countries, in operation since 13 July 2006, Caspian to the Mediterranean",
+      "url": "https://minenergy.gov.az/en/maariflendirici-melumat/baki-tbilisi-ceyhan-neft-kemeri",
+      "published": "ministry information page",
+      "retrieved": "2026-09-07",
+      "used_for": "the caspian__turkey__pipe ceiling. TIER: a GOVERNMENT PRIMARY SOURCE, fetched and read directly — the best tier in the M58.5-M58.7 pipeline sequence (bp's own BTC page returned 403). It CONFIRMS the recollection rather than replacing it: the value is unchanged at 1.2 million b/d and only the provenance moves."
+    },
     "gem_druzhba_2026": {
       "title": "Global Energy Monitor — Druzhba Oil Pipeline: overall 1.2-1.4 million b/d; NORTHERN branch (Belarus, Poland, Germany) 49.8 mtpa and SOUTHERN branch (Belarus, Ukraine, Hungary, Slovakia, Czechia) 16.7 mtpa; status Operating; operated in sections by Transneft, Gomeltransneft Druzhba, UkrTransNafta, PERN, Transpetrol, Mero and MOL",
       "url": "https://www.gem.wiki/Druzhba_Oil_Pipeline",
@@ -7801,14 +7808,14 @@
       "mode": "pipeline",
       "capacity": {
         "value": 59.7544,
-        "src": "recollection",
-        "note": "BTC-scale crude capacity to the Mediterranean",
+        "src": "azmoe_btc_2026",
+        "note": "Baku-Tbilisi-Ceyhan, 1,768 km, in operation since 13 July 2006: Caspian crude to the Mediterranean. The recollection's 1.2 million b/d was correct and is now sourced.",
         "original": {
           "value": 1.2,
           "unit": "million_bbl_per_day"
         }
       },
-      "note": "BTC-scale crude capacity to the Mediterranean"
+      "note": "Baku-Tbilisi-Ceyhan, 1,768 km, in operation since 13 July 2006: Caspian crude to the Mediterranean. The recollection's 1.2 million b/d was correct and is now sourced."
     },
     {
       "id": "canada__united_states__pipe",

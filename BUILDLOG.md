@@ -18,6 +18,19 @@ Entry format:
 
 ## Current state
 
+- **M58.7 (2026-09-07): THE RECOLLECTION WAS RIGHT.** BTC's ceiling
+  moved from `recollection` to `azmoe_btc_2026` — Azerbaijan's Ministry
+  of Energy, a GOVERNMENT PRIMARY SOURCE fetched directly — **with its
+  value unchanged at 1.2 million b/d**. Total cost 36,335.4518 →
+  36,335.4518; the snapshot diff reports "no change" in every category;
+  only the census moved (recollection 79 → 78). **Six of seven pipeline
+  ceilings are now sourced**, the lone holdout being the Canada-US
+  aggregate at 35.6%, binding nothing. **The base rate across the three
+  hunts: ESPO badly wrong (2.7x), Druzhba/Baltic badly wrong (1.5x),
+  BTC right to the digit** — and both wrong ones failed the SAME way, a
+  pipeline-to-port read as a pipeline-to-destination. The reusable test
+  is whether the port sits in the DESTINATION country or the ORIGIN's;
+  BTC's is in Türkiye, so it never had the flaw.
 - **M58.6 (2026-09-07) closed the successor M58.5 created, and there is
   no successor to it.** "Residual Druzhba/BALTIC crude capacity" had
   folded the Baltic Pipeline System into a pipeline-to-Europe ceiling,
@@ -5218,3 +5231,67 @@ STOPS HERE for the human's confirmation before Phase 13.**
     after). `carry_bisection()` now measures the degeneracy and refuses
     to read a flip off a tie; the test asserts the degeneracy, so a
     zero-carry path that ever stops being flat is itself a finding.
+
+
+## 2026-09-07 — M58.7: The BTC ceiling — this recollection was right
+
+- Shipped: `caspian__turkey__pipe` moved from `recollection` to
+  `azmoe_btc_2026` **with its value unchanged at 1.2 million b/d
+  (59.7544 Mt/yr)**; a registry entry; `snapshots/current.json`
+  re-frozen. Suite green (323 passed, 5 skipped); `verify.py --restart`
+  PASS. **No scorecard needed regenerating** — see below.
+- **THE RECOLLECTION WAS RIGHT, and saying so is the point.**
+  Azerbaijan's Ministry of Energy gives Baku-Tbilisi-Ceyhan at **1.2
+  million barrels per day**, 1,768 km through three countries, in
+  operation since 13 July 2006 — the figure the recollection carried.
+  **TIER: a government primary source, fetched and read directly**, the
+  best of the M58.5-M58.7 sequence (bp operates two of the three
+  sections and its own BTC page returned HTTP 403; the ministry
+  answered).
+- **IT DOES NOT REPEAT THE PORT ERROR, and the distinction is the
+  reusable part.** BTC ends at the Ceyhan MARINE TERMINAL, so after two
+  pipeline-to-port mistakes the worry was obvious. But ESPO and the
+  Baltic system were wrong because those pipes ran to ports **in the
+  EXPORTING country** — Kozmino and Primorsk are Russian, and crude
+  leaving them sails to a customer the model was letting it reach
+  overland. BTC genuinely CROSSES INTO Türkiye: the destination node IS
+  the country the pipe arrives in, and crude carrying on from Ceyhan
+  leaves over Türkiye's own sea lanes. **The next capacity hunt's test
+  is not "does it end at a port" but "is the port in the DESTINATION
+  country or the ORIGIN's".**
+- **WHAT IT MOVED: NOTHING, and that is the measurement.** Total system
+  cost 36,335.4518 → 36,335.4518 (+0.0000); the snapshot diff reports
+  **"no change"** for flows, flows by month, unmet, stock, determinate
+  prices, shortages, production used, capacities and utilizations. Only
+  the provenance census moved: recollection **79 → 78**,
+  `azmoe_btc_2026` 0 → 1. The dataset hash changed because a source
+  label and a note did; not one number did.
+- **THE PIPELINE LEDGER IS CLOSED: six of seven ceilings are now
+  sourced.** Three bind the baseline and all three are published
+  figures (`gem_espo_2026`, `kaztransoil_2026`, `gem_druzhba_2026`);
+  BTC at 61.2% and the Druzhba south branch at 30.3% are sourced and
+  slack; `uae__oman__pipe` was already `eia_hormuz`. The single
+  remaining recollection is `canada__united_states__pipe`, an aggregate
+  cross-border figure running at 35.6% and binding nothing.
+- **THE BASE RATE, which is the useful part.** Three remembered
+  ceilings examined in sequence, each promoted by the same diagnostic:
+  **ESPO badly wrong (2.7x), Druzhba/Baltic badly wrong (1.5x), BTC
+  right to the digit.** Two of three wrong and **both wrong ones failed
+  the same way**. That is not a reason to distrust every remembered
+  figure equally — it is a reason to check ENDPOINTS first, and a
+  reason to record when a figure checks out, which is what keeps the
+  recollection tier meaningful rather than merely pejorative.
+- Deferred: nothing.
+- Open bugs: none.
+- Decisions:
+  * **The GRADE CAVEAT is stated and deliberately not acted on.** BTC
+    carries Azeri Light and Shah Deniz condensate, both lighter than
+    the 7.33 bbl/t global factor, so 59.7544 Mt/yr is ~3% high as a
+    tonnage. Left on the standard factor: the conversion note already
+    documents the grade spread (Brent 7.52, Dubai 7.20), a bespoke
+    factor for one lane would break the comparability of every other
+    figure, and the lane binds nothing so the 3% changes no answer.
+  * **A tier-only change still gets the full ritual** — rebuild,
+    snapshot diff, re-freeze, full suite — because the claim being made
+    is precisely that nothing moved, and that claim has to be measured
+    rather than asserted.

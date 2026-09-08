@@ -6257,3 +6257,94 @@ the baseline is an unsanctioned world — the 2022 embargo is a scenario,
 not the base case — so the model pipes far more Russian crude west than
 reality has since 2022. That was true before this change and remains
 true; the ceiling is now the right ceiling, which is a different claim.
+
+
+## M58.7 — the BTC ceiling: this recollection was right (2026-09-07)
+
+The third pipeline in three days, and the first where the remembered
+number survives contact with a source.
+
+`caspian__turkey__pipe` carried 1.2 million b/d on the `recollection`
+tier, noted as "BTC-scale crude capacity to the Mediterranean".
+**Azerbaijan's Ministry of Energy gives the Baku–Tbilisi–Ceyhan
+pipeline's capacity as 1.2 million barrels per day**, 1,768 km through
+three countries, in operation since 13 July 2006. The value does not
+move. Only the provenance does, which is the whole job.
+
+**Tier: a government primary source, fetched and read directly** — the
+best of the M58.5–M58.7 sequence, better than the documented databases
+the ESPO and Druzhba figures came from. bp operates the Azerbaijani and
+Georgian sections and its own BTC page returned HTTP 403; the ministry
+answered.
+
+### It does NOT repeat the port error, and it is worth saying why
+
+BTC terminates at the **Ceyhan marine terminal**, so the obvious worry
+after M58.5 and M58.6 is a third pipeline-to-port counted as a
+pipeline-to-destination. It is not. The ESPO and Baltic ceilings were
+wrong because those pipes ran to ports **in the exporting country** —
+Kozmino and Primorsk are Russian, and crude leaving them sails to a
+customer the model was letting it reach overland. BTC genuinely
+**crosses into Türkiye**: the destination node IS the country the pipe
+arrives in. Crude that carries on from Ceyhan by sea leaves over
+Türkiye's own sea lanes, which the model already has.
+
+The test the next capacity hunt should apply is therefore not "does it
+end at a port" but **"is the port in the destination country or the
+origin's"**.
+
+### The grade caveat, left in place deliberately
+
+BTC carries Azeri Light and Shah Deniz condensate, both lighter than
+the 7.33 barrels-per-tonne global factor this dataset converts with, so
+59.7544 Mt/yr is roughly 3% high as a tonnage. Left on the standard
+factor on purpose: the conversion note already documents that grade
+spread (Brent 7.52, Dubai 7.20), and a bespoke factor for one lane
+would break the consistency that makes every other figure in the
+dataset comparable. The lane runs at 61% and binds nothing, so the 3%
+changes no answer.
+
+### What it moved: nothing, and that is the measurement
+
+| | |
+|---|---|
+| total system cost | 36,335.4518 → 36,335.4518 (**+0.0000**) |
+| flows, flows by month, prices, shortages, stock, capacities, utilizations | **no change** |
+| provenance census | recollection 79 → **78**; `azmoe_btc_2026` 0 → 1 |
+
+The snapshot diff reports "no change" in every category it compares.
+The dataset's hash moved because the source label and note did; not one
+number did.
+
+### THE PIPELINE LEDGER, closed
+
+| lane | flow / ceiling | tier |
+|---|---:|---|
+| russia__china__pipe | 30.000 / 30.000 SATURATED | `gem_espo_2026` |
+| caspian__china__pipe | 17.500 / 17.500 SATURATED | `kaztransoil_2026` |
+| russia__europe_nw__pipe | 49.800 / 49.800 SATURATED | `gem_druzhba_2026` |
+| caspian__turkey__pipe | 36.578 / 59.754 (61.2%) | `azmoe_btc_2026` |
+| canada__united_states__pipe | 70.804 / 199.181 (35.6%) | **`recollection`** |
+| russia__ukraine__pipe | 5.066 / 16.700 (30.3%) | `gem_druzhba_2026` |
+| uae__oman__pipe | 7.556 / 89.632 (8.4%) | `eia_hormuz` |
+
+**Six of seven pipeline ceilings are now sourced.** The one that is not
+is the aggregate Canada–US cross-border figure, running at 35.6% and
+binding nothing.
+
+### The base rate, which is the useful part
+
+Three remembered ceilings examined in sequence, each promoted to the
+top of the hunt list by the same diagnostic:
+
+* **ESPO: badly wrong** (2.7× — the trunk's capacity, not the branch's)
+* **Druzhba/Baltic: badly wrong** (1.5× — a tanker terminal folded into
+  a pipeline to Europe)
+* **BTC: right** (confirmed to the digit by a government source)
+
+Two of three wrong, and **the two wrong ones failed the same way** —
+a pipeline-to-port read as a pipeline-to-destination. That is not a
+reason to distrust every remembered figure equally; it is a reason to
+check ENDPOINTS first. The recollection tier is not uniformly bad, and
+saying so when a figure checks out is part of keeping the tier
+meaningful.

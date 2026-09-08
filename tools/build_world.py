@@ -136,6 +136,24 @@ SOURCES = {
                     "effective 2026-05-29 as part of the IEA action for "
                     "the 2026 event)",
     },
+    "azmoe_btc_2026": {
+        "title": "Ministry of Energy of the Republic of Azerbaijan — "
+                 "Baku-Tbilisi-Ceyhan oil pipeline: capacity 1.2 million "
+                 "barrels per day, 1,768 km through three countries, in "
+                 "operation since 13 July 2006, Caspian to the "
+                 "Mediterranean",
+        "url": "https://minenergy.gov.az/en/maariflendirici-melumat/"
+               "baki-tbilisi-ceyhan-neft-kemeri",
+        "published": "ministry information page",
+        "retrieved": "2026-09-07",
+        "used_for": "the caspian__turkey__pipe ceiling. TIER: a "
+                    "GOVERNMENT PRIMARY SOURCE, fetched and read "
+                    "directly — the best tier in the M58.5-M58.7 "
+                    "pipeline sequence (bp's own BTC page returned 403). "
+                    "It CONFIRMS the recollection rather than replacing "
+                    "it: the value is unchanged at 1.2 million b/d and "
+                    "only the provenance moves.",
+    },
     "gem_druzhba_2026": {
         "title": "Global Energy Monitor — Druzhba Oil Pipeline: overall "
                  "1.2-1.4 million b/d; NORTHERN branch (Belarus, Poland, "
@@ -2847,8 +2865,30 @@ PIPELINES = [
      "Atasu-Alashankou actual throughput capacity, from the operator's "
      "own press release. Replaces a recollection of 0.4 million b/d "
      "(19.92 Mt/yr), which the baseline was sitting exactly on.", "mtyr"),
-    ("caspian", "turkey", 1800, 1.2, "recollection",
-     "BTC-scale crude capacity to the Mediterranean"),
+    # M58.7: THIS RECOLLECTION WAS RIGHT, and saying so is the point.
+    # After two remembered ceilings turned out to be badly wrong in the
+    # same way (M58.5's ESPO trunk, M58.6's Baltic terminals — both a
+    # pipeline-to-PORT read as a pipeline-to-DESTINATION), the third
+    # checks out: Azerbaijan's Ministry of Energy gives BTC's capacity
+    # as 1.2 million b/d, the figure the recollection carried. The VALUE
+    # does not move; the TIER does, which is the whole job.
+    #
+    # And BTC does not repeat the port error even though it ends at the
+    # Ceyhan marine terminal, because the pipe genuinely crosses into
+    # Türkiye — the destination node IS the country it reaches. Crude
+    # that carries on by sea leaves over Türkiye's own sea lanes, which
+    # the model already has.
+    #
+    # GRADE CAVEAT: BTC carries Azeri Light and Shah Deniz condensate,
+    # both lighter than the 7.33 bbl/t global factor this dataset
+    # converts with, so the tonnage is ~3% high. Left on the standard
+    # factor deliberately — the conversion note already documents that
+    # grade spread, and a bespoke factor for one lane would break the
+    # consistency that makes every other figure comparable.
+    ("caspian", "turkey", 1800, 1.2, "azmoe_btc_2026",
+     "Baku-Tbilisi-Ceyhan, 1,768 km, in operation since 13 July 2006: "
+     "Caspian crude to the Mediterranean. The recollection's 1.2 "
+     "million b/d was correct and is now sourced."),
     ("canada", "united_states", 1500, 4.0, "recollection",
      "aggregate cross-border crude pipeline capacity"),
     # M58.6: THE SAME TRAP AS ESPO, A SECOND TIME — and the old note

@@ -1,6 +1,7 @@
 {
   "carrying_charge": 24048.109989328135,
   "census": {
+    "azmoe_btc_2026": 1,
     "computed:searoute@1.6.0": 156,
     "derived": 424,
     "doe_rglng_uprate": 1,
@@ -25,7 +26,7 @@
     "kaztransoil_2026": 1,
     "martool_kmx": 1,
     "nass_grst_2025_26": 1,
-    "recollection": 79,
+    "recollection": 78,
     "riviera_lng": 1,
     "sca_2023": 1,
     "usda_grain": 46,
@@ -134,7 +135,7 @@
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "tie_broken": true,
     "world": "data/world.json",
-    "world_sha256": "06ee3b68a18c07352afae0761d678328e7cab89a0d58b7e1d854b26dbfd444da"
+    "world_sha256": "7645eae7b934a1c67d672c2046831fd8f2fc530a62027c3fcb4a33eb8fb55121"
   },
   "period_flows": {
     "argentina__brazil|lng|1": 0.06245833333333334,
