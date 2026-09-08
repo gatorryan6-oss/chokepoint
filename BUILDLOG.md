@@ -18,6 +18,20 @@ Entry format:
 
 ## Current state
 
+- **M58.9 (2026-09-07): ONE OVERLAND LANE OF FIVE IS CAPPED, and the
+  lesson is bigger than the cap.** `caspian__china` ceilinged at **28.0
+  Mt/yr** (`timesca_kz_rail_2026`, direct fetch) — the first overland
+  ceiling in the dataset. It binds instantly: the lane was carrying
+  **48.5 Mt of crude and grain against a corridor that moves 28 Mt of
+  EVERYTHING**. But every displaced tonne went straight onto
+  `caspian__europe_med`, which is uncapped (0.000 → **20.498**), so
+  **the implausibility moved rather than reduced**. M56 one level up:
+  the overland lanes must be capped as a SET or the uncapped ones
+  absorb the overflow. Only one could be sourced at acceptable tier —
+  notably NOT canada__united_states, where the CER's directly-fetched
+  1.2 MMb/d is crude-rail loading capacity and that lane carries GRAIN.
+  **OPEN PROBLEM LOGGED: the overland system is not bounded**, and no
+  overland result should be relied on until the other four are sourced.
 - **M58.8 (2026-09-07): THE PIPELINE LEDGER IS CLOSED — zero
   recollection pipeline ceilings remain.** `canada__united_states__pipe`
   4.0 → **4.121 million b/d** from the Canada Energy Regulator's own
@@ -5377,3 +5391,67 @@ STOPS HERE for the human's confirmation before Phase 13.**
   * **The Puget Sound spur is left out rather than estimated.** A
     ceiling conservative by a known, stated 6% is worth more than one
     completed from a search summary.
+
+
+## 2026-09-07 — M58.9: The overland lanes — one capped of five, and what that taught
+
+- Shipped: `caspian__china` capped at **28.0 Mt/yr** from
+  `timesca_kz_rail_2026` (fetched directly) — the FIRST overland lane in
+  the dataset to carry a ceiling; `OVERLAND_CAPACITY` in the builder;
+  four pins re-pinned; `snapshots/current.json` re-frozen at
+  **36,356.1384**. Suite green (323 passed, 5 skipped); `verify.py
+  --restart` PASS. **The solve moved, so this is a re-baseline.**
+- **THE CAP BINDS IMMEDIATELY, AND THE LANE IT CAPS WAS PHYSICALLY
+  IMPOSSIBLE.** `caspian__china` was carrying **48.5 Mt of crude and
+  grain alone** against a corridor whose entire rail freight of ALL
+  commodities is 28 Mt — the model moved more of two commodities over
+  Kazakhstan-China rail than the corridor moves of everything.
+- **AND THE CARGO WENT STRAIGHT ONTO THE NEXT UNCAPPED LANE.** Every
+  tonne squeezed off reappeared on `caspian__europe_med` (0.000 →
+  **20.498**), which has no ceiling. Bill +20.69, all freight. **So the
+  implausibility MOVED rather than reduced**: 20.5 Mt of crude now sits
+  on the Middle Corridor, which moved ~5 Mt of all cargo in 2025 and
+  1.7 Mt of oil. The model is not more accurate overall — it is wrong in
+  a different place, with a sourced ceiling where there was none and the
+  next problem visible instead of latent.
+- **THIS IS M56 ONE LEVEL UP.** M56: you cannot make a pipeline ceiling
+  bite while its overland twin has none. M58.9: the same holds among the
+  overland lanes themselves — **they must be capped as a SET, or the
+  uncapped ones absorb the overflow.**
+- **WHY ONLY ONE — the rule held.** Corridor figures were found for all
+  five; only Kazakhstan-China's survived a DIRECT fetch, and a ceiling
+  is not set from a search summary (the rule applied four times running
+  in M58.5-M58.8). The interesting refusal is `canada__united_states`:
+  the CER's 1.2 MMb/d is a government primary source fetched directly,
+  but it is the capacity to load CRUDE onto rail and that lane's traffic
+  is **GRAIN** (28.0 Mt of it). A perfectly sourced number for the wrong
+  commodity is not a ceiling. Failed fetches recorded: railfreight.com
+  (403, twice), portseurope.com (403), Kazakhstan Temir Zholy (403).
+- **THE SHARE PROBLEM, stated and not solved.** A rail corridor's
+  capacity covers ALL freight and this model carries three commodities —
+  exactly what M8 met at the chokepoints and answered with
+  `capacity_real x modelled_share`. **No sourced commodity split was
+  found for any corridor**, so the share is **1.0**: crude and grain may
+  use the whole corridor, which OVERSTATES their access (reality moves
+  Kazakh crude to China by pipeline, not rail) and is written at the
+  edge rather than hidden. Narrowing it is a curation decision for the
+  human, as M8's shares were.
+- Deferred: nothing.
+- **OPEN PROBLEM (logged the moment it appeared, not deferred): the
+  overland system is NOT BOUNDED.** Four of five lanes remain uncapped
+  and `caspian__europe_med` now carries 20.498 Mt of crude on a corridor
+  moving ~5 Mt of everything — a flow M58.9 itself created by capping
+  its neighbour. **The single ceiling achieves less than it appears
+  to**, and no overland result should be relied on until the set is
+  complete. What would close it: a directly-fetched capacity for the
+  Middle Corridor, the Russia-China rail crossings, and Canada-US
+  grain-by-rail.
+- Decisions:
+  * **A partial cap was SHIPPED rather than reverted.** The 28 Mt
+    ceiling is sourced and correct; removing correct information because
+    other information is missing would be worse, and the displacement it
+    exposed is information rather than damage. But it is logged as an
+    open problem, not presented as a fix.
+  * **`OVERLAND_CAPACITY` is a table keyed by edge id**, so each
+    remaining lane is one sourced figure away from a ceiling — no
+    further builder or engine work is needed.

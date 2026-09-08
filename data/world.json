@@ -61,6 +61,13 @@
       "retrieved": "2026-08-30 (search-result summaries; the IEA policy pages 403'd — one tier below a direct retrieval, and DATA_NOTES M50 says so)",
       "used_for": "korea's refiner stockholding obligation, 40 days of sales in the 2025 baseline year (cut to 20 days effective 2026-05-29 as part of the IEA action for the 2026 event)"
     },
+    "timesca_kz_rail_2026": {
+      "title": "The Times of Central Asia — 'Transforming Kazakhstan's Railways': the Dostyk-Alashankou junction has a 'current capacity of 20 million tons annually', and 'Together with Dostyk, the two stations handle 28 million tons annually' (Dostyk and Altynkol)",
+      "url": "https://timesca.com/transforming-kazakhstans-railways-strategic-infrastructure-for-regional-and-global-connectivity/",
+      "published": "Times of Central Asia feature",
+      "retrieved": "2026-09-07",
+      "used_for": "the caspian__china OVERLAND ceiling — the first overland lane in the dataset to carry one. TIER: a named publication, fetched and read directly; not a railway operator or regulator. Kazakhstan Temir Zholy and railfreight.com both returned HTTP 403. The modelled share is 1.0 by construction (no sourced commodity split was found for the corridor), which OVERSTATES the access of crude and grain and is said so at the edge."
+    },
     "cer_pipelines_2026": {
       "title": "Canada Energy Regulator, Pipeline Profiles — Enbridge Canadian Mainline ('The nameplate capacity from Gretna (ex-Gretna) is 3.22 million barrels per day'), Keystone ('nameplate capacity pipeline is 591 thousand barrels per day'), Express ('approximately 310 thousand barrels per day', Hardisty to Casper, Wyoming), and the Trans Mountain System ('nameplate capacity of approximately 890 thousand barrels per day', to Kamloops, Sumas and Burnaby BC and the Westridge Marine Terminal)",
       "url": "https://apps.cer-rec.gc.ca/PPS/en/pipeline-profiles/enbridge-canadian-mainline",
@@ -6184,7 +6191,15 @@
         "grain"
       ],
       "mode": "overland",
-      "capacity": null,
+      "capacity": {
+        "value": 28.0,
+        "src": "timesca_kz_rail_2026",
+        "note": "Kazakhstan-China rail: the Dostyk-Alashankou and Khorgos-Altynkol border crossings together, 'Together with Dostyk, the two stations handle 28 million tons annually'; Dostyk alone has a 'current capacity of 20 million tons annually'. SHARE 1.0 BY CONSTRUCTION: this is the corridor's capacity for ALL freight and the model may spend all of it on crude and grain, which overstates their access (reality moves Kazakh crude to China by PIPELINE, not rail). Reporting since has put 2025 volume at ~32 Mt, above this stated capacity, so the figure may be stale on the low side — it is carried because it was fetched directly and 32 was not.",
+        "original": {
+          "value": 28.0,
+          "unit": "million_tonnes_per_year"
+        }
+      },
       "note": "overland pipeline and rail. NO LNG (M13): the Caspian basin has no liquefaction, so there is no cargo to load; Central Asian gas reaches China as pipeline gas"
     },
     {

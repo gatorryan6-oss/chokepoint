@@ -6460,3 +6460,107 @@ The five **uncapped overland lanes** are untouched and remain the
 larger gap: M56 measured them at ~3.5× the pipeline ceilings' worth,
 and no throughput figure has been retrieved for any of them. This
 sequence changed which ceilings are *sourced*, not which are *missing*.
+
+
+## M58.9 — the overland lanes: one capped of five, and what that taught (2026-09-07)
+
+The five overland lanes have carried no capacity since M13, and M56's
+absent-ceiling probe measured them at ~3.5× the six pipeline ceilings
+put together. M58.5–M58.8 sourced every pipeline ceiling, which made
+this gap **worse rather than better**: an uncapped rail corridor beside
+a capped pipe is an infinite bypass around it.
+
+**One of the five is now capped. The result is not the improvement the
+job implied, and the reason is worth more than the cap.**
+
+### THE ONE THAT LANDED
+
+`caspian__china` (Kazakhstan → China, rail) is capped at **28.0 Mt/yr**
+from `timesca_kz_rail_2026`, fetched and read directly: the
+Dostyk–Alashankou junction has a "current capacity of 20 million tons
+annually", and "Together with Dostyk, the two stations handle 28
+million tons annually".
+
+It binds immediately and exactly — the lane was carrying **48.5 Mt of
+crude and grain alone**, against a corridor whose entire rail freight of
+**all commodities** is 28 Mt. The model was moving more of two
+commodities over that corridor than it physically moves of everything.
+
+### AND THE CARGO WENT STRAIGHT ONTO THE NEXT UNCAPPED LANE
+
+| lane | before | after |
+|---|---:|---:|
+| caspian__china (now capped) | 36.581 | **16.083** crude (28.000 with grain) |
+| **caspian__europe_med (uncapped)** | **0.000** | **20.498** |
+| qatar__china | 39.149 | 52.928 |
+| qatar__europe_med | 14.251 | 0.472 |
+
+Every tonne squeezed off the Kazakhstan–China corridor reappeared on the
+Caspian → Mediterranean overland lane, which has no ceiling. The bill
+moved 20.69, all freight.
+
+**So the implausibility MOVED rather than reduced.** Before: 36.6 Mt of
+crude on a corridor that moves 28 Mt of everything. After: 20.5 Mt of
+crude on the Middle Corridor, which moved about 5 Mt of all cargo in
+2025 and 1.7 Mt of oil. The model is not more accurate overall — it is
+wrong in a different place, with a sourced ceiling where there was none
+and the next problem made visible instead of latent.
+
+**This is M56's finding one level up.** M56 established that you cannot
+make a pipeline ceiling bite while its overland twin has none. M58.9
+establishes the same about the overland lanes among themselves: **they
+have to be capped as a SET or the uncapped ones absorb the overflow.**
+
+### WHY ONLY ONE — the rule held, four times over
+
+Corridor figures were found for all five. Only Kazakhstan–China's
+survived a direct fetch. The rule this project has applied four times
+running is that a ceiling is not set from a search summary, and it was
+not relaxed here:
+
+| lane | what was found | tier | carried? |
+|---|---|---|---|
+| caspian__china | Dostyk 20 Mt, +Altynkol 28 Mt | **direct fetch** | **yes** |
+| caspian__europe_med | Middle Corridor ~5.2 Mt (2025), BTK rail 5 Mt | search summary | no |
+| caspian__turkey | BTK railway 5 Mt | search summary | no |
+| russia__china | Zabaikalsk ~8.6 Mt in 5 months, Grodekovo 3.7 Mt | search summary | no |
+| canada__united_states | WCSB crude rail loading 1.2 MMb/d (CER, **direct**) | wrong subject | no |
+
+The Canada–US case is the interesting refusal: the CER figure is a
+**government primary source, fetched directly** — but it is the capacity
+to load CRUDE onto rail, and that lane's traffic is **grain** (28.0 Mt
+of it). A perfectly sourced number for the wrong commodity is not a
+ceiling for this lane. No Canada–US grain-by-rail capacity was found.
+
+Failed fetches recorded so they are not repeated: `railfreight.com`
+(403, twice), `portseurope.com` (403), Kazakhstan Temir Zholy (403).
+
+### THE SHARE PROBLEM, stated and not solved
+
+A rail corridor's capacity covers **all** freight — containers, ore,
+metals, coal — and this model carries three commodities. M8 met exactly
+this at the chokepoints and answered it with `capacity_real ×
+modelled_share`, the share argued per chokepoint in these notes.
+
+**No sourced commodity split was found for any of these corridors**, so
+the share here is **1.0**: the ceiling lets crude and grain use the
+whole corridor. That **overstates** their access — reality moves Kazakh
+crude to China by pipeline, not rail — and the overstatement is written
+at the edge rather than hidden. It is still an enormous improvement on
+infinity. Narrowing it is a curation decision for the human, exactly as
+M8's shares were.
+
+### Where this leaves the overland lanes
+
+| lane | flow | ceiling |
+|---|---:|---|
+| caspian__china | 28.000 | **28.000 SATURATED** (`timesca_kz_rail_2026`) |
+| canada__united_states | 27.997 | UNCAPPED |
+| russia__china | 27.811 | UNCAPPED |
+| caspian__europe_med | **20.498** | UNCAPPED |
+| caspian__turkey | 0.000 | UNCAPPED |
+
+**One of five. The system is not bounded, and the single ceiling
+achieves less than it appears to** — which is the honest verdict on
+this milestone and the reason the remaining four are logged as an open
+problem rather than a deferral.

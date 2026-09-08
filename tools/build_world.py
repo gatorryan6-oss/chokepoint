@@ -136,6 +136,27 @@ SOURCES = {
                     "effective 2026-05-29 as part of the IEA action for "
                     "the 2026 event)",
     },
+    "timesca_kz_rail_2026": {
+        "title": "The Times of Central Asia — 'Transforming Kazakhstan's "
+                 "Railways': the Dostyk-Alashankou junction has a 'current "
+                 "capacity of 20 million tons annually', and 'Together with "
+                 "Dostyk, the two stations handle 28 million tons annually' "
+                 "(Dostyk and Altynkol)",
+        "url": "https://timesca.com/transforming-kazakhstans-railways-"
+               "strategic-infrastructure-for-regional-and-global-"
+               "connectivity/",
+        "published": "Times of Central Asia feature",
+        "retrieved": "2026-09-07",
+        "used_for": "the caspian__china OVERLAND ceiling — the first "
+                    "overland lane in the dataset to carry one. TIER: a "
+                    "named publication, fetched and read directly; not a "
+                    "railway operator or regulator. Kazakhstan Temir Zholy "
+                    "and railfreight.com both returned HTTP 403. The "
+                    "modelled share is 1.0 by construction (no sourced "
+                    "commodity split was found for the corridor), which "
+                    "OVERSTATES the access of crude and grain and is said "
+                    "so at the edge.",
+    },
     "cer_pipelines_2026": {
         "title": "Canada Energy Regulator, Pipeline Profiles — Enbridge "
                  "Canadian Mainline ('The nameplate capacity from Gretna "
@@ -3057,6 +3078,48 @@ NOT_SEA = {
     "canada__united_states": "the M1 note says 'pipeline and rail'",
 }
 
+# --------------------------------------------------------------------------
+# M58.9 — CEILINGS ON THE OVERLAND LANES
+#
+# The five overland lanes have carried NO capacity since M13 (fix-list item
+# 9), and M56's absent-ceiling probe measured them as worth ~3.5x the six
+# pipeline ceilings put together — the census could never see them, because
+# an absent ceiling has no leaf to perturb. M58.5-M58.8 then sourced every
+# pipeline ceiling, which made the gap worse rather than better: an uncapped
+# rail corridor beside a capped pipe is an infinite bypass around it, and
+# that is exactly what the caspian__china pair does.
+#
+# ONLY ONE LANE IS CAPPED HERE, and the reason is the rule this project has
+# applied four times running: a ceiling is not set from a search summary.
+# Corridor figures were found for all five, but only Kazakhstan-China's
+# survived a DIRECT fetch. The other four are recorded as failed hunts in
+# DATA_NOTES M58.9 with what was found and at what tier.
+#
+# THE SHARE PROBLEM, stated rather than solved. A rail corridor's capacity
+# covers ALL freight — containers, ore, metals, coal — and this model carries
+# three commodities. M8 met the same problem at the chokepoints and answered
+# it with `capacity_real x modelled_share`, the share argued per chokepoint.
+# NO SOURCED COMMODITY SPLIT was found for any of these corridors, so the
+# share here is 1.0: the ceiling says our three commodities may use the WHOLE
+# corridor, which OVERSTATES their access and is therefore generous. It is
+# still a vast improvement on infinity, and the overstatement is on the face
+# of the note rather than hidden. Narrowing it is a curation decision for the
+# human, exactly as M8's shares were.
+OVERLAND_CAPACITY = {
+    "caspian__china": (
+        28.0, "timesca_kz_rail_2026",
+        "Kazakhstan-China rail: the Dostyk-Alashankou and Khorgos-Altynkol "
+        "border crossings together, 'Together with Dostyk, the two stations "
+        "handle 28 million tons annually'; Dostyk alone has a 'current "
+        "capacity of 20 million tons annually'. SHARE 1.0 BY CONSTRUCTION: "
+        "this is the corridor's capacity for ALL freight and the model may "
+        "spend all of it on crude and grain, which overstates their access "
+        "(reality moves Kazakh crude to China by PIPELINE, not rail). "
+        "Reporting since has put 2025 volume at ~32 Mt, above this stated "
+        "capacity, so the figure may be stale on the low side — it is "
+        "carried because it was fetched directly and 32 was not."),
+}
+
 # searoute's passage names -> this project's chokepoint ids. searoute also
 # reports 'gibraltar' and 'northwest'; this model carries neither, so they are
 # ignored rather than treated as a disagreement.
@@ -3334,7 +3397,13 @@ def build():
             "mode": mode,
         }
         # Uncapped by design — the ocean is not the constraint. See PIPELINES.
-        edge["capacity"] = None
+        # M58.9: except the overland lanes for which a corridor capacity was
+        # sourced; see OVERLAND_CAPACITY.
+        if eid in OVERLAND_CAPACITY:
+            mt, cap_src, cap_note = OVERLAND_CAPACITY[eid]
+            edge["capacity"] = oil_annual_mt(mt, cap_src, cap_note)
+        else:
+            edge["capacity"] = None
         if note:
             edge["note"] = note
         edges.append(edge)
