@@ -9,7 +9,7 @@
   ],
   "sweep": {
    "announced_1": {
-    "cost": 38690.8098,
+    "cost": 38711.6179,
     "unmet_mt": 0,
     "unmet_by_commodity": {
      "crude_oil": 0,
@@ -28,7 +28,7 @@
     "months_short": []
    },
    "announced_2": {
-    "cost": 40660.1446,
+    "cost": 40680.9528,
     "unmet_mt": 7.3722,
     "unmet_by_commodity": {
      "crude_oil": 0,
@@ -52,7 +52,7 @@
     ]
    },
    "announced_3": {
-    "cost": 51024.1661,
+    "cost": 51044.9742,
     "unmet_mt": 31.5939,
     "unmet_by_commodity": {
      "crude_oil": 10.0577,
@@ -96,30 +96,30 @@
  },
  "spr_2022": {
   "foresight": {
-   "cost": 36664.4326,
+   "cost": 37429.7791,
    "unmet_mt": 0,
    "spr_drawn_mt": 24.5566,
    "share_of_authorisation": 1.0,
    "spr_draw_by_month": {
     "3": 13.8345,
-    "4": 6.2913,
-    "5": 4.4308
+    "4": 7.9472,
+    "5": 2.7749
    },
    "peak_draw_month": 3
   },
   "announced_3_sourced": {
-   "cost": 36664.4326,
+   "cost": 37429.8369,
    "unmet_mt": 0,
    "spr_drawn_mt": 24.5566,
    "share_of_authorisation": 1.0,
    "spr_draw_by_month": {
     "3": 13.8345,
-    "4": 6.2913,
-    "5": 4.4308
+    "4": 7.9472,
+    "5": 2.7749
    },
    "peak_draw_month": 3
   },
-  "value_of_foresight_cost": 0.0,
+  "value_of_foresight_cost": 0.0578,
   "expectation_stated_in_advance": "the early-dump stands under surprise \u2014 it was carry-driven (M25: no monthly price step covers 1.83/t-month) and surprise does not change the carry. Peak month and share are recorded either way; a move is a finding."
  },
  "sensitivity": {

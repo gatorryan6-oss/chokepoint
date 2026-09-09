@@ -3,11 +3,11 @@
  "built_with": "tools/m32_seasons.py",
  "us_grain_cycle": {
   "monthly_closing_path_mt": [
-   299.74,
-   259.08,
-   218.66,
-   178.24,
-   141.17,
+   299.84,
+   259.18,
+   218.76,
+   178.34,
+   141.27,
    109.75,
    90.69,
    63.62,
@@ -20,13 +20,13 @@
    "Mar 1 2026": {
     "period_closing": 2,
     "observed_mt": 264.488,
-    "model_mt": 259.079,
+    "model_mt": 259.179,
     "error_pct": -2.0
    },
    "Jun 1 2026": {
     "period_closing": 5,
     "observed_mt": 159.404,
-    "model_mt": 141.168,
+    "model_mt": 141.268,
     "error_pct": -11.4
    },
    "Sep 1 2025": {
@@ -126,7 +126,7 @@
   "cases": {
    "grain_carry_+20%": {
     "grain_trough_month": 8,
-    "grain_amplitude_ratio": 1.0914,
+    "grain_amplitude_ratio": 1.0929,
     "no_month_short": true,
     "japan_tank_empty_by_end_feb": true,
     "flips": []
@@ -154,7 +154,7 @@
    },
    "harvest_amplitude_+20%": {
     "grain_trough_month": 8,
-    "grain_amplitude_ratio": 1.1445,
+    "grain_amplitude_ratio": 1.1441,
     "no_month_short": true,
     "japan_tank_empty_by_end_feb": true,
     "flips": []

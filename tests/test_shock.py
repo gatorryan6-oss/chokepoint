@@ -617,8 +617,11 @@ def test_the_real_world_case_the_m3_5_price_fix_was_built_for():
     # RE-PINNED at M58.5 (1000.0255 -> 1000.0509), the sixth dataset.
     # The invariants above — the sum, and the 983.2133 price — are
     # unmoved, as they have been through every one of them.
-    assert rec["dual"] == pytest.approx(1000.0509, abs=1e-4)
-    assert rec["shortage_bound_dual"] == pytest.approx(-16.8376, abs=1e-4)
+    # RE-PINNED at M59 (1000.0509 -> 1000.0000), the seventh dataset.
+    # The invariants above -- the sum, and the 983.2133 price -- are
+    # unmoved, as they have been through every one of them.
+    assert rec["dual"] == pytest.approx(1000.0000, abs=1e-4)
+    assert rec["shortage_bound_dual"] == pytest.approx(-16.7867, abs=1e-4)
     # and the two still make the price, which is the whole point:
     assert rec["dual"] + rec["shortage_bound_dual"] == pytest.approx(
         983.2133, abs=1e-4)

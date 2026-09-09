@@ -6617,3 +6617,244 @@ from M56**: five uncapped lanes, measured at ~3.5× the pipeline
 ceilings' worth, and the largest known gap in the dataset. What closes
 it is one milestone that sources all five and re-baselines once — not
 five milestones that each move the problem along by one lane.
+
+
+## M59 — the overland lanes, capped as a set (2026-09-08)
+
+M58.9 capped one overland lane of five and every displaced tonne went
+onto an uncapped neighbour; the human reverted it with the instruction
+*"until you can source the rest"*. This is the rest. **All five overland
+lanes now carry a ceiling, every figure was fetched and read directly,
+and the tier of each is stated on the edge.** Twelve ceilings — seven
+pipelines and five overland corridors — now bound the model's overland
+network, and not one of them is a recollection.
+
+### What landed, lane by lane
+
+| lane | ceiling | what it is | tier |
+|---|---:|---|---|
+| caspian__china | **28.0** | Dostyk–Alashankou (20) + Khorgos–Altynkol, all freight | named publication, direct (`timesca_kz_rail_2026`) |
+| caspian__turkey | **5.0** | Baku–Tbilisi–Kars after the 2024 rebuild, all freight | **government**, direct (`aztransit_rail_2026`) |
+| caspian__europe_med | **37.3** | Georgian Railway "around 30" + Baku–Supsa pipeline 7.3 | **government agency + ministry**, direct (`investingeorgia_2026`, `azmoe_supsa_2026`) |
+| russia__china | **43.9** | rail through the Sino-Russian crossings and Mongolia, 2023 observed | trade press reporting RZD, direct (`intermodalnews_rzd_2024`) |
+| canada__united_states | **98.65** | crude rail loading 59.75 + 2025 grain rail loadings 38.9 | **regulator + statistical agency**, direct (`cer_crude_rail_2018`, `statcan_rail_2025`) |
+
+Three of five at government tier; the other two are named publications
+consulted directly, not search summaries. The rule that kept four lanes
+uncapped at M58.9 — a ceiling is not set from a search summary — held,
+and the hunt simply went further this time.
+
+### The port trap, in a rail costume — and the subject trap beside it
+
+Two figures were found and **refused** on the way to these five, and
+both are the kind of refusal the pipeline milestones taught.
+
+**Russian Railways carried 174 Mt "on connections with China" in
+2024** (Interfax, fetched directly). It is the operator's own figure and
+it is the wrong one: RZD's own Q1 release says it counts traffic
+"through our railway border crossings **and ports**" — so it includes
+crude and coal railed to Kozmino, Vostochny and Nakhodka that then
+**sail** to China. That is exactly the ESPO-trunk error of M58.5, wearing
+a railway uniform. The figure carried is instead **43.9 Mt through the
+border crossings** (2023), a quarter of it.
+
+**The Canada Energy Regulator's 1.2 million b/d of crude rail loading
+capacity** is a government primary source, fetched directly — and the
+lane it would cap carries **grain**. M58.9 refused it for that reason.
+M59 uses it correctly: as the crude half of a **commodity-matched**
+ceiling, paired with Statistics Canada's 2025 grain rail loadings (wheat
+31.1 + other cereals 7.8). This is the one lane where the ceiling is
+built from the commodities the model actually carries, so the share
+problem below does not arise on it.
+
+### The share problem, stated on four edges and absent from one
+
+A rail corridor's capacity covers all freight — containers, ore, coal —
+and this model carries three commodities. M8 met exactly this at the
+chokepoints and answered it with `capacity_real × modelled_share`, the
+share argued per chokepoint. **No sourced commodity split was found for
+any corridor**, so four of the five ceilings carry share 1.0: crude and
+grain may use the entire corridor, which overstates their access, and
+the edge note says so. Reality moves Kazakh crude to China by pipeline,
+not rail; the model may now put 16 Mt of it on the rail beside the pipe,
+because the ceiling permits it. Narrowing the shares is a curation
+decision for the human, exactly as M8's were.
+
+### What it moved
+
+| | before | after |
+|---|---:|---:|
+| bill | 36,335.4518 | **36,356.2599** (+20.8081, +0.057%) |
+| carrying charge | 24,048.1100 | 24,048.8945 (+0.7845) |
+| freight | 12,287.3418 | 12,307.3654 (+20.0236) |
+| unmet demand | 0 | 0 |
+| chokepoints saturated | none | none |
+
+Nine lanes moved, 41.3 Mt rerouted. The small carry move is the grain
+silo's timing shifting by a tenth of a tonne as the Canada–China and
+Caspian–China grain flows re-sort; it is real and it is negligible.
+
+| overland lane | before | after | ceiling | used |
+|---|---:|---:|---:|---:|
+| caspian__china | 48.498 | **28.000** | 28.0 | **100.0% — binds** |
+| caspian__europe_med | 0.000 | **20.598** | 37.3 | 55.2% |
+| russia__china | 27.811 | 27.811 | 43.9 | 63.4% |
+| canada__united_states | 24.718 | 24.618 | 98.65 | 25.0% |
+| caspian__turkey | 0.000 | 0.000 | 5.0 | 0.0% |
+
+### THE SAME FLOWS AS M58.9 — AND A DIFFERENT CLAIM
+
+The honest reading starts with what did not change. The bill, the
+reroute and the lane the overflow lands on are **the same as at
+M58.9**: 20.6 Mt of Caspian crude leaves the Kazakhstan–China rail
+corridor and goes west through Georgia to the Mediterranean instead.
+Capping the set did not send the cargo somewhere new.
+
+What changed is **what the dataset asserts about that flow**. At M58.9
+it sat on a lane with no ceiling, so the dataset claimed a corridor
+could carry anything at all, and the revert was right to call that a
+different error rather than a partial fix. Now it sits at **55% of a
+sourced 37.3 Mt** — Georgian Railway's stated capacity plus a ministry
+figure for Baku–Supsa — and every lane it could have spilled onto
+instead is bounded too. The system is bounded. Whether 20.6 Mt of
+Caspian crude *would* transit Georgia is an economics question the LP
+answers by cost; whether it *could* is a physics question the dataset
+now answers with a source.
+
+**The lane that binds is the one that was physically impossible.**
+`caspian__china` wanted 48.5 Mt of crude and grain through a corridor
+that moves 28 Mt of everything. It now moves 16.0 of crude and 12.0 of
+grain, exactly at its ceiling — and the pipeline beside it
+(`caspian__china__pipe`, 17.5) is saturated too, so the Kazakhstan–China
+border is now a binding constraint in both of its modes, both sourced.
+
+### The honest limits
+
+* **`caspian__china` is likely stale on the low side.** The 28 Mt was
+  fetched directly; reporting since puts 2025 volume at ~32 Mt and a
+  December-2025 Dostyk upgrade at +40%, but neither of those survived a
+  direct fetch (railfreight.com 403, Kazakhstan Temir Zholy 403). A
+  ceiling that binds at 28 when the corridor may do 36 over-constrains
+  the model by up to a quarter on that lane. It is the direction the
+  rule forces — carry what was fetched — and it is written on the edge.
+* **`russia__china` is conservative the other way.** 43.9 Mt is the
+  2023 *observed* total, not a capacity; the Amur bridge alone is
+  designed for 20 Mt/yr (TASS, fetched) and moved 3 Mt that year, and
+  2024 traffic ran ~8% higher. The true ceiling is well above 43.9. The
+  lane runs at 63%, so this changes no answer.
+* **"Around 30" for Georgian Railway is approximate**, and a
+  search-tier figure puts the binding rail section at 27. Baku–Supsa
+  was reported idle from spring 2022 to June 2026 — for the baseline
+  year it was physically present and commercially shut; the ceiling
+  carries physical capacity and lets the LP decide.
+* **Canada's grain figure is loadings to *all* destinations.** Most
+  Canadian grain rails to Vancouver and Thunder Bay for export by sea;
+  US imports of Canadian wheat run ~2–3 Mt/yr. The 38.9 Mt bounds the
+  US-bound share very generously, and the lane runs at 25%.
+
+### Failed hunts, recorded so they are not repeated
+
+`railfreight.com` (403, twice); `portseurope.com` (403); Kazakhstan
+Temir Zholy (403); Azerbaijan Railways' BTK page (403); International
+Railway Journal (403, twice); the Bureau of Transportation Statistics —
+newsroom, annual report, modal profiles and the data API (403, four
+times); Transport Canada (403); Canada's Library of Parliament (403);
+UNESCAP's Georgian Railway deck (403); the Logistics Cluster's Georgia
+and Azerbaijan assessments (JavaScript-rendered, empty to a fetch); the
+Caspian Policy Center's 2026 Middle Corridor PDF (404); China Railway's
+Manzhouli page (connection reset, twice); Railway Gazette (403);
+Georgian Railway's own site (reachable, carries no capacity figure).
+
+### The pins that moved, and one that moved back
+
+Six pins moved by the ceilings' own arithmetic (Suez freight +12.4, the
+2022 bill +20.8, the M3.5 dual split with its sum still **983.2133 for
+the seventh dataset**), plus the foresight test above. One documentary
+pin moved *back*: at M58.5 the 2022 release displaced **kuwait** hardest
+(−15.487), after the ESPO ceiling sent Russian crude west; now that
+20.6 Mt of Caspian crude reaches europe_med through Georgia, the Gulf
+suppliers re-sort at Europe's margin — iraq −1.527 → **−8.325**, kuwait
+out of the top four, and **russia enters at −6.300**, its crude now
+competing at that margin — so the barrel the release stands in for is
+Iraq's once more, as it was at M25. Displaced equals drawn exactly,
+24.5566, on both worlds. Which producer sits at the margin is the
+documentary half of that test and moves whenever Europe's supply mix
+does; the identity is the invariant, and it has not moved once.
+
+### The endpoint test, now a rule with three confirmations
+
+M58.5 found a pipeline-to-port counted as pipeline-to-destination
+(ESPO to Kozmino). M58.6 found it again (Baltic system to Primorsk).
+M58.8 avoided it (Trans Mountain to Westridge). M59 found it a third
+time in a different mode — rail-to-port inside RZD's headline figure —
+and avoided it. **Before taking a corridor's capacity, ask where the
+corridor ends, and whether that endpoint is in the destination country
+or a port in the origin's.** Three of the six remembered or headline
+figures examined across M58.5–M59 failed that test, and every one of
+them overstated capacity toward a customer reality serves by sea.
+
+### A clean finding moved, and the probe says why: 2022's knowledge-insensitivity
+
+M36's cleanest result was that the 2022 embargo is knowledge-insensitive
+**to the digit** — a no-scarcity event gives the early months nothing
+worth doing, and `value_of_foresight_cost` read 0.0000 at every
+milestone since. At M59 it reads **0.0578**. Far above tie-break noise
+(1e-10), so it was chased rather than waved through.
+
+The probe (`m59_foresight_probe.py`) solves the 2022 scenario with full
+foresight and with the sourced March announcement, on the pre-M59 and
+M59 worlds:
+
+| | pre-M59 | M59 |
+|---|---:|---:|
+| value of foresight, cost | **0.0000** | **0.0578** |
+| overland lane-months at ceiling (either plan) | 0 | **33** |
+| cells where the two plans differ | 0 | **3** |
+
+Before the ceilings the two plans were *identical, cell for cell*.
+After them, `caspian__china` binds in every month and
+`canada__united_states` binds in month 1 — a seasonal grain spike hits
+its 98.65 Mt/yr ceiling — and the plans differ in exactly three cells,
+all grain: Canada–US in months 2 and 4 and Russia–China in month 2,
+2.97 Mt annualised swapped between two near-tied grain routes. The
+announcement date resolves that near-tie differently. 0.0578 on a
+37,430 bill is what the difference costs.
+
+**The substance of M36 survives, and the test now asserts it
+directly**: unmet demand is zero under both calendars and the reserve
+draws the identical volume on the identical schedule. A no-scarcity
+event still gives foresight nothing to do *with the reserve*. What is
+new is that a binding rail ceiling puts a tiny price on grain *timing*
+— a fact about the ceilings, not about the embargo. The direction test
+is re-pinned to the measured 0.0578 and gains three assertions that the
+reserve's own behaviour is unmoved.
+
+### What the instruments moved, pre-M59 → M59
+
+| instrument / figure | before | after | |
+|---|---:|---:|---|
+| 2022: share of authorisation drawn | 1.0000 | 1.0000 | held |
+| 2022: peak draw month | 3 | 3 | held |
+| 2026: storage erases share of twin gap | 1.0000 | 1.0000 | held |
+| 2026: strait total, contested window | 81.3273 | 81.3273 | held |
+| 2026: LNG through strait, in window | -0.6438 | -0.6438 | held |
+| 2026: months the reserve drew | 4 | 4 | held |
+| seasons: grain trough month | 8 | 8 | held |
+| seasons: amplitude ratio | 1.0878 | 1.0878 | held |
+| seasons: window sweep spread | 48.3160 | 48.3160 | held |
+| foresight: value of foresight, unmet | 31.5939 | 31.5939 | held |
+| foresight: 2022 knowledge-sensitivity | 0.0000 | 0.0578 | **moved** |
+| fear: implied p (midpoint) | 0.1736 | 0.1736 | held |
+| fear: seam gain == unmet erased | 31.5940 | 31.5940 | held |
+| mandate: korea's level | 1.1281 | 1.1281 | held |
+| mandate: months at floor | 11 | 11 | held |
+| mandate: cost of the mandate | 89.8595 | 89.8595 | held |
+| rolling: hazard, arithmetic prediction | 0.0569 | 0.0569 | held |
+| rolling: held Mt, month 2 | 4.3290 | 4.3290 | held |
+
+**17 held, 1 moved.** The overland ceilings reroute 41 Mt of
+crude between Kazakhstan, Georgia, Qatar and China and touch nothing
+the backtests measure directly. Every identity, floor and trough held.
+The one row that moved is 2022's knowledge-sensitivity, 0.0000 -> 0.0578,
+chased and explained in the section above: a rail ceiling's price on
+grain timing, with the reserve's own behaviour unmoved.

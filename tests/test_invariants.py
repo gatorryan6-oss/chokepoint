@@ -1250,11 +1250,22 @@ def test_the_2022_reserve_release_direction_holds():
     # embargo reroutes rather than removes — and that is untouched. Which
     # producer sits at the margin is the documentary half, and it was
     # always going to move when European demand did.
-    assert worst["node"] == "kuwait", (
-        f"the release displaced {worst['node']} hardest, not kuwait. M57 "
+    # RE-PINNED AGAIN AT M59 (kuwait -> iraq), and the reason is the
+    # overland ceilings. Capping caspian__china at 28 Mt/yr sends 20.6
+    # Mt of Caspian crude west through Georgia into europe_med, which
+    # re-sorts the Gulf suppliers at Europe's margin: iraq goes from
+    # -1.527 to -8.325 and kuwait from -15.487 to out of the top four,
+    # while russia enters it at -6.300 (its crude now competes at
+    # Europe's margin), so the dearest-to-deliver barrel the release stands in
+    # for is Iraq's once more, as it was at M25. The identity asserted
+    # just above — displaced equals drawn, exactly — is unmoved for the
+    # seventh dataset. Which producer sits at the margin is the
+    # documentary half, and it moves whenever Europe's supply mix does.
+    assert worst["node"] == "iraq", (
+        f"the release displaced {worst['node']} hardest, not iraq. M59 "
         "measured the barrels standing in for the dearest-to-deliver "
-        "producer once the double count was out — a different answer "
-        "means the routing economics moved again.")
+        "producer once the overland lanes were capped — a different "
+        "answer means the routing economics moved again.")
 
 
 def test_the_2026_timed_backtest_direction_holds():
@@ -3022,9 +3033,42 @@ def test_the_foresight_backtest_direction_holds():
         assert abs(r) < 1e-3, (
             f"the release stopped erasing exactly its own volume ({k})")
     s22 = stored["spr_2022"]
-    assert abs(s22["value_of_foresight_cost"]) < 1e-3, (
-        "2022 stopped being knowledge-insensitive — the no-scarcity "
-        "reading (M25) needs revisiting, with a write-up")
+    # AMENDED AT M59, with the write-up the old assertion demanded.
+    #
+    # M36 measured 2022 as knowledge-insensitive TO THE DIGIT: the
+    # embargo is a no-scarcity event, so knowing early gives the early
+    # months nothing worth doing, and value_of_foresight_cost was
+    # 0.0000 at every milestone since. At M59 it reads 0.0578, and the
+    # probe (tools-side, DATA_NOTES M59) shows where it comes from.
+    # Before M59 no overland lane was at its ceiling in any month and
+    # the foresight and announced-at-onset plans were IDENTICAL, cell
+    # for cell. After M59 thirty-three overland lane-months bind —
+    # caspian__china in every month, canada__united_states in month 1
+    # (a seasonal grain spike hitting its 98.65 Mt/yr ceiling) — and the
+    # two plans differ in exactly THREE cells, all grain: Canada-US in
+    # months 2 and 4, Russia-China in month 2, 2.97 Mt annualised moved
+    # between two near-tied grain routes. The announcement date resolves
+    # that near-tie differently, and 0.0578 on a 37,430 bill is what the
+    # difference costs.
+    #
+    # THE SUBSTANCE OF M36 SURVIVES and is asserted below: unmet demand
+    # is zero under both announcement calendars and the reserve draws
+    # the identical volume on the identical schedule — a no-scarcity
+    # event still gives foresight nothing to do WITH THE RESERVE. What
+    # is new is that a binding rail ceiling puts a tiny price on grain
+    # TIMING, which is a fact about the ceilings, not about the embargo.
+    assert abs(s22["value_of_foresight_cost"] - 0.0578) < 5e-3, (
+        f"2022's value of foresight is {s22['value_of_foresight_cost']:.4f} "
+        "where M59 measured 0.0578 (and M36 measured 0.0000 before the "
+        "overland ceilings). A move here means a ceiling's timing effect "
+        "changed — read DATA_NOTES M59 before touching this pin.")
+    for key in ("unmet_mt", "spr_drawn_mt", "peak_draw_month"):
+        assert s22["foresight"][key] == pytest.approx(
+            s22["announced_3_sourced"][key], abs=1e-6), (
+            f"2022 {key} differs between foresight and the sourced "
+            "announcement — the RESERVE has become knowledge-sensitive, "
+            "which is the M36 finding actually breaking, not a grain "
+            "re-sort")
     assert not stored["sensitivity"]["sign_flips"]
 
 

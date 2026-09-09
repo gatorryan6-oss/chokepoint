@@ -1,0 +1,769 @@
+{
+  "what": "war-risk severity sweep on a throttled chokepoint (M14 design; M19 run on the tranched-demand engine)",
+  "chokepoint": "hormuz",
+  "throttle_factor": 0.1578,
+  "severity_1_means": "the sourced 2Q26 Hormuz war-risk rate \u2014 3% of hull value per transit, hull cover only (DATA_NOTES M11/M12)",
+  "premium_at_severity_1": {
+    "crude_oil": 10.995,
+    "grain": 16.1538,
+    "lng": 104.1667
+  },
+  "baseline_through_chokepoint": {
+    "crude_oil": 742.7792,
+    "grain": 28.15,
+    "lng": 85.2916
+  },
+  "flip_points": {},
+  "records": [
+    {
+      "severity": 0.0,
+      "premium_per_tonne": {
+        "crude_oil": 0.0,
+        "grain": 0.0,
+        "lng": 0.0
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 107923.2659,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.01,
+      "premium_per_tonne": {
+        "crude_oil": 0.10995,
+        "grain": 0.161538,
+        "lng": 1.041667
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 107951.5439,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.02,
+      "premium_per_tonne": {
+        "crude_oil": 0.2199,
+        "grain": 0.323076,
+        "lng": 2.083334
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 107979.8219,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.03,
+      "premium_per_tonne": {
+        "crude_oil": 0.32985,
+        "grain": 0.484614,
+        "lng": 3.125001
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108008.0999,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.04,
+      "premium_per_tonne": {
+        "crude_oil": 0.4398,
+        "grain": 0.646152,
+        "lng": 4.166668
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108036.3779,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.05,
+      "premium_per_tonne": {
+        "crude_oil": 0.54975,
+        "grain": 0.80769,
+        "lng": 5.208335
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108064.6559,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.06,
+      "premium_per_tonne": {
+        "crude_oil": 0.6597,
+        "grain": 0.969228,
+        "lng": 6.250002
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108092.9339,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.07,
+      "premium_per_tonne": {
+        "crude_oil": 0.76965,
+        "grain": 1.130766,
+        "lng": 7.291669
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108121.2119,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.08,
+      "premium_per_tonne": {
+        "crude_oil": 0.8796,
+        "grain": 1.292304,
+        "lng": 8.333336
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108149.4899,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.09,
+      "premium_per_tonne": {
+        "crude_oil": 0.98955,
+        "grain": 1.453842,
+        "lng": 9.375003
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108177.7679,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.1,
+      "premium_per_tonne": {
+        "crude_oil": 1.0995,
+        "grain": 1.61538,
+        "lng": 10.41667
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108206.046,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.11,
+      "premium_per_tonne": {
+        "crude_oil": 1.20945,
+        "grain": 1.776918,
+        "lng": 11.458337
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108234.324,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.12,
+      "premium_per_tonne": {
+        "crude_oil": 1.3194,
+        "grain": 1.938456,
+        "lng": 12.500004
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108262.602,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.13,
+      "premium_per_tonne": {
+        "crude_oil": 1.42935,
+        "grain": 2.099994,
+        "lng": 13.541671
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108290.88,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.14,
+      "premium_per_tonne": {
+        "crude_oil": 1.5393,
+        "grain": 2.261532,
+        "lng": 14.583338
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108319.158,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.15,
+      "premium_per_tonne": {
+        "crude_oil": 1.64925,
+        "grain": 2.42307,
+        "lng": 15.625005
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108347.436,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.16,
+      "premium_per_tonne": {
+        "crude_oil": 1.7592,
+        "grain": 2.584608,
+        "lng": 16.666672
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108375.714,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.17,
+      "premium_per_tonne": {
+        "crude_oil": 1.86915,
+        "grain": 2.746146,
+        "lng": 17.708339
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108403.992,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.18,
+      "premium_per_tonne": {
+        "crude_oil": 1.9791,
+        "grain": 2.907684,
+        "lng": 18.750006
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108432.27,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.19,
+      "premium_per_tonne": {
+        "crude_oil": 2.08905,
+        "grain": 3.069222,
+        "lng": 19.791673
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108460.548,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.2,
+      "premium_per_tonne": {
+        "crude_oil": 2.199,
+        "grain": 3.23076,
+        "lng": 20.83334
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108488.826,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.25,
+      "premium_per_tonne": {
+        "crude_oil": 2.74875,
+        "grain": 4.03845,
+        "lng": 26.041675
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108630.216,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.3,
+      "premium_per_tonne": {
+        "crude_oil": 3.2985,
+        "grain": 4.84614,
+        "lng": 31.25001
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 108771.6061,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.4,
+      "premium_per_tonne": {
+        "crude_oil": 4.398,
+        "grain": 6.46152,
+        "lng": 41.66668
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 109054.3861,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.5,
+      "premium_per_tonne": {
+        "crude_oil": 5.4975,
+        "grain": 8.0769,
+        "lng": 52.08335
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 109337.1662,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 0.75,
+      "premium_per_tonne": {
+        "crude_oil": 8.24625,
+        "grain": 12.11535,
+        "lng": 78.125025
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 110044.1163,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 1.0,
+      "premium_per_tonne": {
+        "crude_oil": 10.995,
+        "grain": 16.1538,
+        "lng": 104.1667
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 110751.0664,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 1.25,
+      "premium_per_tonne": {
+        "crude_oil": 13.74375,
+        "grain": 20.19225,
+        "lng": 130.208375
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 111458.0166,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 1.5,
+      "premium_per_tonne": {
+        "crude_oil": 16.4925,
+        "grain": 24.2307,
+        "lng": 156.25005
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 112164.9667,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    },
+    {
+      "severity": 2.0,
+      "premium_per_tonne": {
+        "crude_oil": 21.99,
+        "grain": 32.3076,
+        "lng": 208.3334
+      },
+      "through_chokepoint": {
+        "crude_oil": 215.831839,
+        "grain": 28.15,
+        "lng": 0
+      },
+      "total_cost": 113578.867,
+      "unmet_demand": 167.5574,
+      "utilization": 1.0,
+      "pct_change_vs_baseline": {
+        "crude_oil": -0.709427,
+        "grain": -0.0,
+        "lng": -1.0
+      },
+      "still_sailing": [
+        "crude_oil",
+        "grain"
+      ]
+    }
+  ]
+}

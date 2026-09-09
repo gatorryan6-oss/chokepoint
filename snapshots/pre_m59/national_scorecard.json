@@ -1,0 +1,347 @@
+{
+  "mandate_mt": 1.1281,
+  "mandate": {
+    "kind": "days_of_cover",
+    "days": 9,
+    "basis": "consumption",
+    "src": "argus_kogas_2021",
+    "note": "KOGAS mandatory inventory: nine days of demand from October 2021 (up from seven), heel excluded. The one sourced, subject-matched gas mandate this model can carry \u2014 and the M54 retrial's subject, per the M50.5 re-scope."
+  },
+  "korea_dec_observed_mt": 4.9,
+  "retrial": {
+    "model_path": [
+      1.1281,
+      1.1281,
+      1.1281,
+      1.1281,
+      1.1281,
+      1.1281,
+      1.1281,
+      1.1281,
+      1.1281,
+      1.1281,
+      1.1281,
+      4.9034
+    ],
+    "floor_held_all_months": true,
+    "months_at_floor_exactly": 11,
+    "verdict": "law explains the floor, not the level"
+  },
+  "control": {
+    "twin_path": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      4.9034
+    ],
+    "cost_of_mandate": 89.8595,
+    "largest_price_move": [
+      0.196131,
+      "south_korea",
+      "lng"
+    ],
+    "largest_price_move_away_from_korea": [
+      0.0,
+      "united_kingdom",
+      "lng"
+    ],
+    "japan_crude_path_unchanged": true
+  },
+  "shadow_price": {
+    "records": [
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 1,
+        "column_dual": 11.012966666666669,
+        "mandate_dual": 11.012966666666669,
+        "governs": true
+      },
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 2,
+        "column_dual": 17.254166666666666,
+        "mandate_dual": 17.254166666666666,
+        "governs": true
+      },
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 3,
+        "column_dual": 17.254166666666666,
+        "mandate_dual": 17.254166666666666,
+        "governs": true
+      },
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 4,
+        "column_dual": 17.254166666666666,
+        "mandate_dual": 17.254166666666666,
+        "governs": true
+      },
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 5,
+        "column_dual": 17.254166666666666,
+        "mandate_dual": 17.254166666666666,
+        "governs": true
+      },
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 6,
+        "column_dual": 0.0,
+        "mandate_dual": 0.0,
+        "governs": true
+      },
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 7,
+        "column_dual": 0.0,
+        "mandate_dual": 0.0,
+        "governs": true
+      },
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 8,
+        "column_dual": 0.0,
+        "mandate_dual": 0.0,
+        "governs": true
+      },
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 9,
+        "column_dual": -1.0658141036401503e-14,
+        "mandate_dual": -1.0658141036401503e-14,
+        "governs": true
+      },
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 10,
+        "column_dual": 0.0,
+        "mandate_dual": 0.0,
+        "governs": true
+      },
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 11,
+        "column_dual": 0.0,
+        "mandate_dual": 0.0,
+        "governs": true
+      },
+      {
+        "node": "south_korea",
+        "commodity": "lng",
+        "store": "terminal_tanks",
+        "month": 12,
+        "column_dual": 133.82276666666667,
+        "mandate_dual": 0.0,
+        "governs": false
+      }
+    ],
+    "referee_measured": 80.029633,
+    "referee_dual_sum": 80.029633,
+    "referee_gap": 1.5142859410843812e-08,
+    "reading": "deep-empty months price at the full cryo rent (17.2542/t-month); December's column dual belongs to the closing bound, mandate 0"
+  },
+  "rider": {
+    "curve": [
+      {
+        "hazard": 0.0,
+        "winter_mean_mt": 1.1281,
+        "lng_path": [
+          1.128,
+          1.128,
+          1.128,
+          1.128,
+          1.128,
+          1.315,
+          4.4,
+          6.463,
+          9.509,
+          11.174,
+          12.471,
+          10.217
+        ],
+        "cost": 36335.4518,
+        "unmet_mt": 0
+      },
+      {
+        "hazard": 0.02,
+        "winter_mean_mt": 1.1281,
+        "lng_path": [
+          1.128,
+          1.128,
+          1.128,
+          1.128,
+          1.128,
+          1.315,
+          4.4,
+          6.463,
+          9.509,
+          11.174,
+          12.471,
+          10.217
+        ],
+        "cost": 37292.0254,
+        "unmet_mt": 0
+      },
+      {
+        "hazard": 0.05,
+        "winter_mean_mt": 3.2751,
+        "lng_path": [
+          3.938,
+          2.944,
+          2.944,
+          2.944,
+          2.944,
+          2.944,
+          4.4,
+          6.463,
+          9.509,
+          11.174,
+          12.471,
+          10.217
+        ],
+        "cost": 37516.2024,
+        "unmet_mt": 0
+      },
+      {
+        "hazard": 0.06,
+        "winter_mean_mt": 7.0946,
+        "lng_path": [
+          6.171,
+          7.557,
+          7.557,
+          7.557,
+          7.557,
+          8.171,
+          11.256,
+          13.319,
+          15.996,
+          17.127,
+          18.423,
+          10.217
+        ],
+        "cost": 38573.5526,
+        "unmet_mt": 0
+      },
+      {
+        "hazard": 0.07,
+        "winter_mean_mt": 11.8649,
+        "lng_path": [
+          10.471,
+          12.537,
+          12.587,
+          13.174,
+          12.362,
+          15.213,
+          18.298,
+          20.36,
+          22.811,
+          24.476,
+          25.772,
+          10.217
+        ],
+        "cost": 39766.0913,
+        "unmet_mt": 0
+      },
+      {
+        "hazard": 0.08,
+        "winter_mean_mt": 11.9854,
+        "lng_path": [
+          10.471,
+          12.537,
+          12.948,
+          14.527,
+          15.003,
+          18.221,
+          21.306,
+          23.231,
+          25.681,
+          27.347,
+          28.643,
+          10.217
+        ],
+        "cost": 40216.2763,
+        "unmet_mt": 0
+      },
+      {
+        "hazard": 0.1,
+        "winter_mean_mt": 11.9854,
+        "lng_path": [
+          10.471,
+          12.537,
+          12.948,
+          14.527,
+          16.251,
+          19.618,
+          22.703,
+          24.765,
+          27.812,
+          29.477,
+          30.774,
+          10.217
+        ],
+        "cost": 40519.2404,
+        "unmet_mt": 0
+      }
+    ],
+    "implied_hazard_interval": [
+      0.0592578125,
+      0.059296875
+    ]
+  },
+  "sensitivity": {
+    "obligation_+20%": [
+      0.05926513671875,
+      0.059267578125
+    ],
+    "obligation_-20%": [
+      0.059296875,
+      0.063046875
+    ],
+    "lng_carry_+20%": [
+      0.07054687500000001,
+      0.074296875
+    ],
+    "lng_carry_-20%": [
+      0.0442578125,
+      0.046757812499999996
+    ]
+  },
+  "what_this_does_not_fix": [
+    "the planner is still a SINGLE objective: the obligation is a constraint on a collective plan, not a nation choosing for itself \u2014 a mandate explains the level it names, never the motive for holding more",
+    "the retrial's non-circular content is the RULE (9 days, sourced independently); the December level is curated into the dataset and is quoted only as context",
+    "japan's observed hold remains explained by NO law (sourced absence, meti_aperc_2025) \u2014 fear and commerce, which Phase 10 priced and this phase does not touch",
+    "obligations that change with the year (korea's 2026-05-29 cut to 20 days) are outside a single-year world"
+  ],
+  "runtime_seconds": 724.3
+}

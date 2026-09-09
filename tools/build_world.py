@@ -136,6 +136,147 @@ SOURCES = {
                     "effective 2026-05-29 as part of the IEA action for "
                     "the 2026 event)",
     },
+    "timesca_kz_rail_2026": {
+        "title": "The Times of Central Asia — 'Transforming Kazakhstan's "
+                 "Railways': Dostyk-Alashankou 'current capacity of 20 million "
+                 "tons annually'; 'Together with Dostyk, the two stations "
+                 "handle 28 million tons annually' (with Khorgos-Altynkol)",
+        "url": "https://timesca.com/transforming-kazakhstans-railways-"
+               "strategic-infrastructure-for-regional-and-global-"
+               "connectivity/",
+        "published": "Times of Central Asia feature",
+        "retrieved": "2026-09-07",
+        "used_for": "the caspian__china overland ceiling. TIER: a named "
+                    "publication fetched and read directly; not an operator "
+                    "or regulator (Kazakhstan Temir Zholy and railfreight.com "
+                    "returned 403). Likely stale on the low side — later "
+                    "reporting puts 2025 volume at ~32 Mt.",
+    },
+    "aztransit_rail_2026": {
+        "title": "Azerbaijan Transport and Communications Council "
+                 "(transit.gov.az) — Railways: Baku-Tbilisi-Kars 'the annual "
+                 "freight capacity increased from 1 million to 5 million "
+                 "tons' after the 2024 Georgian-section rebuild",
+        "url": "https://transit.gov.az/en/transportation-systems/railways",
+        "published": "government transport council page",
+        "retrieved": "2026-09-08",
+        "used_for": "the caspian__turkey overland ceiling. TIER: GOVERNMENT "
+                    "PRIMARY SOURCE, fetched directly; corroborated by the "
+                    "Kazakh ministry's press service via The Astana Times "
+                    "(2026-06-03). Azerbaijan Railways' own BTK page "
+                    "returned 403.",
+    },
+    "investingeorgia_2026": {
+        "title": "Invest in Georgia (government investment agency) — "
+                 "Infrastructure: 'Georgian railway currently has around 30 "
+                 "mln t/year capacity'; Poti 'total throughput of the Port "
+                 "is 18 million tons per year'",
+        "url": "https://www.investingeorgia.org/georgia-at-a-glance/"
+               "infrastructure/",
+        "published": "government agency page",
+        "retrieved": "2026-09-08",
+        "used_for": "the rail half of the caspian__europe_med overland "
+                    "ceiling. TIER: a government agency, fetched directly; "
+                    "'around 30' is approximate. Georgian Railway's own site "
+                    "carries no capacity figure; the UNESCAP deck and the "
+                    "Logistics Cluster assessment (which puts the binding "
+                    "Zestafoni-Khashuri section at 27 Mt) were unreachable.",
+    },
+    "azmoe_supsa_2026": {
+        "title": "Ministry of Energy of the Republic of Azerbaijan — oil "
+                 "transportation: Baku-Supsa (Western Route Export) pipeline "
+                 "'150,000 barrels per day (20,000 tons/day)', 833 km, to "
+                 "'the Supsa port on the Black Sea coast of Georgia', in "
+                 "operation since April 1999; Baku-Novorossiysk '100,000 "
+                 "barrels per day (13,500 tons/day)'",
+        "url": "https://minenergy.gov.az/en/neft/baki-novorossiysk-neft-kemeri",
+        "published": "ministry information page",
+        "retrieved": "2026-09-08",
+        "used_for": "the pipeline half of the caspian__europe_med overland "
+                    "ceiling: 20,000 t/day x 365 = 7.3 Mt/yr. TIER: "
+                    "GOVERNMENT PRIMARY SOURCE, fetched directly. Trade "
+                    "press reports the line idle from spring 2022 until "
+                    "SOCAR took it over in June 2026; physical capacity is "
+                    "carried and the LP decides its use.",
+    },
+    "intermodalnews_rzd_2024": {
+        "title": "IntermodalNews EU (2024-02-20) — 'Growing rail freight "
+                 "traffic between China and Russia causes congestion at "
+                 "border terminals': '43.9 million tonnes of freight were "
+                 "transported by rail through border crossings on the "
+                 "Sino-Russian border and through Mongolia' (2023); "
+                 "Grodekovo-Suifenhe 7.5 Mt; Nizhneleninskoye-Tongjiang "
+                 "3 Mt in its first year",
+        "url": "https://intermodalnews.eu/2024/02/20/growing-rail-freight-"
+               "traffic-between-china-and-russia-causes-congestion-at-"
+               "border-terminals/",
+        "published": "2024-02-20",
+        "retrieved": "2026-09-08",
+        "used_for": "the russia__china overland ceiling, basis "
+                    "observed_peak. TIER: trade press fetched and read "
+                    "directly, reporting RZD's own figures. Deliberately "
+                    "NOT the 174 Mt 'on connections with China' RZD figure "
+                    "(Interfax, also fetched), which includes rail to the "
+                    "Pacific ports and is the Kozmino trap in a rail "
+                    "costume. China Railway's Manzhouli page reset the "
+                    "connection twice; the IRJ crossing-capacity article "
+                    "returned 403.",
+    },
+    "tass_amur_2022": {
+        "title": "TASS (2022-11-16) — 'Russia, China launch traffic on the "
+                 "first-ever railway bridge across Amur River': 'The "
+                 "maximum throughput of the bridge will be up to 20 million "
+                 "tons of cargo per year'",
+        "url": "https://tass.com/economy/1537747",
+        "published": "2022-11-16",
+        "retrieved": "2026-09-08",
+        "used_for": "the CONSERVATISM note on the russia__china ceiling: "
+                    "the Amur bridge alone is designed for 20 Mt/yr and "
+                    "moved 3 Mt in 2023, so the corridor's capacity sits "
+                    "well above its 2023 observed total. Corroborated by "
+                    "railway-technology.com ('21Mt') and Interfax ('20 "
+                    "million to 24 million tonnes in both directions'), "
+                    "both fetched directly.",
+    },
+    "cer_crude_rail_2018": {
+        "title": "Canada Energy Regulator, Market Snapshot (2018) — 'Major "
+                 "crude oil rail loading terminals in the Western Canadian "
+                 "Sedimentary Basin': 'The WCSB has approximately 1.2 "
+                 "million barrels per day (MMb/d) of crude rail loading "
+                 "capacity'",
+        "url": "https://www.cer-rec.gc.ca/en/data-analysis/energy-markets/"
+               "market-snapshots/2018/market-snapshot-major-crude-oil-rail-"
+               "loading-terminals-in-western-canadian-sedimentary-basin.html",
+        "published": "2018",
+        "retrieved": "2026-09-07",
+        "used_for": "the crude half of the canada__united_states overland "
+                    "ceiling: 1.2 MMb/d = 59.7544 Mt/yr, basis authority. "
+                    "TIER: GOVERNMENT REGULATOR, fetched directly. Loading "
+                    "capacity, not border-crossing capacity — the most "
+                    "crude that could be put on rail at all. Actual "
+                    "crude-by-rail exports were 77.2 Mb/d in 2025 (CER).",
+    },
+    "statcan_rail_2025": {
+        "title": "Statistics Canada, The Daily (2026-02-24) — 'Railway "
+                 "carloadings, December 2025': 'Canadian railways moved a "
+                 "total of 376.6 million tonnes of freight during 2025'; "
+                 "wheat 'reach 31.1 million tonnes in 2025'; 'other cereal "
+                 "grains grew 23.4%, from 6.3 million tonnes in 2024 to 7.8 "
+                 "million tonnes in 2025'; traffic received from US "
+                 "connections 39.3 Mt",
+        "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260224/"
+               "dq260224c-eng.htm",
+        "published": "2026-02-24",
+        "retrieved": "2026-09-08",
+        "used_for": "the grain half of the canada__united_states overland "
+                    "ceiling: 31.1 + 7.8 = 38.9 Mt, basis observed_peak. "
+                    "TIER: NATIONAL STATISTICAL AGENCY, fetched directly. "
+                    "These are loadings to ALL destinations — most Canadian "
+                    "grain rails to Canadian ports for export by sea — so "
+                    "the figure bounds the US-bound share generously. No "
+                    "outbound-to-US rail tonnage is published in the Daily; "
+                    "the BTS transborder pages returned 403.",
+    },
     "cer_pipelines_2026": {
         "title": "Canada Energy Regulator, Pipeline Profiles — Enbridge "
                  "Canadian Mainline ('The nameplate capacity from Gretna "
@@ -3084,38 +3225,81 @@ NOT_SEA = {
 # still a vast improvement on infinity, and the overstatement is on the face
 # of the note rather than hidden. Narrowing it is a curation decision for the
 # human, exactly as M8's shares were.
-OVERLAND_CAPACITY = {}
-
-# M58.9 REVERTED on 2026-09-08, at the human's instruction, and the
-# instruction was right. The Kazakhstan-China ceiling below is SOURCED and
-# CORRECT — it is kept here, wired into nothing, so the next pass has it
-# ready — but capping ONE lane of five did not bound the system. Every
-# tonne it squeezed off caspian__china reappeared on caspian__europe_med
-# (0.000 -> 20.498 Mt), which has no ceiling, so the implausibility MOVED
-# instead of reducing: 20.5 Mt of crude on a corridor that moves ~5 Mt of
-# everything. A partial cap creates a flow that is no better than the one
-# it removes, and it does so in the model's own baseline.
+# M59 — ALL FIVE, AS ONE MILESTONE. M58.9 capped one lane and every
+# displaced tonne went straight onto an uncapped neighbour; the human
+# reverted it with the instruction "until you can source the rest", and
+# this is the rest. Every figure below was fetched and read DIRECTLY;
+# tiers are stated per lane; the failed hunts are in DATA_NOTES M59.
 #
-# THE SOURCED FIGURE, held for when the set can be completed:
-#
-#   caspian__china  28.0 Mt/yr  timesca_kz_rail_2026 (fetched directly)
-#     "Together with Dostyk, the two stations handle 28 million tons
-#     annually" (Dostyk-Alashankou + Khorgos-Altynkol); Dostyk alone has
-#     a "current capacity of 20 million tons annually". Share 1.0 by
-#     construction — a corridor figure covering ALL freight, which
-#     overstates crude and grain's access. Reporting since puts 2025
-#     volume at ~32 Mt, above the stated capacity, so it may be stale on
-#     the low side.
-#
-# WHAT IT WOULD TAKE to switch this back on: directly-fetched capacities
-# for the other four — the Middle Corridor (caspian__europe_med), the
-# Baku-Tbilisi-Kars rail link (caspian__turkey), the Russia-China rail
-# crossings (russia__china), and Canada-US GRAIN by rail
-# (canada__united_states — note the CER's directly-fetched 1.2 MMb/d is
-# CRUDE rail loading capacity, the wrong commodity for that lane, which
-# carries grain). Then cap all five in one milestone and re-baseline once.
-# The table above is keyed by edge id and the wiring below still reads it,
-# so each lane is one sourced figure away.
+# THE SHARE IS 1.0 BY CONSTRUCTION on every lane but one. A rail corridor's
+# capacity covers ALL freight and this model carries three commodities —
+# the problem M8 met at the chokepoints and answered with
+# `capacity_real x modelled_share`. No sourced commodity split was found
+# for any corridor, so each ceiling lets crude and grain use the whole
+# corridor, which OVERSTATES their access and is written at the edge. The
+# exception is canada__united_states, whose figures are already
+# commodity-specific. Narrowing the shares is a curation decision for the
+# human, exactly as M8's were.
+OVERLAND_CAPACITY = {
+    "caspian__china": (
+        28.0, "timesca_kz_rail_2026",
+        "Kazakhstan-China rail, the two border crossings together: "
+        "'Together with Dostyk, the two stations handle 28 million tons "
+        "annually' (Dostyk-Alashankou + Khorgos-Altynkol); Dostyk alone "
+        "has a 'current capacity of 20 million tons annually'. ALL-FREIGHT "
+        "capacity, share 1.0 by construction — reality moves Kazakh crude "
+        "to China by PIPELINE (caspian__china__pipe, 17.5), so letting "
+        "this corridor carry crude at all overstates it. Reporting since "
+        "puts 2025 volume at ~32 Mt and a Dec-2025 Dostyk upgrade at +40%, "
+        "so this figure is likely STALE ON THE LOW SIDE; it is carried "
+        "because it was fetched directly and the higher figures were not."),
+    "caspian__turkey": (
+        5.0, "aztransit_rail_2026",
+        "Baku-Tbilisi-Kars railway, after the 2024 rebuild of its Georgian "
+        "section: 'the annual freight capacity increased from 1 million to "
+        "5 million tons'. All-freight, share 1.0 by construction. The BTC "
+        "PIPELINE beside it is caspian__turkey__pipe and is not in this "
+        "figure. The lane carries nothing in the baseline."),
+    "caspian__europe_med": (
+        37.3, "investingeorgia_2026",
+        "The Caspian-to-Black-Sea corridor through Georgia: Georgian "
+        "Railway ('currently has around 30 mln t/year capacity', all "
+        "freight — the link every overland tonne from the Caspian to the "
+        "Mediterranean must cross, whether or not it first crossed the "
+        "Caspian by ferry) PLUS the Baku-Supsa pipeline to the Georgian "
+        "coast ('150,000 barrels per day (20,000 tons/day)', "
+        "azmoe_supsa_2026, = 7.3 Mt/yr, crude only). 30 + 7.3 = 37.3. The "
+        "single-number ceiling lets grain use the pipe's 7.3, a small "
+        "overstatement; 'around 30' is approximate, and a search-tier "
+        "figure puts the binding rail section at 27. Baku-Supsa was "
+        "reported idle from spring 2022 until SOCAR took it over in June "
+        "2026 — physical capacity, so carried; the LP decides its use."),
+    "russia__china": (
+        43.9, "intermodalnews_rzd_2024",
+        "'43.9 million tonnes of freight were transported by rail through "
+        "border crossings on the Sino-Russian border and through Mongolia' "
+        "in 2023 — an OBSERVED corridor total, all freight, both "
+        "directions, basis observed_peak. NOT Russian Railways' 174 Mt "
+        "'on connections with China', which includes rail-to-Pacific-PORT "
+        "traffic that then sails — the Kozmino trap in a rail costume. "
+        "CONSERVATIVE: the Amur bridge (Nizhneleninskoye-Tongjiang) has a "
+        "designed 'maximum throughput of up to 20 million tons' "
+        "(tass_amur_2022) and moved only 3 Mt in 2023, so the corridor's "
+        "true capacity sits well above this observed figure; 2024 traffic "
+        "was ~8% higher. Share 1.0 by construction."),
+    "canada__united_states": (
+        98.6544, "cer_crude_rail_2018",
+        "COMMODITY-MATCHED, the one lane where the share problem does not "
+        "arise: the most crude and grain Canada could put on rail in a "
+        "year. Crude: the CER's 'approximately 1.2 million barrels per day "
+        "(MMb/d) of crude rail loading capacity' in the WCSB = 59.7544 "
+        "Mt/yr (loading capacity, basis authority). Grain: Statistics "
+        "Canada's 2025 rail carloadings, wheat 31.1 Mt + other cereal "
+        "grains 7.8 Mt = 38.9 Mt (statcan_rail_2025; OBSERVED loadings to "
+        "all destinations, basis observed_peak — most goes to Canadian "
+        "ports, so this bounds the US-bound share generously). Sum "
+        "98.6544. Trucks are not in it; the lane runs at ~28% of this."),
+}
 
 # searoute's passage names -> this project's chokepoint ids. searoute also
 # reports 'gibraltar' and 'northwest'; this model carries neither, so they are

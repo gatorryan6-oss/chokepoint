@@ -18,6 +18,21 @@ Entry format:
 
 ## Current state
 
+- **M59 (2026-09-08): ALL FIVE OVERLAND LANES CAPPED AS A SET, every
+  figure fetched directly — the milestone the M58.9 revert asked for.**
+  caspian__china 28.0, caspian__turkey 5.0, caspian__europe_med 37.3,
+  russia__china 43.9, canada__united_states 98.65 Mt/yr; three of the
+  five at GOVERNMENT tier. **Twelve ceilings, zero recollections** now
+  bound the overland network. The flows are the SAME as M58.9's — 20.6
+  Mt of Caspian crude still goes west through Georgia — but the claim
+  is different: that flow now sits at 55% of a sourced 37.3 Mt with
+  every neighbour bounded, where at M58.9 it sat on an infinite lane.
+  **The system is bounded.** RZD's 174 Mt 'on connections with China'
+  was refused as the port trap in a rail costume (it counts rail to
+  Kozmino that then sails); the CER's crude-rail figure, refused at
+  M58.9 for the wrong commodity, is now the crude half of a
+  commodity-matched Canada-US ceiling. Share 1.0 on four edges, stated.
+  The M58.9 open problem is CLOSED.
 - **M58.9 WAS REVERTED on 2026-09-08 at the human's instruction, and
   the call was right.** A ceiling is not a fact standing on its own —
   it is a constraint whose effect is decided by what sits beside it.
@@ -5531,3 +5546,112 @@ STOPS HERE for the human's confirmation before Phase 13.**
     figure it backed, so the provenance census cannot count a source
     nothing uses. The figure itself lives in the builder's comment,
     which is the M50/M56 "staged, wired into nothing" pattern.
+
+
+## 2026-09-08 — M59: The overland lanes, capped as a set
+
+- Shipped: ceilings on **all five overland lanes** — caspian__china
+  28.0, caspian__turkey 5.0, caspian__europe_med 37.3, russia__china
+  43.9, canada__united_states 98.6544 Mt/yr — every figure fetched and
+  read directly, eight source registry entries stating their tiers,
+  `OVERLAND_CAPACITY` wired in; `snapshots/current.json` re-frozen at
+  **36,356.2599**; every scorecard regenerated with the pre-M59 set
+  archived under `snapshots/pre_m59/`. Suite green (323 passed, 5 skipped); `verify.py
+  --restart` PASS. **This is the milestone the M58.9 revert asked for:
+  one pass that sources all five and re-baselines once.**
+- **TWELVE CEILINGS, ZERO RECOLLECTIONS.** Seven pipelines (M58.5–M58.8)
+  and five overland corridors (this) now bound the model's overland
+  network, and not one is remembered. Three of the five new ones are at
+  GOVERNMENT tier (Azerbaijan's transport council for BTK; Georgia's
+  investment agency plus Azerbaijan's energy ministry for the Georgian
+  corridor; Canada's regulator plus its statistical agency for the
+  Canada–US lane); the other two are named publications consulted
+  directly. The rule that kept four lanes uncapped at M58.9 — no ceiling
+  from a search summary — held; the hunt went further.
+- **THE SAME FLOWS AS M58.9, AND A DIFFERENT CLAIM.** Bill +20.81 (all
+  but 0.78 freight), nine lanes, 41.3 Mt rerouted — and the overflow
+  lands where it landed at M58.9: 20.6 Mt of Caspian crude leaves the
+  Kazakhstan–China rail corridor and goes west through Georgia. What
+  changed is what the dataset ASSERTS about that flow. At M58.9 it sat
+  on an infinite lane, which the revert rightly called a different
+  error. Now it sits at **55% of a sourced 37.3 Mt** and every lane it
+  could spill onto is bounded too. **The system is bounded.** Whether
+  20.6 Mt of Caspian crude WOULD transit Georgia is economics the LP
+  answers by cost; whether it COULD is physics the dataset now answers
+  with a source.
+- **THE LANE THAT BINDS IS THE ONE THAT WAS PHYSICALLY IMPOSSIBLE.**
+  caspian__china wanted 48.5 Mt of crude and grain through a corridor
+  that moves 28 Mt of everything; it now carries 16.0 + 12.0 exactly at
+  its ceiling, and the pipe beside it (17.5) is saturated too — the
+  Kazakhstan–China border binds in both modes, both sourced.
+- **THE PORT TRAP, IN A RAIL COSTUME.** RZD's 174 Mt "on connections
+  with China" (Interfax, fetched directly, the operator's own figure)
+  was REFUSED: RZD's own Q1 release counts traffic "through our railway
+  border crossings AND PORTS", so it includes crude and coal railed to
+  Kozmino and Vostochny that then SAIL to China — M58.5's ESPO-trunk
+  error in a railway uniform. Carried instead: 43.9 Mt through the
+  border crossings (2023), a quarter of it. **The endpoint test has now
+  fired three times across M58.5–M59 and been avoided twice; it is a
+  rule.**
+- **THE SUBJECT TRAP, RESOLVED.** M58.9 refused the CER's 1.2 MMb/d
+  crude rail loading capacity because canada__united_states carries
+  GRAIN. M59 uses it correctly, as the crude half of a COMMODITY-MATCHED
+  ceiling paired with Statistics Canada's 2025 grain rail loadings
+  (31.1 wheat + 7.8 other cereals = 38.9). The one lane where the share
+  problem does not arise.
+- **THE SHARE PROBLEM, stated on four edges.** No sourced commodity
+  split exists for any corridor, so four ceilings carry share 1.0 —
+  crude and grain may use the whole corridor — which OVERSTATES their
+  access and is written at each edge. M8's `capacity_real x
+  modelled_share` is the pattern that would narrow it; that is a
+  curation decision for the human, as M8's shares were.
+- **THE HONEST LIMITS, all on the edges**: caspian__china is likely
+  STALE LOW (28 fetched; ~32 observed 2025 and a +40% Dostyk upgrade
+  reported, neither reachable) and over-constrains that lane by up to a
+  quarter; russia__china is CONSERVATIVE the other way (2023 observed,
+  with the Amur bridge designed for 20 Mt/yr and moving 3); Georgian
+  Railway's "around 30" is approximate; Baku–Supsa was commercially idle
+  in the baseline year and is carried as physical capacity; Canada's
+  grain figure is loadings to ALL destinations and bounds the US-bound
+  share very generously.
+- **A CLEAN FINDING MOVED, and the probe says why.** M36's "2022 is
+  knowledge-insensitive TO THE DIGIT" — 0.0000 at every milestone since
+  — reads **0.0578** after the ceilings, far above tie-break noise, so it
+  was chased. Before M59 no overland lane was at its ceiling in any
+  month and the foresight and announced-at-onset plans were IDENTICAL
+  cell for cell; after, **33 lane-months bind** (caspian__china every
+  month, canada__united_states in month 1 as a seasonal grain spike hits
+  98.65) and the plans differ in exactly THREE grain cells — 2.97 Mt
+  annualised swapped between two near-tied grain routes, which the
+  announcement date resolves differently. **The substance of M36
+  survives and the test now asserts it directly**: unmet is zero under
+  both calendars and the reserve draws the identical volume on the
+  identical schedule. A no-scarcity event still gives foresight nothing
+  to do WITH THE RESERVE; a binding rail ceiling puts a tiny price on
+  grain TIMING. The direction test is re-pinned to the measured 0.0578
+  with a write-up and gains three reserve-behaviour assertions.
+- **Pins re-pinned with reasoning in place** (the M31/M53 pattern), all
+  the same arithmetic: Suez freight 12,295.7 → 12,308.1 and the 2022
+  bill 44,913.4 → 44,934.2 (the ceilings' +20.8), the M3.5 documentary
+  dual split (sum still **983.2133, the seventh dataset running**), the
+  foresight direction test (above), and **the 2022 release's marginal
+  producer, kuwait → iraq**: with 20.6 Mt of Caspian crude arriving in
+  europe_med through Georgia, the Gulf suppliers re-sort at Europe's
+  margin — iraq −1.527 → −8.325, kuwait −15.487 → out of the top four,
+  **russia enters at −6.300** — and the release stands in for Iraq's
+  barrel once more, as at M25. Displaced equals drawn exactly, 24.5566,
+  on both worlds.
+- Deferred: nothing.
+- Open bugs: none. The M58.9 open problem ("the overland system is not
+  bounded") is CLOSED.
+- Decisions:
+  * **The revert's condition was the right one, and it was met before
+    a single ceiling went back in.** All five landed at direct-fetch
+    tier or none would have.
+  * **Observed throughput is an acceptable ceiling basis for a rail
+    corridor** — `observed_peak`, the same label the chokepoints carry —
+    when no nameplate exists, stated as such and made conservative by
+    the design capacity of any link known to be under-used.
+  * **A sum of commodity-specific maxima is a valid single-number
+    ceiling** for a lane carrying those commodities, and is preferred
+    to a corridor total wherever both halves can be sourced.

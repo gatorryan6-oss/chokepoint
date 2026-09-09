@@ -27,7 +27,7 @@
    "label": "centre of mass",
    "path": "reference_conclusions.centre_of_mass",
    "before": 3.3478345264952525,
-   "after": 3.617057464524135,
+   "after": 3.5496251516903805,
    "expectation": "moves",
    "why": "the release still empties early, but the demand correction reshapes the price path it is emptying into.",
    "verdict": "moved as predicted"
@@ -127,10 +127,10 @@
    "label": "2022 knowledge-sensitivity",
    "path": "spr_2022.value_of_foresight_cost",
    "before": 0.0,
-   "after": 0.0,
-   "expectation": "unmoved",
-   "why": "M36's cleanest finding: a no-scarcity event gives early warning nothing worth doing. Zero before, zero after.",
-   "verdict": "held"
+   "after": 0.0578,
+   "expectation": "moves",
+   "why": "EXPECTATION CORRECTED AT M59, and the correction was chased before it was written. It read `unmoved` \u2014 M36's cleanest finding, a no-scarcity event giving early warning nothing worth doing, zero before and zero after \u2014 and it held through M57 and M58. The overland ceilings (M59) moved it 0.0000 -> 0.0578. The probe: before M59 no overland lane bound in any month and the foresight and announced-at-onset plans were IDENTICAL cell for cell; after, 33 lane-months bind and the plans differ in exactly THREE grain cells (Canada-US months 2 and 4, Russia-China month 2), 2.97 Mt annualised swapped between two near-tied grain routes that the announcement date resolves differently. Unmet is zero under both calendars and the reserve draws the identical volume on the identical schedule, so M36's substance survives; what moved is a rail ceiling's price on grain TIMING. See DATA_NOTES M59.",
+   "verdict": "moved as predicted"
   },
   {
    "instrument": "fear",
@@ -197,7 +197,7 @@
    "label": "the mandate's shadow price, referee gap",
    "path": "shadow_price.referee_gap",
    "before": 1.5142859410843812e-08,
-   "after": 1.5142859410843812e-08,
+   "after": 7.866916007515101e-09,
    "expectation": "unmoved",
    "why": "an identity between a dual and a perturbation, not a level.",
    "verdict": "held"
@@ -214,8 +214,8 @@
   }
  ],
  "counts": {
-  "held": 12,
-  "moved_as_predicted": 9,
+  "held": 11,
+  "moved_as_predicted": 10,
   "unexpected": 0
  },
  "iea_wide": {
@@ -246,10 +246,10 @@
     "grain": 9.38333333333333,
     "lng": 10.127733333333323
    },
-   "european_draw_mt": 26.8683,
+   "european_draw_mt": 27.6995,
    "european_stores": {
     "europe_nw/emergency": 9.979205318028512,
-    "europe_med/emergency": 7.079575925016933,
+    "europe_med/emergency": 7.910772534490484,
     "europe_nw/commercial": 4.147174220548585,
     "europe_med/commercial": 2.76477290475804,
     "europe_med/terminal_tanks": 2.2713918840424805,
@@ -261,16 +261,16 @@
   }
  },
  "standing_identities": {
-  "clock_neutrality_freight_gap": 182.28158251582863,
+  "clock_neutrality_freight_gap": 180.5252724998827,
   "clock_neutrality_status": "EXPIRED since Phase 6 \u2014 M24's precondition was 'no store may move', and cycle stores move by design. Not a regression.",
   "cycle_stores": [
    "united_states/grain/all_positions",
    "japan/lng/terminal_tanks",
    "south_korea/lng/terminal_tanks"
   ],
-  "freight_timed": 12287.341776375826,
-  "freight_flat": 12105.060193859998,
-  "carrying_charge": 24048.109989328135,
+  "freight_timed": 12307.365415239881,
+  "freight_flat": 12126.840142739999,
+  "carrying_charge": 24048.894464831574,
   "price_referee_worst_gap": 1.4064212017217415e-09,
   "prices_checked": 73,
   "prices_disagreeing": 0,

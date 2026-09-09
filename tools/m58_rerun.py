@@ -111,9 +111,21 @@ ROWS = [
      "hormuz_2026.headline.value_of_foresight_unmet_mt", "moves",
      "it is the gap that warning buys you out of, and the gap moved."),
     ("foresight", "2022 knowledge-sensitivity",
-     "spr_2022.value_of_foresight_cost", "unmoved",
-     "M36's cleanest finding: a no-scarcity event gives early warning "
-     "nothing worth doing. Zero before, zero after."),
+     "spr_2022.value_of_foresight_cost", "moves",
+     "EXPECTATION CORRECTED AT M59, and the correction was chased before "
+     "it was written. It read `unmoved` — M36's cleanest finding, a "
+     "no-scarcity event giving early warning nothing worth doing, zero "
+     "before and zero after — and it held through M57 and M58. The "
+     "overland ceilings (M59) moved it 0.0000 -> 0.0578. The probe: "
+     "before M59 no overland lane bound in any month and the foresight "
+     "and announced-at-onset plans were IDENTICAL cell for cell; after, "
+     "33 lane-months bind and the plans differ in exactly THREE grain "
+     "cells (Canada-US months 2 and 4, Russia-China month 2), 2.97 Mt "
+     "annualised swapped between two near-tied grain routes that the "
+     "announcement date resolves differently. Unmet is zero under both "
+     "calendars and the reserve draws the identical volume on the "
+     "identical schedule, so M36's substance survives; what moved is a "
+     "rail ceiling's price on grain TIMING. See DATA_NOTES M59."),
     # --- M40, the fear -----------------------------------------------
     ("fear", "implied fear (midpoint)",
      "implied_p_midpoint", "moves",

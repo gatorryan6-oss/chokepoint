@@ -609,8 +609,15 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # folded in the Baltic Pipeline System — which runs to TANKER
     # TERMINALS, not into Europe. 17.914 Mt of Russian crude sails
     # instead of piping. Freight +8.07; the rent half unmoved again.
-    assert bill["freight_before"] == pytest.approx(12295.7, abs=0.1)
-    assert bill["freight_after"] == pytest.approx(12572.1, abs=0.1)
+    # RE-PINNED at M59 (12,295.7 -> 12,308.1): all five OVERLAND lanes
+    # ceilinged as a SET from directly-fetched figures. caspian__china
+    # binds at 28 Mt/yr and 20.6 Mt of Caspian crude goes west through
+    # Georgia instead -- the same reroute M58.9 produced and the revert
+    # undid, now inside a sourced 37.3 Mt ceiling rather than on an
+    # infinite lane. Freight +20.0; rent +0.78 (a grain-silo timing
+    # shift of a tenth of a tonne).
+    assert bill["freight_before"] == pytest.approx(12308.1, abs=0.1)
+    assert bill["freight_after"] == pytest.approx(12570.7, abs=0.1)
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
         "the freight percentage must be larger than the rent-diluted one; "
@@ -624,7 +631,7 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # RE-PINNED at M58.5 (2.50 -> 2.32): Suez still costs the same
     # detour, but the freight half of the bill grew by the ESPO
     # reroute, so the same detour is a smaller share of it.
-    assert bill["freight_pct"] == pytest.approx(2.25, abs=0.05)
+    assert bill["freight_pct"] == pytest.approx(2.08, abs=0.05)
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -663,7 +670,11 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # the Druzhba ceilings cost the undisturbed world. The 28.9 Mt Asian
     # LNG shortage, this test's real cargo, is unchanged for the fourth
     # data milestone running.
-    assert vm["report"]["bill"]["after"] == pytest.approx(44913.4, abs=0.1)
+    # RE-PINNED at M59 (44,913.4 -> 44,934.2): +20.8, the overland
+    # ceilings' cost to the undisturbed world. The 28.9 Mt Asian LNG
+    # shortage, this test's real cargo, is unchanged for the sixth data
+    # milestone running.
+    assert vm["report"]["bill"]["after"] == pytest.approx(44934.2, abs=0.1)
     b = vm["report"]["bill"]
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (
