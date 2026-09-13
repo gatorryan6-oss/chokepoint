@@ -4450,3 +4450,245 @@ def test_verify_locations_refuses_what_it_cannot_measure():
     frm = min(f for f, _v in st.authorizations)
     with pytest.raises(shock.ScenarioError, match="already authorised"):
         shock._pin_store(released, nid, comm, st.label, st.capacity, frm)
+
+
+# ===================================================================== #
+#  M62 — THE POOLING PREMIUM, and what it is made of
+# ===================================================================== #
+
+def test_verify_locations_refuses_a_solution_it_cannot_difference():
+    """A pin's penalty is `solve(pinned).total_cost - solution.total_cost`,
+    so the two sides have to be the same question.
+
+    A hedged Solution's total is an EXPECTED value over branches and a
+    surprise's is a stitched one; differencing either against a plain
+    foresight re-solve would produce a number that means nothing and
+    could come back negative for a reason that is not a bug. Added at
+    M62, when the pooling premium needed the hedged path and this was the
+    hole it would have fallen into."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    solver = _module_or_skip("engine.solver", "M2")
+    scn = _hormuz_scn()
+    if solver.periods_of(world) < 3:
+        pytest.skip("needs a clock")
+
+    hedged = shock.solve_hedged(world, [
+        {"probability": 0.9, "scenario": None},
+        {"probability": 0.1, "scenario": scn}], 3)
+    with pytest.raises(shock.ScenarioError, match="HEDGED"):
+        shock.verify_locations(world, hedged)
+
+    surprise = shock.solve_surprise(world, scn, 3)
+    with pytest.raises(shock.ScenarioError, match="SURPRISE"):
+        shock.verify_locations(world, surprise)
+
+
+def test_equal_cover_holds_the_total_and_respects_every_tank():
+    """M62's TWIN, checked as arithmetic before anything is solved on it.
+
+    "Every nation holds its own reserve" is EQUAL MONTHS OF COVER —
+    pro-rata by own consumption, which is the `days_of_cover` concept the
+    dataset already carries in M52's obligations. Two properties have to
+    hold or the premium measures something else:
+
+      * the allocation SUMS to the total it was given, so the premium
+        compares two worlds holding the same quantity and is a
+        measurement of ownership rather than of how much is stored (the
+        like-with-like rule M26 pinned a test against),
+      * no nation is asked to hold more than its tank, since the
+        water-filling caps and re-spreads.
+
+    And the two facts the twin has to state rather than hide: argentina
+    is excluded because it has no tank at all (M61's count correction),
+    and above the frontier the twin is INFEASIBLE rather than dear."""
+    world = _world_or_skip()
+    m62 = _module_or_skip("tools.m62_ownership", "M62")
+    cap = m62.lng_capacity(world)
+    dem = m62.lng_demand(world)
+    if not cap:
+        pytest.skip("this world holds no LNG stores")
+
+    assert set(dem) - set(cap) == {"argentina"}, (
+        "the set of LNG consumers with no tank changed. M62's twin "
+        "excludes exactly argentina and says so on its face; if another "
+        "nation joined or argentina gained a store, re-read the "
+        "exclusion instead of re-pinning it")
+
+    for total in (1.0, 4.441, 12.537, sum(cap.values())):
+        levels, rep = m62.equal_cover(world, total)
+        assert sum(levels.values()) == pytest.approx(total, abs=1e-9), (
+            f"equal_cover was given {total} and allocated "
+            f"{sum(levels.values())} — the premium would then blend "
+            "ownership with quantity")
+        for nid, lv in levels.items():
+            assert lv <= cap[nid] + 1e-9, (
+                f"{nid} was asked to hold {lv:,.4f} into a "
+                f"{cap[nid]:,.4f} Mt tank")
+        assert "argentina" not in levels
+        assert rep["frontier_mt"] > 0
+
+    # the frontier is a real edge: strict shares fit below it, not above
+    _, lo = m62.equal_cover(world, 1.0)
+    S = lo["frontier_mt"]
+    assert m62.equal_cover(world, S * 0.99)[1]["strict_feasible"]
+    assert not m62.equal_cover(world, S * 1.01)[1]["strict_feasible"]
+
+
+def test_a_national_floor_costs_supply_and_the_identity_holds():
+    """THE POOLING PREMIUM, measured live on the real dataset (two solves,
+    so it belongs in a test run; the sensitivities and the hedged reading
+    do not and live in the scorecard).
+
+    What is asserted, and each is a THEOREM or an identity rather than a
+    reading:
+
+      * THE PREMIUM IS POSITIVE. National floors are a restriction, and
+        restricting the network can never reduce total system cost — the
+        monotonicity invariant. A negative premium is the instrument,
+      * THE FOUR-WAY DECOMPOSITION CLOSES. freight + shortage + carry +
+        relay must reconstruct the bill, or the split being published is
+        not the objective's,
+      * EXTRA STOCK HELD == DEMAND NOT SERVED, tonne for tonne. A floor
+        is a lower bound, so the national world holds more than the pool
+        chose to; with the strait at its ceiling every extra stored tonne
+        is a tonne never delivered. M26's each-channel-erases-its-own-
+        volume identity, running backwards on the ownership axis,
+      * IT IS A SUPPLY COST, NOT A LOCATION COST: freight and relay
+        together FALL. Storing at home is cheaper to move than pooling
+        in china and relaying out.
+
+    NOT asserted here: the premium's magnitude (a reading that moves with
+    the dataset — the scorecard carries it with its band)."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    solver = _module_or_skip("engine.solver", "M2")
+    m62 = _module_or_skip("tools.m62_ownership", "M62")
+    scn = _hormuz_scn()
+    if solver.periods_of(world) < 3 or not m62.lng_capacity(world):
+        pytest.skip("needs a clock and LNG stores")
+
+    shocked = shock.apply(world, scn)
+    pooled = solver.solve(shocked)
+    S = m62.seam_total(pooled)
+    levels, _ = m62.equal_cover(world, S)
+    national = solver.solve(m62.pin_seam(shocked, levels))
+    d = m62.decompose(shocked, national, pooled)
+
+    assert d["premium"] > 0, (
+        f"equal national cover priced at {d['premium']:,.6f} — a floor is "
+        "a restriction and a restriction cannot make the world cheaper, "
+        "so this is the instrument and not a finding")
+    assert d["closure_gap"] <= 1e-6 * max(1.0, abs(d["premium"])), (
+        f"the decomposition misses by {d['closure_gap']:.2e}; one of the "
+        "objective's four terms is not what M62 thinks it is")
+
+    extra = m62.seam_total(national) - S
+    unmet = sum(s["volume"] for s in national.shortages)
+    assert extra > 1e-3, (
+        "the national world no longer holds MORE than the pool did. The "
+        "premium's whole mechanism was that a floor is a lower bound — "
+        "read this, do not re-pin it")
+    assert extra == pytest.approx(unmet, abs=1e-6), (
+        f"extra stock {extra:,.6f} Mt against unmet {unmet:,.6f} Mt. "
+        "M26's identity says a tonne of stock made available inside a "
+        "binding window is a tonne of demand served; backwards, a tonne "
+        "forced into a tank nobody wanted it in is a tonne never "
+        "delivered. If these have come apart, the strait is no longer at "
+        "its ceiling and the identity is off trial")
+    assert d["freight_component"] + d["relay_component"] < 0, (
+        "storing at home is no longer cheaper to MOVE. That sign is the "
+        "phase's point — the pooling premium is a supply cost, not a "
+        "location cost — so read it rather than re-pinning it")
+
+
+def test_the_pooling_premium_scorecard_direction_holds():
+    """M62's earned parts, pinned against the stored scorecard
+    (`snapshots/national_ownership_scorecard.json`; the hedged readings
+    and the sensitivities are minutes of solving).
+
+    What is pinned:
+      * the CONFIRMATION agrees with the fear scorecard it was checked
+        against — M61 changed no world, so a hedged solve at the implied
+        fear must still reproduce M40's committed seam figures,
+      * japan is STILL short of its own observed level, which is the
+        failure this phase explained rather than fixed,
+      * the frontier BRACKETS the two totals: equal national cover is
+        feasible at the stock a frightened world holds and infeasible at
+        the stock foresight holds,
+      * the shortage prices at the `switchable` LNG tranche, so it is the
+        cheapest-to-lose buyers who go without (M17 choosing),
+      * japan's own row is freight-POSITIVE — the tank is the right place
+        to store and the wrong place to pay rent,
+      * every sensitivity case keeps the premium positive.
+
+    NOT pinned: the premium itself, the implied p, or the frontier's
+    exact value — readings that move with the dataset, each carried in
+    the scorecard with what it was measured against."""
+    card = ROOT / "snapshots" / "national_ownership_scorecard.json"
+    if not card.exists():
+        pytest.skip("M62 has not been run yet")
+    stored = json.loads(card.read_text(encoding="utf-8"))
+    r = stored["rows"]
+
+    c = r["confirmation"]
+    assert c["agrees_world"] and c["agrees_japan"], (
+        f"the hedged solve at the implied fear reads world seam "
+        f"{c['world_seam_mt']} / japan {c['japan_seam_mt']} against the "
+        f"fear scorecard's {c['world_seam_stored']} / "
+        f"{c['japan_seam_stored']}. M61 changed no world, so something "
+        "moved that no milestone claimed to move — find it")
+    assert c["japan_gap_to_observed_mt"] > 1.0, (
+        "japan now holds its own observed LNG level. That is the failure "
+        "Phase 8 recorded and Phase 13 explained rather than fixed — if "
+        "it has closed, re-read M62's verdict, do not re-pin this")
+
+    f = r["premium_foresight"]
+    assert f["premium"] > 0, "a national floor made the world cheaper"
+    assert f["closure_gap"] <= 1e-6 * max(1.0, abs(f["premium"]))
+    assert f["freight_component"] + f["relay_component"] < 0, (
+        "the committed scorecard no longer shows storing at home as "
+        "cheaper to move")
+    ind = f["induced"]
+    assert ind["identity_gap_mt"] <= 1e-6, (
+        f"extra stock == unmet is off by {ind['identity_gap_mt']:.2e} Mt")
+    assert ind["price_per_tonne"] == pytest.approx(303.01, abs=0.5), (
+        f"the shortage prices at {ind['price_per_tonne']:,.2f}/t where "
+        "the dataset's `switchable` LNG tranche is 303.01. A different "
+        "price means a different set of buyers was dropped — read which")
+
+    fr = r["frontier"]
+    assert fr["implied_fear_feasible"] and not fr["foresight_feasible"], (
+        f"the frontier no longer brackets the two totals: S* = "
+        f"{fr['frontier_mt']:.4f} against a fear total of "
+        f"{fr['implied_fear_total_mt']:.4f} and a foresight total of "
+        f"{fr['foresight_total_mt']:.4f}. That bracket is the phase's "
+        "sharpest sentence — read it before re-pinning")
+    assert fr["binds_first"] == "europe_nw", (
+        f"the frontier now binds first on {fr['binds_first']}, not "
+        "europe_nw, whose tank is only its sourced STRATEGIC layer "
+        "(M31). A different binding nation means the tankage curation "
+        "moved")
+
+    jp = r["flag_reread"]["nodes"]["japan"]
+    assert jp["rest_component"] < 0, (
+        "forcing stock into japan no longer saves freight and relay. "
+        "'The right place on freight, the wrong place on rent' is M62's "
+        "mechanism for M40's observation — re-read it")
+    assert jp["carry_component"] > jp["premium"], (
+        "japan's carry no longer exceeds the whole penalty, so the rent "
+        "is no longer the binding term")
+
+    caps = f["caps"]
+    assert set(caps["blocked_by"]) == {"japan", "south_korea"}, (
+        f"the fixed-total twin is now blocked by {caps['blocked_by']}. "
+        "It was blocked by exactly the two nations whose opening levels "
+        "this project SOURCED, which is the shape of the curation "
+        "asymmetry — if that set changed, the curation did")
+
+    for label, case in r.get("sensitivity", {}).items():
+        if label == "seconds":
+            continue
+        assert case["infeasible"] or case["premium"] > 0, (
+            f"sensitivity case {label} priced a national floor at "
+            f"{case['premium']} — a restriction cannot pay")

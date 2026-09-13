@@ -1624,6 +1624,30 @@ def verify_locations(world, solution=None, through=1, step_share=0.05,
         raise ScenarioError(
             f"verify_locations was asked to pin through month {through}, "
             f"outside this world's horizon of {T}")
+    # THE REFERENCE AND THE PIN MUST BE THE SAME QUESTION. The penalty is
+    # `solver.solve(pinned).total_cost - solution.total_cost`, so a
+    # Solution built by solve_hedged (whose total is an EXPECTED value
+    # over branches) or solve_surprise (a stitched one) would be
+    # differenced against a plain foresight solve — two different
+    # questions, with a penalty that means nothing and can come back
+    # negative for a reason that is not a bug. Refused rather than
+    # measured. A hedged world's locations can still be read, with an
+    # all-year floor and the carry decomposed; `tools/m62_ownership.py`
+    # does exactly that, and says why it has to.
+    if getattr(solution, "branches", None) is not None:
+        raise ScenarioError(
+            "verify_locations was handed a HEDGED solution, whose total "
+            "cost is an expected value over branches. Pinning re-solves "
+            "with plain foresight, so the penalty would difference two "
+            "different questions. Measure the foresight world, or use an "
+            "all-year floor and decompose the carry (see "
+            "tools/m62_ownership.py).")
+    if getattr(solution, "announced", None) is not None:
+        raise ScenarioError(
+            "verify_locations was handed a SURPRISE solution (announced="
+            f"{solution.announced}), whose total cost is a stitched one. "
+            "Pinning re-solves with plain foresight, so the penalty would "
+            "difference two different questions.")
     reference = solution.total_cost
 
     def price_of(nid, comm, label, level):

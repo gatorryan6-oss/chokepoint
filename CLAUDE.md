@@ -1167,7 +1167,7 @@ need real device emulation. The direction contract is the opening
 comment of templates/map.html; the finish review's protocol artifacts
 live in .impeccable/. All behavioural pins survived: suite green
 throughout, every mode driven live to the digit.
-## What M60–M61 added (Phase 13: the nation as chooser — and the claim it retired)
+## What M60–M62 added (Phase 13: the nation as chooser — the claim it retired, and what pooling is worth)
 
 **THE LOCATION IS NOT CHOSEN — IT IS A TIE, and that retires an
 explanation this project had published twice.** M60 put four candidate
@@ -1219,3 +1219,84 @@ have been since M31's own commit — `argentina` consumes 0.7495 Mt/yr of
 LNG and has no tank. M31's notes, this file and M60's probe all said
 thirteen. Whether argentina should have a tank is a DATA question for
 the next round, at the M50/M56 standard.
+**M62 (the backtest; snapshots/national_ownership_scorecard.json): THE
+POOLING PREMIUM IS 514.76 — 1.33% OF THE BILL — AND IT IS A SUPPLY
+COST, NOT A LOCATION COST.** The twin is **EQUAL MONTHS OF COVER**
+(nation *i* holds `S x own LNG demand / world LNG demand`, total held
+FIXED, seam-window pin), which is the `days_of_cover` shape M52's
+obligations already carry. **The decomposition is FOUR-way and asserts
+its own closure** (6.8e-13): shortage **+625.77**, carry **+118.58**,
+freight **−39.92**, relay **−189.68** — a two-way carry/rest split
+reported one number where three were moving in two directions. So
+national ownership is **CHEAPER TO MOVE**: freight and relay fall
+229.60, mostly RELAY (transshipment 2,268 → 2,078 Mt), because pooling
+concentrates stock in china's spare tanks and relays it out. What it
+costs is SUPPLY. **A national obligation is a FLOOR** ("hold at least",
+never "hold exactly"), so the world holds **2.0652 Mt more** than the
+pool chose — and **EXTRA STOCK HELD == DEMAND NOT SERVED, tonne for
+tonne (gap 8.9e-16)**, M26's each-channel-erases-its-own-volume
+identity running BACKWARDS on the ownership axis. Those tonnes price at
+**303.01/t**, exactly the dataset's `switchable` LNG tranche (`captive
+core` is 613.76), so M17 drops the cheapest-to-lose buyers rather than
+a flat penalty. **The figure is a LOWER BOUND by construction**:
+floors-plus-caps is a subset of floors-only. Sensitivity: carry ±20% →
+±25.688 **symmetric** (which is *exactly its own carry component* —
+±20% of 118.58 — because the rest is shortage and shortage does not
+care what a tank costs); window ±1 month barely moves it (the seam
+prices the ONSET, M40's finding on a new quantity). **Honesty clause on
+every output: model- and event-conditional, never an estimate of what
+pooling would cost in the world.**
+
+**THE FRONTIER, the phase's sharpest sentence: above S\* = 10.1286 Mt
+equal national cover is IMPOSSIBLE, not dear** — binding first on
+europe_nw, which takes 20.0% of world LNG demand against a 2.029 Mt
+tank (M31 could source only Europe's STRATEGIC layer). The implied fear
+holds 4.441 Mt → FEASIBLE; foresight holds 12.537 Mt → NOT. **At the
+stock a frightened world chooses to hold, every nation can carry its
+own share; at the stock a world with FORESIGHT holds, it cannot.**
+
+**JAPAN'S TANK IS THE RIGHT PLACE ON FREIGHT AND THE WRONG PLACE ON
+RENT, which gives M40's observation a mechanism at last.** Forcing 1.5
+Mt (M60's node-sweep volume, so the axes compare) into japan all year
+costs 139.17 against a carry of 148.26 — the move **SAVES 9.09** in
+freight and relay; south_korea likewise (−3.71); every other nation is
+positive. Beside M60 (the location is a TIE, 0.0e+00) and M61 (ten of
+twelve tanks indeterminate): **the model leaves japan empty not because
+japan is a poor place to store, and not because a cheaper tank wins,
+but because nothing in a riskless model will pay the cryogenic rent.
+Fear buys the QUANTITY and never the ADDRESS.**
+
+**Two things the dataset said back.** (1) **The fixed-total twin is
+blocked BY THE DATA**: japan and korea are cycle stores closing at
+sourced JODI openings of **2.41x** and **3.10x** their equal-cover
+shares, so capping them there is infeasible — the two nations whose
+levels this project SOURCED already hold far more than equal cover
+while the ten unsourced hold nothing, which is M60 row (b)'s curation
+asymmetry quantified. (2) **An expectation wrong IN KIND**: the flag
+re-read cannot deliver M61's tie/cost verdict at all, because the
+hedged path allows only an ALL-YEAR floor (`_head_world` forbids an
+authorization on the baseline world) and **carry is 90–100% of every
+penalty** — the same swamping M60 measured. The clean flag verdict is
+the FORESIGHT one, already committed at M61.
+
+**And the spec's premise was void, which is recorded rather than worked
+around.** The kickoff asks M62 to re-run M40's extraction "under the
+surviving world"; M61 was outcome (a) and changed NO world, so a
+re-run returns M58.6's numbers by construction. M62 does a cheap SPOT
+CONFIRMATION instead (world seam 4.4414 vs the committed 4.441, japan
+0.0000 vs 0.0) — which turned up **a second stale constant**:
+`m60_probe.py` hardcoded `IMPLIED_P = 0.17437` where M58.5/M58.6 had
+moved the scorecard to **0.17358**. M60's headline never used it (a
+FORESIGHT pin, exactly 0.0e+00); its secondary hedged row ran at a fear
+0.0008 too high. **Fixed structurally: read it from the scorecard,
+never hardcode it** — the same answer `snapshots/leverage_census.json`
+still needs. **`verify_locations` now REFUSES a hedged or surprise
+Solution**, whose totals are an expected value and a stitched one; the
+documented workaround is an all-year floor with the carry decomposed.
+
+**What Phase 13 did NOT close, stated plainly**: japan's observed 4.803
+Mt is still unreproduced at any p, and holding stock where it is owned
+needs national ownership as a **CONSTRAINT** rather than a preference —
+a different model. The fixed-total premium stays blocked. The
+rolling-fear gap is untouched. `argentina` still consumes 0.7495 Mt/yr
+of LNG with no tank (a DATA item at the M50/M56 standard).

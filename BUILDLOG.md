@@ -18,6 +18,55 @@ Entry format:
 
 ## Current state
 
+- **M62 (2026-09-13): THE POOLING PREMIUM IS 514.76 — 1.33% OF THE
+  BILL — AND IT IS A SUPPLY COST, NOT A LOCATION COST. PHASE 13
+  CLOSES.** The twin is EQUAL MONTHS OF COVER (share = S x own LNG
+  demand / world LNG demand, total held fixed, seam-window pin), which
+  is the `days_of_cover` shape M52's obligations already have. The
+  four-way decomposition closes to **6.8e-13** with the closure
+  asserted: **shortage +625.77, carry +118.58, freight −39.92, relay
+  −189.68.** So national ownership is **CHEAPER TO MOVE** — freight and
+  relay fall 229.60, mostly RELAY (transshipment 2,268 → 2,078 Mt),
+  because pooling concentrates stock in china and relays it out. What it
+  costs is SUPPLY: a national obligation is a FLOOR, so the world holds
+  **2.0652 Mt more** than the pool chose, and **EXTRA STOCK HELD ==
+  DEMAND NOT SERVED tonne for tonne (gap 8.9e-16)** — M26's identity
+  running backwards on the ownership axis. Those tonnes price at
+  **303.01/t**, exactly the `switchable` LNG tranche, so M17 drops the
+  cheapest-to-lose buyers. A **LOWER BOUND** by construction
+  (floors+caps ⊂ floors).
+- **THE FRONTIER: above S\* = 10.1286 Mt, equal national cover is
+  IMPOSSIBLE rather than dear**, binding first on europe_nw (20.0% of
+  world LNG demand against a 2.029 Mt tank — M31 sourced only Europe's
+  strategic layer). The implied fear holds 4.441 → FEASIBLE; foresight
+  holds 12.537 → NOT. **At the stock a frightened world chooses to
+  hold, every nation can carry its own share; at the stock foresight
+  holds, it cannot.**
+- **JAPAN'S TANK IS THE RIGHT PLACE ON FREIGHT AND THE WRONG PLACE ON
+  RENT** — forcing 1.5 Mt in all year costs 139.17 against a carry of
+  148.26, so the move SAVES 9.09 in freight and relay (korea likewise,
+  −3.71; every other nation positive). With M60 (location is a TIE,
+  0.0e+00) and M61 (ten of twelve tanks indeterminate), **M40's
+  observation finally has a mechanism: the model leaves japan empty
+  because nothing riskless will pay the cryogenic rent. Fear buys the
+  QUANTITY and never the ADDRESS.**
+- **The fixed-total twin is blocked BY THE DATASET**: japan and korea
+  are cycle stores closing at sourced JODI openings of **2.41x** and
+  **3.10x** their equal-cover shares. The two nations whose levels were
+  SOURCED already hold far more than equal cover; the ten unsourced
+  hold nothing — M60 row (b)'s curation asymmetry, quantified.
+- **A second stale constant caught**, same class as M61's count:
+  `m60_probe.py` hardcoded `IMPLIED_P = 0.17437` where M58.5/M58.6 had
+  moved the scorecard to 0.17358. M60's headline never used it (a
+  FORESIGHT pin, exactly 0.0e+00); its secondary hedged row ran at a
+  fear 0.0008 too high. Fixed structurally — read it from the
+  scorecard. `snapshots/leverage_census.json` needs the same answer.
+- **`verify_locations` now REFUSES a hedged or surprise Solution** —
+  their totals are an expected value and a stitched one, so
+  differencing either against a plain foresight re-solve asks two
+  questions at once. M62 needed the hedged path and this was the hole;
+  the documented workaround is an all-year floor with the carry
+  decomposed.
 - **M61 (2026-09-13): THE CLAIM IS WITHDRAWN AND THE FLAG IS ARMED —
   the M2 determinacy discipline now covers stock LOCATION.** M40's and
   M48's "a cost-minimising WORLD planner insures COLLECTIVELY at
@@ -6176,3 +6225,142 @@ STOPS HERE for the human's confirmation before Phase 13.**
     measured.** The release would relax the floor in the very months
     the pin is meant to bind. Every shipped release starts at month 3,
     so no shipped scenario reaches it — the guard is for the next one.
+
+
+## 2026-09-13 — M62: japan's tank retried, and THE POOLING PREMIUM (PHASE 13 CLOSES)
+
+- Shipped: `tools/m62_ownership.py` →
+  `snapshots/national_ownership_scorecard.json`; four new invariant
+  tests; a hedged/surprise GUARD on M61's `verify_locations`; and
+  `tools/m60_probe.py`'s stale `IMPLIED_P` replaced by a read from the
+  scorecard. No dataset change, no new op (`VALID_OPS` stays 8), no
+  scorecard regenerated but the new one. Suite **333 passed, 5
+  skipped**; `verify.py --restart` PASS.
+- **THE SPEC CHANGED SHAPE, and it is recorded rather than worked
+  around.** The kickoff asks M62 for "M40's extraction re-run under the
+  surviving world" — written before M60 measured the location as a tie.
+  M61 was outcome (a), so it changed NO world and a full re-run returns
+  M58.6's numbers by construction. M62 does a cheap SPOT CONFIRMATION
+  instead (one hedged solve: world seam **4.4414** vs the committed
+  4.441, japan **0.0000** vs 0.0, both agreeing) and spends its solving
+  on the number the spec called the phase's headline.
+- **THE POOLING PREMIUM IS 514.76 — 1.33% OF THE BILL — AND IT IS A
+  SUPPLY COST, NOT A LOCATION COST.** The twin is EQUAL MONTHS OF COVER
+  (share = S x own LNG demand / world LNG demand, S held fixed, seam-
+  window pin), which is the `days_of_cover` shape M52's obligations
+  already have. Four-way decomposition, closing to **6.8e-13** and the
+  closure ASSERTED: **shortage +625.77, carry +118.58, freight −39.92,
+  relay −189.68.** So letting every nation hold its own reserve is
+  **CHEAPER TO MOVE** — freight and relay fall by 229.60, mostly RELAY
+  (transshipment 2,268 → 2,078 Mt), because pooling concentrates stock
+  in china's spare tanks and relays it out.
+- **AND THE IDENTITY RUNS BACKWARDS: EXTRA STOCK HELD == DEMAND NOT
+  SERVED, tonne for tonne, gap 8.9e-16 Mt.** A national obligation is a
+  FLOOR ("hold at least"), so the national world holds **2.0652 Mt
+  more** than the pool chose to — and with the strait at its ceiling
+  every extra stored tonne is a tonne never delivered. M26's
+  each-channel-erases-its-own-volume identity on the ownership axis.
+  Those tonnes price at **303.01/t**, exactly the dataset's `switchable`
+  LNG tranche (the `captive core` is 613.76), so it is the
+  cheapest-to-lose buyers who go without — M17 choosing, not a flat
+  penalty. **The headline is a LOWER BOUND by construction**:
+  floors-plus-caps is a subset of floors-only.
+- **THE FRONTIER, and it is the phase's sharpest sentence: above
+  S\* = 10.1286 Mt equal national cover is IMPOSSIBLE, not dear.** It
+  binds first on **europe_nw** (20.0% of world LNG demand against a
+  2.029 Mt tank — M31 could source only Europe's STRATEGIC layer). The
+  implied fear holds 4.441 Mt and is FEASIBLE; foresight holds 12.537 Mt
+  and is NOT. **At the stock a frightened world chooses to hold, every
+  nation can carry its own share; at the stock a world with FORESIGHT
+  holds, it cannot.**
+- **WHY THE FIXED-TOTAL TWIN CANNOT BE BUILT, and what that reveals.**
+  Capping japan and korea at their shares is infeasible: both are CYCLE
+  stores that must close the year at their sourced JODI openings, and
+  those exceed their shares — japan 5.313 vs 2.209 (**2.41x**),
+  south_korea 4.903 vs 1.584 (**3.10x**). **The two nations whose
+  opening levels this project actually SOURCED are the two already
+  holding far MORE than equal cover, while the ten whose levels were
+  never sourced hold nothing.** That is the quantitative shape of M60
+  row (b)'s curation asymmetry, and it blocks the exact twin from the
+  DATA side rather than the model side.
+- **JAPAN'S TANK IS THE RIGHT PLACE ON FREIGHT AND THE WRONG PLACE ON
+  RENT, which gives M40's observation a mechanism at last.** Forcing 1.5
+  Mt (M60's node-sweep volume, so the axes compare) into japan all year
+  costs 139.17 of which carry alone is 148.26 — the move **SAVES 9.09**
+  in freight and relay; south_korea likewise (−3.71); every other nation
+  is positive. Put beside M60 (location is a TIE, 0.0e+00) and M61 (ten
+  of twelve tanks indeterminate): **the model leaves japan empty not
+  because japan is a poor place to store, and not because a cheaper tank
+  wins, but because nothing in a riskless model will pay the cryogenic
+  rent. Fear buys the QUANTITY and never the ADDRESS.**
+- **AN EXPECTATION WRONG IN KIND, WHICH IS THE DESIGN WORKING.** The
+  flag re-read was expected to show every row of M40's location table as
+  a tie. It cannot: the hedged path allows only an ALL-YEAR floor
+  (`_head_world` forbids an authorization on the baseline world, and
+  M61's pin releases with one), and an all-year floor buys eleven months
+  of rent nobody asked for — **carry is 90–100% of every penalty in the
+  table**, the same swamping M60 measured (459.84 of 498.43). The
+  instrument cannot ask M61's question, and the scorecard says so under
+  `what_this_can_and_cannot_say` rather than dressing the numbers up.
+  The clean flag verdict is the FORESIGHT one, already committed at M61.
+- **Sensitivity: every case keeps the premium positive and S\* at
+  10.129.** carry ±20% → 540.45 / 489.08 (**±25.688, symmetric**);
+  window −1 → 517.41, +1 → 506.64. The carry sensitivity is *exactly its
+  own carry component* (±20% of 118.58 = ±23.7 against a measured
+  ±25.7), an internal consistency check falling out for free. The
+  premium scales only with the QUARTER of it that is carry, because the
+  rest is shortage and shortage does not care what a tank costs.
+- **A SECOND STALE CONSTANT CAUGHT, the same class as M61's count.**
+  `tools/m60_probe.py` hardcoded `IMPLIED_P = 0.17437` labelled as
+  M57's re-extraction; M58.5 moved it to 0.17124 and M58.6 to 0.17358,
+  both regenerating the scorecard without touching the constant. M60's
+  headline never used it (its pin is a FORESIGHT pin, exactly 0.0e+00),
+  so the finding is unaffected; its secondary hedged row was measured at
+  a fear 0.0008 too high. Fixed structurally — **read it from the
+  scorecard, never hardcode it** — which is the same answer
+  `leverage_census.json`'s staleness needs.
+- Deferred: **the FIXED-TOTAL premium** (blocked by japan's and korea's
+  sourced cycle openings — a data fact, not a bug); **argentina's LNG
+  tank** (still open from M61, a DATA item at the M50/M56 standard);
+  the rolling-fear gap (M40/M48, untouched); national ownership as a
+  CONSTRAINT rather than a preference, which is what reproducing japan's
+  observed level would actually require and is a different model.
+- Open bugs: none.
+- Decisions:
+  * **M62's scope was re-cut because its premise was void.** Offered as
+    a three-way choice at the M62 open and taken as the recommendation:
+    spot confirmation + flag re-read + the premium, rather than
+    re-solving M40's whole curve to prove a null result. Recorded here
+    with its reasoning so it can be reversed knowingly.
+  * **The twin is EQUAL MONTHS OF COVER, pro-rata by own consumption.**
+    Offered against two alternatives at the same point and taken as the
+    recommendation.
+    Pro-rata by consumption IS equal cover, it is the `days_of_cover`
+    concept already in the dataset, and it holds the total fixed, which
+    is what keeps the premium a measurement of ownership rather than of
+    quantity (the like-with-like rule M26 pinned a test against). The
+    rejected "cover your own demand through the window" variant would
+    have changed the total and blended the two.
+  * **The twin is FLOORS, not floors-and-caps, and the consequence is
+    the finding.** A `days_of_cover` obligation says "hold at least",
+    never "hold exactly" — so floors are the faithful representation,
+    and the extra stock they induce is a real cost of national ownership
+    rather than an artifact. The exact fixed-total variant is also
+    infeasible here, so the floors-only figure is reported as a LOWER
+    BOUND with the subset argument stated.
+  * **The decomposition is FOUR-way, and it asserts its own closure.**
+    A two-way carry/rest split reported the rest as one number when it
+    was three moving in two directions — a +625.77 shortage against
+    −229.60 of freight and relay savings. Their net says the premium is
+    small; their parts say what it actually is. The relay term has no
+    per-record home to sum over, so it is read as the residual and the
+    reconstruction of `total_cost` is checked rather than trusted.
+  * **`verify_locations` now REFUSES a hedged or surprise Solution.**
+    Its penalty differences `solve(pinned).total_cost` against
+    `solution.total_cost`, and a hedged total is an expected value over
+    branches while a surprise's is stitched — so either would difference
+    two different questions and could come back negative for a reason
+    that is not a bug. M62 needed the hedged path and this was the hole
+    it would have fallen into; the guard is the fix and the all-year
+    floor with a decomposition is the workaround, both documented where
+    they are used.

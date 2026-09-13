@@ -1,0 +1,630 @@
+{
+ "what": "M62: japan's tank retried under M61's flag, and THE POOLING PREMIUM \u2014 what it costs the world to let every nation hold its own reserve instead of pooling them.",
+ "built_with": "tools/m62_ownership.py",
+ "honesty_clause": "The pooling premium is MODEL- AND EVENT-CONDITIONAL, exactly as the implied fear is. It is what equal national cover costs THIS 31-node world under THIS frozen event at THIS implied p, with tank capacities sourced where they could be and equal to the opening level where they could not. It is NOT an estimate of what pooling would cost in the world, and it is never written into the dataset as fact.",
+ "twin": "equal months of cover \u2014 nation i holds S x (own LNG demand / world LNG demand), with S held FIXED so the measurement is LOCATION and not quantity. Argentina is excluded because it has no tank (M61).",
+ "event_definition": "the frozen hormuz_2026_timed scenario exactly as shipped (sourced contested ops months 3-6, WITH its authorised release), contemplated as one feared future against the null, revealed at month 3. One event-shape among many consistent with the same stocks \u2014 the implied p is model-conditional and event-conditional, and is NOT a hazard-rate claim about the world.",
+ "expectations": {
+  "confirmation": "IDENTICAL TO THE SCORECARD. M61 changed no world, so the hedged solve at the implied fear must reproduce the committed world_seam 4.441 and japan_seam 0.0 to solver tolerance. If it does not, something moved that no milestone claimed to move, and that is the finding instead.",
+  "flag_reread": "EVERY ROW OF M40's LOCATION TABLE IS A TIE. M60 measured four nations at a foresight pin penalty of 0.0e+00 and M61's sweep found ten of the twelve LNG tanks tied at the seam, so I expect the hedged re-read to agree: mexico's 0.047, turkey's 0.443 and the rest are the tie-break's arithmetic, not the fear choosing a home. I expect the ONE exception to be south_korea, whose 1.586 sits on top of a sourced M54 mandate of 1.128 \u2014 a floor is a real reason, so I expect its row to price as `cost` or to show a penalty only above the mandate.",
+  "premium_foresight": "SMALL BUT NOT ZERO, and probably INFEASIBLE at the foresight total. M60 showed the location is free across a wide range, so forcing pro-rata should cost little where it is feasible. But foresight holds 12.537 Mt at the seam and europe_nw's 20.0% share of that is 2.506 against a 2.029 Mt tank, so I expect strict equal cover to be INFEASIBLE there and the capped variant to price in the low tens of cost units \u2014 the same order as M60 row (b)'s 20.78.",
+  "premium_frontier": "S* BETWEEN 8 AND 12 Mt, i.e. BELOW the 12.537 plateau and ABOVE the 4.441 the implied fear actually holds. If that is right it is the phase's sharpest sentence: at the stock a frightened world chooses to hold, equal national cover is feasible; at the stock a world with FORESIGHT holds, it is not.",
+  "premium_hedged": "DOMINATED BY CARRY, like M60's. An all-year floor is the only pin available on the hedged path (_head_world forbids an authorization on the baseline world), and M60 measured 459.84 of its 498.43 penalty as DURATION rather than location. I expect the same shape here \u2014 most of the hedged premium being the rent on holding a reserve twelve months instead of two, which is a real cost of national ownership but a different one from location.",
+  "sensitivity": "THE PREMIUM SCALES WITH CARRY AND BARELY MOVES WITH THE WINDOW. A location premium is paid in freight and rent, so carry +/-20% should move it noticeably; M40 found the implied fear insensitive to window length because the seam prices the event's ONSET, and the premium is a seam quantity too, so I expect window +/-1 month to move it little."
+ },
+ "rows": {
+  "confirmation": {
+   "what": "M61 changed no world, so this CONFIRMS rather than re-extracts: one hedged solve at the implied fear against the committed scorecard's own figures. A full re-run of M40's curve would reproduce M58.6's numbers by construction and is not a backtest.",
+   "implied_p": 0.17358,
+   "implied_p_source": "snapshots/fear_scorecard.json (read, never hardcoded \u2014 M60's copy went stale by two milestones and M62 caught it)",
+   "world_seam_mt": 4.441448363576727,
+   "world_seam_stored": 4.441,
+   "japan_seam_mt": 0.0,
+   "japan_seam_stored": 0.0,
+   "observed_japan_end_feb_mt": 4.803,
+   "agrees_world": true,
+   "agrees_japan": true,
+   "where_the_fear_sits": {
+    "mexico": 0.047,
+    "south_korea": 1.586,
+    "southeast_asia": 1.684,
+    "turkey": 0.443,
+    "united_kingdom": 0.681
+   },
+   "where_the_fear_sits_stored": {
+    "mexico": 0.047,
+    "south_korea": 1.586,
+    "southeast_asia": 1.684,
+    "turkey": 0.443,
+    "united_kingdom": 0.681
+   },
+   "japan_gap_to_observed_mt": 4.803
+  },
+  "flag_reread": {
+   "what": "1.5 Mt floored into each nation's tank in turn, ALL YEAR, and the hedged bill re-solved at the implied fear. The same volume M60 pushed under FORESIGHT, so the two axes compare directly.",
+   "why_all_year": "shock._head_world asserts the baseline world carries no authorizations (the hedge's shared block must be scenario-free), and M61's _pin_store releases its floor with an authorize_drawdown entry. So the hedged path gets an all-year floor, whose penalty contains DURATION as well as LOCATION \u2014 decomposed with Solution.carrying_charge, exactly as M60 had to. `rest_component` is everything that is not rent \u2014 see what_this_can_and_cannot_say.",
+   "verify_locations_refuses_this": "and it should: a hedged total is an expected value over branches, so differencing it against a plain foresight re-solve would be two different questions. The guard was added at M62.",
+   "what_this_can_and_cannot_say": "IT CANNOT DELIVER M61's TIE/COST VERDICT, and the numbers say why: the carry term is 90-100% of every penalty here, because an all-year floor buys eleven months of rent nobody asked for. M60 measured the same swamping (459.84 of 498.43), and the expectation written above - that every row would read as a tie - was asking a question this instrument cannot ask. THE CLEAN FLAG VERDICT IS THE FORESIGHT ONE, already committed at M61 in snapshots/location_determinacy.json: ten of twelve LNG tanks tied at the seam, japan among them. What this row DOES establish is new and was not predicted: `rest_component` is NEGATIVE for japan and south_korea, so putting stock in the tanks that own it SAVES freight. The model leaves japan empty despite that, because nobody will pay the rent - which is M40's finding with a mechanism under it at last.",
+   "nodes": {
+    "brazil": {
+     "holds_at_seam_mt": 0.0,
+     "floored_all_year_at_mt": 0.7429,
+     "capacity_mt": 0.7429,
+     "freight_component": 7.732846108430749,
+     "shortage_component": 0.0,
+     "carry_component": 153.81744500196874,
+     "relay_component": -1.04482751339674e-08,
+     "premium": 161.5502910999494,
+     "closure_gap": 1.8189894035458565e-12,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 734.4788418413482,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": 7.732846097980655,
+     "rest_is_a_saving": false,
+     "carry_share_of_premium": 0.9521335056388327,
+     "seam_total_after_mt": 5.184348363576728
+    },
+    "china": {
+     "holds_at_seam_mt": 0.0,
+     "floored_all_year_at_mt": 1.5,
+     "capacity_mt": 11.8348,
+     "freight_component": 12.506949627068025,
+     "shortage_component": 0.0,
+     "carry_component": 307.6372614014217,
+     "relay_component": 1.5238429024138895,
+     "premium": 321.6680539309018,
+     "closure_gap": 1.8189894035458565e-12,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 736.0026847542103,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": 14.030792529480095,
+     "rest_is_a_saving": false,
+     "carry_share_of_premium": 0.9563811439836233,
+     "seam_total_after_mt": 5.846201246246129
+    },
+    "europe_med": {
+     "holds_at_seam_mt": 0.0,
+     "floored_all_year_at_mt": 1.5,
+     "capacity_mt": 2.1813,
+     "freight_component": 12.972600000130114,
+     "shortage_component": 0.0,
+     "carry_component": 310.5750000000444,
+     "relay_component": -2.255546860396862e-10,
+     "premium": 323.5475999999471,
+     "closure_gap": 1.8189894035458565e-12,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 734.4788418515709,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": 12.97259999990274,
+     "rest_is_a_saving": false,
+     "carry_share_of_premium": 0.959905126788439,
+     "seam_total_after_mt": 5.941448363576727
+    },
+    "europe_nw": {
+     "holds_at_seam_mt": 0.0,
+     "floored_all_year_at_mt": 1.5,
+     "capacity_mt": 2.0286,
+     "freight_component": 14.063399995156942,
+     "shortage_component": 0.0,
+     "carry_component": 310.57499999889114,
+     "relay_component": 5.878973752260208e-09,
+     "premium": 324.6383999999234,
+     "closure_gap": 3.637978807091713e-12,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 734.4788418576754,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": 14.063400001032278,
+     "rest_is_a_saving": false,
+     "carry_share_of_premium": 0.95667980127725,
+     "seam_total_after_mt": 5.941448363576727
+    },
+    "india": {
+     "holds_at_seam_mt": 0.0,
+     "floored_all_year_at_mt": 1.5,
+     "capacity_mt": 1.6052,
+     "freight_component": 2.9501999980984692,
+     "shortage_component": 0.0,
+     "carry_component": 310.57499999957145,
+     "relay_component": 2.291926648467779e-09,
+     "premium": 313.52519999996,
+     "closure_gap": 1.8189894035458565e-12,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 734.4788418540884,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": 2.950200000388577,
+     "rest_is_a_saving": false,
+     "carry_share_of_premium": 0.9905902300663904,
+     "seam_total_after_mt": 5.941448363576727
+    },
+    "japan": {
+     "holds_at_seam_mt": 0.0,
+     "floored_all_year_at_mt": 1.5,
+     "capacity_mt": 8.3908,
+     "freight_component": -6.761816275888123,
+     "shortage_component": 0.0,
+     "carry_component": 148.26334026785844,
+     "relay_component": -2.3306669369303563,
+     "premium": 139.17085705503996,
+     "closure_gap": 0.0,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 732.1481749148661,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": -9.092483212818479,
+     "rest_is_a_saving": true,
+     "carry_share_of_premium": 1.0653332414933863,
+     "seam_total_after_mt": 5.846201642961867
+    },
+    "mexico": {
+     "holds_at_seam_mt": 0.047,
+     "floored_all_year_at_mt": 0.4624,
+     "capacity_mt": 0.4624,
+     "freight_component": 0.6145758387028764,
+     "shortage_component": 0.0,
+     "carry_component": 95.73991999970895,
+     "relay_component": 1.6589183360338211e-09,
+     "premium": 96.3544958400671,
+     "closure_gap": 3.637978807091713e-12,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 734.4788418534554,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": 0.6145758403581567,
+     "rest_is_a_saving": false,
+     "carry_share_of_premium": 0.9936217211765784,
+     "seam_total_after_mt": 4.903848363576727
+    },
+    "north_africa": {
+     "holds_at_seam_mt": 0.0,
+     "floored_all_year_at_mt": 1.1453,
+     "capacity_mt": 1.1453,
+     "freight_component": 9.337062273458287,
+     "shortage_component": 0.0,
+     "carry_component": 237.1343650008057,
+     "relay_component": -4.270987119525671e-09,
+     "premium": 246.471427269993,
+     "closure_gap": 0.0,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 734.4788418475255,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": 9.3370622691873,
+     "rest_is_a_saving": false,
+     "carry_share_of_premium": 0.962117060088433,
+     "seam_total_after_mt": 5.586748363576727
+    },
+    "south_korea": {
+     "holds_at_seam_mt": 1.586,
+     "floored_all_year_at_mt": 1.5,
+     "capacity_mt": 6.2664,
+     "freight_component": -2.0270650795155234,
+     "shortage_component": 0.0,
+     "carry_component": 31.479905813124788,
+     "relay_component": -1.6826955698816164,
+     "premium": 27.77014516372583,
+     "closure_gap": 1.8189894035458565e-12,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 732.7961462819148,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": -3.7097606493989588,
+     "rest_is_a_saving": true,
+     "carry_share_of_premium": 1.1335880899263269,
+     "seam_total_after_mt": 4.718131718792376
+    },
+    "southeast_asia": {
+     "holds_at_seam_mt": 1.684,
+     "floored_all_year_at_mt": 1.5,
+     "capacity_mt": 1.6844,
+     "freight_component": 6.674203639302505,
+     "shortage_component": 0.0,
+     "carry_component": 307.6372417142193,
+     "relay_component": 1.5238585773804516,
+     "premium": 315.8353039309004,
+     "closure_gap": 1.8189894035458565e-12,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 736.0027004291769,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": 8.198062216681137,
+     "rest_is_a_saving": false,
+     "carry_share_of_premium": 0.9740432367292456,
+     "seam_total_after_mt": 5.846200607949338
+    },
+    "turkey": {
+     "holds_at_seam_mt": 0.443,
+     "floored_all_year_at_mt": 0.4431,
+     "capacity_mt": 0.4431,
+     "freight_component": 4.113873335014432,
+     "shortage_component": 0.0,
+     "carry_component": 91.74385500116841,
+     "relay_component": -6.220943760126829e-09,
+     "premium": 95.85772832996008,
+     "closure_gap": 1.8189894035458565e-12,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 734.4788418455755,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": 4.113873328791669,
+     "rest_is_a_saving": false,
+     "carry_share_of_premium": 0.9570835507948722,
+     "seam_total_after_mt": 4.8845483635767275
+    },
+    "united_kingdom": {
+     "holds_at_seam_mt": 0.681,
+     "floored_all_year_at_mt": 0.8799,
+     "capacity_mt": 0.8799,
+     "freight_component": 8.56705835252069,
+     "shortage_component": 0.0,
+     "carry_component": 182.18329499828178,
+     "relay_component": 0.879900009251287,
+     "premium": 191.63025336005376,
+     "closure_gap": 0.0,
+     "relay_tonnes_before": 734.4788418517965,
+     "relay_tonnes_after": 735.3587418610477,
+     "unmet_before_mt": 0,
+     "unmet_after_mt": 0,
+     "rest_component": 9.446958361771976,
+     "rest_is_a_saving": false,
+     "carry_share_of_premium": 0.9507021558645956,
+     "seam_total_after_mt": 5.321348363576728
+    }
+   },
+   "seconds": 29.0
+  },
+  "premium_foresight": {
+   "what": "THE HEADLINE. The foresight world's own seam total, re-allocated to equal months of cover as a FLOOR through the seam \u2014 the duration held fixed, the ownership changed.",
+   "pooled_total_mt": 12.536631975106825,
+   "pooled_by_node": {
+    "brazil": 0.375,
+    "china": 8.603,
+    "europe_med": 0.825,
+    "india": 1.605,
+    "south_korea": 1.128
+   },
+   "allocation": {
+    "rule": "equal months of cover: share = world total x (own LNG demand / world LNG demand), capped at own tank capacity with the remainder re-spread by demand",
+    "total_mt": 12.536631975106825,
+    "excluded_no_tank": [
+     "argentina"
+    ],
+    "why_excluded": "consumes LNG and has no store at all (M61's count correction), so strict equal cover is infeasible at every positive total",
+    "strict_shares_mt": {
+     "brazil": 0.0495,
+     "china": 2.1048,
+     "europe_med": 1.2554,
+     "europe_nw": 2.5109,
+     "india": 0.8745,
+     "japan": 2.1078,
+     "mexico": 0.0495,
+     "north_africa": 0.2971,
+     "south_korea": 1.5115,
+     "southeast_asia": 0.9855,
+     "turkey": 0.3714,
+     "united_kingdom": 0.4185
+    },
+    "over_capacity": [
+     "europe_nw"
+    ],
+    "strict_feasible": false,
+    "frontier_mt": 10.12859387272543,
+    "frontier_binds_first": "europe_nw",
+    "capped_levels_mt": {
+     "brazil": 0.0519,
+     "china": 2.206,
+     "europe_med": 1.3158,
+     "europe_nw": 2.0286,
+     "india": 0.9165,
+     "japan": 2.2092,
+     "mexico": 0.0519,
+     "north_africa": 0.3114,
+     "south_korea": 1.5842,
+     "southeast_asia": 1.0329,
+     "turkey": 0.3893,
+     "united_kingdom": 0.4386
+    },
+    "capped_total_mt": 12.536631975106825
+   },
+   "national_by_node": {
+    "brazil": 0.052,
+    "china": 3.583,
+    "europe_med": 1.316,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "japan": 2.209,
+    "mexico": 0.052,
+    "north_africa": 0.311,
+    "south_korea": 1.584,
+    "southeast_asia": 1.033,
+    "turkey": 0.389,
+    "united_kingdom": 0.439
+   },
+   "national_total_mt": 14.601827398686059,
+   "pooled_cost": 38711.61791259111,
+   "national_cost": 39226.38169670896,
+   "premium_share_of_bill": 0.013297397832355186,
+   "freight_component": -39.91836817035801,
+   "shortage_component": 625.7748652987436,
+   "carry_component": 118.58446094672036,
+   "relay_component": -189.67717395725413,
+   "premium": 514.7637841178512,
+   "closure_gap": 6.821210263296962e-13,
+   "relay_tonnes_before": 2268.137354559327,
+   "relay_tonnes_after": 2078.460180602073,
+   "unmet_before_mt": 0,
+   "unmet_after_mt": 2.065195423579234,
+   "induced": {
+    "what": "a floor is a lower bound, so the national world holds MORE than the pool did \u2014 and the extra comes straight out of consumption",
+    "extra_seam_stock_mt": 2.065195423579233,
+    "unmet_mt": 2.065195423579234,
+    "identity_gap_mt": 8.881784197001252e-16,
+    "statement": "EXTRA STOCK HELD == DEMAND NOT SERVED, tonne for tonne. M26 measured that each storage channel erases exactly its own volume of unmet demand; on the ownership axis the same identity runs BACKWARDS \u2014 stock forced into tanks the world did not want it in is demand that is never met.",
+    "price_per_tonne": 303.01,
+    "whose_demand": "the tranche value the shortage prices at identifies WHICH buyers were dropped \u2014 M17's mechanism choosing the cheapest-to-lose first, not a flat penalty"
+   },
+   "caps": {
+    "what": "why the premium below is a LOWER BOUND rather than an exact fixed-total measurement",
+    "theorem": "floors alone are a WEAKER restriction than floors plus caps, and the floors-plus-caps feasible set is a subset of the floors-only one. So the fixed-total premium, if it could be solved, is >= the floors-only premium reported here. The headline is a lower bound BY CONSTRUCTION, not by luck.",
+    "blocked_by": [
+     "japan",
+     "south_korea"
+    ],
+    "per_node": {
+     "mexico": {
+      "boundary": "floor",
+      "binding_opening_mt": 0.0,
+      "equal_cover_share_mt": 0.0519,
+      "cap_would_be_infeasible": false,
+      "times_equal_cover": 0.0
+     },
+     "brazil": {
+      "boundary": "floor",
+      "binding_opening_mt": 0.0,
+      "equal_cover_share_mt": 0.0519,
+      "cap_would_be_infeasible": false,
+      "times_equal_cover": 0.0
+     },
+     "europe_nw": {
+      "boundary": "floor",
+      "binding_opening_mt": 0.0,
+      "equal_cover_share_mt": 2.0286,
+      "cap_would_be_infeasible": false,
+      "times_equal_cover": 0.0
+     },
+     "europe_med": {
+      "boundary": "floor",
+      "binding_opening_mt": 0.0,
+      "equal_cover_share_mt": 1.3158,
+      "cap_would_be_infeasible": false,
+      "times_equal_cover": 0.0
+     },
+     "united_kingdom": {
+      "boundary": "floor",
+      "binding_opening_mt": 0.0,
+      "equal_cover_share_mt": 0.4386,
+      "cap_would_be_infeasible": false,
+      "times_equal_cover": 0.0
+     },
+     "turkey": {
+      "boundary": "floor",
+      "binding_opening_mt": 0.0,
+      "equal_cover_share_mt": 0.3893,
+      "cap_would_be_infeasible": false,
+      "times_equal_cover": 0.0
+     },
+     "north_africa": {
+      "boundary": "floor",
+      "binding_opening_mt": 0.0,
+      "equal_cover_share_mt": 0.3114,
+      "cap_would_be_infeasible": false,
+      "times_equal_cover": 0.0
+     },
+     "india": {
+      "boundary": "floor",
+      "binding_opening_mt": 0.0,
+      "equal_cover_share_mt": 0.9165,
+      "cap_would_be_infeasible": false,
+      "times_equal_cover": 0.0
+     },
+     "china": {
+      "boundary": "floor",
+      "binding_opening_mt": 0.0,
+      "equal_cover_share_mt": 2.206,
+      "cap_would_be_infeasible": false,
+      "times_equal_cover": 0.0
+     },
+     "japan": {
+      "boundary": "cycle",
+      "binding_opening_mt": 5.3132,
+      "equal_cover_share_mt": 2.2092,
+      "cap_would_be_infeasible": true,
+      "times_equal_cover": 2.405
+     },
+     "south_korea": {
+      "boundary": "cycle",
+      "binding_opening_mt": 4.9034,
+      "equal_cover_share_mt": 1.5842,
+      "cap_would_be_infeasible": true,
+      "times_equal_cover": 3.095
+     },
+     "southeast_asia": {
+      "boundary": "floor",
+      "binding_opening_mt": 0.0,
+      "equal_cover_share_mt": 1.0329,
+      "cap_would_be_infeasible": false,
+      "times_equal_cover": 0.0
+     }
+    }
+   }
+  },
+  "premium_hedged": {
+   "what": "the implied fear p=0.17358's own seam total, re-allocated to equal months of cover as an ALL-YEAR floor (see row 2 for why it cannot be a seam pin here), so this figure contains DURATION as well as ownership",
+   "pooled_total_mt": 4.441448363576727,
+   "allocation": {
+    "rule": "equal months of cover: share = world total x (own LNG demand / world LNG demand), capped at own tank capacity with the remainder re-spread by demand",
+    "total_mt": 4.441448363576727,
+    "excluded_no_tank": [
+     "argentina"
+    ],
+    "why_excluded": "consumes LNG and has no store at all (M61's count correction), so strict equal cover is infeasible at every positive total",
+    "strict_shares_mt": {
+     "brazil": 0.0175,
+     "china": 0.7457,
+     "europe_med": 0.4448,
+     "europe_nw": 0.8896,
+     "india": 0.3098,
+     "japan": 0.7468,
+     "mexico": 0.0175,
+     "north_africa": 0.1053,
+     "south_korea": 0.5355,
+     "southeast_asia": 0.3492,
+     "turkey": 0.1316,
+     "united_kingdom": 0.1483
+    },
+    "over_capacity": [],
+    "strict_feasible": true,
+    "frontier_mt": 10.12859387272543,
+    "frontier_binds_first": "europe_nw",
+    "capped_levels_mt": {
+     "brazil": 0.0175,
+     "china": 0.7457,
+     "europe_med": 0.4448,
+     "europe_nw": 0.8896,
+     "india": 0.3098,
+     "japan": 0.7468,
+     "mexico": 0.0175,
+     "north_africa": 0.1053,
+     "south_korea": 0.5355,
+     "southeast_asia": 0.3492,
+     "turkey": 0.1316,
+     "united_kingdom": 0.1483
+    },
+    "capped_total_mt": 4.441448363576727
+   },
+   "pooled_cost": 37091.22450039018,
+   "national_cost": 37833.34260663403,
+   "freight_component": 24.48337078010445,
+   "shortage_component": 0.0,
+   "carry_component": 714.4251413098791,
+   "relay_component": 3.209594153875514,
+   "premium": 742.1181062438554,
+   "closure_gap": 3.637978807091713e-12,
+   "relay_tonnes_before": 734.4788418517965,
+   "relay_tonnes_after": 737.688436005672,
+   "unmet_before_mt": 0,
+   "unmet_after_mt": 0,
+   "national_seam_by_node": {
+    "brazil": 0.018,
+    "china": 0.746,
+    "europe_med": 0.445,
+    "europe_nw": 0.89,
+    "india": 0.31,
+    "japan": 0.747,
+    "mexico": 0.018,
+    "north_africa": 0.105,
+    "south_korea": 1.75,
+    "southeast_asia": 1.684,
+    "turkey": 0.443,
+    "united_kingdom": 0.781
+   },
+   "national_seam_total_mt": 7.93564372874814,
+   "unmet_event_branch_pooled_mt": 0,
+   "unmet_event_branch_national_mt": 0
+  },
+  "frontier": {
+   "what": "the largest world total at which EVERY nation with a tank can still hold its own equal-cover share. Above it, national ownership is not costly but infeasible.",
+   "frontier_mt": 10.12859387272543,
+   "binds_first": "europe_nw",
+   "why": "world LNG tankage (37.665 Mt) is distributed very unlike world LNG demand: europe_nw takes 20.0% of the demand against a 2.029 Mt tank, because M31 could source only Europe's STRATEGIC layer (the M24 caveat, half-closed)",
+   "foresight_total_mt": 12.536631975106825,
+   "foresight_feasible": false,
+   "implied_fear_total_mt": 4.441448363576727,
+   "implied_fear_feasible": true,
+   "total_tankage_mt": 37.6651,
+   "cover_months_at_frontier": 0.3203141139426221
+  },
+  "sensitivity": {
+   "lng_carry_+20%": {
+    "pooled_total_mt": 12.536631975106825,
+    "strict_feasible": false,
+    "over_capacity": [
+     "europe_nw"
+    ],
+    "frontier_mt": 10.12859387272543,
+    "premium": 540.4520344127159,
+    "shortage_component": 625.7748652987436,
+    "carry_component": 144.27271123949322,
+    "freight_component": -39.91836816858813,
+    "relay_component": -189.67717395693035,
+    "infeasible": false
+   },
+   "lng_carry_-20%": {
+    "pooled_total_mt": 12.536631975106825,
+    "strict_feasible": false,
+    "over_capacity": [
+     "europe_nw"
+    ],
+    "frontier_mt": 10.12859387272543,
+    "premium": 489.07553382302285,
+    "shortage_component": 625.7748652987436,
+    "carry_component": 92.8962106511135,
+    "freight_component": -39.91836816971772,
+    "relay_component": -189.67717395711588,
+    "infeasible": false
+   },
+   "window_-1_month": {
+    "pooled_total_mt": 12.536631975106825,
+    "strict_feasible": false,
+    "over_capacity": [
+     "europe_nw"
+    ],
+    "frontier_mt": 10.12859387272543,
+    "premium": 517.4139501402242,
+    "shortage_component": 625.7748652987436,
+    "carry_component": 122.36893156193037,
+    "freight_component": -18.50751692326594,
+    "relay_component": -212.2223297971832,
+    "infeasible": false
+   },
+   "window_+1_month": {
+    "pooled_total_mt": 12.536631975106825,
+    "strict_feasible": false,
+    "over_capacity": [
+     "europe_nw"
+    ],
+    "frontier_mt": 10.12859387272543,
+    "premium": 506.64461111352284,
+    "shortage_component": 625.7748652987436,
+    "carry_component": 116.26909628232897,
+    "freight_component": -46.523871433568274,
+    "relay_component": -188.87547903397717,
+    "infeasible": false
+   },
+   "seconds": 7.1
+  },
+  "verdict": {
+   "headline": "THE POOLING PREMIUM IS 514.76 \u2014 1.33% of the world's bill \u2014 AND IT IS A SUPPLY COST, NOT A LOCATION COST. Letting every nation hold its own equal-cover reserve is CHEAPER to move: freight and relay fall by 229.60, mostly relay (2,268 -> 2,078 Mt transshipped), because pooling concentrates stock in china's spare tanks and then relays it out. What national ownership costs is SUPPLY: a national floor is a lower bound, so the world ends up holding 2.0652 Mt more than it pooled, and EXTRA STOCK HELD EQUALS DEMAND NOT SERVED, tonne for tonne (gap 8.9e-16 Mt) \u2014 M26's each-channel-erases-its-own-volume identity running BACKWARDS on the ownership axis. Those tonnes price at 303.01/t, which is exactly the `switchable` LNG tranche, so it is the cheapest-to-lose buyers who go without \u2014 M17 choosing, not a flat penalty.",
+   "it_is_a_lower_bound": "floors alone are a WEAKER restriction than floors plus caps, and the floors-plus-caps feasible set is a subset of the floors-only one. So the fixed-total premium, if it could be solved, is >= the floors-only premium reported here. The headline is a lower bound BY CONSTRUCTION, not by luck.",
+   "the_frontier": "EQUAL NATIONAL COVER IS IMPOSSIBLE ABOVE S* = 10.1286 Mt, binding first on europe_nw. The implied fear holds 4.441 Mt and is FEASIBLE; foresight holds 12.537 Mt and is NOT. So at the stock a frightened world chooses to hold, every nation can carry its own share; at the stock a world with FORESIGHT holds, it cannot \u2014 world LNG tankage is distributed very unlike world LNG demand.",
+   "japan_has_a_mechanism_at_last": "JAPAN'S TANK IS THE RIGHT PLACE ON FREIGHT AND THE WRONG PLACE ON RENT. Forcing 1.5 Mt into it all year costs 139.1709, of which carry alone is 148.2633 \u2014 so the move SAVES 9.0925 in freight and relay. south_korea is the same shape. Put beside M60 (the location is a TIE, penalty 0.0e+00) and M61 (ten of twelve LNG tanks indeterminate), M40's observation finally has a mechanism under it: the model leaves japan empty NOT because japan is a poor place to store \u2014 it is a good one \u2014 and not because some cheaper tank wins, but because nothing in a riskless model will pay the cryogenic rent. Fear buys the QUANTITY (M40's implied p) and never the ADDRESS.",
+   "closed_by_this_phase": [
+    "the M40/M48 'held where tanks are cheapest' explanation, WITHDRAWN at M61 with the measurement that killed it and a direction test armed so it cannot silently return",
+    "the location is a TIE, measured (M60): pinning japan to its observed 4.803 Mt costs EXACTLY 0.0e+00",
+    "stock locations now carry a determinacy basis the way prices carry `determinate` (M61)",
+    "the home-discharge rule, retired INERT before it was built (M60 row c: the leak is 100.0%)",
+    "the pooling premium exists as a number for the first time, with its twin named and its honesty clause attached"
+   ],
+   "not_closed": [
+    "japan's observed 4.803 Mt is still not reproduced at any p, and the phase now says why it CANNOT be: the location is free, freight even favours home, and only rent decides \u2014 rent says no. Holding stock where it is owned needs national ownership as a CONSTRAINT rather than as a preference, which is a different model and a later phase's question",
+    "the FIXED-TOTAL premium, blocked by the dataset itself: japan and south_korea open at 2.405x and 3.095x equal cover, so capping them at their shares is infeasible",
+    "the rolling-fear gap (M40/M48): the null branch dumps its stock the moment the branch resolves quiet; reality rolls its fear forward",
+    "argentina's LNG tank \u2014 0.7495 Mt/yr of consumption and no store (M61's count correction). A DATA item at the M50/M56 standard, not a mechanism"
+   ]
+  }
+ }
+}

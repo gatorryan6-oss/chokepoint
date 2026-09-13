@@ -55,9 +55,26 @@ import m40_fear as m40                                    # noqa: E402
 OUT = ROOT / "snapshots" / "location_trial.json"
 SCENARIO = ROOT / "scenarios" / "hormuz_2026_timed.json"
 
-# The implied fear on today's world (M57's re-extraction, carried in
-# snapshots/fear_scorecard.json). Row (a) checks foresight AND this.
-IMPLIED_P = 0.17437
+# The implied fear on today's world, READ FROM THE SCORECARD rather than
+# hardcoded. It was written here as M57's 0.17437 and went stale two
+# milestones later: M58.5 moved it to 0.17124 and M58.6 to 0.17358, both
+# of which regenerated the scorecard without touching this constant.
+# Caught at M62. The state lives in the repo, so read it from there —
+# row (a)'s headline never used this (it is a FORESIGHT pin), so M60's
+# finding is unaffected; its secondary hedged row was measured at a fear
+# 0.0008 too high.
+def _implied_p():
+    card = ROOT / "snapshots" / "fear_scorecard.json"
+    if not card.exists():
+        raise SystemExit(
+            "snapshots/fear_scorecard.json is missing, so the implied "
+            "fear this probe hedges at cannot be read. Run "
+            "tools/m40_fear.py first rather than letting a hardcoded "
+            "number go stale again.")
+    return json.loads(card.read_text(encoding="utf-8"))["implied_p_midpoint"]
+
+
+IMPLIED_P = _implied_p()
 # JODI's observed japan end-February holding — what we want japan to hold.
 TARGET = m40.TARGET                       # 4.803
 BRANCH_MONTH = m40.BRANCH_MONTH           # 3; the seam is end of month 2
