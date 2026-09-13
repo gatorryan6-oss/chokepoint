@@ -7346,3 +7346,69 @@ The fixed-total premium stays blocked by the sourced cycle openings. The
 rolling-fear gap (M40/M48) is untouched. And `argentina` still has
 0.7495 Mt/yr of LNG consumption and no tank — a DATA item at the M50/M56
 standard, logged at M61 and still open.
+
+---
+
+## M62.5 — the live drive, and the third stale figure (2026-09-13)
+
+The browser drive M60's stop folded into M62's checkpoint when M63 was
+struck. No new data, no dataset change, one correctness fix.
+
+**THE DRIVE PASSED TO THE DIGIT.** `hormuz_2026_timed` loaded from the
+console and hedged at the implied fear reported a bill of **37,091.2**
+against `national_ownership_scorecard.json`'s `pooled_cost` of
+**37091.2245**. The HEDGED stamp printed in the alarm second ink (a
+shocked state, so the M42 protected spine is honoured), the
+authorisation chip read *"authorise 23.5 Mt from United States "spr",
+Mar+"* — M27's AUTHORISE-never-draw rule and M33's month names both
+intact — and there were zero console errors across both drives.
+
+**AND IT FOUND A THIRD STALE FIGURE, this one user-facing.** The
+console's fear input carried `value="10.3"` with a title calling it *"the
+implied fear M40 extracted from Japan's observed winter stocks"* —
+hardcoded in the markup at M41, when M40 had just measured 0.10327. M53,
+M57, M58.5 and M58.6 then moved it to 0.10229, 0.17437, 0.17124 and
+0.17358 **without anyone updating the console**, so for four milestones
+the page called 17.4% "10.3%". A **68% relative error** on a number the
+page presents as a measurement.
+
+**The fix is the one M49 had already written down and M41 had not
+followed.** `mapview.py`'s comment beside `IMPLIED_HAZARD` says it lives
+there "because every on-screen number starts life in this file (the M4
+rule); M41 hardcoded its 10.3% in the markup, which is the older habit."
+So `IMPLIED_FEAR` now sits beside the hazard, **reads
+`snapshots/fear_scorecard.json`** rather than restating it, and the
+template renders `vm.implied_fear_pct`. Driven again: the input shows
+**17.36%** and a hedge at that default reproduces the engine's bill.
+
+M49's own `IMPLIED_HAZARD = 0.05932` was checked against
+`rolling_scorecard.json`'s [0.0592578, 0.0592969] and is stale **only in
+the fifth decimal** — it displays as 5.93% either way, so it is left
+alone and recorded rather than churned.
+
+### THE RULE, and it is this session's most portable finding
+
+> **A figure that was MEASURED belongs to the artifact that measured it,
+> and every consumer reads it from there.**
+
+Three occurrences in one session is a pattern, not bad luck:
+
+| where | said | was | caught by |
+|---|---|---|---|
+| `tools/m60_probe.py` `IMPLIED_P` | 0.17437 | 0.17358 | reading it for M62 |
+| `templates/map.html` fear input | 10.3% | 17.36% | the live drive |
+| M31 notes / `CLAUDE.md` LNG count | thirteen | twelve | M61's store sweep |
+
+`test_no_measured_figure_is_hardcoded_where_it_can_go_stale` arms the
+class: it checks both live copies against the scorecard and **greps the
+markup** for `vm.implied_fear_pct`, so a literal cannot creep back onto
+the page. Proved to fire by putting M41's 10.3% back. Its message says
+to make the consumer read the scorecard rather than re-pin the number —
+the fix that stops it firing again.
+
+**The fourth occurrence is logged and still open**:
+`snapshots/leverage_census.json` was generated 2026-09-06 against a
+baseline bill of 36,296.586 where today's world is 36,356.260, and M58
+separately found its shocked world no longer produces a shortage, so it
+under-ranks everything that only bites under scarcity. It must be
+regenerated AND re-aimed before any data round reads it.

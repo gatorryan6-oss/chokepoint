@@ -1300,3 +1300,32 @@ needs national ownership as a **CONSTRAINT** rather than a preference —
 a different model. The fixed-total premium stays blocked. The
 rolling-fear gap is untouched. `argentina` still consumes 0.7495 Mt/yr
 of LNG with no tank (a DATA item at the M50/M56 standard).
+
+**M62.5 (the live drive, folded in when M63 was struck): IT PASSED TO
+THE DIGIT, AND FOUND A THIRD STALE FIGURE — this one on screen.**
+`hormuz_2026_timed` hedged at the implied fear reported **37,091.2**
+against the scorecard's **37091.2245**; the HEDGED stamp printed in the
+alarm ink (a shocked state, so the M42 spine holds), the authorisation
+chip read "authorise 23.5 Mt … Mar+" (M27's AUTHORISE-never-draw rule
+and M33's month names both intact), zero console errors. **But the
+console's fear input was `value="10.3"`, hardcoded in the markup at
+M41** and four re-extractions out of date (M53/M57/M58.5/M58.6 →
+0.17358), so the page called 17.4% "10.3%, the implied fear" — a 68%
+relative error on a figure it names as a measurement.
+`mapview.IMPLIED_FEAR` now **READS the scorecard** and the template
+renders `vm.implied_fear_pct`, which is the fix M49's own comment beside
+`IMPLIED_HAZARD` had already written down and M41 had not followed.
+`IMPLIED_HAZARD` is stale only in the fifth decimal (displays as 5.93%
+either way) and is deliberately left alone.
+
+**THE RULE THIS LEAVES, and it is the session's most portable finding: A
+FIGURE THAT WAS MEASURED BELONGS TO THE ARTIFACT THAT MEASURED IT, and
+every consumer reads it from there.** Three occurrences in one session —
+M60's `IMPLIED_P` constant, M41's markup literal, M61's
+twelve-vs-thirteen LNG count — are a pattern, not bad luck. Armed by
+`test_no_measured_figure_is_hardcoded_where_it_can_go_stale`, which
+checks both live copies against the scorecard AND greps the markup so a
+literal cannot creep back onto the page (proved to fire by putting
+M41's 10.3% back). **The fourth occurrence is logged and still open:
+`snapshots/leverage_census.json` is stale against today's bill and must
+be regenerated AND re-aimed before any data round reads it.**

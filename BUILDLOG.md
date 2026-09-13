@@ -18,6 +18,31 @@ Entry format:
 
 ## Current state
 
+- **M62.5 (2026-09-13): the live drive PASSED to the digit — and found
+  a third stale figure, this one on screen.** The drive M60's stop
+  folded into M62's checkpoint: `hormuz_2026_timed` hedged at the
+  implied fear reported **37,091.2** against the scorecard's
+  **37091.2245**, the HEDGED stamp printed in the alarm ink, the
+  authorisation chip read "authorise 23.5 Mt … Mar+" (M27's rule and
+  M33's month names intact), zero console errors. **But the fear input
+  was `value="10.3"` hardcoded in the markup at M41**, four
+  re-extractions out of date — the page called 17.4% "10.3%, the
+  implied fear", a 68% relative error on a number it names as a
+  measurement. `mapview.IMPLIED_FEAR` now **reads the scorecard** and
+  the template renders `vm.implied_fear_pct` (the fix M49's own comment
+  beside `IMPLIED_HAZARD` had already written down). Driven again: the
+  input shows **17.36%** and reproduces the engine's bill.
+  `IMPLIED_HAZARD` is stale only in the fifth decimal, displays as 5.93%
+  either way, and is left alone deliberately.
+- **THE STALENESS CLASS IS ARMED, which matters more than the number.**
+  `test_no_measured_figure_is_hardcoded_where_it_can_go_stale` checks
+  both live copies against the scorecard and greps the markup, so a
+  literal cannot creep back onto the page; proved it fires by putting
+  M41's 10.3% back. **THE RULE: a figure that was MEASURED belongs to
+  the artifact that measured it, and every consumer reads it from
+  there.** Three occurrences in one session — M60's probe constant,
+  M41's markup literal, M61's twelve-vs-thirteen LNG count — are a
+  pattern. The fourth is logged and open: `leverage_census.json`.
 - **M62 (2026-09-13): THE POOLING PREMIUM IS 514.76 — 1.33% OF THE
   BILL — AND IT IS A SUPPLY COST, NOT A LOCATION COST. PHASE 13
   CLOSES.** The twin is EQUAL MONTHS OF COVER (share = S x own LNG
@@ -6364,3 +6389,72 @@ STOPS HERE for the human's confirmation before Phase 13.**
     it would have fallen into; the guard is the fix and the all-year
     floor with a decomposition is the workaround, both documented where
     they are used.
+
+
+## 2026-09-13 — M62.5: the live drive, and the third stale figure it found
+
+- The live browser drive M60's stop folded into M62's checkpoint (when
+  M63 was struck), plus the fix it turned up. Shipped:
+  `mapview.IMPLIED_FEAR` read from `snapshots/fear_scorecard.json`,
+  `vm.implied_fear_pct` exposed, `templates/map.html` reading it instead
+  of a literal, and one new invariant test arming the whole staleness
+  class. Suite **334 passed, 5 skipped**; `verify.py --restart` PASS.
+- **THE DRIVE PASSED to the digit.** Loaded `hormuz_2026_timed`, set the
+  hedge at the implied fear, and the page reported a bill of
+  **37,091.2** against `national_ownership_scorecard.json`'s
+  `pooled_cost` of **37091.2245**. The HEDGED stamp printed in the alarm
+  ink (a shocked state, so the M42 spine is honoured), the authorisation
+  chip read "authorise 23.5 Mt from United States "spr", Mar+" — M27's
+  AUTHORISE-never-draw rule and M33's month names both intact — and
+  there were **zero console errors** in either drive.
+- **AND THE DRIVE FOUND A THIRD STALE FIGURE, this one user-facing.**
+  The console's fear input was `value="10.3"` with a title calling it
+  "the implied fear M40 extracted" — hardcoded in the markup at M41,
+  when M40 had just measured 0.10327. M53, M57, M58.5 and M58.6 then
+  moved it to 0.10229, 0.17437, 0.17124 and 0.17358 **without anyone
+  updating the console**, so the page spent four milestones calling
+  17.4% "10.3%". A 68% relative error on a number the page names as a
+  measurement.
+- **The fix is the one M49 had already written down and M41 had not
+  followed.** `mapview.py`'s comment beside `IMPLIED_HAZARD` says in so
+  many words that it lives there "because every on-screen number starts
+  life in this file (the M4 rule); M41 hardcoded its 10.3% in the
+  markup, which is the older habit". So: `IMPLIED_FEAR` now sits beside
+  the hazard, **reads the scorecard** rather than restating it, and the
+  template renders `vm.implied_fear_pct`. Driven live: the input now
+  shows **17.36%** and a hedge at that default reproduces the engine's
+  bill. M49's own `IMPLIED_HAZARD = 0.05932` was checked against
+  `rolling_scorecard.json`'s [0.0592578, 0.0592969] and is stale only in
+  the fifth decimal — it displays as 5.93% either way, so it is left
+  alone and recorded rather than churned.
+- **THE STALENESS CLASS IS NOW ARMED**, which matters more than the
+  number: `test_no_measured_figure_is_hardcoded_where_it_can_go_stale`
+  checks `mapview.IMPLIED_FEAR` and `tools/m60_probe.IMPLIED_P` against
+  the scorecard AND greps the markup for `vm.implied_fear_pct`, so a
+  literal cannot creep back into the page. Proved it fires: putting
+  M41's 10.3% back trips it. Its message says to make the consumer read
+  the scorecard rather than re-pin the number — the fix that stops it
+  firing again.
+- **THE RULE THIS LEAVES, and it generalises past the console:** a
+  figure that was MEASURED belongs to the artifact that measured it, and
+  any consumer reads it from there. Three occurrences in one session —
+  M60's probe constant, M41's markup literal, and M61's twelve-vs-
+  thirteen LNG count — are a pattern, not bad luck. The fourth is
+  already logged and still open: `snapshots/leverage_census.json` is
+  stale against today's bill and must be regenerated AND re-aimed before
+  any data round reads it.
+- Deferred: nothing new. `leverage_census.json` and argentina's LNG tank
+  both stay open exactly as recorded.
+- Open bugs: none.
+- Decisions:
+  * **The fix went in at M62 rather than waiting**, even though M63 —
+    the console milestone — was struck. It is a correctness fix to a
+    stale user-facing figure the checkpoint's own live drive turned up,
+    not a new console feature: no control was added, no mode changed,
+    and the markup now reads a number `mapview.py` already owned. M61
+    set the precedent by correcting the twelve-vs-thirteen count in the
+    two live documents the same way.
+  * **`IMPLIED_HAZARD` was left at its literal.** It is stale in the
+    fifth decimal and displays identically, so wiring it would have been
+    churn dressed as a fix. Recorded here instead, which is the honest
+    trade — and the new test covers the fear, where the error was real.

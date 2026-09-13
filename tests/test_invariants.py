@@ -4692,3 +4692,54 @@ def test_the_pooling_premium_scorecard_direction_holds():
         assert case["infeasible"] or case["premium"] > 0, (
             f"sensitivity case {label} priced a national floor at "
             f"{case['premium']} — a restriction cannot pay")
+
+
+def test_no_measured_figure_is_hardcoded_where_it_can_go_stale():
+    """THE STALENESS CLASS, armed (M62). Three times now this project has
+    published a MEASURED figure from a hardcoded copy that the next
+    re-measurement did not update:
+
+      * `tools/m60_probe.py` carried `IMPLIED_P = 0.17437`, labelled as
+        M57's re-extraction, while M58.5 and M58.6 moved the scorecard to
+        0.17124 and then 0.17358,
+      * `templates/map.html` carried `value="10.3"` with a title calling
+        it "the implied fear", from M41 — four re-extractions out of
+        date, so the page called 17.4% "10.3%",
+      * `snapshots/leverage_census.json` is stale against today's bill
+        (recorded in BUILDLOG, still open, and not owned by this test).
+
+    A figure that was MEASURED belongs to the artifact that measured it.
+    Both live copies now READ the scorecard, and this checks they still
+    agree with it — including the console's, which is what the browser
+    actually shows a user.
+
+    If this fires, do not re-pin the number: make the consumer read the
+    scorecard, which is the fix that stops it firing again."""
+    card = ROOT / "snapshots" / "fear_scorecard.json"
+    if not card.exists():
+        pytest.skip("snapshots/fear_scorecard.json is missing")
+    implied = json.loads(card.read_text(encoding="utf-8"))[
+        "implied_p_midpoint"]
+
+    mapview = _module_or_skip("mapview", "M4")
+    assert mapview.IMPLIED_FEAR == pytest.approx(implied, abs=1e-9), (
+        f"mapview.IMPLIED_FEAR is {mapview.IMPLIED_FEAR} against the "
+        f"scorecard's {implied} — the console would show a stale implied "
+        "fear. It is meant to READ the scorecard, so this firing means "
+        "someone hardcoded it again")
+
+    # and the markup must not carry its own copy
+    tpl = (ROOT / "templates" / "map.html").read_text(encoding="utf-8")
+    i = tpl.find('id="fears-prob"')
+    assert i > 0, "the fear input is gone from the console"
+    block = tpl[i:i + 400]
+    assert "vm.implied_fear_pct" in block, (
+        "the console's fear input no longer reads vm.implied_fear_pct. "
+        "Every on-screen number starts life in mapview.py (the M4 rule), "
+        "and a literal in the markup is exactly how 10.3% survived four "
+        "re-extractions")
+
+    m60 = _module_or_skip("tools.m60_probe", "M60")
+    assert m60.IMPLIED_P == pytest.approx(implied, abs=1e-9), (
+        f"tools/m60_probe.py hedges at {m60.IMPLIED_P} against the "
+        f"scorecard's {implied}. It is meant to read the scorecard")

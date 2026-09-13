@@ -27,7 +27,9 @@ Geometry decisions, in plain English:
   commodity so the arcs sit side by side like metro lines instead of
   covering each other.
 """
+import json
 import math
+import pathlib
 
 from engine.solve import (DUAL_EXPLAINER, FORESIGHT_EXPLAINER,
                           PREMIUM_EXPLAINER, RENT_EXPLAINER, STORE_EXPLAINER,
@@ -48,6 +50,34 @@ COMMODITY_LABELS = {"crude_oil": "Crude oil", "lng": "LNG", "grain": "Grain"}
 # habit. IMPLIED, model- and event-conditional, and never written into
 # the dataset as fact.
 IMPLIED_HAZARD = 0.05932
+
+# M62: the console's default FEAR, and it is the same KIND of number as
+# the dread above — M40's one-shot implied probability
+# (snapshots/fear_scorecard.json). It is READ FROM THE SCORECARD rather
+# than written here, which is the third time this project has been bitten
+# by a hardcoded copy of a measured figure: M41 put 10.3% in the markup
+# when M40 had just measured 0.10327, and M53/M57/M58.5/M58.6 then moved
+# it to 0.10229, 0.17437, 0.17124 and 0.17358 with nobody updating the
+# console — so the page went on calling 17.4% "10.3%, the implied fear".
+# (The same habit left a stale IMPLIED_P in tools/m60_probe.py, caught in
+# the same session.) A MEASURED figure belongs to the artifact that
+# measured it; the fallback below is used only when that artifact is
+# missing. Implied, model- and event-conditional, never written into the
+# dataset as fact.
+IMPLIED_FEAR_FALLBACK = 0.17358
+
+
+def _implied_fear():
+    card = (pathlib.Path(__file__).resolve().parent / "snapshots"
+            / "fear_scorecard.json")
+    try:
+        return json.loads(card.read_text(encoding="utf-8"))[
+            "implied_p_midpoint"]
+    except (OSError, KeyError, ValueError):
+        return IMPLIED_FEAR_FALLBACK
+
+
+IMPLIED_FEAR = _implied_fear()
 
 # Perpendicular offset (px) per commodity, so three flows on one lane read
 # as three parallel metro lines rather than one smear.
@@ -549,6 +579,7 @@ def view_model(world, sol, solve_ms=None, vmax=None, with_months=True):
         "commodity_labels": COMMODITY_LABELS,
         "periods": sol.periods,
         "implied_hazard_pct": IMPLIED_HAZARD * 100.0,
+        "implied_fear_pct": IMPLIED_FEAR * 100.0,
     }
     if with_months and sol.periods > 1:
         vm["months"] = months_view(world, sol, vmax, vm)
