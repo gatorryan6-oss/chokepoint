@@ -3216,10 +3216,14 @@ def test_the_implied_fear_extraction_direction_holds():
         tanks (flat at zero through p = 0.2), because even FULL
         FORESIGHT of the event drains japan by February, parks the
         pre-build in other nations' spare tanks, and eats japan's ~3 Mt
-        unmet. A cost-minimising WORLD planner insures COLLECTIVELY at
-        the cheapest tank; reality's stocks are NATIONAL. No p can
-        close what p = 1 leaves open — owned by the central-planner
-        design, never tuned,
+        unmet. No p can close what p = 1 leaves open, never tuned.
+        (M40 EXPLAINED this by "a WORLD planner insures COLLECTIVELY at
+        the cheapest tank; reality's stocks are NATIONAL". WITHDRAWN AT
+        M61: pinning japan to the observed level costs EXACTLY 0.0, so
+        the planner is indifferent and M3.5's tie-break is what picks —
+        see test_the_location_of_the_precaution_is_indeterminate, which
+        is the armed guard on that retraction. The observation this
+        test asserts is untouched; only its cause is gone,)
       * THE FEAR PRICES THE WORLD'S TANKS: the world LNG seam stock
         rises from ~0.3 Mt at p = 0.05 to ~12.5 at p = 0.2, and over
         that leg each stored tonne erases one event-branch unmet tonne
@@ -3322,9 +3326,14 @@ def test_the_implied_fear_extraction_direction_holds():
     # SURVIVES, and is still asserted above: japan's own LNG tanks hold
     # 0.0000 at the seam while the world holds 12.5366 — in china
     # (8.60), india (1.61), south_korea (1.13), europe_med (0.83),
-    # brazil (0.37). A world planner still insures COLLECTIVELY at
-    # whichever tank is cheapest, and reality's stocks are still
-    # national. That is M40's finding and it is untouched.
+    # brazil (0.37). That is M40's OBSERVATION and it is untouched.
+    #
+    # ITS EXPLANATION IS NOT. M40 read the split above as a world
+    # planner insuring COLLECTIVELY at whichever tank is cheapest, and
+    # M61 withdrew that: M60 measured every one of those nations at a
+    # pin penalty of 0.0e+00, so the split is M3.5's squared-index
+    # tie-break and not a preference. The tonnes are real; the reason
+    # given for WHERE they sit was not.
     #
     # BECAME UNTESTABLE IN THIS SCENARIO: japan no longer goes short at
     # all (1.98 -> 0.0000). M56's double-count fix took a fifth of
@@ -4151,3 +4160,293 @@ def test_the_flattener_carries_every_store_field():
                         "claims")
                 seen += 1
     assert seen > 0, "no stores compared — the guard proved nothing"
+
+
+# ===================================================================== #
+#  M61 — THE LOCATION DETERMINACY FLAG, and the claim it retired
+# ===================================================================== #
+
+def test_a_location_pin_restores_the_stores_composed_floor():
+    """THE PIN IS A RESTRICTION AND NOTHING ELSE — the regression test for
+    the bug that nearly shipped a saving as a finding.
+
+    `shock._pin_store` floors a store through a window using M52's
+    `obligation_level` and releases it afterwards with an
+    `authorize_drawdown` entry. The release has to be computed from the
+    store's COMPOSED floor (opening composed by max with its mandate), not
+    from the obligation alone. M60's hand-built pin released
+    `level - obligation_level`, which is right for a cycle store — whose
+    floor IS its obligation — and wrong for a floor store with a positive
+    opening level: it hands back more than it took, so the store spends
+    the months after the window BELOW its curated opening. On the US SPR
+    that priced a pin at -1,068.51, a restriction making the world a
+    thousand units cheaper.
+
+    This checks the floor month by month rather than the cost, so it says
+    WHY rather than only that something is wrong: at least `level` inside
+    the window, and exactly the original floor outside it."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    solver = _module_or_skip("engine.solver", "M2")
+    T = solver.periods_of(world)
+    if T < 3:
+        pytest.skip("needs a horizon to pin a window inside")
+
+    seen = 0
+    for node in world.nodes:
+        for comm, stores in (node.stores or {}).items():
+            for st in stores:
+                nat = shock._composed_floor(st)
+                if st.capacity - nat <= 1e-9:
+                    continue          # nothing to pin it up to
+                level = nat + (st.capacity - nat) * 0.5
+                pinned = shock._pin_store(world, node.id, comm, st.label,
+                                          level, 2)
+                fresh = [s for s in pinned.node(node.id).stores[comm]
+                         if s.label == st.label][0]
+                for t in range(T):
+                    was, now = st.floor_in(t), fresh.floor_in(t)
+                    if t < 2:
+                        assert now >= level - 1e-9, (
+                            f"{node.id}/{comm}/{st.label} month {t + 1}: the "
+                            f"pin asked for {level:,.4f} and the floor is "
+                            f"{now:,.4f} — the pin is weaker than the level "
+                            "it names, so its penalty measures something "
+                            "else")
+                    else:
+                        assert now == pytest.approx(was, abs=1e-9), (
+                            f"{node.id}/{comm}/{st.label} month {t + 1}: the "
+                            f"floor was {was:,.4f} and the pin left it at "
+                            f"{now:,.4f}. A pin that RELAXES a later month "
+                            "is not a restriction, and its 'penalty' is a "
+                            "saving wearing a minus sign — this is the "
+                            "-1,068.51 bug")
+                seen += 1
+    assert seen > 0, "no store had headroom — the guard proved nothing"
+
+
+def test_a_location_pin_never_makes_the_world_cheaper():
+    """MONOTONICITY, ON THE INSTRUMENT ITSELF. Restricting the network can
+    never reduce total system cost, and `verify_locations` RAISES rather
+    than reporting a negative penalty — that rule is what caught both this
+    pin's bug and M60's mandate-suspension bug. Here the sweep is run for
+    real on a shocked world, so the raise is armed against the dataset and
+    not only against a toy."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    solver = _module_or_skip("engine.solver", "M2")
+    scn = _hormuz_scn()
+    if solver.periods_of(world) < 3:
+        pytest.skip("needs a clock")
+
+    shocked = shock.apply(world, scn)
+    recs = shock.verify_locations(shocked, through=2)
+    for r in recs:
+        if r["penalty"] is None:
+            continue
+        assert r["penalty"] >= -1e-6, (
+            f"{r['node']}/{r['commodity']}/{r['store']} priced a PIN at "
+            f"{r['penalty']:,.6f} — a restriction cannot make the world "
+            "cheaper, so the instrument is wrong, not the model")
+
+
+def test_verify_locations_says_what_kind_of_answer_each_level_is():
+    """THE M2 DISCIPLINE, ONE LEVEL UP (M61). A price carries
+    `determinate` because a dual at a node with no demand is pinned only
+    to a range. A stock LOCATION now carries the same flag, measured by
+    pinning the tank and re-solving, because M60 found the identical error
+    in a published finding rather than in a number on screen.
+
+    What is asserted here, all measured on the real dataset:
+
+      * EVERY STORE GETS A ROW, `physics` ones included. A flag whose
+        denominator nobody can see is the failure the flag exists to stop,
+      * `physics` means what it says — no headroom, or a path already at
+        the ceiling. Most of this world is here: M24 set capacity equal to
+        the opening level wherever no tank size was published, so most of
+        these levels were never a choice at all,
+      * THE UNDISTURBED BASELINE HAS NO TIES. In a flat world with a
+        positive carrying cost, holding a tonne costs money, so every
+        level is pinned from above by cost. The indeterminacy is a
+        property of the SHOCKED world, which is exactly the state M40's
+        and M48's retired claim was made about,
+      * a `tie` row really is free: the measured penalty is zero, not
+        merely small."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    solver = _module_or_skip("engine.solver", "M2")
+    if solver.periods_of(world) < 2:
+        pytest.skip("needs a clock")
+
+    base = shock.verify_locations(world, through=1)
+    stores = [(n.id, c, s.label) for n in world.nodes
+              for c, ss in (n.stores or {}).items() for s in ss]
+    assert len(base) == len(stores), (
+        f"{len(base)} rows for {len(stores)} stores — a store with no row "
+        "is a location reported with no flag on it")
+    assert {r["basis"] for r in base} <= {"physics", "cost", "tie"}
+
+    for r in base:
+        if r["basis"] == "physics":
+            assert r["penalty"] is None and r["determinate"], (
+                f"{r['node']}/{r['store']} is flagged physics but was "
+                "priced — physics means there was nothing to price")
+            assert (r["headroom"] <= 1e-3
+                    or r["capacity"] - r["held_floor"] <= 1e-3), (
+                f"{r['node']}/{r['store']} claims physics with "
+                f"{r['headroom']:,.4f} Mt of headroom and a path "
+                f"{r['capacity'] - r['held_floor']:,.4f} below its "
+                "ceiling — that is room, so the level was a choice")
+        else:
+            assert r["determinate"] == (r["basis"] == "cost")
+
+    ties = [r for r in base if r["basis"] == "tie"]
+    assert not ties, (
+        "the UNDISTURBED baseline now has an indeterminate stock location "
+        f"({', '.join(r['node'] + '/' + r['store'] for r in ties)}). Every "
+        "baseline stock figure is the reference a diff is measured "
+        "against, and a tie means the tie-break picked it — read this, do "
+        "not re-pin it")
+
+
+def test_the_location_of_the_precaution_is_indeterminate():
+    """THE RETIREMENT, ARMED (M61). M40 and M48 reported that a
+    cost-minimising WORLD planner insures COLLECTIVELY at whichever tank
+    is cheapest to fill, and that this is why japan's own tanks stay empty
+    at every disruption probability. M60 measured it and the claim is
+    WITHDRAWN: forcing japan to hold JODI's observed 4.803 Mt through the
+    seam costs EXACTLY nothing, and the free region runs to 5.984 Mt with
+    the observed level 1.18 Mt inside it. The planner is not choosing a
+    cheaper tank over japan's — it is indifferent, and M3.5's
+    squared-index tie-break is what picks.
+
+    This test is the measurement that killed the claim, so the claim
+    cannot silently return. If pinning japan starts to COST something,
+    then the location has become determinate, the tie-break is no longer
+    what chose it, and the retired sentence may be live again — READ IT,
+    do not re-pin the number.
+
+    What survives, and is deliberately NOT retried here: M40's
+    OBSERVATION that no p makes the hedged model hold japan's observed
+    stock, and every QUANTITY finding (M60 row (b) measured the world's
+    seam total at 12.537 Mt whichever tanks hold it).
+
+    THE ARMING WAS PROVED, not assumed — an armed test that cannot fail
+    guards nothing. Multiplying japan's LNG carry by 1.5 makes the same
+    pin cost 84.19 and this assertion FIRE (x3.0: 332.80). So the tie is
+    a measured property of today's world and not an artifact of the
+    tolerance.
+
+    See DATA_NOTES.md M61, snapshots/location_trial.json (M60's table) and
+    snapshots/location_determinacy.json."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    solver = _module_or_skip("engine.solver", "M2")
+    scn = _hormuz_scn()
+    if solver.periods_of(world) < 3:
+        pytest.skip("needs a clock")
+    if not any(s.label == "terminal_tanks"
+               for s in (world.node("japan").stores or {}).get("lng", [])):
+        pytest.skip("japan holds no LNG store to pin")
+
+    shocked = shock.apply(world, scn)
+    free = solver.solve(shocked)
+    pinned = solver.solve(shock._pin_store(
+        shocked, "japan", "lng", "terminal_tanks", 4.803, 2))
+    penalty = pinned.total_cost - free.total_cost
+    assert penalty == pytest.approx(0.0, abs=1e-6), (
+        f"forcing japan to hold the observed 4.803 Mt through the seam now "
+        f"costs {penalty:,.6f}, where M60 measured EXACTLY zero. The "
+        "location of the world's precaution has become determinate, so "
+        "M40's and M48's withdrawn 'held where the tanks are cheapest' is "
+        "on trial again — read it, do not re-pin this number")
+
+    # and it behaves like a reserve for that nothing: held through both
+    # seam months, drawn down in the event's first shocked month
+    path = pinned.stock_curve("japan", "lng", "terminal_tanks")
+    assert path[0] == pytest.approx(4.803, abs=1e-3)
+    assert path[1] == pytest.approx(4.803, abs=1e-3)
+    assert path[2] < path[1] - 1e-3, (
+        "pinned through the seam, japan's tank no longer draws in the "
+        "event's first shocked month — the pin is holding stock the model "
+        "has no use for, which is a different measurement")
+
+
+def test_the_location_determinacy_table_is_committed():
+    """M61's table, pinned against the stored snapshot
+    (`snapshots/location_determinacy.json`; the bisections are minutes of
+    solving and do not belong in a test run).
+
+    What is pinned:
+      * the instrument reproduces M60's hand-built, single-store
+        bisection to its own resolution — the reduction proof for a
+        general instrument built out of a one-off probe,
+      * the observed 4.803 Mt target sits INSIDE japan's free region,
+      * the basis census keeps its shape: the baseline free of ties, the
+        shocked seam carrying them.
+
+    NOT pinned: the exact free-region edges (readings that move with the
+    dataset, and the resolution is stated beside each)."""
+    card = ROOT / "snapshots" / "location_determinacy.json"
+    if not card.exists():
+        pytest.skip("M61 has not been run yet")
+    stored = json.loads(card.read_text(encoding="utf-8"))
+
+    c = stored["cross_check"]
+    if c.get("m60_free_edge_mt") is not None:
+        assert c["agrees_within_resolution"], (
+            f"the general instrument reads japan's free edge at "
+            f"{c['m61_free_to_mt']} where M60's hand bisection read "
+            f"{c['m60_free_edge_mt']} — a gap of {c['gap_mt']:.2e} Mt. One "
+            "of the two is measuring a different question")
+    assert c["target_is_free"], (
+        "the observed 4.803 Mt no longer sits inside japan's free region, "
+        "which is the whole basis of M61's retirement")
+    assert c["basis"] == "tie"
+
+    assert stored["rows"]["baseline"]["census"].get("tie", 0) == 0, (
+        "the committed table shows an indeterminate location in the "
+        "UNDISTURBED baseline — regenerate it and read the result")
+    seam = stored["rows"]["hormuz_2026_seam"]["census"]
+    assert seam.get("tie", 0) > 0, (
+        "the shocked seam shows NO indeterminate location, where M60 and "
+        "M61 both measured a flat cost surface across the LNG tanks. If "
+        "that is now genuinely determinate, M40's and M48's withdrawn "
+        "claim is back on trial — read it")
+
+
+def test_verify_locations_refuses_what_it_cannot_measure():
+    """The instrument says no rather than measuring something else.
+
+    An authorization already inside the pin's window makes the pin weaker
+    than the level it names — the floor is released in the very months the
+    pin is supposed to bind — so the penalty would answer a question
+    nobody asked. Every shipped release starts at month 3, so this is a
+    guard against the next scenario, not against today's."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    solver = _module_or_skip("engine.solver", "M2")
+    T = solver.periods_of(world)
+    scn = _hormuz_scn()
+    if T < 3:
+        pytest.skip("needs a clock")
+
+    with pytest.raises(shock.ScenarioError, match="outside this world"):
+        shock.verify_locations(world, through=T + 1)
+    with pytest.raises(shock.ScenarioError, match="outside this world"):
+        shock.verify_locations(world, through=0)
+    with pytest.raises(shock.ScenarioError, match="through at least month 1"):
+        shock._pin_store(world, "japan", "lng", "terminal_tanks", 1.0, 0)
+    with pytest.raises(shock.ScenarioError, match="no store"):
+        shock._pin_store(world, "japan", "lng", "no_such_tank", 1.0, 2)
+
+    released = shock.apply(world, scn)
+    authorised = [(n.id, c, s) for n in released.nodes
+                  for c, ss in (n.stores or {}).items() for s in ss
+                  if s.authorizations]
+    if not authorised:
+        pytest.skip("no shipped scenario authorises a drawdown any more")
+    nid, comm, st = authorised[0]
+    frm = min(f for f, _v in st.authorizations)
+    with pytest.raises(shock.ScenarioError, match="already authorised"):
+        shock._pin_store(released, nid, comm, st.label, st.capacity, frm)

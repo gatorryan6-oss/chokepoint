@@ -11,13 +11,19 @@ which a world that re-decides every month holds the observed winter
 stock, and score it on LEVEL and on SHAPE.
 
 THE TARGET, with M40's concession carried on its face. The observed
-series is JAPAN's (JODI); no sourced world-total series exists. M40
-measured that a cost-minimising WORLD planner insures COLLECTIVELY at
-whichever tank is cheapest, so japan's own tanks stay empty at any
-fear — a failure owned by the central-planner design, not retried here.
-The target is therefore the world's total LNG in store scored against
-the japan-observed quantity, the LOCATION conceded and the QUANTITY
-kept. National stockpiles remain on the deferred list.
+series is JAPAN's (JODI); no sourced world-total series exists. japan's
+own tanks stay empty at any fear, so the target is the world's total
+LNG in store scored against the japan-observed quantity, the LOCATION
+conceded and the QUANTITY kept. National stockpiles remain deferred.
+
+WHY THE CONCESSION IS CHEAPER THAN IT LOOKED (M61). This file used to
+say the location was conceded because a world planner insures
+COLLECTIVELY at whichever tank is cheapest. M60 withdrew that: forcing
+japan to hold the observed level costs EXACTLY 0.0, and the world's
+seam total is identical whichever tanks hold it. So conceding the
+location concedes NOTHING measurable — the quantity was always the only
+thing the planner chose. The hazard extracted below is unaffected for
+that reason, not by luck.
 
 THE FEARED EVENT, from frozen vocabulary: `hormuz_2026_timed` exactly
 as shipped, re-based by the roll so that at every month the world
@@ -211,10 +217,13 @@ def main():
             "feared_event": feared.get("name"),
             "concession": (
                 "the observed series is JAPAN's (JODI); no sourced "
-                "world-total series exists. M40 measured that a world "
-                "planner insures collectively at the cheapest tank, so "
-                "the LOCATION is conceded and the QUANTITY kept. "
-                "National stockpiles stay on the deferred list.")}
+                "world-total series exists, so the LOCATION is conceded "
+                "and the QUANTITY kept. National stockpiles stay on the "
+                "deferred list. M61: conceding the location concedes "
+                "nothing measurable — M60 showed the world's seam total "
+                "is identical whichever tanks hold it, and that the "
+                "'cheapest tank' explanation M40 gave was a tie-break "
+                "rather than an economic result.")}
 
     print("M48 — the implied HAZARD behind the winter tanks")
     print("=" * 70)
@@ -409,8 +418,11 @@ def main():
         "fearing two things at once, are out of scope",
         "fear beyond the horizon is invisible — the feared window is "
         "truncated at month 12",
-        "the planner is still a WORLD planner (M40's owned failure): "
-        "the fear is held wherever tanks are cheapest, not nationally",
+        "the planner is still a WORLD planner: the fear is held "
+        "collectively. M61 narrowed what that costs — M60 measured the "
+        "LOCATION as a tie (pinning japan to its observed level is "
+        "free), so the limit is that stock sits wherever the tie-break "
+        "puts it, not that it sits wherever tanks are cheapest",
     ]
     card["runtime_seconds"] = round(time.perf_counter() - t_start, 1)
     OUT.write_text(json.dumps(card, indent=2), encoding="utf-8")

@@ -11,13 +11,22 @@ which is TWO findings, not one:
 FINDING 1 — THE JAPAN-TARGET EXTRACTION FAILS IDENTIFIABLY. The curve
 p -> japan end-Feb holding is FLAT AT ZERO for every p up to 0.9 (0.76
 Mt appears at 0.9, a sixth of the observed level). The diagnosis is
-measured, not guessed: even FULL FORESIGHT of the event drains japan to
-zero by February, parks the pre-build in china's empty spare tanks, and
-eats japan's 3.05 Mt unmet — a cost-minimising WORLD planner insures
-COLLECTIVELY at whichever tank is cheapest to fill, while reality's
-stocks are NATIONAL (each country buys its own insurance). No value of
-p can close a gap that p=1 does not close. Owned by the central-planner
-design, recorded, never tuned.
+measured: even FULL FORESIGHT of the event drains japan to zero by
+February, parks the pre-build in other nations' spare tanks, and eats
+japan's 3.05 Mt unmet. No value of p can close a gap that p=1 does not
+close. Recorded, never tuned.
+
+WITHDRAWN AT M61, and the retraction is the honest half of this file.
+M40 EXPLAINED the above by saying a cost-minimising WORLD planner
+insures COLLECTIVELY at whichever tank is cheapest to fill, while
+reality's stocks are NATIONAL. M60 measured it and the explanation is
+gone: forcing japan to hold the observed 4.803 Mt through the seam
+costs EXACTLY 0.0, the free region runs to 5.984 Mt, and the world's
+seam total is 12.537 Mt under every pin and every nation tried. The
+planner is not choosing a cheap tank over japan's — it is INDIFFERENT,
+and M3.5's squared-index tie-break is what picks. The OBSERVATION
+stands exactly as written; only the cause is withdrawn. See
+DATA_NOTES.md M61 and `shock.verify_locations`.
 
 FINDING 2 — THE FEAR PRICES THE WORLD'S TANKS, WITH A CLIFF. Re-target
 the same question on the quantity the planner actually chooses — the
@@ -162,10 +171,15 @@ def main():
         "foresight_japan_unmet_mt": round(jp_unmet, 3),
         "foresight_seam_by_node": fore_by_node,
         "why": ("even p=1 drains japan by February and parks the "
-                "pre-build in other nations' spare tanks: a world "
-                "planner insures COLLECTIVELY at the cheapest tank, "
-                "reality's stocks are NATIONAL. Owned by the central-"
-                "planner design; no p can close what p=1 leaves open."),
+                "pre-build in other nations' spare tanks; no p can "
+                "close what p=1 leaves open. THE CAUSE M40 GAVE FOR "
+                "THIS WAS WITHDRAWN AT M61: 'a world planner insures "
+                "collectively at the cheapest tank' describes a choice "
+                "the planner does not make — pinning japan to the "
+                "observed level costs EXACTLY 0.0 (M60), so the "
+                "location is M3.5's tie-break's and not an economic "
+                "result. The observation stands; the explanation is "
+                "retired. See shock.verify_locations."),
     }
 
     # -- (b) the world curve and the implied p -------------------------

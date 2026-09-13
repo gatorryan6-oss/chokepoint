@@ -1,8 +1,12 @@
 """M54: the national backtest — whose tank held?
 
-Phase 11's question, re-scoped at the M50.5 stop: M40 measured that a
+Phase 11's question, re-scoped at the M50.5 stop: M40 reported that a
 collective planner parks precaution wherever tanks are cheapest, so
-nothing NATIONAL could be said about who holds what. Now the dataset
+nothing NATIONAL could be said about who holds what. (That explanation
+was WITHDRAWN at M61 — M60 measured the location as a TIE, so the
+precaution sits where M3.5's tie-break puts it, not where tanks are
+cheapest. The re-scoping still stands: a tie says even LESS about who
+holds what than a preference would.) Now the dataset
 carries sourced obligations, and the retrial runs on the one that is
 statutory, subject-matched, feasible AND LP-visible: korea's 9-day
 KOGAS mandate. Japan's absence is the other half of the finding, not a

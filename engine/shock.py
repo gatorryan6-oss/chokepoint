@@ -61,7 +61,7 @@ import sys
 import time
 
 import numpy as np
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from heapq import heappop, heappush
 from pathlib import Path
 
@@ -1468,6 +1468,248 @@ def verify_prices(world, solution=None, step=0.01, tolerance=1e-4,
             })
     return out
 
+
+# ===================================================================== #
+#  4.2  AN INDEPENDENT CHECK ON A LOCATION (M61) — the M2 discipline,
+#       applied one level up
+# ===================================================================== #
+
+def _composed_floor(store):
+    """The floor a store carries BEFORE any authorization releases it.
+
+    Exactly the composition `Store.floor_in` performs, read without the
+    allowance: a cycle store's floor is its mandate alone, a floor store's
+    is its opening level composed by MAX with its mandate. It lives here
+    rather than being re-derived per caller so the pin below and the
+    headroom arithmetic cannot drift apart.
+    """
+    if getattr(store, "boundary", "floor") == "cycle":
+        return store.obligation_level
+    return max(store.opening_of_year(), store.obligation_level)
+
+
+def _pin_store(world, node_id, commodity, label, level, through):
+    """A copy of `world` where one store must hold at least `level` in
+    months 1..`through`, and is back on its own floor from `through` + 1.
+
+    THIS IS A RESTRICTION AND NOTHING ELSE, which took two goes to get
+    right. It is built from shipped mechanisms so that it measures this
+    model rather than a new one (M26's instrumentation-not-vocabulary
+    rule): M52's `obligation_level` is a floor in every period, and an
+    `authorize_drawdown` entry releases that floor from its `from` month
+    onward. Setting the obligation to `level` and releasing the ADDED part
+    from `through` + 1 floors the store at `level` through the window and
+    leaves the rest of the year exactly as it was.
+
+    THE RELEASE IS COMPUTED FROM THE COMPOSED FLOOR, NOT FROM THE
+    OBLIGATION. M60's hand-built pin released `level - obligation_level`,
+    which is right for a cycle store (whose floor IS its obligation) and
+    wrong for a floor store with a positive opening level: it hands back
+    more than it took, and the store then spends months `through`+1..T
+    BELOW its curated opening. Measured on the US SPR, the naive pin
+    priced that question at **-1,068.51** — a restriction making the world
+    a thousand units cheaper. A pin cannot do that, so the number could
+    only be the instrument; it is the same shape as the mandate-suspension
+    bug M60 caught on korea, one step further out. The corrected pin
+    prices the same question at +7.54.
+
+    An authorization already inside the window would make the pin weaker
+    than the level it names, so it RAISES rather than quietly measuring
+    something else. Every shipped release starts at month 3, so no shipped
+    scenario reaches that.
+    """
+    if through < 1:
+        raise ScenarioError(
+            "a location pin has to hold through at least month 1, not "
+            f"month {through}")
+    found = []
+
+    def fresh(store):
+        for frm, _vol in store.authorizations:
+            if frm <= through:
+                raise ScenarioError(
+                    f"{node_id}/{commodity}/{label} is already authorised "
+                    f"to draw from month {frm}, inside the pin's window of "
+                    f"months 1-{through}. The pin would then be weaker "
+                    "than the level it names, so it is refused rather than "
+                    f"measured — pin through month {frm - 1} or earlier.")
+        nat = _composed_floor(store)
+        pinned = max(level, nat)
+        found.append(pinned)
+        return replace(
+            store, obligation_level=pinned,
+            authorizations=tuple(store.authorizations)
+            + ((through + 1, pinned - nat),))
+
+    def rebuilt(n):
+        if n.id != node_id or not n.stores or commodity not in n.stores:
+            return n
+        stores = dict(n.stores)
+        stores[commodity] = [fresh(s) if s.label == label else s
+                             for s in stores[commodity]]
+        return replace(n, stores=stores)
+
+    out = replace(world, nodes=[rebuilt(n) for n in world.nodes])
+    if not found:
+        raise ScenarioError(
+            f"no store {label!r} for {commodity!r} at {node_id!r} to pin")
+    return out
+
+
+def verify_locations(world, solution=None, through=1, step_share=0.05,
+                     min_step=1e-3, tolerance=1e-6, bisect=0):
+    """Ask of every store: is the level it holds a RESULT, or a TIE?
+
+    M2 gave every price a `determinate` flag because a dual at a node with
+    no demand is pinned only to a range, and printing HiGHS's arbitrary
+    point in that range as a price is the plausible-but-wrong number this
+    project keeps almost producing. M60 found the identical error one
+    level up, in a published FINDING rather than in a number on screen:
+    M40 and M48 reported that the world's precaution sits in whichever
+    tank is cheapest, and the measurement says the planner is indifferent
+    across the whole range that matters. The sentence was describing
+    M3.5's squared-index tie-break. So a location gets the same discipline
+    a price has — with the difference that a price's cheap flag asks a
+    structural question, and this one is MEASURED.
+
+    THE QUESTION, in one line: how much can this tank be FORCED to hold
+    through month `through`, and does forcing it cost anything?
+
+      * `held_floor` is the largest constant level the solved path already
+        clears over the window — the MINIMUM of its closing levels, not
+        one month's level, because a pin is a floor in every month of the
+        window. Comparing a pin against a single month reads a pin the
+        path never satisfied as a saving (measured: the US SPR holds 74.18
+        at the seam over a month-1 level of 63.30),
+      * `penalty` is what one more `step` of holding costs,
+      * `basis` says WHAT KIND of answer that is, the way a chokepoint's
+        `capacity_basis` does:
+          "physics" — there is no room to hold more (capacity IS the
+                      store's own floor, or the path already sits at the
+                      ceiling). The level is FORCED. 20 of the real
+                      world's 35 stores are here, because M24 set capacity
+                      equal to the opening level wherever no tank size was
+                      published — so most of this world's stock levels
+                      were never a choice at all,
+          "cost"    — there is room and using it costs money. The level is
+                      an economic result and may be quoted as one,
+          "tie"     — there is room and using it is FREE. The level is the
+                      tie-break's, and nothing about the planner's
+                      preferences may be read off it.
+      * `determinate` is `basis != "tie"`.
+
+    A NEGATIVE PENALTY RAISES. A pin is a restriction, and restricting the
+    network can never reduce total system cost — the monotonicity
+    invariant CLAUDE.md states as "if that test fires, the model is
+    broken, full stop". Inside an instrument it means the instrument, and
+    it is what caught both this pin's bug and M60's. It is never reported
+    as a saving.
+
+    COST: one solve per store WITH HEADROOM and none for the rest — 15
+    solves on the real world, so it is cheap enough to run on a scenario
+    before believing what its stock table says. `bisect` adds the depth
+    measurement, and only on the ties: the largest level the store can be
+    forced to for nothing, bisected in that many steps (12 puts the edge
+    inside capacity/4096). That is the number M60 bisected by hand for
+    japan — 5.984 Mt against an observed 4.803 — and this reproduces it.
+
+    Returns a record per store, the `physics` ones included: a flag whose
+    denominator nobody can see is the failure this instrument exists to
+    stop.
+    """
+    if solution is None:
+        solution = solver.solve(world)
+    T = solver.periods_of(world)
+    if not 1 <= through <= T:
+        raise ScenarioError(
+            f"verify_locations was asked to pin through month {through}, "
+            f"outside this world's horizon of {T}")
+    reference = solution.total_cost
+
+    def price_of(nid, comm, label, level):
+        """What forcing `level` through the window costs. None if the
+        physics refuses it — a free region can end in a tank's fill rate
+        rather than in cost (M60: japan's full 8.391 Mt is unreachable in
+        month 1 at any price)."""
+        try:
+            pinned = solver.solve(
+                _pin_store(world, nid, comm, label, level, through))
+        except solver.SolverError:
+            return None
+        gap = pinned.total_cost - reference
+        if gap < -abs(tolerance):
+            raise ScenarioError(
+                f"pinning {nid}/{comm}/{label} at {level:,.4f} Mt made the "
+                f"world {-gap:,.4f} CHEAPER. A pin is a restriction and a "
+                "restriction cannot reduce total system cost, so that is "
+                "the instrument and not a finding — check that the release "
+                "restores the store's composed floor and nothing more.")
+        return gap
+
+    out = []
+    for node in world.nodes:
+        for comm, stores in sorted((node.stores or {}).items()):
+            for st in stores:
+                nat = _composed_floor(st)
+                headroom = st.capacity - nat
+                path = solution.stock_curve(node.id, comm, st.label)
+                window = path[:through] or [nat]
+                held = min(window)
+                rec = {
+                    "node": node.id, "commodity": comm, "store": st.label,
+                    "boundary": getattr(st, "boundary", "floor"),
+                    "through": through, "capacity": st.capacity,
+                    "natural_floor": nat, "headroom": headroom,
+                    "held_floor": held,
+                    "held_path": [round(v, 6) for v in window],
+                    "step": None, "penalty": None,
+                }
+                room = min(headroom, st.capacity - held)
+                if room <= max(min_step, abs(tolerance)):
+                    rec.update(
+                        determinate=True, basis="physics",
+                        why=("capacity IS this store's floor — it cannot "
+                             "hold more in any month"
+                             if headroom <= min_step else
+                             "the solved path already sits at capacity "
+                             "through the window"))
+                    out.append(rec)
+                    continue
+                step = max(min_step, step_share * headroom)
+                level = min(st.capacity, held + step)
+                rec["step"] = level - held
+                gap = price_of(node.id, comm, st.label, level)
+                tie = gap is not None and gap <= tolerance
+                rec["penalty"] = gap
+                rec.update(
+                    determinate=not tie,
+                    basis="tie" if tie else "cost",
+                    why=("infeasible at that level — the physics, not the "
+                         "cost, is what stops it" if gap is None else
+                         f"holding {rec['step']:,.4f} Mt more is FREE, so "
+                         "this level is the tie-break's, not a result"
+                         if tie else
+                         f"holding {rec['step']:,.4f} Mt more costs "
+                         f"{gap:,.6f}"))
+                if tie and bisect:
+                    lo, hi = held, st.capacity
+                    top = price_of(node.id, comm, st.label, hi)
+                    if top is not None and top <= tolerance:
+                        lo = hi
+                    else:
+                        for _ in range(bisect):
+                            mid = (lo + hi) / 2
+                            gap2 = price_of(node.id, comm, st.label, mid)
+                            if gap2 is not None and gap2 <= tolerance:
+                                lo = mid
+                            else:
+                                hi = mid
+                    rec["free_to"] = lo
+                    rec["free_slack"] = lo - held
+                    rec["costs_from"] = hi if hi > lo else None
+                    rec["resolution"] = (st.capacity - held) / 2 ** bisect
+                out.append(rec)
+    return out
 
 # ===================================================================== #
 #  4.5  THE SURPRISE (M35) — the same shock under less knowledge
@@ -3139,6 +3381,11 @@ def main(argv=None):
     p.add_argument("--verify-prices", action="store_true",
                    help="measure every price in the shocked world by adding "
                         "a tonne of demand and re-solving (slow, exact)")
+    p.add_argument("--verify-locations", action="store_true",
+                   help="measure whether each tank's stock LEVEL is a "
+                        "result or a TIE, by pinning it and re-solving "
+                        "(M61). A `tie` row may not be quoted as a "
+                        "preference of the planner's")
     p.add_argument("--verify-months", default=None,
                    help="with --verify-prices, ALSO measure each named "
                         "month's own price: 'all', or a comma-separated "
@@ -3310,6 +3557,32 @@ def main(argv=None):
                   "range, not a number")
         if not bad and not kinks:
             print("  all agree, and none sits on a kink.")
+
+    if args.verify_locations:
+        print()
+        print("LOCATION VERIFICATION (M61) — is each tank's level a "
+              "result or a tie?")
+        try:
+            places = verify_locations(shocked, shot, through=1)
+        except ScenarioError as e:
+            print(f"  cannot measure: {e}", file=sys.stderr)
+            return 2
+        kinds = {"physics": [], "cost": [], "tie": []}
+        for r in places:
+            kinds[r["basis"]].append(r)
+        print(f"  {len(places)} stores measured by pinning each one and "
+              f"re-solving: {len(kinds['cost'])} are economic RESULTS, "
+              f"{len(kinds['tie'])} are TIES, {len(kinds['physics'])} are "
+              "FORCED (capacity is the store's own floor — M24 curated "
+              "most of this world that way)")
+        for r in kinds["tie"]:
+            print(f"  ~~ {r['node']:<16} {r['commodity']:<10}"
+                  f"{r['store']:<14} holds {r['held_floor']:,.3f} Mt and "
+                  f"could hold {r['step']:,.3f} more for NOTHING — this "
+                  "level is the tie-break's, not a finding")
+        if not kinds["tie"]:
+            print("  no ties: every level with room to move is pinned by "
+                  "cost, so each may be quoted as a result.")
 
     print()
     print(f"two solves in {elapsed * 1000:.0f} ms")

@@ -4705,6 +4705,17 @@ country buys its own insurance, a constraint this model's single
 planner does not have. **No p can close what p = 1 leaves open.**
 Owned by the central-planner design; recorded, never tuned.
 
+> **WITHDRAWN AT M61 — the sentence in italics below, not the
+> measurement above it.** *"A cost-minimising WORLD planner insures
+> collectively at whichever tank is cheapest to fill and serve from"* is
+> retired: M60 measured the pin penalty and the planner is
+> INDIFFERENT — forcing japan to hold the observed 4.803 Mt costs
+> EXACTLY 0.0e+00, four nations price the same pin at zero, and the
+> world's seam total is 12.537 Mt whichever tanks hold it. The location
+> is M3.5's squared-index tie-break's. Everything else in this section
+> stands, including "no p can close what p = 1 leaves open". See M61
+> below, and `shock.verify_locations`.
+
 ### (b) Re-targeted on the quantity the planner actually chooses, the fear prices the tanks
 
 The world's total LNG in store at the seam (end-February, every node)
@@ -4972,6 +4983,13 @@ fear — a failure owned by the central-planner design and NOT retried
 here. The target is the world's total LNG in store scored against the
 japan-observed quantity: the LOCATION conceded, the QUANTITY kept.
 Target 4.797 Mt (the Jan-Mar mean). National stockpiles stay deferred.
+
+> **WITHDRAWN AT M61**: the inherited "insures COLLECTIVELY at
+> whichever tank is cheapest" is retired (M60 measured the location as
+> a TIE). **This section's hazard is unaffected, and now for a better
+> reason than luck**: conceding the LOCATION concedes nothing
+> measurable, because the world's seam total is identical whichever
+> tanks hold it. See M61 below.
 
 **THE IMPLIED HAZARD IS 5.93% A MONTH** — interval [0.059297,
 0.059336], and it is an interval because the curve is a CLIFF:
@@ -6858,3 +6876,262 @@ the backtests measure directly. Every identity, floor and trough held.
 The one row that moved is 2022's knowledge-sensitivity, 0.0000 -> 0.0578,
 chased and explained in the section above: a rail ceiling's price on
 grain timing, with the reserve's own behaviour unmoved.
+
+---
+
+## M60 — the location failure on trial: four candidates, in ascending order of cost (2026-09-13)
+
+`tools/m60_probe.py`, `snapshots/location_trial.json`. No new data
+consulted and nothing in the dataset touched: this is instrumentation.
+**Every expectation was written and committed before its number was
+read** (the M58 rule), and two of the three were wrong — which is the
+design working.
+
+Phase 13 opened on a failure M40 recorded and M48 inherited: no
+disruption probability makes the hedged model hold japan's observed
+4.803 Mt of LNG (JODI, end-February). The scoping pass reframed it by
+reading one figure off `data/world.json` — **japan's tank OPENS the
+horizon at 5.313 Mt against a capacity of 8.391**, so the target is
+*below* the opening and japan needs to build nothing at all. The
+failure is that the tank DRAINS while the world's precaution sits
+elsewhere. So the question became "what makes a tonne stay in the tank
+that owns it", and four candidate answers went on trial cheapest-first.
+
+### (a) INDETERMINACY — CONFIRMED, and both expectations were wrong
+
+*Expected:* a clearly positive penalty (> 1 cost unit), eliminating (a)
+and leaving the location an economic result. And no snap: an epsilon of
+carry should move almost nothing, because what differs between these
+tanks is freight and capacity, not carry.
+
+*Measured:* **forcing japan to hold the observed 4.803 Mt through the
+seam costs EXACTLY 0.0e+00.** Not small — zero. The free region was
+bisected to **5.984 Mt** (costs from 5.986), so the observed target
+sits **1.181 Mt inside it**. The world's LNG seam total is **12.537 Mt
+under every pin, every level and every nation tried**: japan, china,
+south_korea and india all price 1.5 Mt at 0.0e+00, europe_nw at 0.0197.
+And a **0.01% carry bump moves china's entire 8.603 Mt holding to
+zero** with that total unchanged — the signature of an exact tie, not a
+preference.
+
+Under the 4.803 pin japan's path is `[4.803, 4.803, 1.612, 0, ...]`: it
+holds through both seam months and draws down in month 3, the event's
+first shocked month. **It behaves exactly like a reserve, for nothing,
+and the model simply never chooses to.**
+
+Pinning japan's full 8.391 Mt is **INFEASIBLE** — the flat region ends
+in physics as well as in cost, because japan opens at 5.313 and cannot
+import that fast at any price.
+
+### (b) CURATION ASYMMETRY — REAL BUT NOT BINDING
+
+*Expected:* the quantity survives and the location moves to japan.
+
+*Measured:* with the **ten unsourced empty LNG tanks REMOVED** (removed,
+not zeroed — M26's arithmetic), leaving only the two stores the dataset
+sourced an opening LEVEL for, the seam total is **12.537 against
+12.537 — identical.** japan holds 7.185 of it and korea 5.352, for a
+penalty of **20.78 on a 38,711 bill (0.05%)**. The 23.008 Mt of
+obligation-free tankage decides WHICH tank, never HOW MUCH. That is (a)
+again, from the data side.
+
+The asymmetry itself is a real limit of this dataset and is stated as
+one: a GIIGNL capacity was sourced for all twelve of the LNG stores
+this dataset carries, and JODI opening LEVELS only for japan and korea
+(M31), so
+**23.008 Mt of tankage has no sourced opening level** and is free to
+fill, free to leave empty, and under no year-end obligation.
+
+### (c) FUNGIBILITY — the leak is 100.0%, so the home-discharge rule is INERT
+
+*Expected:* >= 90% of the seam stock sits in tanks that can absorb their
+entire holding locally inside the window.
+
+*Measured:* **100.0%.** Every holder can discharge its whole holding
+into its own market inside the four-month contested window — china 2.5x
+over, india 5.5x, south_korea 13.5x, europe_med 15.4x, brazil 1.3x. A
+"discharge only into your own market" rule would bind nothing that
+matters. Measured as arithmetic on figures already in the dataset,
+which is why it could be answered before a build rather than after one
+— and it closed the per-store reload/send-out sourcing hunt the review
+pass had attached to that rule **before the hunt was ever run.**
+
+### (d) THE OBJECTIVE — NOT REACHED, by the protocol's own rule
+
+(d) was reserved for the case where (a), (b) and (c) survive. (a) did
+not, and its result removes the motive: a competitive equilibrium would
+be machinery built to move stock that already moves for nothing.
+
+### The instrument bug, and the rule that caught it
+
+The node sweep first reported south_korea at **−21.64 — a NEGATIVE
+penalty**. A pin is a restriction and a restriction cannot make the
+world cheaper (the monotonicity invariant), so a negative number could
+only be the instrument. It was: the pin OVERWROTE `obligation_level`,
+which on korea's store replaced its M54 mandate of 1.1281 and then
+released it from month 3 — **suspending national law for ten months and
+selling the saving back as a finding.** Fixed by composing with max and
+releasing only the added part. **A monotonicity violation inside a probe
+is the probe.**
+
+---
+
+## M61 — the retirement, and the determinacy flag it leaves behind (2026-09-13)
+
+`shock.verify_locations`, `tools/m61_locations.py`,
+`snapshots/location_determinacy.json`. **No dataset change, no new op
+(`VALID_OPS` stays 8), no scorecard regenerated** — M61 withdraws a
+claim and arms an instrument, which is what M60's table recommended and
+the human chose on 2026-09-13.
+
+### THE WITHDRAWAL
+
+**M40's and M48's "a cost-minimising WORLD planner insures COLLECTIVELY
+at whichever tank is cheapest to fill" is WITHDRAWN.** It was never
+measured. M60 measured it, and the planner is *indifferent* across the
+whole range that matters: pinning japan to the observed level costs
+0.0e+00, four separate nations price the same pin at 0.0e+00, and the
+world's seam total is 12.537 Mt whichever tanks hold it. **The sentence
+was describing M3.5's squared-index tie-break** — a device that makes
+the answer reproducible, deliberately, and says nothing whatever about
+economics.
+
+What survives and what does not, stated separately because they are
+different kinds of statement:
+
+| | status |
+|---|---|
+| japan's own tanks hold 0.0 at the seam at every p | **SURVIVES** — an observation, re-measured at M57 and M60 |
+| "no p can close what p = 1 leaves open" | **SURVIVES** — arithmetic on the curve |
+| M40's implied fear, M36's value of foresight, M26's each-channel-erases-its-own-volume identity | **UNAFFECTED** — all are HOW MUCH is stored, and row (b) measured that as identical whichever tanks hold it |
+| "…because a world planner insures collectively at the cheapest tank" | **WITHDRAWN** — the explanation, and only the explanation |
+| "owned by the central-planner design" | **NARROWED** — the central-planner design is still why nothing forces stock to stay home, but it is not what put the stock where it is; the tie-break did |
+
+The retraction is written into the two generators that produced the
+sentence (`tools/m40_fear.py`, `tools/m48_rolling.py`) so a future run
+cannot republish it. **The committed scorecards keep their original
+wording**, deliberately: `snapshots/fear_scorecard.json` and
+`snapshots/rolling_scorecard.json` are dated records of what was
+measured and believed at M40 and M48, the way `BUILDLOG.md` is, and
+nothing about their NUMBERS moved. Regenerating them would have
+recorded a change that was only wording.
+
+### THE FLAG — the M2 discipline, one level up
+
+M2 gave every price a `determinate` flag, for a reason `CLAUDE.md`
+states as a standing rule: *printing an indeterminate dual as a price is
+exactly the plausible-but-wrong number this project keeps almost
+producing.* M60 found the identical error one level up — **not in a
+number on screen but in a published finding.** So a stock location now
+carries the same discipline, with one difference: a price's cheap flag
+asks a structural question, and this one is **measured**.
+
+`shock.verify_locations(world, solution, through=N)` pins each store in
+turn — M52's `obligation_level` as a floor through months 1..N, an
+`authorize_drawdown` entry releasing it afterwards — and re-solves. Each
+store gets a row saying **what kind of answer its level is**, the way a
+chokepoint's `capacity_basis` says what kind of ceiling it has:
+
+| basis | meaning | may it be quoted as a finding? |
+|---|---|---|
+| `physics` | no room to hold more: capacity IS the store's own floor, or the path already sits at the ceiling | **No** — it was never a choice |
+| `cost` | there is room, and using it costs money | **Yes** — an economic result |
+| `tie` | there is room, and using it is FREE | **No** — the tie-break chose it |
+
+`determinate` is `basis != "tie"`. **A negative penalty RAISES** rather
+than being reported: a restriction cannot make the world cheaper, so it
+would be the instrument — the rule that caught both M60's bug and this
+one's (below). Cost is one solve per store *with headroom* and none for
+the rest: 35 stores in 14 s on the real world, cheap enough to run on a
+scenario before believing its stock table. `--verify-locations` on the
+shock CLI; `bisect=` adds the free-region width on the ties only.
+
+### THE TABLE, and the finding nobody asked for
+
+| world | physics | cost | **tie** |
+|---|---|---|---|
+| the undisturbed BASELINE, month 1 | 20 | 15 | **0** |
+| the 2026 timed shock, at the seam | 20 | 5 | **10** |
+
+Three things worth reading off it.
+
+**1. TWENTY OF THIRTY-FIVE STORES NEVER HAD A CHOICE.** Capacity equals
+the opening level on twenty stores, because M24 declined to invent tank
+sizes where none was published. The fifteen with room are exactly the
+ones a later milestone found a capacity for: the SPR (M24's sourced 714
+Mbbl), the US grain silo (M31's observed Dec-1 peak), india's crude
+strategic reserve, and all twelve LNG tanks (M31's GIIGNL capacities).
+Everything else is forced by curation, and nothing about a planner's
+preferences can be read off any of it. That is a limit of the dataset
+stated as one — and it is the honest denominator for every stock claim
+this project has made.
+
+**2. THE UNDISTURBED BASELINE HAS NO TIES AT ALL.** Every one of the
+fifteen stores with headroom reads `cost` there, and the reason is
+M23's: in a flat world with perfect foresight and a positive carrying
+cost, holding a tonne costs money, so every level is pinned from above.
+**The indeterminacy is a property of the SHOCKED world** — where the
+world wants to pre-build anyway and only the location is free. Which is
+precisely the state M40's and M48's retired claim was made about.
+
+**3. 17.008 Mt ACROSS TEN TANKS IS FREE TO SIT ANYWHERE IN ITS RANGE**
+at the 2026 seam, all of it LNG, japan's and korea's included. The five
+that are genuinely cost-pinned there are the US SPR, US grain, brazil's
+LNG, india's crude and china's LNG — so M26's SPR-headroom pre-build
+and M25's reserve behaviour are `cost`-basis results and stand as
+findings. The LNG location never was one.
+
+### The reduction proof, and the bug this one had of its own
+
+The general instrument must reproduce the one-off probe it was built
+from. On japan's tank at the seam it reads a free edge of **5.98377 Mt**
+against M60's hand bisection's **5.98391** — a gap of **1.4e-04 Mt,
+inside the instrument's own stated resolution of 2.0e-03**.
+
+And it had the same class of bug M60 had, one step further out.
+**M60's pin releases `level - obligation_level`, which is correct for a
+CYCLE store — whose floor IS its obligation — and wrong for a FLOOR
+store with a positive opening level**, because `Store.floor_in` composes
+opening and obligation by MAX: the release hands back more than it took,
+and the store spends the months after the window *below* its curated
+opening. Measured on the US SPR, the naive pin priced that question at
+**−1,068.51** — a restriction making the world a thousand units
+cheaper. The corrected pin, which computes the release from the composed
+floor, prices the same question at **+7.54**. M60 never hit it because
+it only ever pinned cycle stores and floor stores opening at zero;
+a sweep over all 35 hits it immediately.
+`test_a_location_pin_restores_the_stores_composed_floor` checks the
+floor month by month rather than the cost, so it says *why* rather than
+only that something is wrong.
+
+### A count this measurement corrected: TWELVE LNG stores, not thirteen
+
+Sweeping every store meant counting them, and the count does not match
+the record. **The dataset holds 12 LNG stores, and has since M31's own
+commit** (checked against `8e3aa7d:data/world.json`). M31's section
+above says "Thirteen importer nodes", `CLAUDE.md` said "13 importers",
+and M60's probe describes "all thirteen LNG stores" — all three are off
+by one, and the carry figure those sentences carry is right: **207.05/t-yr
+identical across all 12.**
+
+**The missing importer is `argentina`**, which consumes 0.7495 Mt/yr of
+LNG and has NO tank at all — 13 LNG consumers, 12 LNG stores. Nothing in
+the model is wrong: argentina simply cannot store LNG, exactly as
+`north_africa` could not before M31. What was wrong is a published count,
+which is the class of error this document exists to catch, so it is
+corrected here and dated rather than quietly patched into the M31
+section. `CLAUDE.md` is corrected because it is read every session;
+M60's probe text is left as the dated record of what M60 believed, and
+`BUILDLOG.md` likewise.
+
+**Whether argentina should have a tank is a DATA question, not this
+milestone's** — it needs a GIIGNL capacity and a stated opening level,
+at the M50/M56 standard. Logged for the next data round.
+
+### The rule this leaves behind
+
+**A stock location may be quoted as a finding only when its basis is
+`cost`.** `tie` means M3.5's tie-break chose it; `physics` means M24's
+curation did. Neither is evidence about what a cost-minimising planner
+prefers, and the flag exists so that the next such sentence has to
+carry its penalty with it.
