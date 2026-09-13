@@ -1,0 +1,482 @@
+{
+ "what": "M60: the location failure on trial. Four candidate explanations for why the world's precaution never sits in the tank that owns it, tried in ascending order of what they cost to fix. Expectations written before the numbers were read (the M58 rule).",
+ "event": "scenarios/hormuz_2026_timed.json as shipped, revealed at month 3; the seam is end of month 2",
+ "expectations": {
+  "a1_pin_penalty": "NOT a tie. A tie would price the pin at tie-break drift (< 1e-9). The implied-p seam fills southeast_asia to its EXACT capacity (1.684) and lands mexico on 0.125 \u2014 patterns that look like binding structure rather than arbitrary choice \u2014 so I expect a clearly positive penalty (> 1 cost unit), which ELIMINATES candidate (a) and leaves the location an economic result rather than an artifact.",
+  "a2_carry_snap": "NO SNAP. Carry is identical at 207.05/t-yr across all thirteen LNG stores, so IF the location were a carry tie, an epsilon bump on china's tank would move all 8.603 Mt of it elsewhere. I expect it to move nearly nothing (< 1% of the holding), because what differs between these tanks is freight and capacity, not carry. Together with a1 this settles (a) either way: a1 says whether the planner CARES about location, a2 says whether carry is what it cares about.",
+  "b_twin": "THE QUANTITY SURVIVES, THE LOCATION MOVES TO JAPAN. Row (a) showed the planner is indifferent about location up to 5.984 Mt, so with the ten unsourced free tanks gone the precaution has to go somewhere, and japan + korea still hold 8.391 + 6.266 = 14.657 Mt of capacity against a 12.537 Mt seam. So I expect the seam total roughly preserved, japan holding a large share of it, and the cost penalty small \u2014 which would show the curation asymmetry is not a CONSTRAINT at all, only the thing the tie-break happens to pick.",
+  "c_leak": "THE LEAK IS TOTAL \u2014 the home-discharge rule is inert where it matters. china holds 8.603 Mt and consumes 5.309 Mt a month, so over the 4-month contested window it can absorb 21.2 Mt locally: every tonne it holds discharges into its own market many times over, which frees its imports for japan regardless. I expect >= 90% of the seam stock to sit in tanks that can absorb their entire holding locally inside the window, making the rule bite only on the small nodes where nothing is stored anyway."
+ },
+ "rows": {
+  "a1_foresight": {
+   "what": "cost of forcing 4.803 Mt into japan's tank through the seam (months 1-2), under FORESIGHT",
+   "free_cost": 38711.61791259111,
+   "pinned_cost": 38711.61791259111,
+   "penalty": 0.0,
+   "free_japan_seam": 0.0,
+   "pinned_japan_seam": 4.803,
+   "free_seam_total": 12.536631975106825,
+   "pinned_seam_total": 12.536631975106825,
+   "free_by_node": {
+    "brazil": 0.375,
+    "china": 8.603,
+    "europe_med": 0.825,
+    "india": 1.605,
+    "south_korea": 1.128
+   },
+   "pinned_by_node": {
+    "brazil": 0.375,
+    "china": 3.8,
+    "europe_med": 0.825,
+    "india": 1.605,
+    "japan": 4.803,
+    "south_korea": 1.128
+   },
+   "carry_component": -7.967173587530851e-10,
+   "rest_component": 7.967173587530851e-10,
+   "seconds": 0.9
+  },
+  "a1_hedged": {
+   "what": "japan floored at 4.803 Mt ALL YEAR, hedged at the implied fear p=0.17437 (the seam-only pin is unavailable here: _head_world forbids an authorization on the baseline world)",
+   "free_cost": 37093.21876014446,
+   "pinned_cost": 37591.64538127194,
+   "penalty": 498.42662112748076,
+   "carry_component": 459.8354041113671,
+   "rest_component": 38.59121701611366,
+   "free_japan_seam": 0.0,
+   "pinned_japan_seam": 4.803,
+   "free_by_node": {
+    "europe_nw": 0.554,
+    "india": 0.417,
+    "mexico": 0.125,
+    "south_korea": 1.613,
+    "southeast_asia": 1.684,
+    "united_kingdom": 0.681
+   },
+   "pinned_by_node": {
+    "japan": 4.803,
+    "south_korea": 1.128,
+    "southeast_asia": 1.433,
+    "united_kingdom": 0.633
+   },
+   "seconds": 3.9
+  },
+  "a1b_level_sweep": {
+   "what": "the pin's cost against how much japan is made to hold (capacity 8.391) \u2014 a flat region means indifference",
+   "free_cost": 38711.61791259111,
+   "levels": {
+    "0.500": {
+     "penalty": 0.0,
+     "japan_seam": 0.5,
+     "seam_total": 12.536631975106825,
+     "japan_path": [
+      1.101,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.686,
+      5.313
+     ]
+    },
+    "1.000": {
+     "penalty": 0.0,
+     "japan_seam": 1.0,
+     "seam_total": 12.536631975106822,
+     "japan_path": [
+      1.101,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.686,
+      5.313
+     ]
+    },
+    "2.000": {
+     "penalty": 0.0,
+     "japan_seam": 2.0,
+     "seam_total": 12.536631975106822,
+     "japan_path": [
+      2.0,
+      2.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.686,
+      5.313
+     ]
+    },
+    "4.803": {
+     "penalty": 0.0,
+     "japan_seam": 4.803,
+     "seam_total": 12.536631975106825,
+     "japan_path": [
+      4.803,
+      4.803,
+      1.612,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.686,
+      5.313
+     ]
+    },
+    "6.000": {
+     "penalty": 0.01709772364847595,
+     "japan_seam": 6.0,
+     "seam_total": 12.536631975106822,
+     "japan_path": [
+      6.0,
+      6.0,
+      2.794,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.686,
+      5.313
+     ]
+    },
+    "7.000": {
+     "penalty": 1.1765246471841238,
+     "japan_seam": 7.0,
+     "seam_total": 12.536631975106825,
+     "japan_path": [
+      7.0,
+      7.0,
+      3.247,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.686,
+      5.313
+     ]
+    },
+    "8.000": {
+     "penalty": 3.6183345467434265,
+     "japan_seam": 8.0,
+     "seam_total": 12.536631975106822,
+     "japan_path": [
+      8.0,
+      8.0,
+      3.356,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      2.686,
+      5.313
+     ]
+    },
+    "8.391": {
+     "infeasible": true
+    }
+   }
+  },
+  "a1b_free_edge": {
+   "what": "the largest volume japan can be made to hold through the seam for NOTHING (bisected to 1e-3 Mt)",
+   "free_up_to_mt": 5.983913818359375,
+   "costs_from_mt": 5.98596240234375,
+   "observed_target": 4.803,
+   "target_inside": true,
+   "headroom_above_target_mt": 1.1809138183593753
+  },
+  "a1c_node_sweep": {
+   "what": "1.5 Mt pinned into each nation's tank in turn \u2014 does WHICH nation holds it cost anything?",
+   "free_cost": 38711.61791259111,
+   "nodes": {
+    "japan": {
+     "penalty": 0.0,
+     "seam_total": 12.536631975106822,
+     "by_node": {
+      "brazil": 0.375,
+      "china": 7.103,
+      "europe_med": 0.825,
+      "india": 1.605,
+      "japan": 1.5,
+      "south_korea": 1.128
+     }
+    },
+    "china": {
+     "penalty": -7.275957614183426e-12,
+     "seam_total": 12.536631975106825,
+     "by_node": {
+      "brazil": 0.375,
+      "china": 8.603,
+      "europe_med": 0.825,
+      "india": 1.605,
+      "south_korea": 1.128
+     }
+    },
+    "south_korea": {
+     "penalty": 0.0,
+     "seam_total": 12.536631975106824,
+     "by_node": {
+      "brazil": 0.375,
+      "china": 8.231,
+      "europe_med": 0.825,
+      "india": 1.605,
+      "south_korea": 1.5
+     }
+    },
+    "india": {
+     "penalty": 0.0,
+     "seam_total": 12.536631975106822,
+     "by_node": {
+      "brazil": 0.375,
+      "china": 8.603,
+      "europe_med": 0.825,
+      "india": 1.605,
+      "south_korea": 1.128
+     }
+    },
+    "europe_nw": {
+     "penalty": 0.019679807148349937,
+     "seam_total": 12.536631975106822,
+     "by_node": {
+      "brazil": 0.375,
+      "china": 7.929,
+      "europe_nw": 1.5,
+      "india": 1.605,
+      "south_korea": 1.128
+     }
+    }
+   }
+  },
+  "a2_carry_snap": {
+   "what": "china's LNG carry bumped by a hair, foresight re-solved \u2014 does its 8.603 Mt move?",
+   "baseline_china_seam": 8.603,
+   "cases": {
+    "+0.01%": {
+     "china_seam": 0.0,
+     "moved_mt": -8.603,
+     "seam_total": 12.536631975106822,
+     "by_node": {
+      "brazil": 0.375,
+      "europe_med": 0.825,
+      "india": 1.605,
+      "japan": 5.985,
+      "south_korea": 2.235,
+      "southeast_asia": 1.511
+     }
+    },
+    "-0.01%": {
+     "china_seam": 8.603,
+     "moved_mt": 0.0,
+     "seam_total": 12.536631975106825,
+     "by_node": {
+      "brazil": 0.375,
+      "china": 8.603,
+      "europe_med": 0.825,
+      "india": 1.605,
+      "south_korea": 1.128
+     }
+    }
+   }
+  },
+  "b_twin": {
+   "what": "the ten unsourced empty LNG tanks REMOVED, leaving only the stores the dataset sourced an opening level for",
+   "lng_stores_remaining": {
+    "japan/terminal_tanks": 8.3908,
+    "south_korea/terminal_tanks": 6.2664
+   },
+   "foresight_cost_free": 38711.61791259111,
+   "foresight_cost_twin": 38732.40136280107,
+   "foresight_penalty": 20.78345020996494,
+   "seam_total_free": 12.536631975106825,
+   "seam_total_twin": 12.536631975106825,
+   "seam_by_node_free": {
+    "brazil": 0.375,
+    "china": 8.603,
+    "europe_med": 0.825,
+    "india": 1.605,
+    "south_korea": 1.128
+   },
+   "seam_by_node_twin": {
+    "japan": 7.185,
+    "south_korea": 5.352
+   },
+   "japan_seam_twin": 7.185001918978127,
+   "japan_path_twin": [
+    7.323,
+    7.185,
+    3.571,
+    0.0,
+    0.0,
+    0.187,
+    3.272,
+    5.334,
+    8.381,
+    8.391,
+    8.391,
+    5.313
+   ],
+   "implied_p_twin": 0.18686523437499997,
+   "curve_twin": [
+    [
+     0.001,
+     1.128,
+     0.0,
+     1179.06,
+     31.594
+    ],
+    [
+     0.002,
+     1.128,
+     0.0,
+     1179.06,
+     31.594
+    ],
+    [
+     0.005,
+     1.128,
+     0.0,
+     1186.337,
+     24.317
+    ],
+    [
+     0.01,
+     1.128,
+     0.0,
+     1189.416,
+     21.238
+    ],
+    [
+     0.02,
+     1.128,
+     0.0,
+     1189.416,
+     21.238
+    ],
+    [
+     0.05,
+     1.128,
+     0.0,
+     1195.251,
+     15.402
+    ],
+    [
+     0.1,
+     3.193,
+     0.0,
+     1210.467,
+     0.187
+    ],
+    [
+     0.2,
+     6.003,
+     0.524,
+     1210.653,
+     0
+    ],
+    [
+     0.3,
+     8.287,
+     2.808,
+     1210.653,
+     0
+    ],
+    [
+     0.5,
+     12.537,
+     6.27,
+     1210.653,
+     0
+    ]
+   ],
+   "seconds": 41.1
+  },
+  "c_leak": {
+   "what": "can each holder drink its own tank locally within the 4-month contested window? If it can, the home-discharge rule does not bind it and its imports are freed for japan regardless.",
+   "holders": {
+    "brazil": {
+     "held_mt": 0.375,
+     "own_demand_per_month_mt": 0.125,
+     "own_demand_in_window_mt": 0.5,
+     "can_absorb_own_holding": true,
+     "times_over": 1.3
+    },
+    "china": {
+     "held_mt": 8.603,
+     "own_demand_per_month_mt": 5.309,
+     "own_demand_in_window_mt": 21.235,
+     "can_absorb_own_holding": true,
+     "times_over": 2.5
+    },
+    "europe_med": {
+     "held_mt": 0.825,
+     "own_demand_per_month_mt": 3.167,
+     "own_demand_in_window_mt": 12.666,
+     "can_absorb_own_holding": true,
+     "times_over": 15.4
+    },
+    "india": {
+     "held_mt": 1.605,
+     "own_demand_per_month_mt": 2.206,
+     "own_demand_in_window_mt": 8.823,
+     "can_absorb_own_holding": true,
+     "times_over": 5.5
+    },
+    "south_korea": {
+     "held_mt": 1.128,
+     "own_demand_per_month_mt": 3.812,
+     "own_demand_in_window_mt": 15.25,
+     "can_absorb_own_holding": true,
+     "times_over": 13.5
+    }
+   },
+   "seam_total_mt": 12.536,
+   "locally_absorbable_mt": 12.536,
+   "leak_share": 1.0
+  }
+ },
+ "verdict": {
+  "a_indeterminacy": {
+   "result": "CONFIRMED \u2014 the expectation was wrong",
+   "detail": "forcing japan to hold 4.803 Mt through the seam costs EXACTLY 0.0e+00. The free region runs to 5.984 Mt and the observed target sits 1.181 Mt inside it; the world LNG seam total is 12.537 under every pin, every level and every nation. A 0.01% carry bump moves china's whole 8.603 Mt holding to zero without changing that total. The planner does not choose the location \u2014 the tie-break does."
+  },
+  "b_curation": {
+   "result": "REAL BUT NOT BINDING",
+   "detail": "with the ten unsourced free tanks removed the seam total is 12.537 against 12.537 \u2014 identical \u2014 and japan holds 7.185 of it. The penalty is 20.78 on a bill of 38712 (0.05%). The asymmetry decides WHICH tank, never HOW MUCH, which is (a) again from the data side."
+  },
+  "c_fungibility": {
+   "result": "INERT \u2014 do not build it",
+   "detail": "100.0% of the seam stock sits in tanks that can discharge their entire holding into their own market inside the contested window (china 2.5x over, europe_med 15.4x, korea 13.5x). A home-discharge rule would bind nothing that matters, and its per-store sourcing hunt would be work spent on an inert constraint."
+  },
+  "d_objective": {
+   "result": "NOT REACHED \u2014 by the protocol's own rule",
+   "detail": "(d) was reserved for the case where (a), (b) and (c) survive. (a) did not survive, and its result removes the motive: a competitive equilibrium would be machinery built to move stock that already moves for nothing. The location is not held away from japan by an economic force this phase must overcome \u2014 it is not chosen at all."
+  },
+  "recommendation": "M61 IS A RETIREMENT AND A FLAG, NOT A MECHANISM. M40's and M48's 'the planner holds it where tanks are cheapest' is withdrawn: measured, the planner is indifferent, and the sentence describes the tie-break. The positive deliverable is the M2 DISCIPLINE APPLIED TO LOCATION \u2014 a node's stock location gets a `determinate` flag the way a price does, measured by the pin penalty, so an indeterminate location is never again reported as a finding. That is the same rule this project already enforces on duals: printing an arbitrary vertex as an answer is the plausible-but-wrong number it keeps almost producing."
+ }
+}

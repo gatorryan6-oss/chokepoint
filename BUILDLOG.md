@@ -18,7 +18,30 @@ Entry format:
 
 ## Current state
 
-- **PHASE 13 IS SCOPED (2026-09-08), NOT STARTED.** The human chose
+- **M60 (2026-09-13): THE LOCATION IS A TIE, AND M40's DIAGNOSIS IS
+  WRONG. PHASE 13 BEGINS AND STOPS AT ITS STOP CLAUSE.** Forcing japan
+  to hold JODI's observed 4.803 Mt through the seam costs **EXACTLY
+  0.0e+00**; the free region runs to **5.984 Mt**, so the observed
+  target sits **1.181 Mt inside it**; the world LNG seam total is
+  **12.537 under every pin, level and nation**; and a 0.01% carry bump
+  moves china's whole 8.603 Mt to zero without touching that total.
+  Japan holds the pinned stock through both seam months and draws it in
+  the event's FIRST shocked month — **it behaves exactly like a reserve,
+  for nothing, and the model never chooses to.** So "a world planner
+  insures collectively at whichever tank is cheapest" describes a choice
+  that is not made: the sentence was describing M3.5's tie-break. Row
+  (b): removing the ten unsourced free tanks leaves the seam total
+  **identical** (12.537) with japan holding 7.185 — the asymmetry
+  decides WHICH tank, never HOW MUCH. Row (c): the fungibility leak is
+  **100.0%**, so the home-discharge rule is inert and its sourcing hunt
+  is retired before it was run. Row (d) not reached, by the protocol's
+  own rule. **Recommendation at the stop: M61 is a RETIREMENT AND A
+  FLAG, not a mechanism** — the M2 determinacy discipline applied to
+  stock location. A probe bug worth keeping: korea first read a NEGATIVE
+  −21.64 penalty, and a restriction cannot make the world cheaper, so it
+  could only be the instrument (the pin was overwriting korea's M54
+  mandate and releasing it for ten months).
+- **PHASE 13 IS SCOPED (2026-09-08).** The human chose
   NATIONAL STOCKPILES from a four-option hand (over duration surprise,
   data hardening round 4, and housekeeping-first) — M40's owned
   failure, on the deferred list since Phase 10 as "the most
@@ -5808,3 +5831,107 @@ STOPS HERE for the human's confirmation before Phase 13.**
   behind it — retire it or arm it.
 - Open bugs: none. Nothing in the repo changed this session but this
   file and the new spec.
+
+
+## 2026-09-13 — M60: The probe — the location failure on trial (PHASE 13 BEGINS, AND STOPS HERE)
+
+- Shipped: `tools/m60_probe.py` + `snapshots/location_trial.json` — the
+  four candidate explanations tried in ascending order of what they cost
+  to fix, **every expectation written and committed before its number
+  was read** (the M58 rule). No engine change, no dataset change, no new
+  op: instrumentation only. Suite green (**323 passed, 5 skipped** — M59's
+  count exactly); `verify.py --restart` PASS.
+- **THE HEADLINE: CANDIDATE (a) IS CONFIRMED AND BOTH EXPECTATIONS WERE
+  WRONG. THE LOCATION IS NOT CHOSEN — IT IS A TIE.** Forcing japan to
+  hold JODI's observed 4.803 Mt through the seam costs **EXACTLY
+  0.0e+00**. The free region runs to **5.984 Mt** (bisected; costs from
+  5.986), so **the observed target sits 1.181 Mt INSIDE it**. The world
+  LNG seam total is **12.537 Mt under every pin, every level and every
+  nation tried** — japan, china, south_korea and india all price at
+  0.0e+00 for 1.5 Mt, europe_nw at 0.0197. And a **0.01% carry bump
+  moves china's entire 8.603 Mt holding to zero** with that total
+  unchanged, which is the signature of an exact tie rather than a
+  preference. Under the 4.803 pin japan's path is [4.803, 4.803, 1.612,
+  0, ...]: it holds through both seam months and draws the stock down in
+  month 3, the event's FIRST shocked month. **It behaves exactly like a
+  reserve, for nothing, and the model simply never chooses to.**
+- **SO M40's AND M48's DIAGNOSIS IS WRONG, and it is wrong in a way that
+  makes the phase cheaper.** "A world planner insures COLLECTIVELY at
+  whichever tank is cheapest to fill" describes a choice the planner
+  does not make: measured, it is indifferent across the whole range that
+  matters. The sentence was describing M3.5's squared-index tie-break.
+  M40's "no p can close what p=1 leaves open — owned by the central-
+  planner design" survives as an observation and dies as an explanation.
+- **ROW (b) — the curation asymmetry is REAL BUT NOT BINDING, which is
+  (a) again from the data side.** With the ten unsourced free LNG tanks
+  REMOVED (removed, not zeroed — M26's arithmetic, via the same rule
+  `zero_storage` follows), leaving only the two stores the dataset
+  sourced an opening LEVEL for, the seam total is **12.537 against
+  12.537 — identical** — japan holds **7.185** of it and korea 5.352,
+  for a penalty of **20.78 on a 38,711 bill (0.05%)**. The 23.008 Mt of
+  free tankage decides WHICH tank, never HOW MUCH.
+- **ROW (c) — the fungibility leak is 100.0%, so the home-discharge rule
+  is INERT and must not be built.** Every holder can discharge its
+  entire holding into its own market inside the four-month contested
+  window: china 2.5x over, india 5.5x, south_korea 13.5x, europe_med
+  15.4x, brazil 1.3x. Measured as arithmetic on figures already in the
+  dataset, which is why it could be answered at M60 instead of after a
+  build — and it retires the per-store sourcing hunt the r2 attached to
+  that rule before the hunt was ever run.
+- **ROW (d) — NOT REACHED, by the protocol's own rule**, and its motive
+  is gone with (a): a competitive equilibrium would be machinery built
+  to move stock that already moves for nothing.
+- **THE INSTRUMENT BUG, AND THE RULE THAT CAUGHT IT.** The node sweep
+  first reported south_korea at **−21.64** — a NEGATIVE penalty. A pin
+  is a restriction and a restriction cannot make the world cheaper (the
+  monotonicity invariant, stated in `CLAUDE.md` as "if that test fires,
+  the model is broken, full stop"), so a negative number could only be
+  the instrument. It was: `pin_into` OVERWROTE `obligation_level`, which
+  on korea's store replaced its M54 mandate of 1.1281 and then released
+  it from month 3 — **suspending national law for ten months and
+  selling the saving back as a finding.** Fixed by composing with max
+  and releasing only the ADDED part; korea now reads 0.0e+00 like the
+  rest. **A monotonicity violation inside a probe is the probe.**
+- **TWO THINGS THE ENGINE AND THE PHYSICS SAID BACK.** (1)
+  `shock._head_world` asserts the baseline world carries no
+  authorizations, because the hedge's shared block must be scenario-
+  free — a right guard, left alone, so the hedged reading uses a cruder
+  ALL-YEAR floor and decomposes the penalty with
+  `Solution.carrying_charge`: **498.43 = 459.84 carry + 38.59 rest**,
+  i.e. nearly all of it is the cost of DURATION (holding the stock for
+  months the free plan would not) rather than of LOCATION. (2) Pinning
+  8.391 Mt — japan's full capacity — is **INFEASIBLE**: the flat region
+  ends in physics as well as in cost, because japan opens at 5.313 and
+  cannot import that fast at any price.
+- Deferred: nothing.
+- Open bugs: none.
+- **THE RECOMMENDATION, for the human's choice at this stop: M61 IS A
+  RETIREMENT AND A FLAG, NOT A MECHANISM.** Withdraw the M40/M48 claim
+  with the measurement that killed it and arm a direction test so it
+  cannot silently return — the r2's outcome (a) branch, exactly as
+  written. The positive deliverable is **the M2 DISCIPLINE APPLIED TO
+  LOCATION**: a stock location gets a `determinate` flag the way a price
+  does, measured by the pin penalty, so an indeterminate location is
+  never again reported as a finding. M2 established the rule for duals —
+  "printing an indeterminate dual as a price is exactly the plausible-
+  but-wrong number this project keeps almost producing" — and this phase
+  found the same error one level up, in a published finding rather than
+  in a number on screen.
+- **On decision 6 (whether this phase gets a console milestone at
+  all): RECOMMEND FOLDING IT INTO M62.** A flag is worth showing and
+  the store panels are the place, but it is one line of state, not a
+  new mode — Phase 12's precedent fits better than Phase 11's.
+- Decisions:
+  * **The probe measured DETERMINACY by pinning, not by touching the
+    tie-break.** The r2 forbade editing M3.5's squared-index weights and
+    the ban paid: the pin penalty is a quantity (0.0e+00, with a
+    measured edge at 5.984 Mt) where a permuted tie-break would only
+    have produced a different arbitrary answer.
+  * **The pin is built from shipped mechanisms** — M52's
+    `obligation_level` as a floor plus an `authorize_drawdown` entry to
+    release it from month 3 — so it measures this model rather than a
+    new one. `plan()` still rejects authorisations on cycle stores; the
+    probe writes the dataclass directly, which is the
+    instrumentation-not-vocabulary rule M26 set.
+
+**PHASE 13 STOPS HERE for the human's choice from the table.**
