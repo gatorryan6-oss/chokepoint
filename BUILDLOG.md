@@ -18,6 +18,28 @@ Entry format:
 
 ## Current state
 
+- **PHASE 13 IS SCOPED (2026-09-08), NOT STARTED.** The human chose
+  NATIONAL STOCKPILES from a four-option hand (over duration surprise,
+  data hardening round 4, and housekeeping-first) — M40's owned
+  failure, on the deferred list since Phase 10 as "the most
+  load-bearing gap". Spec drafted: `chokepoint_phase13_kickoff.md`
+  (M60–M63); **adversarial review pass applied nine unconditional
+  fixes and four answered questions into
+  `chokepoint_phase13_kickoff_r2.md` — BUILD FROM THE r2** (the Phase
+  10 and Phase 12 pattern). **The scoping
+  session's measurement reshapes the phase**: japan's LNG store OPENS
+  at **5.313 Mt** (capacity 8.391) against M40's unreachable **4.803
+  Mt** target — the observed level is BELOW the opening, so japan needs
+  to build nothing and the real failure is that its tank DRAINS. Three
+  candidate causes are cheaper than an objective change and get
+  eliminated first: a TIE-BREAK (LNG carry is 207.05/t-yr on all
+  thirteen stores, identical, so the planner may be indifferent about
+  location and M3.5's weights would be choosing it), the CURATION
+  ASYMMETRY (**23.008 Mt of empty, obligation-free tankage** on floor
+  stores opening at zero against **10.217 Mt** in japan's and korea's
+  sourced cycle stores), and FUNGIBILITY (china's 11.835 Mt tank
+  against 5.309 Mt/month of its own demand makes a home-discharge rule
+  inert exactly where it would need to bite).
 - **M59 (2026-09-08): ALL FIVE OVERLAND LANES CAPPED AS A SET, every
   figure fetched directly — the milestone the M58.9 revert asked for.**
   caspian__china 28.0, caspian__turkey 5.0, caspian__europe_med 37.3,
@@ -5655,3 +5677,134 @@ STOPS HERE for the human's confirmation before Phase 13.**
   * **A sum of commodity-specific maxima is a valid single-number
     ceiling** for a lane carrying those commodities, and is preferred
     to a corridor total wherever both halves can be sourced.
+
+
+## 2026-09-08 — Phase 13 scoped: the nation as chooser (no milestone; spec drafted, awaiting the human's answers)
+
+- The human chose Phase 13 from a four-option hand (over duration
+  surprise and discovery lags, data hardening round 4, and a
+  housekeeping-first pause): **NATIONAL STOCKPILES — M40's owned
+  failure, carried on the deferred list since Phase 10 as "the most
+  load-bearing gap", where Phase 10 "conceded location to keep
+  quantity".** Draft: `chokepoint_phase13_kickoff.md` (M60 probe / M61
+  mechanism / M62 backtest / M63 console). **Adversarial review pass
+  applied NINE unconditional fixes and four answered questions into
+  `chokepoint_phase13_kickoff_r2.md`; build from the r2** (the Phase 10
+  and Phase 12 pattern). The plain `chokepoint_phase13_kickoff.md` is
+  the pre-review draft, kept for the record.
+- **THE REVIEW'S MOST SERIOUS CATCH WAS A PROVENANCE FABRICATION IN THE
+  SPEC ITSELF.** The draft told the builder that a terminal's reload
+  capability "is a physical fact with a published answer (GIIGNL,
+  already parsed whole at M31)". **Nothing in `DATA_NOTES.md` or
+  `tools/m28_giignl_tanks.py` records reload or send-out capability
+  ever being retrieved** — GIIGNL was parsed at M28 for TANK CAPACITY,
+  and the repo's only send-out mention is a node-placement rationale.
+  That is M58.5's error committed in a spec instead of a dataset:
+  assuming a document contains a figure because it plausibly should.
+  The r2 states it as a hypothesis with its own hunt and a stop clause,
+  and says the rule is not written with invented values if the hunt
+  comes back empty. **A second instance of the same class — asserting
+  ordinals the log does not support ("the referee for the sixth time",
+  "fifth phase running", where the log's last recorded counts are the
+  FIFTH at M29 and "the fourth phase running" at M47) — was caught in
+  the draft and then caught AGAIN in the mandatory self-verification
+  pass, having been missed on the first sweep.** Worth keeping: finding
+  the class is not the same as fixing every instance of it.
+- **The other seven unconditional fixes**: the determinacy probe as
+  drafted would have edited M3.5's squared-index tie-break weights,
+  which `CLAUDE.md` protects by name — replaced with two non-invasive
+  tests, the better one quantitative (pin the precaution into japan's
+  tank with a temporary floor and measure the cost penalty; ~0 proves
+  indifference as a number); the reusable instruments are now named
+  (`tools/m40_fear.py`'s `extract_implied_p()` / `hedge()` /
+  `jp_seam()` / `world_seam()` / `BRANCH_MONTH = 3`, and
+  `tools/hormuz_2026.py:zero_storage()`, which REMOVES stores per M26's
+  arithmetic) so the agent neither rebuilds them nor repeats the
+  zero-vs-remove trap; the home-discharge inequality's right-hand side
+  is pinned to `Node.consumption_in` (the PERIOD value — the annual
+  scalar would build a constraint twelve times too loose); M62 and M63
+  gained the `verify.py` + suite gate that standing rule 1 requires;
+  scorecard regeneration is tied to whether the dataset actually
+  changed, with `snapshots/pre_m61/` on the M59 pattern; and the
+  spec now carries the project's own best evidence, which the draft
+  had left out (see below).
+- **THE EVIDENCE THE DRAFT OMITTED, read out of
+  `snapshots/fear_scorecard.json`**: at p=1 the foresight seam sits
+  **china 8.603 / india 1.605 / south_korea 1.128 / europe_med 0.825 /
+  brazil 0.375 — and japan 0.000**, japan's own path draining 5.313 →
+  1.1 in month 1 and to zero by month 2. The **largest unsourced free
+  tank (china's 11.835 Mt) takes the largest share**, and **korea's
+  1.128 is exactly its M54 mandate**. So on today's world the only
+  thing holding LNG in a nation's own tank is LAW — M54's "law is a
+  floor, not a level" seen from the location side, and the sharpest
+  available statement of what Phase 13 is for.
+- **Four questions answered by the human, all as recommended
+  (2026-09-08)**: (i) M61 branches EXPLICITLY by outcome, and the
+  curation-asymmetry branch is a SOURCING HUNT with a stop clause, not
+  a loader change — a partial fill has M58.9's shape, since sourcing
+  some tanks and leaving the rest free just moves the precaution to
+  whichever tank is still unsourced; (ii) whether the phase gets a
+  console milestone at all is M60's call (Phase 12's precedent), so
+  M63 is CONDITIONAL and struck rather than silently skipped if
+  dropped; (iii) M62 carries **the POOLING PREMIUM** — what it costs
+  the world to let every nation hold its own reserve instead of pooling
+  them, which the world-planner twin gives nearly free and which is the
+  phase's quotable headline especially if the extraction disappoints;
+  (iv) M61's engine-only checkpoint stands, following M47 and M52,
+  against the kit's "no invisible plumbing" rule — noted in the r2 as a
+  deliberate, human-confirmed deviation.
+- **THE SCOPING MEASUREMENT THAT RESHAPED THE PHASE, read off
+  `data/world.json` this session.** M40's failure is recorded as "no p
+  makes the hedged model hold japan's observed 4.803 Mt end-February
+  LNG", diagnosed as the central-planner design. But **japan's store
+  opens the horizon at 5.313 Mt with a capacity of 8.391** — the target
+  is BELOW the opening. Japan does not need to build a precautionary
+  stock at all; the failure is that its tank DRAINS to zero by
+  February (exactly the behaviour M31 recorded and declined to tune)
+  while the world's precaution is parked elsewhere. The phase's
+  question is therefore **"what makes a tonne stay in the tank that
+  owns it"**, not "what makes a nation buy insurance" — and three
+  candidate answers are cheaper than changing the objective.
+- **The three cheap candidates, all measured this session.**
+  (1) **INDETERMINACY**: LNG `carry_cost` is **207.05/t-yr on all
+  thirteen LNG stores**, identical, so among equal-rent tanks the
+  planner may be indifferent and M3.5's squared-index tie-break would
+  be choosing the location — which would retire "the planner holds it
+  where tanks are cheapest" as a finding rather than extend it.
+  (2) **CURATION ASYMMETRY**: **23.008 Mt of empty LNG tankage** sits
+  on floor stores opening at zero (free to fill, free to leave empty,
+  no year-end obligation) against **10.217 Mt** held in japan's and
+  korea's CYCLE stores, which must close the year at their opening.
+  GIIGNL published capacities for everyone; JODI opening levels were
+  sourced only for japan and korea (M31) — so the asymmetry is an
+  artifact of what could be sourced, and a world with that much
+  obligation-free swing tankage would park precaution there whatever
+  its objective. (3) **FUNGIBILITY**: china's LNG tank is 11.835 Mt
+  against japan's 8.391, and china consumes 5.309 Mt a month — so the
+  obvious home-discharge rule (`draw <= own consumption`) binds hard on
+  mexico (0.125 Mt a month under a 0.462 Mt tank) and **not at all on
+  china**, whose tank drains into china, drops china's imports, and
+  frees those cargoes for japan regardless. **A physical constraint
+  cannot capture ownership while cargo is fungible**, which is the
+  argument that would send the phase to the objective — and it is
+  measured before it is believed.
+- Also measured, for the record: the store table entire (35 stores; the
+  only positive-headroom stores are us_spr 41.001, us grain 39.685,
+  india crude 2.410, japan lng 3.078, south_korea lng 1.363, plus the
+  ten empty LNG tanks); 23 recollection production/consumption leaves
+  remain, four of them round-number duplicates across nodes (0.7 MMb/d
+  for BOTH united_kingdom and india crude, 0.2 Bcf/d for BOTH mexico
+  and brazil LNG, 1000 kt and 2000 kt grain pairs) — the shape of what
+  the recollection tier still holds.
+- **Two standing housekeeping items, logged so they are not lost**, and
+  neither is owned by Phase 13. (1) `snapshots/leverage_census.json` is
+  **stale**: generated 2026-09-06 against a baseline bill of
+  36,296.586 where today's world is 36,356.260 — three milestones of
+  ceilings later — and M58 separately found its shocked world no longer
+  produces a shortage, so it under-ranks everything that only bites
+  under scarcity. It must be regenerated AND re-aimed before any data
+  round reads it. (2) `snapshots/clock_neutrality.json` is M24's record
+  of a property the dataset outgrew at Phase 6, with no direction test
+  behind it — retire it or arm it.
+- Open bugs: none. Nothing in the repo changed this session but this
+  file and the new spec.
