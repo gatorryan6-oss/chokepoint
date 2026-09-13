@@ -5935,3 +5935,31 @@ STOPS HERE for the human's confirmation before Phase 13.**
     instrumentation-not-vocabulary rule M26 set.
 
 **PHASE 13 STOPS HERE for the human's choice from the table.**
+
+
+## 2026-09-13 — M60's stop answered (the human's choice, recorded; no milestone)
+
+- **The human answered M60's stop the same day, both as recommended.**
+  (i) **M61 is a RETIREMENT AND A FLAG**: withdraw the M40/M48 "held
+  where tanks are cheapest" claim in `DATA_NOTES.md` with the
+  measurement that killed it and arm a direction test so it cannot
+  silently return, then apply **the M2 determinacy discipline to
+  LOCATION** — a stock location carries a `determinate` flag the way a
+  price does, measured by the pin penalty, so an indeterminate location
+  is never reported as a finding again. (ii) **No M63**: the console
+  milestone is STRUCK and its live drive folds into M62's checkpoint,
+  following Phase 12's precedent — a flag is one line of state, not a
+  new mode. The r2's decision 6 left this to M60 and M60 recommended
+  the fold.
+- The r2's outcome-(b) branch (source the ten unsourced opening levels
+  so the DATASET decides where stock sits, rather than the tie-break)
+  was offered and NOT taken: row (b) measured that it changes only
+  which tank, never how much, so it buys realism in the dataset rather
+  than a better answer. **It stays available as a data item**, not as
+  Phase 13's mechanism.
+- The r2's outcome-(c) branch is retired outright by row (c)'s 100.0%
+  leak — including the per-store reload/send-out sourcing hunt the
+  review pass attached to it, which is now closed **before it was ever
+  run**. That is the review's provenance catch paying off twice: it
+  stopped the spec asserting a source contained the figure, and the
+  probe then showed the figure was not needed.
