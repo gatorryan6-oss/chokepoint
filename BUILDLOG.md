@@ -18,6 +18,19 @@ Entry format:
 
 ## Current state
 
+- **PHASE 14 IS SCOPED (2026-09-13): duration surprise and discovery
+  lags, M64–M68** (`chokepoint_phase14_kickoff_r2.md`; M63 was struck at
+  Phase 13's stop and is not reused). **The scoping measurement reshaped
+  it before it started: the LNG seam is 12.537 Mt at EVERY believed
+  duration, to the digit** — that channel saturates on two months'
+  logistics and has nothing to say about duration, so the phase is built
+  on the CRUDE channel, where the SPR's month-2 level tracks belief
+  68.165 → 74.182 → 97.408 and hits its exact capacity at a believed end
+  of month 8 with **7.7508 Mt still short under FORESIGHT**. M64 finally
+  owns the two unowned housekeeping items (census regenerate + re-aim,
+  clock-neutrality retire-or-arm); M65 is a probe that STOPS; the
+  backtest scores 2026 and 2022 on one scorecard and reports **the
+  exchange rate between the two kinds of ignorance** in M36's currency.
 - **M62.5 (2026-09-13): the live drive PASSED to the digit — and found
   a third stale figure, this one on screen.** The drive M60's stop
   folded into M62's checkpoint: `hormuz_2026_timed` hedged at the
@@ -6458,3 +6471,74 @@ STOPS HERE for the human's confirmation before Phase 13.**
     fifth decimal and displays identically, so wiring it would have been
     churn dressed as a fix. Recorded here instead, which is the honest
     trade — and the new test covers the fear, where the error was real.
+
+
+## 2026-09-13 — Phase 14 scoped: how long is this going to last? (kickoff drafted, reviewed, r2 shipped)
+
+- Shipped: `chokepoint_phase14_kickoff.md` and
+  `chokepoint_phase14_kickoff_r2.md`. No code, no dataset change — a
+  scoping session. **Phase 14 is DURATION SURPRISE AND DISCOVERY LAGS**,
+  chosen by the human from a four-option hand (against risk aversion,
+  data hardening round 4, and rolling-past-the-event) — the item M26
+  named the most urgent mechanism and the Phase 13 spec carried at the
+  top of its list. **M63 was struck at Phase 13's stop and is not
+  reused; the phase runs M64–M68.**
+- **THE SCOPING MEASUREMENT, read off the real dataset this session, and
+  it reshaped the phase before it started.** Re-windowing the frozen
+  2026 scenario (truth months 3–6) and solving each belief under
+  foresight: **the LNG seam is 12.537 Mt at EVERY believed duration —
+  4, 5, 6, 7, 8 — to the digit.** The channel Phases 8, 10 and 13 have
+  been mining has nothing whatever to say about duration; it saturates
+  on two months' logistics and stops. That is M40's window-±1 footnote
+  and M36's "identical to the fourth decimal" being the same fact, seen
+  from a third axis. **The crude channel is where duration lives**: the
+  all-commodity seam moves −6.017 / −3.994 / +15.488 / +23.226 Mt and
+  the SPR's month-2 level tracks 68.165 → 74.182 → 97.408. **And there
+  is a ceiling**: at a believed end of month 8 the SPR sits at 97.408 —
+  its exact capacity — and the world goes **7.7508 Mt short anyway,
+  under FORESIGHT**. So M40's "the fear threshold is per-commodity,
+  ordered by the rent on the tank" has a duration twin.
+- **A SECOND MEASUREMENT SETTLED THE BACKTEST'S SHAPE.**
+  `hormuz_2026_timed` is the ONLY shipped scenario whose window ends
+  inside the horizon (3–6); `spr_2022` runs 3–12, to the year's end. So
+  2026 can be believed wrong in BOTH directions and 2022 only ever too
+  SHORT — which happens to be the real story ("nobody knew in March 2022
+  how long the war would run" is already in the project's own
+  FORESIGHT_EXPLAINER). Both are scored on one scorecard, M36's
+  precedent, with 2022's no-scarcity caveat on its face.
+- **The review's four unconditional fixes**, all applied before r2:
+  (1) the spec was about to commit the very like-with-like error it
+  warns about — quoting M26's 100%/36.7% window figures as a "prior" for
+  a BELIEF experiment, when they measure a shock whose window really was
+  that long; (2) M64's census re-aim was left as a hunt, and is now a
+  pick from **six measured candidates** (`hormuz_closed` 411.539,
+  `hormuz_2026`/`_contested` 167.557, `europe_2022_gas` 28.917,
+  `iran_blockaded` 10.550, `spr_release_example` 6.659 Mt unmet under
+  foresight — with `hormuz_2026_timed` and `spr_2022` both at 0.0000,
+  which is exactly why the census went blind); (3) which machinery
+  repeated discovery extends (`solve_surprise` or `solve_rolling`) was
+  ambiguous and is now explicitly M65's to answer; (4) the entry point's
+  expected shape named, following the shipped `shock.solve_*`
+  convention.
+- **Three choices put to the human and answered**: M64 (the
+  housekeeping) stays FIRST so the two unowned items cannot be skipped
+  again; **the EXCHANGE RATE between the two kinds of ignorance is IN**
+  — report the phase's answer in M36's own currency (how many months of
+  warning that a shock will CONTINUE equal one month of warning that it
+  will BEGIN), with the guard that if the two axes have different shapes
+  a single ratio flatters the steeper one; and the FULL-suite checkpoint
+  gate is kept as a deliberate, now-explicit deviation from the kit's
+  `test_invariants.py` line.
+- **M64 finally owns the two housekeeping items** the log has carried
+  unowned for several phases: `leverage_census.json` regenerated AND
+  re-aimed, and `clock_neutrality.json` retired or armed — one or the
+  other, not both and not neither.
+- Deferred to Phase 15, carried forward explicitly in the spec's §5:
+  risk aversion and the objective (the wall M40, M48 and M62 all ended
+  at); dreading two things at once; floating storage; the per-buyer
+  stop-prices; the overland share problem; the fixed-total pooling
+  premium; argentina's missing LNG tank and the ten unsourced LNG
+  opening levels; and **data hardening round 4, which M64 unblocks and
+  which should be Phase 15's first consideration.**
+- Open bugs: none. Nothing in the repo changed this session but this
+  file and the two new spec documents.
