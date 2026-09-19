@@ -644,6 +644,25 @@ fitting them: US crude 1.7 months, Japan 3.7, China grain 7.6.
   charge drift 0.00e+00. The only lane-list differences are one lane
   carrying 1.05e-06 Mt — one tonne a year, straddling the EPS threshold —
   which is the M18 layout-shift warning arriving exactly as predicted.
+  **QUALIFIED at M64, and the qualification was always implicit in M24's
+  own precondition ("no store may move").** Phase 6 broke that
+  precondition deliberately — three CYCLE stores move stock by design
+  and `collapsed()` strips the seasons too — so on the SEASONAL world
+  the clock legitimately changes the answer, and M58 read the 182.3
+  residue as an identity that had EXPIRED. **It had not. It was
+  mis-stated.** Restore the precondition on both sides (seasons
+  stripped, every cycle store back under the floor rule) and the
+  twelve-month world reproduces the static one's freight to **9.8e-11
+  on a 12,127 figure, a relative 8e-15** — so the claim above holds
+  verbatim on the FLAT world and nowhere else. The residue is not decay
+  but two NAMED mechanisms pulling opposite ways: cycle stores
+  **+249.81**, seasons **−69.28**, total **+180.53**, closing to 0.0.
+  Freezing the cycle stores while the seasons run costs **+179,052**,
+  which is M30's per-store boundary rule confirmed on the real dataset.
+  `snapshots/clock_neutrality.json` carries the decomposition,
+  `tools/m64_clock.py` regenerates it, and
+  `test_the_clock_neutrality_record_still_describes_this_world` is the
+  direction test M24's record never had.
 - **`World.collapsed()` is the static world**, and the severity sweeps and
   sensitivity records now replay against it. They are measurements OF the
   static engine; without collapsing they would quietly become measurements
@@ -1326,6 +1345,31 @@ twelve-vs-thirteen LNG count — are a pattern, not bad luck. Armed by
 `test_no_measured_figure_is_hardcoded_where_it_can_go_stale`, which
 checks both live copies against the scorecard AND greps the markup so a
 literal cannot creep back onto the page (proved to fire by putting
-M41's 10.3% back). **The fourth occurrence is logged and still open:
-`snapshots/leverage_census.json` is stale against today's bill and must
-be regenerated AND re-aimed before any data round reads it.**
+M41's 10.3% back). **The fourth occurrence — `leverage_census.json`
+stale against today's bill — is CLOSED at M64, and it was a different
+shape from the other three, which is the lesson: it had no hardcoded
+copy anywhere. It went stale IN PLACE, in a file that recorded its own
+blindness in a field nobody read.** Its shocked world had stopped going
+short, so **all 41 tranche leaves ranked at leverage EXACTLY 0.0** —
+inert by construction, not by measurement — with `unmet: 0` sitting on
+the file's face since M58. So the rule gains a second half: **a figure
+that was measured belongs to the artifact that measured it, AND
+something has to check that the artifact still means what it says.**
+`test_the_leverage_census_still_sees_what_it_claims_to_rank` is that
+check and needs no solve at all.
+**Two things M64 left that the next data round must not re-learn.**
+(1) **The census now measures THREE worlds** — baseline +
+`hormuz_2026` + `hormuz_closed` — ranked on the worst across them,
+each reported separately, and `python tools/m56_leverage.py --survey`
+re-derives the aim rather than restating it. Both shocked worlds are
+load-bearing: **25 of the 29 revived tranche leaves are visible ONLY in
+`hormuz_closed`**, so a single-shock re-aim would have left the census
+blind. (2) **THE REASON, which is the durable finding: a stop-price is
+load-bearing only in a shock deep enough to reach its own tranche.**
+Crude demand is an `inelastic core` (93%, at the REMEMBERED 1,000/t)
+over an `elastic margin` (7%, SOURCED at 760.19); a 167.6 Mt
+disruption strands only the margins, and it takes 411.5 Mt to cut into
+the core. **Depth, not tonnage, is what exposes a remembered demand
+figure** — and `iran_blockaded` is the standing counter-example on the
+other side, stranding 10.55 Mt while biting nothing, because the
+demand it strands is untranched grain.

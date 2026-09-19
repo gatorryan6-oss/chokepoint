@@ -7412,3 +7412,188 @@ baseline bill of 36,296.586 where today's world is 36,356.260, and M58
 separately found its shocked world no longer produces a shortage, so it
 under-ranks everything that only bites under scarcity. It must be
 regenerated AND re-aimed before any data round reads it.
+
+
+## M64 — the housekeeping, finally owned (2026-09-19)
+
+Two items the build log had carried unowned since Phase 13, closed one
+each way. The census was **regenerated AND re-aimed**; clock neutrality
+was **armed rather than retired**, because the measurement said the
+identity had been mis-stated, not that it had expired.
+
+### (a) THE CENSUS WAS BLIND, AND ITS OWN FILE HAD SAID SO SINCE M58
+
+`snapshots/leverage_census.json` ranks the figures this project
+*remembers* by what they move, and so aims every sourcing round. It was
+stale in three ways at once, and only the first was on the open-items
+list:
+
+| | recorded | today |
+|---|---|---|
+| baseline bill | 36,296.586 | **36,356.260** |
+| recollection leaves | 82 | **77** |
+| unmet in its shocked world | **0.0000 Mt** | — |
+
+The third is the one that mattered. **41 of the 77 recollection leaves
+are TRANCHE figures** — 31 crude stop-price values, 6 LNG shares, 4 LNG
+values — and a stop-price moves nothing whatever unless its tranche sits
+at its bound, which needs a world that goes short. M56 aimed the census
+at `hormuz_2026_timed` precisely because that scenario went short; by
+M58 the hardened dataset had closed its gap to **0.0000 Mt**, and **all
+41 tranche leaves ranked at leverage EXACTLY 0.0** — inert by
+construction, not by measurement. M58 saw it and wrote down the fix.
+Three phases passed before anyone applied it.
+
+**The aim is now measured, not asserted.** `python tools/m56_leverage.py
+--survey` reprints the table the pick was made from, and the column that
+decides it is *not* unmet tonnage but **biting tranche bounds**:
+
+| scenario | unmet Mt | bounds biting | which |
+|---|---|---|---|
+| `hormuz_closed` | 411.5392 | **29** | crude 25 nodes, LNG 4 |
+| `hormuz_2026` / `_contested` | 167.5574 | 14 | crude 10 nodes, LNG 4 |
+| `europe_2022_gas` | 28.9172 | 4 | LNG 4 |
+| `spr_release_example` | 6.6594 | 2 | LNG 2 |
+| `iran_blockaded` | 10.5500 | **0** | — |
+| everything else, incl. `hormuz_2026_timed`, `spr_2022` | 0.0000 | 0 | — |
+
+`iran_blockaded` is the standing proof that the two columns are
+different questions: it strands 10.55 Mt and bites nothing, because the
+demand it strands is **untranched grain**.
+
+**The pick is BOTH Hormuz shocks, and the census now measures every leaf
+in three worlds** (baseline + `hormuz_2026` + `hormuz_closed`), ranked
+on the largest move across them with each reported separately. Neither
+was authored for the purpose; both are shipped frozen instruments.
+
+**WHY BOTH, AND THIS IS THE MILESTONE'S REAL FINDING — a single-shock
+re-aim would have left the census blind in exactly the way it was.**
+Of the **29 of 41** tranche leaves that now rank above zero (archive: 0
+of 41), only **four** are lit by `hormuz_2026`; **twenty-five are lit
+only by `hormuz_closed`**. The group row — the one remembered decision
+copied 31 times, the largest single class in the census — reads:
+
+```
+x31  crude stop-price 1,000/t  baseline 0.00  hormuz_2026 0.00      hormuz_closed 18,491.23
+x4   LNG switchable   303.01   baseline 0.00  hormuz_2026 4,059.66  hormuz_closed  4,059.66
+```
+
+Note the LNG row is **identical** under both shocks, which is the
+earlier measurement holding: LNG shortage is 66.9888 Mt in both worlds.
+Severity buys nothing on that channel — it is the crude channel that
+deepens, and only the crude channel that reaches a remembered figure.
+
+**The mechanism, measured rather than reasoned.** Crude demand carries
+TWO tranches: an `inelastic core` (93% of demand, at the *remembered*
+1,000/t) and an `elastic margin` (7%, at a *sourced* 760.19). A 167.6 Mt
+disruption strands only the elastic margins — china's inelastic core is
+still **fully served, unmet 0.0000** — so the remembered figure prices
+nothing at all. It takes `hormuz_closed`'s 411.5 Mt to cut **62.17 Mt**
+into china's core, and only then does the number this project cannot
+source begin to set a price:
+
+| china, crude | `hormuz_2026` | `hormuz_closed` |
+|---|---|---|
+| inelastic core (93%, **1,000 recalled**) | unmet 0.0000 | unmet **62.1701** |
+| elastic margin (7%, 760.19 sourced) | unmet 43.8474, at bound | unmet 43.8474, at bound |
+
+**So a stop-price is load-bearing only in a shock deep enough to reach
+its own tranche**, and the deepest shipped shock is the only place the
+crude core is reachable. Ranking on the worst case across three worlds
+is what makes that visible instead of averaging it away.
+
+**The re-aimed hunt list.** Inert leaves fall **51 → 19**. Fifteen of
+the top twenty are crude inelastic-core stop-prices at 17.5k–18.4k. The
+highest *non*-tranche figure is **`norway.production.crude_oil` at
+17,817.50**, and it is one of **21 leaves that rank in all three
+worlds** — 128.45 baseline / 13,607.88 `hormuz_2026` / 17,817.50
+`hormuz_closed`, climbing monotonically with severity, which is what a
+genuinely load-bearing production figure looks like.
+
+Two residuals worth their lines. **Six tranche leaves remain
+unperturbable** (unchanged from the archive): the LNG shares, where the
+loader rightly refuses a mutant whose shares no longer sum to 1 — a row,
+never a crash. And **the six tranche leaves that are still inert are
+exactly the six Gulf producers** — saudi_arabia, iraq, iran, kuwait,
+uae, qatar. That is structural rather than a gap: they are the nations
+*with* the crude, so closing their export route never leaves them short
+and their own stop-price never prices anything. The census is not
+failing to see them; there is nothing there to see.
+
+**The honesty clause.** The census ranks what a ±20% error would move in
+the regimes this model carries. `hormuz_closed` is a permanent total
+closure and is used here as a *stress lens*, never as a forecast; a
+figure that ranks only there is a figure that matters only in the severe
+case, and the per-world columns are reported so that reading survives.
+
+### (b) CLOCK NEUTRALITY WAS MIS-STATED, NOT EXPIRED
+
+M24 measured that the static world and the twelve-month world give the
+same freight answer, and stated its own precondition in as many words:
+**"no store may move."** Phase 6 broke that precondition deliberately —
+three CYCLE stores exist to move stock across months, and `collapsed()`
+strips the seasons as well — so M58 re-read the identity, found a gap of
+182.3, and wrote it up as **EXPIRED**. Nothing was checking it, which is
+why it stood unexamined for three phases.
+
+**Restore M24's precondition on BOTH sides and the clock still changes
+nothing.** Strip the seasons, put every cycle store back under the floor
+rule, and the twelve-month world reproduces the static world's freight
+to **9.8e-11 on a 12,127 figure — a relative 8e-15**: double-precision
+noise, and the same order as the agreements M24's own table reported as
+neutrality. So what looked like one broken identity is **one exact
+identity plus two named, quantified mechanisms**:
+
+| | freight | term |
+|---|---|---|
+| static (`collapsed()`) | 12,126.840143 | — |
+| twelve months, both removed | 12,126.840143 | **the clock alone: +9.8e-11** |
+| + cycle stores | 12,376.649691 | cycle stores **+249.809548** |
+| + seasons (= as shipped) | 12,307.365415 | seasons **−69.284275** |
+| | | **total +180.525272** |
+
+The decomposition closes to **0.0** exactly. The two mechanisms pull in
+**opposite directions**, which is why the single 182.3 residual M58
+reported read as decay rather than as structure: the cycle stores make
+the twelve-month world dearer in freight (they move cargo the static
+world never moves) and the seasons pull back the other way.
+
+**And one row nobody had measured on the real dataset.** Freeze the
+three cycle stores while the seasons still run — a seasonal world denied
+its seasonal storage — and freight goes to **191,359.80, a penalty of
++179,052.43**, roughly fifteen times the entire undisturbed freight
+bill. That is M30's per-store boundary decision ("a floor store cannot
+do a silo's job") confirmed on the world instead of on the M29 toy, and
+it is the reason `boundary` had to become per-store data.
+
+**M24's per-scenario table was not wrong — it was measured in a world
+that no longer exists**, so it is kept and restated on the FLATTENED
+world where the claim still holds, across every shipped scenario rather
+than M24's eleven. Worst freight gap **2.328e-10** over the eleven that
+are comparable. **Three scenarios have no static twin at all** —
+`hormuz_2026_timed`, `spr_2022` and `spr_release_example` name months,
+and the engine rightly refuses to apply a month range to a single-period
+world — so each is recorded with the engine's own refusal on its face
+rather than silently dropped. That is a fact about the question, not a
+gap in the measurement.
+
+**Armed, which is the whole point.** `tools/m64_clock.py` regenerates
+the record, and
+`test_the_clock_neutrality_record_still_describes_this_world`
+re-measures it live on every suite run: it asserts the identity, asserts
+the record still matches the world, asserts the decomposition closes,
+and refuses to let either mechanism go inert without someone noticing.
+Proved to fire by moving a recorded term 5.0 off its measured value.
+
+`test_the_leverage_census_still_sees_what_it_claims_to_rank` arms the
+other half, and it needs no solve at all — because **the blindness was
+legible in the file the whole time**. It asserts every aimed world
+records `unmet > 0`, that the tranche class does not rank uniformly
+zero, and that the recorded baseline bill still matches today's. Proved
+to fire against the pre-M64 file.
+
+> **The rule M62.5 left, extended by this milestone.** A figure that was
+> measured belongs to the artifact that measured it — *and something has
+> to check that the artifact still means what it says.* The census had
+> no hardcoded copy anywhere; it went stale in place, in a file that
+> recorded its own blindness in a field nobody read.

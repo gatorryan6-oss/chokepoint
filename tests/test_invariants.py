@@ -4705,8 +4705,12 @@ def test_no_measured_figure_is_hardcoded_where_it_can_go_stale():
       * `templates/map.html` carried `value="10.3"` with a title calling
         it "the implied fear", from M41 — four re-extractions out of
         date, so the page called 17.4% "10.3%",
-      * `snapshots/leverage_census.json` is stale against today's bill
-        (recorded in BUILDLOG, still open, and not owned by this test).
+      * `snapshots/leverage_census.json` was stale against today's bill
+        AND blind — CLOSED at M64, and owned by
+        `test_the_leverage_census_still_sees_what_it_claims_to_rank`
+        rather than by this test, because its failure is a different
+        shape: not a hardcoded copy of a measured figure, but a
+        generated record whose own aim had stopped measuring anything.
 
     A figure that was MEASURED belongs to the artifact that measured it.
     Both live copies now READ the scorecard, and this checks they still
@@ -4743,3 +4747,186 @@ def test_no_measured_figure_is_hardcoded_where_it_can_go_stale():
     assert m60.IMPLIED_P == pytest.approx(implied, abs=1e-9), (
         f"tools/m60_probe.py hedges at {m60.IMPLIED_P} against the "
         f"scorecard's {implied}. It is meant to read the scorecard")
+
+
+def test_the_clock_neutrality_record_still_describes_this_world():
+    """CLOCK NEUTRALITY, ARMED (M64) — the item the build log carried
+    unowned since Phase 13, closed by correcting it rather than deleting
+    it.
+
+    M24 measured that the static and twelve-month worlds give the same
+    freight answer, and stated its own precondition in as many words:
+    "no store may move". Phase 6 broke that precondition on purpose —
+    three CYCLE stores exist to move stock across months, and
+    `collapsed()` strips the seasons as well — so M58 re-read the
+    identity, found a gap of 182.3 and wrote it up as EXPIRED. Nothing
+    was checking it, which is why it took three phases to look again.
+
+    **It was not expired. It was mis-stated.** Restore the precondition
+    on BOTH sides and the clock changes nothing, to the solver's own
+    canonicalisation noise: this asserts that live. What Phase 6 added
+    was not a broken clock but two NAMED mechanisms, and the snapshot
+    decomposes the gap into them.
+
+    Two things are guarded here, and the second is the point:
+
+      (a) THE IDENTITY, re-measured live — restricted to the world M24
+          actually described, the clock is still neutral.
+      (b) THE RECORD, against that live measurement. `leverage_census
+          .json` went stale for three phases because a generated file
+          had nothing checking it against the world it claimed to
+          describe. This is the same hazard and the same fix (M62.5's
+          rule: a figure that was measured belongs to the artifact that
+          measured it, and something must check the artifact still
+          means what it says).
+
+    If this fires, do not widen the band: run `python tools/m64_clock.py`
+    and read what moved. A change in the two mechanism terms is a real
+    finding about the dataset; a change in `clock_alone` is a bug in the
+    clock."""
+    card = ROOT / "snapshots" / "clock_neutrality.json"
+    if not card.exists():
+        pytest.skip("snapshots/clock_neutrality.json is missing")
+    rec = json.loads(_read(card))
+    if "decomposition" not in rec:
+        pytest.fail(
+            "snapshots/clock_neutrality.json is still M24's pre-Phase-6 "
+            "table, which measured a world that no longer exists. "
+            "Regenerate it: python tools/m64_clock.py")
+
+    world = _world_or_skip()
+    _module_or_skip("engine.solver", "M2")
+    clock = _module_or_skip("tools.m64_clock", "M64")
+    if world.periods < 2:
+        pytest.skip("the dataset has no clock yet (it arrives at M24)")
+
+    live = clock.decompose(world, verbose=False)
+    floor = rec["decomposition"]["tie_break_noise_floor"]
+
+    # (a) THE IDENTITY — the clock, on its own, changes nothing.
+    assert abs(live["clock_alone"]) < floor, (
+        f"the twelve-month world's freight differs from the static "
+        f"world's by {live['clock_alone']:.3e} with the SEASONS STRIPPED "
+        f"and every CYCLE STORE frozen to a floor — that is M24's own "
+        f"precondition restored, so the clock should change nothing. "
+        f"This is a bug in the clock, not a finding about the data")
+
+    # and it is exact in the sense that matters: noise on the magnitude
+    # it sits on, not merely a small absolute number
+    assert live["clock_alone_relative"] < 1e-12, (
+        f"clock drift is {live['clock_alone_relative']:.3e} of the "
+        f"freight bill — too large to be double-precision noise")
+
+    # (b) THE RECORD still describes this world.
+    for key, was in rec["decomposition"].items():
+        if key in ("tie_break_noise_floor",):
+            continue
+        assert live[key] == pytest.approx(was, rel=1e-9, abs=1e-6), (
+            f"snapshots/clock_neutrality.json records {key} = {was!r} "
+            f"where this world measures {live[key]!r}. The record has "
+            f"gone stale — regenerate it with "
+            f"python tools/m64_clock.py, and read what moved before "
+            f"committing it")
+
+    # the decomposition must actually close, or it explains nothing
+    assert live["closes"] < 1e-9, (
+        f"clock + cycle stores + seasons misses the total gap by "
+        f"{live['closes']:.3e}")
+
+    # (c) and the two mechanisms are still the reason the naive
+    # comparison fails — if either went inert, the framing above is
+    # wrong and the file needs rewriting, not regenerating.
+    assert abs(live["cycle_stores_term"]) > floor, (
+        "the cycle stores no longer move freight at all, so the "
+        "decomposition's headline mechanism has gone inert")
+    assert rec["cycle_stores"], "no cycle stores recorded"
+    assert rec["profiles"], "no seasonal profiles recorded"
+
+    # (d) M24's table, restated where it is true: every scenario that
+    # HAS a static twin must still show neutrality on the flat world.
+    comparable = [r for r in rec["scenarios"] if r["comparable"]]
+    assert comparable, "no scenario in the record has a static twin"
+    worst = max(abs(r["freight_gap"]) for r in comparable)
+    assert worst < TOL, (
+        f"the flattened world's worst per-scenario freight gap is "
+        f"{worst:g} — on the flat world a whole-horizon shock must "
+        f"reproduce its static answer")
+    for row in rec["scenarios"]:
+        if not row["comparable"]:
+            assert row.get("why"), (
+                f"{row['scenario']} is recorded as having no static twin "
+                f"without saying why")
+
+
+def test_the_leverage_census_still_sees_what_it_claims_to_rank():
+    """THE CENSUS CANNOT GO BLIND AGAIN (M64) — the second half of the
+    staleness class, and the failure it guards was visible in the record
+    for three phases while nobody looked.
+
+    `snapshots/leverage_census.json` ranks remembered figures by what
+    they move. 41 of the 77 recollection leaves are TRANCHE figures —
+    demand stop-prices and shares — and those move nothing at all unless
+    a tranche sits at its bound, which needs a world that goes short. So
+    the census measures every leaf in a shocked world as well as the
+    undisturbed one.
+
+    M56 aimed it at `hormuz_2026_timed`. By M58 that scenario had
+    stopped going short, and the census recorded `unmet: 0` on its own
+    face while reporting all 41 tranche leaves at leverage EXACTLY 0.0 —
+    ranked inert by construction rather than by measurement, and quietly
+    aiming the next sourcing round away from the whole Phase 4 effort.
+    M58 spotted it and wrote down the fix; three phases passed before
+    M64 applied it.
+
+    Nothing here needs a shocked solve: the blindness was legible in the
+    record. This asserts what nobody asserted.
+
+    If this fires, re-aim the census — `python tools/m56_leverage.py
+    --survey` prints what each shipped scenario exposes — and do not
+    settle for regenerating it in place."""
+    card = ROOT / "snapshots" / "leverage_census.json"
+    if not card.exists():
+        pytest.skip("snapshots/leverage_census.json is missing")
+    rec = json.loads(_read(card))
+
+    if "shocks" not in rec:
+        pytest.fail(
+            "snapshots/leverage_census.json is still aimed at a single "
+            "shock (the pre-M64 schema). Re-aim and regenerate it: "
+            "python tools/m56_leverage.py")
+    assert rec.get("aim"), (
+        "the census does not say on its face which shocks it is aimed "
+        "at and why — which is how the last aim went blind unnoticed")
+
+    # (a) EVERY SHOCKED WORLD MUST ACTUALLY GO SHORT. This is the
+    # measurement that was sitting in the file, unread, since M58.
+    shocked = {k: v for k, v in rec["worlds"].items() if k != "baseline"}
+    assert shocked, "the census records no shocked world at all"
+    for label, w in shocked.items():
+        assert w["unmet"] > 0, (
+            f"the census is aimed at {label}, which goes 0 Mt short. A "
+            f"world with no gap cannot price a stop-price, so every "
+            f"tranche figure ranks zero by construction. Re-aim it — "
+            f"python tools/m56_leverage.py --survey")
+
+    # (b) AND THE BLIND CLASS MUST ACTUALLY RANK. 41 tranche leaves at
+    # exactly 0.0 is the fingerprint of the M58 failure, not a finding
+    # that stop-prices do not matter.
+    tranche = [r for r in rec["leaves"] if ".tranches." in r["name"]]
+    assert tranche, "no tranche leaves in the census at all"
+    live = [r for r in tranche
+            if not r["unperturbable"] and r["leverage"] > 1e-6]
+    assert live, (
+        f"all {len(tranche)} tranche leaves rank at zero. That is what a "
+        f"blind aim looks like: a stop-price moves nothing unless its "
+        f"tranche sits at its bound. Re-aim the census")
+
+    # (c) and the record must still describe TODAY's world, or its ranks
+    # are a hunt list for a world that no longer exists.
+    _, sol = _solved_or_skip()
+    assert rec["worlds"]["baseline"]["bill"] == pytest.approx(
+        sol.total_cost, rel=1e-9), (
+        f"the census was generated against a baseline bill of "
+        f"{rec['worlds']['baseline']['bill']:,.3f} where this world "
+        f"solves to {sol.total_cost:,.3f}. It is stale — regenerate it "
+        f"with python tools/m56_leverage.py before reading its ranks")

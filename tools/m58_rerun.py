@@ -426,6 +426,17 @@ def census_comparison():
     after = load(SNAP, "leverage_census.json")
     if not before or not after:
         return None
+
+    # M64 RE-AIMED THE CENSUS, so this comparison can now be between two
+    # different instruments rather than two readings of one. Detected
+    # rather than assumed: the old schema names one `shock`, the new one
+    # names a set of `shocks`. A cross-instrument delta is not wrong, it
+    # is meaningless — every leaf is being asked a different question —
+    # so it is labelled here instead of being quietly reported as
+    # movement in the data.
+    aim_before = before.get("shock") or ", ".join(before.get("shocks", {}))
+    aim_after = after.get("shock") or ", ".join(after.get("shocks", {}))
+    cross = aim_before != aim_after
     rank_before = {r["name"]: i + 1 for i, r in enumerate(before["leaves"])}
     lev_before = {r["name"]: r["leverage"] for r in before["leaves"]}
     rows = []
@@ -446,7 +457,17 @@ def census_comparison():
         "inert_before": len(ia), "inert_after": len(ib),
         "became_load_bearing": sorted(ia - ib),
         "became_inert": sorted(ib - ia),
+        "aim_before": aim_before,
+        "aim_after": aim_after,
+        "comparable": not cross,
         "reading": (
+            "CROSS-INSTRUMENT: the census was RE-AIMED at M64 (from "
+            f"{aim_before} to {aim_after}), so these ranks and leverages "
+            "are two different questions and the deltas between them "
+            "mean nothing. The M58 reading below is kept as the dated "
+            "finding it was. Re-read the hunt list from "
+            "snapshots/leverage_census.json directly."
+            if cross else
             "almost everything got LESS load-bearing because the 2026 "
             "shock stopped going short, not because the figures improved; "
             "shortage was what priced these perturbations. The next "
@@ -464,6 +485,15 @@ def print_census(d):
         return
     print(f"  {d['leaves_before']} recollection leaves before, "
           f"{d['leaves_after']} after (the sourced pipeline ceiling)")
+    if not d.get("comparable", True):
+        print()
+        print("  *** CROSS-INSTRUMENT — the census was RE-AIMED at M64 ***")
+        print(f"      before: {d['aim_before']}")
+        print(f"      after:  {d['aim_after']}")
+        print("      The two censuses ask different questions of every "
+              "leaf, so the")
+        print("      rank and leverage deltas below are NOT movement in "
+              "the data.")
     print()
     print(f"  {'figure':40s} {'rank':>12s} {'leverage':>12s} {'was':>12s}")
     for r in d["top"][:10]:

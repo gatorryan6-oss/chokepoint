@@ -18,6 +18,25 @@ Entry format:
 
 ## Current state
 
+- **M64 IS DONE (2026-09-19): the two unowned housekeeping items are
+  closed, one each way, and PHASE 14 IS UNDER WAY.** The leverage census
+  is **regenerated and RE-AIMED** at three worlds (baseline +
+  `hormuz_2026` + `hormuz_closed`): it had been blind since M58, with
+  **all 41 tranche leaves ranking at EXACTLY 0.0** because its shocked
+  world had stopped going short — now **29 of 41** rank, inert falls
+  **51 → 19**, and **25 of those 29 are visible only in the second
+  shocked world**, so a single-shock re-aim would have left the census
+  blind. The mechanism is quotable: a shock must cut into the
+  **inelastic core** (93% of crude demand, at the remembered 1,000/t)
+  before a remembered stop-price prices anything, and 167.6 Mt strands
+  only the sourced elastic margins. **Clock neutrality was MIS-STATED,
+  not expired**, so it is armed rather than retired: restore M24's own
+  precondition on both sides and the clock changes nothing (9.8e-11 on
+  12,127, relative 8e-15), the 182.3 residue decomposing into cycle
+  stores **+249.81** and seasons **−69.28**, opposite in sign. Both
+  records now carry direction tests, both proved to fire. **Data
+  hardening round 4 is unblocked.** Next: **M65, the probe — and it
+  STOPS for the human's choice.**
 - **PHASE 14 IS SCOPED (2026-09-13): duration surprise and discovery
   lags, M64–M68** (`chokepoint_phase14_kickoff_r2.md`; M63 was struck at
   Phase 13's stop and is not reused). **The scoping measurement reshaped
@@ -6542,3 +6561,138 @@ STOPS HERE for the human's confirmation before Phase 13.**
   which should be Phase 15's first consideration.**
 - Open bugs: none. Nothing in the repo changed this session but this
   file and the two new spec documents.
+
+
+## 2026-09-19 — M64: the housekeeping, finally owned (PHASE 14 BEGINS)
+
+- Shipped: `snapshots/leverage_census.json` **regenerated and re-aimed**
+  (three worlds, `tools/m56_leverage.py` generalised from two, plus a
+  `--survey` mode that re-derives the aim); `snapshots/clock_neutrality
+  .json` **armed as a decomposition** via the new `tools/m64_clock.py`;
+  two new invariant tests, one per item; a cross-instrument guard in
+  `tools/m58_rerun.py`. Suite **336 passed, 5 skipped** (was 334);
+  `verify.py --restart` PASS.
+- **THE CENSUS WAS BLIND IN THREE WAYS AND ONLY ONE WAS ON THE LIST.**
+  Stale bill (36,296.586 recorded against today's 36,356.260) was the
+  logged item. It was also stale in its LEAF LIST (82 recorded, **77**
+  today), and — the one that mattered — **its shocked world had stopped
+  going short**. 41 of the 77 recollection leaves are TRANCHE figures,
+  and a stop-price moves nothing unless its tranche sits at its bound,
+  so **all 41 ranked at leverage EXACTLY 0.0**: inert by construction,
+  not by measurement. That was visible in the file's own `unmet: 0`
+  field from M58 onward. M58 diagnosed it and wrote down the fix; three
+  phases passed before M64 applied it.
+- **THE AIM IS NOW MEASURED, and the deciding column is not unmet
+  tonnage.** `python tools/m56_leverage.py --survey` prints what each
+  shipped scenario exposes, ranked by **biting tranche bounds**:
+  `hormuz_closed` 411.5392 Mt / **29**, `hormuz_2026` 167.5574 / 14,
+  `europe_2022_gas` 28.9172 / 4, `spr_release_example` 6.6594 / 2,
+  **`iran_blockaded` 10.5500 / 0** — the standing proof the two columns
+  are different questions, since the demand it strands is untranched
+  grain. `hormuz_2026_timed` and `spr_2022` are 0.0000 / 0.
+- **THE HUMAN CHOSE BOTH HORMUZ SHOCKS over a single-shock re-aim
+  (2026-09-19), and the result vindicates it with a number.** Of the
+  **29 of 41** tranche leaves that now rank above zero (archive: **0 of
+  41**), only **four** are lit by `hormuz_2026`; **twenty-five are lit
+  ONLY by `hormuz_closed`**. The 31-copy crude stop-price group reads
+  `baseline 0.00 / hormuz_2026 0.00 / hormuz_closed 18,491.23`. **A
+  spec-literal re-aim at `hormuz_2026` alone would have left the largest
+  class in the census still ranking exactly zero** — blind in precisely
+  the way M64 existed to fix.
+- **THE MECHANISM, and it generalises past this milestone.** Crude
+  demand carries TWO tranches: an `inelastic core` (93%, at the
+  REMEMBERED 1,000/t) and an `elastic margin` (7%, at a SOURCED 760.19).
+  A 167.6 Mt disruption strands only the elastic margins — china's
+  inelastic core is still **fully served, unmet 0.0000** — so the
+  remembered figure prices nothing. `hormuz_closed`'s 411.5 Mt cuts
+  **62.1701 Mt** into that core, and only then does it set a price.
+  **A stop-price is load-bearing only in a shock deep enough to reach
+  its own tranche.** The LNG group is *identical* under both shocks
+  (4,059.66), because LNG shortage is 66.9888 Mt in both — severity buys
+  nothing on that channel.
+- **The re-aimed hunt list**: inert leaves **51 → 19**; fifteen of the
+  top twenty are crude inelastic-core stop-prices at 17.5k–18.4k; the
+  top non-tranche figure is **`norway.production.crude_oil` at
+  17,817.50**, one of **21 leaves ranking in all three worlds** (128.45
+  / 13,607.88 / 17,817.50, monotone in severity). Six tranche leaves
+  stay unperturbable (LNG shares — the loader refuses a mutant whose
+  shares no longer sum to 1, a row never a crash) and **the six that
+  remain inert are exactly the six Gulf producers**, which is structural:
+  they hold the crude, so closing their export route never leaves them
+  short.
+- **CLOCK NEUTRALITY WAS MIS-STATED, NOT EXPIRED — so it is ARMED, not
+  retired.** M24's precondition was its own words, "no store may move";
+  Phase 6 broke it deliberately and M58 read the 182.3 residue as an
+  expired identity. **Restore the precondition on BOTH sides and the
+  clock still changes nothing**: 12,126.840143 against 12,126.840143,
+  a gap of **9.8e-11 on a 12,127 figure (relative 8e-15)**. One exact
+  identity plus two named mechanisms, pulling in OPPOSITE directions —
+  cycle stores **+249.809548**, seasons **−69.284275**, total
+  **+180.525272**, closing to 0.0 — which is why the single residual
+  read as decay rather than structure.
+- **One row nobody had measured on the real dataset**: freeze the three
+  cycle stores while the seasons still run and freight goes to
+  **191,359.80, a penalty of +179,052.43** — M30's per-store boundary
+  decision ("a floor store cannot do a silo's job") confirmed on the
+  world instead of the M29 toy.
+- **M24's table is kept, restated where it is true** — the FLATTENED
+  world, all shipped scenarios rather than M24's eleven, worst freight
+  gap **2.328e-10**. **Three scenarios have no static twin**
+  (`hormuz_2026_timed`, `spr_2022`, `spr_release_example` name months
+  and the engine rightly refuses a month range on a single-period
+  world); each is recorded with the engine's own refusal on its face
+  rather than dropped.
+- **Both tests proved to fire**, which is the point of arming: the clock
+  guard by moving a recorded term 5.0 off its measured value, the census
+  guard against the actual pre-M64 file. The census guard needs **no
+  solve at all** — the blindness was legible in the record.
+- Deferred: nothing new. Phase 15's list is unchanged, and **data
+  hardening round 4 is now UNBLOCKED** — the census is the instrument
+  that aims it, and its hunt list is live again.
+- Open bugs: none. **But one machine observation worth a future
+  session's time, measured rather than guessed:** `verify.py` FAILED
+  three times in a row during this milestone with "nothing responded
+  within 20s", while the census and the suite were saturating the CPU.
+  It is not a bug — the app binds and answers correctly (920,121 bytes,
+  200, all markers) — it is a **thin margin**. `app.py` solves the world
+  and renders twelve layer sets at import, which takes **12–15 s on an
+  idle machine against `STARTUP_TIMEOUT_SECONDS = 20`**, so any
+  concurrent load pushes it over. Diagnosed properly before it was
+  dismissed: raw loopback, in-process HTTP and cross-process HTTP to a
+  plain `http.server` all worked, which is what ruled out the sandbox
+  and pointed at startup time. `verify.py --restart` PASSES on an idle
+  machine. **Left alone deliberately** — widening the timeout is a
+  change to shared infrastructure that M64 was not asked to make — but
+  a future session that sees this FAIL should check machine load before
+  believing it.
+- Decisions:
+  * **The census measures THREE worlds, not two, which is more than the
+    spec's "pick a shock".** Flagged as a deviation before it was built
+    and chosen by the human off the measured table. The generalisation
+    is small (`measure`/`compare` loop over a dict of worlds instead of
+    one optional scenario) and `leaves[].name/value/leverage/
+    unperturbable` keep their shapes, so `m58_rerun` still reads it.
+    Vindicated after the fact: 25 of the 29 revived leaves are visible
+    only in the second shocked world.
+  * **`--survey` was added so the aim is re-derivable by one command.**
+    The last aim went blind because the argument for it lived in a
+    comment while the world moved underneath. The tool now measures its
+    own justification.
+  * **`tools/m58_rerun.py` gained a cross-instrument guard rather than
+    being left to mislead.** It compares the archived census against the
+    live one, and after a re-aim those are two different questions; it
+    now detects the schema change (`shock` vs `shocks`) and says so in
+    capitals instead of reporting meaningless rank deltas as movement in
+    the data. Its M58 reading is kept as the dated finding it was.
+  * **`clock_neutrality.json` was corrected rather than deleted**, and
+    the deciding fact was measured before the choice was put to the
+    human: retiring would have thrown away an exact, live, unguarded
+    invariant. The file now supersedes M24's table rather than replacing
+    it, and says so on its face.
+  * **An overclaim of mine was corrected mid-milestone.** The first
+    draft of the tool and snapshot said the clock gap was "0.00e+00
+    EXACTLY", read off a six-decimal print; it is 9.8e-11. The file now
+    carries `clock_alone_relative` (8.1e-15) and a
+    `tie_break_noise_floor`, so the characterisation is computed rather
+    than remembered — the same discipline M62.5's rule asks of every
+    other measured figure.
