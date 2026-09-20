@@ -1373,3 +1373,59 @@ the core. **Depth, not tonnage, is what exposes a remembered demand
 figure** — and `iran_blockaded` is the standing counter-example on the
 other side, stranding 10.55 Mt while biting nothing, because the
 demand it strands is untranched grain.
+
+## What M65 added (Phase 14: duration surprise — probed; the mechanism is NOT yet built)
+
+**M65 is a probe that STOPPED for the human's choice; check `BUILDLOG.md`
+for the answer before starting M66.** `tools/m65_probe.py`,
+`snapshots/duration_probe.json`; expectations git-committed (`2a32a4e`)
+BEFORE the first run, scored by the probe from its own run: 7 held, 5
+wrong.
+
+**The instrument is `chain()`**: a list of `(from_month, believed
+scenario)` stages, each a foresight LP on the remaining horizon via the
+shipped `_remaining_world` — `solve_surprise`'s stitch iterated. The
+world learns the first month reality contradicts the belief,
+`L = min(B, E) + 1`. It reproduces the shipped `solve_surprise` to
+1.7e-10 and a hand-checked toy to the digit. **THE HONEST DENOMINATOR
+on the duration axis: a wrong-belief figure is compared only against
+the foresight solve of the SAME TRUE WINDOW (and the same announcement
+month) — never against the foresight solve of the BELIEVED window,
+which is a different event** (M26's 100% / 36.7% are that neighbour).
+
+**What it measured on the 2026 event (truth: months 3–6):**
+
+- **ASYMMETRIC 23 TO 1.** One month too short costs 6,869.99 (17.7% of
+  the bill); one month too long 299.05.
+- **TOO SHORT STRANDS TWO THINGS: the stock not built AND the strait
+  berths thrown away.** A believed plan empties its reserve by its
+  believed end (SPR drawable on the eve of learning: **0.000** at every
+  short belief), and in month 3 it **leaves 8.31 Mt of a THROTTLED
+  strait unused**, burning stock to dodge the war-risk premium. The
+  identity closes to 1.5e-10 at B = 4, 5 and leaves 1.116 Mt at B = 3.
+  **LNG is 32–37% of the stranded tonnes** — the scoping claim that LNG
+  "has nothing to say about duration" is true of the PRE-BUILD only.
+- **TOO LONG IS RENT ONLY UP TO B\* = 8** (the SPR's sourced 97.408 Mt
+  capacity). Beyond it: a self-inflicted LNG shortage in months 4–6
+  beside 26–31 Mt of unused SPR. **The strait carries M26's 81.327 Mt
+  at every belief ≥ the truth and BELIEF ONLY PICKS THE MIX** (crude
+  61.816 → 71.944 against LNG 10.128 → 0, an exact swap) — M26's
+  finding on a third instrument.
+- **REPEATED DISCOVERY BUYS NOTHING over a single re-learn (≤ 1.5e-10)**,
+  because nothing is drawable at a catch-out: all the damage is done by
+  the FIRST belief, which sets the pre-build.
+- **Duration composes with `announced` MECHANICALLY, not economically,
+  and the interaction flips sign**: no warning shrinks the too-short
+  penalty to 0.09% of itself and AMPLIFIES the too-long one 4–5.7×.
+  **Any duration figure must state the announcement month it was read
+  at.**
+
+**Two facts M66 inherits**: `solve_surprise`'s assembler ASSERTS the
+committed head never goes short, and a believed head does
+(`_assemble_path` tolerates it but returns an empty `shortage_detail`);
+and its `announced <= first physical month` guard forbids a tail that
+starts inside the window, which duration surprise needs —
+`_remaining_world` was checked and handles it. **Not measured, and
+labelled so**: why B = 12 steps up again, and revisions arriving BEFORE
+the believed end. `duration_probe.json` has no direction test until
+M67's scorecard — the M64 lesson, logged rather than forgotten.

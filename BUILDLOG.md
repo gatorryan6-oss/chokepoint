@@ -18,6 +18,26 @@ Entry format:
 
 ## Current state
 
+- **M65 IS DONE (2026-09-20) AND THE BUILD IS STOPPED AT ITS STOP
+  CLAUSE, waiting for the human's choice.** The probe
+  (`tools/m65_probe.py`, `snapshots/duration_probe.json`; expectations
+  git-committed at `2a32a4e` BEFORE the first run; 7 held, 5 wrong)
+  measured: being wrong about duration is **asymmetric 23 to 1** (one
+  month too short 6,869.99 = 17.7% of the bill; one month too long
+  299.05); a too-short belief strands **stock not built + strait berths
+  thrown away** (identity closes to 1.5e-10 — the believed-short plan
+  leaves 8.31 Mt of a THROTTLED strait unused in month 3); too long
+  beyond B\* = 8 is a **self-inflicted LNG shortage beside 26-31 Mt of
+  unused SPR**, the strait total pinned at M26's 81.327 while **belief
+  picks the mix**; **repeated discovery buys NOTHING over a single
+  re-learn (<= 1.5e-10)** because nothing is drawable at a catch-out;
+  and duration composes with `announced` mechanically (1.7e-10) but
+  NOT economically — onset ignorance shrinks the too-short penalty to
+  0.09% and AMPLIFIES the too-long one 4-5.7x. **Recommendation: build
+  (a) single re-learn; M68 console YES, minimal. THE HUMAN HAS NOT YET
+  ANSWERED — do not start M66 without that answer.** Two open reading
+  questions are flagged in the M65 entry: the honest-denominator
+  reading, and the unmeasured B = 12 step.
 - **M64 IS DONE (2026-09-19): the two unowned housekeeping items are
   closed, one each way, and PHASE 14 IS UNDER WAY.** The leverage census
   is **regenerated and RE-AIMED** at three worlds (baseline +
@@ -6696,3 +6716,114 @@ STOPS HERE for the human's confirmation before Phase 13.**
     `tie_break_noise_floor`, so the characterisation is computed rather
     than remembered — the same discipline M62.5's rule asks of every
     other measured figure.
+
+
+## 2026-09-20 — M65: the probe — has duration belief anything to move? (STOPS HERE for the human's choice)
+
+- Shipped: `tools/m65_probe.py` + `snapshots/duration_probe.json` — a
+  TABLE, not a mechanism. No engine change, no dataset change, no new
+  op (`VALID_OPS` still 8): instrumentation only. **The expectations
+  were git-committed (`2a32a4e`) before the probe had ever been
+  executed** — the M58 rule kept more literally than M60 kept it.
+  Twelve expectations, **seven held, five wrong**, scored BY THE PROBE
+  from its own run (no figure typed in — the M62.5 rule). One command,
+  61 s. Suite **336 passed, 5 skipped** (M64's count exactly — a probe
+  adds no tests, M60's precedent); `verify.py --restart` PASS.
+- **THE INSTRUMENT IS ONE FUNCTION, `chain()`**: a list of `(from_month,
+  believed scenario)` stages, each a foresight LP on the remaining
+  horizon via the SHIPPED `_remaining_world`. Single re-learn, repeated
+  discovery and the `announced` composition are just different stage
+  lists. The world learns the first month reality contradicts the
+  belief: `L = min(B, E) + 1`. **Validated four ways before any finding
+  was believed**: a toy to the digit (760 / 20,540); M35's bracket never
+  broken (−1.7e-10 at B = E); the shipped `solve_surprise` reproduced to
+  **1.7e-10** at a = 1, 2, 3; and a tail starting INSIDE the window (new
+  territory) inspected by hand — strait at its ceiling, rent 742.91.
+- **(b) THE HEADLINE: BEING WRONG ABOUT DURATION IS ASYMMETRIC 23 TO 1.**
+  One month too SHORT costs **6,869.99 (17.7% of the 38,711.62 bill)**;
+  one month too LONG costs **299.05 (0.8%)**. Too short by 2 and 3
+  months: 14,075.94 and 21,608.10.
+- **THE TWO-CHANNEL IDENTITY, which my expectation missed by 3×.** I bet
+  on "extra unmet = the stock not built" (3.99 Mt at B = 5); measured
+  12.31. The SPR has **0.000 Mt drawable on the eve of learning at
+  every short belief** — a believed plan empties its reserve by its
+  believed end. And there is a SECOND channel nobody predicted: in
+  month 3 the believed-short plan draws 16.35 Mt (truth: 8.38) and
+  **leaves 8.31 Mt of a THROTTLED strait unused** (12.017 of 20.332) —
+  a world that thinks the shock is short has stock to burn avoiding the
+  war-risk premium. **Extra unmet = stock not built + berths thrown
+  away**: 3.9939 + 8.3148 = 12.3087 (residual −1.5e-10); 6.0175 +
+  20.0550 = 26.0725 (−3.0e-10). **At B = 3 it leaves +1.116 Mt
+  unexplained — recorded, not rounded away.**
+- **TOO LONG IS NOT JUST RENT — and BELIEF PICKS THE MIX.** Expected a
+  plateau from B = 8; measured 508 → 1,602 → 2,543 → 2,543 → 3,894.
+  Beyond B\* the regret is a **self-inflicted LNG shortage in months
+  4–6 (100% LNG) while 26–31 Mt sits unused in the SPR**. Through the
+  strait inside the true window: **81.327 Mt at every belief ≥ 6 —
+  M26's figure to the digit** — with crude 61.816 → 71.944 against LNG
+  10.128 → 0.000, an exact swap. M26 said storage only picks the mix;
+  so does belief. *Why B = 12 steps up again is NOT measured; the
+  cycle-store guess in DATA_NOTES is labelled a guess.*
+- **THE SCOPING FRAMING IS CORRECTED, not the kickoff rewritten.** "The
+  LNG channel has nothing to say about duration" is true of the
+  PRE-BUILD (seam 12.537 at every belief 4..12; **7.824 at B = 3**, so
+  it saturates after one month) and FALSE of the DAMAGE: **LNG is
+  32–37% of the tonnes a too-short belief strands.**
+- **(a) B\* = 8, caused by the SPR's sourced 97.408 Mt capacity**, which
+  carries **100.0%** of the crude seam's movement. Beyond it foresight
+  unmet steps **15.4883 Mt a month, identical to nine digits** — the
+  same 15.4883 that B = 7 over-builds. My 12–15 band missed by half a
+  tonne because I divided the PERMANENT shock's annual unmet by twelve:
+  the like-with-like rule, broken in an expectation. LNG tanks
+  `china`/`brazil` move with belief at a flat LNG total — M61's tie;
+  nothing is read off it.
+- **(c) REPEATED DISCOVERY BUYS NOTHING: ladder − single = 1.5e-10,
+  6.5e-11, 0.0** from first beliefs 3, 4, 5 (toy: exactly 0). Measured
+  reason: nothing is drawable at a catch-out, so there is no
+  intertemporal choice left for better news to improve. **All the
+  damage is done by the FIRST belief.** Not measured, and said so:
+  revisions arriving BEFORE the believed end (no sourced revision
+  calendar exists to aim it); the too-long direction cannot repeat.
+- **(d) THE MACHINERY COMPOSES WITH `announced`; THE ECONOMICS DO NOT,
+  AND THE INTERACTION FLIPS SIGN.** At no warning (a = 3) one month too
+  short costs **6.47 against 6,869.99** — no pre-build to fall short
+  of — while one month too long costs **1,184 against 299 (4.0×; 5.7× at
+  a = 2)**: a world already short of stock that expects a long closure
+  rations against months that never come. **There is no single "cost
+  of duration ignorance"; M67's exchange rate must state the
+  announcement month it is read at.**
+- **RECOMMENDATION (the human decides)**: build **(a) single re-learn**;
+  if (b) is ever wanted it extends `solve_surprise`'s stitch, never
+  `solve_rolling` (a hedged LP every month is a different question),
+  with belief == truth DELEGATING to `solve_surprise` so the reduction
+  is bit-exact for free; **M68 console: YES, minimal** — this phase
+  yields a parameter a person can turn with a visible consequence,
+  unlike Phases 12 and 13.
+- Deferred to M66, found here rather than there: (1) `solve_surprise`'s
+  assembler ASSERTS the committed head never goes short and a believed
+  head does — `_assemble_path` tolerates it but returns an empty
+  `shortage_detail`; (2) `solve_surprise`'s `announced <= first physical
+  month` guard forbids a mid-window tail, so the new entry point needs
+  its own rule. Direction tests on the duration figures are M67's, with
+  the scorecard (the spec's §5 list) — until then
+  `duration_probe.json` is a dated record with no guard, **logged here
+  so it is not the next leverage_census.**
+- Open bugs: none. `verify.py` passed first try on an idle machine,
+  consistent with M64's thin-startup-margin note (run it AFTER the
+  suite, never beside it).
+- Decisions:
+  * **The honest denominator is the SAME-TRUE-WINDOW foresight twin**
+    (and the same announcement month in row d). The kickoff's "its own
+    believed-duration twin" reads either way; this follows M36's rule
+    and is flagged in DATA_NOTES for the human to overrule.
+  * **The probe scores its own expectations from the run**, so a re-run
+    on a changed world re-scores itself instead of carrying stale
+    verdict prose.
+  * **Row (c) ran on the real event as well as the toy**, which is more
+    than the spec's "on toys": the toy validates the instrument, but
+    "does (b) buy anything" is a question about the real world, and it
+    cost five extra solves.
+  * **An instrument bug was suspected and ruled out before the strait
+    under-use was believed**: the caught-out tail was solved by hand
+    and sits at its ceiling; the under-use is in the BELIEVED plan's
+    month 3, where it belongs.

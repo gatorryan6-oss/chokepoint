@@ -231,6 +231,7 @@ def chain(world, stages, truth):
         "the world must end up knowing the truth")
 
     costs, stock, short, secs = [], [], {}, []
+    short_by_month, strait = {}, {}
     seam = {}
     for k, (m, believed) in enumerate(stages):
         last = k == len(stages) - 1
@@ -262,11 +263,24 @@ def chain(world, stages, truth):
             if r["month"] <= count:
                 short[r["commodity"]] = (short.get(r["commodity"], 0.0)
                                          + r["volume"])
+                cal = r["month"] + off
+                by_c = short_by_month.setdefault(cal, {})
+                by_c[r["commodity"]] = (by_c.get(r["commodity"], 0.0)
+                                        + r["volume"])
+        for f in sol.period_flows:
+            if f["month"] <= count and "hormuz" in f["chokepoints"]:
+                by_c = strait.setdefault(f["month"] + off, {})
+                by_c[f["commodity"]] = (by_c.get(f["commodity"], 0.0)
+                                        + f["volume"])
         seam = {(r["node"], r["commodity"], r["store"]): r["closing"]
                 for r in sol.stock_levels if r["month"] == count}
 
-    return {"cost": sum(costs), "unmet": sum(short.values()),
-            "unmet_by_commodity": short, "stock": stock,
+    return {"hormuz_by_month": {m: strait[m] for m in sorted(strait)},
+            "cost": sum(costs), "unmet": sum(short.values()),
+            "unmet_by_commodity": short,
+            "unmet_by_month": {m: short_by_month[m]
+                               for m in sorted(short_by_month)},
+            "stock": stock,
             "stage_seconds": secs, "stages": len(stages)}
 
 
@@ -447,16 +461,72 @@ def main():
                "unmet_by_commodity": r["unmet_by_commodity"],
                "seam_deficit": fore_seam - seam_B,
                "bracket_holds": r["cost"] - fore.total_cost >= -TOL,
-               "stage_seconds": r["stage_seconds"]}
+               "stage_seconds": r["stage_seconds"],
+               "unmet_by_month": r["unmet_by_month"]}
+        # what is left in the tanks the month BEFORE the world learns:
+        # the SPR against its own floor, and the world's LNG
+        eve = row["learns_at"] - 1
+        spr_eve = next(x for x in r["stock"] if x["month"] == eve
+                       and (x["node"], x["store"]) == ("united_states",
+                                                       "spr"))
+        row["spr_on_the_eve"] = {"month": eve, "level": spr_eve["closing"],
+                                 "floor": spr_eve["floor"],
+                                 "drawable": spr_eve["closing"]
+                                 - spr_eve["floor"]}
+        win = [r["hormuz_by_month"].get(m, {}) for m in range(S, E + 1)]
+        row["hormuz_in_true_window"] = {
+            c: sum(w.get(c, 0.0) for w in win)
+            for c in ("crude_oil", "lng", "grain")}
+        row["strait_forgone"] = None      # filled once B = E is known
+        row["lng_on_the_eve"] = sum(x["closing"] for x in r["stock"]
+                                    if x["month"] == eve
+                                    and x["commodity"] == "lng")
         rows_b.append(row)
         print(f"{B:>3} {row['learns_at']:>6} {row['cost']:>12.3f} "
               f"{row['regret']:>11.4f} {row['extra_unmet']:>11.4f} "
               f"{row['seam_deficit']:>12.4f}"
               + ("" if row["bracket_holds"] else "   <-- BRACKET BROKEN"))
+    # THE TWO-CHANNEL IDENTITY (found by this probe, not predicted): a
+    # too-short belief strands the stock it did not build PLUS the strait
+    # berths it threw away while it thought it had stock to burn.
+    full_strait = sum(next(r for r in rows_b if r["believed_end"] == E)
+                      ["hormuz_in_true_window"].values())
+    for row in rows_b:
+        row["strait_forgone"] = full_strait - sum(
+            row["hormuz_in_true_window"].values())
+        row["two_channel_residual"] = (
+            row["extra_unmet"] - max(0.0, row["seam_deficit"])
+            - row["strait_forgone"])
+    print("    too short: extra unmet = stock not built + berths forgone?")
+    for row in rows_b:
+        if row["believed_end"] < E:
+            print(f"    B={row['believed_end']:>2}: {row['extra_unmet']:.4f}"
+                  f" = {row['seam_deficit']:.4f} + "
+                  f"{row['strait_forgone']:.4f}  residual "
+                  f"{row['two_channel_residual']:+.4f}")
     result["b"] = {"foresight_cost": fore.total_cost,
                    "foresight_unmet": fore_unmet,
                    "truth_plan_spr_draw_by_month": truth_draws,
                    "rows": rows_b}
+    print("    unmet by month (all commodities), and what was drawable "
+          "in the SPR on the eve of learning:")
+    for row in rows_b:
+        months = " ".join(f"{m}:{sum(v.values()):.2f}"
+                          for m, v in row["unmet_by_month"].items()
+                          if sum(v.values()) > 1e-6) or "none"
+        by_c = " ".join(f"{c} {v:.2f}" for c, v in
+                        sorted(row["unmet_by_commodity"].items())
+                        if v > 1e-6) or "-"
+        print(f"    B={row['believed_end']:>2}: {months:<44} [{by_c}]  "
+              f"SPR drawable {row['spr_on_the_eve']['drawable']:.3f}, "
+              f"LNG held {row['lng_on_the_eve']:.3f}")
+    print("    through hormuz inside the TRUE window (months "
+          f"{S}-{E}), by what was believed:")
+    for row in rows_b:
+        h = row["hormuz_in_true_window"]
+        print(f"    B={row['believed_end']:>2}: crude {h['crude_oil']:>7.3f}"
+              f"  lng {h['lng']:>7.3f}  grain {h['grain']:>6.3f}  total "
+              f"{sum(h.values()):>7.3f}")
     print("    truth plan's SPR draw by month: "
           + " ".join(f"{m}:{d:.2f}" for m, d in sorted(truth_draws.items())
                      if d > 1e-6))
@@ -518,15 +588,134 @@ def main():
                            "cost": cost[(a, B)]["cost"],
                            "unmet": cost[(a, B)]["unmet"],
                            "duration_regret": dr,
+                           "extra_unmet_by_commodity": {
+                               c: cost[(a, B)]["unmet_by_commodity"].get(c, 0)
+                               - cost[(a, E)]["unmet_by_commodity"].get(c, 0)
+                               for c in ("crude_oil", "lng", "grain")},
                            "onset_regret": (cost[(a, E)]["cost"]
                                             - cost[(1, E)]["cost"])})
             cells.append(f"{dr:>11.4f}")
         print(f"{a:>3} " + " ".join(cells))
+    print("    extra unmet against the same-announcement twin "
+          "(crude / lng):")
+    for a in (1, 2, 3):
+        cells = []
+        for r in rows_d:
+            if r["announced"] == a:
+                x = r["extra_unmet_by_commodity"]
+                cells.append(f"{x['crude_oil']:>5.2f}/{x['lng']:>5.2f}")
+        print(f"{a:>3} " + " ".join(f"{c:>11}" for c in cells))
     for r in reductions:
         print(f"    a={r['announced']}: chain(B=E) {r['chain']:.4f} vs "
               f"shipped solve_surprise {r['solve_surprise']:.4f}  gap "
               f"{r['gap']:.2e}")
     result["d"] = {"rows": rows_d, "reductions": reductions}
+
+    # ---- verdicts: every expectation scored FROM THE RUN --------------
+    # No figure is typed in here (the M62.5 rule): a re-run on a changed
+    # world re-scores itself.
+    A = {r["believed_end"]: r for r in rows_a}
+    lng = {B: A[B]["seam"].get("lng", 0.0) for B in BELIEFS}
+    lng_movers_from_4 = [
+        n for n, m in movers.items() if ".lng." in n
+        and max(v for b, v in m["by_belief"].items() if b >= 4)
+        - min(v for b, v in m["by_belief"].items() if b >= 4) > 1e-6]
+    steps = [A[B + 1]["unmet"] - A[B]["unmet"] for B in range(b_star, 12)]
+    short_rows = [r for r in rows_b if r["believed_end"] < E]
+    long_rows = [r for r in rows_b if r["believed_end"] >= 8]
+    D = {(r["announced"], r["believed_end"]): r["duration_regret"]
+         for r in rows_d}
+    verdicts = {
+        "a1_lng_seam": {
+            "held": (max(lng[B] for B in range(4, 13))
+                     - min(lng[B] for B in range(4, 13)) < 1e-6
+                     and 4.0 <= lng[3] <= 9.0),
+            "lng_seam_at_3": lng[3], "lng_seam_4_to_12": lng[4]},
+        "a2_saturation": {
+            "held": b_star == 8 and not [n for n in movers
+                                         if ".crude_oil." not in n],
+            "saturation_belief": b_star,
+            "non_crude_movers": sorted(n for n in movers
+                                       if ".crude_oil." not in n),
+            "lng_tanks_still_moving_from_belief_4": lng_movers_from_4,
+            "spr_share_of_crude_seam_move_4_to_8": (
+                (A[8]["spr_month2"] - A[4]["spr_month2"])
+                / (A[8]["seam"]["crude_oil"] - A[4]["seam"]["crude_oil"]))},
+        "a3_unmet_beyond": {
+            "held": all(12.0 <= x <= 15.0 for x in steps)
+            and 55.0 <= A[12]["unmet"] <= 70.0,
+            "unmet_step_per_believed_month": steps,
+            "unmet_at_12": A[12]["unmet"]},
+        "b1_bracket": {
+            "held": all(r["bracket_holds"] for r in rows_b)
+            and abs(by_b[E]["regret"]) < 1e-5,
+            "regret_at_truth": by_b[E]["regret"]},
+        "b2_too_short": {
+            "held": all(abs(r["extra_unmet"] / r["seam_deficit"] - 1) < 0.25
+                        for r in short_rows),
+            "extra_unmet_over_seam_deficit": {
+                r["believed_end"]: r["extra_unmet"] / r["seam_deficit"]
+                for r in short_rows},
+            "spr_drawable_on_the_eve": {
+                r["believed_end"]: r["spr_on_the_eve"]["drawable"]
+                for r in short_rows},
+            "two_channel_residual": {
+                r["believed_end"]: r["two_channel_residual"]
+                for r in short_rows},
+            "regret_per_extra_tonne": {
+                r["believed_end"]: r["regret"] / r["extra_unmet"]
+                for r in short_rows}},
+        "b3_asymmetry": {
+            "held": by_b[5]["regret"] > 10 * by_b[7]["regret"],
+            "regret_5_over_regret_7": by_b[5]["regret"] / by_b[7]["regret"]},
+        "b4_plateau": {
+            "held": all(abs(r["regret"] / by_b[8]["regret"] - 1) < 0.10
+                        for r in long_rows),
+            "regret_by_belief": {r["believed_end"]: r["regret"]
+                                 for r in long_rows},
+            "extra_unmet_by_commodity": {
+                r["believed_end"]: r["unmet_by_commodity"]
+                for r in long_rows},
+            "spr_left_unused": {r["believed_end"]:
+                                r["spr_on_the_eve"]["drawable"]
+                                for r in long_rows},
+            "strait_total_in_true_window": {
+                r["believed_end"]: sum(r["hormuz_in_true_window"].values())
+                for r in long_rows}},
+        "c1_toy": {
+            "held": (abs(toy["foresight_cost"] - toy["hand_foresight"]) < 1e-6
+                     and abs(toy["single_cost"] - toy["hand_single"]) < 1e-6
+                     and abs(toy["repeated_minus_single"]) < 1e-6)},
+        "c2_real": {
+            "held": all(r["ordering_holds"] and
+                        r["ladder_minus_single"] < 0.05 * r["single_regret"]
+                        for r in rows_c),
+            "ladder_minus_single": {r["first_belief"]:
+                                    r["ladder_minus_single"]
+                                    for r in rows_c}},
+        "c3_iterates": {
+            "held": all(0.2 <= x <= 3.0 for r in rows_c
+                        for x in r["stage_seconds"])
+            and max(r["stages"] for r in rows_c) <= 5,
+            "max_stages": max(r["stages"] for r in rows_c),
+            "slowest_stage_seconds": max(x for r in rows_c
+                                         for x in r["stage_seconds"])},
+        "d1_reductions": {
+            "held": all(abs(r["gap"]) < 1e-6 for r in reductions),
+            "worst_gap": max(abs(r["gap"]) for r in reductions)},
+        "d2_orthogonality": {
+            "held": (all(D[(3, B)] < 0.05 * D[(1, B)] for B in (7, 8))
+                     and all(D[(3, B)] < 0.25 * D[(1, B)] for B in (4, 5))),
+            "ratio_a3_over_a1": {B: D[(3, B)] / D[(1, B)]
+                                 for B in (4, 5, 7, 8)},
+            "ratio_a2_over_a1": {B: D[(2, B)] / D[(1, B)]
+                                 for B in (4, 5, 7, 8)}},
+    }
+    result["verdicts"] = verdicts
+    print()
+    print("expectations, scored from the run:")
+    for k, v in verdicts.items():
+        print(f"    {k:<20} {'HELD' if v['held'] else 'WRONG'}")
 
     result["seconds"] = round(time.perf_counter() - t_start, 1)
     OUT.write_text(json.dumps(result, indent=2), encoding="utf-8")

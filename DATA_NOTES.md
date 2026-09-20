@@ -7597,3 +7597,249 @@ to fire against the pre-M64 file.
 > to check that the artifact still means what it says.* The census had
 > no hardcoded copy anywhere; it went stale in place, in a file that
 > recorded its own blindness in a field nobody read.
+
+
+## M65 — the probe: has duration belief anything to move? (2026-09-20)
+
+`tools/m65_probe.py`, `snapshots/duration_probe.json`. No new data
+consulted, nothing in the dataset or the engine touched: instrumentation.
+**Every expectation was written and GIT-COMMITTED (`2a32a4e`) before the
+probe had ever been executed** — the M58 rule, kept more literally than
+M60 kept it. Twelve expectations: **seven held, five were wrong**, and
+the five are where the findings are. The scoping session had already
+read five foresight rows (beliefs 4–8); the expectations say where they
+lean on those. One command reproduces every number here (61 s).
+
+**The honest denominator, fixed before anything was measured.** A
+wrong-belief figure is compared ONLY against the foresight solve of the
+**same TRUE window** (months 3–6) — never against the foresight solve of
+the *believed* window, which is a different event. In row (d) the twin
+also shares the announcement month. M26's 100% / 36.7% window figures
+are the neighbouring measurement and are not used anywhere below. *(The
+kickoff's phrase is "its own believed-duration twin", which can be read
+either way; this is the reading that follows M36's same-window rule,
+and it is flagged here so the human can overrule it.)*
+
+**The instrument is one function, `chain()`**: a list of
+`(from_month, believed scenario)` stages, each a pure foresight LP on
+the remaining horizon built by the SHIPPED `shock._remaining_world`,
+every store opening at the level the previous stage left. Single
+re-learn is two stages, repeated discovery is more, composing with
+`announced` puts a baseline stage in front. It refuses any stage that
+would commit a month whose believed physics differs from the truth (the
+Phase 7 rule). **When the world learns: the first month reality
+contradicts the belief** — B+1 if it believed too short (the strait is
+still shut), E+1 if too long (it reopened) — so `L = min(B, E) + 1`.
+
+**The instrument validated itself four ways before any finding was
+believed**: the toy matches hand arithmetic to the digit (760 /
+20,540); M35's bracket is never broken (regret at B = E is −1.7e-10);
+`chain(a, B=E)` reproduces the shipped `solve_surprise(a)` to
+**1.7e-10** at a = 1, 2, 3; and a tail that starts INSIDE the window —
+new territory, which `solve_surprise` forbids today — was inspected by
+hand: the strait sits at its throttled ceiling (20.332 of 20.332, rent
+742.91) in the caught-out month, so `_remaining_world`'s re-keying of
+period state across a mid-window seam is right.
+
+### (a) THE CHANNEL ASYMMETRY — confirmed, extended, and one framing corrected
+
+Foresight under each believed end month (truth is 6):
+
+| B | cost | unmet | LNG seam | crude seam | SPR month 2 |
+|---|---|---|---|---|---|
+| 3 | 36,215.336 | 0.0000 | **7.824** | 539.147 | 57.391 |
+| 4 | 36,894.728 | 0.0000 | 12.537 | 549.921 | 68.165 |
+| 5 | 37,856.733 | 0.0000 | 12.537 | 551.944 | 70.188 |
+| **6** | 38,711.618 | 0.0000 | 12.537 | 555.938 | 74.182 |
+| 7 | 39,988.647 | 0.0000 | 12.537 | 571.427 | 89.670 |
+| 8 | 42,258.621 | 7.7508 | 12.537 | 579.164 | **97.408** |
+| 9 | 46,193.001 | 23.2391 | 12.537 | 579.164 | 97.408 |
+| 10 | 50,404.622 | 38.7275 | 12.537 | 579.164 | 97.408 |
+| 11 | 59,183.029 | 54.2158 | 12.537 | 579.164 | 97.408 |
+| 12 | 68,588.994 | 69.7042 | 12.537 | 579.164 | 97.408 |
+
+The grain seam is 642.179 in every row.
+
+- *a1, expected:* LNG seam flat at 12.537 for 4..12, and BELOW it at
+  B = 3 (guess 4–9 Mt). **HELD**: flat to 1e-6, and **7.824** at B = 3.
+  The LNG pre-build is not insensitive to duration; it saturates after
+  ONE month of it.
+- *a2, expected:* B\* = 8, every mover crude, the SPR carrying > 90%.
+  **B\* = 8 HELD and the SPR carries 100.0%** of the crude seam's
+  movement across 4..8. **"Every mover is crude" was WRONG**: four LNG
+  tanks move — two only because of the B = 3 row, but `china` and
+  `brazil` keep moving from B = 4 on **with the LNG total flat**. That
+  is M61's location TIE seen from a new axis, and by M61's rule
+  **nothing may be read off which LNG tank moved.**
+- *a3, expected:* beyond B\*, unmet grows 12–15 Mt per believed month,
+  55–70 at B = 12. **WRONG by half a tonne, and the miss is
+  informative**: the step is **15.4883 Mt, identical to nine digits in
+  every month** — and 15.4883 is *also* exactly what believing one month
+  too long over-builds (B = 7's seam surplus). One number is the
+  world's monthly crude gap with the strait throttled; my 13.96 came
+  from dividing the PERMANENT shock's annual unmet by twelve, which
+  blends in a year of adaptation — M26's like-with-like rule, broken in
+  an expectation. B = 12 lands at 69.70, inside the band.
+- **THE BELIEVED-DURATION CEILING is B\* = 8, and the capacity that
+  causes it is the SPR's sourced 714 Mbbl = 97.408 Mt** — the only
+  crude tank in the dataset with headroom above its opening (M24).
+  Beyond it, believing harder builds nothing more.
+
+### (b) THE COST OF BEING WRONG — asymmetric 23 to 1, and neither side is what I expected
+
+Truth 6; foresight twin 38,711.618 with 0.0000 unmet.
+
+| B | learns | regret | extra unmet | crude / LNG | SPR drawable on the eve |
+|---|---|---|---|---|---|
+| 3 | 4 | 21,608.10 | 39.98 | 25.14 / 14.84 | 0.000 |
+| 4 | 5 | 14,075.94 | 26.07 | 16.76 / 9.31 | 0.000 |
+| 5 | 6 | **6,869.99** | 12.31 | 8.38 / 3.93 | 0.000 |
+| **6** | 7 | −1.7e-10 | 0 | — | 0.000 |
+| 7 | 7 | **299.05** | 0 | — | 13.078 |
+| 8 | 7 | 508.42 | 0.19 | 0 / 0.19 | 21.002 |
+| 9 | 7 | 1,601.52 | 5.63 | 0 / 5.63 | 26.444 |
+| 10 | 7 | 2,543.21 | 10.13 | 0 / 10.13 | 30.943 |
+| 11 | 7 | 2,543.21 | 10.13 | 0 / 10.13 | 30.943 |
+| 12 | 7 | 3,893.75 | 14.22 | 0 / 14.22 | 30.943 |
+
+- *b1 (bracket), b3 (asymmetry > 10×):* **HELD.** One month too short
+  costs **6,869.99 — 17.7% of the bill**; one month too long costs
+  **299.05 — 0.8%**. Ratio **22.97**.
+- *b2, expected:* extra unmet equals the seam deficit tonne for tonne
+  (3.99 Mt at B = 5). **WRONG BY 3×, and I had named the right
+  alternative and bet against it.** The SPR has **0.000 Mt drawable on
+  the eve of learning at every short belief**: a believed plan empties
+  its reserve by its believed end (M25's rent logic), so the caught-out
+  months inherit nothing. **But even the alternative undercounts, and
+  the probe found why — A SECOND CHANNEL.** In month 3 the
+  believed-short plan draws 16.35 Mt from the SPR where the truth draws
+  8.38, and **leaves 8.31 Mt of a THROTTLED strait unused** (12.017
+  through a 20.332 ceiling): a world that thinks the shock is short has
+  stock to burn avoiding the war-risk premium. Those berths are gone
+  for good. **THE TWO-CHANNEL IDENTITY: extra unmet = stock not built +
+  berths thrown away** — 3.9939 + 8.3148 = 12.3087 (residual −1.5e-10),
+  6.0175 + 20.0550 = 26.0725 (−3.0e-10). At B = 3 it leaves **+1.116 Mt
+  unexplained**, recorded rather than rounded away (that row is also
+  the only one whose LNG seam differs). This is M26's
+  each-channel-erases-its-own-volume identity surviving on the duration
+  axis, with a channel M26 never had reason to see.
+- **THE SCOPING FRAMING NEEDS ONE CORRECTION.** "The LNG channel has
+  nothing whatever to say about duration" is true of the PRE-BUILD and
+  false of the DAMAGE: **LNG is 32–37% of the tonnes a too-short belief
+  strands**, because the LNG tanks drain on the believed schedule too.
+  Regret runs **540–558 per stranded tonne** — between the LNG
+  `switchable` value (303.01) and crude's sourced elastic margin
+  (760.19), which is that mix priced. The kickoff is not rewritten; the
+  correction lives here and in the build log.
+- *b4, expected:* too-long regret plateaus from B = 8, because carry
+  makes every plan use stock early and go short late. **WRONG, and it
+  is the row I would least have guessed.** Believing too long is pure
+  RENT only up to B\* (299 at B = 7). Beyond it the regret is a
+  **SELF-INFLICTED LNG SHORTAGE in months 4–6**, 100% LNG, while
+  **26–31 Mt sits unused in the SPR**. Measured through the strait
+  inside the true window: **the total is 81.327 Mt at every belief ≥ 6
+  — M26's figure to the digit — and belief only swaps the mix**, crude
+  61.816 → 71.944 against LNG 10.128 → 0.000, an exact swap. A world
+  that expects a long closure gives its berths to crude to conserve the
+  reserve and drops its cheapest-to-lose LNG buyers at 303.01/t; when
+  the strait reopens at month 7 the reserve was never needed and the
+  shortage bought nothing. **M26: "the ceiling pins the total; storage
+  only picks the mix." M65: so does BELIEF.** B = 10 and B = 11 are
+  identical (LNG through the strait has already hit zero); B = 12 steps
+  again, and WHY IS NOT MEASURED — my guess is that a closure believed
+  to run to the year's end meets the cycle stores' closing bounds, and
+  it is labelled a guess.
+- A 0.19 Mt LNG shortfall in month 12 appears in most stitched rows —
+  M36's recorded December spillover (the tail honouring a cycle store's
+  year-end bound), not a duration effect.
+
+### (c) SINGLE RE-LEARN vs REPEATED DISCOVERY — repetition buys NOTHING
+
+- *c1, expected:* the toy to the digit, and repeated == single exactly.
+  **HELD**: 760.0000 / 20,540.0000, repeated − single **0.00e+00**.
+- *c2, expected:* ladder − single < 5% of single's regret. **HELD, and
+  far more strongly than predicted**: the ladder ("it ends THIS month",
+  caught out every month) costs **1.5e-10, 6.5e-11 and 0.0 more** than
+  a single re-learn from first beliefs 3, 4 and 5. **The reason is
+  measured, not argued: the reserve's drawable stock is 0.000 on the
+  eve of every catch-out.** A plan that believes the shock ends at B
+  has emptied its tanks by B; with the strait still shut there is no
+  stock and no slack, so there is no intertemporal decision left for
+  better news to improve. **All the damage is done by the FIRST belief,
+  which sets the pre-build** — M36's "the value of foresight IS the
+  pre-build" restated for duration. The ordering foresight ≤ single ≤
+  ladder is a theorem and held throughout.
+- *c3:* **HELD.** One canonical solve per stage, roughly 1–1.7 s on this
+  machine (timings vary run to run), at most 4 stages; a finite stitch, nothing iterates to convergence.
+- **What this row does NOT measure, stated plainly**: revisions that
+  arrive BEFORE the believed end, while stock remains (news at month 4
+  that a shock believed to end at 5 will run to 6). `chain()` can
+  express it; no sourced revision calendar exists for 2026 to aim it
+  with, so it was not invented. And the too-LONG direction cannot
+  repeat at all — a reopened strait is observed once and is final.
+
+### (d) COMPOSITION WITH `announced` — the machinery composes; the economics do NOT, and the interaction flips sign
+
+Duration regret against its own same-announcement twin:
+
+| announced | B=4 | B=5 | B=6 | B=7 | B=8 |
+|---|---|---|---|---|---|
+| 1 (full warning) | 14,075.94 | 6,869.99 | 0 | 299.05 | 508.42 |
+| 2 | 12,689.38 | 5,517.22 | 0 | 1,691.72 | 2,473.62 |
+| 3 (none) | 3,581.44 | **6.47** | 0 | 1,184.21 | 1,184.21 |
+
+(Onset regret alone, for scale: 1,969.34 at a = 2 and 12,333.36 at
+a = 3.)
+
+- *d1:* **HELD** — `chain(a, B=E)` equals the shipped `solve_surprise`
+  to 1.7e-10, so the two parameters compose mechanically with no
+  collision.
+- *d2, expected:* not orthogonal — onset ignorance GATES duration
+  ignorance, shrinking both directions. **HALF RIGHT, AND WRONG IN SIGN
+  ON THE OTHER HALF.** Too short: yes — at a = 3 one month too short
+  costs **6.47 against 6,869.99 (0.09%)**, because with no warning
+  there is no pre-build to fall short of (B = 4 keeps 25.4%, all of it
+  a MIX swap: crude +6.70 Mt unmet, LNG −6.70, total unchanged). Too
+  long: **the opposite — onset ignorance AMPLIFIES it, 4.0× at a = 3
+  and 5.7× at a = 2**, because a world already short of stock that
+  also expects a long closure rations what little it has against
+  months that never come. **A single "cost of duration ignorance" does
+  not exist; it depends on what the world knew about the onset, and in
+  opposite directions for the two kinds of error.** M67's exchange rate
+  must state the announcement month it is read at.
+
+### The recommendation (the human decides at the stop)
+
+**Build shape (a), the SINGLE RE-LEARN.** Repeated discovery costs at
+most 1.5e-10 more on the real event and exactly zero on the toy, for a
+measured reason (nothing is left to re-plan with at a catch-out). (b)
+would be a larger mechanism whose answer is already known to equal
+(a)'s.
+
+**If (b) is ever built, it extends `solve_surprise`'s STITCH, not
+`solve_rolling`** — the chain IS that stitch iterated and reproduces it
+to 1.7e-10, where `solve_rolling` solves a HEDGED LP every month, which
+is a different question. The relation that keeps Phase 10's mode from
+becoming a second answer: a belief equal to the truth DELEGATES to
+`solve_surprise(world, truth, announced)`, exactly as `solve_rolling`
+at hazard 0 already does — the reductions are bit-exact for free.
+
+**Two engineering facts M66 inherits, found here rather than there.**
+(1) `solve_surprise`'s assembler cannot be reused verbatim: it ASSERTS
+the committed head never goes short, and a believed head does (LNG in
+months 4–6 at B ≥ 9); `solve_rolling`'s `_assemble_path` is the
+assembler that already tolerates it, but it returns an empty
+`shortage_detail`. (2) A tail may now start INSIDE the window, which
+`solve_surprise`'s `announced <= first physical month` guard forbids;
+the new entry point needs its own rule, and `_remaining_world` was
+checked here and handles it.
+
+**A console milestone (M68): recommended YES, minimal.** Unlike Phases
+12 and 13, this phase produces a parameter a person can turn with a
+consequence they can SEE — a throttled strait running a third empty in
+month 3, an LNG shortage appearing in months 4–6 beside a full reserve.
+`announced` and `contemplate` each got their control; this is the third
+knowledge parameter and belongs beside them.
+
+*A duration figure is model- and event-conditional, and none of these
+is written into the dataset as fact.*
