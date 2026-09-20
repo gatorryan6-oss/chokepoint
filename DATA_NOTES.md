@@ -7843,3 +7843,43 @@ knowledge parameter and belongs beside them.
 
 *A duration figure is model- and event-conditional, and none of these
 is written into the dataset as fact.*
+
+
+## M66 — the mechanism: solve_duration_surprise (2026-09-20)
+
+No new data consulted and nothing in the dataset touched. The human
+chose all three M65 recommendations: the SINGLE RE-LEARN, a console
+milestone, and the same-true-window denominator.
+
+`shock.solve_duration_surprise(world, scenario, believed_end=None,
+announced=1)` is M65's `chain()` moved into the engine, and it
+reproduces the probe's figures to **0.0e+00** (45,581.6054 at a=1 B=5;
+40,313.1399 at a=1 B=9; 42,372.6708 at a=2 B=7, a three-stage stitch).
+
+**What a figure from it means, and the only thing it may be compared
+with.** It is the year as LIVED by a world that knew the shock was
+coming (from month `announced`) and was wrong about its last month. Its
+honest denominator is the same call WITHOUT `believed_end` — the same
+true window, the same announcement month. It is never to be compared
+with the foresight solve of the believed window, which is a different
+event; and it is model- and event-conditional, never a dataset fact.
+
+**Proved, not asserted** (`python tools/m66_reduction.py`): with no
+belief, or a belief equal to the truth, the function IS the shipped
+solve — 0 snapshot differences and an exact no-tolerance gap of
+0.0e+00 on four pairs (bills 38,711.617913 / 40,680.952762 /
+51,044.974214). The additive solver field it needed
+(`period_shortage_detail`) moved nothing: pre/post snapshot, zero
+differences above 1e-9.
+
+**Prices stay the duals.** Identity `price == dual + bound dual` holds
+to 9.3e-15 on the real dataset and the M17 share-weighted bound identity
+to 1.4e-17, checked non-trivially. Months committed under a belief
+carry that belief's duals and are marked as such; no corrected price is
+invented for them.
+
+**Stated limits**: one ENDING per scenario (starts may differ, so 2022's
+phased embargo is accepted); a single re-learn (M65
+measured why repetition buys nothing, and did NOT measure revisions
+arriving before the believed end); no combination with the hedge or the
+rolling fear.

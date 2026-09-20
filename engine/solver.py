@@ -226,6 +226,17 @@ class Solution:
     # needs it to price a committed month honestly; the timeline could
     # use it too.
     period_costs: list = field(default_factory=list)
+    # M66: the tranche story BY MONTH — {node, commodity, tranche, month,
+    # unmet, bound_dual}, one row per tranche-month that went short or
+    # whose bound priced, ADDED beside `shortage_detail`, which keeps its
+    # annual meaning. `bound_dual` here is the month's RAW upper marginal;
+    # the annual figure in `shortage_detail` is its demand-share-weighted
+    # mean. A stitch that commits only SOME of a stage's months
+    # (shock.solve_duration_surprise) cannot take the tranche story from
+    # the stage-wide aggregate, because a believed plan may go short in a
+    # month it commits — so it needs the solver's own per-month numbers
+    # rather than a reconstruction.
+    period_shortage_detail: list = field(default_factory=list)
     # M24: how much of `total_cost` is rent on stock rather than freight on
     # cargo. With the world's tanks curated, this is the majority of the
     # bill and it is CONSTANT unless a scenario authorises a release — so a
@@ -903,6 +914,7 @@ def _extract(world, lp, x, eq_marginals, upper_marginals, ineq_marginals,
 
     bound_marginals_all = upper_marginals
     period_shortages, annual_short, tranche_unmet, tranche_dual = [], {}, {}, {}
+    period_shortage_detail = []
     for (nid, c, t), cols in sorted(short_cols.items()):
         node = node_by_id[nid]
         wts = dem_weights[(nid, c)]
@@ -913,6 +925,10 @@ def _extract(world, lp, x, eq_marginals, upper_marginals, ineq_marginals,
             tranche_unmet[(nid, c, k)] = tranche_unmet.get((nid, c, k),
                                                            0.0) + unmet
             ub = float(bound_marginals_all[col])
+            if unmet > EPS or ub != 0.0:
+                period_shortage_detail.append({
+                    "node": nid, "commodity": c, "tranche": k,
+                    "month": t + 1, "unmet": unmet, "bound_dual": ub})
             tranche_dual[(nid, c, k)] = (tranche_dual.get((nid, c, k), 0.0)
                                          + (ub * wts[t] if wts else ub / T))
         annual_short[(nid, c)] = annual_short.get((nid, c), 0.0) + month_total
@@ -1187,6 +1203,7 @@ def _extract(world, lp, x, eq_marginals, upper_marginals, ineq_marginals,
         stock_levels=stock_levels,
         store_floor_duals=store_floor_duals,
         period_costs=period_costs,
+        period_shortage_detail=period_shortage_detail,
         carrying_charge=carrying_charge,
         periods=T,
         status=message,

@@ -2965,6 +2965,285 @@ def _assemble_path(world, months, costs, carrying, tie_ok, T):
 
 
 # ===================================================================== #
+#  4.8  THE DURATION SURPRISE (M66) — right that the shock comes, wrong
+#       about how long it lasts
+# ===================================================================== #
+
+def physical_window(world, scenario):
+    """(start, end): the months the scenario's PHYSICAL changes run over
+    — the EARLIEST start and the SHARED end. Authorizations are news,
+    not physics (first_physical_month's rule). A change naming no months
+    means the whole horizon (M23).
+
+    V1 LIMIT, stated rather than hidden: every physical change must END
+    in the same month, because "the world believes it ends at month B"
+    is one claim about one ending. STARTS may differ — a PHASED shock
+    (2022's embargo: sea lanes from month 3, pipelines from month 6,
+    both to the year's end) has one ending and is exactly the case the
+    first cut of this rule wrongly refused."""
+    T = solver.periods_of(world)
+    spans = set()
+    for act in plan(world, scenario):
+        if act["kind"] == "store_authorization":
+            continue
+        spans.add(tuple(act.get("periods", [1, T])))
+    where = scenario.get("name") or "scenario"
+    if not spans:
+        raise ScenarioError(
+            f"{where} changes nothing physical, so it has no duration to "
+            "be wrong about. A duration belief needs an event.")
+    ends = {e for _, e in spans}
+    if len(ends) > 1:
+        listed = ", ".join(f"{s}-{e}" for s, e in sorted(spans))
+        raise ScenarioError(
+            f"{where} has physical changes that end in different months "
+            f"({listed}). A believed END month is one claim about one "
+            "ending, so every physical change must end in the same month "
+            "(a stated v1 limit; their starts may differ). Split the "
+            "scenario, or give its changes one ending.")
+    return min(s for s, _ in spans), ends.pop()
+
+
+def _believed(scenario, end, T):
+    """The same scenario, believed to end at month `end`: every physical
+    change keeps its start and its values and ends there instead. A
+    PHASE that would only start after the believed end is not believed
+    in at all, so it is dropped — the world learns of it with the rest
+    of the truth. The authorization travels unchanged — it is part of
+    the news."""
+    out = {k: v for k, v in scenario.items() if k != "modifications"}
+    mods = []
+    for mod in scenario.get("modifications", []):
+        m = dict(mod)
+        if m.get("op") != "authorize_drawdown":
+            start = int(m["periods"][0]) if m.get("periods") else 1
+            if start > end:
+                continue
+            m["periods"] = [start, end]
+        mods.append(m)
+    out["modifications"] = mods
+    out["name"] = (f"{scenario.get('name') or 'scenario'} "
+                   f"[believed to end at month {end}]")
+    return out
+
+
+def _absorb(months, costs, sol, first_month, count):
+    """Take `count` months from a stage's Solution, starting at calendar
+    month `first_month`, re-stamping the stage's own month numbering onto
+    the year's. (solve_rolling carries a private copy of this for its
+    six record lists; this one also carries M66's tranche months, and
+    solve_rolling is deliberately left untouched.)"""
+    off = first_month - 1
+    for key, recs in (("flows", sol.period_flows),
+                      ("prices", sol.period_prices),
+                      ("shortages", sol.period_shortages),
+                      ("utils", sol.period_utilizations),
+                      ("production", sol.period_production),
+                      ("stock", sol.stock_levels),
+                      ("tranches", sol.period_shortage_detail)):
+        for r in recs:
+            if r["month"] <= count:
+                months[key].append({**r, "month": r["month"] + off})
+    costs.extend(sol.period_costs[:count])
+
+
+def solve_duration_surprise(world, scenario, believed_end=None,
+                            announced=1):
+    """The same scenario, solved by a world that is WRONG ABOUT HOW LONG
+    IT LASTS (M66; probed at M65 before a line of this existed).
+
+    Phase 7 priced not knowing a shock will BEGIN. This prices not
+    knowing when it will END. The world learns of the shock at month
+    `announced` (Phase 7's parameter, unchanged: 1 is full warning) and
+    believes it ends at month `believed_end`. It plans optimally against
+    that belief and commits to the plan until THE FIRST MONTH REALITY
+    CONTRADICTS IT:
+
+      believed too SHORT (B < E): month B+1, when the strait is still shut
+      believed too LONG  (B > E): month E+1, when it reopens
+
+    so it learns at L = min(B, E) + 1, where it learns the WHOLE truth
+    and re-plans the rest of the year with foresight. Every committed
+    month therefore has the same physics under belief and truth — the
+    Phase 7 rule (the physics binds whether or not anyone knows) holds
+    by construction, not by checking.
+
+    A SINGLE RE-LEARN, by the human's choice at M65's stop. M65 measured
+    repeated discovery ("it ends THIS month", caught out every month) at
+    <= 1.5e-10 over a single re-learn on the real event and exactly 0 on
+    a toy, for a measured reason: a believed plan has emptied its
+    reserve by its believed end, so at a catch-out there is no stock and
+    no slack, and nothing left for better news to improve.
+
+    Up to three stages, each a pure cost minimisation on the remaining
+    horizon (`_remaining_world`, the Phase 7 machinery): the BASELINE
+    for months 1..a-1, the BELIEVED scenario for a..L-1, the TRUTH from
+    L. No hand-written policy anywhere; only the information set moves.
+
+    THE REDUCTIONS ARE DELEGATIONS (the M35 a=1 / M39 S=1 / M47 h=0
+    pattern, so they are bit-exact for free): no belief, or a belief
+    equal to the truth, IS `solve_surprise(world, scenario, announced)`
+    — which at announced=1 IS the ordinary solve.
+
+    THE THEOREM: the stitched plan is feasible for `solve_surprise`'s
+    tail LP from the same seam, so a wrong belief can never be cheaper
+    than its SAME-TRUE-WINDOW, SAME-ANNOUNCEMENT twin. That twin — never
+    the foresight solve of the BELIEVED window, which is a different
+    event — is the only honest denominator for any figure this returns
+    (M65, confirmed by the human).
+
+    PRICES are stage-local duals (M35's rule). A month committed under
+    the baseline is marked `pre_announcement`; a month committed under
+    the wrong belief is marked `believed_duration`; months from L on
+    carry neither and their duals ARE the derivative. Nothing invents a
+    corrected price for a committed month.
+
+    `shortage_detail` is rebuilt from the solver's own per-month tranche
+    records (`Solution.period_shortage_detail`), because a believed plan
+    can go short in a month it commits — M65 measured exactly that, an
+    LNG shortage in months 4-6 under a too-long belief — so the
+    stage-wide aggregates cannot be used the way `solve_surprise` uses
+    its tail's."""
+    T = solver.periods_of(world)
+    where = scenario.get("name") or "scenario"
+    if T < 2:
+        raise ScenarioError(
+            f"{where}: this world has a single period, so a shock has no "
+            "duration to be wrong about. Load a world with periods >= 2.")
+    if believed_end is None:
+        # THE ABSENT PARAMETER IS TODAY'S BEHAVIOUR, before anything else
+        # can run — including the one-ending check below, which a
+        # scenario that never asked a duration question must not meet.
+        sol = solve_surprise(world, scenario, announced)
+        sol.believed_end = None
+        sol.true_end = None
+        sol.learned_at = None
+        return sol
+    S, E = physical_window(world, scenario)
+    try:
+        a = int(announced)
+    except (TypeError, ValueError):
+        raise ScenarioError(
+            f"announced={announced!r} is not a month") from None
+    try:
+        B = int(believed_end)
+    except (TypeError, ValueError):
+        raise ScenarioError(
+            f"believed_end={believed_end!r} is not a month") from None
+    if not (S <= B <= T):
+        raise ScenarioError(
+            f"{where}: believed end month {B} is outside [{S}, {T}]. The "
+            f"shock starts at month {S}; believing it ends before it "
+            "starts is believing there is no shock, which is `announced`'s "
+            "question, not this one's.")
+
+    if B == E:
+        sol = solve_surprise(world, scenario, a)
+        sol.believed_end = E
+        sol.true_end = E
+        sol.learned_at = None
+        return sol
+
+    if not (1 <= a <= S):
+        raise ScenarioError(
+            f"{where}: announced month {a} is outside [1, {S}] — the "
+            "Phase 7 rule, inherited: a shock discovered after it starts "
+            "would need the believed world to carry constraints it does "
+            "not believe in.")
+
+    L = min(B, E) + 1
+    stages = ([(1, None)] if a > 1 else []) + [
+        (a, _believed(scenario, B, T)), (L, scenario)]
+
+    months = {"flows": [], "prices": [], "shortages": [], "utils": [],
+              "production": [], "stock": [], "tranches": []}
+    costs, tie_ok, seam, statuses = [], True, {}, []
+    tail_total = None
+    for k, (m, scn) in enumerate(stages):
+        last = k == len(stages) - 1
+        count = (T - m + 1) if last else (stages[k + 1][0] - m)
+        w = apply(world, scn) if scn is not None else world
+        if m == 1:
+            sol = solver.solve(w)
+        else:
+            rw = _remaining_world(w, m, seam)
+            # a one-month tail keeps its tanks live (M47's solve_block)
+            sol = (solver.solve_block(rw) if T - m + 1 == 1
+                   else solver.solve(rw))
+        _absorb(months, costs, sol, m, count)
+        tie_ok = tie_ok and sol.tie_broken
+        statuses.append(sol.status)
+        seam = {(r["node"], r["commodity"], r["store"]): r["closing"]
+                for r in sol.stock_levels if r["month"] == count}
+        if last:
+            tail_total = sol.total_cost
+
+    for r in months["prices"]:
+        r["pre_announcement"] = r["month"] < a
+        r["believed_duration"] = a <= r["month"] < L
+
+    carry_by_store = {(n.id, comm, st.label): st.carry_cost
+                      for n in world.nodes
+                      for comm, held in (n.stores or {}).items()
+                      for st in held}
+    carrying = sum(r["closing"] * carry_by_store[(r["node"], r["commodity"],
+                                                  r["store"])] / T
+                   for r in months["stock"])
+
+    out = _assemble_path(world, months, costs, carrying, tie_ok, T)
+    # solve_surprise's accounting: committed months by their period
+    # costs, the final tail by its own optimum
+    out.total_cost = sum(costs[: L - 1]) + tail_total
+
+    # ---- the tranche story, from the solver's own months --------------
+    truth_world = apply(world, scenario)
+    by_nc = {}
+    for r in out.period_prices:
+        by_nc.setdefault((r["node"], r["commodity"]), []).append(r)
+    unmet_k, dual_t = {}, {}
+    for r in months["tranches"]:
+        key = (r["node"], r["commodity"], r["tranche"])
+        unmet_k[key] = unmet_k.get(key, 0.0) + r["unmet"]
+        dual_t[key + (r["month"],)] = r["bound_dual"]
+    detail = []
+    for n in truth_world.nodes:
+        for c in truth_world.commodities:
+            rows = sorted(by_nc.get((n.id, c), []),
+                          key=lambda r: r["month"])
+            dems = [r["demand"] for r in rows]
+            total = sum(dems)
+            if total > solver.EPS and any(d != dems[0] for d in dems):
+                wts = [d / total for d in dems]
+            else:
+                wts = [1.0 / len(rows)] * len(rows) if rows else []
+            explicit = bool(n.tranches.get(c)) if n.tranches else False
+            for k, tr in enumerate(solver.tranches_of(n, c)):
+                unmet = unmet_k.get((n.id, c, k), 0.0)
+                if not explicit and unmet <= solver.EPS:
+                    continue
+                bound = tr["share"] * total
+                detail.append({
+                    "node": n.id, "commodity": c, "tranche": tr["label"],
+                    "share": tr["share"], "value": tr["value"],
+                    "demand": bound, "unmet": unmet,
+                    "served": max(0.0, bound - unmet),
+                    "bound_dual": sum(
+                        w * dual_t.get((n.id, c, k, r["month"]), 0.0)
+                        for w, r in zip(wts, rows)),
+                })
+    out.shortage_detail = detail
+    out.period_shortage_detail = months["tranches"]
+
+    out.announced = a
+    out.believed_end = B
+    out.true_end = E
+    out.learned_at = L
+    out.status = (f"believed to end at month {B}, truly {E}; learned at "
+                  f"month {L}: " + " then ".join(f"[{s}]" for s in statuses))
+    return out
+
+
+# ===================================================================== #
 #  5. THE REPORT
 # ===================================================================== #
 
@@ -3402,6 +3681,13 @@ def main(argv=None):
                         "allowed is the first month the scenario "
                         "physically changes). Prices before N are the "
                         "believed plan's, marked as such.")
+    p.add_argument("--believed-end", type=int, default=None, metavar="B",
+                   help="the month the world BELIEVES the shock ends "
+                        "(M66). It plans for that, learns the truth the "
+                        "first month reality contradicts it, and "
+                        "re-plans. Composes with --announced. Compare the "
+                        "result only against the same scenario WITHOUT "
+                        "this flag — its same-true-window twin.")
     p.add_argument("--verify-prices", action="store_true",
                    help="measure every price in the shocked world by adding "
                         "a tonne of demand and re-solving (slow, exact)")
@@ -3463,6 +3749,16 @@ def main(argv=None):
             print(f"FAIL: {e}", file=sys.stderr)
             return 2
 
+    if args.believed_end is not None and (args.contemplate
+                                          or feared_scn is not None):
+        print("FAIL: --believed-end cannot be combined with --contemplate "
+              "or --feared. A duration belief is about a shock the world "
+              "KNOWS is coming; a hedge or a rolling fear is about one it "
+              "only dreads. Wrong about the length of something merely "
+              "feared is a different question, and nothing here answers "
+              "it yet.", file=sys.stderr)
+        return 2
+
     t0 = time.perf_counter()
     try:
         base = solver.solve(world)
@@ -3486,6 +3782,11 @@ def main(argv=None):
                 {"probability": 1.0 - args.probability, "scenario": None},
                 {"probability": args.probability, "scenario": combined},
             ], args.branch_month)
+            shocked = apply(world, combined)
+        elif args.believed_end is not None:
+            shot = solve_duration_surprise(world, combined,
+                                           args.believed_end,
+                                           args.announced or 1)
             shocked = apply(world, combined)
         elif args.announced is not None:
             shot = solve_surprise(world, combined, args.announced)
@@ -3528,6 +3829,25 @@ def main(argv=None):
             print(f"  {bm['name'][:52]:<52} p={bm['probability']:.3f}  "
                   f"realized {bm['realized_cost']:12,.1f}  unmet "
                   f"{bm['unmet_mt']:8.3f} Mt")
+        print()
+
+    if args.believed_end is not None:
+        if shot.learned_at is None:
+            print(f"DURATION — the world believes this shock ends at month "
+                  f"{args.believed_end}, and it does. That is the ordinary "
+                  "report, bit for bit.")
+        else:
+            way = ("too SHORT — it is caught out with the shock still "
+                   "running" if shot.believed_end < shot.true_end else
+                   "too LONG — it prepared for months that never came")
+            print(f"DURATION SURPRISE — the world believes this shock ends "
+                  f"at month {shot.believed_end}; it truly ends at month "
+                  f"{shot.true_end} ({way}). It learns at month "
+                  f"{shot.learned_at}, the first month reality contradicts "
+                  "the belief, and re-plans from there. Earlier months are "
+                  "the plan it believed in, and their prices are that "
+                  "plan's duals. COMPARE ONLY against this scenario "
+                  "WITHOUT --believed-end: its same-true-window twin.")
         print()
 
     if args.announced is not None and args.announced > 1:

@@ -1374,10 +1374,11 @@ figure** — and `iran_blockaded` is the standing counter-example on the
 other side, stranding 10.55 Mt while biting nothing, because the
 demand it strands is untranched grain.
 
-## What M65 added (Phase 14: duration surprise — probed; the mechanism is NOT yet built)
+## What M65 added (Phase 14: duration surprise — the probe)
 
-**M65 is a probe that STOPPED for the human's choice; check `BUILDLOG.md`
-for the answer before starting M66.** `tools/m65_probe.py`,
+**M65 is a probe that STOPPED for the human's choice, ANSWERED
+2026-09-20: build the single re-learn, run the console milestone, keep
+the same-true-window denominator.** `tools/m65_probe.py`,
 `snapshots/duration_probe.json`; expectations git-committed (`2a32a4e`)
 BEFORE the first run, scored by the probe from its own run: 7 held, 5
 wrong.
@@ -1429,3 +1430,59 @@ starts inside the window, which duration surprise needs —
 labelled so**: why B = 12 steps up again, and revisions arriving BEFORE
 the believed end. `duration_probe.json` has no direction test until
 M67's scorecard — the M64 lesson, logged rather than forgotten.
+
+## What M66 added (the duration surprise, built as probed)
+
+**`shock.solve_duration_surprise(world, scenario, believed_end=None,
+announced=1)`** — the fourth knowledge mode, beside `solve_surprise`,
+`solve_hedged` and `solve_rolling`. The world learns of the shock at
+`announced`, BELIEVES it ends at `believed_end`, commits to that plan
+until **the first month reality contradicts it — `L = min(B, E) + 1`**
+(B+1 if it believed too short and the strait is still shut; E+1 if too
+long and it reopened), then learns the whole truth and re-plans. Up to
+three pure foresight LPs on `_remaining_world` (baseline / believed /
+truth); no policy rule; a one-month tail uses M47's `solve_block`. A
+SINGLE re-learn, by the human's choice at M65's stop — M65 measured
+repeated discovery at <= 1.5e-10 over it. `VALID_OPS` stays 8: the
+belief is a parameter of the QUESTION. CLI: `--believed-end B`
+(composes with `--announced`; REFUSES `--contemplate` / `--feared` in
+plain English — wrong about the length of something merely feared is a
+different question).
+
+**The reductions are DELEGATIONS, so they are bit-exact for free**: no
+belief, or a belief equal to the truth, IS `solve_surprise(world,
+scenario, announced)`. Proved by `python tools/m66_reduction.py` — 0
+snapshot differences AND an exact no-tolerance gap of 0.0e+00 on four
+pairs. **`believed_end=None` must delegate BEFORE any other rule runs**
+(test-pinned): the one-ending check below must never make a scenario
+that asked no duration question newly refusable.
+
+**THE HONEST DENOMINATOR, confirmed by the human: a wrong-belief figure
+is compared ONLY against its SAME-TRUE-WINDOW, SAME-ANNOUNCEMENT twin**
+— the same call without `believed_end`. Never the foresight solve of
+the BELIEVED window (a different event; M26's 100% / 36.7% are that
+neighbour). The theorem is armed on it: the stitched plan is feasible
+for the twin's LP, so a negative regret is the instrument.
+
+**`Solution.period_shortage_detail` is new and ADDITIVE** — {node,
+commodity, tranche, month, unmet, bound_dual (the month's RAW upper
+marginal)}. It exists because `solve_surprise` takes its tranche story
+from the tail's stage-wide aggregate, which is only right because its
+head never goes short (it ASSERTS so) — and a believed head DOES. A
+stitch that commits only some of a stage's months needs the solver's
+own per-month numbers. Pre/post snapshot of the solver change: ZERO
+differences. **`snapshot.py diff` is NOT a before/after proof** — it
+compares against the frozen Phase 1 fixture; use `compare` on a
+before/after pair.
+
+**Prices**: committed months carry the believed plan's duals, MARKED
+`pre_announcement` (baseline months) or `believed_duration`
+(wrong-belief months); months from L on carry neither and their duals
+ARE the derivative (toy: cut-off month exactly 540 = 0.6 x 700 + 0.4 x
+300, open month 5, both against perturb-and-resolve). **V1 limit,
+refused in plain English: every physical change must share ONE ENDING.
+Starts may differ — a PHASED shock (`spr_2022`: sea lanes 3-12,
+pipelines 6-12) is one claim about one ending, and a phase that would
+start after the believed end is simply not believed in. The first cut
+demanded one shared WINDOW and refused 2022 outright; caught by reading
+M67's inputs before M66 was committed.**

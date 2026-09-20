@@ -18,6 +18,20 @@ Entry format:
 
 ## Current state
 
+- **M66 IS DONE (2026-09-20): `shock.solve_duration_surprise(world,
+  scenario, believed_end=None, announced=1)` is the fourth knowledge
+  mode** — M65's `chain()` moved into the engine, reproducing the probe
+  to 0.0e+00. The world believes the shock ends at B, commits until the
+  first month reality contradicts it (`L = min(B, E) + 1`), then learns
+  everything and re-plans. **The reduction is BIT-EXACT, proved two
+  ways** (`tools/m66_reduction.py`: 0 snapshot differences AND an exact
+  no-tolerance gap of 0.0e+00 on four pairs) because no belief, or a
+  belief equal to the truth, DELEGATES to `solve_surprise`. One additive
+  solver field (`period_shortage_detail`; pre/post snapshot ZERO
+  differences). `VALID_OPS` still 8, `solve()` still one argument. **The
+  v1 limit is ONE ENDING, not one window** — the first cut refused
+  `spr_2022`'s phased embargo, caught by reading M67's inputs before the
+  commit. CLI: `--believed-end B`. Next: **M67, the backtest.**
 - **M65 IS DONE (2026-09-20) AND THE BUILD IS STOPPED AT ITS STOP
   CLAUSE, waiting for the human's choice.** The probe
   (`tools/m65_probe.py`, `snapshots/duration_probe.json`; expectations
@@ -34,8 +48,9 @@ Entry format:
   and duration composes with `announced` mechanically (1.7e-10) but
   NOT economically — onset ignorance shrinks the too-short penalty to
   0.09% and AMPLIFIES the too-long one 4-5.7x. **Recommendation: build
-  (a) single re-learn; M68 console YES, minimal. THE HUMAN HAS NOT YET
-  ANSWERED — do not start M66 without that answer.** Two open reading
+  (a) single re-learn; M68 console YES, minimal.** **ANSWERED
+  2026-09-20: all three recommendations accepted — M66 builds (a), M68
+  runs, the same-true-window denominator stands.** Two open reading
   questions are flagged in the M65 entry: the honest-denominator
   reading, and the unmeasured B = 12 step.
 - **M64 IS DONE (2026-09-19): the two unowned housekeeping items are
@@ -6827,3 +6842,117 @@ STOPS HERE for the human's confirmation before Phase 13.**
     under-use was believed**: the caught-out tail was solved by hand
     and sits at its ceiling; the under-use is in the BELIEVED plan's
     month 3, where it belongs.
+
+
+## 2026-09-20 — M65's stop answered (the human's choice, recorded; no milestone)
+
+- **The human chose ALL THREE recommendations (2026-09-20):** (1) M66
+  builds shape **(a), the SINGLE RE-LEARN**; (2) **M68, the console,
+  RUNS**, minimal; (3) **the honest denominator stands as M65 read it**
+  — a wrong-belief figure is compared against the foresight solve of
+  the SAME TRUE WINDOW (and the same announcement month), never the
+  believed window's. Repeated discovery (b) is NOT built; M65's note on
+  which machinery it would extend stays on file for a later phase.
+- Open bugs: none.
+
+
+## 2026-09-20 — M66: the mechanism — solve_duration_surprise, the single re-learn
+
+- Shipped: `shock.solve_duration_surprise(world, scenario,
+  believed_end=None, announced=1)` beside `solve_surprise`,
+  `solve_hedged` and `solve_rolling`; `shock.physical_window`; the CLI's
+  `--believed-end B`; one ADDITIVE solver field,
+  `Solution.period_shortage_detail`; `tools/m66_reduction.py` (the
+  proof); five new invariant tests. `VALID_OPS` still **8**; `solve()`
+  still takes `world` and nothing else. Suite **341 passed, 5 skipped** (was 336; +5);
+  `verify.py --restart` PASS.
+- **THE MECHANISM IS M65's `chain()` MOVED INTO THE ENGINE, and it
+  reproduces the probe to 0.0e+00** on all three cases tried (a=1 B=5:
+  45,581.6054; a=1 B=9: 40,313.1399; a=2 B=7: 42,372.6708 — the last a
+  THREE-stage stitch). The world learns of the shock at `announced`,
+  believes it ends at `believed_end`, commits to that plan until the
+  first month reality contradicts it — `L = min(B, E) + 1` — then learns
+  the whole truth and re-plans. Up to three pure foresight LPs
+  (baseline / believed / truth) on `_remaining_world`; no policy rule
+  anywhere. A one-month tail uses M47's `solve_block`, so its tanks stay
+  live and no refusal was needed.
+- **THE REDUCTION IS BIT-EXACT, PROVED TWO WAYS** (`python
+  tools/m66_reduction.py`): the project's own `snapshot.compare` reports
+  **0 differences** AND a no-tolerance pass reports an exact gap of
+  **0.0e+00**, on four pairs — no belief and belief == truth at full
+  warning against `solve(apply(...))` (bill 38,711.617913), belief ==
+  truth at announced 2 against `solve_surprise(.., 2)` (40,680.952762),
+  no belief at announced 3 against `solve_surprise(.., 3)`
+  (51,044.974214). Bit-exact for free, because the reductions are
+  DELEGATIONS (the M35 a=1 / M39 S=1 / M47 h=0 pattern).
+- **THE SOLVER CHANGE MOVED NOTHING**: pre/post snapshots of the real
+  baseline with only `solver.py` swapped — **ZERO differences above
+  1e-9**. (`snapshot.py diff` is NOT that proof and I briefly misread it
+  as one: it compares against the frozen PHASE 1 fixture, and its 1,460
+  differences are Phase 1 -> today. The valid comparison is `compare`
+  on a before/after pair, which is what was run.)
+- **WHY THE SOLVER NEEDED ONE NEW FIELD.** M65 had flagged that
+  `solve_surprise`'s assembler cannot be reused: it takes the tranche
+  story from its tail's stage-wide aggregate, which is only right
+  because its committed head never goes short — and it ASSERTS so. A
+  believed head DOES go short (M65: LNG in months 4-6 under a too-long
+  belief). The aggregate covers months the stitch never commits, so the
+  honest source is per-month: `period_shortage_detail` = {node,
+  commodity, tranche, month, unmet, bound_dual (the month's RAW upper
+  marginal)}, added beside `shortage_detail`, which keeps its annual
+  meaning. The solver's own numbers, not a reconstruction — M35's
+  `period_costs` precedent.
+- **THE PRICE IDENTITY, RE-VERIFIED LIVE.** On the real dataset:
+  `price == dual + shortage_bound_dual` to **9.3e-15**, and the bound
+  dual == sum(share x tranche bound dual) to **1.4e-17**, asserted
+  NON-trivially (some tranche bound must actually price, or the identity
+  was checked on zeros). On a tranched toy, post-learning months against
+  perturb-and-resolve with the bump riding WITH the information
+  structure (M34's rule): a cut-off month prices at exactly **540 = 0.6
+  x 700 + 0.4 x 300** and an open month at the freight, **5**, both
+  within 1e-4 of the measured derivative. Committed months carry the
+  believed plan's duals and are MARKED — `pre_announcement` (baseline
+  months) or `believed_duration` (wrong-belief months); nothing invents
+  a corrected price.
+- **The theorem, armed**: a wrong duration is never cheaper than its
+  SAME-TRUE-WINDOW, SAME-ANNOUNCEMENT twin, pinned on the real dataset
+  at beliefs 5 and 7 and at announced 2. M65's direction (too short > 10x
+  too long > 0) is pinned loosely; the figures themselves are M67's.
+- Deferred: the like-with-like tripwire and every scored figure -> M67's
+  scorecard, as the spec lays out. `solve_rolling`'s private `absorb`
+  and the new module-level `_absorb` are ~12 duplicated lines; left
+  duplicated ON PURPOSE rather than refactoring a shipped mode mid-phase
+  (rule 3) — a tidy-up candidate, logged so it is a decision and not an
+  oversight.
+- Open bugs: none.
+- Decisions:
+  * **`believed_end=None` delegates BEFORE any other rule runs.** The
+    first draft called `physical_window` first, which would have made a
+    two-window scenario — one that never asked a duration question —
+    newly refusable. Caught before it shipped and pinned by
+    `test_the_duration_belief_is_a_question_and_its_absence_is_today`.
+  * **ONE ENDING per scenario is the stated v1 limit — and the first
+    cut of that rule was WRONG, caught by reading ahead to M67 before
+    this milestone was committed.** It required one shared WINDOW, which
+    refuses `spr_2022`: a PHASED embargo (sea lanes 3-12, pipelines
+    6-12) — the very scenario M67 must score. A believed END is a claim
+    about the ending, so changes must share an END month and their
+    starts may differ; a phase that would only start after the believed
+    end is not believed in at all and is learned with the rest of the
+    truth. `physical_window` returns (earliest start, shared end).
+    Driven on 2022 including the hardest case — believed end 11, a
+    ONE-MONTH re-plan through M47's `solve_block` — regret 0.9105,
+    unmet 0.0000.
+  * **`--believed-end` REFUSES to combine with `--contemplate` or
+    `--feared`** (it was silently ignored in the first cut — found by
+    driving the CLI). The M41 rule: knowledge modes that do not compose
+    say so. Being wrong about the length of something merely FEARED is a
+    different question, and nothing answers it yet. It DOES compose with
+    `--announced`, which M65 measured.
+  * **No record file for the reduction proof.** The property is pinned
+    in the suite; a JSON beside it would be one more artifact to go
+    stale in place (M64's lesson).
+  * **A test of mine was wrong, not the engine**: an empty scenario
+    never reaches the "nothing physical" rule because `plan()` already
+    refuses it with a better message. The case that does reach it is an
+    authorisation-only scenario, and that is what the test now uses.

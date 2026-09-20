@@ -4930,3 +4930,270 @@ def test_the_leverage_census_still_sees_what_it_claims_to_rank():
         f"{rec['worlds']['baseline']['bill']:,.3f} where this world "
         f"solves to {sol.total_cost:,.3f}. It is stale — regenerate it "
         f"with python tools/m56_leverage.py before reading its ranks")
+
+
+# ===================================================================== #
+#  M66 — the duration surprise: right that it comes, wrong how long
+# ===================================================================== #
+
+def _duration_toy(tranched=False):
+    """M65's hand-checkable toy. C needs 10 a month; A can ship 20 a
+    month through a strait (freight 5); C's tank opens EMPTY (so its
+    floor is zero and it is freely usable), capacity 60, carry 1 a
+    tonne-month. Twelve months."""
+    from engine.world import Chokepoint, Edge, Node, Store, World
+    tranches = {"crude_oil": [{"label": "core", "share": 0.6, "value": 700.0},
+                              {"label": "switchable", "share": 0.4,
+                               "value": 300.0}]} if tranched else {}
+    a = Node(id="A", name="A", xy=(0, 0), production={"crude_oil": 240.0},
+             consumption={"crude_oil": 0.0})
+    c = Node(id="C", name="C", xy=(1, 0), production={"crude_oil": 0.0},
+             consumption={"crude_oil": 120.0}, tranches=tranches,
+             stores={"crude_oil": [Store(label="tank", capacity=60.0,
+                                         initial=0.0, carry_cost=12.0,
+                                         loss_rate=0.0, src="toy")]})
+    e = Edge(id="AC", frm="A", to="C", cost=5.0, capacity=None,
+             chokepoints=["strait"], commodities=["crude_oil"], mode="sea",
+             distance_km=5000)
+    cp = Chokepoint(id="strait", name="strait", xy=(0.5, 0), capacity=600.0)
+    return World(commodities=["crude_oil"], nodes=[a, c], edges=[e],
+                 chokepoints=[cp], raw={}, periods=12)
+
+
+_TOY_CLOSURE = {"name": "toy closure 5-8", "modifications": [
+    {"op": "close_chokepoint", "chokepoint": "strait", "periods": [5, 8]}]}
+
+
+def test_a_wrong_duration_costs_what_hand_arithmetic_says():
+    """M65's toy, through the ENGINE's entry point rather than the
+    probe's. The strait shuts months 5-8, so foresight pre-builds 10 a
+    month for four months: freight 600 + carry 160 = 760. A world that
+    believes 5-6 builds only 20, in months 3-4; at month 7 it is caught
+    out with an empty tank and a shut strait and goes 20 Mt short:
+    340 + 20,000 + 200 = 20,540. Believing too LONG costs nothing here —
+    the pre-build is already at its logistics limit, so the believed
+    plan's first eight months ARE the truth's."""
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    w = _duration_toy()
+    fore = solver.solve(shock.apply(w, _TOY_CLOSURE))
+    assert fore.total_cost == pytest.approx(760.0, abs=1e-6)
+
+    short = shock.solve_duration_surprise(w, _TOY_CLOSURE, 6)
+    assert short.total_cost == pytest.approx(20540.0, abs=1e-6)
+    assert sum(s["volume"] for s in short.shortages) == pytest.approx(20.0)
+    assert {r["month"] for r in short.period_shortages} == {7, 8}
+    assert (short.believed_end, short.true_end, short.learned_at) == (6, 8, 7)
+    assert sum(short.period_costs) == pytest.approx(short.total_cost,
+                                                    abs=1e-6)
+    assert short.carrying_charge == pytest.approx(40.0, abs=1e-9)
+
+    long = shock.solve_duration_surprise(w, _TOY_CLOSURE, 10)
+    assert long.learned_at == 9, "too long is learned when it REOPENS"
+    assert long.total_cost == pytest.approx(760.0, abs=1e-6)
+
+    # the marks: committed months carry the believed plan's duals and
+    # say so; months from the learning on carry neither mark
+    for r in short.period_prices:
+        assert r["pre_announcement"] is False
+        assert r["believed_duration"] is (r["month"] < 7)
+
+
+def test_the_duration_belief_is_a_question_and_its_absence_is_today():
+    """The signature is pinned, the vocabulary is untouched, and THE
+    ABSENT PARAMETER IS TODAY'S BEHAVIOUR — including for a scenario
+    with two windows, which a duration QUESTION refuses but which never
+    asked one. Refusals are plain English about what the belief cannot
+    mean."""
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    sig = inspect.signature(shock.solve_duration_surprise)
+    assert list(sig.parameters) == ["world", "scenario", "believed_end",
+                                    "announced"]
+    assert sig.parameters["believed_end"].default is None
+    assert sig.parameters["announced"].default == 1
+    assert set(inspect.signature(solver.solve).parameters) == {"world"}
+    assert len(shock.VALID_OPS) == 8
+
+    w = _duration_toy()
+    fore = solver.solve(shock.apply(w, _TOY_CLOSURE))
+    for belief in (None, 8):
+        same = shock.solve_duration_surprise(w, _TOY_CLOSURE, belief)
+        assert same.total_cost == fore.total_cost, "must be BIT-exact"
+        assert same.learned_at is None
+
+    two_windows = {"name": "two windows", "modifications": [
+        {"op": "close_chokepoint", "chokepoint": "strait", "periods": [5, 8]},
+        {"op": "scale_demand", "node": "C", "commodity": "crude_oil",
+         "factor": 1.1, "periods": [2, 3]}]}
+    plain = solver.solve(shock.apply(w, two_windows))
+    absent = shock.solve_duration_surprise(w, two_windows)
+    assert absent.total_cost == plain.total_cost, (
+        "with no belief given the function must delegate BEFORE its "
+        "one-ending rule can refuse anything")
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.solve_duration_surprise(w, two_windows, 6)
+    assert "end in the same month" in str(e.value)
+
+    # ...but a PHASED shock — different starts, ONE ending — is one claim
+    # and must be accepted (2022's embargo is this shape; the first cut
+    # of the rule refused it). Believed to end at 6, the phase that only
+    # starts at 7 is not believed in at all, and the world is caught out
+    # at month 7 by BOTH.
+    phased = {"name": "phased", "modifications": [
+        {"op": "close_chokepoint", "chokepoint": "strait", "periods": [5, 8]},
+        {"op": "scale_demand", "node": "C", "commodity": "crude_oil",
+         "factor": 1.1, "periods": [7, 8]}]}
+    assert shock.physical_window(w, phased) == (5, 8)
+    believed = shock._believed(phased, 6, 12)
+    assert [m["periods"] for m in believed["modifications"]] == [[5, 6]]
+    caught = shock.solve_duration_surprise(w, phased, 6)
+    twin = solver.solve(shock.apply(w, phased))
+    assert caught.learned_at == 7
+    assert caught.total_cost >= twin.total_cost - 1e-6
+
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.solve_duration_surprise(w, _TOY_CLOSURE, 4)
+    assert "before it" in str(e.value)
+    with pytest.raises(shock.ScenarioError):
+        shock.solve_duration_surprise(w, _TOY_CLOSURE, 13)
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.solve_duration_surprise(w, _TOY_CLOSURE, 6, announced=6)
+    assert "announced" in str(e.value)
+    # an authorisation is NEWS, not physics: a scenario made only of one
+    # has no duration to be wrong about
+    only_news = {"name": "release only", "modifications": [
+        {"op": "authorize_drawdown", "node": "C", "commodity": "crude_oil",
+         "store": "tank", "volume": 5.0, "from": 3}]}
+    with pytest.raises(shock.ScenarioError) as e:
+        shock.solve_duration_surprise(_clock_toy(periods=12), only_news, 6)
+    assert "nothing physical" in str(e.value)
+
+
+def test_post_learning_prices_are_the_derivative_under_a_wrong_duration():
+    """THE PRICE IDENTITY, RE-VERIFIED LIVE (M66's checkpoint). From the
+    learning month on, a month's dual must BE the cost of one more tonne
+    there — measured by rebuilding the truth's tail from the stitched
+    path's own seam, bumping that month's demand, and re-solving. The
+    bump rides WITH the information structure (M34's rule): a
+    post-learning bump is revealed at the learning, so the committed
+    head must not see it. Tranched, so the M17 weighted-bound identity is
+    what is on trial: a cut-off month prices at sum(share x value) =
+    0.6 x 700 + 0.4 x 300 = 540, an open month at the freight, 5."""
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    w = _duration_toy(tranched=True)
+    sol = shock.solve_duration_surprise(w, _TOY_CLOSURE, 6)
+    L = sol.learned_at
+    assert L == 7
+    seam = {(r["node"], r["commodity"], r["store"]): r["closing"]
+            for r in sol.stock_levels if r["month"] == L - 1}
+    tail_world = shock._remaining_world(shock.apply(w, _TOY_CLOSURE), L, seam)
+    base_tail = solver.solve(tail_world)
+    price = {r["month"]: r for r in sol.period_prices if r["node"] == "C"}
+    step = 0.01
+    for month, expected in ((7, 540.0), (8, 540.0), (10, 5.0)):
+        local = month - (L - 1)
+        bumped = shock.apply(tail_world, {"name": "bump", "modifications": [
+            {"op": "scale_demand", "node": "C", "commodity": "crude_oil",
+             "factor": 1.0 + step, "periods": [local, local]}]})
+        measured = ((solver.solve(bumped).total_cost - base_tail.total_cost)
+                    / (step * price[month]["demand"]))
+        rec = price[month]
+        assert rec["price"] == pytest.approx(
+            rec["dual"] + rec["shortage_bound_dual"], abs=1e-9)
+        assert rec["price"] == pytest.approx(expected, abs=1e-6)
+        assert measured == pytest.approx(rec["price"], abs=1e-4), (
+            f"month {month}: the reported price is {rec['price']:.4f} but "
+            f"one more tonne there measurably costs {measured:.4f}")
+
+
+def test_a_wrong_duration_is_never_cheaper_than_its_same_window_twin():
+    """THE THEOREM ON THE DURATION AXIS, on the real dataset, with the
+    HONEST DENOMINATOR baked into the assertion: a wrong belief is
+    compared against the foresight solve of the SAME TRUE WINDOW. The
+    stitched plan is feasible for that LP, so it can never be cheaper —
+    a negative regret is the instrument, never the model.
+
+    And the structured data must survive the stitch: `shortages` is the
+    sum of `shortage_detail`, the annual price is dual + bound dual, and
+    the bound dual is the share-weighted sum of the tranche bound duals
+    (M17) — NON-TRIVIALLY, which is asserted, because an identity
+    between zeros proves nothing. This is the test that would catch the
+    new per-month tranche records going wrong."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+    assert shock.physical_window(world, scn) == (3, 6), (
+        "the frozen 2026 window moved — re-read M26 before this test")
+    fore = solver.solve(shock.apply(world, scn))
+
+    regrets = {}
+    for believed in (5, 7):
+        sol = shock.solve_duration_surprise(world, scn, believed)
+        regrets[believed] = sol.total_cost - fore.total_cost
+        assert regrets[believed] >= -1e-6, (
+            f"believing month {believed} came out CHEAPER than knowing "
+            f"the truth by {-regrets[believed]:.6f}. The stitched plan is "
+            "feasible for the truth's LP, so this is the instrument.")
+        assert sol.learned_at == min(believed, 6) + 1
+        assert sum(sol.period_costs) == pytest.approx(sol.total_cost,
+                                                      abs=1e-6)
+        agg = {(s["node"], s["commodity"]): s["volume"]
+               for s in sol.shortages}
+        det, bound = {}, {}
+        for d in sol.shortage_detail:
+            key = (d["node"], d["commodity"])
+            det[key] = det.get(key, 0.0) + d["unmet"]
+            bound[key] = bound.get(key, 0.0) + d["share"] * d["bound_dual"]
+        for key, v in det.items():
+            assert v == pytest.approx(agg.get(key, 0.0), abs=1e-9)
+        for key in agg:
+            assert key in det, f"{key} is short but has no tranche rows"
+        for p in sol.prices:
+            assert p["price"] == pytest.approx(
+                p["dual"] + p["shortage_bound_dual"], abs=1e-9)
+            key = (p["node"], p["commodity"])
+            if key in bound:
+                assert bound[key] == pytest.approx(
+                    p["shortage_bound_dual"], abs=1e-9)
+        if believed == 5:
+            assert any(abs(v) > 1e-6 for v in bound.values()), (
+                "no tranche bound priced anywhere in a year that went "
+                "short — the bound identity above was checked on zeros")
+
+    # M65's measured DIRECTION, pinned loosely: too short costs a
+    # shortage, too long costs rent. The figures themselves belong to
+    # M67's scorecard; this only keeps the two from quietly trading
+    # places.
+    assert regrets[5] > 10 * regrets[7] > 0
+
+
+def test_the_duration_belief_composes_with_the_announcement():
+    """Onset surprise and duration surprise are two parameters of ONE
+    question. A belief equal to the truth must reduce to the shipped
+    `solve_surprise` BIT-EXACT at a late announcement (it is a
+    delegation), and a wrong belief at that announcement can never be
+    cheaper than its same-window, SAME-ANNOUNCEMENT twin — the
+    like-with-like rule with both of its axes."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    if solver.periods_of(world) < 2:
+        pytest.skip("no clock in the dataset yet")
+    scn = _hormuz_scn()
+    twin = shock.solve_surprise(world, scn, 2)
+    same = shock.solve_duration_surprise(world, scn, 6, announced=2)
+    assert same.total_cost == twin.total_cost, "must be BIT-exact"
+    assert same.announced == 2 and same.learned_at is None
+
+    wrong = shock.solve_duration_surprise(world, scn, 7, announced=2)
+    assert wrong.total_cost - twin.total_cost >= -1e-6
+    marks = {(r["pre_announcement"], r["believed_duration"])
+             for r in wrong.period_prices}
+    assert marks == {(True, False), (False, True), (False, False)}, (
+        "a late-announced wrong belief has THREE kinds of month: "
+        "believed-baseline, believed-duration, and known")
