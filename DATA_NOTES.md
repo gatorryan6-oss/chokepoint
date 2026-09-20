@@ -7883,3 +7883,160 @@ phased embargo is accepted); a single re-learn (M65
 measured why repetition buys nothing, and did NOT measure revisions
 arriving before the believed end); no combination with the hedge or the
 rolling fear.
+
+
+## M67 — the backtest: what a wrong duration costs (2026-09-20)
+
+`tools/m67_duration.py`, `snapshots/duration_scorecard.json`. No new
+data consulted. Both events on one scorecard, through the ENGINE's
+`shock.solve_duration_surprise` rather than M65's probe — and every
+2026 figure at full warning reproduces the probe to the digit. Five
+expectations git-committed (`61c65dc`) before the first run: **four
+held, one wrong.** 172 s, one command.
+
+**THE VERDICT, in one paragraph.** Being wrong about how long the 2026
+closure lasts is **asymmetric 23 to 1**: believing it ends one month
+early costs **6,869.99 — 17.7% of the bill** — because the world is
+caught out with an empty reserve and 12.3 Mt goes unserved; believing it
+ends one month late costs **299.05 — 0.8%** — which is rent on stock
+that was never needed. The asymmetry survives every sensitivity (12.9×
+to 41.5×) with **zero sign flips**. The 2022 embargo scores **zero**
+(largest regret 3.85, unmet 0.0000 across 18 cells): an event with no
+scarcity gives a wrong belief nothing to strand. And the two kinds of
+ignorance — not knowing a shock will BEGIN, not knowing when it will
+END — **do not admit a single exchange rate**, because their curves
+have different shapes. *Every figure is model- and event-conditional
+and none is written into the dataset as fact.*
+
+**The honest denominator**, named as the kickoff requires: each figure
+is compared only against its SAME-TRUE-WINDOW, SAME-ANNOUNCEMENT twin —
+the same call without `believed_end`. **M26's 100% at half the window
+and 36.7% at +2 months are a neighbouring measurement** (a shock whose
+window really was that long, known from month 1) and nothing here is
+scored against them.
+
+### 2026 — regret by believed end (truth: month 6)
+
+| B | announced 1 | announced 2 | announced 3 |
+|---|---|---|---|
+| 3 | 21,608.10 | 19,972.75 | 9,805.14 |
+| 4 | 14,075.94 | 12,689.38 | 3,581.44 |
+| 5 | **6,869.99** | 5,517.22 | 6.47 |
+| 7 | **299.05** | 1,691.72 | 1,184.21 |
+| 8 | 508.42 | 2,473.62 | 1,184.21 |
+| 9 | 1,601.52 | 2,587.61 | 1,184.21 |
+| 10 | 2,543.21 | | |
+| 11 | 2,543.21 | | |
+| 12 | 3,893.75 | | |
+
+Twins: 38,711.62 / 40,680.95 / 51,044.97, going 0 / 7.3722 / 31.5939 Mt
+short on their own. The bracket (never cheaper than the twin) holds in
+all 39 cells across both events.
+
+- M65's sign-flipping interaction is confirmed through the engine:
+  onset ignorance SHRINKS the too-short penalty (6,870 → 6.47 at one
+  month) and SWELLS the too-long one (299 → 1,184–1,692). New here: **at
+  no warning the too-long penalty is FLAT at 1,184.21 for every belief
+  7, 8, 9** — 1.573 Mt of crude stranded whatever is believed. With no
+  pre-build there is only one mistake available, and the world makes it
+  the moment it believes in any month 7 at all.
+- *e3, expected:* at no warning, the SHORTEST belief (3) costs under
+  8,000, because "the stock is the fixed authorisation and only the MIX
+  can be got wrong". **WRONG: 9,805.14, and wrong for a reason this
+  phase had already measured.** The extra unmet is **8.388 Mt** (crude
+  +15.08, LNG −6.70) — a real loss, not a swap — and 8.38 is the same
+  one-month crude gap that every caught-out month shows in M65's table.
+  Stock dumped inside a believed window displaces production instead of
+  waiting for demand, so it IS lost: M65's second channel, which the
+  expectation forgot. At belief 4 the same cell IS a pure swap (extra
+  unmet −0.000, crude +6.70, LNG −6.70), which is what the expectation
+  had generalised from.
+
+### 2022 — the third instrument to say nothing happens
+
+*Expected (e1):* zero unmet everywhere, largest regret under 10. **HELD:
+largest regret 3.8484, largest unmet 0.0000 Mt, over 18 cells** (beliefs
+3–11 at full warning and at the sourced announcement, month 3 —
+`doe_spr_history`, M36's calendar). That is **0.056% of 2026's
+one-month-short regret.** Only under-belief is expressible (the window
+runs to the year's end), and the scenario's PHASED shape — sea lanes
+from month 3, pipelines from month 6 — is why M66's rule had to become
+"one ending" rather than "one window" before this could run at all.
+M25 found this embargo reroutes rather than removes; M36 found it
+knowledge-insensitive; M67 finds it duration-insensitive. **The regrets
+are not even monotone in the belief (3.85 at belief 4, 0.99 at 5, 2.56
+at 6) — they are freight noise around a plan that barely changes, and
+nothing should be read off their order.**
+
+### THE EXCHANGE RATE between the two kinds of ignorance — and why it is two numbers
+
+In M36's currency, M36's figures READ FROM ITS SCORECARD and
+cross-checked against this run's own solves to 1e-3. *(The kickoff
+quoted M36 as 28.76 / 52.58 / 67.98 Mt unmet at three / one / zero
+months' warning. Those are from an older dataset: today's scorecard
+reads 0 / 7.37 / 31.59. The spec is not rewritten; the scorecard is the
+source — the M62.5 rule.)*
+
+| months of warning lost | ONSET (M36) | CONTINUATION (M67) | ratio |
+|---|---|---|---|
+| 1 | 1,969.33 (7.37 Mt) | 6,869.99 (12.31 Mt) | **3.49** |
+| 2 | 12,333.36 (31.59 Mt) | 14,075.94 (26.07 Mt) | **1.14** |
+| 3 | — (the horizon has only two warning months) | 21,608.10 (39.98 Mt) | — |
+
+*Expected (e2):* different shapes, so no single ratio. **HELD — spread
+3.06×, `admits_one_number: False`.** Losing ONSET warning is CONVEX
+(the second lost month costs 5.3× the first: the pre-build saturates on
+two months' logistics, so the first month of warning lost still leaves
+one). Losing CONTINUATION warning is NEAR-LINEAR (6,870 / 7,206 / 7,532
+per month: each caught-out month strands about the same 12–14 Mt). So:
+
+- **Read at one month: one month of warning that the shock will
+  CONTINUE is worth 3.49 TIMES one month of warning that it will
+  BEGIN.** Equivalently, one onset month = 0.29 continuation months.
+- **Read at two months: they are worth about the same (1.14).** Two
+  onset months = 1.76 continuation months.
+- A single ratio would flatter whichever curve is steeper where it was
+  read — exactly the guard the kickoff asked for. **The quotable
+  headline is the SHAPE: warning that a shock is coming has
+  increasing returns that then run out; warning that it will continue
+  pays the same every month.**
+- The second guard, from M65 row (d): the continuation curve is read at
+  ANNOUNCED 1. At announced 3 its first point is 6.47, not 6,870 — the
+  exchange rate is itself conditional on what was known about the onset.
+
+### The like-with-like pair, recorded so the trap stays shut
+
+At belief 7: against the honest twin **+299.05**; against the foresight
+solve of the BELIEVED window **−977.98**. The second says being wrong is
+cheaper than knowing the truth, which the theorem forbids of the first
+— they are two events, not two estimates. `test_the_duration_backtest_
+direction_holds` re-measures both live and requires them to stay on
+opposite sides of zero and > 500 apart. **A tripwire firing is a
+STOP-and-report, never a band to widen.**
+
+### Sensitivity — carry ±20% and window ±1 month
+
+| case | one month short | one month long | asymmetry |
+|---|---|---|---|
+| base (truth 6) | 6,869.99 | 299.05 | 22.97 |
+| SPR carry +20% | 6,856.00 | 330.91 | 20.72 |
+| SPR carry −20% | 6,884.55 | 262.66 | 26.21 |
+| window −1 (truth 5) | 7,205.96 | 173.81 | 41.46 |
+| window +1 (truth 7) | 7,106.78 | 551.58 | 12.88 |
+
+- *e4:* **HELD.** Carry moves the too-short regret **−0.20% / +0.21%**
+  (a shortage does not care what a tank costs — M62's finding on a new
+  quantity) and the too-long regret **+10.7% / −12.2%** (mostly rent —
+  but not one-for-one, and the remainder was NOT decomposed here).
+- *e5:* **HELD, no sign flips.** The too-short side barely notices the
+  window (6,870–7,206). The too-long side does — 174 / 299 / 552 —
+  because a later true end pushes "one month too long" toward B\* = 8,
+  where the SPR fills (M65).
+
+### What this phase's backtest did NOT close
+
+Revisions arriving BEFORE the believed end (M65's unmeasured case — no
+sourced revision calendar exists to aim it). Why M65's belief-12 row
+steps up again (still a labelled guess). Duration belief under a hedge
+or a rolling fear (refused in plain English at M66). And 2022 can never
+test over-belief at all.

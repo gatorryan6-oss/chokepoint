@@ -5197,3 +5197,79 @@ def test_the_duration_belief_composes_with_the_announcement():
     assert marks == {(True, False), (False, True), (False, False)}, (
         "a late-announced wrong belief has THREE kinds of month: "
         "believed-baseline, believed-duration, and known")
+
+
+def test_the_duration_backtest_direction_holds():
+    """M67's scorecard, ARMED — re-measured live, never trusted (M64's
+    rule: something has to check that an artifact still means what it
+    says). Four things, in the order they would hurt:
+
+    (1) THE RECORD STILL DESCRIBES THIS WORLD: the recorded twin bill and
+        the two headline regrets are re-solved and must match.
+    (2) THE DIRECTION: one month too short costs a SHORTAGE, one month
+        too long costs RENT — more than 10 to 1, and both positive.
+    (3) THE LIKE-WITH-LIKE TRIPWIRE, this phase's easiest arithmetic
+        error. Against its SAME-TRUE-WINDOW twin a too-long belief has a
+        positive regret (the theorem). Against the foresight solve of the
+        BELIEVED window — a different event — the same run comes out
+        NEGATIVE: "being wrong is cheaper than knowing". The two must
+        stay on opposite sides of zero and far apart, the way
+        `test_the_2026_timed_backtest_direction_holds` keeps M26's two
+        figures from quietly merging. A tripwire firing is a
+        STOP-and-report, never a band to widen.
+    (4) WHAT THE RECORD SAYS ABOUT ITSELF: 2022 strands nothing (the
+        no-scarcity caveat, a third instrument), every bracket held, and
+        the exchange rate does NOT admit one number — if a later world
+        makes the two curves the same shape, that is a finding to read,
+        not a flag to flip."""
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    path = ROOT / "snapshots" / "duration_scorecard.json"
+    if not path.exists():
+        pytest.skip("snapshots/duration_scorecard.json arrives at M67")
+    rec = json.loads(path.read_text(encoding="utf-8"))
+    scn = _hormuz_scn()
+
+    curve = rec["hormuz_2026"]["curves"]["announced_1"]
+    rows = {r["believed_end"]: r for r in curve["rows"]}
+    twin = solver.solve(shock.apply(world, scn))
+    assert curve["twin_cost"] == pytest.approx(twin.total_cost, rel=1e-9), (
+        f"the scorecard's foresight twin is {curve['twin_cost']:,.3f} "
+        f"where this world solves to {twin.total_cost:,.3f}. It is stale "
+        "— regenerate it with python tools/m67_duration.py")
+    live = {}
+    for believed in (5, 7):
+        sol = shock.solve_duration_surprise(world, scn, believed)
+        live[believed] = sol.total_cost - twin.total_cost
+        assert rows[believed]["regret"] == pytest.approx(
+            live[believed], rel=1e-6, abs=1e-6)
+
+    assert live[5] > 10 * live[7] > 0
+    head = rec["hormuz_2026"]["headline"]
+    assert head["one_month_short"] == pytest.approx(live[5], rel=1e-6)
+    assert head["one_month_long"] == pytest.approx(live[7], rel=1e-6)
+
+    believed_world = solver.solve(shock.apply(world,
+                                              shock._believed(scn, 7, 12)))
+    wrong = (twin.total_cost + live[7]) - believed_world.total_cost
+    pair = rec["like_with_like_pair"]
+    assert pair["difference_against_the_BELIEVED_window_foresight"] == \
+        pytest.approx(wrong, rel=1e-6)
+    assert live[7] > 0 > wrong, (
+        "the honest twin and the believed-window twin have stopped "
+        "disagreeing about the SIGN of a too-long belief. STOP and read "
+        "it — do not widen anything.")
+    assert live[7] - wrong > 500, (
+        f"the two denominators are only {live[7] - wrong:.1f} apart; "
+        "they answer different questions and must not quietly merge")
+
+    assert rec["bracket_holds_everywhere"] is True
+    assert rec["spr_2022"]["largest_unmet_mt"] < 1e-6
+    assert rec["spr_2022"]["largest_regret"] < 0.01 * live[5]
+    ex = rec["exchange_rate"]
+    ratios = ex["cost_ratio_continuation_over_onset_by_months_lost"]
+    assert ex["admits_one_number"] is False
+    assert max(ratios.values()) / min(ratios.values()) == pytest.approx(
+        ex["ratio_spread_across_read_points"])
+    assert rec["sensitivity"]["sign_flips"] == []

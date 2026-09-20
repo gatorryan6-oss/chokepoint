@@ -1486,3 +1486,51 @@ pipelines 6-12) is one claim about one ending, and a phase that would
 start after the believed end is simply not believed in. The first cut
 demanded one shared WINDOW and refused 2022 outright; caught by reading
 M67's inputs before M66 was committed.**
+
+## What M67 added (the duration backtest, and an exchange rate that is a SHAPE)
+
+`tools/m67_duration.py`, `snapshots/duration_scorecard.json` — both
+events, 39 cells, through the engine; armed by
+`test_the_duration_backtest_direction_holds` (proved to fire).
+
+**THE VERDICT: being wrong about how long a shock lasts is ASYMMETRIC
+23 TO 1.** One month too short costs 6,869.99 (17.7% of the bill, 12.31
+Mt unserved); one month too long costs 299.05 (rent). Zero sign flips
+under carry ±20% (too-short moves 0.2% — a shortage does not care what
+a tank costs; too-long moves 11–12%) and window ±1 (asymmetry 12.9–41.5,
+the too-long side climbing as the truth nears B\* = 8). **2022 scores
+ZERO** — largest regret 3.85, unmet 0.0000 over 18 cells — the third
+instrument (M25, M36, M67) to find that a no-scarcity event gives
+ignorance nothing to cost. Its regrets are freight noise; read nothing
+off their order.
+
+**THE TWO KINDS OF IGNORANCE DO NOT ADMIT ONE EXCHANGE RATE (spread
+3.06×), and the SHAPE is the finding.** Losing ONSET warning is CONVEX
+(1,969 then 12,333: the pre-build saturates on two months' logistics);
+losing CONTINUATION warning is NEAR-LINEAR (~7,000 a month). So a month
+of continuation warning is worth 3.49× a month of onset warning read at
+one month and 1.14× at two. **Warning that a shock is coming has
+increasing returns that then run out; warning that it will continue pays
+the same every month.** `admits_one_number` is a COMPUTED field in the
+scorecard. And the rate is conditional on the announcement month: the
+continuation curve's first point is 6,870 at announced 1 and 6.47 at
+announced 3 — **state the `announced` any duration figure was read at.**
+
+**THE LIKE-WITH-LIKE TRIPWIRE**: at belief 7 the honest twin gives
++299.05 and the foresight solve of the BELIEVED window gives −977.98 —
+"being wrong is cheaper than knowing", which the theorem forbids of the
+honest one. Two events, not two estimates. The test requires opposite
+signs and > 500 between them; **a firing is a STOP-and-report, never a
+band to widen.**
+
+**The M62.5 rule, fifth sighting, first one caught before it spread**:
+the Phase 14 kickoff quotes M36 as 28.76 / 52.58 / 67.98 Mt; today's
+`foresight_scorecard.json` reads 0 / 7.37 / 31.59. M67 reads the
+SCORECARD and cross-checks it against its own solves, refusing a stale
+one. **A spec's quoted figure is a recollection of an artifact; read the
+artifact.**
+
+**Operational, and it will bite again: the full suite takes ~25 minutes
+and outlives the tool's 10-minute cap.** Launch it DETACHED (PowerShell
+`Start-Process`, output to a file with a completion marker) and never
+edit the tree under it.

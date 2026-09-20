@@ -18,6 +18,21 @@ Entry format:
 
 ## Current state
 
+- **M67 IS DONE (2026-09-20): being wrong about how long a shock lasts
+  is ASYMMETRIC 23 TO 1** — one month too short 6,869.99 (17.7% of the
+  bill, 12.31 Mt unserved), one month too long 299.05 (rent); zero sign
+  flips under carry +/-20% and window +/-1. **2022 scores ZERO** (largest
+  regret 3.85, unmet 0.0000 over 18 cells) — the third instrument to say
+  a no-scarcity event gives ignorance nothing to cost. **The two kinds
+  of ignorance do NOT admit one exchange rate (spread 3.06x): losing
+  ONSET warning is convex, losing CONTINUATION warning is near-linear**
+  — 3.49x read at one month, 1.14x at two, and conditional on the
+  announcement month. M36's figures were read from ITS SCORECARD, not
+  the kickoff, whose quoted numbers were stale. The like-with-like
+  tripwire is armed (honest twin +299.05 vs believed-window -977.98).
+  `snapshots/duration_scorecard.json`, armed and proved to fire. Next:
+  **M68, the console.** *Operational: the suite takes ~25 min — launch
+  it DETACHED and never edit the tree under it.*
 - **M66 IS DONE (2026-09-20): `shock.solve_duration_surprise(world,
   scenario, believed_end=None, announced=1)` is the fourth knowledge
   mode** — M65's `chain()` moved into the engine, reproducing the probe
@@ -6956,3 +6971,82 @@ STOPS HERE for the human's confirmation before Phase 13.**
     never reaches the "nothing physical" rule because `plan()` already
     refuses it with a better message. The case that does reach it is an
     authorisation-only scenario, and that is what the test now uses.
+
+
+## 2026-09-20 — M67: the backtest — what a wrong duration costs
+
+- Shipped: `tools/m67_duration.py` + `snapshots/duration_scorecard.json`
+  (both events, 39 cells, through the ENGINE's
+  `solve_duration_surprise`); `test_the_duration_backtest_direction_holds`
+  (re-measures live; PROVED TO FIRE by moving a recorded regret 5.0 off
+  its value). Five expectations git-committed (`61c65dc`) before the
+  first run: **four held, one wrong.** Every 2026 figure at full warning
+  reproduces M65's probe to the digit. Suite **342 passed, 5 skipped** (was 341; +1);
+  `verify.py --restart` PASS.
+- **THE VERDICT: ASYMMETRIC 23 TO 1.** One month too short costs
+  **6,869.99 (17.7% of the 38,711.62 bill; 12.31 Mt unserved)**; one
+  month too long costs **299.05 (0.8%; rent)**. The bracket — never
+  cheaper than the same-true-window, same-announcement twin — holds in
+  all 39 cells.
+- **2022 SCORES ZERO, the third instrument to say so**: largest regret
+  **3.8484**, largest unmet **0.0000 Mt**, over 18 cells (beliefs 3-11
+  at full warning and at the sourced month-3 announcement) — 0.056% of
+  2026's one-month-short regret. M25: it reroutes rather than removes;
+  M36: knowledge-insensitive; M67: duration-insensitive. The regrets are
+  not even monotone in the belief — freight noise, and nothing is read
+  off their order.
+- **THE EXCHANGE RATE DOES NOT ADMIT ONE NUMBER (spread 3.06x), and the
+  SHAPE is the headline.** Losing ONSET warning is CONVEX (1,969.33 then
+  12,333.36 — the second lost month costs 5.3x the first, because the
+  pre-build saturates on two months' logistics); losing CONTINUATION
+  warning is NEAR-LINEAR (6,870 / 7,206 / 7,532 a month). So a month of
+  continuation warning is worth **3.49x** a month of onset warning read
+  at one month, and **1.14x** read at two. **Warning that a shock is
+  coming has increasing returns that then run out; warning that it will
+  continue pays the same every month.** And the rate is itself
+  conditional on the announcement month (M65 row d): the continuation
+  curve's first point is 6,870 at announced 1 and 6.47 at announced 3.
+- **M36's figures were READ FROM ITS SCORECARD, not the kickoff** — the
+  spec's quoted 28.76 / 52.58 / 67.98 Mt are from an older dataset;
+  today's scorecard reads 0 / 7.37 / 31.59. The tool cross-checks the
+  scorecard against its own solves to 1e-3 and refuses to read an
+  exchange rate off a stale one. **The fifth sighting of the M62.5
+  class, and the first one caught BEFORE it was copied anywhere.**
+- **THE LIKE-WITH-LIKE TRIPWIRE IS ARMED.** At belief 7: honest twin
+  **+299.05**, believed-window foresight **-977.98** — the wrong
+  denominator says being wrong is CHEAPER than knowing, which the
+  theorem forbids of the right one. The test re-measures both live and
+  requires opposite signs and > 500 between them. A firing is a
+  STOP-and-report.
+- **The one wrong expectation (e3), and it failed for a reason this
+  phase had already measured.** At no warning, the shortest belief costs
+  **9,805.14**, not "under 8,000": the extra unmet is **8.388 Mt** —
+  the same one-month crude gap (8.38) every caught-out month shows —
+  because stock dumped inside a believed window displaces production
+  and IS lost (M65's second channel). I had generalised from the
+  belief-4 cell, which really is a pure mix swap.
+- **New at no warning: the too-long penalty is FLAT — 1,184.21 at
+  beliefs 7, 8 AND 9**, 1.573 Mt of crude whatever is believed. With no
+  pre-build there is one mistake available and any over-belief makes it.
+- **Sensitivity, zero sign flips**: carry +/-20% moves the too-short
+  regret -0.20% / +0.21% (a shortage does not care what a tank costs)
+  and the too-long regret +10.7% / -12.2%; window +/-1 moves the
+  asymmetry 41.46 / 12.88, almost all of it on the too-long side (174 /
+  299 / 552), which climbs as the truth nears B* = 8.
+- Deferred: nothing new. Still unmeasured and labelled: revisions
+  arriving before the believed end; why M65's belief-12 row steps up;
+  the un-decomposed remainder of the too-long carry sensitivity.
+- Open bugs: none.
+- Decisions:
+  * **The exchange rate is read at STATED points and `admits_one_number`
+    is COMPUTED** (spread < 1.25), so the guard the kickoff asked for is
+    a field in the record rather than a sentence in a write-up.
+  * **`duration_probe.json` (M65) stays a dated record with no test**,
+    by M60's precedent; its live successor is this scorecard, which is
+    armed. Said here so the unguarded file is a decision.
+  * **An operational note for every future milestone: the full suite now
+    takes ~25 minutes and outlives the tool's 10-minute cap.** Launch it
+    DETACHED (PowerShell `Start-Process`, output to a file with a
+    completion marker) and never edit the tree under it — a run that
+    finished green on a half-edited tree was discarded at M66 for
+    exactly that reason.
