@@ -223,6 +223,27 @@ believed plan's months first (M35)">
       SURPRISE — months before the news show the plan the world believed
     </span>
   </div>
+  {# M68: the duration mode. The world may be WRONG about how long the
+     shocks last — it plans for the month it expects them to end, and
+     learns the truth the first month reality contradicts that. POSTed
+     with the modification list like `announced`, and it composes with
+     it; the server refuses a month that means nothing (before the
+     shocks start, or shocks with two different endings) in plain
+     English, which the status line shows. The stamp's words come from
+     the SERVER's answer (vm.believed.stamp), never from this select. #}
+  <div class="console-row" id="expects-row">
+    <span class="console-label">the world expects this to last:</span>
+    <select id="expects-select"
+            title="the month the world BELIEVES the shocks end — it plans
+for that, and learns the truth the first month reality contradicts it:
+caught out if they run on, over-prepared if they end sooner (M66)">
+      <option value="" selected>as long as it does</option>
+      {% for m in range(1, vm.periods + 1) %}
+      <option value="{{ m }}">until month {{ m }}</option>
+      {% endfor %}
+    </select>
+    <span class="console-label warn" id="misjudged-badge" hidden></span>
+  </div>
   {# M41: the hedge mode. The modification list may be a FEARED future
      instead of a real one — contemplated at a probability, revealed at
      a branch month. POSTed with the list like everything else; the

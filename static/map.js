@@ -39,6 +39,10 @@ const state = {
   announced: null,   /* M37: when the world learns the scenario's truth.
      null = perfect foresight; 2..T = the surprise mode. POSTed with the
      modification list; the server does everything, this only selects. */
+  believedEnd: null, /* M68: the month the world BELIEVES the shocks
+     end. null = it knows. POSTed like `announced` (and composes with
+     it); the server runs solve_duration_surprise and the stamp shows
+     ITS words (vm.believed.stamp). */
   contemplate: null, /* M41: the hedge mode. null = the shocks are real;
      {probability, branch_month} = they are a FEARED future the world
      plans against. POSTed like `announced`; the server runs
@@ -816,6 +820,12 @@ async function applyMods() {
   renderMods();
   if (state.mods.length === 0) {
     state.shocked = null;
+    /* M68: the MISJUDGED stamp describes a solve, and with no shocks
+       there is none — so it comes down, and the second ink leaves the
+       baseline with it (DESIGN.md: the alarm ink never prints on the
+       undisturbed world). The belief itself stays selected, like every
+       other knowledge control, for the next shock to be solved under. */
+    updateMisjudgedBadge(null);
     setMode("baseline");
     setStatus("");
     renderMods();
@@ -833,6 +843,7 @@ async function applyMods() {
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({modifications: state.mods,
                             announced: state.announced,
+                            believed_end: state.believedEnd,
                             contemplate: state.contemplate,
                             rolling: state.rolling}),
     });
@@ -844,6 +855,7 @@ async function applyMods() {
     }
     state.shocked = data;
     updateSurpriseBadge(data.vm.announced);
+    updateMisjudgedBadge(data.vm.believed);
     updateHedgedBadge(data.vm.contemplated);
     updateRolledBadge(data.vm.rolled);
     renderReport(data.vm.report);
@@ -1133,6 +1145,54 @@ if (learnsSelect) {
 }
 
 
+/* ---------------- M68: the duration control ---------------- */
+const expectsSelect = document.getElementById("expects-select");
+const misjudgedBadge = document.getElementById("misjudged-badge");
+
+function updateMisjudgedBadge(believed) {
+  /* the stamp follows the SERVER's answer (vm.believed) and prints the
+     server's words — a belief that equals the truth comes back null,
+     because it IS the ordinary solve, and the stamp stays hidden */
+  if (!misjudgedBadge) return;
+  misjudgedBadge.hidden = !believed;
+  misjudgedBadge.textContent = believed ? believed.stamp : "";
+  /* the hover slip: the rest of the server's sentence, including the
+     honest denominator (compare with no belief, never the baseline) */
+  misjudgedBadge.title = believed ? believed.detail : "";
+}
+
+function clearBelief() {
+  /* a duration belief cannot ride with a hedge or a rolling fear (the
+     server refuses the pair); picking one of those switches it off
+     visibly, exactly as the other modes do each other */
+  if (state.believedEnd === null) return;
+  state.believedEnd = null;
+  if (expectsSelect) expectsSelect.value = "";
+  updateMisjudgedBadge(null);
+}
+
+if (expectsSelect) {
+  expectsSelect.addEventListener("change", () => {
+    state.believedEnd = expectsSelect.value
+      ? parseInt(expectsSelect.value, 10) : null;
+    if (state.believedEnd !== null && state.contemplate) {
+      state.contemplate = null;
+      if (fearsSelect) fearsSelect.value = "";
+      syncFearsUI();
+      updateHedgedBadge(null);
+    }
+    if (state.believedEnd !== null && state.rolling) {
+      state.rolling = null;
+      if (dreadsSelect) dreadsSelect.value = "";
+      syncDreadsUI();
+      updateRolledBadge(null);
+    }
+    if (state.mods.length) applyMods();   // re-solve under the belief
+    else updateMisjudgedBadge(null);
+  });
+}
+
+
 /* ---------------- M41: the fear control ---------------- */
 const fearsSelect = document.getElementById("fears-select");
 const fearsParams = document.getElementById("fears-params");
@@ -1162,6 +1222,7 @@ function readFears() {
     probability: parseFloat(fearsProb.value) / 100.0,
     branch_month: parseInt(fearsMonth.value, 10),
   };
+  clearBelief();
   if (state.announced) {
     state.announced = null;
     if (learnsSelect) learnsSelect.value = "";
@@ -1200,6 +1261,7 @@ function readDreads() {
      in plain English, which the status line shows */
   if (!dreadsSelect || !dreadsSelect.value) { state.rolling = null; return; }
   state.rolling = {hazard: parseFloat(dreadsHazard.value) / 100.0};
+  clearBelief();
   /* the three knowledge modes cannot combine; picking this one
      switches the other two off visibly, exactly as they do each other */
   if (state.contemplate) {

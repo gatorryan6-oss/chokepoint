@@ -8040,3 +8040,58 @@ sourced revision calendar exists to aim it). Why M65's belief-12 row
 steps up again (still a labelled guess). Duration belief under a hedge
 or a rolling fear (refused in plain English at M66). And 2022 can never
 test over-belief at all.
+
+
+## M68 — the console: the world's guess on screen (2026-09-21)
+
+No data changed, and nothing here is a new measurement: M68 puts M66's
+mechanism on the console and checks that what the page prints is what
+the engine and M67's scorecard already say. One control — "the world
+expects this to last: [as long as it does / until month N]" — POSTs
+`believed_end` through the still-stateless `/api/shock`, which runs
+`shock.solve_duration_surprise`. The MISJUDGED stamp follows the
+SERVER's answer (`vm.believed`, the Solution's own `believed_end /
+true_end / learned_at`), never the select: a belief equal to the truth
+comes back with no stamp, because M66 makes it the ordinary solve.
+
+### The console, driven live (`hormuz_2026_timed`; truth: shut Mar–Jun)
+
+| the world expects | learns | console bill | CLI bill | scorecard | regret vs its twin | unmet on screen | scorecard unmet |
+|---|---|---|---|---|---|---|---|
+| as long as it does | at the start | 38,711.6 | 38,711.6 | 38,711.6179 (twin) | — | none | 0 |
+| until month 5 (May) | at the start | 45,581.6 | 45,581.6 | 45,581.6054 | 6,869.9875 | 12.3 Mt/yr | 12.3087 |
+| until month 6 (= truth) | at the start | 38,711.6 | — | — | 0: it IS the twin | none | — |
+| until month 7 (Jul) | at the start | 39,010.7 | 39,010.7 | 39,010.6677 | 299.0498 | none | 0 |
+| until month 7 (Jul) | at month 2 | 42,372.7 | 42,372.7 | 42,372.6708 | 1,691.7180 (twin 40,680.9528) | 15.8 Mt/yr | 15.7529 |
+
+Every figure the console printed matches the CLI to its printed digit
+and the scorecard to the console's rounding. The last row lights BOTH
+stamps (SURPRISE and MISJUDGED): the two kinds of ignorance compose on
+screen exactly as M65 measured they compose in the engine. A belief
+before the shock starts (month 2) is refused with the engine's own
+sentence on the status line; choosing a fear or a renewing fear switches
+the belief off visibly, and choosing a belief switches them off —
+the server refuses the pair in plain English either way.
+
+**Payload, against M33's ceiling** (1.4 MB; M33 measured the page at
+868 KB): duration-mode responses **940–957 KB** across the three beliefs
+driven, the no-belief twin **929 KB**, the page itself **922 KB**. A
+stitched year ships twelve layer sets like any other shocked world, and
+no more.
+
+### What the console does NOT show, and why that is stated rather than hidden
+
+The console's bill has compared against the BASELINE since M5, and
+under a belief that change contains the shocks themselves: "+2,654.4"
+at a July belief is the shocks PLUS the mistake. **The cost of the
+mistake alone is +299.05, against the same shocks with no belief** —
+M66's same-true-window twin, which this console does not solve. That is
+the phase's easiest arithmetic error (the spec said so, and M67 armed a
+tripwire against its worst form), so the rule is carried in two places
+a reader will meet: the stamp's hover slip ("the cost of the mistake is
+this bill less the same shocks' bill with no belief …") and the shared
+`FORESIGHT_EXPLAINER`, whose duration sentence now uses the CLI's own
+term, *same-true-window twin*. Solving the twin inside the same request
+(+~0.7 s, still stateless) would put the regret itself on screen; it is
+not built, because the spec asked for the minimal control, and it is
+offered to the human as a choice rather than slipped in.

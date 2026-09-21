@@ -1247,6 +1247,56 @@ def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
                       for r in getattr(shocked_sol, "rolls", [])],
         })
 
+    # M68: the duration belief. None for every solve that was not wrong
+    # about the shock's length — including a belief that equals the
+    # truth, which M66 delegates to the ordinary solve. Like the three
+    # above it follows the SERVER's answer (the Solution's own
+    # believed_end / true_end / learned_at), never the console's select,
+    # and the stamp's TEXT is built here because the JS computes
+    # nothing. Months carry their names where the dataset earned them
+    # (M33). `believed_end` is tested first: a ROLLED solve also carries
+    # a `learned_at`, and must not light this stamp.
+    #
+    # TWO texts, because a stamp is a caption and not a paragraph
+    # (DESIGN.md, "Stamps"; its siblings run ~60 characters). `stamp`
+    # says what happened — the belief, the truth, which way it was
+    # wrong. `detail` rides on it as the hover slip and carries the rest:
+    # the month it learned, that earlier months are the believed plan,
+    # and the phase's honest denominator — the cost of the MISTAKE is
+    # this bill against the same shocks with no belief (M66's
+    # same-true-window twin), never the change against the baseline,
+    # which also contains the shocks themselves.
+    believed = None
+    if (getattr(shocked_sol, "believed_end", None) is not None
+            and getattr(shocked_sol, "learned_at", None) is not None):
+        T = getattr(shocked_sol, "periods", 1)
+        names = _month_labels(shocked_world, T)
+        say = (lambda m: names[m - 1]) if names else (lambda m: f"month {m}")
+        b, e, l = (shocked_sol.believed_end, shocked_sol.true_end,
+                   shocked_sol.learned_at)
+        short = b < e
+        verdict = "caught out" if short else "over-prepared"
+        believed = {
+            "believed_end": b, "true_end": e, "learned_at": l,
+            "direction": "too_short" if short else "too_long",
+            "stamp": (f"MISJUDGED — expected to end in {say(b)}; "
+                      f"{'it ran on to' if short else 'it ended in'} "
+                      f"{say(e)}: {verdict}"),
+            "detail": (
+                f"The world expected these shocks to end in {say(b)}; they "
+                f"{'ran on to' if short else 'ended in'} {say(e)}. It was "
+                f"{verdict}, learned the truth in {say(l)} — the first "
+                "month reality contradicted the belief — and re-planned "
+                f"from there. Months before {say(l)} show the plan it "
+                "believed, priced by that plan's duals. The cost of the "
+                "mistake is this bill less the same shocks' bill with no "
+                "belief (its same-true-window twin). The change against "
+                "the baseline also contains the shocks themselves, and a "
+                "world told the believed window from the start is a "
+                "different event."),
+        }
+    vm["believed"] = believed
+
     # tag each shocked arc with how it changed, for tooltips
     by_key = {(r["edge"], r["commodity"]): r for r in d.flow_changes}
     for a in vm["arcs"]:

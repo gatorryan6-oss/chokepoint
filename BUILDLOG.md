@@ -18,6 +18,22 @@ Entry format:
 
 ## Current state
 
+- **M68 IS DONE (2026-09-21) AND PHASE 14 IS COMPLETE — STOPPED for the
+  human's confirmation before Phase 15.** The console asks "the world
+  expects this to last: [as long as it does / until month N]", runs
+  `solve_duration_surprise` through the still-stateless `/api/shock`,
+  and prints a MISJUDGED stamp from the server's answer. Driven live to
+  the digit against the CLI and `duration_scorecard.json` (May 45,581.6
+  / July 39,010.7 / July with the news at month 2 42,372.7 / twin
+  38,711.6); payload 940–957 KB against M33's 1.4 MB ceiling; zero
+  console errors on a clean load. The first cut was found uncommitted
+  from an interrupted session and audited before being built on.
+  **One OPEN BUG, pre-existing, waiting for the human: the SURPRISE /
+  HEDGED / ROLLED stamps stay printed in the alarm ink after CLEAR ALL**
+  (DESIGN.md's reserved ink on the baseline) — M68 fixed only its own
+  stamp (rule 3). Also logged: M24's `freight_before` subtracts the
+  shocked world's carry (not on screen). Offered, not built: the regret
+  against the no-belief twin on screen.
 - **M67 IS DONE (2026-09-20): being wrong about how long a shock lasts
   is ASYMMETRIC 23 TO 1** — one month too short 6,869.99 (17.7% of the
   bill, 12.31 Mt unserved), one month too long 299.05 (rent); zero sign
@@ -7050,3 +7066,109 @@ STOPS HERE for the human's confirmation before Phase 13.**
     completion marker) and never edit the tree under it — a run that
     finished green on a half-edited tree was discarded at M66 for
     exactly that reason.
+
+
+## 2026-09-21 — M68: the console — the world's guess on screen (PHASE 14 COMPLETE)
+
+- Shipped: the duration control on the console — **"the world expects
+  this to last: [as long as it does / until month N]"** — POSTed as
+  `believed_end` through the still-stateless `/api/shock`, which runs
+  `shock.solve_duration_surprise` (composes with `announced`; refuses
+  `contemplate` / `rolling` with a plain-English 400, the M41 rule).
+  `mapview` builds `vm.believed` — `believed_end / true_end / learned_at
+  / direction`, a server-built `stamp` and a hover `detail` — and the
+  MISJUDGED stamp follows the SERVER's answer, never the select (the
+  M37/M41 rule): a belief equal to the truth comes back with no stamp,
+  because M66 makes it the ordinary solve. `FORESIGHT_EXPLAINER` (shared
+  CLI/console, the M15 rule) gains its DURATION MODE sentence. Three new
+  tests in `tests/test_app.py`. Suite **345 passed, 5 skipped** (was
+  342; +3), in **5 min 18 s** launched detached on an idle machine —
+  M67's ~25 minutes was not reproduced and is not explained here; the
+  detached launch stays the default. `verify.py --restart` PASS, run
+  after the suite and never beside it.
+- **DRIVEN LIVE, TO THE DIGIT** (`hormuz_2026_timed`, truth shut
+  Mar–Jun): no belief **38,711.6** (twin); until May **45,581.6** (unmet
+  12.3 Mt, stamp "caught out"); until June = the truth, **38,711.6** and
+  no stamp; until July **39,010.7** (unmet none, "over-prepared"); until
+  July with the news at month 2 **42,372.7** (unmet 15.8 Mt, SURPRISE and
+  MISJUDGED both lit — the two ignorances compose on screen as M65
+  measured they compose in the engine). Every figure matches the CLI to
+  its printed digit and `duration_scorecard.json` (45,581.6054 /
+  39,010.6677 / 42,372.6708 / twin 38,711.6179; unmet 12.3087 / 0 /
+  15.7529) to the console's rounding. A belief before the shock starts
+  is refused with the engine's own sentence on the status line; a fear
+  and a belief switch each other off visibly. **Payload against M33's
+  ceiling** (1.4 MB; M33 measured 868 KB): duration responses 940–957
+  KB, the twin 929 KB, the page 922 KB. **Zero console errors** on a
+  clean page load — the only entry in the session's log was the 400 I
+  provoked on purpose (request .14, believed end 2), confirmed from the
+  network log rather than assumed.
+- **RESUMED FROM AN INTERRUPTED SESSION.** The first cut of this
+  milestone was found UNCOMMITTED in the working tree (six files, no log
+  entry) and was audited against the engine, the CLI and the scorecard
+  before anything was built on it. Its wiring was right; two things were
+  not, and a third turned up beside it — all three found by DRIVING it,
+  none by the suite:
+  1. **The stamp was a ~200-character paragraph in capitals**, wrapping
+     into a two-line block beside siblings that are ~60-character
+     captions. Now split: `stamp` says what happened ("MISJUDGED —
+     expected to end in May; it ran on to Jun: caught out", pinned at
+     <= 90 characters) and `detail` rides as the hover slip — the month
+     it learned, that earlier months are the believed plan priced by its
+     duals, and **the phase's honest denominator: the cost of the mistake
+     is this bill less the same shocks' bill with no belief**, because
+     the console's bill has compared against the BASELINE since M5 and
+     under a belief that change contains the shocks too (+2,654.4 at a
+     July belief, of which the mistake is 299.05).
+  2. **The MISJUDGED stamp stayed lit after CLEAR ALL** — alarm ink on
+     the undisturbed baseline, which DESIGN.md reserves against. Fixed
+     for M68's own stamp: an empty list takes it down (the belief stays
+     selected, like every knowledge control). Verified live on a fresh
+     load: no `.warn` stamp visible, bill back to 36,356.3.
+- Open bugs:
+  * **PRE-EXISTING, found by driving M68, NOT FIXED (rule 3): the
+    SURPRISE (M37), HEDGED (M41) and ROLLED (M49) stamps have the same
+    flaw** — CLEAR ALL returns the page to the undisturbed baseline and
+    leaves them printed in the alarm ink. SURPRISE was reproduced live
+    (it stayed lit over a 36,356.3 / unmet-none baseline); HEDGED and
+    ROLLED were READ, not driven — `applyMods`' empty-list branch
+    updates none of the three stamps, so they share the path. The fix is the one
+    M68 applied to its own stamp (call each update function with null in
+    `applyMods`' empty-list branch); it touches three shipped milestones,
+    so it waits for the human. No test guards the reserved-ink rule
+    anywhere in the suite — worth one if the fix lands.
+  * **PRE-EXISTING OBSERVATION (M24), not on screen:**
+    `vm.report.bill.freight_before` subtracts the SHOCKED world's
+    carrying charge from the BASELINE bill — correct when M24 wrote it
+    (the charge was a constant), stale since M31 made it
+    scenario-dependent. The same baseline reads freight 12,113.4 beside
+    the no-belief twin and 12,207.7 beside a May belief. No template or
+    JS reads it; M24-era tests pin the one-rent formula. Logged so it is
+    a known quantity before anything puts it on screen.
+- Deferred: **the regret itself on screen** — solving the no-belief twin
+  inside the same request (+~0.7 s, still stateless) would print
+  "+6,870 against knowing" instead of leaving the reader to subtract.
+  Not built, because the spec asked for the minimal control; offered to
+  the human as a choice. Phase 15's list is unchanged.
+- Decisions:
+  * **`modLabel` needs NO case, and the spec's line is recorded as not
+    applying rather than silently skipped.** It is M27's rule for OPS;
+    the belief is a parameter of the question (`VALID_OPS` still 8), it
+    never enters `state.mods`, so it never reaches `modLabel`. Like
+    `announced`, it lives in its own console row with its own stamp.
+  * **The select says "until month N"** like its siblings ("at month N",
+    "revealed at month N") and the spec's own wording; the STAMP names
+    months (M33). Renaming all three selects would touch M37/M41's
+    markup, and was not done.
+  * **The explainer's term is aligned to the CLI's**: "same-true-window
+    twin", as `shock.py`'s report and `solve_duration_surprise`'s
+    docstring say it (the first cut wrote "same-window twin").
+  * **The new payload test reads M33's ceiling** (`M33_PAYLOAD_CEILING`,
+    now one constant) instead of copying 1_400_000 — a figure belongs
+    to the test that set it (the M62.5 rule's spirit).
+  * **Operational: bare `python` on this machine is the SYSTEM
+    interpreter, with scipy 1.18.0; the project's `.venv` has 1.18.1**,
+    the version CLAUDE.md's LP notes were probed against. `verify.py`
+    and the launch config already use the venv; every figure and test
+    in this entry ran under `.venv\Scripts\python.exe`. A quick test run
+    under bare `python` passed and was discarded for that reason.

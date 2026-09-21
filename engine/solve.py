@@ -83,7 +83,13 @@ FORESIGHT_EXPLAINER = (
     "month is still coming. Its figures are the REALIZED path: what "
     "the world actually did and paid, month by month. Inside any one "
     "roll the quiet future is still believed to be quiet forever; the "
-    "renewal comes from the roll, not from the LP."
+    "renewal comes from the roll, not from the LP. THE DURATION MODE "
+    "(M66) prices being wrong about how long a shock LASTS: the world "
+    "knows it is coming, believes it ends in a stated month, plans for "
+    "that, and learns the truth the first month reality contradicts the "
+    "belief — caught out with the shock still running, or prepared for "
+    "months that never came. Compare such a figure only with the same "
+    "shock solved WITHOUT the belief: its same-true-window twin."
 )
 # M23. A store is DATA with provenance, and the rule about when it may be
 # drawn is a statement about the LP rather than about the tank — so the

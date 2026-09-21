@@ -1534,3 +1534,36 @@ artifact.**
 and outlives the tool's 10-minute cap.** Launch it DETACHED (PowerShell
 `Start-Process`, output to a file with a completion marker) and never
 edit the tree under it.
+
+## What M68 added (the console: the world's guess on screen — PHASE 14 COMPLETE)
+
+**"the world expects this to last: [as long as it does / until month
+N]"** POSTs `believed_end` through `/api/shock`, which STAYS a pure
+stateless pipe and runs `solve_duration_surprise`; it composes with
+"the world learns" (both stamps light) and refuses the two fear modes
+in plain English — and in the JS a belief and a fear switch each other
+off visibly. **The MISJUDGED stamp follows the SERVER's `vm.believed`**;
+a belief equal to the truth returns none, because M66 delegates it to
+the ordinary solve. Driven live to the digit against the CLI and
+`duration_scorecard.json`.
+
+**A stamp is a CAPTION, not a paragraph** (DESIGN.md "Stamps"; the
+siblings run ~60 characters). `vm.believed.stamp` says belief, truth
+and direction (pinned at <= 90 characters — the first cut printed 200
+in capitals); `vm.believed.detail` is the hover slip and carries the
+learned month and the honest denominator. **The console's bill compares
+against the BASELINE, as it has since M5**, so under a belief its
+change contains the shocks as well as the mistake: at a July belief
++2,654.4, of which the mistake is 299.05. The mistake's cost is against
+the no-belief twin, which the console does not solve (offered as a
+follow-up, not built).
+
+**`modLabel` has no case for the belief**: M27's rule is for OPS, and a
+belief is a parameter of the question (`VALID_OPS` still 8) — knowledge
+controls live in their own console rows, never in `state.mods`. **An
+emptied shock list must take every knowledge stamp down**, or the alarm
+ink prints on the undisturbed baseline: M68's does; **SURPRISE, HEDGED
+and ROLLED still do not** (pre-existing, logged in M68's entry, waiting
+for the human). **Run everything under `.venv\Scripts\python.exe`** —
+bare `python` on this machine is the system interpreter with scipy
+1.18.0, not the venv's 1.18.1.

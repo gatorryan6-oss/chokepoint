@@ -1107,6 +1107,9 @@ def test_the_page_ships_the_month_names(client):
         "the month names do not reach the page")
 
 
+M33_PAYLOAD_CEILING = 1_400_000   # bytes; M68's shock payload reads it too
+
+
 def test_the_seasonal_page_stays_under_a_measured_ceiling(client):
     """M27 measured the stationary baseline at 241 KB (one layer set)
     against 907 KB for a shocked world, and noted the choice was
@@ -1116,7 +1119,7 @@ def test_the_seasonal_page_stays_under_a_measured_ceiling(client):
     payload cannot grow unnoticed; if it fires, re-measure and either
     accept the new number out loud or revisit M27's rendering choice."""
     html = client.get("/").get_data(as_text=True)
-    assert len(html) < 1_400_000, (
+    assert len(html) < M33_PAYLOAD_CEILING, (
         f"the page is {len(html):,} bytes against M33's measured 868 KB "
         "— re-measure and decide, don't just raise the number")
 
@@ -1291,3 +1294,144 @@ def test_the_mandate_reaches_the_store_panel(client):
     assert not any(r["binds"] for r in job["binds_by_month"]), (
         "japan's mandate computes below its curated floor and must "
         "never read as binding")
+
+
+# ===================================================================== #
+#  M68 — the world's guess on screen
+# ===================================================================== #
+
+def _timed_mods():
+    import json as _json
+    scn_path = ROOT / "scenarios" / "hormuz_2026_timed.json"
+    if not scn_path.exists():
+        pytest.skip("hormuz_2026_timed.json is missing")
+    return _json.loads(scn_path.read_text(encoding="utf-8"))["modifications"]
+
+
+def test_the_shock_pipe_takes_a_duration_belief(client):
+    """M68: /api/shock accepts `believed_end` and stays a pure stateless
+    pipe. The numbers on screen are solve_duration_surprise's own
+    (checked against a direct engine call AND against M67's scorecard,
+    so console, engine and record cannot drift apart), and the stamp
+    follows the SERVER's answer: a belief equal to the truth comes back
+    with NO stamp, because M66 makes it the ordinary solve."""
+    import json as _json
+    import app as appmod
+    from engine import shock as shock_mod
+    if appmod._world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    mods = _timed_mods()
+
+    r = client.post("/api/shock", json={"modifications": mods,
+                                        "believed_end": 5})
+    assert r.status_code == 200
+    body = r.get_json()
+    vm = body["vm"]
+    b = vm["believed"]
+    assert (b["believed_end"], b["true_end"], b["learned_at"]) == (5, 6, 6)
+    assert b["direction"] == "too_short"
+    # the stamp's WORDS are the server's, with the months' names (M33)
+    assert b["stamp"].startswith("MISJUDGED")
+    assert "May" in b["stamp"] and "Jun" in b["stamp"]
+    assert "caught out" in b["stamp"]
+    # a stamp is a CAPTION (DESIGN.md "Stamps"; SURPRISE / HEDGED /
+    # ROLLED run ~60 characters). The first cut printed a 200-character
+    # paragraph in capitals; the rest now rides as the hover slip.
+    assert len(b["stamp"]) <= 90, (
+        f"the MISJUDGED stamp is {len(b['stamp'])} characters — a stamp "
+        "is a caption; put the explanation in `detail`")
+    # ...and the slip carries what the stamp left out: when it learned,
+    # and the phase's honest denominator (M66's same-true-window twin)
+    assert "learned the truth in Jun" in b["detail"]
+    assert "same-true-window twin" in b["detail"]
+    assert "baseline" in b["detail"]
+
+    direct = shock_mod.solve_duration_surprise(
+        appmod._world, {"name": "t", "modifications": mods}, 5)
+    assert vm["report"]["bill"]["after"] == pytest.approx(
+        direct.total_cost, abs=0.1)
+    card = ROOT / "snapshots" / "duration_scorecard.json"
+    if card.exists():
+        rec = _json.loads(card.read_text(encoding="utf-8"))
+        row = next(x for x in rec["hormuz_2026"]["curves"]["announced_1"]
+                   ["rows"] if x["believed_end"] == 5)
+        assert vm["report"]["bill"]["after"] == pytest.approx(
+            row["cost"], abs=0.1)
+
+    # the twin: no belief -> no stamp, and a CHEAPER bill (the theorem,
+    # on screen)
+    twin = client.post("/api/shock",
+                       json={"modifications": mods}).get_json()["vm"]
+    assert twin["believed"] is None
+    assert twin["report"]["bill"]["after"] < vm["report"]["bill"]["after"]
+
+    # a belief equal to the truth IS the twin — same bill, no stamp
+    same = client.post("/api/shock", json={"modifications": mods,
+                                           "believed_end": 6}).get_json()["vm"]
+    assert same["believed"] is None
+    assert same["report"]["bill"]["after"] == twin["report"]["bill"]["after"]
+
+    # too long says so
+    late = client.post("/api/shock", json={"modifications": mods,
+                                           "believed_end": 7}).get_json()["vm"]
+    assert late["believed"]["direction"] == "too_long"
+    assert late["believed"]["learned_at"] == 7
+    assert "over-prepared" in late["believed"]["stamp"]
+    assert "Jul" in late["believed"]["stamp"]
+    assert "learned the truth in Jul" in late["believed"]["detail"]
+
+    # the payload, against M33's ceiling: a stitched year ships twelve
+    # layer sets like any other shocked world, and no more (measured at
+    # M68: 940-957 KB across the three beliefs driven, twin 929 KB)
+    assert len(r.get_data()) < M33_PAYLOAD_CEILING
+
+
+def test_the_duration_belief_composes_with_learns_and_refuses_the_fears(
+        client):
+    """It rides WITH a late announcement (M65 measured that they compose)
+    and both marks come back; it REFUSES a hedge or a rolling fear in
+    plain English; and a month that means nothing is a 400 with the
+    engine's own sentence, never a stack trace."""
+    import app as appmod
+    from engine import shock as shock_mod
+    if appmod._world.periods < 2:
+        pytest.skip("no clock in the dataset yet")
+    mods = _timed_mods()
+
+    r = client.post("/api/shock", json={"modifications": mods,
+                                        "believed_end": 7, "announced": 2})
+    assert r.status_code == 200
+    vm = r.get_json()["vm"]
+    assert vm["announced"] == 2 and vm["believed"]["believed_end"] == 7
+    direct = shock_mod.solve_duration_surprise(
+        appmod._world, {"name": "t", "modifications": mods}, 7, 2)
+    assert vm["report"]["bill"]["after"] == pytest.approx(
+        direct.total_cost, abs=0.1)
+
+    for extra in ({"contemplate": {"probability": 0.1, "branch_month": 3}},
+                  {"rolling": {"hazard": 0.05}}):
+        bad = client.post("/api/shock", json={"modifications": mods,
+                                              "believed_end": 5, **extra})
+        assert bad.status_code == 400
+        assert "only dreads" in bad.get_json()["error"]
+
+    early = client.post("/api/shock", json={"modifications": mods,
+                                            "believed_end": 2})
+    assert early.status_code == 400
+    assert "before it" in early.get_json()["error"]
+
+
+def test_the_duration_control_ships_and_the_explainer_names_the_mode(client):
+    """The control is in the page beside its siblings, the stamp exists
+    EMPTY (its words are the server's, so none are baked into the
+    markup), and the shared explainer names the mode and its honest
+    denominator (the M15 rule)."""
+    from engine.solve import FORESIGHT_EXPLAINER
+    html = client.get("/").get_data(as_text=True)
+    assert 'id="expects-select"' in html
+    assert "as long as it does" in html
+    assert re.search(r'id="misjudged-badge" hidden>\s*</span>', html), (
+        "the MISJUDGED stamp must ship empty — its text is vm.believed."
+        "stamp, the server's answer")
+    assert "DURATION MODE" in FORESIGHT_EXPLAINER
+    assert "same-true-window twin" in FORESIGHT_EXPLAINER

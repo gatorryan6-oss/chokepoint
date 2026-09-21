@@ -196,6 +196,16 @@ def api_shock():
     announced = body.get("announced")
     contemplate = body.get("contemplate")
     rolling = body.get("rolling")
+    believed_end = body.get("believed_end")
+    if believed_end is not None and (contemplate or rolling):
+        return jsonify({"error":
+                        "a duration belief cannot combine with a "
+                        "contemplated risk or a renewing fear. It is "
+                        "about a shock the world KNOWS is coming; a hedge "
+                        "or a rolling fear is about one it only dreads. "
+                        "Being wrong about the length of something merely "
+                        "feared is a different question, and nothing here "
+                        "answers it yet. Pick one."}), 400
     if contemplate and announced is not None and int(announced) > 1:
         return jsonify({"error":
                         "a contemplated risk and a late announcement "
@@ -248,6 +258,16 @@ def api_shock():
                 {"probability": 1.0 - p, "scenario": None},
                 {"probability": p, "scenario": scenario}], b)
             shocked = _world
+        # M68: the duration mode. Still a pure stateless pipe —
+        # solve_duration_surprise is deterministic given (world,
+        # scenario, believed_end, announced) — and it COMPOSES with the
+        # announcement (M65 measured that), so this branch takes both
+        # and must come before the surprise one. A belief equal to the
+        # truth delegates to the ordinary solve, bit-exact (M66).
+        elif believed_end is not None:
+            shot = shock.solve_duration_surprise(
+                _world, scenario, int(believed_end),
+                int(announced) if announced is not None else 1)
         # M37: the surprise mode. The pipe stays pure and stateless —
         # solve_surprise is deterministic given (world, scenario,
         # announced), exactly like the ordinary plan -> apply -> solve.
