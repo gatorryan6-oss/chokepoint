@@ -819,13 +819,23 @@ let applySeq = 0;
 async function applyMods() {
   renderMods();
   if (state.mods.length === 0) {
+    /* M68.5: an empty list SUPERSEDES any solve still in flight, exactly
+       as a newer click does below — without this, a slow reply (a hedge
+       is ~2.5 s, a roll ~29 s) lands after CLEAR ALL and paints the
+       whole shocked world back over an empty shock list */
+    ++applySeq;
     state.shocked = null;
-    /* M68: the MISJUDGED stamp describes a solve, and with no shocks
-       there is none — so it comes down, and the second ink leaves the
-       baseline with it (DESIGN.md: the alarm ink never prints on the
-       undisturbed world). The belief itself stays selected, like every
-       other knowledge control, for the next shock to be solved under. */
+    /* M68 / M68.5: every knowledge stamp describes a solve, and with no
+       shocks there is none — so they ALL come down, and the second ink
+       leaves the baseline with them (DESIGN.md: the alarm ink never
+       prints on the undisturbed world). The knowledge controls stay
+       selected, for the next shock to be solved under. A new stamp needs
+       its line here: test_an_emptied_shock_list_takes_every_knowledge_
+       stamp_down reads the template's stamps and checks. */
+    updateSurpriseBadge(null);
     updateMisjudgedBadge(null);
+    updateHedgedBadge(null);
+    updateRolledBadge(null);
     setMode("baseline");
     setStatus("");
     renderMods();

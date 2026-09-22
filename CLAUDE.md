@@ -1562,8 +1562,14 @@ follow-up, not built).
 belief is a parameter of the question (`VALID_OPS` still 8) — knowledge
 controls live in their own console rows, never in `state.mods`. **An
 emptied shock list must take every knowledge stamp down**, or the alarm
-ink prints on the undisturbed baseline: M68's does; **SURPRISE, HEDGED
-and ROLLED still do not** (pre-existing, logged in M68's entry, waiting
-for the human). **Run everything under `.venv\Scripts\python.exe`** —
+ink prints on the undisturbed baseline: M68's did; **SURPRISE, HEDGED
+and ROLLED did not until M68.5** (the human's yes, 2026-09-21), which
+also made an emptied list SUPERSEDE a solve still in flight
+(`++applySeq`) — without it a slow reply landed after CLEAR ALL and
+painted the whole shocked world back over an empty chip list (measured:
+a 37,091.3 bill beside zero chips). **A new knowledge stamp needs its
+`update<Name>Badge(null)` in `applyMods`' empty-list branch**;
+`test_an_emptied_shock_list_takes_every_knowledge_stamp_down` reads the
+template's stamps and fails by name if one is missing. **Run everything under `.venv\Scripts\python.exe`** —
 bare `python` on this machine is the system interpreter with scipy
 1.18.0, not the venv's 1.18.1.

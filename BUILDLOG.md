@@ -18,6 +18,16 @@ Entry format:
 
 ## Current state
 
+- **M68.5 IS DONE (2026-09-21), on the human's yes: every knowledge
+  stamp comes down when the shock list empties** — SURPRISE, MISJUDGED,
+  HEDGED and ROLLED — and an emptied list now SUPERSEDES a solve still
+  in flight. That second door was worse than the stamps: measured on the
+  unfixed code, CLEAR ALL during a hedged solve let the late reply paint
+  a 37,091.3 bill and a shocked map back over an EMPTY chip list. Pinned
+  by a test written first and proved to fire twice; driven live across
+  all four stamps and both races, zero console messages. **Phase 14
+  stays complete; STOPPED for the human's confirmation before Phase
+  15.**
 - **M68 IS DONE (2026-09-21) AND PHASE 14 IS COMPLETE — STOPPED for the
   human's confirmation before Phase 15.** The console asks "the world
   expects this to last: [as long as it does / until month N]", runs
@@ -31,7 +41,7 @@ Entry format:
   **One OPEN BUG, pre-existing, waiting for the human: the SURPRISE /
   HEDGED / ROLLED stamps stay printed in the alarm ink after CLEAR ALL**
   (DESIGN.md's reserved ink on the baseline) — M68 fixed only its own
-  stamp (rule 3). Also logged: M24's `freight_before` subtracts the
+  stamp (rule 3). **CLOSED at M68.5, on the human's yes.** Also logged: M24's `freight_before` subtracts the
   shocked world's carry (not on screen). Offered, not built: the regret
   against the no-belief twin on screen.
 - **M67 IS DONE (2026-09-20): being wrong about how long a shock lasts
@@ -7172,3 +7182,67 @@ STOPS HERE for the human's confirmation before Phase 13.**
     and the launch config already use the venv; every figure and test
     in this entry ran under `.venv\Scripts\python.exe`. A quick test run
     under bare `python` passed and was discarded for that reason.
+
+
+## 2026-09-21 — M68.5: every knowledge stamp comes down (the bug M68 found, fixed on the human's yes)
+
+- Shipped: `applyMods`' empty-list branch (`static/map.js`) now (1)
+  SUPERSEDES any solve still in flight (`++applySeq`, exactly what a
+  newer click already did) and (2) takes all FOUR knowledge stamps down
+  — SURPRISE, MISJUDGED, HEDGED, ROLLED — by calling each
+  `update<Name>Badge(null)`. One new test,
+  `test_an_emptied_shock_list_takes_every_knowledge_stamp_down`: it reads
+  the template's `.warn` stamps and requires, for each, an
+  `update<Name>Badge` in `map.js` that the empty-list branch calls with
+  null, plus the supersede. **Written first and PROVED TO FIRE twice**:
+  red on the unfixed code at the supersede check, red again at SURPRISE
+  with only the supersede line in, green after the full fix. Suite
+  **346 passed, 5 skipped** (was 345; +1), in **10 min 39 s** — against
+  M68's 5 min 18 s on the same machine the same day, so the suite's
+  runtime varies by 2x and neither figure is "the" duration; launch it
+  detached either way. `verify.py --restart` PASS, run after the suite.
+- **The human said yes (2026-09-21)** to the M68.5 that M68 proposed.
+  The fix touches three shipped milestones (M37, M41, M49), which is
+  why it waited for the answer (rule 3) instead of riding in M68.
+- **A SECOND DOOR, found by reading before fixing and reproduced before
+  it was believed.** The empty-list branch never bumped `applySeq`, so a
+  solve still in flight when CLEAR ALL was pressed was ACCEPTED when it
+  landed. Measured on the unfixed code: CLEAR ALL half a second into a
+  hedged solve, and six seconds later the header read **37,091.3
+  (+735)**, the map was in shocked mode, HEDGED was lit — and the chip
+  list was EMPTY. Worse than a stray stamp: the whole page showed a
+  shock its own list said was not there. Included under the same yes
+  because it is the same symptom (the shocked state back after CLEAR
+  ALL) through a second path, and flagged here so it reads as a
+  decision rather than a silent extension.
+- **Driven live on the fixed code** (fresh load, `hormuz_2026_timed`):
+  SURPRISE + MISJUDGED lit together (42,372.7) → CLEAR ALL → no stamp,
+  36,356.3, both controls still selected; HEDGED (37,091.3) → cleared;
+  ROLLED (37,858.4) → cleared; **the race under the hedge AND under the
+  roll** — each late reply arrived (200 OK in the network log) and was
+  discarded, and the page stayed on the baseline with an empty status.
+  **Zero console messages of any kind.** HEDGED was reproduced live on
+  the unfixed code this time (M68 had only read it); ROLLED's pre-fix
+  behaviour was not driven — it shares the path, and was driven after.
+- Deferred: nothing new. M68's offer (the regret against the no-belief
+  twin, on screen) still stands, unbuilt.
+- Open bugs: none known. Left as they are, deliberately, and recorded
+  so they are decisions: (a) a REFUSED request (400) still leaves the
+  last good solve on screen WITH its stamps — consistent, since the
+  stamps describe what the map shows; (b) the "baseline" VIEW button
+  with a shock still loaded keeps the stamps up (read, not driven) —
+  the console still holds that shocked solve.
+- Decisions:
+  * **Four explicit calls, not a class-driven "hide every `.warn`"
+    helper.** Each stamp keeps following its own function (the M37/M41
+    rule — the badge follows the server's answer, and "no solve" is an
+    answer of null), and the test makes a fifth stamp's omission fail
+    BY NAME.
+  * **The test reads `map.js` and the template as TEXT**, because the
+    console has no JS runner; the precedent is M62.5's markup grep. It
+    is tied to the branch's shape (`if (state.mods.length === 0) {` to
+    its first `return;`), so a refactor makes it fail loudly rather
+    than pass silently.
+  * **The roll took 9.7 s here** against the console's "about half a
+    minute" (M49 measured ~29 s). The warning text was not changed: it
+    was measured once, and a slower machine should still be warned.

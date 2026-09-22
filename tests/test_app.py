@@ -1435,3 +1435,49 @@ def test_the_duration_control_ships_and_the_explainer_names_the_mode(client):
         "stamp, the server's answer")
     assert "DURATION MODE" in FORESIGHT_EXPLAINER
     assert "same-true-window twin" in FORESIGHT_EXPLAINER
+
+
+# ===================================================================== #
+#  M68.5 — an emptied console takes every knowledge stamp down
+# ===================================================================== #
+
+def test_an_emptied_shock_list_takes_every_knowledge_stamp_down():
+    """DESIGN.md reserves the alarm ink for SHOCKED states, and every
+    knowledge stamp prints in it. From M37 to M68 a stamp was lit by a
+    solve's answer and never taken down when the shock list emptied, so
+    CLEAR ALL left SURPRISE / HEDGED / ROLLED printed over the
+    undisturbed baseline (found by driving M68, whose MISJUDGED stamp
+    made the same mistake). And a SECOND door: the empty-list branch did
+    not supersede a solve still in flight, so a slow reply landing after
+    CLEAR ALL painted the whole shocked world back — measured at M68.5,
+    a hedged bill of 37,091.3 on screen beside zero chips.
+
+    The console has no JS test runner, so this pins the rule where it
+    lives (the M62.5 markup-grep precedent): every `.warn` stamp in the
+    template has an `update<Name>Badge` in map.js, and applyMods'
+    empty-list branch both bumps `applySeq` and calls each one with
+    null. A fifth knowledge mode that forgets either fails here."""
+    html = (ROOT / "templates" / "map.html").read_text(encoding="utf-8")
+    js = (ROOT / "static" / "map.js").read_text(encoding="utf-8")
+    stamps = re.findall(r'class="console-label warn" id="([a-z]+)-badge"',
+                        html)
+    assert {"surprise", "misjudged", "hedged", "rolled"} <= set(stamps), (
+        f"expected the four knowledge stamps in the template, found "
+        f"{stamps}")
+
+    start = js.index("if (state.mods.length === 0) {",
+                     js.index("async function applyMods"))
+    branch = js[start:js.index("return;", start)]
+    assert "++applySeq" in branch, (
+        "applyMods' empty-list branch must supersede any solve still in "
+        "flight (++applySeq), or a slow reply lands after CLEAR ALL and "
+        "paints the shocked world back over an empty shock list")
+    for name in stamps:
+        fn = f"update{name.capitalize()}Badge"
+        assert f"function {fn}(" in js, (
+            f"the {name!r} stamp has no {fn}() in static/map.js — every "
+            "knowledge stamp follows the server's answer through one")
+        assert f"{fn}(null)" in branch, (
+            f"applyMods' empty-list branch never calls {fn}(null), so the "
+            f"{name.upper()} stamp stays printed in the alarm ink over the "
+            "undisturbed baseline after CLEAR ALL")
