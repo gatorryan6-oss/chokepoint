@@ -18,6 +18,15 @@ Entry format:
 
 ## Current state
 
+- **PHASE 15 IS SCOPED (2026-10-20): data hardening round 4, chosen by
+  the human from a four-option hand.** `chokepoint_phase15_kickoff.md`
+  drafted, NOT yet reviewed; M69–M71. The headline is the crude
+  `inelastic core` stop-price (1,000/t recalled, copied to 31 nodes,
+  the census's top by a wide margin, load-bearing only under
+  `hormuz_closed`) — expected to land as a sourced BAND plus a SWEEP of
+  every published headline, not a figure. Found at scoping: the UK and
+  india carry the IDENTICAL recalled crude production (34.8568), to be
+  verified first at M69. Next: review the spec, ship r2, then M69.
 - **M68.5 IS DONE (2026-09-21), on the human's yes: every knowledge
   stamp comes down when the shock list empties** — SURPRISE, MISJUDGED,
   HEDGED and ROLLED — and an emptied list now SUPERSEDES a solve still
@@ -7246,3 +7255,60 @@ STOPS HERE for the human's confirmation before Phase 13.**
   * **The roll took 9.7 s here** against the console's "about half a
     minute" (M49 measured ~29 s). The warning text was not changed: it
     was measured once, and a slower machine should still be warned.
+
+
+## 2026-10-20 — Phase 15 scoped: data hardening round 4 — the price of the last tonne (no milestone; spec drafted, awaiting review)
+
+- Shipped: `chokepoint_phase15_kickoff.md`. No code, no dataset change —
+  a scoping session. **Phase 15 is DATA HARDENING ROUND 4**, chosen by
+  the human from a four-option hand ("a") — over risk aversion and the
+  objective, dreading two things at once, and floating storage — the
+  item the Phase 14 spec's §5 said should be Phase 15's first
+  consideration, because M64 re-aimed the census precisely to aim it.
+  The phase runs **M69–M71** (census confirmed + hunt with a STOP; the
+  data; the re-run and a new SWEEP), with no console and no engine
+  milestone — the Phase 12 precedent.
+- **THE SCOPING MEASUREMENT, read off the committed census this
+  session.** Of 77 recollection leaves, the top fifteen of twenty are
+  ONE decision copied 31 times: the crude `inelastic core` stop-price,
+  1,000/t recalled since M19.5, at 17.5k–18.4k per node and 18,491.23
+  as a group — and ONLY under `hormuz_closed` (0.00 in the baseline and
+  under `hormuz_2026`). DATA_NOTES M19.5 already says the core's stop
+  has NEVER been observed and the sourced record is a FLOOR (~$815/t,
+  2011–2013), so the honest expected outcome is **a sourced BAND and a
+  SWEEP of every published headline across it**, not a figure; the
+  carried value is the human's choice at the M69 stop. The second block
+  is remembered crude PRODUCTION (norway 17,817.50, the highest
+  non-tranche leaf and monotone across all three worlds; argentina,
+  the UK, india, australia, europe_med, turkey, ukraine), with M58's
+  failed hunt recorded against it (STEO 3d folds them away; EIA IES
+  changed its addressing; the Energy Institute workbook is crude+NGL).
+- **A SUSPECTED DATA BUG, found at scoping and put at the front of
+  M69**: `united_kingdom.production.crude_oil` and
+  `india.production.crude_oil` carry the IDENTICAL recollection,
+  34.8568 Mt/yr (`data/world.json` lines 2050 and 4016) — a copied
+  value, not a coincidence, and both leaves rank (6,935.63 / 6,917.04).
+  The Phase 12 precedent is the OECD Europe double count, found by a
+  review and confirmed at M56.
+- Also in the round, each with its rule in the spec: the four LNG
+  `switchable` stop-prices (303.01 recalled, 4,059.66 as a group,
+  identical under both shocks); the TEN unsourced LNG opening levels
+  (M60 measured they decide WHICH tank, never HOW MUCH — realism in the
+  dataset, not a different answer, said so); argentina's missing tank
+  (storage capacity, never send-out); the LNG consumption
+  recollections, gated by the 0.5% world-total reconciliation; and the
+  overland commodity SPLIT on the four `share 1.0` corridors — a
+  curation choice for the human, never narrowed silently, and moved as
+  a set if at all (M58.9's lesson).
+- **Two things the spec names as STOP-and-report rather than pins to
+  move**: M67's like-with-like tripwire and M61's location guard. And
+  one new data product: the `band` on a tranche-value leaf (loader-
+  accepted, solver-ignored) with `snapshots/stop_price_sweep.json` read
+  off it, so the sweep lives in the data and not in a tool's constant.
+- Deferred to Phase 16, carried in the spec's §5: risk aversion and
+  the objective; dreading two things at once; floating storage;
+  revisions before a believed end; the fixed-total pooling premium; the
+  regret on screen (M68's offer, still open); M24's `freight_before`.
+- Open bugs: none. Nothing in the repo changed this session but this
+  file and the new spec. **Next: the spec review (the r2 step every
+  phase since 10 has had), then M69.**
