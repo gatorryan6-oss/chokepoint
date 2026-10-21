@@ -1,0 +1,62 @@
+{
+ "what": "M69(f): commodity splits per overland corridor, from operator and national statistics, against the model's flows",
+ "corridors": {
+  "caspian__china": {
+   "ceiling_mt": 28.0,
+   "model": "16.0 crude + 12.0 grain, at the ceiling (M59)",
+   "sources": {
+    "ktz_dostyk_2025": {
+     "title": "KTZ press release 05-12-2025: transportation through Dostyk-Alashankou increased 6%",
+     "url": "https://railways.kz/en/news2025/transportation-through-dostyk-alashankou-junction-increased-6/",
+     "retrieved": "2026-10-21",
+     "says": "Jan-Nov 2025: 17.8 Mt through the junction; exports to China 9.2 Mt (+10%); imports 4.8; ore 6.2 Mt; OIL CARGO 322,800 t (+35.6%); compound feed 522,400 t; no grain or coal figure"
+    },
+    "ktz_grain_2025": {
+     "title": "KTZ press release 24-06-2025: grain cargo to China",
+     "url": "https://railways.kz/en/news2025/perevozka-zheleznodorozhnym-transportom-zernovyh-gruzov-v-knr-vy/",
+     "retrieved": "2026-10-21",
+     "says": "Jan-May 2025: 1.6 Mt of grain cargo (grain, flour, compound feed) toward China (+46%); GRAIN alone 328 kt — Altynkol 155 kt, Dostyk 173 kt"
+    }
+   },
+   "reading": "oil by rail to China ~0.35 Mt/yr (Dostyk, annualised) and grain ~0.8 Mt/yr (both crossings, annualised from five months) on a corridor moving ~30 Mt/yr: crude and grain are 3-4% of what crosses, and the model routes 28 Mt of them.",
+   "implied_share_from_throughput": 0.038
+  },
+  "caspian__europe_med": {
+   "ceiling_mt": 37.3,
+   "model": "20.6 Mt of Caspian crude west through Georgia (M59)",
+   "sources": {
+    "geostat_rail_2025": {
+     "title": "National Statistics Office of Georgia — Main Indicators of Railway (2025), 04.03.2026",
+     "url": "https://geostat.ge/media/77226/Main-Indicators-of-Railway---2025.pdf",
+     "retrieved": "2026-10-21",
+     "says": "2025 rail freight 13.3 Mt (-3.0%): 7.9% domestic, 34.7% international, 57.5% transit; coke and refined petroleum products 36.4% of the total and 38.2% of transit; incoming international: refined petroleum 47.3%, agriculture/hunting/forestry 6.8%; transit destinations Netherlands 13.4%, Turkey 10.8%, China 6.6%; CRUDE PETROLEUM is not a reported category"
+    }
+   },
+   "reading": "the whole Georgian railway carried 13.3 Mt in 2025 and its oil is REFINED PRODUCTS; the model's 20.6 Mt of crude on this lane exceeds the railway's entire traffic",
+   "refined_products_transit_mt": 2.92
+  },
+  "caspian__turkey": {
+   "ceiling_mt": 5.0,
+   "sources": {
+    "geostat_rail_2025": "transit to Turkey 10.8% of 7.65 Mt = ~0.83 Mt of ALL goods"
+   },
+   "reading": "no commodity split for the BTK leg; all Georgian transit to Türkiye is under 1 Mt"
+  },
+  "russia__china": {
+   "ceiling_mt": 43.9,
+   "sources": {
+    "seanews_rzd_10m_2025": {
+     "title": "SeaNews 28-11-2025, 'Russia-China cross-border rail traffic, 10 months 2025', citing RZD",
+     "url": "https://seanews.ru/en/2025/11/28/en-russia-china-cross-border-rail-traffic-10-months-2025",
+     "retrieved": "2026-10-21",
+     "says": "33.6 Mt total (-1.3%); exports 31.6 Mt; coal 13.7 Mt (43% of exports); Zabaikalsk 17 Mt (coal 4.7, iron ore 3.8, timber 2.1, paper 1.6, fertiliser 1.4); Grodekovo 7.2; Nizhneleninskoye 5.3; Kamyshovaya 2.0 incl. OIL AND PRODUCTS 192 kt; grain NOT reported"
+    }
+   },
+   "reading": "oil by rail to China is reported at one crossing (0.19 Mt in ten months); grain is not reported — a FAILED hunt for the grain split"
+  },
+  "canada__united_states": {
+   "note": "commodity-matched at M59 (CER crude rail + StatCan grain loadings); nothing hunted"
+  }
+ },
+ "decision_for_the_human": "the four corridors' modelled_share (1.0 today). What exists is throughput BY commodity, not a published capacity share; narrowing is curation (M8's pattern) and moves as a SET (M58.9) or not at all."
+}

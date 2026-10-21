@@ -1,0 +1,139 @@
+{
+ "what": "M69(e): the LNG set — four consumption figures, Argentina's tank, and the opening levels the record allows",
+ "consumption_2025_imports_mt": {
+  "src_id": "giignl_2026",
+  "title": "GIIGNL Annual Report 2026 Edition, 'LNG imports in 2025' (p.9; Source: GIIGNL, Kpler)",
+  "url": "https://www.americaslngsummit.com/media/anfhb5t1/2026-giignl-annual-report.pdf",
+  "retrieved": "2026-10-21",
+  "values": {
+   "turkey": 12.0,
+   "brazil": 1.9,
+   "mexico": 0.4,
+   "argentina": 1.0
+  },
+  "carried_today": {
+   "turkey": 11.2423,
+   "brazil": 1.499,
+   "mexico": 1.499,
+   "argentina": 0.7495
+  },
+  "world_total_2025": 427.9,
+  "note": "the dataset's `consumption lng` at an importer IS its LNG imports; the four were recollection. Net change +0.31 Mt on a 427.9 world; M70 re-runs the 0.5% reconciliation against eia_lng_2025 before carrying."
+ },
+ "argentina_tank": {
+  "src_id": "giignl_2026",
+  "says": "terminal table (p.28, AMERICAS): 'Argentina Escobar — Excelerate Expedient (FSRU), Offshore, tanks -, total capacity 125,000 liq m3, 6 vaporizers, 6.1 MTPA, start-up 2011; Owner Excelerate Energy, charterer UTE Escobar (50% Enarsa, 50% YPF)'; p.27: 'YPF and Enarsa continue to jointly operate the Escobar FSRU-based LNG import terminal ... now extended until January 2029'",
+  "cap_m3": 125000,
+  "cap_mt": 0.0525,
+  "measure": "STORAGE capacity (liq m3), never the 6.1 MTPA send-out",
+  "why_m28_missed_it": "the row's country/site label sits on its own line in the PDF text, above the vessel row; the M28 regex expected them together. The parse coverage field counted three wrapped rows and not this one — a gap in the instrument, logged.",
+  "note": "Bahía Blanca appears on the GIIGNL map list (p.37) but has no terminal-table row: not staged. The fleet table (p.22) gives the vessel 150,900 m3; the TERMINAL table's 125,000 is carried, as the other twelve were."
+ },
+ "openings": {
+  "basis": "gas day 2025-12-31, the dataset's December 2025 closing basis (M31: JODI December 2025 opened japan and korea)",
+  "europe": {
+   "src_id": "gie_alsi",
+   "title": "GIE ALSI (Aggregated LNG Storage Inventory) — LNG in tank by country, daily; the site's own JSON endpoint (https://alsi.gie.eu/api?country=XX&from=&to=), read from the page in the browser",
+   "retrieved": "2026-10-21",
+   "unit": "thousand m3 LNG; converted at 0.42 t/m3 (M31's band bottom, the same factor as the capacities)",
+   "per_country_k_m3": {
+    "BE": 421.59,
+    "DE": 240.1,
+    "FR": 484.11,
+    "FI": 37.0,
+    "LT": 42.66,
+    "NL": 371.34,
+    "PL": 131.0,
+    "ES": 1872.07,
+    "IT": 621.36,
+    "GR": 193.86,
+    "HR": 89.2,
+    "PT": 354.82
+   },
+   "status": {
+    "BE": "C",
+    "DE": "C",
+    "FR": "C",
+    "FI": "C",
+    "LT": "C",
+    "NL": "C",
+    "PL": "C",
+    "ES": "C",
+    "IT": "E",
+    "GR": "C",
+    "HR": "C",
+    "PT": "C"
+   },
+   "eu_total_k_m3": 4859.1,
+   "check": "the twelve countries sum to 4,859.11 against the EU row's 4,859.1",
+   "node_map": "tools/m28_giignl_tanks.py (France -> europe_nw)",
+   "nodes": {
+    "europe_nw": {
+     "countries": [
+      "BE",
+      "DE",
+      "FR",
+      "FI",
+      "LT",
+      "NL",
+      "PL"
+     ],
+     "k_m3": 1727.8,
+     "opening_mt": 0.7257
+    },
+    "europe_med": {
+     "countries": [
+      "ES",
+      "IT",
+      "GR",
+      "HR",
+      "PT"
+     ],
+     "k_m3": 3131.31,
+     "opening_mt": 1.3152
+    }
+   },
+   "capacity_today_mt": {
+    "europe_nw": 2.0286,
+    "europe_med": 2.1813
+   },
+   "united_kingdom": {
+    "status": "NO DATA at the basis",
+    "says": "ALSI's 'GB' series is 'United Kingdom (Pre-Brexit)' and its 'GB*' series 'United Kingdom (Post-Brexit)' — both answer status N (no data) for 2025-12-30..2026-01-01; the Non-EU aggregate likewise. Grain and South Hook are listed as post-Brexit providers but report nothing for these days.",
+    "carried": "nothing — the UK store keeps its empty-floor opening"
+   }
+  },
+  "india_candidate": {
+   "src_id": "jodi_gas",
+   "retrieved": "2026-10-21",
+   "vintage": "GAS_world_NewFormat.zip, 2026-08-19",
+   "says": "IN CLOSTLV (closing stock level, natural gas, M3 unit = million m3) last reported 2024-09: 278.54",
+   "opening_mt_if_carried": 0.202,
+   "gap": "15 months before the basis; India has no underground gas storage, so the reading IS tank LNG, but it is stale. Staged as a CANDIDATE with the gap on its face (the M24 India precedent), not recommended."
+  },
+  "southeast_asia_candidate": {
+   "src_id": "jodi_gas",
+   "retrieved": "2026-10-21",
+   "says": "2025-12 CLOSTLV: Thailand 308, Philippines 62 (million m3; both assessment code 3); Indonesia 0; Singapore, Malaysia, Vietnam none",
+   "opening_mt_if_carried": 0.2683,
+   "gap": "partial coverage of a node that also holds Singapore and Malaysia; neither reporter has underground storage. Staged as a CANDIDATE, partial on its face."
+  },
+  "not_available": {
+   "china": "no CLOSTLV series in JODI-Gas",
+   "brazil": "no CLOSTLV series",
+   "mexico": "no CLOSTLV series",
+   "north_africa": "Egypt and Algeria report no CLOSTLV; Morocco reports 0 (no terminal)",
+   "turkey": "TR reports 5,276 million m3 at 2025-12, but that is underground storage (Silivri, Tuz Gölü) plus tanks — the underground-vs-terminal measure trap; refused"
+  },
+  "m60_reading": "M60 measured that where the precaution sits is a TIE: opening levels change WHICH tank, never HOW MUCH (12.537 Mt either way). These buy realism, not a different answer."
+ },
+ "switching_price": {
+  "status": "FAILED, with a reference point",
+  "src_id": "woodmac_switching_2023",
+  "title": "Wood Mackenzie, 'Will lower gas prices spark switching in Europe and Asia?', Lucas Schmitt, 20 March 2023",
+  "url": "https://www.woodmac.com/news/opinion/gas-switching-europe-asia/",
+  "retrieved": "2026-10-21",
+  "says": "'coal will struggle below a price of US$80 per tonne' ... 'that translates into gas switching prices of around US$10/mmbtu'; no Asian figure",
+  "reading": "Europe, 2023, coal-to-gas; the four switchable tranches are ASIAN buyers' gas-to-coal stop-prices in 2025. Not carried; M16's fallback (iii) at ~$6/MMBtu stands, now with a documented 2023 European figure above it."
+ }
+}

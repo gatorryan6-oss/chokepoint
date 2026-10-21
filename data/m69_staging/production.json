@@ -1,0 +1,139 @@
+{
+ "what": "M69(b)+(d): the crude production block, on the crude-only measure, from one route with national cross-checks",
+ "conversion": "Mt/yr = kb/d x 365 / 7.33 bbl/t / 1000; the UK carries its NATIVE tonnes (oil_annual_mt())",
+ "eia": {
+  "src_id": "eia_ies_2026",
+  "title": "EIA International Energy Statistics — crude oil including lease condensate, production (product 57, activity 1), annual, thousand barrels per day",
+  "url": "https://www.eia.gov/international/api/series_data/data (the page's own unauthenticated JSON API, read in a real browser and replayed; series INTL.57-1-<ISO>-TBPD.A)",
+  "retrieved": "2026-10-21",
+  "measure": "crude oil INCLUDING lease condensate, EXCLUDING NGLs — the dataset's M1 measure",
+  "tier": "government (EIA), fetched directly",
+  "how": "M56 recorded that the series ids had changed and said to re-open the route by capturing a live request. Done: the page's series_data call carries products32 and location32 bitmaps; products32 is base-32, one character per five product-activity indices with the HIGH bit of a character the LOWEST index (verified against the server's own echoed PA_BMI filter). The same route gives world liquids consumption (product 5, activity 2) back to 1980."
+ },
+ "nodes": {
+  "norway": {
+   "eia_kbd_2025": 1858,
+   "eia_mt": 92.5198,
+   "carried_today_mt": 89.6317,
+   "carried_src": "recollection",
+   "cross_check": {
+    "src_id": "sodir_shelf_2025",
+    "title": "Norwegian Offshore Directorate — Production figures December 2025 (20/01/2026); The Shelf in 2025 (updated 1/8/2026)",
+    "urls": [
+     "https://www.sodir.no/en/whats-new/news/production-figures/2026/production-figures-december-2025/",
+     "https://www.sodir.no/en/whats-new/publications/reports/the-shelf/the-shelf-in-2025/production-operating-fields-and-investments/"
+    ],
+    "retrieved": "2026-10-21",
+    "says": "total petroleum production in 2025 about 240.5 MSm3 o.e.: about 106.8 MSm3 o.e. of OIL, about 11.9 of NGL and condensate, about 121.8 of gas for sale; December 2025 liquids 1,962,000 b/d oil + 209,000 NGL + 19,000 condensate",
+    "arithmetic": "106.8e6 Sm3 x 6.2898 bbl/m3 / 365 = 1,840.6 kb/d of oil; plus ~19 kb/d of condensate = ~1,860, against EIA's 1,858 crude-including-lease-condensate: 0.1%",
+    "tier": "government regulator, read directly in the browser (the fetch tool is refused with 403)"
+   }
+  },
+  "united_kingdom": {
+   "eia_kbd_2025": 616,
+   "eia_mt": 30.6739,
+   "carried_today_mt": 34.8568,
+   "carried_src": "recollection",
+   "carry_native": {
+    "src_id": "desnz_et310_sep26",
+    "title": "DESNZ Energy Trends table 3.10 — Indigenous production, refinery receipts, imports and exports (monthly), September 2026 edition, published 29 September 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6aba691a8cb3c0580e50127b/ET_3.10_SEP_26.xlsx",
+    "retrieved": "2026-10-21",
+    "says": "2025 indigenous production (thousand tonnes): total 31,406.04 = crude oil 28,826.73 + NGLs 2,353.17 + feedstocks 226.14; 2024 crude 28,019.32",
+    "measure": "'crude oil' excludes NGLs (note 2: condensates and petroleum gases derived at ONSHORE treatment plants are NGLs) — the UK's crude stream, condensate produced offshore included",
+    "value_mt": 28.8267,
+    "unit": "Mt, native tonnes",
+    "cross_check": "EIA 616 kb/d = 30.67 Mt at 7.33 bbl/t; the 6% gap is the barrels-per-tonne of a light North Sea crude (~7.6), not a measure difference",
+    "tier": "government, accredited official statistics, fetched directly"
+   }
+  },
+  "india": {
+   "eia_kbd_2025": 581,
+   "eia_mt": 28.9311,
+   "carried_today_mt": 34.8568,
+   "carried_src": "recollection",
+   "cross_check": {
+    "src_id": "ppac_monthly_2025_11",
+    "title": "PPAC (Ministry of Petroleum & Natural Gas) — Monthly report on indigenous crude oil production, November 2025",
+    "url": "https://ppac.gov.in/download.php?file=rep_studies/1766474923_Indigenous_Crude_Oil_and_Petroleum_Products-Monthly_Report-November_2025.pdf",
+    "retrieved": "2026-10-21",
+    "says": "indigenous crude oil and condensate production during November 2025 was 2.3 MMT (-2.6% y/y); the production tables are images and could not be read",
+    "arithmetic": "2.3 MMT/month ~ 27.6 Mt/yr against EIA's 28.93: consistent",
+    "tier": "government, fetched directly; partial"
+   }
+  },
+  "argentina": {
+   "eia_kbd_2025": 794,
+   "eia_mt": 39.5375,
+   "carried_today_mt": 39.8363,
+   "carried_src": "recollection",
+   "cross_check": {
+    "src_id": "iapg_anual_2025",
+    "title": "IAPG, Estadísticas Anuales 2025 — Industria del Petróleo y Gas en Argentina (Fuente: SIPG / Secretaría de Energía)",
+    "url": "https://iapg.org.ar/estadisticas/anuales/ESTADISTICAS_ANUALES_2025.pdf",
+    "retrieved": "2026-10-21",
+    "says": "producción de petróleo 2025: 46,983,347 m3 (serie 1970-2025, p.4) / 46,972,143 m3 (primaria + secundaria, p.6); 2024 41,691,990; no convencional 2025 29,387,352; '(*) Incluye gasolina'",
+    "arithmetic": "46.98e6 m3 x 6.2898 / 365 = 809.6 kb/d against EIA's 794: 2% apart, the 'incluye gasolina' (natural gasoline) the likeliest residue",
+    "tier": "named industry publication of the government's own series, fetched directly"
+   }
+  },
+  "australia": {
+   "eia_kbd_2025": 246,
+   "eia_mt": 12.2497,
+   "carried_today_mt": 14.9386,
+   "carried_src": "recollection",
+   "failed": {
+    "title": "Australian Petroleum Statistics — Data Extract December 2025",
+    "url": "https://www.energy.gov.au/sites/default/files/2026-02/australian_petroleum_statistics_-_data_extract_december_2025.xlsx",
+    "note": "two direct pulls timed out (0 bytes in 150 s each); data.gov.au under maintenance until 2026-10-22. EIA's crude-only figure is carried; the workbook is a retry item."
+   }
+  },
+  "turkey": {
+   "eia_kbd_2025": 125,
+   "eia_mt": 6.2244,
+   "carried_today_mt": 4.9795,
+   "carried_src": "recollection",
+   "cross_check": {
+    "src_id": "alomaliye_2026_01_07",
+    "title": "Alomaliye.com, 'Yerli Petrol Üretimi 2025'te Yüzde 26 Arttı' (7 January 2026), reporting the Ministry of Energy's figures",
+    "url": "https://www.alomaliye.com/2026/01/07/yerli-petrol-uretimi-2025te-yuzde-26-artti-dogal-gaz-yuzde-39-yukseldi/",
+    "retrieved": "2026-10-21",
+    "says": "yurt içi petrol üretimi 2025'te 47,9 milyon varil (2024: 38,0); günlük rekor 135,671 varil (25 Nisan 2025)",
+    "arithmetic": "47.9e6 / 365 = 131.2 kb/d against EIA's 125: 5% apart",
+    "tier": "press report of a ministry statement, fetched directly; the ministry's page and MAPEG's statistics page render empty"
+   }
+  },
+  "ukraine": {
+   "eia_kbd_2025": 31,
+   "eia_mt": 1.5437,
+   "carried_today_mt": 2.4898,
+   "carried_src": "recollection"
+  },
+  "qatar": {
+   "eia_kbd_2025": 1297,
+   "eia_mt": 64.5846,
+   "carried_today_mt": 64.734,
+   "carried_src": "recollection"
+  },
+  "europe_med": {
+   "eia_kbd_2025_by_member": {
+    "Italy": 84,
+    "Spain": "(s), under 0.5",
+    "Greece": 1.5,
+    "Portugal": 0,
+    "Croatia": 9,
+    "Malta": 0,
+    "Cyprus": 0
+   },
+   "members": "the M28 tank map's europe_med list (tools/m28_giignl_tanks.py); France is mapped whole to europe_nw (DATA_NOTES M57), so its 10 kb/d is not here",
+   "eia_kbd_2025": 94.5,
+   "eia_mt": 4.7057,
+   "carried_today_mt": 9.9591,
+   "carried_src": "recollection"
+  }
+ },
+ "duplicate": {
+  "finding": "united_kingdom and india both carried 34.8568 Mt (= 0.70 Mb/d). The UK's sourced crude is 28.83 Mt (own statistics) / 30.67 (EIA); india's 28.93 (EIA). The figure fits NEITHER: not one copied from the other but a stale value standing in both places.",
+  "resolution": "both leaves replaced from sources at M70"
+ }
+}

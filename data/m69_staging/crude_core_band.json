@@ -1,0 +1,162 @@
+{
+ "what": "M69(c): the crude inelastic core's stop-price — a sourced FLOOR, a derived CEILING, the burden table they come from, and what each candidate does to the shipped shocks",
+ "carried_today": {
+  "value": 1000.0,
+  "src": "recollection",
+  "note": "M19.5: equals the old uniform penalty so the relabelling is visible; where the core stops has never been observed"
+ },
+ "floor": {
+  "value_per_t": 815.5,
+  "basis": "2011 Brent $111.26/bbl x 7.33 — the first $100+ year, during which world demand ROSE 1.2% (1.1 million b/d), non-OECD ~4%; sustained at $111.63 (2012) and $108.56 (2013)",
+  "kind": "OBSERVED: a price the whole world paid for three years while buying more. The core did not stop here.",
+  "srcs": {
+   "eia_tie_4550": {
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=4550",
+    "re_read": "2026-10-21",
+    "quote": "the spot price of Brent averaged $111.26 per barrel ... overall global demand rose by 1.2% (1.1 million bbl/d)"
+   },
+   "eia_tie_9530": {
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=9530",
+    "re_read": "2026-10-21",
+    "quote": "averaged $111.67 per barrel, slightly above the 2011 average of $111.26"
+   },
+   "eia_brent_annual": {
+    "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=A",
+    "re_read": "2026-10-21",
+    "values": {
+     "1980": 33.89,
+     "2008": 96.94,
+     "2011": 111.26,
+     "2012": 111.63,
+     "2013": 108.56,
+     "2024": 80.52,
+     "2025": 69.14
+    }
+   }
+  }
+ },
+ "burden_table": {
+  "definition": "world petroleum & other liquids consumption x crude price / world GDP (current US$)",
+  "inputs": {
+   "consumption_kbd": {
+    "values": {
+     "1980": 63137,
+     "2008": 86894,
+     "2011": 89606,
+     "2012": 90923,
+     "2013": 92497,
+     "2024": 103110,
+     "2025": 104400
+    },
+    "src_1980_2024": "EIA IES product 5 activity 2 (INTL.5-2-WORL-TBPD.A), fetched 2026-10-21",
+    "src_2025": "EIA STEO Table 3a, August 2026 edition, world consumption 2025 annual 104.40 Mb/d, fetched 2026-10-21"
+   },
+   "price_usd_bbl": {
+    "values": {
+     "1980": 33.89,
+     "2008": 96.94,
+     "2011": 111.26,
+     "2012": 111.63,
+     "2013": 108.56,
+     "2024": 80.52,
+     "2025": 69.14
+    },
+    "src_1980": "EIA U.S. crude oil imported acquisition cost by refiners, annual (R1300____3), fetched 2026-10-21 — no Brent series exists for 1980; a US import price",
+    "src_2008_2025": "eia_brent_annual"
+   },
+   "gdp_current_usd": {
+    "values": {
+     "1980": 11479787747421.4,
+     "2008": 64378551514749.3,
+     "2011": 74388644404622.5,
+     "2012": 76055253368044.6,
+     "2013": 78171001460419,
+     "2024": 111669432109121,
+     "2025": 118350166039396
+    },
+    "src": "World Bank API NY.GDP.MKTP.CD, country WLD, lastupdated 2026-10-08, fetched 2026-10-21"
+   }
+  },
+  "burden_pct_of_gdp": {
+   "1980": 6.8,
+   "2008": 4.78,
+   "2011": 4.89,
+   "2012": 4.87,
+   "2013": 4.69,
+   "2024": 2.71,
+   "2025": 2.23
+  },
+  "placeholder_1000_at_2025": "136.4 $/bbl = 4.39% of 2025 GDP"
+ },
+ "ceiling": {
+  "value_per_t": 1548.8,
+  "basis": "the 1980 burden (6.8% of world GDP, the highest share the world has ever spent on oil) applied to 2025 consumption and GDP: 211.3 $/bbl x 7.33",
+  "kind": "DERIVED, by historical precedent: beyond this the world would pay a larger share of its income for oil than it ever has. 1980 was followed by the only demand fall before 2008 (eia_perf_profiles: 2008-09 were 'the only decreases in world demand since 1983').",
+  "caveat": "a share-of-income precedent, NOT an observation of the core stopping"
+ },
+ "equal_burden_anchor": {
+  "value_per_t": 1096.6,
+  "basis": "the 2011-13 sustained regime's mean burden (4.82%) applied to 2025: 149.6 $/bbl x 7.33 — the price at which today's world would spend what it demonstrably sustained with demand growing",
+  "kind": "DERIVED; the floor re-expressed as a share of income",
+  "note": "the 1,000/t placeholder sits just under it"
+ },
+ "per_nation": {
+  "finding": "no source differentiates the core by nation; eia_wp_elasticities carries country elasticities, not stop-prices. The core stays ONE global block."
+ },
+ "stop_table": {
+  "what": "the shipped shocks re-solved with all 31 core values set to each candidate (tie-broken, full-year, today's world)",
+  "columns": [
+   "core $/t",
+   "baseline bill",
+   "baseline unmet",
+   "hormuz_closed bill",
+   "hormuz_closed unmet",
+   "hormuz_2026 bill",
+   "hormuz_2026 unmet",
+   "hormuz_2026_timed bill"
+  ],
+  "rows": [
+   [
+    815.5,
+    36356.26,
+    0.0,
+    328424.0,
+    411.539,
+    132581.2,
+    167.557,
+    38711.6
+   ],
+   [
+    1000.0,
+    36356.26,
+    0.0,
+    345482.2,
+    411.539,
+    132581.2,
+    167.557,
+    38711.6
+   ],
+   [
+    1096.6,
+    36356.26,
+    0.0,
+    354413.4,
+    411.539,
+    132581.2,
+    167.557,
+    38711.6
+   ],
+   [
+    1548.8,
+    36356.26,
+    0.0,
+    396222.1,
+    411.539,
+    132581.2,
+    167.557,
+    38711.6
+   ]
+  ],
+  "reading": "the value moves NOTHING in the baseline (prediction (i) confirmed before M70), nothing in hormuz_2026 or the timed 2026 event (the core never binds there — M64's depth rule), and ONLY the bill of hormuz_closed, where the unmet tonnage is identical at every value: the number prices a fixed shortfall, it does not change it. M67's asymmetry, M62's pooling premium and M40's implied fear therefore cannot move with it."
+ }
+}

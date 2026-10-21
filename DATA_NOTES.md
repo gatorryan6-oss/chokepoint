@@ -8095,3 +8095,216 @@ term, *same-true-window twin*. Solving the twin inside the same request
 (+~0.7 s, still stateless) would put the regret itself on screen; it is
 not built, because the spec asked for the minimal control, and it is
 offered to the human as a choice rather than slipped in.
+
+
+## M69 — sourcing pass 7: the census confirmed, then the hunt (2026-10-21)
+
+The Phase 15 opener. Nothing in `data/world.json` changed; everything
+below is staged in `data/m69_staging/` (regenerable by
+`python tools/m69_stage.py`), wired into nothing, and waits for the two
+choices the M69 stop puts to the human. Every figure carries the document
+actually read this session or the word recollection.
+
+### (a) The census, re-confirmed to the digit
+
+`python tools/m56_leverage.py --survey` reproduced M64's aim table
+(`hormuz_closed` 411.5392 Mt unmet / 29 biting tranche bounds;
+`hormuz_2026` 167.5574 / 14; `hormuz_2026_timed` 0.0000 / 0), and the
+census regenerated in 549 s (M64: 729 s) compares leaf for leaf with the
+committed file at a **worst leverage gap of 0.000e+00 over 77 leaves**;
+the two groups (crude core ×31: 18,491.2296; LNG switchable ×4:
+4,059.6553) are identical. The committed file was restored — only its
+`generated` and `seconds` fields had changed — and stays the artifact of
+record. M64's second rule, satisfied: the artifact still means what it
+says.
+
+### (b) The duplicate: the figure fit NEITHER country
+
+`united_kingdom.production.crude_oil` and `india.production.crude_oil`
+both carried **34.8568 Mt** (= 0.70 Mb/d). The UK's own statistics put
+2025 crude at **28,826.73 kt** (DESNZ Energy Trends ET 3.10, September
+2026 edition, downloaded directly; NGLs 2,353.17 kt reported separately)
+and EIA's crude-only series at 616 kb/d (30.67 Mt at 7.33 bbl/t — the 6%
+gap is a light North Sea barrel count, ~7.6 bbl/t, not a measure
+difference); India's at **581 kb/d (28.93 Mt)**, with PPAC's November 2025
+monthly report corroborating at 2.3 MMT a month. So the shared figure was
+not one country's value copied to the other: it was a stale number
+standing in both places. Both leaves are replaced from sources at M70.
+
+### (c) The crude core: a sourced FLOOR, a derived CEILING, and a burden table
+
+**The floor, re-read from the registry's own documents (not restated):**
+`eia_tie_4550` (2012-01-12): *"the spot price of Brent averaged $111.26
+per barrel ... overall global demand rose by 1.2% (1.1 million bbl/d)"*;
+`eia_tie_9530`: 2012 *"averaged $111.67 per barrel, slightly above the
+2011 average of $111.26"*; `eia_brent_annual` (re-read): 2011 111.26,
+2012 111.63, 2013 108.56, 2022 100.93, 2025 69.14. **Floor = 111.26 ×
+7.33 = 815.5 $/t** — OBSERVED: a price the whole world paid for three
+years while buying more. The core did not stop there.
+
+**The burden table** (world petroleum-and-other-liquids consumption ×
+crude price ÷ world GDP), every input fetched this session — consumption
+1980–2024 from EIA's International Energy Statistics (the route M56
+recorded as changed, re-opened by capturing the page's own JSON call in
+the browser and decoding its bitmaps against the server's echoed filter;
+the same route yields the crude-only production block in (d)), 2025 from
+STEO Table 3a (August 2026 edition, 104.40 Mb/d), prices from
+`eia_brent_annual` with 1980 from EIA's imported refiner acquisition cost
+($33.89 — no Brent series exists for 1980), GDP from the World Bank API
+(NY.GDP.MKTP.CD, WLD, last updated 2026-10-08):
+
+| year | consumption Mb/d | price $/bbl | world GDP $T | oil burden, % of GDP |
+|---|---|---|---|---|
+| 1980 | 63.14 | 33.89 (RAC) | 11.48 | **6.80** |
+| 2008 | 86.89 | 96.94 | 64.38 | 4.78 |
+| 2011 | 89.61 | 111.26 | 74.39 | 4.89 |
+| 2012 | 90.92 | 111.63 | 76.06 | 4.87 |
+| 2013 | 92.50 | 108.56 | 78.17 | 4.69 |
+| 2024 | 103.11 | 80.52 | 111.67 | 2.71 |
+| 2025 | 104.40 | 69.14 | 118.35 | 2.23 |
+
+**The ceiling = 1,548.8 $/t** (211.3 $/bbl × 7.33): the 1980 burden —
+the highest share of its income the world has ever spent on oil — applied
+to 2025 consumption and GDP. DERIVED by precedent, never an observation
+of the core stopping; what the precedent says is that 1980 was followed
+by the only demand fall before 2008 (`eia_perf_profiles`: 2008–09 were
+"the only decreases in world demand since 1983"). **An equal-burden
+anchor = 1,096.6 $/t** (149.6 $/bbl): the 2011–13 regime's mean burden
+(4.82%) at 2025 income — the floor re-expressed as a share of income. The
+1,000/t placeholder is 136.4 $/bbl = **4.39% of 2025 GDP**, just under
+that anchor.
+
+**Per-nation differentiation: none found.** `eia_wp_elasticities`
+carries country elasticities, not stop-prices; the core stays one global
+block.
+
+**What each candidate does to the shipped shocks** — the stop's own
+table, all 31 core values set together, today's world, tie-broken:
+
+| core $/t | baseline bill | `hormuz_closed` bill | its unmet Mt | `hormuz_2026` bill | its unmet | `hormuz_2026_timed` bill |
+|---|---|---|---|---|---|---|
+| 815.5 (floor) | 36,356.26 | 328,424.0 | 411.539 | 132,581.2 | 167.557 | 38,711.6 |
+| 1,000.0 (carried) | 36,356.26 | 345,482.2 | 411.539 | 132,581.2 | 167.557 | 38,711.6 |
+| 1,096.6 (anchor) | 36,356.26 | 354,413.4 | 411.539 | 132,581.2 | 167.557 | 38,711.6 |
+| 1,548.8 (ceiling) | 36,356.26 | 396,222.1 | 411.539 | 132,581.2 | 167.557 | 38,711.6 |
+
+The value moves **nothing** in the baseline (the spec's prediction (i),
+confirmed before M70), nothing in `hormuz_2026` or the timed 2026 event
+(the core never binds there — M64's depth rule), and only the **bill** of
+`hormuz_closed`, whose unmet tonnage is 411.539 Mt at every value: the
+number prices a fixed shortfall and does not change it. **M67's 23-to-1
+asymmetry, M62's pooling premium and M40's implied fear therefore cannot
+move with the core value at all** — the M71 sweep will show them flat
+across the band by construction, and the band's whole effect is on the
+severe-case bill: 328k to 396k, a spread of 20%, where the carried
+placeholder sits at 345k.
+
+### (d) The production block, on the crude-only measure
+
+One route for the block — EIA IES, "crude oil including lease
+condensate", 2025 annual, kb/d — with the national regulators as
+cross-checks where they could be read:
+
+| node | EIA 2025 kb/d | Mt at 7.33 | carried today (recollection) | national cross-check |
+|---|---|---|---|---|
+| norway | 1,858 | 92.53 | 89.63 | Sodir, Production figures December 2025 (20/01/2026): oil **106.8 MSm³** in 2025, NGL+condensate 11.9, gas 121.8 (total 240.5 MSm³ o.e.); 106.8 MSm³ × 6.2898 ÷ 365 = 1,840.6 kb/d of oil + ~19 condensate ≈ 1,860 — **0.1% from EIA**. Read in the browser; the fetcher gets 403 |
+| united_kingdom | 616 | 30.67 | 34.86 | DESNZ ET 3.10: crude **28,826.73 kt** — carried as NATIVE tonnes (`oil_annual_mt()`) |
+| india | 581 | 28.93 | 34.86 | PPAC monthly, Nov 2025: 2.3 MMT/month crude+condensate (tables are images) |
+| argentina | 794 | 39.54 | 39.84 | IAPG Estadísticas Anuales 2025 (SE data): **46,983,347 m³** (p.4; 46,972,143 on p.6), "incluye gasolina" — 809.6 kb/d, 2% above EIA |
+| australia | 246 | 12.25 | 14.94 | the APS December 2025 workbook timed out twice (0 bytes/150 s); retry at M70 |
+| turkey | 125 | 6.22 | 4.98 | Ministry via Alomaliye (7 Jan 2026): **47.9 million barrels** in 2025 (2024: 38.0) = 131 kb/d; MAPEG's page renders empty |
+| ukraine | 31 | 1.54 | 2.49 | no national figure since 2017 (Derzhstat confidentiality); Ukrnafta +3.77% |
+| europe_med | 94.5 (Italy 84, Croatia 9, Greece 1.5, Spain (s), Portugal 0) | 4.71 | 9.96 | the M28 tank map's membership; France is europe_nw's (M57) |
+| qatar | 1,297 | 64.59 | 64.73 | already matched to the digit — a source upgrade, no move |
+
+The measure is written down before use: crude oil INCLUDING lease
+condensate, EXCLUDING NGLs. The Energy Institute workbook (crude+NGL) was
+not used and was unreachable anyway (403).
+
+### (e) The LNG set
+
+- **Four consumption figures from GIIGNL 2026's import table** (p.9,
+  "LNG imports in 2025", Source GIIGNL/Kpler; world total 427.9 Mt):
+  turkey **12.0** (carried 11.24), brazil **1.9** (1.499), mexico **0.4**
+  (1.499), argentina **1.0** (0.7495). Net +0.31 Mt on a 427.9 world; M70
+  re-runs the 0.5% reconciliation against `eia_lng_2025` before carrying.
+- **Argentina's tank LANDED, and the M28 parser had missed it.** GIIGNL's
+  terminal table (p.28, AMERICAS): *Escobar — Excelerate Expedient (FSRU),
+  Offshore, total capacity 125,000 liq m³, 6 vaporizers, 6.1 MTPA,
+  start-up 2011, charterer UTE Escobar (50% Enarsa, 50% YPF)*; p.27: the
+  terminal lease "now extended until January 2029". **0.0525 Mt at 0.42
+  t/m³** — a STORAGE figure, never the send-out. The row's country and
+  site sit on their own line above the vessel row in the PDF text, which
+  the M28 regex did not expect; its coverage counter saw three wrapped
+  rows and not this one — a gap in the instrument, logged. Bahía Blanca
+  is on the map list only, no table row, not staged.
+- **The ten openings: two landed, two candidates, six refused with
+  reasons.** The European route is GIE's ALSI inventory (daily LNG in
+  tank by country, 10³ m³ LNG, read through the site's own JSON endpoint
+  from the page): gas day **2025-12-31** — BE 421.59, DE 240.1, FR 484.11,
+  FI 37, LT 42.66, NL 371.34, PL 131, ES 1,872.07, IT 621.36 (estimated),
+  GR 193.86, HR 89.2, PT 354.82 (all confirmed but IT); the twelve sum to
+  4,859.11 against the EU row's 4,859.1. By the M28 node map:
+  **europe_nw 1,727.80 ×10³ m³ = 0.7257 Mt**, **europe_med 3,131.31 =
+  1.3152 Mt**, both under their GIIGNL capacities (2.0286, 2.1813). The UK
+  reports no data in ALSI for those days (pre- and post-Brexit series
+  both N). India: JODI's last closing stock is **2024-09, 278.54 Mm³ =
+  0.202 Mt** — tank LNG (no underground storage) but fifteen months
+  stale; a candidate with the gap on its face, not recommended.
+  southeast_asia: Thailand 308 + Philippines 62 Mm³ at 2025-12 = 0.268 Mt,
+  partial (Singapore and Malaysia report nothing); a candidate, partial on
+  its face. China, Brazil, Mexico, Egypt/Algeria: no stock series. Türkiye
+  reports 5,276 Mm³ but that is underground storage plus tanks — the
+  measure trap, refused. M60's reading travels with all of these: an
+  opening decides WHICH tank, never HOW MUCH.
+- **The switching price: failed, with a reference point.** Wood Mackenzie
+  (20 March 2023, fetched): "coal will struggle below a price of US$80 per
+  tonne ... gas switching prices of around US$10/mmbtu" — Europe, 2023,
+  coal-to-gas, silent on Asia. The four Asian switchable tranches keep
+  M16's fallback (iii), 303.01/t, now with a documented 2023 European
+  figure above it.
+
+### (f) The overland splits — what actually crosses, against what the model routes
+
+| corridor | ceiling (M59) | the model routes | what the sources say crosses |
+|---|---|---|---|
+| caspian__china | 28.0 | 16.0 crude + 12.0 grain, at the ceiling | KTZ (05-12-2025): Jan–Nov 17.8 Mt through Dostyk, exports 9.2; **oil cargo 322,800 t**; KTZ (24-06-2025): Jan–May grain to China **328 kt** (Altynkol 155, Dostyk 173). Crude and grain ≈ 1.2 Mt/yr of ~30: **3–4%** |
+| caspian__europe_med | 37.3 | 20.6 Mt of crude west through Georgia | GeoStat (04.03.2026): the whole railway carried **13.3 Mt** in 2025; "coke and refined petroleum products" 36.4% of it (38.2% of transit, 7.65 Mt); **crude petroleum is not a reported category**. The model's crude on this lane exceeds the railway's entire traffic |
+| caspian__turkey | 5.0 | — | Georgian transit to Türkiye 10.8% of 7.65 Mt ≈ 0.83 Mt of ALL goods |
+| russia__china | 43.9 | crude + grain | RZD via SeaNews (28-11-2025): 33.6 Mt in ten months, coal 13.7; oil and products reported only at Kamyshovaya, **192 kt**; **grain not reported** — a failed hunt |
+| canada__united_states | 98.65 | — | commodity-matched at M59; nothing hunted |
+
+No source publishes a capacity SHARE by commodity; what exists is
+throughput by commodity, above. Narrowing `modelled_share` is curation
+(M8's pattern) and moves as a set (M58.9) or not at all — the human's
+second choice at the stop.
+
+### Failed hunts, recorded so they are not repeated
+
+Australia's APS workbook (timed out twice; data.gov.au down until
+2026-10-22; retry at M70); Ukraine's national figure (not published since
+2017); Türkiye's ministry page and MAPEG (empty); PPAC's FY total (image
+tables; OCR would be needed); a 2025 Asian switching price (only the 2023
+European figure readable); JODI openings for CN/BR/MX/EG/DZ (no series)
+and TR (underground storage); the UK in ALSI (no data); the Energy
+Institute workbook (403); the Russia–China grain split (RZD omits grain);
+Sodir and the Energy Institute through the fetch tool (403 — Sodir was
+read in the browser).
+
+### THE STOP — two choices for the human
+
+1. **The crude core's carried value.** Keep 1,000 (recollection, now
+   bracketed by a sourced band 815.5–1,548.8 and said so), or move to a
+   sourced anchor: the observed floor 815.5, or the equal-burden anchor
+   1,096.6 (derived). Whatever is chosen, the band rides on the leaf and
+   M71 sweeps every headline across it — which the stop table already
+   shows will move only `hormuz_closed`'s bill.
+2. **The overland shares.** Leave the four corridors at 1.0 with the
+   measured throughput on each edge's face, or narrow them as a set off
+   the table in (f) — e.g. caspian__china at the 3–4% the operator's own
+   commodity figures imply — and re-baseline once at M70.
+
+Reported, not asked: the duplicate was a stale figure in both places;
+every production figure in the block landed on the crude-only measure
+(Australia from EIA only); two European openings landed and the UK's did
+not; argentina gets a 0.0525 Mt tank; all failed hunts above.

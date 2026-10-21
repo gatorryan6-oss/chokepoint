@@ -18,6 +18,27 @@ Entry format:
 
 ## Current state
 
+- **M69 IS DONE (2026-10-21) AND THE BUILD IS STOPPED AT ITS STOP
+  CLAUSE, waiting for the human's two choices.** The census is confirmed
+  to the digit (worst gap 0.0 over 77 leaves). The duplicate was a stale
+  figure in BOTH places (UK 28.83 Mt from its own statistics; india 28.93
+  from EIA). The crude core lands as a BAND — floor **815.5 $/t**
+  (observed: 2011's $111.26 with demand +1.2%), ceiling **1,548.8**
+  (derived: the 1980 world oil burden, 6.80% of GDP, at 2025 income),
+  anchor 1,096.6 — and the stop table shows it moves ONLY
+  `hormuz_closed`'s bill (328k–396k; unmet 411.539 at every value) and
+  nothing in the baseline, `hormuz_2026` or the timed event. The whole
+  production block landed on the crude-only measure from EIA's
+  International Energy Statistics (the route M56 logged as changed,
+  re-opened in the browser), Norway's regulator agreeing to 0.1%.
+  Argentina's 125,000 m³ Escobar FSRU landed (the M28 parser had missed
+  it); two European LNG openings landed from GIE ALSI (europe_nw 0.7257
+  Mt, europe_med 1.3152); the Kazakhstan–China corridor carries 3–4%
+  crude and grain where the model routes 28 Mt of them. **Choices:** (1)
+  the core's carried value — keep 1,000 inside the band, or 815.5, or
+  1,096.6; (2) the overland shares — leave 1.0 or narrow as a set.
+  Staged in `data/m69_staging/` (`tools/m69_stage.py`); memo in
+  DATA_NOTES M69. Next: M70 after the answers.
 - **PHASE 15 IS SCOPED (2026-10-20): data hardening round 4, chosen by
   the human from a four-option hand.** `chokepoint_phase15_kickoff.md`
   drafted, NOT yet reviewed; M69–M71. The headline is the crude
@@ -7312,3 +7333,104 @@ STOPS HERE for the human's confirmation before Phase 13.**
 - Open bugs: none. Nothing in the repo changed this session but this
   file and the new spec. **Next: the spec review (the r2 step every
   phase since 10 has had), then M69.**
+
+
+## 2026-10-21 — M69: sourcing pass 7 — the census confirmed, then the hunt (PHASE 15 BEGINS, AND STOPS HERE)
+
+- Shipped: `tools/m69_stage.py` + `data/m69_staging/` (six files:
+  census confirmation, the production block, the crude core band with
+  its burden table and the stop's own table, the LNG set, the overland
+  splits, the failed hunts) and the M69 findings memo in
+  `DATA_NOTES.md`. **The dataset is untouched** — that is M70's job, after
+  the stop. Suite **346 passed, 5 skipped** (M68.5's count exactly — a
+  staging milestone adds no tests, the M56/M60 precedent), 4 min 52 s
+  detached; `verify.py --restart` PASS, run after the suite.
+- **THE CENSUS IS CONFIRMED TO THE DIGIT.** `--survey` reproduced M64's
+  aim table, and a fresh census (549 s) compares with the committed file
+  at a worst leverage gap of **0.000e+00 over 77 leaves**, both groups
+  identical; the committed file was restored (only timestamps differed).
+- **THE DUPLICATE FIT NEITHER COUNTRY.** 34.8568 Mt stood on both the UK
+  and india; the UK's own statistics say **28,826.73 kt** of crude in
+  2025 (DESNZ ET 3.10, NGLs separate) and EIA's crude-only series says
+  india **581 kb/d = 28.93 Mt**. A stale figure in two places, not a
+  copy; both replaced at M70.
+- **THE CRUDE CORE LANDS AS A BAND, as the spec predicted, and its
+  ceiling is DERIVED from four fetched inputs.** Floor **815.5 $/t** —
+  2011's $111.26 Brent re-read from the registry's own documents, with
+  demand +1.2% — OBSERVED. Ceiling **1,548.8 $/t** — the 1980 world oil
+  burden (**6.80% of GDP**, the most the world has ever spent on oil)
+  applied to 2025 consumption and income — DERIVED by precedent. An
+  equal-burden anchor **1,096.6** (the 2011–13 regime's 4.82% at 2025
+  income); the 1,000 placeholder is 4.39%. Inputs: EIA IES world
+  consumption 1980–2024 (the route M56 logged as changed, **re-opened by
+  capturing the page's own JSON call and decoding its bitmaps against
+  the server's echoed filter** — the same route then gave the whole
+  production block), STEO 3a for 2025 (104.40 Mb/d), EIA prices (Brent;
+  the 1980 imported RAC), World Bank GDP. **No per-nation
+  differentiation exists in any source; the core stays one block.**
+- **THE STOP TABLE SAYS WHAT THE BAND CAN MOVE: ONLY `hormuz_closed`'s
+  BILL.** All 31 core values set to each candidate: baseline bill
+  36,356.26 at every value (prediction (i) confirmed before M70),
+  `hormuz_2026` 132,581.2 and the timed 2026 event 38,711.6 at every
+  value (the core never binds there — M64's depth rule), and
+  `hormuz_closed` **328,424 / 345,482 / 354,413 / 396,222** at floor /
+  carried / anchor / ceiling with its unmet **411.539 Mt identical** in
+  every row. The number prices a fixed shortfall; it does not change it.
+  So M67's asymmetry, M62's pooling premium and M40's implied fear cannot
+  move with it, and the M71 sweep will say so by construction.
+- **THE PRODUCTION BLOCK LANDED ON THE CRUDE-ONLY MEASURE, all nine
+  nodes, one route, with the regulators as cross-checks.** EIA IES 2025,
+  crude including lease condensate: norway 1,858 kb/d (92.53 Mt; Sodir's
+  December release says **106.8 MSm³ of oil** in 2025, which is 1,840.6
+  kb/d + ~19 condensate — **0.1% apart**), united_kingdom 616 (native
+  28.8267 Mt carried), india 581 (28.93), argentina 794 (39.54; IAPG/SE
+  46,983,347 m³, 2% above), australia 246 (12.25), turkey 125 (6.22; the
+  ministry's 47.9 Mbbl = 131 kb/d via press), ukraine 31 (1.54),
+  europe_med 94.5 (4.71, Italy + Croatia + Greece), qatar 1,297 (64.59 —
+  matches the recollection to the digit).
+- **ARGENTINA'S TANK LANDED, AND THE M28 PARSER HAD MISSED IT**:
+  GIIGNL 2026's terminal table lists Escobar (Excelerate Expedient FSRU,
+  **125,000 liq m³**, 6.1 MTPA, start-up 2011) — 0.0525 Mt at 0.42 t/m³,
+  a storage figure never a send-out. The row's label sits on its own line
+  in the PDF text and the M28 regex did not expect it; its coverage
+  counter never saw the row. Logged as an instrument gap.
+- **TWO EUROPEAN OPENINGS LANDED from GIE's ALSI** (daily LNG in tank by
+  country, read through the site's own JSON endpoint from the page; gas
+  day 2025-12-31; the twelve countries sum to the EU row): **europe_nw
+  0.7257 Mt, europe_med 1.3152 Mt** at 0.42 t/m³, both under their
+  capacities. The UK reports no data. India is a stale candidate (JODI
+  2024-09, 0.202 Mt, fifteen months old) and southeast_asia a partial one
+  (Thailand + Philippines, 0.268 Mt); china, brazil, mexico and
+  north_africa have no stock series; turkey's JODI stock is underground
+  storage — refused. GIIGNL's import table gives the four LNG consumption
+  recollections (turkey 12.0, brazil 1.9, mexico 0.4, argentina 1.0).
+- **THE OVERLAND SPLITS ARE A FINDING BEFORE THEY ARE A CHOICE.** Through
+  the Kazakhstan–China corridor the operator reports oil cargo of
+  **322,800 t** (Jan–Nov) and grain of **328 kt** (Jan–May): crude and
+  grain are 3–4% of what crosses, where the model routes 28 Mt of them.
+  The Georgian railway carried **13.3 Mt of everything** in 2025 and
+  reports no crude category at all; the model's 20.6 Mt of Caspian crude
+  on that lane exceeds the railway's whole traffic. RZD omits grain.
+- Deferred: the data to M70 and the re-run plus sweep to M71, per the
+  spec. The switching price stays M16's fallback (Wood Mackenzie's 2023
+  European $10/mmbtu is a reference, not a carry).
+- Open bugs: none. A tooling note: `energy.gov.au` and `energyinst.org`
+  refused or timed out; Sodir and EIA's data browser refuse the fetch
+  tool and were read in the browser pane.
+- Decisions:
+  * **EIA IES carried for the whole production block, regulators as
+    cross-checks**, rather than a different source per country — one
+    measure, one vintage, with the UK the one exception (native tonnes
+    from its own accredited statistics, as `oil_annual_mt()` was built
+    for).
+  * **The ceiling is a share-of-income precedent and is labelled so.**
+    No document observes the core stopping; a derived ceiling with four
+    fetched inputs is the honest maximum, and the sweep is what makes it
+    usable.
+  * **The stop asks exactly two questions** (the core's carried value;
+    the overland shares) and REPORTS the rest, per the spec.
+  * **The staging is a tool, not a heredoc** — `tools/m69_stage.py`
+    carries every figure with its document, so the memo is regenerable
+    by one command (the M56 pattern).
+
+**STOP HERE and wait for the human's two choices from the stop table.**

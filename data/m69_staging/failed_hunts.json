@@ -1,0 +1,66 @@
+{
+ "what": "M69 failed hunts, recorded so they are not repeated",
+ "items": [
+  {
+   "item": "Australia crude 2025 from the Australian Petroleum Statistics workbook",
+   "why": "energy.gov.au pulls timed out twice (0 bytes / 150 s); data.gov.au under maintenance until 2026-10-22",
+   "carried_instead": "EIA IES 246 kb/d",
+   "retry": "yes, at M70"
+  },
+  {
+   "item": "Ukraine crude 2025 from a national source",
+   "why": "the State Statistics Service has not published oil output since 2017 (confidentiality — index.minfin.com.ua); Ukrnafta reports only growth (+3.77% oil in 2025)",
+   "carried_instead": "EIA IES 31 kb/d",
+   "retry": "no"
+  },
+  {
+   "item": "Türkiye crude 2025 from the ministry's page or MAPEG",
+   "why": "MAPEG's statistics page renders empty; the ministry statement reached only through press",
+   "carried_instead": "EIA IES 125 kb/d, press figure as cross-check",
+   "retry": "no"
+  },
+  {
+   "item": "India's FY crude total from PPAC",
+   "why": "the December 2025 Snapshot and the monthly production tables are IMAGES with no text layer",
+   "carried_instead": "EIA IES 581 kb/d",
+   "retry": "needs OCR"
+  },
+  {
+   "item": "a 2025 Asian gas-to-coal switching price",
+   "why": "only Wood Mackenzie's 2023 European figure was readable; LSEG/Argus figures appeared only in search summaries",
+   "carried_instead": "M16's fallback (iii), 303.01/t, unchanged",
+   "retry": "no"
+  },
+  {
+   "item": "LNG openings for china, brazil, mexico, north_africa",
+   "why": "JODI-Gas carries no closing-stock series for CN, BR, MX, EG, DZ",
+   "retry": "no"
+  },
+  {
+   "item": "an LNG opening for turkey",
+   "why": "JODI's TR stock is underground storage plus tanks — the measure trap",
+   "retry": "no"
+  },
+  {
+   "item": "an LNG opening for the United Kingdom from ALSI",
+   "why": "the 'GB' series is the pre-Brexit shell and reports no data; the post-Brexit series was looked for",
+   "retry": "see lng.json united_kingdom"
+  },
+  {
+   "item": "the Energy Institute workbook (world oil consumption)",
+   "why": "energyinst.org returns 403",
+   "carried_instead": "EIA IES consumption + STEO 3a (the better measure anyway)",
+   "retry": "no"
+  },
+  {
+   "item": "a Russia-China grain-by-rail split",
+   "why": "RZD's ten-month release breaks out coal, ore, timber, paper, fertiliser and oil — not grain",
+   "retry": "no"
+  },
+  {
+   "item": "Sodir and the Energy Institute through the fetch tool",
+   "why": "HTTP 403; Sodir was read in the browser",
+   "retry": "browser"
+  }
+ ]
+}

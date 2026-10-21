@@ -1,0 +1,19 @@
+{
+ "what": "M69(a): the leverage census regenerated on today's world and compared leaf by leaf with the committed M64 file",
+ "regenerated": "2026-10-21",
+ "seconds": 549.0,
+ "leaves": 77,
+ "worst_leverage_gap": 0.0,
+ "groups_old_new": {
+  "crude inelastic core x31": [
+   18491.229600000835,
+   18491.229600000835
+  ],
+  "lng switchable x4": [
+   4059.655257600127,
+   4059.655257600127
+  ]
+ },
+ "verdict": "IDENTICAL to the digit. The committed file was restored (only `generated` and `seconds` differed) and stays the artifact of record.",
+ "survey": "python tools/m56_leverage.py --survey reproduced M64's aim table: hormuz_closed 411.5392 Mt unmet / 29 biting bounds; hormuz_2026 167.5574 / 14; hormuz_2026_timed 0.0000 / 0."
+}
