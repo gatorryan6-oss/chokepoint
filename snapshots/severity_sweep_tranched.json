@@ -9,7 +9,7 @@
     "lng": 104.1667
   },
   "baseline_through_chokepoint": {
-    "crude_oil": 774.5376,
+    "crude_oil": 788.1068,
     "grain": 28.15,
     "lng": 85.2916
   },
@@ -27,11 +27,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108001.2098,
-      "unmet_demand": 167.5574,
+      "total_cost": 121224.8292,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -52,11 +52,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108029.4878,
-      "unmet_demand": 167.5574,
+      "total_cost": 121253.1072,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -77,11 +77,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108057.7658,
-      "unmet_demand": 167.5574,
+      "total_cost": 121281.3852,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -102,11 +102,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108086.0438,
-      "unmet_demand": 167.5574,
+      "total_cost": 121309.6632,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -127,11 +127,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108114.3219,
-      "unmet_demand": 167.5574,
+      "total_cost": 121337.9412,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -152,11 +152,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108142.5999,
-      "unmet_demand": 167.5574,
+      "total_cost": 121366.2192,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -177,11 +177,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108170.8779,
-      "unmet_demand": 167.5574,
+      "total_cost": 121394.4972,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -202,11 +202,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108199.1559,
-      "unmet_demand": 167.5574,
+      "total_cost": 121422.7752,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -227,11 +227,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108227.4339,
-      "unmet_demand": 167.5574,
+      "total_cost": 121451.0532,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -252,11 +252,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108255.7119,
-      "unmet_demand": 167.5574,
+      "total_cost": 121479.3312,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -277,11 +277,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108283.9899,
-      "unmet_demand": 167.5574,
+      "total_cost": 121507.6092,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -302,11 +302,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108312.2679,
-      "unmet_demand": 167.5574,
+      "total_cost": 121535.8872,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -327,11 +327,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108340.5459,
-      "unmet_demand": 167.5574,
+      "total_cost": 121564.1652,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -352,11 +352,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108368.8239,
-      "unmet_demand": 167.5574,
+      "total_cost": 121592.4432,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -377,11 +377,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108397.1019,
-      "unmet_demand": 167.5574,
+      "total_cost": 121620.7212,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -402,11 +402,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108425.3799,
-      "unmet_demand": 167.5574,
+      "total_cost": 121648.9992,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -427,11 +427,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108453.6579,
-      "unmet_demand": 167.5574,
+      "total_cost": 121677.2772,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -452,11 +452,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108481.9359,
-      "unmet_demand": 167.5574,
+      "total_cost": 121705.5553,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -477,11 +477,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108510.2139,
-      "unmet_demand": 167.5574,
+      "total_cost": 121733.8333,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -502,11 +502,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108538.4919,
-      "unmet_demand": 167.5574,
+      "total_cost": 121762.1113,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -527,11 +527,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108566.7699,
-      "unmet_demand": 167.5574,
+      "total_cost": 121790.3893,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -552,11 +552,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108708.16,
-      "unmet_demand": 167.5574,
+      "total_cost": 121931.7793,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -577,11 +577,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 108849.55,
-      "unmet_demand": 167.5574,
+      "total_cost": 122073.1693,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -602,11 +602,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 109132.33,
-      "unmet_demand": 167.5574,
+      "total_cost": 122355.9494,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -627,11 +627,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 109415.1101,
-      "unmet_demand": 167.5574,
+      "total_cost": 122638.7294,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -652,11 +652,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 110122.0602,
-      "unmet_demand": 167.5574,
+      "total_cost": 123345.6796,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -677,11 +677,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 110829.0104,
-      "unmet_demand": 167.5574,
+      "total_cost": 124052.6297,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -702,11 +702,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 111535.9605,
-      "unmet_demand": 167.5574,
+      "total_cost": 124759.5798,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -727,11 +727,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 112242.9106,
-      "unmet_demand": 167.5574,
+      "total_cost": 125466.53,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },
@@ -752,11 +752,11 @@
         "grain": 28.15,
         "lng": 0
       },
-      "total_cost": 113656.8109,
-      "unmet_demand": 167.5574,
+      "total_cost": 126880.4302,
+      "unmet_demand": 184.8776,
       "utilization": 1.0,
       "pct_change_vs_baseline": {
-        "crude_oil": -0.721341,
+        "crude_oil": -0.726139,
         "grain": -0.0,
         "lng": -1.0
       },

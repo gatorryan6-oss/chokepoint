@@ -18,6 +18,24 @@ Entry format:
 
 ## Current state
 
+- **M70 HAS LANDED THE DATA AND IS STOPPED AT FOUR TRIPWIRES
+  (2026-10-21), waiting for ONE choice: FLOOR or CYCLE for the two
+  European LNG openings.** The human's M69 choices are in the world
+  (core 1,096.6 with its band; the four overland shares as a set), with
+  the nine production figures, four LNG consumption figures,
+  argentina's tank and the ALSI openings; recollection leaves 77 → 33.
+  Baseline 36,356.26 → 37,116.54, no shortage, nothing saturates, both
+  spec predictions measured exactly; Caspian crude now goes by BTC to
+  Ceyhan and on by tanker to Mediterranean Europe. Every scorecard
+  regenerated after `pre_m70/EXPECTATIONS.md` was committed: 9
+  expectations held, 4 wrong — all on the LNG channel, all from the
+  openings being FROZEN floors (counted as precaution by the fear
+  extraction: implied p 0.17358 → 0.05945; value of foresight 31.6 →
+  37.5 Mt). Four direction tests fired and are left RED as the
+  stop-and-report; a fifth, `tranche_sensitivity.json`, has no producer
+  in the tree and is an open item. Suite otherwise green; `verify.py`
+  PASS. **Next: the human's answer → M70.5 (re-pin against the chosen
+  world; write the sensitivity tool) → M71.**
 - **M69 IS DONE (2026-10-21) AND THE BUILD IS STOPPED AT ITS STOP
   CLAUSE, waiting for the human's two choices.** The census is confirmed
   to the digit (worst gap 0.0 over 77 leaves). The duplicate was a stale
@@ -7446,3 +7464,147 @@ STOPS HERE for the human's confirmation before Phase 13.**
   one re-baseline at M70.** The India and southeast_asia opening
   candidates were reported as not recommended and are not carried.
 - Open bugs: none.
+
+
+## 2026-10-21 — M70: the data — the figures enter the world (STOPPED at four tripwires)
+
+- Shipped: `data/world.json` rebuilt with the M69 haul and the human's
+  two choices (`tools/build_world.py`: the core band, nine crude
+  production figures, four LNG consumption figures, `lng_annual_mt()`,
+  `OVERLAND_SHARE`, the ALSI openings, thirteen registry entries);
+  `engine/world.py` gains two OPTIONAL fields — `band` on a tranche value
+  (carried, solver-ignored) and `capacity_real` / `modelled_share` on an
+  edge, the product checked as a chokepoint's is; `tools/m28_giignl_
+  tanks.py` fixed for headerless rows and re-run (203 rows, one added,
+  none moved); `snapshots/current.json` re-frozen; every scorecard
+  archived under `snapshots/pre_m70/` with `EXPECTATIONS.md` committed
+  before the regeneration (`4018a15`); two new invariant tests; six
+  pins re-pinned with reasons. Suite **343 passed, 5 FAILED, 5 skipped** (8 min 01 s detached) — the five
+  are the four tripwires and the producer-less record named below, every
+  one with its reason on its face; `verify.py --restart` PASS.
+- **THE DATA: recollection leaves 77 → 33, sources 72 → 85, 50 leaves
+  changed, 12 added, 0 removed** — the table is in `DATA_NOTES.md` M70.
+- **THE BASELINE MOVED 36,356.26 → 37,116.54 (+760.28): carry +468.46,
+  freight +291.82; no shortage; no chokepoint saturates (max 0.592);
+  the two narrowed corridors bind at their new ceilings.**
+- **BOTH SPEC PREDICTIONS MEASURED.** (i) The core value moves nothing
+  in the baseline: every core reset to 1,000 on the new world gives the
+  identical bill and a flow gap of **0.000e+00**. (ii) An idle store's
+  sourced opening raises the bill by exactly opening × carry —
+  **europe_nw 0.7257 × 207.05 = 150.256, to the tonne** — while
+  europe_med, already in seasonal use, rose 251.07 (its frozen floor
+  272.31 less the seasonal carry it no longer pays below the floor);
+  the full +468.46 decomposes to the hundredth across six stores.
+- **THE CORRIDOR FINDING ON SCREEN**: with the Kazakhstan–China lane at
+  1.12 Mt, Caspian crude goes by BTC to Ceyhan (55.6 of 59.75) and on by
+  tanker to Mediterranean Europe — **Türkiye relays 20.61 Mt** — the
+  route it takes in reality. Russian grain leaves the China rail lane
+  (27.8 → 4.9) and the world's grain re-sorts; 165.5 Mt rerouted gross.
+- **THE DATA SAID TWO THINGS BACK**: the 2022 backtest's Asian LNG
+  shortage moved for the first time in seven data milestones (28.9 →
+  29.2; +0.31 Mt net LNG demand and 2.04 Mt of frozen European tankage,
+  consistent, not decomposed), and the Suez detour costs 45% more
+  freight on a world where less Caspian crude reaches the Mediterranean
+  overland. A cut-off crude node now prices at 1,073.0513 (0.93 × 1,096.6
+  + 0.07 × 760.19) — the first time the 983.2133 pin moved, by
+  arithmetic, in eight datasets.
+- **Driven live**: europe_med's tanks "1.3 Mt opening, 2.2 Mt capacity
+  (0.9 Mt of room to build)"; Norway "produces 92.5 of 92.5 Mt"; the
+  2026 scenario under a May belief 47,507.4 (unmet 13.9), the MISJUDGED
+  stamp, zero console messages.
+- **THE REGENERATION (thirteen tools, all exit 0; 40 min detached) AND
+  THE EXPECTATIONS, SCORED — 9 held, 4 wrong, and the four share one
+  cause.** Held: 2022 still draws 100% at month 3 with zero unmet; the
+  81.3273 Mt strait identity exact in every storage row; japan's pin
+  still 0.0 (the tie survives; ties 10 → 11 with argentina's new tank);
+  the clock identity 1.1e-10 with both terms' signs kept (cycle +286.84,
+  seasons −131.07); the US grain trough still month 8 (amplitude 1.0878
+  → 1.0725, inside ±3%); 2022 scores zero on duration (largest regret
+  2.18) AND on foresight — 0.0578 → **0.0000 to the digit**, because the
+  grain lane-month M59 found binding (russia__china) is no longer where
+  the plans differ; the duration console figure 47,507.4 is the
+  scorecard's to the digit; the census shrinks 77 → 33 leaves (inert 19
+  → 14) and its top is now the LNG switchable group (4,078.5), the crude
+  core and every production leaf gone from the list as predicted. WRONG,
+  all four on the LNG channel: the value of foresight **31.59 → 37.52
+  Mt** (I said under 1 Mt); the implied fear **0.17358 → 0.05945** (I
+  said ±0.01); the implied hazard **0.0593 → 0.0463** (I said ±0.005);
+  the 2026 event's unmet with no release **0.24 → 8.18 Mt**. The
+  mechanism is in the fear file's own rows: `where_the_fear_sits` now
+  lists europe_med 1.315 and europe_nw 0.726 — **the two FROZEN openings
+  count as stock held at the seam**, so a far smaller fear reaches the
+  target; and the same frozen floors removed 2.04 Mt of the free
+  European tankage the world pre-built in, so the Hormuz twin's LNG
+  gap opens. The crude side of the same moves is the sourced production
+  block: ~17 Mt/yr less world crude surplus (UK −6.0, india −5.9,
+  europe_med −5.3, australia −2.7 against norway +2.9), so a closure
+  strands more (the 2026 twin's crude unmet 24.1 → 31.2). Duration's
+  asymmetry 23:1 → **22:1** (7,918.95 against 355.96), the exchange-rate
+  spread 3.06 → 2.45, still "does not admit one number".
+- **THE QUESTION THIS LEAVES FOR THE HUMAN, stated here and at the
+  checkpoint: FLOOR or CYCLE for the two European LNG openings.** The
+  spec (and this milestone) wrote them as FLOOR stores — frozen, the
+  baseline paying their carry. But ALSI is a daily series that shows the
+  same seasonal swing JODI's monthly series showed for japan and korea,
+  which is exactly M30/M31's argument for the CYCLE rule ("working stock
+  with a seasonal job"). Frozen, these 2.04 Mt sit in the tanks the
+  world used to pre-build in and are counted as precaution by the fear
+  extraction; cycled, they would draw by the seam and rebuild by autumn
+  as japan's and korea's do, and the four wrong expectations would
+  likely reverse. A per-store curation decision (M30's rule), proposed
+  as **M70.5** if the human wants it; nothing was flipped quietly.
+- Deferred: the re-run's headline table, the sweep across the band, the
+  census comparison and the direction tests' write-up → M71, as the
+  spec lays out. The Australian Petroleum Statistics workbook (timed
+  out) is a retry item. India's and southeast_asia's opening candidates
+  were not carried (reported at M69 as not recommended).
+- **STATUS: STOPPED, NOT DONE.** Four direction tests are RED by
+  design — `test_the_implied_fear_extraction_direction_holds`,
+  `test_the_implied_hazard_extraction_direction_holds`,
+  `test_the_pooling_premium_scorecard_direction_holds`,
+  `test_the_location_determinacy_table_is_committed` — each a tripwire
+  on the LNG channel firing on the frozen-floor cause above, and a
+  firing tripwire is a STOP-and-report, never a re-pin (the spec's own
+  rule). They are re-pinned against whichever world the human chooses
+  at M70.5. A fifth test is red for a different reason, below.
+- Open bugs: **`snapshots/tranche_sensitivity.json` HAS NO PRODUCER IN
+  THE TREE.** `test_the_sensitivity_records_exist_and_one_replays_live`
+  re-solves the "ALL LNG cores x0.8" case and finds the stored record
+  stale (unmet 167.5574 stored against 184.8776 live — the sourced
+  production block's doing). The record was written at M19, re-scored
+  at M19.5 and M20 (24 cases, both backtests) and regenerated at M57 —
+  every time by a session script that was never committed; no tool in
+  `tools/`, no commit in the history, carries its `fear_only_ladder`
+  key. The guard exists; the instrument does not — the M64 lesson's
+  mirror image. To be written as a committed tool (`tools/m70_tranche_
+  sensitivity.py` or folded into `severity_sweep.py`) and regenerated
+  after the floor/cycle choice, since it would need regenerating again
+  anyway. Logged, not fixed: the notes have written the LNG carry as
+  207.06 $/t-yr since M31; the dataset computes 207.05 — the data is
+  right and the prose is a rounding.
+- Decisions:
+  * **The overland share is the M8 product ON THE EDGE, not a rewritten
+    capacity** — `capacity_real` and `modelled_share` beside `capacity`,
+    loader-checked, so a reader sees the sourced corridor and the argued
+    slice separately; a sea lane or pipeline carries no share.
+  * **Shares derived from throughput, labelled as bounds where they are
+    bounds**: caspian__china 0.04 is the operator's own commodity mix;
+    caspian__europe_med 0.517 and russia__china 0.12 are UPPER bounds
+    (crude is not a reported category in Georgia; grain is not reported
+    by RZD); caspian__turkey 0.38 is an extension of the Georgian transit
+    mix. All written at the edge.
+  * **The European openings are FLOOR stores, not cycle stores.** ALSI
+    is a daily series and could argue a cycle; no such argument was made,
+    so the stock is held and the baseline pays its carry — the spec's
+    prediction, and the honest claim until someone makes the seasonal
+    case per store (M30's rule).
+  * **The M28 parser was FIXED and RE-RUN rather than the row hand-added**,
+    and the diff proves the fix moved nothing else: 202 → 203 rows, the
+    same three unparsed candidates, every other country unchanged.
+  * **Expectations before numbers, again**: the scorecards were archived
+    and `EXPECTATIONS.md` committed BEFORE the regeneration driver ran,
+    so M71 scores a prediction rather than narrating a result.
+  * **The first regeneration launch died silently** — a shell-in-shell
+    command line mangled by quoting left no log and touched no file;
+    the second is a Python driver that writes its own markers. Logged
+    because the quiet failure is the kind this project hunts.

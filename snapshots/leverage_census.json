@@ -1,6 +1,6 @@
 {
  "what": "M56(a): every recollection figure perturbed +/-20%, the world re-solved, ranked by what moved. Aims the data hunt. Re-run and RE-AIMED at M64.",
- "generated": "2026-09-19",
+ "generated": "2026-10-21",
  "world": "data/world.json",
  "factors": [
   0.8,
@@ -13,2075 +13,31 @@
  "aim": "M64 re-aim: hormuz_2026_timed stopped going short (0.0000 Mt at M58), which blinded the 41 of 77 recollection leaves that are tranche figures \u2014 they can only move a world that has a gap. Re-aimed at hormuz_2026 (167.5574 Mt unmet; crude short at 10 of 31 tranched nodes, LNG at 4 of 4) and hormuz_closed (411.5392 Mt; crude 25 of 31, LNG 4 of 4, and the only shipped regime with grain short). Ranked on the largest move across all three worlds, each reported separately. Re-derive the table with --survey.",
  "worlds": {
   "baseline": {
-   "bill": 36356.259880071455,
-   "carry": 24048.894464831574,
+   "bill": 37116.544080627005,
+   "carry": 24517.356253490176,
    "saturated": [],
    "unmet": 0,
    "determinate_prices": 73
   },
   "hormuz_2026": {
-   "bill": 132581.15440936954,
-   "carry": 24388.308964561606,
+   "bill": 146263.48844949962,
+   "carry": 24871.48942011675,
    "saturated": [
     "hormuz"
    ],
-   "unmet": 167.55736119999986,
+   "unmet": 184.8775611999998,
    "determinate_prices": 73
   },
   "hormuz_closed": {
-   "bill": 345482.15750743926,
-   "carry": 24375.783391564823,
+   "bill": 373757.8702155774,
+   "carry": 24841.2136934449,
    "saturated": [],
-   "unmet": 411.5391999999998,
+   "unmet": 428.8593999999999,
    "determinate_prices": 73
   }
  },
- "seconds": 729.4,
+ "seconds": 121.8,
  "leaves": [
-  {
-   "path": "nodes/26/tranches/crude_oil/0/value",
-   "name": "china.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -18447.21529993607,
-      "carry_delta": -4.284156602807343e-07,
-      "worst_price_delta": 186.0,
-      "worst_price_at": "canada/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 5.684341886080802e-14
-     },
-     "moved": 18447.21529993607
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 44.81608606380178,
-      "carry_delta": -8.52976048364144,
-      "worst_price_delta": 0.6710880000000543,
-      "worst_price_at": "canada/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 44.81608606380178
-    }
-   },
-   "unperturbable": false,
-   "leverage": 18447.21529993607,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 18447.21529993607
-  },
-  {
-   "path": "nodes/7/tranches/crude_oil/0/value",
-   "name": "europe_med.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -18237.036603789777,
-      "carry_delta": -12.932298384461319,
-      "worst_price_delta": 184.96695599999998,
-      "worst_price_at": "caspian/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -5.684341886080802e-14
-     },
-     "moved": 18237.036603789777
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 18237.036603789777,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 18237.036603789777
-  },
-  {
-   "path": "nodes/27/tranches/crude_oil/0/value",
-   "name": "japan.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -18172.639031604864,
-      "carry_delta": -4.6259810915216804e-07,
-      "worst_price_delta": 183.23808600000007,
-      "worst_price_at": "china/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 5.684341886080802e-14
-     },
-     "moved": 18172.639031604864
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 18172.639031604864,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 18172.639031604864
-  },
-  {
-   "path": "nodes/29/tranches/crude_oil/0/value",
-   "name": "southeast_asia.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -18134.395924059732,
-      "carry_delta": -8.529760994806566,
-      "worst_price_delta": 183.2292510000001,
-      "worst_price_at": "india/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -5.684341886080802e-14
-     },
-     "moved": 18134.395924059732
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 18134.395924059732,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 18134.395924059732
-  },
-  {
-   "path": "nodes/11/tranches/crude_oil/0/value",
-   "name": "russia.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -18026.502844076138,
-      "carry_delta": -4.430839908309281e-07,
-      "worst_price_delta": 181.76812800000016,
-      "worst_price_at": "japan/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 5.684341886080802e-14
-     },
-     "moved": 18026.502844076138
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 18026.502844076138,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 18026.502844076138
-  },
-  {
-   "path": "nodes/6/tranches/crude_oil/0/value",
-   "name": "europe_nw.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -17891.547991962114,
-      "carry_delta": -11.574229294034012,
-      "worst_price_delta": 181.36078800000007,
-      "worst_price_at": "united_kingdom/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 17891.547991962114
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": -1.7462298274040222e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 17891.547991962114,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 17891.547991962114
-  },
-  {
-   "path": "nodes/28/tranches/crude_oil/0/value",
-   "name": "south_korea.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -17822.523713909264,
-      "carry_delta": -4.112589522264898e-07,
-      "worst_price_delta": 185.32891200000006,
-      "worst_price_at": "south_korea/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 5.684341886080802e-14
-     },
-     "moved": 17822.523713909264
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 17822.523713909264,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 17822.523713909264
-  },
-  {
-   "path": "nodes/8/production/crude_oil",
-   "name": "norway.production.crude_oil",
-   "value": 89.6317,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 128.4458113679866,
-      "carry_delta": 3.2741809263825417e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 13607.87877720673,
-      "carry_delta": -5.922629497945309e-09,
-      "worst_price_delta": 0.04570000000001073,
-      "worst_price_at": "argentina/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 17.926339999999925
-     },
-     "hormuz_closed": {
-      "bill_delta": 17817.49597888696,
-      "carry_delta": 2.5735062081366777e-08,
-      "worst_price_delta": 0.07024600000011105,
-      "worst_price_at": "brazil/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 17.926339999999982
-     },
-     "moved": 17817.49597888696
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -128.44581136800116,
-      "carry_delta": 1.5061232261359692e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -13586.542141083715,
-      "carry_delta": -1.367880031466484e-09,
-      "worst_price_delta": 1.8727000000001226,
-      "worst_price_at": "united_kingdom/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -17.92634000000004
-     },
-     "hormuz_closed": {
-      "bill_delta": -17809.838363079936,
-      "carry_delta": -4.1644900551764295,
-      "worst_price_delta": 0.8702300625000134,
-      "worst_price_at": "west_africa/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -17.926339999999925
-     },
-     "moved": 17809.838363079936
-    }
-   },
-   "unperturbable": false,
-   "leverage": 17817.49597888696,
-   "leverage_baseline": 128.44581136800116,
-   "leverage_hormuz_2026": 13607.87877720673,
-   "leverage_hormuz_closed": 17817.49597888696
-  },
-  {
-   "path": "nodes/25/tranches/crude_oil/0/value",
-   "name": "india.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -17689.3952381211,
-      "carry_delta": -8.529760994806566,
-      "worst_price_delta": 178.7530680000001,
-      "worst_price_at": "india/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 17689.3952381211
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 17689.3952381211,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 17689.3952381211
-  },
-  {
-   "path": "nodes/0/tranches/crude_oil/0/value",
-   "name": "united_states.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -17522.250046836678,
-      "carry_delta": -2.3298126415902516,
-      "worst_price_delta": 177.84975900000006,
-      "worst_price_at": "mexico/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 1.1368683772161603e-13
-     },
-     "moved": 17522.250046836678
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 17522.250046836678,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 17522.250046836678
-  },
-  {
-   "path": "nodes/3/tranches/crude_oil/0/value",
-   "name": "brazil.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -16950.288931633462,
-      "carry_delta": -11.574229292262316,
-      "worst_price_delta": 171.8928299999999,
-      "worst_price_at": "europe_nw/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 16950.288931633462
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 16950.288931633462,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 16950.288931633462
-  },
-  {
-   "path": "nodes/1/tranches/crude_oil/0/value",
-   "name": "canada.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -16557.901562812796,
-      "carry_delta": -5.496367521118373e-07,
-      "worst_price_delta": 177.01275900000007,
-      "worst_price_at": "canada/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 5.684341886080802e-14
-     },
-     "moved": 16557.901562812796
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 16557.901562812796,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 16557.901562812796
-  },
-  {
-   "path": "nodes/2/tranches/crude_oil/0/value",
-   "name": "mexico.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -12585.18730501947,
-      "carry_delta": -8.529761038258584,
-      "worst_price_delta": 176.613696,
-      "worst_price_at": "mexico/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 12585.18730501947
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 12585.18730501947,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 12585.18730501947
-  },
-  {
-   "path": "nodes/21/tranches/crude_oil/0/value",
-   "name": "north_africa.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -10305.829124224372,
-      "carry_delta": -8.529760945544695,
-      "worst_price_delta": 182.48664599999984,
-      "worst_price_at": "north_africa/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 10305.829124224372
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 10305.829124224372,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 10305.829124224372
-  },
-  {
-   "path": "nodes/9/tranches/crude_oil/0/value",
-   "name": "united_kingdom.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -10219.934264362906,
-      "carry_delta": -8.529760885765427,
-      "worst_price_delta": 181.2320759999999,
-      "worst_price_at": "united_kingdom/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 5.684341886080802e-14
-     },
-     "moved": 10219.934264362906
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": -1.7462298274040222e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 10219.934264362906,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 10219.934264362906
-  },
-  {
-   "path": "nodes/4/production/crude_oil",
-   "name": "argentina.production.crude_oil",
-   "value": 39.8363,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 5958.043707434059,
-      "carry_delta": -2.73939804174006e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 7.96726000000001
-     },
-     "hormuz_closed": {
-      "bill_delta": 7829.473897348391,
-      "carry_delta": -2.0205334294587374e-08,
-      "worst_price_delta": 0.008587000000147782,
-      "worst_price_at": "argentina/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 7.96726000000001
-     },
-     "moved": 7829.473897348391
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 1.7826096154749393e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -5954.792652419885,
-      "carry_delta": 1.6407284419983625e-09,
-      "worst_price_delta": 1.3212000000002035,
-      "worst_price_at": "argentina/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -7.96726000000001
-     },
-     "hormuz_closed": {
-      "bill_delta": -7828.285478962585,
-      "carry_delta": -4.0599843487143517e-07,
-      "worst_price_delta": 0.3819749999998878,
-      "worst_price_at": "caspian/grain",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -7.96726000000001
-     },
-     "moved": 7828.285478962585
-    }
-   },
-   "unperturbable": false,
-   "leverage": 7829.473897348391,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 5958.043707434059,
-   "leverage_hormuz_closed": 7829.473897348391
-  },
-  {
-   "path": "nodes/30/tranches/crude_oil/0/value",
-   "name": "australia.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -7631.690973937977,
-      "carry_delta": -7.959516306375008,
-      "worst_price_delta": 186.0,
-      "worst_price_at": "australia/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 7631.690973937977
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.6305934176780283,
-      "carry_delta": 1.1059455573558807e-09,
-      "worst_price_delta": 0.10304400000018177,
-      "worst_price_at": "argentina/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.6305934176780283
-    }
-   },
-   "unperturbable": false,
-   "leverage": 7631.690973937977,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 7631.690973937977
-  },
-  {
-   "path": "nodes/13/tranches/crude_oil/0/value",
-   "name": "turkey.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -7540.652874971682,
-      "carry_delta": -11.574229283578461,
-      "worst_price_delta": 182.71635600000002,
-      "worst_price_at": "turkey/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 7540.652874971682
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 7540.652874971682,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 7540.652874971682
-  },
-  {
-   "path": "nodes/9/production/crude_oil",
-   "name": "united_kingdom.production.crude_oil",
-   "value": 34.8568,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 56.70225369598484,
-      "carry_delta": 2.2992026060819626e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 5298.593322176021,
-      "carry_delta": 2.1209416445344687e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 6.971359999999976
-     },
-     "hormuz_closed": {
-      "bill_delta": 6935.627255835745,
-      "carry_delta": -1.0710573405958712e-07,
-      "worst_price_delta": 0.008587000000147782,
-      "worst_price_at": "argentina/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 6.971360000000004
-     },
-     "moved": 6935.627255835745
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -56.702253696006665,
-      "carry_delta": 2.2118911147117615e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -5296.6580502418365,
-      "carry_delta": 2.4774635676294565e-09,
-      "worst_price_delta": 1.3212000000002035,
-      "worst_price_at": "argentina/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -6.971360000000033
-     },
-     "hormuz_closed": {
-      "bill_delta": -6934.828441828955,
-      "carry_delta": -4.2897227103821933e-07,
-      "worst_price_delta": 0.3819749999998878,
-      "worst_price_at": "caspian/grain",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -6.971360000000004
-     },
-     "moved": 6934.828441828955
-    }
-   },
-   "unperturbable": false,
-   "leverage": 6935.627255835745,
-   "leverage_baseline": 56.702253696006665,
-   "leverage_hormuz_2026": 5298.593322176021,
-   "leverage_hormuz_closed": 6935.627255835745
-  },
-  {
-   "path": "nodes/25/production/crude_oil",
-   "name": "india.production.crude_oil",
-   "value": 34.8568,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 24.268001296019065,
-      "carry_delta": 8.003553375601768e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 5277.665299455926,
-      "carry_delta": -2.2519088815897703e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 6.971359999999976
-     },
-     "hormuz_closed": {
-      "bill_delta": 6917.044398619793,
-      "carry_delta": -4.124012775719166e-08,
-      "worst_price_delta": 0.008587000000147782,
-      "worst_price_at": "argentina/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 6.971360000000004
-     },
-     "moved": 6917.044398619793
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -24.26800129598996,
-      "carry_delta": -5.238689482212067e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -5272.829269267837,
-      "carry_delta": -5.711626727133989e-10,
-      "worst_price_delta": 0.8362560000002759,
-      "worst_price_at": "east_africa/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -6.971360000000033
-     },
-     "hormuz_closed": {
-      "bill_delta": -6916.614563486946,
-      "carry_delta": -4.2786268750205636e-07,
-      "worst_price_delta": 0.17847500000001038,
-      "worst_price_at": "caspian/grain",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -6.971360000000004
-     },
-     "moved": 6916.614563486946
-    }
-   },
-   "unperturbable": false,
-   "leverage": 6917.044398619793,
-   "leverage_baseline": 24.268001296019065,
-   "leverage_hormuz_2026": 5277.665299455926,
-   "leverage_hormuz_closed": 6917.044398619793
-  },
-  {
-   "path": "nodes/22/tranches/crude_oil/0/value",
-   "name": "west_africa.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -6537.122602908348,
-      "carry_delta": -8.529760845634883,
-      "worst_price_delta": 173.66782799999987,
-      "worst_price_at": "west_africa/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 6537.122602908348
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 6537.122602908348,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 6537.122602908348
-  },
-  {
-   "path": "nodes/24/tranches/crude_oil/0/value",
-   "name": "south_africa.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -4918.956000000006,
-      "carry_delta": -4.383837222121656e-07,
-      "worst_price_delta": 186.0,
-      "worst_price_at": "south_africa/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 5.684341886080802e-14
-     },
-     "moved": 4918.956000000006
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 23.47486334014684,
-      "carry_delta": 1.0682560969144106e-07,
-      "worst_price_delta": 2.144115000000056,
-      "worst_price_at": "south_africa/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 23.47486334014684
-    }
-   },
-   "unperturbable": false,
-   "leverage": 4918.956000000006,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 4918.956000000006
-  },
-  {
-   "path": "nodes/4/tranches/crude_oil/0/value",
-   "name": "argentina.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -4481.774295705836,
-      "carry_delta": -8.529760894347419,
-      "worst_price_delta": 169.9145339999999,
-      "worst_price_at": "argentina/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 4481.774295705836
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 4481.774295705836,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 4481.774295705836
-  },
-  {
-   "path": "nodes/23/tranches/crude_oil/0/value",
-   "name": "east_africa.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -3454.241758811928,
-      "carry_delta": -3.929173577384063,
-      "worst_price_delta": 183.1519679999999,
-      "worst_price_at": "east_africa/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 3454.241758811928
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 3454.241758811928,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 3454.241758811928
-  },
-  {
-   "path": "nodes/12/tranches/crude_oil/0/value",
-   "name": "caspian.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -3422.877353666001,
-      "carry_delta": -6.489926837901294,
-      "worst_price_delta": 181.7119560000001,
-      "worst_price_at": "caspian/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 3422.877353666001
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 3422.877353666001,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 3422.877353666001
-  },
-  {
-   "path": "nodes/30/production/crude_oil",
-   "name": "australia.production.crude_oil",
-   "value": 14.9386,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 33.68206141998962,
-      "carry_delta": 1.0622898116707802e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 2285.1337402400677,
-      "carry_delta": -4.369212547317147e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 2.987719999999996
-     },
-     "hormuz_closed": {
-      "bill_delta": 2987.7200000000885,
-      "carry_delta": -2.490924089215696e-08,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 2.9877200000000244
-     },
-     "moved": 2987.7200000000885
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -33.68206141998962,
-      "carry_delta": 4.3655745685100555e-11,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -2283.3509335807466,
-      "carry_delta": -1.1492375051602721e-08,
-      "worst_price_delta": 0.7660409999999729,
-      "worst_price_at": "australia/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -2.9877200000000244
-     },
-     "hormuz_closed": {
-      "bill_delta": -2987.7199999998556,
-      "carry_delta": -4.0960003389045596e-07,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -2.9877199999999675
-     },
-     "moved": 2987.7199999998556
-    }
-   },
-   "unperturbable": false,
-   "leverage": 2987.7200000000885,
-   "leverage_baseline": 33.68206141998962,
-   "leverage_hormuz_2026": 2285.1337402400677,
-   "leverage_hormuz_closed": 2987.7200000000885
-  },
-  {
-   "path": "nodes/5/tranches/crude_oil/0/value",
-   "name": "venezuela.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -2635.356279044994,
-      "carry_delta": -3.736204234883189e-07,
-      "worst_price_delta": 174.6157770000001,
-      "worst_price_at": "venezuela/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 5.684341886080802e-14
-     },
-     "moved": 2635.356279044994
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 2635.356279044994,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 2635.356279044994
-  },
-  {
-   "path": "nodes/7/production/crude_oil",
-   "name": "europe_med.production.crude_oil",
-   "value": 9.9591,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 18.2506482960016,
-      "carry_delta": 1.7826096154749393e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 1519.2232587839244,
-      "carry_delta": 3.3614924177527428e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 1.99181999999999
-     },
-     "hormuz_closed": {
-      "bill_delta": 1989.6074863440008,
-      "carry_delta": 3.2930984161794186e-08,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 1.9918200000000184
-     },
-     "moved": 1989.6074863440008
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -18.2506482960016,
-      "carry_delta": -1.7462298274040222e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -1519.1846289488312,
-      "carry_delta": -4.1509338188916445e-09,
-      "worst_price_delta": 0.04570000000012442,
-      "worst_price_at": "north_africa/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -1.9918200000000468
-     },
-     "hormuz_closed": {
-      "bill_delta": -1989.607486344059,
-      "carry_delta": -1.3339740689843893e-07,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -1.9918200000000184
-     },
-     "moved": 1989.607486344059
-    }
-   },
-   "unperturbable": false,
-   "leverage": 1989.607486344059,
-   "leverage_baseline": 18.2506482960016,
-   "leverage_hormuz_2026": 1519.2232587839244,
-   "leverage_hormuz_closed": 1989.607486344059
-  },
   {
    "path": "nodes/26/tranches/lng/1/value",
    "name": "china.tranches.lng.switchable.value",
@@ -2099,24 +55,24 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -1510.3072039052786,
-      "carry_delta": 30.72999158298262,
-      "worst_price_delta": 24.58661101388884,
+      "bill_delta": -1510.724036438216,
+      "carry_delta": 30.729991583008086,
+      "worst_price_delta": 24.491151013888896,
       "worst_price_at": "china/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -1510.3072039052495,
-      "carry_delta": 30.72999155492289,
-      "worst_price_delta": 24.58661101388884,
+      "bill_delta": -1510.7240364380996,
+      "carry_delta": 30.72999157679078,
+      "worst_price_delta": 24.491151013888896,
       "worst_price_at": "china/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 1510.3072039052786
+     "moved": 1510.724036438216
     },
     "x1.2": {
      "baseline": {
@@ -2129,8 +85,8 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 1265.2637954594102,
-      "carry_delta": 168.81148900182234,
+      "bill_delta": 1270.340425259521,
+      "carry_delta": 174.16373149639549,
       "worst_price_delta": 30.527089372777766,
       "worst_price_at": "china/lng",
       "prices_lost": [],
@@ -2138,241 +94,22 @@
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": 1265.263795459352,
-      "carry_delta": 168.811488987958,
+      "bill_delta": 1270.340425259492,
+      "carry_delta": 174.16373149903302,
       "worst_price_delta": 30.527089372777766,
       "worst_price_at": "china/lng",
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.0
+      "unmet_delta": -5.684341886080802e-14
      },
-     "moved": 1265.2637954594102
+     "moved": 1270.340425259521
     }
    },
    "unperturbable": false,
-   "leverage": 1510.3072039052786,
+   "leverage": 1510.724036438216,
    "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 1510.3072039052786,
-   "leverage_hormuz_closed": 1510.3072039052495
-  },
-  {
-   "path": "nodes/10/tranches/crude_oil/0/value",
-   "name": "ukraine.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -1376.8851321078837,
-      "carry_delta": -4.6245986595749855e-07,
-      "worst_price_delta": 182.32612799999993,
-      "worst_price_at": "ukraine/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 1376.8851321078837
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 1376.8851321078837,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 1376.8851321078837
-  },
-  {
-   "path": "nodes/8/tranches/crude_oil/0/value",
-   "name": "norway.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -1361.772468613868,
-      "carry_delta": -5.025867721997201e-07,
-      "worst_price_delta": 180.33146399999987,
-      "worst_price_at": "norway/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 1361.772468613868
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 1361.772468613868,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 1361.772468613868
-  },
-  {
-   "path": "nodes/20/tranches/crude_oil/0/value",
-   "name": "oman.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -1332.8764129451592,
-      "carry_delta": -5.175315891392529e-07,
-      "worst_price_delta": 176.50721099999998,
-      "worst_price_at": "oman/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 5.684341886080802e-14
-     },
-     "moved": 1332.8764129451592
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 1332.8764129451592,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 1332.8764129451592
+   "leverage_hormuz_2026": 1510.724036438216,
+   "leverage_hormuz_closed": 1510.7240364380996
   },
   {
    "path": "nodes/25/tranches/lng/1/value",
@@ -2391,8 +128,8 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -1091.2128964022559,
-      "carry_delta": 26.640059493500303,
+      "bill_delta": -1091.4885091021715,
+      "carry_delta": 26.64005949733837,
       "worst_price_delta": 42.23102194444442,
       "worst_price_at": "india/lng",
       "prices_lost": [],
@@ -2400,15 +137,15 @@
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -1091.212896402576,
-      "carry_delta": 26.640059546742123,
+      "bill_delta": -1091.4885091024917,
+      "carry_delta": 26.64005949305283,
       "worst_price_delta": 42.23102194444442,
       "worst_price_at": "india/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 1091.212896402576
+     "moved": 1091.4885091024917
     },
     "x1.2": {
      "baseline": {
@@ -2421,31 +158,31 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 877.873092154332,
-      "carry_delta": 140.5387460124839,
-      "worst_price_delta": 40.84768249999996,
-      "worst_price_at": "india/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -2.842170943040401e-14
-     },
-     "hormuz_closed": {
-      "bill_delta": 877.8730921541573,
-      "carry_delta": 140.53875061495637,
-      "worst_price_delta": 40.84768249999996,
+      "bill_delta": 882.9041133485443,
+      "carry_delta": 137.3240815761892,
+      "worst_price_delta": 41.31086472222216,
       "worst_price_at": "india/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 877.873092154332
+     "hormuz_closed": {
+      "bill_delta": 882.9041133482824,
+      "carry_delta": 137.32408155972735,
+      "worst_price_delta": 41.31086472222216,
+      "worst_price_at": "india/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 882.9041133485443
     }
    },
    "unperturbable": false,
-   "leverage": 1091.212896402576,
+   "leverage": 1091.4885091024917,
    "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 1091.2128964022559,
-   "leverage_hormuz_closed": 1091.212896402576
+   "leverage_hormuz_2026": 1091.4885091021715,
+   "leverage_hormuz_closed": 1091.4885091024917
   },
   {
    "path": "nodes/28/tranches/lng/1/value",
@@ -2464,8 +201,8 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -1076.4013020006532,
-      "carry_delta": 32.32994339902871,
+      "bill_delta": -1076.8294710607152,
+      "carry_delta": 32.32994338626304,
       "worst_price_delta": 24.39869684555549,
       "worst_price_at": "south_korea/lng",
       "prices_lost": [],
@@ -2473,15 +210,15 @@
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -1076.401302000566,
-      "carry_delta": 32.32994337546552,
+      "bill_delta": -1076.829471060424,
+      "carry_delta": 32.329943403008656,
       "worst_price_delta": 24.39869684555549,
       "worst_price_at": "south_korea/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 1076.4013020006532
+     "moved": 1076.8294710607152
     },
     "x1.2": {
      "baseline": {
@@ -2494,8 +231,8 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 840.7985577387735,
-      "carry_delta": 136.2913941252009,
+      "bill_delta": 846.1508002388582,
+      "carry_delta": 141.64363662651158,
       "worst_price_delta": 30.059601428333337,
       "worst_price_at": "south_korea/lng",
       "prices_lost": [],
@@ -2503,22 +240,22 @@
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": 840.7985577387735,
-      "carry_delta": 136.29139412533914,
+      "bill_delta": 846.1508002387127,
+      "carry_delta": 141.64363661980315,
       "worst_price_delta": 30.059601428333337,
       "worst_price_at": "south_korea/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 840.7985577387735
+     "moved": 846.1508002388582
     }
    },
    "unperturbable": false,
-   "leverage": 1076.4013020006532,
+   "leverage": 1076.8294710607152,
    "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 1076.4013020006532,
-   "leverage_hormuz_closed": 1076.401302000566
+   "leverage_hormuz_2026": 1076.8294710607152,
+   "leverage_hormuz_closed": 1076.829471060424
   },
   {
    "path": "nodes/21/production/lng",
@@ -2528,8 +265,8 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": 104.14389446532732,
-      "carry_delta": 81.47037908585116,
+      "bill_delta": 104.1438944653346,
+      "carry_delta": 81.47037908318453,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -2537,61 +274,61 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 1037.3897148428077,
-      "carry_delta": 228.1812449349527,
-      "worst_price_delta": 15.873866666666743,
-      "worst_price_at": "brazil/lng",
+      "bill_delta": 1042.3385416788224,
+      "carry_delta": 233.53348743631068,
+      "worst_price_delta": 16.032966666666653,
+      "worst_price_at": "argentina/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 2.6981600000000014
      },
      "hormuz_closed": {
-      "bill_delta": 1037.3897148425458,
-      "carry_delta": 228.18124495548545,
-      "worst_price_delta": 15.873866666666743,
-      "worst_price_at": "brazil/lng",
+      "bill_delta": 1042.3385416786186,
+      "carry_delta": 233.53348743472816,
+      "worst_price_delta": 16.032966666666653,
+      "worst_price_at": "argentina/lng",
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 2.69816000000003
+      "unmet_delta": 2.698159999999973
      },
-     "moved": 1037.3897148428077
+     "moved": 1042.3385416788224
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": -84.03719772451586,
-      "carry_delta": -61.41658330972132,
-      "worst_price_delta": 9.522730856388883,
+      "bill_delta": -86.78458474530635,
+      "carry_delta": -64.09270456221566,
+      "worst_price_delta": 9.430408576388878,
       "worst_price_at": "china/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -991.852894327516,
-      "carry_delta": -182.62659281820743,
-      "worst_price_delta": 32.672494444444396,
-      "worst_price_at": "turkey/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -2.6981600000000014
-     },
-     "hormuz_closed": {
-      "bill_delta": -991.8528943280107,
-      "carry_delta": -182.62659282861205,
-      "worst_price_delta": 32.672494444444396,
-      "worst_price_at": "turkey/lng",
+      "bill_delta": -1001.4714228512021,
+      "carry_delta": -193.12087448313105,
+      "worst_price_delta": 26.1051333333333,
+      "worst_price_at": "southeast_asia/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": -2.698159999999973
      },
-     "moved": 991.8528943280107
+     "hormuz_closed": {
+      "bill_delta": -1001.4714228514349,
+      "carry_delta": -193.1208744760006,
+      "worst_price_delta": 26.1051333333333,
+      "worst_price_at": "southeast_asia/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": -2.69816000000003
+     },
+     "moved": 1001.4714228514349
     }
    },
    "unperturbable": false,
-   "leverage": 1037.3897148428077,
-   "leverage_baseline": 104.14389446532732,
-   "leverage_hormuz_2026": 1037.3897148428077,
-   "leverage_hormuz_closed": 1037.3897148425458
+   "leverage": 1042.3385416788224,
+   "leverage_baseline": 104.1438944653346,
+   "leverage_hormuz_2026": 1042.3385416788224,
+   "leverage_hormuz_closed": 1042.3385416786186
   },
   {
    "path": "nodes/15/consumption/grain",
@@ -2601,8 +338,8 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": -14.984945833341044,
-      "carry_delta": 0.26245416726669646,
+      "bill_delta": -12.314849999995204,
+      "carry_delta": -1.5747249988926342,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -2610,47 +347,47 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -768.8935458335036,
-      "carry_delta": 0.26245415867015254,
+      "bill_delta": -767.4234499998565,
+      "carry_delta": -1.574724999794853,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": -1.0
+      "unmet_delta": -0.9999999999999716
      },
      "hormuz_closed": {
-      "bill_delta": -999.9999999997672,
-      "carry_delta": -1.8598075257614255e-07,
+      "bill_delta": -999.999999999709,
+      "carry_delta": -3.637978807091713e-12,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": -1.0
      },
-     "moved": 999.9999999997672
+     "moved": 999.999999999709
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 14.98667338334053,
-      "carry_delta": -0.262454166313546,
-      "worst_price_delta": 0.05235000000000234,
-      "worst_price_at": "india/grain",
+      "bill_delta": 12.37578361875785,
+      "carry_delta": 1.227786834591825,
+      "worst_price_delta": 0.10210416666666866,
+      "worst_price_at": "iraq/grain",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 768.8952733832994,
-      "carry_delta": -0.26245416851816117,
-      "worst_price_delta": 0.05235000000004675,
-      "worst_price_at": "iraq/grain",
+      "bill_delta": 767.4843836189539,
+      "carry_delta": 1.22778684268269,
+      "worst_price_delta": 0.10210416666667577,
+      "worst_price_at": "oman/grain",
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.9999999999999716
+      "unmet_delta": 1.0000000000000284
      },
      "hormuz_closed": {
       "bill_delta": 1000.0000000001164,
-      "carry_delta": -3.54266376234591e-08,
+      "carry_delta": -3.637978807091713e-12,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -2662,155 +399,9 @@
    },
    "unperturbable": false,
    "leverage": 1000.0000000001164,
-   "leverage_baseline": 14.98667338334053,
-   "leverage_hormuz_2026": 768.8952733832994,
+   "leverage_baseline": 12.37578361875785,
+   "leverage_hormuz_2026": 767.4843836189539,
    "leverage_hormuz_closed": 1000.0000000001164
-  },
-  {
-   "path": "nodes/13/production/crude_oil",
-   "name": "turkey.production.crude_oil",
-   "value": 4.9795,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 6.715154519995849,
-      "carry_delta": -1.5861587598919868e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 757.1939240799984,
-      "carry_delta": -1.7462298274040222e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.9958999999999776
-     },
-     "hormuz_closed": {
-      "bill_delta": 992.3836762799765,
-      "carry_delta": -7.527705747634172e-08,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.995900000000006
-     },
-     "moved": 992.3836762799765
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -6.715154519995849,
-      "carry_delta": -7.930793799459934e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -757.1939240801148,
-      "carry_delta": -6.624759407714009e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.9959000000000344
-     },
-     "hormuz_closed": {
-      "bill_delta": -992.3836762800347,
-      "carry_delta": -9.465293260291219e-08,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.995900000000006
-     },
-     "moved": 992.3836762800347
-    }
-   },
-   "unperturbable": false,
-   "leverage": 992.3836762800347,
-   "leverage_baseline": 6.715154519995849,
-   "leverage_hormuz_2026": 757.1939240801148,
-   "leverage_hormuz_closed": 992.3836762800347
-  },
-  {
-   "path": "nodes/13/consumption/lng",
-   "name": "turkey.consumption.lng",
-   "value": 11.2423,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -82.39316208551463,
-      "carry_delta": -51.71758487266197,
-      "worst_price_delta": 9.522730856388883,
-      "worst_price_at": "china/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -846.7327000552905,
-      "carry_delta": -161.81491446855944,
-      "worst_price_delta": 27.149616666666645,
-      "worst_price_at": "turkey/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -2.2484599999999944
-     },
-     "hormuz_closed": {
-      "bill_delta": -846.7327000555815,
-      "carry_delta": -161.81491449592068,
-      "worst_price_delta": 27.149616666666645,
-      "worst_price_at": "turkey/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -2.248459999999966
-     },
-     "moved": 846.7327000555815
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 98.57690837133123,
-      "carry_delta": 67.89178127229025,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 872.8467338857881,
-      "carry_delta": 185.5056518108795,
-      "worst_price_delta": 15.873866666666743,
-      "worst_price_at": "brazil/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 2.2484599999999944
-     },
-     "hormuz_closed": {
-      "bill_delta": 872.8467338857008,
-      "carry_delta": 185.505651834359,
-      "worst_price_delta": 15.873866666666743,
-      "worst_price_at": "brazil/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 2.2484600000000228
-     },
-     "moved": 872.8467338857881
-    }
-   },
-   "unperturbable": false,
-   "leverage": 872.8467338857881,
-   "leverage_baseline": 98.57690837133123,
-   "leverage_hormuz_2026": 872.8467338857881,
-   "leverage_hormuz_closed": 872.8467338857008
   },
   {
    "path": "nodes/27/tranches/lng/1/value",
@@ -2829,8 +420,8 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -752.1210939385346,
-      "carry_delta": 21.8634437163455,
+      "bill_delta": -752.3967066384794,
+      "carry_delta": 21.863443706271937,
       "worst_price_delta": 12.512761214045383,
       "worst_price_at": "japan/lng",
       "prices_lost": [],
@@ -2838,15 +429,15 @@
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -752.1210939384764,
-      "carry_delta": 21.86344369638391,
+      "bill_delta": -752.3967066384503,
+      "carry_delta": 21.863443711878062,
       "worst_price_delta": 12.512761214045383,
       "worst_price_at": "japan/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 752.1210939385346
+     "moved": 752.3967066384794
     },
     "x1.2": {
      "baseline": {
@@ -2859,104 +450,31 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 585.3944628977042,
-      "carry_delta": 80.1571118090651,
-      "worst_price_delta": 22.97534406885501,
-      "worst_price_at": "japan/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -2.842170943040401e-14
-     },
-     "hormuz_closed": {
-      "bill_delta": 585.3944628976751,
-      "carry_delta": 80.15711180154904,
+      "bill_delta": 590.4710926977568,
+      "carry_delta": 85.50935430528625,
       "worst_price_delta": 22.97534406885501,
       "worst_price_at": "japan/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 585.3944628977042
+     "hormuz_closed": {
+      "bill_delta": 590.4710926977568,
+      "carry_delta": 85.50935430680693,
+      "worst_price_delta": 22.97534406885501,
+      "worst_price_at": "japan/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": -5.684341886080802e-14
+     },
+     "moved": 590.4710926977568
     }
    },
    "unperturbable": false,
-   "leverage": 752.1210939385346,
+   "leverage": 752.3967066384794,
    "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 752.1210939385346,
-   "leverage_hormuz_closed": 752.1210939384764
-  },
-  {
-   "path": "nodes/10/production/crude_oil",
-   "name": "ukraine.production.crude_oil",
-   "value": 2.4898,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 3.5960679359995993,
-      "carry_delta": 3.5652192309498787e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 378.84298839996336,
-      "carry_delta": 1.8153514247387648e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.4979600000000062
-     },
-     "hormuz_closed": {
-      "bill_delta": 495.9928588166367,
-      "carry_delta": -6.421032594516873e-08,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.49796000000009144
-     },
-     "moved": 495.9928588166367
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -3.5960679359923233,
-      "carry_delta": 3.092281986027956e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -378.842988400138,
-      "carry_delta": -4.5947672333568335e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.4979600000000062
-     },
-     "hormuz_closed": {
-      "bill_delta": -495.99285881599644,
-      "carry_delta": -3.321474650874734e-08,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.4979599999999209
-     },
-     "moved": 495.99285881599644
-    }
-   },
-   "unperturbable": false,
-   "leverage": 495.9928588166367,
-   "leverage_baseline": 3.5960679359995993,
-   "leverage_hormuz_2026": 378.842988400138,
-   "leverage_hormuz_closed": 495.9928588166367
+   "leverage_hormuz_2026": 752.3967066384794,
+   "leverage_hormuz_closed": 752.3967066384503
   },
   {
    "path": "nodes/18/consumption/grain",
@@ -2966,8 +484,8 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": -5.762218333336932,
-      "carry_delta": 0.10498166607430903,
+      "bill_delta": -4.6941899999874295,
+      "carry_delta": -0.6298900027031777,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -2975,60 +493,60 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -307.3256583334587,
-      "carry_delta": 0.10498166101024253,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.4000000000000341
-     },
-     "hormuz_closed": {
-      "bill_delta": -400.00000000046566,
-      "carry_delta": 4.423782229423523e-09,
+      "bill_delta": -306.7376299998141,
+      "carry_delta": -0.6298899895555223,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": -0.39999999999997726
      },
+     "hormuz_closed": {
+      "bill_delta": -400.00000000046566,
+      "carry_delta": -3.637978807091713e-12,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": -0.4000000000000341
+     },
      "moved": 400.00000000046566
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 5.76221833332238,
-      "carry_delta": -0.1049816680533695,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
+      "bill_delta": 4.702039956020599,
+      "carry_delta": 0.6138409229970421,
+      "worst_price_delta": 0.0641812500000043,
+      "worst_price_at": "kuwait/grain",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 307.32565833316767,
-      "carry_delta": -0.10498166440811474,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
+      "bill_delta": 306.74547995618195,
+      "carry_delta": 0.6138409410486929,
+      "worst_price_delta": 0.06418125000016062,
+      "worst_price_at": "kuwait/grain",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.4000000000000057
      },
      "hormuz_closed": {
       "bill_delta": 399.99999999976717,
-      "carry_delta": -1.7716956790536642e-08,
+      "carry_delta": 0.0,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.4000000000000341
+      "unmet_delta": 0.39999999999997726
      },
      "moved": 399.99999999976717
     }
    },
    "unperturbable": false,
    "leverage": 400.00000000046566,
-   "leverage_baseline": 5.762218333336932,
-   "leverage_hormuz_2026": 307.3256583334587,
+   "leverage_baseline": 4.702039956020599,
+   "leverage_hormuz_2026": 306.74547995618195,
    "leverage_hormuz_closed": 400.00000000046566
   },
   {
@@ -3039,8 +557,8 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": 35.93224711014773,
-      "carry_delta": 27.156591728817148,
+      "bill_delta": 35.932247110155004,
+      "carry_delta": 27.156591717190167,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3048,8 +566,8 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 340.58283350476995,
-      "carry_delta": 69.83123587659793,
+      "bill_delta": 340.36941329645924,
+      "carry_delta": 69.83123587616865,
       "worst_price_delta": 0.5027220476837329,
       "worst_price_at": "europe_med/lng",
       "prices_lost": [],
@@ -3057,20 +575,20 @@
       "unmet_delta": 0.8993800000000078
      },
      "hormuz_closed": {
-      "bill_delta": 340.5828335049446,
-      "carry_delta": 69.8312358066396,
+      "bill_delta": 340.3694132967503,
+      "carry_delta": 69.83123587499358,
       "worst_price_delta": 0.5027220476837329,
       "worst_price_at": "europe_med/lng",
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": 0.8993800000000078
+      "unmet_delta": 0.899379999999951
      },
-     "moved": 340.5828335049446
+     "moved": 340.3694132967503
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": -31.40222281325987,
-      "carry_delta": -22.621020914542896,
+      "bill_delta": -34.07507145326963,
+      "carry_delta": -25.29714216402499,
       "worst_price_delta": 9.418876195555548,
       "worst_price_at": "china/lng",
       "prices_lost": [],
@@ -3078,31 +596,31 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -339.6908805810381,
-      "carry_delta": -69.83123587504451,
-      "worst_price_delta": 0.9095999999999549,
+      "bill_delta": -339.9668880504905,
+      "carry_delta": -69.8312358870462,
+      "worst_price_delta": 0.8885000000000218,
       "worst_price_at": "argentina/lng",
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": -0.8993800000000078
+      "unmet_delta": -0.8993799999999794
      },
      "hormuz_closed": {
-      "bill_delta": -339.69088058092166,
-      "carry_delta": -69.83123584359055,
-      "worst_price_delta": 0.9095999999999549,
+      "bill_delta": -339.96688805054873,
+      "carry_delta": -69.83123587500086,
+      "worst_price_delta": 0.8885000000000218,
       "worst_price_at": "argentina/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": -0.8993800000000078
      },
-     "moved": 339.6908805810381
+     "moved": 339.96688805054873
     }
    },
    "unperturbable": false,
-   "leverage": 340.5828335049446,
-   "leverage_baseline": 35.93224711014773,
-   "leverage_hormuz_2026": 340.58283350476995,
-   "leverage_hormuz_closed": 340.5828335049446
+   "leverage": 340.3694132967503,
+   "leverage_baseline": 35.932247110155004,
+   "leverage_hormuz_2026": 340.36941329645924,
+   "leverage_hormuz_closed": 340.3694132967503
   },
   {
    "path": "nodes/17/consumption/grain",
@@ -3112,8 +630,8 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": -4.259922499993991,
-      "carry_delta": 0.05249083220041939,
+      "bill_delta": -4.107508333334408,
+      "carry_delta": -0.2099633378747967,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3121,17 +639,17 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -155.04164250020403,
-      "carry_delta": 0.052490825815766584,
+      "bill_delta": -155.129228333215,
+      "carry_delta": -0.20996332127106143,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": -0.20000000000004547
+      "unmet_delta": -0.19999999999998863
      },
      "hormuz_closed": {
       "bill_delta": -200.00000000023283,
-      "carry_delta": 5.313631845638156e-08,
+      "carry_delta": 7.275957614183426e-12,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3142,8 +660,8 @@
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 4.259922500001267,
-      "carry_delta": -0.05249083361195517,
+      "bill_delta": 4.107508333327132,
+      "carry_delta": 0.2099633284524316,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3151,8 +669,8 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 155.0416424999421,
-      "carry_delta": -0.05249083195303683,
+      "bill_delta": 155.12922833344783,
+      "carry_delta": 0.20996334519441007,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3161,7 +679,7 @@
      },
      "hormuz_closed": {
       "bill_delta": 199.99999999988358,
-      "carry_delta": 1.770968083292246e-08,
+      "carry_delta": -3.637978807091713e-12,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3173,8 +691,8 @@
    },
    "unperturbable": false,
    "leverage": 200.00000000023283,
-   "leverage_baseline": 4.259922500001267,
-   "leverage_hormuz_2026": 155.04164250020403,
+   "leverage_baseline": 4.107508333334408,
+   "leverage_hormuz_2026": 155.12922833344783,
    "leverage_hormuz_closed": 200.00000000023283
   },
   {
@@ -3185,8 +703,8 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": -2.315287333338347,
-      "carry_delta": 0.04199266794967116,
+      "bill_delta": -1.8880719999942812,
+      "carry_delta": -0.25195599537255475,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3194,8 +712,8 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -122.94066333340015,
-      "carry_delta": 0.041992663664132124,
+      "bill_delta": -122.70544799987692,
+      "carry_delta": -0.25195600243023364,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3204,270 +722,51 @@
      },
      "hormuz_closed": {
       "bill_delta": -159.99999999976717,
-      "carry_delta": -2.2140739019960165e-08,
+      "carry_delta": -3.637978807091713e-12,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
-      "unmet_delta": -0.15999999999996817
+      "unmet_delta": -0.160000000000025
      },
      "moved": 159.99999999976717
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 2.315287333331071,
-      "carry_delta": -0.041992664762801724,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
+      "bill_delta": 1.888072744179226,
+      "carry_delta": 0.2519560019354685,
+      "worst_price_delta": 8.333333333609971e-06,
+      "worst_price_at": "iraq/grain",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 122.94066333328374,
-      "carry_delta": -0.04199266658179113,
+      "bill_delta": 122.7054487442656,
+      "carry_delta": 0.25195600670122076,
+      "worst_price_delta": 8.333333425980527e-06,
+      "worst_price_at": "caspian/crude_oil",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.160000000000025
+     },
+     "hormuz_closed": {
+      "bill_delta": 160.00000000011642,
+      "carry_delta": -3.637978807091713e-12,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.15999999999996817
      },
-     "hormuz_closed": {
-      "bill_delta": 160.00000000011642,
-      "carry_delta": -1.7716956790536642e-08,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.160000000000025
-     },
      "moved": 160.00000000011642
     }
    },
    "unperturbable": false,
    "leverage": 160.00000000011642,
-   "leverage_baseline": 2.315287333338347,
-   "leverage_hormuz_2026": 122.94066333340015,
+   "leverage_baseline": 1.888072744179226,
+   "leverage_hormuz_2026": 122.7054487442656,
    "leverage_hormuz_closed": 160.00000000011642
-  },
-  {
-   "path": "nodes/3/consumption/lng",
-   "name": "brazil.consumption.lng",
-   "value": 1.499,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -12.169853851672087,
-      "carry_delta": -9.052398541622097,
-      "worst_price_delta": 1.4210854715202004e-14,
-      "worst_price_at": "europe_nw/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -113.5928234316525,
-      "carry_delta": -23.277596253214142,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.29980000000000473
-     },
-     "hormuz_closed": {
-      "bill_delta": -113.59282343153609,
-      "carry_delta": -23.277596247506153,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.29980000000000473
-     },
-     "moved": 113.5928234316525
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 12.169853851664811,
-      "carry_delta": 9.052398541665752,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 113.69531743324478,
-      "carry_delta": 23.277596251948125,
-      "worst_price_delta": 0.5027220476837329,
-      "worst_price_at": "europe_med/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.29980000000000473
-     },
-     "hormuz_closed": {
-      "bill_delta": 113.6953174333321,
-      "carry_delta": 23.277596230764175,
-      "worst_price_delta": 0.5027220476837329,
-      "worst_price_at": "europe_med/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.29980000000000473
-     },
-     "moved": 113.6953174333321
-    }
-   },
-   "unperturbable": false,
-   "leverage": 113.6953174333321,
-   "leverage_baseline": 12.169853851672087,
-   "leverage_hormuz_2026": 113.69531743324478,
-   "leverage_hormuz_closed": 113.6953174333321
-  },
-  {
-   "path": "nodes/2/consumption/lng",
-   "name": "mexico.consumption.lng",
-   "value": 1.499,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -9.447699831667705,
-      "carry_delta": -9.052398540821741,
-      "worst_price_delta": 1.4210854715202004e-14,
-      "worst_price_at": "europe_nw/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -110.87066941164085,
-      "carry_delta": -23.277596251504292,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.29980000000003315
-     },
-     "hormuz_closed": {
-      "bill_delta": -110.87066941155354,
-      "carry_delta": -23.277596225096204,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.29980000000000473
-     },
-     "moved": 110.87066941164085
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 9.447699831674981,
-      "carry_delta": 9.052398542557057,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 110.97316341326223,
-      "carry_delta": 23.277596252257354,
-      "worst_price_delta": 0.5027220476837329,
-      "worst_price_at": "europe_med/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.2997999999999763
-     },
-     "hormuz_closed": {
-      "bill_delta": 110.97316341340775,
-      "carry_delta": 23.27759621817313,
-      "worst_price_delta": 0.5027220476837329,
-      "worst_price_at": "europe_med/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.29980000000000473
-     },
-     "moved": 110.97316341340775
-    }
-   },
-   "unperturbable": false,
-   "leverage": 110.97316341340775,
-   "leverage_baseline": 9.447699831674981,
-   "leverage_hormuz_2026": 110.97316341326223,
-   "leverage_hormuz_closed": 110.97316341340775
-  },
-  {
-   "path": "nodes/4/consumption/lng",
-   "name": "argentina.consumption.lng",
-   "value": 0.7495,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -6.563632575824158,
-      "carry_delta": -4.526199268751952,
-      "worst_price_delta": 1.4210854715202004e-14,
-      "worst_price_at": "europe_nw/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -57.275117365672486,
-      "carry_delta": -11.638798125310132,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.14990000000000236
-     },
-     "hormuz_closed": {
-      "bill_delta": -57.275117365818005,
-      "carry_delta": -11.638798081276036,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -0.14990000000000236
-     },
-     "moved": 57.275117365818005
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 6.563632575824158,
-      "carry_delta": 4.526199270352663,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 57.30612155911513,
-      "carry_delta": 11.638798123942252,
-      "worst_price_delta": 0.5027220476837329,
-      "worst_price_at": "europe_med/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.14990000000000236
-     },
-     "hormuz_closed": {
-      "bill_delta": 57.30612155876588,
-      "carry_delta": 11.638798111853248,
-      "worst_price_delta": 0.5027220476837329,
-      "worst_price_at": "europe_med/lng",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.14990000000000236
-     },
-     "moved": 57.30612155911513
-    }
-   },
-   "unperturbable": false,
-   "leverage": 57.30612155911513,
-   "leverage_baseline": 6.563632575824158,
-   "leverage_hormuz_2026": 57.30612155911513,
-   "leverage_hormuz_closed": 57.30612155876588
   },
   {
    "path": "nodes/30/consumption/grain",
@@ -3477,216 +776,70 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": -17.38664215416793,
-      "carry_delta": 0.6852678302930144,
-      "worst_price_delta": 0.10159375000000281,
-      "worst_price_at": "kuwait/grain",
+      "bill_delta": -16.171008086668735,
+      "carry_delta": -1.2486519367812434,
+      "worst_price_delta": 0.07039375000000092,
+      "worst_price_at": "china/grain",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -17.386642154247966,
-      "carry_delta": 0.6852678278191888,
-      "worst_price_delta": 0.10159375000000637,
-      "worst_price_at": "kuwait/grain",
+      "bill_delta": -16.171008086617803,
+      "carry_delta": -1.2486519482699805,
+      "worst_price_delta": 0.07039374999999914,
+      "worst_price_at": "china/grain",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -12.175033333536703,
-      "carry_delta": 0.1968411785273929,
-      "worst_price_delta": 0.3907020833333341,
-      "worst_price_at": "india/grain",
+      "bill_delta": -13.494406666548457,
+      "carry_delta": -2.0996333333459916,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 17.386642154247966
+     "moved": 16.171008086668735
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 17.46222455833049,
-      "carry_delta": -0.41992667210433865,
-      "worst_price_delta": 0.05549166666666849,
-      "worst_price_at": "india/grain",
+      "bill_delta": 16.323916907902458,
+      "carry_delta": 0.8603509979438968,
+      "worst_price_delta": 0.11152916666667068,
+      "worst_price_at": "kuwait/grain",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 17.462224558374146,
-      "carry_delta": -0.41992663696510135,
-      "worst_price_delta": 0.05549166666673955,
+      "bill_delta": 16.323916907975217,
+      "carry_delta": 0.8603510050015757,
+      "worst_price_delta": 0.11152916666685542,
       "worst_price_at": "kuwait/grain",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": 12.694742637337185,
-      "carry_delta": 0.17505692473059753,
-      "worst_price_delta": 0.27126250000000063,
-      "worst_price_at": "australia/grain",
+      "bill_delta": 13.494406666897703,
+      "carry_delta": 2.0996333333168877,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 17.462224558374146
+     "moved": 16.323916907975217
     }
    },
    "unperturbable": false,
-   "leverage": 17.462224558374146,
-   "leverage_baseline": 17.46222455833049,
-   "leverage_hormuz_2026": 17.462224558374146,
-   "leverage_hormuz_closed": 12.694742637337185
-  },
-  {
-   "path": "nodes/19/production/crude_oil",
-   "name": "qatar.production.crude_oil",
-   "value": 64.734,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 6.659833920006349,
-      "carry_delta": 1.3460521586239338e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 2.255332560016541,
-      "carry_delta": 4.245521267876029e-09,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 2.842170943040401e-14
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 6.659833920006349
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": -6.659833919999073,
-      "carry_delta": -9.276845958083868e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -0.9648482989578042,
-      "carry_delta": 3.27054294757545e-09,
-      "worst_price_delta": 0.17420000000004165,
-      "worst_price_at": "kuwait/grain",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 2.842170943040401e-14
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 6.659833919999073
-    }
-   },
-   "unperturbable": false,
-   "leverage": 6.659833920006349,
-   "leverage_baseline": 6.659833920006349,
-   "leverage_hormuz_2026": 2.255332560016541,
-   "leverage_hormuz_closed": 0.0
-  },
-  {
-   "path": "nodes/12/consumption/grain",
-   "name": "caspian.consumption.grain",
-   "value": 3.0,
-   "note": "",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": -2.892547499992361,
-      "carry_delta": 0.15747249947162345,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": -2.892547499999637,
-      "carry_delta": 0.1574724992933625,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -1.533736875106115,
-      "carry_delta": -0.7086256574366416,
-      "worst_price_delta": 0.015375000000002359,
-      "worst_price_at": "southeast_asia/grain",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 5.684341886080802e-14
-     },
-     "moved": 2.892547499999637
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 2.892547499992361,
-      "carry_delta": -0.15747249994819867,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 2.8925474999123253,
-      "carry_delta": -0.15747250056665507,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": -5.684341886080802e-14
-     },
-     "hormuz_closed": {
-      "bill_delta": 1.537196249992121,
-      "carry_delta": 0.7086262724187691,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 2.892547499992361
-    }
-   },
-   "unperturbable": false,
-   "leverage": 2.892547499999637,
-   "leverage_baseline": 2.892547499992361,
-   "leverage_hormuz_2026": 2.892547499999637,
-   "leverage_hormuz_closed": 1.537196249992121
+   "leverage": 16.323916907975217,
+   "leverage_baseline": 16.323916907902458,
+   "leverage_hormuz_2026": 16.323916907975217,
+   "leverage_hormuz_closed": 13.494406666897703
   },
   {
    "path": "nodes/20/consumption/grain",
@@ -3696,8 +849,8 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": -2.78372916666558,
-      "carry_delta": 0.05249083347371197,
+      "bill_delta": -2.249709999996412,
+      "carry_delta": -0.3149449988268316,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3705,61 +858,61 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -2.783729166723788,
-      "carry_delta": 0.052490833713818574,
-      "worst_price_delta": 6.217248937900877e-15,
-      "worst_price_at": "europe_med/grain",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -1.4265545833623037,
-      "carry_delta": -0.07873630791436881,
+      "bill_delta": -2.249710000003688,
+      "carry_delta": -0.31494499862310477,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 2.783729166723788
+     "hormuz_closed": {
+      "bill_delta": -1.5167235166300088,
+      "carry_delta": -0.07873625001229811,
+      "worst_price_delta": 0.01903333333333368,
+      "worst_price_at": "oman/grain",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 2.249710000003688
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 2.78372916666558,
-      "carry_delta": -0.05249083346279804,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
+      "bill_delta": 2.249711077507527,
+      "carry_delta": 0.3149450000637444,
+      "worst_price_delta": 8.333333333609971e-06,
+      "worst_price_at": "iraq/grain",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 2.78372916666558,
-      "carry_delta": -0.05249083367016283,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
+      "bill_delta": 2.249711077514803,
+      "carry_delta": 0.3149450056589558,
+      "worst_price_delta": 8.333333425980527e-06,
+      "worst_price_at": "caspian/crude_oil",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": 1.426554583304096,
-      "carry_delta": 0.07873622917395551,
+      "bill_delta": 1.5203779166913591,
+      "carry_delta": 0.07873624998683226,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 2.78372916666558
+     "moved": 2.249711077514803
     }
    },
    "unperturbable": false,
-   "leverage": 2.783729166723788,
-   "leverage_baseline": 2.78372916666558,
-   "leverage_hormuz_2026": 2.783729166723788,
-   "leverage_hormuz_closed": 1.4265545833623037
+   "leverage": 2.249711077514803,
+   "leverage_baseline": 2.249711077507527,
+   "leverage_hormuz_2026": 2.249711077514803,
+   "leverage_hormuz_closed": 1.5203779166913591
   },
   {
    "path": "nodes/5/consumption/grain",
@@ -3769,8 +922,8 @@
    "cases": {
     "x0.8": {
      "baseline": {
-      "bill_delta": -1.5392383333310136,
-      "carry_delta": -0.31494500003464054,
+      "bill_delta": -1.9059049999850686,
+      "carry_delta": -0.314945000816806,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3778,8 +931,8 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -1.5392383333237376,
-      "carry_delta": -0.31494499972541234,
+      "bill_delta": -1.9059049999632407,
+      "carry_delta": -0.3149450071869069,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3787,20 +940,20 @@
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -1.3093483333359472,
-      "carry_delta": 0.3149450751589029,
+      "bill_delta": -1.754259999957867,
+      "carry_delta": -1.469743333342194,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 1.5392383333310136
+     "moved": 1.9059049999850686
     },
     "x1.2": {
      "baseline": {
-      "bill_delta": 1.5392383333382895,
-      "carry_delta": 0.31494500005283044,
+      "bill_delta": 1.9059050000068964,
+      "carry_delta": 0.314944997895509,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3808,8 +961,8 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 1.5392383333528414,
-      "carry_delta": 0.31494500119879376,
+      "bill_delta": 1.9059050000505522,
+      "carry_delta": 0.31494498578831553,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
@@ -3817,393 +970,28 @@
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": 1.3093483333359472,
-      "carry_delta": -0.3149449868724332,
+      "bill_delta": 1.754259999957867,
+      "carry_delta": 1.4697433333276422,
       "worst_price_delta": 0.0,
       "worst_price_at": null,
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 1.5392383333528414
+     "moved": 1.9059050000505522
     }
    },
    "unperturbable": false,
-   "leverage": 1.5392383333528414,
-   "leverage_baseline": 1.5392383333382895,
-   "leverage_hormuz_2026": 1.5392383333528414,
-   "leverage_hormuz_closed": 1.3093483333359472
+   "leverage": 1.9059050000505522,
+   "leverage_baseline": 1.9059050000068964,
+   "leverage_hormuz_2026": 1.9059050000505522,
+   "leverage_hormuz_closed": 1.754259999957867
   },
   {
-   "path": "nodes/14/tranches/crude_oil/0/value",
-   "name": "saudi_arabia.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 0.0,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 0.0
-  },
-  {
-   "path": "nodes/15/tranches/crude_oil/0/value",
-   "name": "iraq.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 0.0,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 0.0
-  },
-  {
-   "path": "nodes/16/tranches/crude_oil/0/value",
-   "name": "iran.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 0.0,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 0.0
-  },
-  {
-   "path": "nodes/17/tranches/crude_oil/0/value",
-   "name": "kuwait.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 0.0,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 0.0
-  },
-  {
-   "path": "nodes/18/tranches/crude_oil/0/value",
-   "name": "uae.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 0.0
-    }
-   },
-   "unperturbable": false,
-   "leverage": 0.0,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 0.0
-  },
-  {
-   "path": "nodes/19/tranches/crude_oil/0/value",
-   "name": "qatar.tranches.crude_oil.inelastic core.value",
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
+   "path": "nodes/12/consumption/grain",
+   "name": "caspian.consumption.grain",
+   "value": 3.0,
+   "note": "",
    "cases": {
     "x0.8": {
      "baseline": {
@@ -5338,111 +2126,6 @@
  ],
  "groups": [
   {
-   "members": 31,
-   "value": 1000.0,
-   "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl fo",
-   "names": [
-    "united_states.tranches.crude_oil.inelastic core.value",
-    "canada.tranches.crude_oil.inelastic core.value",
-    "mexico.tranches.crude_oil.inelastic core.value",
-    "brazil.tranches.crude_oil.inelastic core.value",
-    "argentina.tranches.crude_oil.inelastic core.value",
-    "venezuela.tranches.crude_oil.inelastic core.value",
-    "europe_nw.tranches.crude_oil.inelastic core.value",
-    "europe_med.tranches.crude_oil.inelastic core.value",
-    "norway.tranches.crude_oil.inelastic core.value",
-    "united_kingdom.tranches.crude_oil.inelastic core.value",
-    "ukraine.tranches.crude_oil.inelastic core.value",
-    "russia.tranches.crude_oil.inelastic core.value",
-    "caspian.tranches.crude_oil.inelastic core.value",
-    "turkey.tranches.crude_oil.inelastic core.value",
-    "saudi_arabia.tranches.crude_oil.inelastic core.value",
-    "iraq.tranches.crude_oil.inelastic core.value",
-    "iran.tranches.crude_oil.inelastic core.value",
-    "kuwait.tranches.crude_oil.inelastic core.value",
-    "uae.tranches.crude_oil.inelastic core.value",
-    "qatar.tranches.crude_oil.inelastic core.value",
-    "oman.tranches.crude_oil.inelastic core.value",
-    "north_africa.tranches.crude_oil.inelastic core.value",
-    "west_africa.tranches.crude_oil.inelastic core.value",
-    "east_africa.tranches.crude_oil.inelastic core.value",
-    "south_africa.tranches.crude_oil.inelastic core.value",
-    "india.tranches.crude_oil.inelastic core.value",
-    "china.tranches.crude_oil.inelastic core.value",
-    "japan.tranches.crude_oil.inelastic core.value",
-    "south_korea.tranches.crude_oil.inelastic core.value",
-    "southeast_asia.tranches.crude_oil.inelastic core.value",
-    "australia.tranches.crude_oil.inelastic core.value"
-   ],
-   "cases": {
-    "x0.8": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": -1.7462298274040222e-10,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": -18491.229600000835,
-      "carry_delta": -4.513858584687114e-07,
-      "worst_price_delta": 186.0,
-      "worst_price_at": "argentina/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 18491.229600000835
-    },
-    "x1.2": {
-     "baseline": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0
-     },
-     "hormuz_2026": {
-      "bill_delta": 0.0,
-      "carry_delta": 0.0,
-      "worst_price_delta": 0.0,
-      "worst_price_at": null,
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "hormuz_closed": {
-      "bill_delta": 18491.229600000253,
-      "carry_delta": -9.963332558982074e-08,
-      "worst_price_delta": 186.00000000000034,
-      "worst_price_at": "brazil/crude_oil",
-      "prices_lost": [],
-      "new_saturation": [],
-      "unmet_delta": 0.0
-     },
-     "moved": 18491.229600000253
-    }
-   },
-   "unperturbable": false,
-   "leverage": 18491.229600000835,
-   "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 0.0,
-   "leverage_hormuz_closed": 18491.229600000835
-  },
-  {
    "members": 4,
    "value": 303.01,
    "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) \u2014 $6 is the recalled middle of the pre-202",
@@ -5464,24 +2147,24 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -4059.655257599923,
-      "carry_delta": 7.912603905424476e-09,
-      "worst_price_delta": 60.60200000000003,
-      "worst_price_at": "united_kingdom/lng",
+      "bill_delta": -4078.453998000303,
+      "carry_delta": 3.514287527650595e-08,
+      "worst_price_delta": 60.601999999999975,
+      "worst_price_at": "europe_med/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -4059.655257600127,
-      "carry_delta": 4.700268618762493e-09,
+      "bill_delta": -4078.453998000012,
+      "carry_delta": 0.0,
       "worst_price_delta": 60.60200000000003,
-      "worst_price_at": "united_kingdom/lng",
+      "worst_price_at": "argentina/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 4059.655257600127
+     "moved": 4078.453998000303
     },
     "x1.2": {
      "baseline": {
@@ -5494,8 +2177,8 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 4059.6552576000686,
-      "carry_delta": 7.297785487025976e-09,
+      "bill_delta": 4078.453998000041,
+      "carry_delta": 2.2409949451684952e-08,
       "worst_price_delta": 60.60200000000003,
       "worst_price_at": "brazil/lng",
       "prices_lost": [],
@@ -5503,22 +2186,22 @@
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": 4059.6552576000104,
-      "carry_delta": 1.3144017430022359e-08,
+      "bill_delta": 4078.4539979999536,
+      "carry_delta": 0.0,
       "worst_price_delta": 60.60200000000003,
       "worst_price_at": "brazil/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 4059.6552576000686
+     "moved": 4078.453998000041
     }
    },
    "unperturbable": false,
-   "leverage": 4059.655257600127,
+   "leverage": 4078.453998000303,
    "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 4059.6552576000686,
-   "leverage_hormuz_closed": 4059.655257600127
+   "leverage_hormuz_2026": 4078.453998000303,
+   "leverage_hormuz_closed": 4078.453998000012
   },
   {
    "members": 2,

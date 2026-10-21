@@ -8308,3 +8308,197 @@ Reported, not asked: the duplicate was a stale figure in both places;
 every production figure in the block landed on the crude-only measure
 (Australia from EIA only); two European openings landed and the UK's did
 not; argentina gets a 0.0525 Mt tank; all failed hunts above.
+
+
+## M70 — the data: the figures enter the world (2026-10-21)
+
+The human's two M69 choices applied, the M69 haul carried, the baseline
+re-frozen once. `data/world.json` is rebuilt by `tools/build_world.py`;
+every figure below is in the registry with the document it came from.
+**Recollection leaves 77 → 33; sources consulted 72 → 85.** Nothing in
+the engine's formulation changed; the loader gained two optional fields.
+
+### What changed, leaf by leaf (50 changed, 12 added, 0 removed)
+
+| leaf | before | after | source |
+|---|---|---|---|
+| crude `inelastic core` value, ×31 | 1,000.0 (recollection) | **1,096.6** (derived — the equal-burden anchor) with the band 815.5–1,548.8 ON the leaf | M69 (c); the human's choice |
+| norway production crude | 89.6317 | **92.5198** (1,858 kb/d) | eia_ies_2026; Sodir cross-check 0.1% |
+| united_kingdom production crude | 34.8568 | **28.8267** (native kt) | desnz_et310_sep26 |
+| india production crude | 34.8568 | **28.9311** (581 kb/d) | eia_ies_2026; PPAC monthly corroborates |
+| argentina production crude | 39.8363 | **39.5375** (794 kb/d) | eia_ies_2026; IAPG/SE 2% above |
+| australia production crude | 14.9386 | **12.2497** (246 kb/d) | eia_ies_2026 (APS workbook: retry) |
+| turkey production crude | 4.9795 | **6.2244** (125 kb/d) | eia_ies_2026; ministry via press 131 |
+| ukraine production crude | 2.4898 | **1.5437** (31 kb/d) | eia_ies_2026 |
+| qatar production crude | 64.734 | **64.5846** (1,297 kb/d) | eia_ies_2026 — the same figure, now sourced |
+| europe_med production crude | 9.9591 | **4.7057** (94.5 kb/d: Italy, Croatia, Greece) | eia_ies_2026 |
+| turkey / brazil / mexico / argentina consumption LNG | 11.24 / 1.499 / 1.499 / 0.7495 | **12.0 / 1.9 / 0.4 / 1.0** | giignl_2026 imports table |
+| argentina LNG store (NEW) | — | capacity **0.0525** Mt (125,000 m³ Escobar FSRU), opening 0 | giignl_2026, the M28 parser's headerless-row fix |
+| europe_nw LNG opening | 0.0 | **0.7257** Mt (1,727.80 ×10³ m³) | gie_alsi, gas day 2025-12-31 |
+| europe_med LNG opening | 0.0 | **1.3152** Mt (3,131.31 ×10³ m³) | gie_alsi |
+| caspian__china capacity | 28.0 | **1.12** = 28.0 × 0.04 | share derived: KTZ oil + grain |
+| caspian__europe_med capacity | 37.3 | **19.2841** = 37.3 × 0.517 | share derived: GeoStat, upper bound |
+| caspian__turkey capacity | 5.0 | **1.9** = 5.0 × 0.38 | share derived: GeoStat transit |
+| russia__china capacity | 43.9 | **5.268** = 43.9 × 0.12 | share derived: RZD, upper bound |
+
+The four corridors now carry the M8 product on the edge —
+`capacity_real × modelled_share` — and the loader checks it exactly as
+it checks a chokepoint's; `test_an_overland_ceiling_is_a_real_capacity_
+times_a_modelled_share` pins the set. The band is loader-carried,
+solver-ignored, and `test_a_banded_value_sits_inside_its_band` pins it.
+
+### The baseline, before and after
+
+| | pre-M70 | M70 | move |
+|---|---|---|---|
+| bill | 36,356.2599 | **37,116.5441** | +760.2842 |
+| carrying charge | 24,048.8945 | 24,517.3563 | +468.4618 |
+| freight (bill − carry) | 12,307.3654 | 12,599.1878 | +291.8224 |
+| unmet demand | 0.0 | **0.0** | — |
+| chokepoint saturating | none (max 0.572) | **none (max 0.592)** | — |
+| edges at their ceiling | caspian__china__pipe, russia__china__pipe, russia__europe_nw__pipe | the same three **plus caspian__china (1.12) and caspian__europe_med (19.28)** | the narrowed corridors bind |
+| flow drift vs month 1 (seasonal world) | 8.221 Mt | 8.221 Mt | unchanged |
+| LNG balance | reconciled | reconciled (the invariant test passes) | +0.31 Mt net demand |
+
+**The two predictions, measured.** (i) *A changed core VALUE moves
+nothing in the baseline*: the new world solved with every core reset to
+1,000 gives bill 37,116.544081 against 37,116.544081 and a maximum flow
+gap of **0.000e+00** — exact. (ii) *Each sourced LNG opening raises the
+bill by opening × carry*: true to the tonne where the store was idle —
+**europe_nw 0 → 150.256 = 0.7257 × 207.05** — and modified where the
+store was already in seasonal use: europe_med's carry went 60.42 →
+311.49 (+251.07), its frozen floor costing 272.31 while the stock it
+used to build above zero now builds above 1.32 (39.18 of seasonal
+carry remains). The carry delta decomposes exactly: europe_med +251.07,
+europe_nw +150.26, the US grain silo +36.53, china's spare LNG tank
++23.96, argentina's new tank +4.53, brazil +2.12 = **+468.46**; the last
+four are cycle stores and spare tanks moving under the new grain and
+LNG flows, not frozen stock. (The dataset's LNG carry is 207.05 $/t-yr;
+the notes have rounded it to 207.06 since M31 — the data is right.)
+
+### What rerouted — 165.5 Mt gross, and the corridor finding on screen
+
+The narrowed Kazakhstan–China corridor (28 → 1.12 Mt) stops carrying
+Caspian crude (15.98 → 0.19) and grain (12.02 → 0.93). **The crude goes
+where it goes in reality: by the BTC pipeline to Ceyhan (+19.05, to
+55.6 of its 59.75 ceiling) and on by tanker to Mediterranean Europe —
+Türkiye relays 20.61 Mt** (inflow 55.94, consumption 41.56, outflow
+20.61 to europe_med, by month 1.45–2.19). The Georgian corridor still
+binds at its narrowed 19.28 (crude 17.03 + grain 2.25). Russian grain
+leaves the China rail lane (27.81 → 4.93, at 94% of the 5.27 ceiling)
+and the world's grain re-sorts: canada → china +15.6, ukraine →
+southeast_asia +14.9, russia → north_africa +14.9, ukraine →
+north_africa −14.9, southeast_asia → china −9.5. Gulf crude swaps
+destinations at a freight tie (oman → europe_med −25.1 / oman → china
++25.1, saudi → india +8.6 / → china −8.6). Norway's extra 2.9 Mt goes
+to the UK (+6.0) rather than europe_nw (−3.1, made up by West Africa).
+
+### What the data said back
+
+- **The 2022 backtest's cargo moved for the first time in seven data
+  milestones**: the Asian LNG shortage reads **29.2**, not 28.9 Mt, and
+  japan's switchable slice goes 8.77 unserved, not 8.55. M70 added 0.31
+  Mt of net LNG demand and froze 2.04 Mt of European tankage at sourced
+  openings; consistent with +0.3, not decomposed — recorded as such in
+  the re-pin.
+- **The Suez detour costs more freight on the hardened world** (381.6
+  against 262.6; freight_pct 2.08 → 3.02): with less Caspian crude
+  reaching the Mediterranean by land, more of what Suez carried sails
+  round when it closes.
+- **The duration console at a May belief reads 47,507.4** against the
+  pre-M70 45,581.6 (unmet 13.9 against 12.3) — the figure the
+  regenerated `duration_scorecard.json` must match to the digit (M71
+  checks).
+- **europe_med's 2009/119 obligation level 37.154 → 38.450**: 90 days of
+  NET imports, and the node's sourced production fell 5.25 Mt — the
+  arithmetic, still met by the 44.76 opening.
+- **A cut-off crude node now prices at 1,073.0513** = 0.93 × 1,096.6 +
+  0.07 × 760.19 (dual 1,096.6, bound −23.5487): the M17 identity with a
+  sourced core. 983.2133 had survived seven datasets because none
+  touched the core value; this one did, on purpose.
+
+### Driven live
+
+Mediterranean Europe's panel: store `terminal_tanks` **"1.3 Mt opening,
+2.2 Mt capacity (0.9 Mt of room to build)"**, stock 1–2 Mt by month,
+months of cover 0.4–0.7. Norway's panel: **"produces 92.5 of 92.5 Mt
+capacity"** where a recalled 89.6 stood. `hormuz_2026_timed` under a May
+belief: **47,507.4**, unmet 13.9 Mt, the MISJUDGED stamp, zero console
+messages. (Regions were selected through the page's own `selectNode`,
+the click handler's target, because the pane rendered the SVG labels
+off-canvas.)
+
+### The scorecards
+
+Every scorecard a direction test reads was archived under
+`snapshots/pre_m70/` and **the expectation for each was written in
+`snapshots/pre_m70/EXPECTATIONS.md` and committed (`4018a15`) before any
+was regenerated**; the regeneration ran after. M71 scores the table.
+
+### What the hardened world does NOT represent (the M8 treatment)
+
+A corridor's commodity share is observed throughput, not a published
+capacity split — an upper bound on two edges, the operator's own mix on
+one, an extension on the fourth. A sourced LNG opening is a gas-day
+reading frozen as a floor; no seasonal argument was made for it, so
+these two stores hold, they do not cycle. A band on a stop-price is the
+honest width of what was never observed; the carried value inside it is
+a precedent-based anchor the human chose, never a measurement of where
+demand stops.
+
+### The regeneration, scored — and four tripwires that fired on one cause
+
+Thirteen tools regenerated every scorecard a direction test reads, after
+`snapshots/pre_m70/EXPECTATIONS.md` was committed (`4018a15`). Nine
+expectations held: 2022 still draws 100% at month 3 with zero unmet; the
+81.3273 Mt strait identity is exact in every storage row; japan's pin
+still costs 0.0 (the tie survives; ties 10 → 11 with argentina's tank);
+the clock identity holds at 1.1e-10 with both terms' signs kept (cycle
++286.84, seasons −131.07); the US grain trough stays in month 8
+(amplitude 1.0878 → 1.0725); 2022 scores zero on duration (largest regret
+2.18) and, on foresight, **exactly 0.0** where M59 had 0.0578 — the
+russia__china grain lane that made the near-tie is capped at 5.27 now;
+the duration console's 47,507.4 is the regenerated scorecard's to the
+digit; the census falls to 33 leaves (inert 14) with the LNG switchable
+group (4,078.5) on top and every production leaf gone. **Four were wrong,
+all on the LNG channel, and they share a mechanism visible in the files:**
+the value of foresight **31.59 → 37.52 Mt**; the implied fear **0.17358 →
+0.05945**; the implied hazard **0.0593 → 0.0463**; the 2026 event's unmet
+with no release **0.24 → 8.18 Mt**. `fear_scorecard.where_the_fear_sits`
+now lists europe_med 1.315 and europe_nw 0.726 — **the two FROZEN
+openings are counted as stock held at the seam**, so a far smaller fear
+reaches the extraction's target; and the same frozen floors took 2.04 Mt
+out of the free European tankage the world used to pre-build in. The
+crude side is the sourced production block: ~17 Mt/yr less world crude
+surplus, so the 2026 twin's crude gap widens 24.1 → 31.2.
+
+**Four direction tests fired, and they are STOP-and-report, not re-pins**
+(the Phase 15 spec's own rule). `test_the_implied_fear_extraction_
+direction_holds` (the window-sensitivity rows moved with the implied p);
+`test_the_implied_hazard_extraction_direction_holds` ("the fearless
+baseline holds 3.1690 Mt in month 1, where M58 measured korea's mandated
+floor of 1.1281" — 3.169 = 1.128 + 1.315 + 0.726, the mandate plus the
+two frozen floors: the test's premise that only the mandate is held
+without fear is exactly what a frozen opening breaks);
+`test_the_pooling_premium_scorecard_direction_holds` (japan's seam stock
+0.0 → 0.041 under the hedge — the tie landing differently with 2.04 Mt
+less spare tankage elsewhere); and `test_the_location_determinacy_table_
+is_committed` (M61's instrument reads japan's free edge at 6.111 where
+the M60 probe's bisection reads 5.984 — the two agreed to 1.4e-4 on the
+old world; one of them is answering a different question now, and the
+only new thing in the LNG system is the frozen floors).
+
+**THE QUESTION FOR THE HUMAN: FLOOR or CYCLE for the two European
+openings.** The spec and M70 wrote them as FLOOR stores — the stock
+held, the baseline paying its carry, the spec's own prediction (ii)
+measured exactly. But ALSI is a daily series showing the same seasonal
+swing that JODI's monthly series showed for japan and korea, which is
+M30/M31's argument for the CYCLE rule: working stock with a seasonal job
+draws by the seam and rebuilds by autumn, and is not counted as
+precaution. Frozen, 2.04 Mt of observed stock sits in the tanks the
+world pre-built in and the fear extraction counts it as fear. The choice
+is per store and the human's (M30); it is proposed as **M70.5**. Until it
+is made, M70 is STOPPED with those four tests red and the reason on
+their faces; the three failures that were plain consequences of the data
+(2022's foresight value, M62's argentina exclusion, the regenerated
+severity sweep) were re-pinned or regenerated with their reasons.

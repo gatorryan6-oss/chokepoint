@@ -3068,10 +3068,17 @@ def test_the_foresight_backtest_direction_holds():
     # event still gives foresight nothing to do WITH THE RESERVE. What
     # is new is that a binding rail ceiling puts a tiny price on grain
     # TIMING, which is a fact about the ceilings, not about the embargo.
-    assert abs(s22["value_of_foresight_cost"] - 0.0578) < 5e-3, (
+    # RE-PINNED at M70 (0.0578 -> 0.0000, to the digit). The three grain
+    # cells M59 found were near-ties resolved by the announcement date
+    # on lanes at or near their ceilings; M70 narrowed russia__china from
+    # 43.9 to 5.27 Mt/yr (grain 27.8 -> 4.9) and the near-tie is gone, so
+    # the foresight and announced-at-onset plans coincide cell for cell
+    # again and 2022 is knowledge-insensitive TO THE DIGIT, as M36 first
+    # measured. The pin follows the measurement, with the reason here.
+    assert abs(s22["value_of_foresight_cost"] - 0.0) < 5e-3, (
         f"2022's value of foresight is {s22['value_of_foresight_cost']:.4f} "
-        "where M59 measured 0.0578 (and M36 measured 0.0000 before the "
-        "overland ceilings). A move here means a ceiling's timing effect "
+        "where M70 measured 0.0000 (M59 measured 0.0578 with the overland "
+        "ceilings, M36 0.0000 before them). A move here means a ceiling's timing effect "
         "changed — read DATA_NOTES M59 before touching this pin.")
     for key in ("unmet_mt", "spr_drawn_mt", "peak_draw_month"):
         assert s22["foresight"][key] == pytest.approx(
@@ -4525,11 +4532,16 @@ def test_equal_cover_holds_the_total_and_respects_every_tank():
     if not cap:
         pytest.skip("this world holds no LNG stores")
 
-    assert set(dem) - set(cap) == {"argentina"}, (
-        "the set of LNG consumers with no tank changed. M62's twin "
-        "excludes exactly argentina and says so on its face; if another "
-        "nation joined or argentina gained a store, re-read the "
-        "exclusion instead of re-pinning it")
+    # RE-READ at M70: argentina GAINED a store — GIIGNL 2026's Escobar
+    # FSRU (125,000 m3, 0.0525 Mt), which the M28 parser had missed and
+    # M69 found by hand. Every LNG consumer now has a tank, so the twin
+    # excludes no one; M62's "argentina is excluded" sentence is a dated
+    # record of the world before M70.
+    assert set(dem) - set(cap) == set(), (
+        "the set of LNG consumers with no tank changed. Since M70 every "
+        "LNG consumer carries a store (argentina's Escobar FSRU closed "
+        "the last gap); a nation losing its tank needs the argument "
+        "re-made, not a re-pin")
 
     for total in (1.0, 4.441, 12.537, sum(cap.values())):
         levels, rep = m62.equal_cover(world, total)
@@ -4541,7 +4553,9 @@ def test_equal_cover_holds_the_total_and_respects_every_tank():
             assert lv <= cap[nid] + 1e-9, (
                 f"{nid} was asked to hold {lv:,.4f} into a "
                 f"{cap[nid]:,.4f} Mt tank")
-        assert "argentina" not in levels
+        # M70: argentina HAS a tank now (Escobar, 0.0525 Mt), so the twin
+        # gives it its equal-cover share like everyone else.
+        assert "argentina" in levels
         assert rep["frontier_mt"] > 0
 
     # the frontier is a real edge: strict shares fit below it, not above
