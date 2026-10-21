@@ -136,6 +136,34 @@ def parse(text: str):
                 country = prev.strip()
             continue
         m = ROW.match(line)
+        # M70: a SINGLE-terminal country has no "NNN.N MTPA" line of its
+        # own — its name shares a line with the site ("Argentina Escobar")
+        # right above the vessel row — so the rule above never set
+        # `country` and the row was dropped WITHOUT being counted as
+        # unparsed. That is how GIIGNL's Escobar FSRU (125,000 m3) went
+        # missing from M31's twelve stores until M69 read the table by
+        # hand. Recover it: a header-less row whose previous line begins
+        # with a known country takes that country, and the rest of the
+        # line is the site.
+        if m and not country:
+            prev = lines[i - 1] if i > 0 else ""
+            first = prev.split(" ")[0] if prev else ""
+            if first in NODE_MAP and not any(c.isdigit() for c in prev):
+                country = first
+                if not m.group("site").strip():
+                    line_site = prev[len(first):].strip()
+                    rows.append({
+                        "region": region, "country": country,
+                        "site": line_site or "(headerless)",
+                        "type": m.group("type"),
+                        "n_tanks": int(m.group("ntanks")) if m.group("ntanks") else None,
+                        "cap_m3": int(m.group("cap").replace(",", "")),
+                        "mtpa": float(m.group("mtpa")) if m.group("mtpa") else None,
+                    })
+                    continue
+            else:
+                unparsed.append("(no country) " + line[:100])
+                continue
         if m and country:
             site = m.group("site").strip()
             if not site:

@@ -910,10 +910,15 @@ _SWITCH_NOTE = (
 
 
 def tranche(label, share, share_src, share_note, value, value_src,
-            value_note):
-    return {"label": label,
-            "share": q(share, share_src, share_note),
-            "value": q(value, value_src, value_note)}
+            value_note, band=None):
+    rec = {"label": label,
+           "share": q(share, share_src, share_note),
+           "value": q(value, value_src, value_note)}
+    if band is not None:
+        # M70: the sourced interval the value was argued inside - on the
+        # leaf, so the loader carries it and the sweep reads it from data.
+        rec["band"] = dict(band)
+    return rec
 
 
 def lng_core_switch(core_share, share_src, share_note):
@@ -957,16 +962,43 @@ CRUDE_MARGIN_VALUE = round(1.5 * CRUDE_VALUE_PER_T, 2)         # ~760.2 $/t
 # makes it honest: demand GREW at $815/t delivered (2011: $111.26/bbl x
 # 7.33), so the core is at least that; and it deliberately equals the old
 # SHORTAGE_PENALTY so untranched-vs-core comparisons change no regime.
-CRUDE_CORE_VALUE = 1000.0
+CRUDE_CORE_VALUE = 1096.6     # M70: the equal-burden anchor (derived)
+# M69/M70 — THE BAND the core value was argued inside, carried ON the leaf
+# so the M71 sweep reads it from the data and never from a constant.
+CRUDE_CORE_FLOOR = round(111.26 * 7.33, 1)          # 815.5 $/t, observed
+CRUDE_CORE_CEILING = 1548.8                         # derived, 1980 burden
+CRUDE_CORE_BAND = {
+    "floor": CRUDE_CORE_FLOOR, "floor_src": "eia_tie_4550",
+    "ceiling": CRUDE_CORE_CEILING,
+    "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported"
+                   "+eia_steo_3a+eia_brent_annual",
+    "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, "
+            "re-read at M69): the first $100+ year, during which world "
+            "demand ROSE 1.2% and stayed above $108 through 2013 - the "
+            "core did not stop here (OBSERVED). CEILING 1,548.8 = the "
+            "1980 world oil burden, 6.80% of GDP (EIA IES consumption "
+            "63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), "
+            "the most the world has ever spent on oil as a share of "
+            "income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) "
+            "and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by "
+            "precedent; 1980 was followed by the only demand fall before "
+            "2008). Neither end is an observation of the core stopping; "
+            "the band is the honest width, and M71 sweeps every published "
+            "headline across it.",
+}
 _CRUDE_CORE_NOTE = (
     "where the crude core's willingness to pay actually ends has never "
-    "been observed: the world bought MORE crude at $111.26/bbl = ~$815/t "
-    "delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for "
-    "three straight years (eia_brent_annual, eia_tie_9530), and the only "
-    "demand declines since 1983 took a global financial crisis on top of "
-    "$97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above "
-    "the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 "
-    "so the relabelling is visible as exactly that."
+    "been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at "
+    "M69 and chosen by the human at its stop (2026-10-21) over keeping "
+    "the 1,000 placeholder and over the 815.5 floor: the 2011-13 "
+    "regime's mean oil burden - 4.82% of world GDP, from EIA IES world "
+    "consumption x Brent (eia_brent_annual) / World Bank GDP "
+    "(worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, "
+    "104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = "
+    "1,096.6 $/t, the price at which today's world would spend what it "
+    "demonstrably sustained for three years with demand still growing. "
+    "Was 1,000 (recollection, the old uniform penalty) from M19.5 to "
+    "M70. The band it sits inside rides on this leaf."
 )
 _CRUDE_MARGIN_NOTE = (
     f"1.5 x the 2025 delivered value of a tonne of crude "
@@ -988,7 +1020,8 @@ def crude_tranches():
     return [
         tranche("inelastic core", 1.0 - CRUDE_MARGIN_SHARE, "derived",
                 "the residual of the elastic margin. " + _CRUDE_SHARE_NOTE,
-                CRUDE_CORE_VALUE, "recollection", _CRUDE_CORE_NOTE),
+                CRUDE_CORE_VALUE, "derived", _CRUDE_CORE_NOTE,
+                band=CRUDE_CORE_BAND),
         tranche("elastic margin", CRUDE_MARGIN_SHARE, "derived",
                 _CRUDE_SHARE_NOTE,
                 CRUDE_MARGIN_VALUE, "derived", _CRUDE_MARGIN_NOTE),
@@ -1155,6 +1188,11 @@ def q(value, src, note=None):
     return rec
 
 
+_IES_NOTE = ("EIA International Energy Statistics 2025, crude oil INCLUDING "
+             "lease condensate, series INTL.57-1-{iso}-TBPD.A, read at M69 "
+             "through the page's own JSON API in a real browser")
+
+
 def oil(mbd, src, note=None):
     """Crude in million b/d -> Mt/yr, keeping the original figure visible."""
     rec = q(mbd * MBD_TO_MTYR, src, note)
@@ -1179,6 +1217,15 @@ def lng(bcfd, src, note=None):
     """LNG in Bcf/d -> Mt/yr, keeping the original figure visible."""
     rec = q(bcfd * BCFD_TO_MTYR, src, note)
     rec["original"] = {"value": round(float(bcfd), 4), "unit": "bcf_per_day"}
+    return rec
+
+
+def lng_annual_mt(mt, src, note=None):
+    """LNG already in Mt/yr (GIIGNL publishes trade in tonnes) - the
+    source's own unit, kept, as oil_annual_mt() keeps a pipeline's."""
+    rec = q(mt, src, note)
+    rec["original"] = {"value": round(float(mt), 4),
+                       "unit": "million_tonnes_per_year"}
     return rec
 
 
@@ -1386,7 +1433,8 @@ NODES = [
                          grain=grain(0 + 24600, "usda_grain", "corn 24,600")),
          consumption=dict(crude_oil=oil(1.9, "derived",
                                         "share of STEO 'Other OECD' 6.18"),
-                          lng=lng(0.2, "recollection"),
+                          lng=lng_annual_mt(0.4, "giignl_2026",
+                                             "0.4 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.2 Bcf/d recollection."),
                           grain=grain(5900 + 53400, "usda_grain",
                                       "wheat 5,900 + corn 53,400"))),
     # ---- South America -----------------------------------------------
@@ -1397,16 +1445,21 @@ NODES = [
                          grain=grain(0 + 139000, "usda_grain", "corn 139,000")),
          consumption=dict(crude_oil=oil(3.03, "eia_faq_709:total_liquids",
                                         "2022 figure"),
-                          lng=lng(0.2, "recollection"),
+                          lng=lng_annual_mt(1.9, "giignl_2026",
+                                             "1.9 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.2 Bcf/d recollection."),
                           grain=grain(12300 + 100000, "usda_grain",
                                       "wheat 12,300 + corn 100,000"))),
     dict(id="argentina", name="Argentina", xy=(30, 78),
-         production=dict(crude_oil=oil(0.8, "recollection"),
+         production=dict(crude_oil=oil(0.794, "eia_ies_2026",
+                                       "794 kb/d: " + _IES_NOTE.format(iso="ARG") + ". Cross-check "
+                                       "iapg_anual_2025: 46,983,347 m3 in 2025 (= 809.6 kb/d, incluye "
+                                       "gasolina). Was 0.8 Mb/d recollection."),
                          lng=lng(0.0, "derived"),
                          grain=grain(21000 + 55000, "usda_grain",
                                      "wheat 21,000 + corn 55,000")),
          consumption=dict(crude_oil=oil(0.7, "recollection"),
-                          lng=lng(0.1, "recollection"),
+                          lng=lng_annual_mt(1.0, "giignl_2026",
+                                             "1.0 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.1 Bcf/d recollection."),
                           grain=grain(0 + 17700, "usda_grain",
                                       "corn 17,700"))),
     dict(id="venezuela", name="Venezuela", xy=(29, 56),
@@ -1432,7 +1485,11 @@ NODES = [
                                   "the north-west terminals."),
                           grain=grain(0, "derived"))),
     dict(id="europe_med", name="Europe (Mediterranean)", xy=(47, 35),
-         production=dict(crude_oil=oil(0.2, "recollection"),
+         production=dict(crude_oil=oil(0.0945, "eia_ies_2026",
+                                       "94.5 kb/d = Italy 84 + Croatia 9 + Greece 1.5 (Spain (s), Portugal, "
+                                       "Malta, Cyprus 0): " + _IES_NOTE.format(iso="ITA/HRV/GRC") + ", summed "
+                                       "over the M28 tank map\'s europe_med members; France is europe_nw\'s. "
+                                       "Was 0.2 Mb/d recollection."),
                          lng=lng(0.0, "derived"),
                          grain=grain(134492 + 50200, "usda_grain",
                                      "EU wheat 134,492 + EU corn 50,200; the "
@@ -1444,7 +1501,10 @@ NODES = [
                           grain=grain(109000 + 74700, "usda_grain",
                                       "EU wheat 109,000 + corn 74,700"))),
     dict(id="norway", name="Norway", xy=(47, 17),
-         production=dict(crude_oil=oil(1.8, "recollection"),
+         production=dict(crude_oil=oil(1.858, "eia_ies_2026",
+                                       "1,858 kb/d: " + _IES_NOTE.format(iso="NOR") + ". Cross-check "
+                                       "sodir_shelf_2025: 2025 oil 106.8 MSm3 (= 1,840.6 kb/d) + ~19 kb/d "
+                                       "condensate - 0.1% apart. Was 1.8 Mb/d recollection."),
                          lng=lng(0.6, "recollection",
                                  "Hammerfest/Snohvit LNG. STAYS RECALLED "
                                  "BY MEASUREMENT, not by neglect: Norway's "
@@ -1457,7 +1517,13 @@ NODES = [
                           lng=lng(0.0, "derived"),
                           grain=grain(0, "derived"))),
     dict(id="united_kingdom", name="United Kingdom", xy=(43, 24),
-         production=dict(crude_oil=oil(0.7, "recollection"),
+         production=dict(crude_oil=oil_annual_mt(28.8267, "desnz_et310_sep26",
+                                                 "28,826.73 kt of CRUDE OIL in 2025 (NGLs 2,353.17 kt reported "
+                                                 "separately), the UK\'s own accredited statistics, carried in "
+                                                 "its native tonnes. Cross-check eia_ies_2026 616 kb/d (30.67 Mt "
+                                                 "at 7.33 bbl/t; the 6% gap is a light North Sea barrel count). Was "
+                                                 "0.7 Mb/d recollection - a figure that also stood on india and fit "
+                                                 "neither (M69)."),
                          lng=lng(0.0, "derived"),
                          grain=grain(12000, "usda_grain", "wheat 12,000")),
          consumption=dict(crude_oil=oil(1.5, "recollection"),
@@ -1468,7 +1534,9 @@ NODES = [
                           grain=grain(15200 + 2600, "usda_grain",
                                       "wheat 15,200 + corn 2,600"))),
     dict(id="ukraine", name="Ukraine", xy=(53, 27),
-         production=dict(crude_oil=oil(0.05, "recollection"),
+         production=dict(crude_oil=oil(0.031, "eia_ies_2026",
+                                       "31 kb/d: " + _IES_NOTE.format(iso="UKR") + ". No national figure "
+                                       "is published since 2017. Was 0.05 Mb/d recollection."),
                          lng=lng(0.0, "derived"),
                          grain=grain(25400 + 31800, "usda_grain",
                                      "wheat 25,400 + corn 31,800")),
@@ -1497,11 +1565,15 @@ NODES = [
                           lng=lng(0.0, "derived"),
                           grain=grain(3000, "recollection"))),
     dict(id="turkey", name="Turkiye", xy=(54, 34),
-         production=dict(crude_oil=oil(0.1, "recollection"),
+         production=dict(crude_oil=oil(0.125, "eia_ies_2026",
+                                       "125 kb/d: " + _IES_NOTE.format(iso="TUR") + ". Cross-check "
+                                       "alomaliye_2026_01_07 (the Ministry via press): 47.9 million barrels "
+                                       "in 2025 = 131 kb/d. Was 0.1 Mb/d recollection."),
                          lng=lng(0.0, "derived"),
                          grain=grain(22500, "usda_grain", "wheat 22,500")),
          consumption=dict(crude_oil=oil(1.1, "recollection"),
-                          lng=lng(1.5, "recollection"),
+                          lng=lng_annual_mt(12.0, "giignl_2026",
+                                             "12.0 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 1.5 Bcf/d recollection."),
                           grain=grain(19200 + 4500, "usda_grain",
                                       "wheat 19,200 + corn 4,500"))),
     # ---- Middle East ---------------------------------------------------
@@ -1554,7 +1626,9 @@ NODES = [
                           lng=lng(0.0, "derived"),
                           grain=grain(2000, "recollection"))),
     dict(id="qatar", name="Qatar", xy=(62, 44),
-         production=dict(crude_oil=oil(1.3, "recollection"),
+         production=dict(crude_oil=oil(1.297, "eia_ies_2026",
+                                       "1,297 kb/d: " + _IES_NOTE.format(iso="QAT") + ". Was 1.3 Mb/d "
+                                       "recollection - the same figure to the digit, now sourced."),
                          lng=lng(10.6, "eia_lng_2025"),
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(0.3, "recollection"),
@@ -1637,7 +1711,10 @@ NODES = [
                           grain=grain(14700, "usda_grain", "corn 14,700"))),
     # ---- Asia ----------------------------------------------------------
     dict(id="india", name="India", xy=(69, 46),
-         production=dict(crude_oil=oil(0.7, "recollection"),
+         production=dict(crude_oil=oil(0.581, "eia_ies_2026",
+                                       "581 kb/d: " + _IES_NOTE.format(iso="IND") + ". Cross-check "
+                                       "ppac_monthly_2025_11: 2.3 MMT of crude and condensate a month. Was "
+                                       "0.7 Mb/d recollection, the same stale figure as the UK\'s (M69)."),
                          lng=lng(0.0, "derived"),
                          grain=grain(121000 + 52000, "usda_grain",
                                      "wheat 121,000 + corn 52,000")),
@@ -1761,7 +1838,10 @@ NODES = [
                                       "15,900 + Indonesia corn 14,400 + "
                                       "Philippines wheat 7,100"))),
     dict(id="australia", name="Australia", xy=(86, 72),
-         production=dict(crude_oil=oil(0.3, "recollection"),
+         production=dict(crude_oil=oil(0.246, "eia_ies_2026",
+                                       "246 kb/d: " + _IES_NOTE.format(iso="AUS") + ". The Australian "
+                                       "Petroleum Statistics workbook timed out at M69 (retry item). Was "
+                                       "0.3 Mb/d recollection."),
                          lng=lng(9.8, "derived",
                                  "eia_lng_2025 gives the top three exporters "
                                  "as 63% of 56.3 Bcf/d = 35.5; less US 15.1 "
@@ -2334,6 +2414,20 @@ _CARRY_LNG_NOTE = (
 GAS_MM3_PER_MT_LNG = BCF_PER_MT_LNG * 28.316846592   # 1379.0 Mm3/Mt
 JODI_DEC2025_CLOSING_MM3 = {"japan": 7327.0, "south_korea": 6762.0}
 
+# M70 - GIE ALSI, LNG in tank by country on gas day 2025-12-31 (thousand
+# m3 LNG; read at M69 through the site's own JSON endpoint from the page,
+# every country confirmed but Italy, estimated; the twelve sum to the EU
+# row's 4,859.1). Summed by the M28 tank map (France -> europe_nw).
+# Converted at the same 0.42 t/m3 as the capacities. These open FLOOR
+# stores: the stock is frozen at its opening (M23's rule) and the
+# baseline pays its carry - the spec's prediction, measured at M70.
+ALSI_DEC2025_CLOSING_K_M3 = {
+    "europe_nw": 1727.80,    # BE 421.59 + DE 240.10 + FR 484.11 + FI 37
+                             # + LT 42.66 + NL 371.34 + PL 131
+    "europe_med": 3131.31,   # ES 1,872.07 + IT 621.36 + GR 193.86
+                             # + HR 89.2 + PT 354.82
+}
+
 
 def _lng_stores():
     """One store per mapped importer node, capacity from the GIIGNL 2026
@@ -2403,6 +2497,18 @@ def _lng_stores():
             # cycle — draw through winter, rebuild by autumn, end where
             # they began.
             store["boundary"] = "cycle"
+        elif node in ALSI_DEC2025_CLOSING_K_M3:
+            k_m3 = ALSI_DEC2025_CLOSING_K_M3[node]
+            opening = round(k_m3 * 1e3 * LNG_DENSITY_T_PER_M3 / 1e6, 4)
+            store["initial"] = q(opening, "gie_alsi",
+                                 f"{k_m3:,.2f} thousand m3 of LNG in tank "
+                                 "on gas day 2025-12-31 (GIE ALSI, summed "
+                                 "over this node's countries by the M28 "
+                                 f"map) x {LNG_DENSITY_T_PER_M3} t/m3 - the "
+                                 "January 1 opening under this calendar "
+                                 "origin. A FLOOR store: the stock is held, "
+                                 "not cycled (M70; no seasonal argument "
+                                 "was made for it).")
         else:
             store["initial"] = q(0.0, "derived",
                                  "no inventory reading retrieved — empty "
@@ -2526,6 +2632,159 @@ LNG_STORES = _lng_stores()
 PRODUCTION_PROFILES = {"united_states": _us_grain_production_profile()}
 CONSUMPTION_PROFILES = _lng_demand_profiles()
 
+# ---- M69/M70 (Phase 15, data hardening round 4) -------------------------
+SOURCES.update({
+    "eia_ies_2026": {
+        "title": "EIA International Energy Statistics - crude oil including "
+                 "lease condensate, production (product 57, activity 1), and "
+                 "petroleum and other liquids consumption (product 5, "
+                 "activity 2), annual, thousand barrels per day",
+        "url": "https://www.eia.gov/international/api/series_data/data "
+               "(the data browser's own unauthenticated JSON API; "
+               "products32 / location32 bitmaps, decoded at M69)",
+        "published": "series read 2026-10-21; crude to 2025, consumption "
+                     "to 2024",
+        "retrieved": "2026-10-21",
+        "used_for": "crude-only production for norway, india, argentina, "
+                    "australia, turkey, ukraine, qatar and europe_med's "
+                    "members (M70), and world liquids consumption "
+                    "1980-2024 for the crude core's burden band",
+    },
+    "desnz_et310_sep26": {
+        "title": "DESNZ, Energy Trends table 3.10 - Indigenous production, "
+                 "refinery receipts, imports and exports (monthly), "
+                 "September 2026 edition",
+        "url": "https://assets.publishing.service.gov.uk/media/"
+               "6aba691a8cb3c0580e50127b/ET_3.10_SEP_26.xlsx",
+        "published": "2026-09-29 (data through July 2026; 2025 provisional)",
+        "retrieved": "2026-10-21",
+        "used_for": "the UK's 2025 crude oil production, 28,826.73 kt, in "
+                    "native tonnes (NGLs reported separately)",
+    },
+    "sodir_shelf_2025": {
+        "title": "Norwegian Offshore Directorate - Production figures "
+                 "December 2025, and The Shelf in 2025",
+        "url": "https://www.sodir.no/en/whats-new/news/production-figures/"
+               "2026/production-figures-december-2025/",
+        "published": "2026-01-20 (The Shelf in 2025 updated 2026-01-08)",
+        "retrieved": "2026-10-21 (read in the browser; the fetch tool is "
+                     "refused with 403)",
+        "used_for": "the cross-check on norway's crude: 2025 oil 106.8 MSm3 "
+                    "o.e., NGL + condensate 11.9, gas 121.8 - agreeing with "
+                    "eia_ies_2026 to 0.1%",
+    },
+    "iapg_anual_2025": {
+        "title": "IAPG, Estadisticas Anuales 2025 - Industria del Petroleo y "
+                 "Gas en Argentina (Fuente: SIPG / Secretaria de Energia)",
+        "url": "https://iapg.org.ar/estadisticas/anuales/"
+               "ESTADISTICAS_ANUALES_2025.pdf",
+        "published": "2026",
+        "retrieved": "2026-10-21",
+        "used_for": "the cross-check on argentina's crude: 46,983,347 m3 in "
+                    "2025 ('incluye gasolina'), 2% above eia_ies_2026",
+    },
+    "alomaliye_2026_01_07": {
+        "title": "Alomaliye.com - 'Yerli Petrol Uretimi 2025'te Yuzde 26 "
+                 "Artti, Dogal Gaz Yuzde 39 Yukseldi' (the Ministry of "
+                 "Energy's figures, via press)",
+        "url": "https://www.alomaliye.com/2026/01/07/yerli-petrol-uretimi-"
+               "2025te-yuzde-26-artti-dogal-gaz-yuzde-39-yukseldi/",
+        "published": "2026-01-07",
+        "retrieved": "2026-10-21",
+        "used_for": "the cross-check on turkey's crude: 47.9 million barrels "
+                    "in 2025 (131 kb/d) against eia_ies_2026's 125; the "
+                    "ministry's own page and MAPEG render empty",
+    },
+    "ppac_monthly_2025_11": {
+        "title": "PPAC (Ministry of Petroleum & Natural Gas, India) - Monthly "
+                 "report on indigenous crude oil production, November 2025",
+        "url": "https://ppac.gov.in/download.php?file=rep_studies/"
+               "1766474923_Indigenous_Crude_Oil_and_Petroleum_Products-"
+               "Monthly_Report-November_2025.pdf",
+        "published": "2025-12",
+        "retrieved": "2026-10-21",
+        "used_for": "the cross-check on india's crude: 2.3 MMT of crude and "
+                    "condensate in November 2025 (the tables are images; "
+                    "only the highlights were readable)",
+    },
+    "gie_alsi": {
+        "title": "GIE ALSI - Aggregated LNG Storage Inventory: LNG in tank by "
+                 "country, daily (gas day 2025-12-31)",
+        "url": "https://alsi.gie.eu/api?country=XX&from=2025-12-31"
+               "&to=2025-12-31 (the site's own JSON endpoint, read from the "
+               "page in the browser)",
+        "published": "daily; the 2025-12-31 rows confirmed except Italy "
+                     "(estimated)",
+        "retrieved": "2026-10-21",
+        "used_for": "the europe_nw and europe_med LNG store openings "
+                    "(1,727.80 and 3,131.31 thousand m3 LNG); the UK "
+                    "reports no data",
+    },
+    "geostat_rail_2025": {
+        "title": "National Statistics Office of Georgia - Main Indicators of "
+                 "Railway (2025)",
+        "url": "https://geostat.ge/media/77226/Main-Indicators-of-Railway"
+               "---2025.pdf",
+        "published": "2026-03-04",
+        "retrieved": "2026-10-21",
+        "used_for": "the caspian__europe_med and caspian__turkey shares: "
+                    "13.3 Mt of rail freight in 2025, coke and refined "
+                    "petroleum products 36.4% (38.2% of transit), "
+                    "agriculture 6.8% of incoming international; no crude "
+                    "category",
+    },
+    "ktz_dostyk_2025": {
+        "title": "Kazakhstan Temir Zholy - 'Transportation through "
+                 "Dostyk-Alashankou junction increased by 6%' (Jan-Nov 2025)",
+        "url": "https://railways.kz/en/news2025/transportation-through-"
+               "dostyk-alashankou-junction-increased-6/",
+        "published": "2025-12-05",
+        "retrieved": "2026-10-21",
+        "used_for": "the caspian__china share: 17.8 Mt through the junction, "
+                    "oil cargo 322,800 t, compound feed 522,400 t, ore 6.2 Mt",
+    },
+    "ktz_grain_2025": {
+        "title": "Kazakhstan Temir Zholy - grain cargo by rail to China, "
+                 "Jan-May 2025",
+        "url": "https://railways.kz/en/news2025/perevozka-"
+               "zheleznodorozhnym-transportom-zernovyh-gruzov-v-knr-vy/",
+        "published": "2025-06-24",
+        "retrieved": "2026-10-21",
+        "used_for": "the caspian__china share: grain 328 kt to China in five "
+                    "months (Altynkol 155, Dostyk 173)",
+    },
+    "seanews_rzd_10m_2025": {
+        "title": "SeaNews - 'Russia-China cross-border rail traffic, 10 "
+                 "months 2025' (citing Russian Railways)",
+        "url": "https://seanews.ru/en/2025/11/28/en-russia-china-cross-"
+               "border-rail-traffic-10-months-2025",
+        "published": "2025-11-28",
+        "retrieved": "2026-10-21",
+        "used_for": "the russia__china share: 33.6 Mt in ten months, coal "
+                    "13.7, ore 7.4, timber 3.6, paper 1.6, fertiliser 1.4, "
+                    "oil and products 0.19; grain not reported",
+    },
+    "worldbank_gdp_2026": {
+        "title": "World Bank - GDP (current US$), World (NY.GDP.MKTP.CD)",
+        "url": "https://api.worldbank.org/v2/country/WLD/indicator/"
+               "NY.GDP.MKTP.CD?format=json&date=1975:2025",
+        "published": "last updated 2026-10-08",
+        "retrieved": "2026-10-21",
+        "used_for": "the crude core's burden band: world GDP 1980 $11.48T, "
+                    "2008 $64.38T, 2011-13, 2025 $118.35T",
+    },
+    "eia_rac_imported": {
+        "title": "EIA - U.S. Crude Oil Imported Acquisition Cost by Refiners, "
+                 "annual (series R1300____3)",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx"
+               "?n=PET&s=R1300____3&f=A",
+        "published": "series through 2025",
+        "retrieved": "2026-10-21",
+        "used_for": "the 1980 crude price in the burden band ($33.89/bbl) - "
+                    "no Brent series exists for 1980",
+    },
+})
+
 SOURCES.update({
     "nass_grst_2025_26": {
         "title": "USDA NASS Grain Stocks — the four quarterly reports "
@@ -2578,7 +2837,11 @@ SOURCES.update({
                     "the re-hunt of the number M22 could not retrieve; "
                     "also 2025 LNG trade 428 Mt and per-market imports as "
                     "cross-checks. Public mirror of "
-                    "https://www.giignl.org/annual-report.",
+                    "https://www.giignl.org/annual-report. M70: re-parsed "
+                    "with the headerless-row fix, 203 rows - argentina's "
+                    "Escobar FSRU (125,000 m3) enters; and the 'LNG imports "
+                    "in 2025' table (p.9) gives turkey 12.0, brazil 1.9, "
+                    "mexico 0.4, argentina 1.0 Mt.",
     },
     "clng_physics": {
         "title": "Center for LNG (liquefiednaturalgas.org) — The Physics "
@@ -3240,6 +3503,53 @@ NOT_SEA = {
 # exception is canada__united_states, whose figures are already
 # commodity-specific. Narrowing the shares is a curation decision for the
 # human, exactly as M8's were.
+# M70 - THE SHARES, NARROWED AS A SET (the human's choice at M69's stop).
+# M59 left four corridors at share 1.0 by construction; M69 fetched what
+# actually crosses each, by commodity, from the operators and the national
+# statistics offices (DATA_NOTES M69 (f)). The edge now carries the M8
+# product - capacity = capacity_real x modelled_share - with the share
+# DERIVED from observed throughput by commodity, never from a published
+# capacity share (none exists), and argued per edge below. All four moved
+# together and the baseline was re-frozen once (M58.9's lesson).
+OVERLAND_SHARE = {
+    "caspian__china": (
+        0.04, "derived",
+        "crude + grain are 3-4% of what crosses: KTZ reports OIL CARGO of "
+        "322,800 t through Dostyk in Jan-Nov 2025 (ktz_dostyk_2025; ~0.35 "
+        "Mt/yr) and GRAIN of 328 kt to China in Jan-May 2025 across both "
+        "crossings (ktz_grain_2025; ~0.79 Mt/yr), against a corridor "
+        "moving ~30 Mt/yr of everything (ore 6.2 Mt, containers, metals). "
+        "(0.35 + 0.79) / 28 = 0.041, carried as 0.04 - the corridor's "
+        "observed commodity mix, rounded up. Reality moves Kazakh crude to "
+        "China by PIPELINE (caspian__china__pipe, 17.5)."),
+    "caspian__europe_med": (
+        0.517, "derived",
+        "the rail leg narrowed to its oil-and-grain share, the pipeline "
+        "leg kept whole: Georgia's railway carried 13.3 Mt of ALL freight "
+        "in 2025 (geostat_rail_2025), of which coke and refined petroleum "
+        "products were 36.4% and agricultural products ~3% (6.8% of "
+        "incoming international freight); CRUDE PETROLEUM is not a "
+        "reported category, so the share lets crude take the oil-products "
+        "slots - an UPPER BOUND. (30 x 0.40 + 7.3 Baku-Supsa, crude only) "
+        "/ 37.3 = 0.517. Before M70 the model routed 20.6 Mt of crude "
+        "here, more than the railway's entire traffic."),
+    "caspian__turkey": (
+        0.38, "derived",
+        "the BTK rail leg is Georgian transit continued into Turkiye: coke "
+        "and refined petroleum products were 38.2% of Georgian TRANSIT "
+        "freight in 2025 (geostat_rail_2025) and this lane carries crude "
+        "only, so 0.38 - derived by extension, no BTK-specific split "
+        "exists; all Georgian transit to Turkiye was ~0.83 Mt."),
+    "russia__china": (
+        0.12, "derived",
+        "an UPPER BOUND: RZD's ten-month 2025 release (seanews_rzd_10m_2025) "
+        "names coal 13.7, iron ore 7.4, timber 3.6, paper 1.6, fertiliser "
+        "1.4 and oil-and-products 0.19 Mt of 31.6 Mt exported; the "
+        "unnamed residual is 3.7 Mt. Oil + residual = 3.9 of 33.6 total = "
+        "0.116, carried as 0.12 - everything crude or grain COULD be. "
+        "Grain is not reported at all (a failed hunt, DATA_NOTES M69)."),
+}
+
 OVERLAND_CAPACITY = {
     "caspian__china": (
         28.0, "timesca_kz_rail_2026",
@@ -3582,7 +3892,20 @@ def build():
         # sourced; see OVERLAND_CAPACITY.
         if eid in OVERLAND_CAPACITY:
             mt, cap_src, cap_note = OVERLAND_CAPACITY[eid]
-            edge["capacity"] = oil_annual_mt(mt, cap_src, cap_note)
+            if eid in OVERLAND_SHARE:
+                # M70: the M8 product on an overland edge. capacity_real is
+                # the sourced all-freight corridor; modelled_share the
+                # argued slice; capacity their product, which the loader
+                # checks exactly as it checks a chokepoint's.
+                share, share_src, share_note = OVERLAND_SHARE[eid]
+                edge["capacity_real"] = oil_annual_mt(mt, cap_src, cap_note)
+                edge["modelled_share"] = q(share, share_src, share_note)
+                edge["capacity"] = oil_annual_mt(
+                    round(mt * share, 4), "derived",
+                    f"capacity_real {mt} Mt/yr x modelled_share {share} "
+                    f"(M70; see both fields)")
+            else:
+                edge["capacity"] = oil_annual_mt(mt, cap_src, cap_note)
         else:
             edge["capacity"] = None
         if note:

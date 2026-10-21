@@ -1,0 +1,1464 @@
+{
+ "what": "M61: is a stock LOCATION a result or a tie? The M2 determinacy discipline applied to stock locations, measured by pinning each tank and re-solving. A row whose basis is `tie` may never be quoted as a preference of the planner's.",
+ "how": "shock.verify_locations pins one store at a time \u2014 M52's obligation_level as a floor through the window, an authorize_drawdown entry releasing it afterwards, so the pin is a pure restriction and the rest of the year is untouched. A negative penalty RAISES: a restriction cannot make the world cheaper, so it would be the instrument.",
+ "bases": {
+  "physics": "FORCED \u2014 there is no room to hold more: capacity IS the store's floor, or the path already sits at the ceiling. Not a choice, so not a finding either.",
+  "cost": "AN ECONOMIC RESULT \u2014 there is room and using it costs money. This level may be quoted as a result.",
+  "tie": "THE TIE-BREAK'S \u2014 there is room and using it is FREE. Nothing about the planner's preferences may be read off this level."
+ },
+ "rows": {
+  "baseline": {
+   "what": "THE UNDISTURBED BASELINE, month 1 \u2014 the reference every diff is measured against",
+   "through": 1,
+   "bisect": 12,
+   "seconds": 8.3,
+   "reference_cost": 36356.259880071455,
+   "census": {
+    "cost": 15,
+    "physics": 20
+   },
+   "indeterminate_tanks": 0,
+   "free_slack_total_mt": 0,
+   "stores": [
+    {
+     "node": "united_states",
+     "commodity": "crude_oil",
+     "store": "spr",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 97.4079,
+     "natural_floor": 56.4071,
+     "headroom": 41.0008,
+     "held_floor": 56.4071,
+     "held_path": [
+      56.4071
+     ],
+     "step": 2.0500400000000027,
+     "penalty": 3.991888922668295,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 2.0500 Mt more costs 3.991889"
+    },
+    {
+     "node": "united_states",
+     "commodity": "crude_oil",
+     "store": "commercial",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 56.1033,
+     "natural_floor": 56.1033,
+     "headroom": 0.0,
+     "held_floor": 56.1033,
+     "held_path": [
+      56.1033
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "united_states",
+     "commodity": "grain",
+     "store": "all_positions",
+     "boundary": "cycle",
+     "through": 1,
+     "capacity": 383.542,
+     "natural_floor": 0.0,
+     "headroom": 383.542,
+     "held_floor": 299.84278333333333,
+     "held_path": [
+      299.842783
+     ],
+     "step": 19.177099999999996,
+     "penalty": 2339.7287035860354,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 19.1771 Mt more costs 2,339.728704"
+    },
+    {
+     "node": "mexico",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 0.4624,
+     "natural_floor": 0.0,
+     "headroom": 0.4624,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0
+     ],
+     "step": 0.02312,
+     "penalty": 0.3989163333317265,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.0231 Mt more costs 0.398916"
+    },
+    {
+     "node": "brazil",
+     "commodity": "grain",
+     "store": "carryover",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 14.2,
+     "natural_floor": 14.2,
+     "headroom": 0.0,
+     "held_floor": 14.2,
+     "held_path": [
+      14.2
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "brazil",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 0.7429,
+     "natural_floor": 0.0,
+     "headroom": 0.7429,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0
+     ],
+     "step": 0.037145000000000004,
+     "penalty": 0.6409060208316077,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.0371 Mt more costs 0.640906"
+    },
+    {
+     "node": "europe_nw",
+     "commodity": "crude_oil",
+     "store": "emergency",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 67.1394,
+     "natural_floor": 67.1394,
+     "headroom": 0.0,
+     "held_floor": 67.1394,
+     "held_path": [
+      67.1394
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "europe_nw",
+     "commodity": "crude_oil",
+     "store": "commercial",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 27.9019,
+     "natural_floor": 27.9019,
+     "headroom": 0.0,
+     "held_floor": 27.9019,
+     "held_path": [
+      27.9019
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "europe_nw",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 2.0286,
+     "natural_floor": 0.0,
+     "headroom": 2.0286,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0
+     ],
+     "step": 0.10143,
+     "penalty": 1.7500901249950402,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.1014 Mt more costs 1.750090"
+    },
+    {
+     "node": "europe_med",
+     "commodity": "crude_oil",
+     "store": "emergency",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 44.7596,
+     "natural_floor": 44.7596,
+     "headroom": 0.0,
+     "held_floor": 44.7596,
+     "held_path": [
+      44.7596
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "europe_med",
+     "commodity": "crude_oil",
+     "store": "commercial",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 18.6012,
+     "natural_floor": 18.6012,
+     "headroom": 0.0,
+     "held_floor": 18.6012,
+     "held_path": [
+      18.6012
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "europe_med",
+     "commodity": "grain",
+     "store": "carryover",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 34.7,
+     "natural_floor": 34.7,
+     "headroom": 0.0,
+     "held_floor": 34.7,
+     "held_path": [
+      34.7
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "europe_med",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 2.1813,
+     "natural_floor": 0.0,
+     "headroom": 2.1813,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0
+     ],
+     "step": 0.109065,
+     "penalty": 1.718500850001874,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.1091 Mt more costs 1.718501"
+    },
+    {
+     "node": "norway",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 0.301,
+     "natural_floor": 0.301,
+     "headroom": 0.0,
+     "held_floor": 0.301,
+     "held_path": [
+      0.301
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "united_kingdom",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 2.2569,
+     "natural_floor": 2.2569,
+     "headroom": 0.0,
+     "held_floor": 2.2569,
+     "held_path": [
+      2.2569
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "united_kingdom",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 0.8799,
+     "natural_floor": 0.0,
+     "headroom": 0.8799,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0
+     ],
+     "step": 0.043995000000000006,
+     "penalty": 0.7590970624951296,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.0440 Mt more costs 0.759097"
+    },
+    {
+     "node": "russia",
+     "commodity": "grain",
+     "store": "carryover",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 12.0,
+     "natural_floor": 12.0,
+     "headroom": 0.0,
+     "held_floor": 12.0,
+     "held_path": [
+      12.0
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "turkey",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 1.6551,
+     "natural_floor": 1.6551,
+     "headroom": 0.0,
+     "held_floor": 1.6551,
+     "held_path": [
+      1.6551
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "turkey",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 0.4431,
+     "natural_floor": 0.0,
+     "headroom": 0.4431,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0
+     ],
+     "step": 0.022155,
+     "penalty": 0.27681934000429465,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.0222 Mt more costs 0.276819"
+    },
+    {
+     "node": "saudi_arabia",
+     "commodity": "crude_oil",
+     "store": "on_land",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 11.1869,
+     "natural_floor": 11.1869,
+     "headroom": 0.0,
+     "held_floor": 11.1869,
+     "held_path": [
+      11.1869
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "iran",
+     "commodity": "crude_oil",
+     "store": "on_land",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 9.6862,
+     "natural_floor": 9.6862,
+     "headroom": 0.0,
+     "held_floor": 9.6862,
+     "held_path": [
+      9.6862
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "uae",
+     "commodity": "crude_oil",
+     "store": "on_land",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 4.6385,
+     "natural_floor": 4.6385,
+     "headroom": 0.0,
+     "held_floor": 4.6385,
+     "held_path": [
+      4.6385
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "north_africa",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 1.1453,
+     "natural_floor": 0.0,
+     "headroom": 1.1453,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0
+     ],
+     "step": 0.057265,
+     "penalty": 0.8367599976700149,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.0573 Mt more costs 0.836760"
+    },
+    {
+     "node": "india",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 5.33,
+     "natural_floor": 2.9195,
+     "headroom": 2.4105,
+     "held_floor": 2.9195,
+     "held_path": [
+      2.9195
+     ],
+     "step": 0.12052499999999977,
+     "penalty": 0.22086206250241958,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.1205 Mt more costs 0.220862"
+    },
+    {
+     "node": "india",
+     "commodity": "grain",
+     "store": "carryover",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 21.8,
+     "natural_floor": 21.8,
+     "headroom": 0.0,
+     "held_floor": 21.8,
+     "held_path": [
+      21.8
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "india",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 1.6052,
+     "natural_floor": 0.0,
+     "headroom": 1.6052,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0
+     ],
+     "step": 0.08026,
+     "penalty": 1.2646300666674506,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.0803 Mt more costs 1.264630"
+    },
+    {
+     "node": "china",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 49.1132,
+     "natural_floor": 49.1132,
+     "headroom": 0.0,
+     "held_floor": 49.1132,
+     "held_path": [
+      49.1132
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "china",
+     "commodity": "crude_oil",
+     "store": "commercial",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 136.4256,
+     "natural_floor": 136.4256,
+     "headroom": 0.0,
+     "held_floor": 136.4256,
+     "held_path": [
+      136.4256
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "china",
+     "commodity": "grain",
+     "store": "carryover",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 300.3,
+     "natural_floor": 300.3,
+     "headroom": 0.0,
+     "held_floor": 300.3,
+     "held_path": [
+      300.3
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "china",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 11.8348,
+     "natural_floor": 0.0,
+     "headroom": 11.8348,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0
+     ],
+     "step": 0.59174,
+     "penalty": 6.5168128953373525,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.5917 Mt more costs 6.516813"
+    },
+    {
+     "node": "japan",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 35.8799,
+     "natural_floor": 35.8799,
+     "headroom": 0.0,
+     "held_floor": 35.8799,
+     "held_path": [
+      35.8799
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "japan",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "cycle",
+     "through": 1,
+     "capacity": 8.3908,
+     "natural_floor": 0.0,
+     "headroom": 8.3908,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0
+     ],
+     "step": 0.41954,
+     "penalty": 4.620380035332346,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.4195 Mt more costs 4.620380"
+    },
+    {
+     "node": "south_korea",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 10.7776,
+     "natural_floor": 10.7776,
+     "headroom": 0.0,
+     "held_floor": 10.7776,
+     "held_path": [
+      10.7776
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "south_korea",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "cycle",
+     "through": 1,
+     "capacity": 6.2664,
+     "natural_floor": 1.1280698630136987,
+     "headroom": 5.138330136986301,
+     "held_floor": 1.1280698630136987,
+     "held_path": [
+      1.12807
+     ],
+     "step": 0.2569165068493151,
+     "penalty": 2.8294129260466434,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.2569 Mt more costs 2.829413"
+    },
+    {
+     "node": "southeast_asia",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 1,
+     "capacity": 1.6844,
+     "natural_floor": 0.0,
+     "headroom": 1.6844,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0
+     ],
+     "step": 0.08422,
+     "penalty": 0.9275120526654064,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.0842 Mt more costs 0.927512"
+    }
+   ]
+  },
+  "hormuz_2026_seam": {
+   "what": "THE 2026 TIMED SHOCK at the SEAM (months 1-2) \u2014 the world M40's and M48's retired claim was made about",
+   "through": 2,
+   "bisect": 12,
+   "seconds": 94.6,
+   "reference_cost": 38711.61791259111,
+   "census": {
+    "cost": 5,
+    "physics": 20,
+    "tie": 10
+   },
+   "indeterminate_tanks": 10,
+   "free_slack_total_mt": 17.0078,
+   "stores": [
+    {
+     "node": "united_states",
+     "commodity": "crude_oil",
+     "store": "spr",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 97.4079,
+     "natural_floor": 56.4071,
+     "headroom": 41.0008,
+     "held_floor": 63.29760833333334,
+     "held_path": [
+      63.297608,
+      74.181987
+     ],
+     "step": 2.0500399999999956,
+     "penalty": 3.756698299999698,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 2.0500 Mt more costs 3.756698"
+    },
+    {
+     "node": "united_states",
+     "commodity": "crude_oil",
+     "store": "commercial",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 56.1033,
+     "natural_floor": 56.1033,
+     "headroom": 0.0,
+     "held_floor": 56.1033,
+     "held_path": [
+      56.1033,
+      56.1033
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "united_states",
+     "commodity": "grain",
+     "store": "all_positions",
+     "boundary": "cycle",
+     "through": 2,
+     "capacity": 383.542,
+     "natural_floor": 0.0,
+     "headroom": 383.542,
+     "held_floor": 259.1785333342492,
+     "held_path": [
+      299.842783,
+      259.178533
+     ],
+     "step": 19.177099999999996,
+     "penalty": 113.89302624606353,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 19.1771 Mt more costs 113.893026"
+    },
+    {
+     "node": "mexico",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 0.4624,
+     "natural_floor": 0.0,
+     "headroom": 0.4624,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0,
+      0.0
+     ],
+     "step": 0.02312,
+     "penalty": -7.275957614183426e-12,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 0.0231 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 0.24982695312499995,
+     "free_slack": 0.24982695312499995,
+     "costs_from": 0.24993984374999995,
+     "resolution": 0.000112890625
+    },
+    {
+     "node": "brazil",
+     "commodity": "grain",
+     "store": "carryover",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 14.2,
+     "natural_floor": 14.2,
+     "headroom": 0.0,
+     "held_floor": 14.2,
+     "held_path": [
+      14.2,
+      14.2
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "brazil",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 0.7429,
+     "natural_floor": 0.0,
+     "headroom": 0.7429,
+     "held_floor": 0.37475,
+     "held_path": [
+      0.562125,
+      0.37475
+     ],
+     "step": 0.037144999999999984,
+     "penalty": 0.19633237383095548,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.0371 Mt more costs 0.196332"
+    },
+    {
+     "node": "europe_nw",
+     "commodity": "crude_oil",
+     "store": "emergency",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 67.1394,
+     "natural_floor": 67.1394,
+     "headroom": 0.0,
+     "held_floor": 67.1394,
+     "held_path": [
+      67.1394,
+      67.1394
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "europe_nw",
+     "commodity": "crude_oil",
+     "store": "commercial",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 27.9019,
+     "natural_floor": 27.9019,
+     "headroom": 0.0,
+     "held_floor": 27.9019,
+     "held_path": [
+      27.9019,
+      27.9019
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "europe_nw",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 2.0286,
+     "natural_floor": 0.0,
+     "headroom": 2.0286,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0,
+      0.0
+     ],
+     "step": 0.10143,
+     "penalty": -7.275957614183426e-12,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 0.1014 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 0.567076904296875,
+     "free_slack": 0.567076904296875,
+     "costs_from": 0.56757216796875,
+     "resolution": 0.000495263671875
+    },
+    {
+     "node": "europe_med",
+     "commodity": "crude_oil",
+     "store": "emergency",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 44.7596,
+     "natural_floor": 44.7596,
+     "headroom": 0.0,
+     "held_floor": 44.7596,
+     "held_path": [
+      44.7596,
+      44.7596
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "europe_med",
+     "commodity": "crude_oil",
+     "store": "commercial",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 18.6012,
+     "natural_floor": 18.6012,
+     "headroom": 0.0,
+     "held_floor": 18.6012,
+     "held_path": [
+      18.6012,
+      18.6012
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "europe_med",
+     "commodity": "grain",
+     "store": "carryover",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 34.7,
+     "natural_floor": 34.7,
+     "headroom": 0.0,
+     "held_floor": 34.7,
+     "held_path": [
+      34.7,
+      34.7
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "europe_med",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 2.1813,
+     "natural_floor": 0.0,
+     "headroom": 2.1813,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0,
+      0.82519
+     ],
+     "step": 0.109065,
+     "penalty": -7.275957614183426e-12,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 0.1091 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 0.5671593017578125,
+     "free_slack": 0.5671593017578125,
+     "costs_from": 0.5676918457031249,
+     "resolution": 0.0005325439453125
+    },
+    {
+     "node": "norway",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 0.301,
+     "natural_floor": 0.301,
+     "headroom": 0.0,
+     "held_floor": 0.301,
+     "held_path": [
+      0.301,
+      0.301
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "united_kingdom",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 2.2569,
+     "natural_floor": 2.2569,
+     "headroom": 0.0,
+     "held_floor": 2.2569,
+     "held_path": [
+      2.2569,
+      2.2569
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "united_kingdom",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 0.8799,
+     "natural_floor": 0.0,
+     "headroom": 0.8799,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0,
+      0.0
+     ],
+     "step": 0.043995000000000006,
+     "penalty": -7.275957614183426e-12,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 0.0440 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 0.5673378662109374,
+     "free_slack": 0.5673378662109374,
+     "costs_from": 0.5675526855468749,
+     "resolution": 0.0002148193359375
+    },
+    {
+     "node": "russia",
+     "commodity": "grain",
+     "store": "carryover",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 12.0,
+     "natural_floor": 12.0,
+     "headroom": 0.0,
+     "held_floor": 12.0,
+     "held_path": [
+      12.0,
+      12.0
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "turkey",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 1.6551,
+     "natural_floor": 1.6551,
+     "headroom": 0.0,
+     "held_floor": 1.6551,
+     "held_path": [
+      1.6551,
+      1.6551
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "turkey",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 0.4431,
+     "natural_floor": 0.0,
+     "headroom": 0.4431,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0,
+      0.0
+     ],
+     "step": 0.022155,
+     "penalty": 7.275957614183426e-12,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 0.0222 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 0.4431,
+     "free_slack": 0.4431,
+     "costs_from": null,
+     "resolution": 0.0001081787109375
+    },
+    {
+     "node": "saudi_arabia",
+     "commodity": "crude_oil",
+     "store": "on_land",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 11.1869,
+     "natural_floor": 11.1869,
+     "headroom": 0.0,
+     "held_floor": 11.1869,
+     "held_path": [
+      11.1869,
+      11.1869
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "iran",
+     "commodity": "crude_oil",
+     "store": "on_land",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 9.6862,
+     "natural_floor": 9.6862,
+     "headroom": 0.0,
+     "held_floor": 9.6862,
+     "held_path": [
+      9.6862,
+      9.6862
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "uae",
+     "commodity": "crude_oil",
+     "store": "on_land",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 4.6385,
+     "natural_floor": 4.6385,
+     "headroom": 0.0,
+     "held_floor": 4.6385,
+     "held_path": [
+      4.6385,
+      4.6385
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "north_africa",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 1.1453,
+     "natural_floor": 0.0,
+     "headroom": 1.1453,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0,
+      0.0
+     ],
+     "step": 0.057265,
+     "penalty": 0.0,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 0.0573 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 0.37468310546874994,
+     "free_slack": 0.37468310546874994,
+     "costs_from": 0.3749627197265625,
+     "resolution": 0.0002796142578125
+    },
+    {
+     "node": "india",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 5.33,
+     "natural_floor": 2.9195,
+     "headroom": 2.4105,
+     "held_floor": 2.9195,
+     "held_path": [
+      2.9195,
+      5.33
+     ],
+     "step": 0.12052499999999977,
+     "penalty": 0.22086206250241958,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.1205 Mt more costs 0.220862"
+    },
+    {
+     "node": "india",
+     "commodity": "grain",
+     "store": "carryover",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 21.8,
+     "natural_floor": 21.8,
+     "headroom": 0.0,
+     "held_floor": 21.8,
+     "held_path": [
+      21.8,
+      21.8
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "india",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 1.6052,
+     "natural_floor": 0.0,
+     "headroom": 1.6052,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0,
+      1.6052
+     ],
+     "step": 0.08026,
+     "penalty": 0.0,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 0.0803 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 1.6052,
+     "free_slack": 1.6052,
+     "costs_from": null,
+     "resolution": 0.00039189453125
+    },
+    {
+     "node": "china",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 49.1132,
+     "natural_floor": 49.1132,
+     "headroom": 0.0,
+     "held_floor": 49.1132,
+     "held_path": [
+      49.1132,
+      49.1132
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "china",
+     "commodity": "crude_oil",
+     "store": "commercial",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 136.4256,
+     "natural_floor": 136.4256,
+     "headroom": 0.0,
+     "held_floor": 136.4256,
+     "held_path": [
+      136.4256,
+      136.4256
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "china",
+     "commodity": "grain",
+     "store": "carryover",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 300.3,
+     "natural_floor": 300.3,
+     "headroom": 0.0,
+     "held_floor": 300.3,
+     "held_path": [
+      300.3,
+      300.3
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "china",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 11.8348,
+     "natural_floor": 0.0,
+     "headroom": 11.8348,
+     "held_floor": 7.680183054349732,
+     "held_path": [
+      7.680183,
+      8.603422
+     ],
+     "step": 0.5917400000000006,
+     "penalty": 0.3386320039862767,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.5917 Mt more costs 0.338632"
+    },
+    {
+     "node": "japan",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 35.8799,
+     "natural_floor": 35.8799,
+     "headroom": 0.0,
+     "held_floor": 35.8799,
+     "held_path": [
+      35.8799,
+      35.8799
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "japan",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "cycle",
+     "through": 2,
+     "capacity": 8.3908,
+     "natural_floor": 0.0,
+     "headroom": 8.3908,
+     "held_floor": 0.0,
+     "held_path": [
+      1.101059,
+      0.0
+     ],
+     "step": 0.41954,
+     "penalty": 0.0,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 0.4195 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 5.98377119140625,
+     "free_slack": 5.98377119140625,
+     "costs_from": 5.9858197265625,
+     "resolution": 0.00204853515625
+    },
+    {
+     "node": "south_korea",
+     "commodity": "crude_oil",
+     "store": "strategic",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 10.7776,
+     "natural_floor": 10.7776,
+     "headroom": 0.0,
+     "held_floor": 10.7776,
+     "held_path": [
+      10.7776,
+      10.7776
+     ],
+     "step": null,
+     "penalty": null,
+     "determinate": true,
+     "basis": "physics",
+     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+    },
+    {
+     "node": "south_korea",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "cycle",
+     "through": 2,
+     "capacity": 6.2664,
+     "natural_floor": 1.1280698630136987,
+     "headroom": 5.138330136986301,
+     "held_floor": 1.1280698630136987,
+     "held_path": [
+      1.12807,
+      1.12807
+     ],
+     "step": 0.2569165068493151,
+     "penalty": 0.0,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 0.2569 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 6.2664,
+     "free_slack": 5.138330136986301,
+     "costs_from": null,
+     "resolution": 0.0012544751311001712
+    },
+    {
+     "node": "southeast_asia",
+     "commodity": "lng",
+     "store": "terminal_tanks",
+     "boundary": "floor",
+     "through": 2,
+     "capacity": 1.6844,
+     "natural_floor": 0.0,
+     "headroom": 1.6844,
+     "held_floor": 0.0,
+     "held_path": [
+      0.0,
+      0.0
+     ],
+     "step": 0.08422,
+     "penalty": 0.0,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 0.0842 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 1.51127197265625,
+     "free_slack": 1.51127197265625,
+     "costs_from": 1.511683203125,
+     "resolution": 0.00041123046875
+    }
+   ]
+  }
+ },
+ "cross_check": {
+  "what": "the instrument against M60's hand-built measurement \u2014 japan's LNG tank, pinned through the seam",
+  "m60_free_edge_mt": 5.983913818359375,
+  "m61_free_to_mt": 5.98377119140625,
+  "observed_target_mt": 4.803,
+  "target_is_free": true,
+  "basis": "tie",
+  "penalty_at_step": 0.0,
+  "gap_mt": 0.00014262695312527995,
+  "agrees_within_resolution": true
+ },
+ "verdict": {
+  "headline": "20 of 35 stores CANNOT hold more than they do in any month \u2014 M24 set capacity equal to the opening level wherever no tank size was published, so most of this world's stock levels were never a choice. Of the rest, 10 are TIES and 5 are economic results.",
+  "the_retired_claim": "M40's and M48's 'a world planner insures collectively at whichever tank is cheapest' is WITHDRAWN. japan's LNG tank reads basis=tie at the seam: holding more is free, and M60 bisected the free region to 5.984 Mt with the observed 4.803 comfortably inside it. The planner is not choosing a cheap tank over japan's; it is indifferent, and M3.5's squared-index tie-break is what picks.",
+  "what_survives": "M40's OBSERVATION survives untouched \u2014 no p makes the hedged model hold japan's observed stock, and the location of the world's precaution really does sit away from japan. What is withdrawn is the EXPLANATION. The quantity findings are unaffected: M40's implied fear, M26's each-channel-erases-its-own-volume identity and M36's value of foresight are all about HOW MUCH is stored, which row (b) of M60 measured as identical (12.537 Mt) whichever tanks hold it.",
+  "the_rule_this_leaves": "A stock location may be quoted as a finding only when its basis is `cost`. `tie` means the tie-break chose it and `physics` means the curation did \u2014 neither is evidence about what a cost-minimising planner prefers."
+ }
+}

@@ -263,6 +263,15 @@ class Edge:
     commodities: list
     mode: str                 # one of TRANSPORT_MODES
     distance_km: float
+    # M70: an OVERLAND corridor's ceiling is the M8 product too —
+    # `capacity_real x modelled_share` — once a commodity split is argued
+    # at the edge (M59 left all five at share 1.0 by construction; the
+    # human narrowed four as a set at M69's stop). Optional on the file:
+    # a lane that states neither keeps capacity_real == capacity and
+    # share 1.0, so every pre-M70 edge is bit-exact. The loader checks
+    # the product where both are stated, exactly as for a chokepoint.
+    capacity_real: float | None = None
+    modelled_share: float = 1.0
     # M23 SCENARIO state, as on Node — see the note there.
     capacity_by_period: dict | None = None
     commodities_by_period: dict | None = None
@@ -634,8 +643,22 @@ def load(path):
                         "losing, which is not demand."
                     )
                     value = 0.0
-                parsed.append({"label": label, "share": share,
-                               "value": value})
+                rec = {"label": label, "share": share, "value": value}
+                # M70: a value may carry a BAND — the sourced interval it
+                # was argued inside (floor, ceiling, their sources). The
+                # loader carries it, the solver ignores it, and the
+                # invariants suite checks the value sits inside it; the
+                # sweep (M71) reads it from here, never from a constant.
+                band = (t or {}).get("band")
+                if band is not None:
+                    if not isinstance(band, dict) or not {"floor", "ceiling"} <= set(band):
+                        problems.append(
+                            f"{twhere} #{j}: band must be a mapping with "
+                            f"'floor' and 'ceiling', got {band!r}"
+                        )
+                    else:
+                        rec["band"] = band
+                parsed.append(rec)
             total = sum(t["share"] for t in parsed)
             if abs(total - 1.0) > 1e-6:
                 problems.append(
@@ -1036,12 +1059,39 @@ def load(path):
                 "sea lane; zero would mean a lane that exists but can carry "
                 "nothing, which is a closure, not a capacity."
             )
+        # ---- M70: an overland ceiling may be capacity_real x share ----
+        real = _value(e.get("capacity_real"), f"edge {eid!r} capacity_real")
+        share = _value(e.get("modelled_share"),
+                       f"edge {eid!r} modelled_share")
+        if share is None:
+            share = 1.0
+        elif not (0.0 < share <= 1.0):
+            problems.append(
+                f"edge {eid!r}: modelled_share {share} must be a fraction "
+                "of the corridor in (0, 1] — the slice crude and grain may "
+                "claim of an all-freight capacity."
+            )
+        if real is not None:
+            if cap is None:
+                problems.append(
+                    f"edge {eid!r} states capacity_real but no capacity; "
+                    "the dataset must carry the product it claims."
+                )
+            elif abs(cap - real * share) > 1e-6 * max(1.0, real):
+                problems.append(
+                    f"edge {eid!r}: capacity {cap} != capacity_real {real} "
+                    f"x modelled_share {share} = {real * share}. The M8 "
+                    "identity holds on an overland corridor exactly as on "
+                    "a chokepoint; regenerate with tools/build_world.py."
+                )
         edges.append(Edge(id=eid, frm=frm, to=to, cost=cost, capacity=cap,
                           chokepoints=list(e.get("chokepoints", [])),
                           commodities=list(ecomms),
                           mode=mode,
                           distance_km=_value(e.get("distance_km"),
-                                             f"edge {eid!r} distance_km")))
+                                             f"edge {eid!r} distance_km"),
+                          capacity_real=real if real is not None else cap,
+                          modelled_share=share))
 
     # ---- war risk (M12) ----------------------------------------------
     # The premium a CONTESTED chokepoint charges per tonne, by commodity.

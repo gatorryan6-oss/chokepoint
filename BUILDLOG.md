@@ -7434,3 +7434,15 @@ STOPS HERE for the human's confirmation before Phase 13.**
     by one command (the M56 pattern).
 
 **STOP HERE and wait for the human's two choices from the stop table.**
+
+
+## 2026-10-21 — M69's stop answered (the human's two choices, recorded; no milestone)
+
+- **The human chose (2026-10-21): (1) the crude core's carried value
+  moves to 1,096.6 $/t — the DERIVED equal-burden anchor (the 2011–13
+  regime's 4.82% of world income, at 2025 income), inside the sourced
+  band 815.5–1,548.8, which rides on the leaf; (2) the four overland
+  corridors' shares NARROW AS A SET, off the M69 throughput table, with
+  one re-baseline at M70.** The India and southeast_asia opening
+  candidates were reported as not recommended and are not carried.
+- Open bugs: none.

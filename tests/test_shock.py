@@ -620,11 +620,19 @@ def test_the_real_world_case_the_m3_5_price_fix_was_built_for():
     # RE-PINNED at M59 (1000.0509 -> 1000.0000), the seventh dataset.
     # The invariants above -- the sum, and the 983.2133 price -- are
     # unmoved, as they have been through every one of them.
-    assert rec["dual"] == pytest.approx(1000.0000, abs=1e-4)
-    assert rec["shortage_bound_dual"] == pytest.approx(-16.7867, abs=1e-4)
+    # RE-PINNED at M70, AND THIS TIME THE PRICE MOVED TOO -- by arithmetic,
+    # not by drift. The crude core's stop-price went 1,000 (recollection)
+    # -> 1,096.6 (the equal-burden anchor, derived at M69, chosen by the
+    # human), so a cut-off tranched node now prices at 0.93 x 1,096.6 +
+    # 0.07 x 760.19 = 1,073.0513: the M17 identity, with a sourced core.
+    # The split: dual 1,096.6, bound dual 0.07 x (760.19 - 1,096.6) =
+    # -23.5487. 983.2133 had survived seven datasets because none of them
+    # touched the core value; the eighth did, on purpose.
+    assert rec["dual"] == pytest.approx(1096.6000, abs=1e-4)
+    assert rec["shortage_bound_dual"] == pytest.approx(-23.5487, abs=1e-4)
     # and the two still make the price, which is the whole point:
     assert rec["dual"] + rec["shortage_bound_dual"] == pytest.approx(
-        983.2133, abs=1e-4)
+        1073.0513, abs=1e-4)
 
 
 # ==================================== the scenarios that ship with the repo

@@ -2444,14 +2444,25 @@ def test_the_dataset_holds_no_lng_and_says_why():
         assert held[0].initial > 1.0, (
             f"{nid}'s tanks no longer open at their sourced JODI stock "
             "reading")
+    # M70: an opening may be NON-ZERO where an inventory READING was
+    # sourced for it — GIE ALSI's gas-day 2025-12-31 LNG in tank, summed
+    # per node, opened europe_nw and europe_med. The rule is unchanged in
+    # kind: a non-zero opening needs a reading behind it, and the reading's
+    # source is on the leaf (never 'derived', never 'recollection').
+    raw_nodes = {n["id"]: n for n in world.raw["nodes"]}
     for nid, held in lng_stores.items():
         if nid in ("japan", "south_korea"):
             continue
         for st in held:
-            assert st.initial == 0.0, (
+            if st.initial == 0.0:
+                continue
+            raw_store = next(s for s in raw_nodes[nid]["stores"]["lng"]
+                             if s["label"] == st.label)
+            src = raw_store["initial"].get("src")
+            assert src and src not in ("derived", "recollection"), (
                 f"{nid}'s LNG tanks open at {st.initial} Mt with no "
-                "sourced inventory reading behind it — empty is the only "
-                "claim that adds no unsourced stock")
+                f"sourced inventory reading behind it (src {src!r}) — "
+                "empty is the only claim that adds no unsourced stock")
     note = world.raw.get("lng_storage")
     assert note and "CLOSED" in str(note.get("note", "")), (
         "the dataset's lng_storage note no longer says the M24 caveat "
@@ -3903,7 +3914,12 @@ def test_the_dataset_carries_exactly_the_sourced_obligations():
         "the mandate is korea's gas floor — the phase's one LP-visible "
         "obligation")
     # --- M57: the two EU obligations ---------------------------------
-    for nid, level in (("europe_nw", 52.048), ("europe_med", 37.154)):
+    # RE-PINNED at M70: europe_med 37.154 -> 38.450. The obligation is 90
+    # days of NET IMPORTS, and M70 replaced europe_med's recalled crude
+    # production (9.96 Mt) with the sourced 4.71 (EIA IES: Italy, Croatia,
+    # Greece), so net imports rose by 5.25 Mt and 90/365 of that is
+    # +1.296 — the arithmetic, not a drift. Still met by the 44.76 opening.
+    for nid, level in (("europe_nw", 52.048), ("europe_med", 38.450)):
         eu = found[(nid, "crude_oil", "emergency")]
         assert eu.obligation["days"] == 90
         assert eu.obligation["basis"] == "net_imports", (
@@ -5273,3 +5289,76 @@ def test_the_duration_backtest_direction_holds():
     assert max(ratios.values()) / min(ratios.values()) == pytest.approx(
         ex["ratio_spread_across_read_points"])
     assert rec["sensitivity"]["sign_flips"] == []
+
+
+# ---------------------------------------------------------------------------
+# M70 — a banded value sits inside its band; an overland ceiling is a product
+# ---------------------------------------------------------------------------
+def test_a_banded_value_sits_inside_its_band():
+    """M69 found the crude core's stop-price has never been observed and
+    landed it as a BAND: a sourced floor (2011's $111.26 Brent x 7.33 =
+    815.5, with world demand growing) and a derived ceiling (the 1980 oil
+    burden, 6.80% of world GDP, at 2025 income: 1,548.8). The human chose
+    the carried value (1,096.6, the equal-burden anchor) at the M69 stop.
+    The band rides ON the leaf so the M71 sweep reads it from data, and
+    this pins three things: every banded value is inside its band; the
+    floor is the registry's own figure and not a recollection restated;
+    and the crude core still carries one (losing it would make the sweep
+    describe a band the dataset no longer states)."""
+    world = _world_or_skip()
+    banded = []
+    for n in world.raw["nodes"]:
+        for comm, tlist in (n.get("tranches") or {}).items():
+            for t in tlist:
+                band = t.get("band")
+                if band is None:
+                    continue
+                value = t["value"]["value"]
+                banded.append((n["id"], comm, t["label"]))
+                assert band["floor"] < value < band["ceiling"], (
+                    f"{n['id']} {comm} {t['label']!r}: value {value} is "
+                    f"outside its band [{band['floor']}, {band['ceiling']}]")
+                assert band["floor"] == pytest.approx(111.26 * 7.33, abs=0.05), (
+                    "the floor must be the sourced 2011 Brent x 7.33 "
+                    "(eia_tie_4550), not a restated recollection")
+                assert band.get("floor_src") == "eia_tie_4550"
+                assert "derived" in str(band.get("ceiling_src", "")), (
+                    "the ceiling is DERIVED by precedent and must say so")
+    cores = [b for b in banded if b[2] == "inelastic core" and b[1] == "crude_oil"]
+    assert len(cores) == 31, (
+        f"{len(cores)} crude inelastic-core tranches carry a band; all 31 "
+        "did at M70 — one global block, one band")
+
+
+def test_an_overland_ceiling_is_a_real_capacity_times_a_modelled_share():
+    """M70: the four corridors the human narrowed as a set at M69's stop
+    carry the M8 product on the edge — `capacity = capacity_real x
+    modelled_share` — with the share DERIVED from observed throughput by
+    commodity (DATA_NOTES M69 (f)) and argued at the edge. The loader
+    checks the product; this pins the set: exactly these four, every share
+    a fraction with its reasoning, the Canada-US lane commodity-matched at
+    1.0, and no sea lane carrying a share at all."""
+    world = _world_or_skip()
+    raw_edges = {e["id"]: e for e in world.raw["edges"]}
+    narrowed = {e.id: e for e in world.edges
+                if e.mode == "overland" and e.modelled_share < 1.0}
+    assert set(narrowed) == {"caspian__china", "caspian__europe_med",
+                             "caspian__turkey", "russia__china"}, (
+        f"the narrowed set is {sorted(narrowed)}; it moves as a SET "
+        "(M58.9) or not at all")
+    for eid, e in narrowed.items():
+        assert 0.0 < e.modelled_share < 1.0
+        assert e.capacity == pytest.approx(e.capacity_real * e.modelled_share,
+                                           abs=1e-6)
+        rs = raw_edges[eid]["modelled_share"]
+        assert rs.get("src") == "derived" and rs.get("note"), (
+            f"{eid}: modelled_share carries no reasoning — it is the "
+            "number that decides how much crude and grain a corridor can "
+            "take, and it must say what it was derived from")
+    cu = next(e for e in world.edges if e.id == "canada__united_states")
+    assert cu.modelled_share == 1.0 and cu.capacity == cu.capacity_real
+    for e in world.edges:
+        if e.mode != "overland":
+            assert e.modelled_share == 1.0, (
+                f"{e.id} is a {e.mode} lane with a share — the ocean is not "
+                "the constraint and a pipeline's ceiling is its own")

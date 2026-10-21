@@ -418,6 +418,97 @@
       "retrieved": "2026-08-25",
       "used_for": "2012: Brent averaged $111.67/bbl — the sustained $100+ regime continued (the annual series shows $108.56 in 2013 too)"
     },
+    "eia_ies_2026": {
+      "title": "EIA International Energy Statistics - crude oil including lease condensate, production (product 57, activity 1), and petroleum and other liquids consumption (product 5, activity 2), annual, thousand barrels per day",
+      "url": "https://www.eia.gov/international/api/series_data/data (the data browser's own unauthenticated JSON API; products32 / location32 bitmaps, decoded at M69)",
+      "published": "series read 2026-10-21; crude to 2025, consumption to 2024",
+      "retrieved": "2026-10-21",
+      "used_for": "crude-only production for norway, india, argentina, australia, turkey, ukraine, qatar and europe_med's members (M70), and world liquids consumption 1980-2024 for the crude core's burden band"
+    },
+    "desnz_et310_sep26": {
+      "title": "DESNZ, Energy Trends table 3.10 - Indigenous production, refinery receipts, imports and exports (monthly), September 2026 edition",
+      "url": "https://assets.publishing.service.gov.uk/media/6aba691a8cb3c0580e50127b/ET_3.10_SEP_26.xlsx",
+      "published": "2026-09-29 (data through July 2026; 2025 provisional)",
+      "retrieved": "2026-10-21",
+      "used_for": "the UK's 2025 crude oil production, 28,826.73 kt, in native tonnes (NGLs reported separately)"
+    },
+    "sodir_shelf_2025": {
+      "title": "Norwegian Offshore Directorate - Production figures December 2025, and The Shelf in 2025",
+      "url": "https://www.sodir.no/en/whats-new/news/production-figures/2026/production-figures-december-2025/",
+      "published": "2026-01-20 (The Shelf in 2025 updated 2026-01-08)",
+      "retrieved": "2026-10-21 (read in the browser; the fetch tool is refused with 403)",
+      "used_for": "the cross-check on norway's crude: 2025 oil 106.8 MSm3 o.e., NGL + condensate 11.9, gas 121.8 - agreeing with eia_ies_2026 to 0.1%"
+    },
+    "iapg_anual_2025": {
+      "title": "IAPG, Estadisticas Anuales 2025 - Industria del Petroleo y Gas en Argentina (Fuente: SIPG / Secretaria de Energia)",
+      "url": "https://iapg.org.ar/estadisticas/anuales/ESTADISTICAS_ANUALES_2025.pdf",
+      "published": "2026",
+      "retrieved": "2026-10-21",
+      "used_for": "the cross-check on argentina's crude: 46,983,347 m3 in 2025 ('incluye gasolina'), 2% above eia_ies_2026"
+    },
+    "alomaliye_2026_01_07": {
+      "title": "Alomaliye.com - 'Yerli Petrol Uretimi 2025'te Yuzde 26 Artti, Dogal Gaz Yuzde 39 Yukseldi' (the Ministry of Energy's figures, via press)",
+      "url": "https://www.alomaliye.com/2026/01/07/yerli-petrol-uretimi-2025te-yuzde-26-artti-dogal-gaz-yuzde-39-yukseldi/",
+      "published": "2026-01-07",
+      "retrieved": "2026-10-21",
+      "used_for": "the cross-check on turkey's crude: 47.9 million barrels in 2025 (131 kb/d) against eia_ies_2026's 125; the ministry's own page and MAPEG render empty"
+    },
+    "ppac_monthly_2025_11": {
+      "title": "PPAC (Ministry of Petroleum & Natural Gas, India) - Monthly report on indigenous crude oil production, November 2025",
+      "url": "https://ppac.gov.in/download.php?file=rep_studies/1766474923_Indigenous_Crude_Oil_and_Petroleum_Products-Monthly_Report-November_2025.pdf",
+      "published": "2025-12",
+      "retrieved": "2026-10-21",
+      "used_for": "the cross-check on india's crude: 2.3 MMT of crude and condensate in November 2025 (the tables are images; only the highlights were readable)"
+    },
+    "gie_alsi": {
+      "title": "GIE ALSI - Aggregated LNG Storage Inventory: LNG in tank by country, daily (gas day 2025-12-31)",
+      "url": "https://alsi.gie.eu/api?country=XX&from=2025-12-31&to=2025-12-31 (the site's own JSON endpoint, read from the page in the browser)",
+      "published": "daily; the 2025-12-31 rows confirmed except Italy (estimated)",
+      "retrieved": "2026-10-21",
+      "used_for": "the europe_nw and europe_med LNG store openings (1,727.80 and 3,131.31 thousand m3 LNG); the UK reports no data"
+    },
+    "geostat_rail_2025": {
+      "title": "National Statistics Office of Georgia - Main Indicators of Railway (2025)",
+      "url": "https://geostat.ge/media/77226/Main-Indicators-of-Railway---2025.pdf",
+      "published": "2026-03-04",
+      "retrieved": "2026-10-21",
+      "used_for": "the caspian__europe_med and caspian__turkey shares: 13.3 Mt of rail freight in 2025, coke and refined petroleum products 36.4% (38.2% of transit), agriculture 6.8% of incoming international; no crude category"
+    },
+    "ktz_dostyk_2025": {
+      "title": "Kazakhstan Temir Zholy - 'Transportation through Dostyk-Alashankou junction increased by 6%' (Jan-Nov 2025)",
+      "url": "https://railways.kz/en/news2025/transportation-through-dostyk-alashankou-junction-increased-6/",
+      "published": "2025-12-05",
+      "retrieved": "2026-10-21",
+      "used_for": "the caspian__china share: 17.8 Mt through the junction, oil cargo 322,800 t, compound feed 522,400 t, ore 6.2 Mt"
+    },
+    "ktz_grain_2025": {
+      "title": "Kazakhstan Temir Zholy - grain cargo by rail to China, Jan-May 2025",
+      "url": "https://railways.kz/en/news2025/perevozka-zheleznodorozhnym-transportom-zernovyh-gruzov-v-knr-vy/",
+      "published": "2025-06-24",
+      "retrieved": "2026-10-21",
+      "used_for": "the caspian__china share: grain 328 kt to China in five months (Altynkol 155, Dostyk 173)"
+    },
+    "seanews_rzd_10m_2025": {
+      "title": "SeaNews - 'Russia-China cross-border rail traffic, 10 months 2025' (citing Russian Railways)",
+      "url": "https://seanews.ru/en/2025/11/28/en-russia-china-cross-border-rail-traffic-10-months-2025",
+      "published": "2025-11-28",
+      "retrieved": "2026-10-21",
+      "used_for": "the russia__china share: 33.6 Mt in ten months, coal 13.7, ore 7.4, timber 3.6, paper 1.6, fertiliser 1.4, oil and products 0.19; grain not reported"
+    },
+    "worldbank_gdp_2026": {
+      "title": "World Bank - GDP (current US$), World (NY.GDP.MKTP.CD)",
+      "url": "https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.MKTP.CD?format=json&date=1975:2025",
+      "published": "last updated 2026-10-08",
+      "retrieved": "2026-10-21",
+      "used_for": "the crude core's burden band: world GDP 1980 $11.48T, 2008 $64.38T, 2011-13, 2025 $118.35T"
+    },
+    "eia_rac_imported": {
+      "title": "EIA - U.S. Crude Oil Imported Acquisition Cost by Refiners, annual (series R1300____3)",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=R1300____3&f=A",
+      "published": "series through 2025",
+      "retrieved": "2026-10-21",
+      "used_for": "the 1980 crude price in the burden band ($33.89/bbl) - no Brent series exists for 1980"
+    },
     "nass_grst_2025_26": {
       "title": "USDA NASS Grain Stocks — the four quarterly reports spanning the 2025/26 cycle (Sep 30 2025, Jan 12 2026, Mar 31 2026, Jun 30 2026)",
       "url": "https://esmis.nal.usda.gov/publication/grain-stocks",
@@ -444,7 +535,7 @@
       "url": "https://www.americaslngsummit.com/media/anfhb5t1/2026-giignl-annual-report.pdf",
       "published": "2026",
       "retrieved": "2026-08-26",
-      "used_for": "M28 staging + M31 stores: per-terminal LNG tank capacities (202 rows, 34 markets, world 98.6 Mm3) — the re-hunt of the number M22 could not retrieve; also 2025 LNG trade 428 Mt and per-market imports as cross-checks. Public mirror of https://www.giignl.org/annual-report."
+      "used_for": "M28 staging + M31 stores: per-terminal LNG tank capacities (202 rows, 34 markets, world 98.6 Mm3) — the re-hunt of the number M22 could not retrieve; also 2025 LNG trade 428 Mt and per-market imports as cross-checks. Public mirror of https://www.giignl.org/annual-report. M70: re-parsed with the headerless-row fix, 203 rows - argentina's Escobar FSRU (125,000 m3) enters; and the 'LNG imports in 2025' table (p.9) gives turkey 12.0, brazil 1.9, mexico 0.4, argentina 1.0 Mt."
     },
     "clng_physics": {
       "title": "Center for LNG (liquefiednaturalgas.org) — The Physics of LNG",
@@ -684,9 +775,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -904,9 +1002,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -984,11 +1089,12 @@
           }
         },
         "lng": {
-          "value": 1.499,
-          "src": "recollection",
+          "value": 0.4,
+          "src": "giignl_2026",
+          "note": "0.4 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.2 Bcf/d recollection.",
           "original": {
-            "value": 0.2,
-            "unit": "bcf_per_day"
+            "value": 0.4,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -1011,9 +1117,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -1120,11 +1233,12 @@
           }
         },
         "lng": {
-          "value": 1.499,
-          "src": "recollection",
+          "value": 1.9,
+          "src": "giignl_2026",
+          "note": "1.9 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.2 Bcf/d recollection.",
           "original": {
-            "value": 0.2,
-            "unit": "bcf_per_day"
+            "value": 1.9,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -1147,9 +1261,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -1245,10 +1366,11 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 39.8363,
-          "src": "recollection",
+          "value": 39.5375,
+          "src": "eia_ies_2026",
+          "note": "794 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-ARG-TBPD.A, read at M69 through the page's own JSON API in a real browser. Cross-check iapg_anual_2025: 46,983,347 m3 in 2025 (= 809.6 kb/d, incluye gasolina). Was 0.8 Mb/d recollection.",
           "original": {
-            "value": 0.8,
+            "value": 0.794,
             "unit": "million_bbl_per_day"
           }
         },
@@ -1281,11 +1403,12 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 0.7495,
-          "src": "recollection",
+          "value": 1.0,
+          "src": "giignl_2026",
+          "note": "1.0 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.1 Bcf/d recollection.",
           "original": {
-            "value": 0.1,
-            "unit": "bcf_per_day"
+            "value": 1.0,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -1308,9 +1431,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -1324,6 +1454,34 @@
               "value": 760.19,
               "src": "derived",
               "note": "1.5 x the 2025 delivered value of a tonne of crude ($69.14/bbl x 7.33 bbl/t = ~$507/t): the mean stop-price of the slice that leaves between 1x and 2x under the sourced short-run elasticity of -0.07 (eia_wp_elasticities)."
+            }
+          }
+        ]
+      },
+      "stores": {
+        "lng": [
+          {
+            "label": "terminal_tanks",
+            "src": "giignl_2026",
+            "capacity": {
+              "value": 0.0525,
+              "src": "giignl_2026",
+              "note": "125,000 m3 of import-terminal tank space (GIIGNL 2026 per-terminal tables, end-2025 state) x 0.42 t/m3 — the BOTTOM of clng_physics' 0.420-0.450 band, standing in for the unretrieved working-volume fraction"
+            },
+            "carry_cost": {
+              "value": 207.05,
+              "src": "derived",
+              "note": "1.00 EUR/MWh-month (elengy_attm7, the regulated 'Additional Monthly Storage Space' tariff at Fos Cavaou and Montoir) x 50.453 MMBtu/t (= 48.7 Bcf/Mt, doe_rglng_uprate, x 1036 Btu/cf, eia_units) x 0.29307107 MWh/MMBtu x 12 months x 1.1669 USD/EUR (ecb_fxref) = 207.05/t-year"
+            },
+            "loss_rate": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "boil-off is real and stays unretrieved (0.03-0.05%/day is recollection, M22) — zero is stated, not measured, and at the 1-3 month holds the carry cost already enforces it barely moves the answer"
+            },
+            "initial": {
+              "value": 0.0,
+              "src": "derived",
+              "note": "no inventory reading retrieved — empty is the claim that adds no unsourced stock. An empty floor store is freely usable spare capacity (M23's rule), and M29 measured why an opening curated ABOVE a store's seasonal need is not a kindness (negative baseline prices)."
             }
           }
         ]
@@ -1413,9 +1571,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -1521,9 +1686,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -1619,9 +1791,9 @@
               "note": "boil-off is real and stays unretrieved (0.03-0.05%/day is recollection, M22) — zero is stated, not measured, and at the 1-3 month holds the carry cost already enforces it barely moves the answer"
             },
             "initial": {
-              "value": 0.0,
-              "src": "derived",
-              "note": "no inventory reading retrieved — empty is the claim that adds no unsourced stock. An empty floor store is freely usable spare capacity (M23's rule), and M29 measured why an opening curated ABOVE a store's seasonal need is not a kindness (negative baseline prices)."
+              "value": 0.7257,
+              "src": "gie_alsi",
+              "note": "1,727.80 thousand m3 of LNG in tank on gas day 2025-12-31 (GIE ALSI, summed over this node's countries by the M28 map) x 0.42 t/m3 - the January 1 opening under this calendar origin. A FLOOR store: the stock is held, not cycled (M70; no seasonal argument was made for it)."
             }
           }
         ]
@@ -1670,10 +1842,11 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 9.9591,
-          "src": "recollection",
+          "value": 4.7057,
+          "src": "eia_ies_2026",
+          "note": "94.5 kb/d = Italy 84 + Croatia 9 + Greece 1.5 (Spain (s), Portugal, Malta, Cyprus 0): EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-ITA/HRV/GRC-TBPD.A, read at M69 through the page's own JSON API in a real browser, summed over the M28 tank map's europe_med members; France is europe_nw's. Was 0.2 Mb/d recollection.",
           "original": {
-            "value": 0.2,
+            "value": 0.0945,
             "unit": "million_bbl_per_day"
           }
         },
@@ -1734,9 +1907,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -1832,9 +2012,9 @@
               "note": "boil-off is real and stays unretrieved (0.03-0.05%/day is recollection, M22) — zero is stated, not measured, and at the 1-3 month holds the carry cost already enforces it barely moves the answer"
             },
             "initial": {
-              "value": 0.0,
-              "src": "derived",
-              "note": "no inventory reading retrieved — empty is the claim that adds no unsourced stock. An empty floor store is freely usable spare capacity (M23's rule), and M29 measured why an opening curated ABOVE a store's seasonal need is not a kindness (negative baseline prices)."
+              "value": 1.3152,
+              "src": "gie_alsi",
+              "note": "3,131.31 thousand m3 of LNG in tank on gas day 2025-12-31 (GIE ALSI, summed over this node's countries by the M28 map) x 0.42 t/m3 - the January 1 opening under this calendar origin. A FLOOR store: the stock is held, not cycled (M70; no seasonal argument was made for it)."
             }
           }
         ],
@@ -1909,10 +2089,11 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 89.6317,
-          "src": "recollection",
+          "value": 92.5198,
+          "src": "eia_ies_2026",
+          "note": "1,858 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-NOR-TBPD.A, read at M69 through the page's own JSON API in a real browser. Cross-check sodir_shelf_2025: 2025 oil 106.8 MSm3 (= 1,840.6 kb/d) + ~19 kb/d condensate - 0.1% apart. Was 1.8 Mb/d recollection.",
           "original": {
-            "value": 1.8,
+            "value": 1.858,
             "unit": "million_bbl_per_day"
           }
         },
@@ -1971,9 +2152,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -2047,11 +2235,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 34.8568,
-          "src": "recollection",
+          "value": 28.8267,
+          "src": "desnz_et310_sep26",
+          "note": "28,826.73 kt of CRUDE OIL in 2025 (NGLs 2,353.17 kt reported separately), the UK's own accredited statistics, carried in its native tonnes. Cross-check eia_ies_2026 616 kb/d (30.67 Mt at 7.33 bbl/t; the 6% gap is a light North Sea barrel count). Was 0.7 Mb/d recollection - a figure that also stood on india and fit neither (M69).",
           "original": {
-            "value": 0.7,
-            "unit": "million_bbl_per_day"
+            "value": 28.8267,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -2111,9 +2300,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -2213,10 +2409,11 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 2.4898,
-          "src": "recollection",
+          "value": 1.5437,
+          "src": "eia_ies_2026",
+          "note": "31 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-UKR-TBPD.A, read at M69 through the page's own JSON API in a real browser. No national figure is published since 2017. Was 0.05 Mb/d recollection.",
           "original": {
-            "value": 0.05,
+            "value": 0.031,
             "unit": "million_bbl_per_day"
           }
         },
@@ -2276,9 +2473,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -2384,9 +2588,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -2519,9 +2730,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -2549,10 +2767,11 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 4.9795,
-          "src": "recollection",
+          "value": 6.2244,
+          "src": "eia_ies_2026",
+          "note": "125 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-TUR-TBPD.A, read at M69 through the page's own JSON API in a real browser. Cross-check alomaliye_2026_01_07 (the Ministry via press): 47.9 million barrels in 2025 = 131 kb/d. Was 0.1 Mb/d recollection.",
           "original": {
-            "value": 0.1,
+            "value": 0.125,
             "unit": "million_bbl_per_day"
           }
         },
@@ -2585,11 +2804,12 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 11.2423,
-          "src": "recollection",
+          "value": 12.0,
+          "src": "giignl_2026",
+          "note": "12.0 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 1.5 Bcf/d recollection.",
           "original": {
-            "value": 1.5,
-            "unit": "bcf_per_day"
+            "value": 12.0,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -2612,9 +2832,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -2776,9 +3003,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -2913,9 +3147,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -3020,9 +3261,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -3157,9 +3405,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -3264,9 +3519,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -3340,10 +3602,11 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 64.734,
-          "src": "recollection",
+          "value": 64.5846,
+          "src": "eia_ies_2026",
+          "note": "1,297 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-QAT-TBPD.A, read at M69 through the page's own JSON API in a real browser. Was 1.3 Mb/d recollection - the same figure to the digit, now sourced.",
           "original": {
-            "value": 1.3,
+            "value": 1.297,
             "unit": "million_bbl_per_day"
           }
         },
@@ -3401,9 +3664,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -3507,9 +3777,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -3617,9 +3894,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -3754,9 +4038,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -3862,9 +4153,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -3969,9 +4267,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -4013,10 +4318,11 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 34.8568,
-          "src": "recollection",
+          "value": 28.9311,
+          "src": "eia_ies_2026",
+          "note": "581 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-IND-TBPD.A, read at M69 through the page's own JSON API in a real browser. Cross-check ppac_monthly_2025_11: 2.3 MMT of crude and condensate a month. Was 0.7 Mb/d recollection, the same stale figure as the UK's (M69).",
           "original": {
-            "value": 0.7,
+            "value": 0.581,
             "unit": "million_bbl_per_day"
           }
         },
@@ -4105,9 +4411,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -4326,9 +4639,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -4593,9 +4913,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -4814,9 +5141,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -5017,9 +5351,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -5089,10 +5430,11 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 14.9386,
-          "src": "recollection",
+          "value": 12.2497,
+          "src": "eia_ies_2026",
+          "note": "246 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-AUS-TBPD.A, read at M69 through the page's own JSON API in a real browser. The Australian Petroleum Statistics workbook timed out at M69 (retry item). Was 0.3 Mb/d recollection.",
           "original": {
-            "value": 0.3,
+            "value": 0.246,
             "unit": "million_bbl_per_day"
           }
         },
@@ -5152,9 +5494,16 @@
               "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
             },
             "value": {
-              "value": 1000.0,
-              "src": "recollection",
-              "note": "where the crude core's willingness to pay actually ends has never been observed: the world bought MORE crude at $111.26/bbl = ~$815/t delivered (2011, demand +1.2%, eia_tie_4550), paid $108-112/bbl for three straight years (eia_brent_annual, eia_tie_9530), and the only demand declines since 1983 took a global financial crisis on top of $97/bbl (eia_perf_profiles, -0.6% then -1.7%). RECOLLECTION above the sourced ~$815/t floor; kept at the old uniform penalty's 1,000 so the relabelling is visible as exactly that."
+              "value": 1096.6,
+              "src": "derived",
+              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
+            },
+            "band": {
+              "floor": 815.5,
+              "floor_src": "eia_tie_4550",
+              "ceiling": 1548.8,
+              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
             }
           },
           {
@@ -6090,12 +6439,26 @@
         "grain"
       ],
       "mode": "overland",
-      "capacity": {
+      "capacity_real": {
         "value": 43.9,
         "src": "intermodalnews_rzd_2024",
         "note": "'43.9 million tonnes of freight were transported by rail through border crossings on the Sino-Russian border and through Mongolia' in 2023 — an OBSERVED corridor total, all freight, both directions, basis observed_peak. NOT Russian Railways' 174 Mt 'on connections with China', which includes rail-to-Pacific-PORT traffic that then sails — the Kozmino trap in a rail costume. CONSERVATIVE: the Amur bridge (Nizhneleninskoye-Tongjiang) has a designed 'maximum throughput of up to 20 million tons' (tass_amur_2022) and moved only 3 Mt in 2023, so the corridor's true capacity sits well above this observed figure; 2024 traffic was ~8% higher. Share 1.0 by construction.",
         "original": {
           "value": 43.9,
+          "unit": "million_tonnes_per_year"
+        }
+      },
+      "modelled_share": {
+        "value": 0.12,
+        "src": "derived",
+        "note": "an UPPER BOUND: RZD's ten-month 2025 release (seanews_rzd_10m_2025) names coal 13.7, iron ore 7.4, timber 3.6, paper 1.6, fertiliser 1.4 and oil-and-products 0.19 Mt of 31.6 Mt exported; the unnamed residual is 3.7 Mt. Oil + residual = 3.9 of 33.6 total = 0.116, carried as 0.12 - everything crude or grain COULD be. Grain is not reported at all (a failed hunt, DATA_NOTES M69)."
+      },
+      "capacity": {
+        "value": 5.268,
+        "src": "derived",
+        "note": "capacity_real 43.9 Mt/yr x modelled_share 0.12 (M70; see both fields)",
+        "original": {
+          "value": 5.268,
           "unit": "million_tonnes_per_year"
         }
       },
@@ -6248,12 +6611,26 @@
         "grain"
       ],
       "mode": "overland",
-      "capacity": {
+      "capacity_real": {
         "value": 28.0,
         "src": "timesca_kz_rail_2026",
         "note": "Kazakhstan-China rail, the two border crossings together: 'Together with Dostyk, the two stations handle 28 million tons annually' (Dostyk-Alashankou + Khorgos-Altynkol); Dostyk alone has a 'current capacity of 20 million tons annually'. ALL-FREIGHT capacity, share 1.0 by construction — reality moves Kazakh crude to China by PIPELINE (caspian__china__pipe, 17.5), so letting this corridor carry crude at all overstates it. Reporting since puts 2025 volume at ~32 Mt and a Dec-2025 Dostyk upgrade at +40%, so this figure is likely STALE ON THE LOW SIDE; it is carried because it was fetched directly and the higher figures were not.",
         "original": {
           "value": 28.0,
+          "unit": "million_tonnes_per_year"
+        }
+      },
+      "modelled_share": {
+        "value": 0.04,
+        "src": "derived",
+        "note": "crude + grain are 3-4% of what crosses: KTZ reports OIL CARGO of 322,800 t through Dostyk in Jan-Nov 2025 (ktz_dostyk_2025; ~0.35 Mt/yr) and GRAIN of 328 kt to China in Jan-May 2025 across both crossings (ktz_grain_2025; ~0.79 Mt/yr), against a corridor moving ~30 Mt/yr of everything (ore 6.2 Mt, containers, metals). (0.35 + 0.79) / 28 = 0.041, carried as 0.04 - the corridor's observed commodity mix, rounded up. Reality moves Kazakh crude to China by PIPELINE (caspian__china__pipe, 17.5)."
+      },
+      "capacity": {
+        "value": 1.12,
+        "src": "derived",
+        "note": "capacity_real 28.0 Mt/yr x modelled_share 0.04 (M70; see both fields)",
+        "original": {
+          "value": 1.12,
           "unit": "million_tonnes_per_year"
         }
       },
@@ -6281,12 +6658,26 @@
         "grain"
       ],
       "mode": "overland",
-      "capacity": {
+      "capacity_real": {
         "value": 37.3,
         "src": "investingeorgia_2026",
         "note": "The Caspian-to-Black-Sea corridor through Georgia: Georgian Railway ('currently has around 30 mln t/year capacity', all freight — the link every overland tonne from the Caspian to the Mediterranean must cross, whether or not it first crossed the Caspian by ferry) PLUS the Baku-Supsa pipeline to the Georgian coast ('150,000 barrels per day (20,000 tons/day)', azmoe_supsa_2026, = 7.3 Mt/yr, crude only). 30 + 7.3 = 37.3. The single-number ceiling lets grain use the pipe's 7.3, a small overstatement; 'around 30' is approximate, and a search-tier figure puts the binding rail section at 27. Baku-Supsa was reported idle from spring 2022 until SOCAR took it over in June 2026 — physical capacity, so carried; the LP decides its use.",
         "original": {
           "value": 37.3,
+          "unit": "million_tonnes_per_year"
+        }
+      },
+      "modelled_share": {
+        "value": 0.517,
+        "src": "derived",
+        "note": "the rail leg narrowed to its oil-and-grain share, the pipeline leg kept whole: Georgia's railway carried 13.3 Mt of ALL freight in 2025 (geostat_rail_2025), of which coke and refined petroleum products were 36.4% and agricultural products ~3% (6.8% of incoming international freight); CRUDE PETROLEUM is not a reported category, so the share lets crude take the oil-products slots - an UPPER BOUND. (30 x 0.40 + 7.3 Baku-Supsa, crude only) / 37.3 = 0.517. Before M70 the model routed 20.6 Mt of crude here, more than the railway's entire traffic."
+      },
+      "capacity": {
+        "value": 19.2841,
+        "src": "derived",
+        "note": "capacity_real 37.3 Mt/yr x modelled_share 0.517 (M70; see both fields)",
+        "original": {
+          "value": 19.2841,
           "unit": "million_tonnes_per_year"
         }
       },
@@ -6311,12 +6702,26 @@
         "crude_oil"
       ],
       "mode": "overland",
-      "capacity": {
+      "capacity_real": {
         "value": 5.0,
         "src": "aztransit_rail_2026",
         "note": "Baku-Tbilisi-Kars railway, after the 2024 rebuild of its Georgian section: 'the annual freight capacity increased from 1 million to 5 million tons'. All-freight, share 1.0 by construction. The BTC PIPELINE beside it is caspian__turkey__pipe and is not in this figure. The lane carries nothing in the baseline.",
         "original": {
           "value": 5.0,
+          "unit": "million_tonnes_per_year"
+        }
+      },
+      "modelled_share": {
+        "value": 0.38,
+        "src": "derived",
+        "note": "the BTK rail leg is Georgian transit continued into Turkiye: coke and refined petroleum products were 38.2% of Georgian TRANSIT freight in 2025 (geostat_rail_2025) and this lane carries crude only, so 0.38 - derived by extension, no BTK-specific split exists; all Georgian transit to Turkiye was ~0.83 Mt."
+      },
+      "capacity": {
+        "value": 1.9,
+        "src": "derived",
+        "note": "capacity_real 5.0 Mt/yr x modelled_share 0.38 (M70; see both fields)",
+        "original": {
+          "value": 1.9,
           "unit": "million_tonnes_per_year"
         }
       },

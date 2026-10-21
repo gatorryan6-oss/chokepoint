@@ -12,7 +12,7 @@
   "note": "LNG density 420-450 kg/m3; both ends carried, curation picks with the band stated. Gross tank volume, not working volume - no working-volume fraction was retrieved."
  },
  "parse_coverage": {
-  "rows_parsed": 202,
+  "rows_parsed": 203,
   "candidate_lines_unparsed": 3,
   "unparsed_samples": [
    "Dabhol Expansion Onshore N/A N/A N/A 2.1 Konkan LNG Ltd. Gail - - 2025",
@@ -254,6 +254,13 @@
    "cap_mt_at_0.450": 0.0631,
    "suggested_node": "europe_med"
   },
+  "Argentina": {
+   "terminals": 1,
+   "cap_m3": 125000,
+   "cap_mt_at_0.420": 0.0525,
+   "cap_mt_at_0.450": 0.0563,
+   "suggested_node": "argentina"
+  },
   "Sweden": {
    "terminals": 2,
    "cap_m3": 50000,
@@ -263,6 +270,15 @@
   }
  },
  "terminals": [
+  {
+   "region": "AMERICAS",
+   "country": "Argentina",
+   "site": "Excelerate Expedient (FSRU)",
+   "type": "Offshore",
+   "n_tanks": null,
+   "cap_m3": 125000,
+   "mtpa": 6.1
+  },
   {
    "region": "AMERICAS",
    "country": "Brazil",
