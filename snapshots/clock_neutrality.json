@@ -9,20 +9,22 @@
  "decomposition": {
   "freight_static": 12443.420167630004,
   "freight_both_removed": 12443.420167630116,
-  "freight_cycle_stores_only": 12730.259706461547,
-  "freight_as_shipped": 12599.18782713683,
+  "freight_cycle_stores_only": 12732.194058632875,
+  "freight_as_shipped": 12601.114276151198,
   "freight_seasons_with_stores_frozen": 191748.12056017644,
   "clock_alone": 1.127773430198431e-10,
-  "cycle_stores_term": 286.8395388314311,
-  "seasons_term": -131.07187932471788,
-  "total_gap": 155.76765950682602,
+  "cycle_stores_term": 288.7738910027583,
+  "seasons_term": -131.07978248167638,
+  "total_gap": 157.69410852119472,
   "closes": 0.0,
   "clock_alone_relative": 9.063211038490785e-15,
   "tie_break_noise_floor": 1e-09,
-  "frozen_cycle_penalty": 179148.9327330396
+  "frozen_cycle_penalty": 179147.00628402524
  },
  "cycle_stores": [
   "united_states/grain/all_positions",
+  "europe_nw/lng/terminal_tanks",
+  "europe_med/lng/terminal_tanks",
   "japan/lng/terminal_tanks",
   "south_korea/lng/terminal_tanks"
  ],
@@ -193,5 +195,5 @@
    "price_gap": 1.7763568394002505e-15
   }
  ],
- "seconds": 12.1
+ "seconds": 32.8
 }

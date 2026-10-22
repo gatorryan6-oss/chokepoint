@@ -1573,3 +1573,62 @@ a 37,091.3 bill beside zero chips). **A new knowledge stamp needs its
 template's stamps and fails by name if one is missing. **Run everything under `.venv\Scripts\python.exe`** —
 bare `python` on this machine is the system interpreter with scipy
 1.18.0, not the venv's 1.18.1.
+
+## What M70.5 added (the European openings cycle — and the sentence that explains five wrong expectations)
+
+**A CYCLE STORE IS A DECISION; A FLOOR STORE IS A GIFT.** The human
+chose CYCLE for the two ALSI-sourced European LNG openings (2026-10-21,
+at M70's stop). Baseline 37,116.54 → 36,942.40 (carry −176.07, freight
++1.93, prices unchanged, nothing short, nothing saturates); the tanks
+drain first-chance and rebuild by December as japan's and korea's do.
+Expectations committed before the regeneration (`c060bc7`), scored:
+ten held, five wrong — and **the five share one cause M70 could not
+see: a cycle store OWES its opening back by December, and in a shocked
+year that rebuild is DEMAND, tonne for tonne (M62's identity wearing a
+cycle store).** Frozen as floors the 2.04 Mt were a pre-build the
+dataset had done for free; cycled, foresight has to build it (value of
+foresight 37.52 → 39.56, +2.0409 to the fourth decimal), the surprise
+world finds the tanks empty and owing, a too-long belief rebuilds them
+dear (too-long regret 356 → 477), korea's mandate stops being
+gas-local, and the fear buys the whole target again (implied p 0.059
+→ 0.152; pre-M70 0.174). **Before writing an opening level into a
+store, decide which it is — the baseline bill, the fear extraction and
+every surprise instrument read the two rules differently.**
+
+**Two invariances the flip exposed.** The Hormuz twin's
+no-authorisation gap is **8.1776 Mt under floors and 8.1776 under
+cycles** — M70 blamed the frozen floors; it is the sourced crude
+production block via M26's mix rule, erased by the SPR release
+VACATING the strait. The foresight LNG seam total is **14.5258
+whichever tanks hold it** (china and brazil take up exactly what the
+European tanks let go): quantity determinate, location a tie — M60 on
+a third instrument.
+
+**REGENERATION ORDER IS PART OF A CROSS-CHECK'S PROVENANCE.** M61 reads
+M60's committed free edge, and every driver since M61 ran M61 BEFORE
+M60 — so M70's 0.127 Mt "disagreement" compared the new world's
+instrument against the old world's trial. In order: **1.6e-04 Mt,
+inside resolution.** The tool now writes `trial_predates_world` and
+withholds the verdict on a stale trial; the test fails BY NAME on it.
+Run `tools/m60_probe.py` before `tools/m61_locations.py`, always.
+
+**The plateau classifier has THREE bounds now** (`tools/m48_rolling.py`):
+a store flat at its MANDATE is held by statute (M58), flat at its
+CAPACITY by physics (M70.5 — six full-tank months in the fearless
+baseline were being counted as dread), and only a flat store strictly
+inside both is held by fear. M61's basis vocabulary, applied to the
+price identity.
+
+**Korea's mandate is price-GLOBAL on the cycle world**: its 1.128 Mt
+floor shifts the world's seasonal LNG build by one month and every LNG
+importer's annual price by exactly 7/12 of the monthly cryo rent
+(10.0649/t at 8 of 12 importers; no crude or grain price moves). M54's
+"local footprint" is overturned and pinned as the uniform shift it is.
+
+**The sensitivity record has a producer at last**
+(`tools/m70_tranche_sensitivity.py`; collapsed world; reference solved
+in-run; 24/24 hold; the 2022 shed's geography is a DIAGNOSIS column,
+never a flip). **And the last hardcoded measured figure is gone**:
+`mapview.IMPLIED_HAZARD` reads the rolling scorecard as `IMPLIED_FEAR`
+reads the fear file (M62.5 left it; one round later it was 5.93% on
+screen against 5.87%), and the guard test covers both.

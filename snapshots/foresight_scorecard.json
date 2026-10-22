@@ -9,7 +9,7 @@
   ],
   "sweep": {
    "announced_1": {
-    "cost": 39588.4864,
+    "cost": 39551.7322,
     "unmet_mt": 0,
     "unmet_by_commodity": {
      "crude_oil": 0,
@@ -18,24 +18,24 @@
     },
     "unmet_no_release_mt": 8.1776,
     "release_erases_mt": 8.1776,
-    "prebuild_before_window_mt": 37.5224,
+    "prebuild_before_window_mt": 39.5633,
     "spr_draw_by_month": {
      "3": 9.7982,
-     "4": 10.7183,
-     "5": 15.2071,
-     "6": 11.4966
+     "4": 9.7982,
+     "5": 14.0863,
+     "6": 13.5375
     },
     "months_short": []
    },
    "announced_2": {
-    "cost": 42896.2772,
-    "unmet_mt": 14.7565,
+    "cost": 43102.3365,
+    "unmet_mt": 16.7974,
     "unmet_by_commodity": {
      "crude_oil": 0,
-     "lng": 14.7565,
+     "lng": 16.7974,
      "grain": 0
     },
-    "unmet_no_release_mt": 38.2217,
+    "unmet_no_release_mt": 40.2626,
     "release_erases_mt": 23.4652,
     "prebuild_before_window_mt": 22.7659,
     "spr_draw_by_month": {
@@ -53,14 +53,14 @@
     ]
    },
    "announced_3": {
-    "cost": 56119.8124,
-    "unmet_mt": 37.5224,
+    "cost": 56325.8718,
+    "unmet_mt": 39.5633,
     "unmet_by_commodity": {
      "crude_oil": 15.7277,
-     "lng": 21.7948,
+     "lng": 23.8357,
      "grain": 0
     },
-    "unmet_no_release_mt": 60.9876,
+    "unmet_no_release_mt": 63.0285,
     "release_erases_mt": 23.4652,
     "prebuild_before_window_mt": 0.0,
     "spr_draw_by_month": {
@@ -79,8 +79,8 @@
    }
   },
   "headline": {
-   "value_of_foresight_unmet_mt": 37.5224,
-   "value_of_foresight_cost": 16531.326,
+   "value_of_foresight_unmet_mt": 39.5633,
+   "value_of_foresight_cost": 16774.1396,
    "authorised_mt": 23.4652,
    "release_identity_residual_by_a": {
     "announced_1": 0.0,
@@ -91,13 +91,13 @@
    "m32_separation": {
     "note": "M32's window sweep moved season and lead together (82.7 Mt at window 1-4 vs 37.9 at 9-12, shock alone). Holding THIS window (3-6) fixed and moving only knowledge: foreseen shock-alone vs surprise-at-onset shock-alone \u2014 the pure knowledge term, season removed.",
     "foreseen_no_release_mt": 8.1776,
-    "surprise_no_release_mt": 60.9876
+    "surprise_no_release_mt": 63.0285
    }
   }
  },
  "spr_2022": {
   "foresight": {
-   "cost": 38365.4873,
+   "cost": 38191.3437,
    "unmet_mt": 0,
    "spr_drawn_mt": 24.5567,
    "share_of_authorisation": 1.0,
@@ -109,7 +109,7 @@
    "peak_draw_month": 3
   },
   "announced_3_sourced": {
-   "cost": 38365.4873,
+   "cost": 38191.3437,
    "unmet_mt": 0,
    "spr_drawn_mt": 24.5567,
    "share_of_authorisation": 1.0,
@@ -124,19 +124,19 @@
   "expectation_stated_in_advance": "the early-dump stands under surprise \u2014 it was carry-driven (M25: no monthly price step covers 1.83/t-month) and surprise does not change the carry. Peak month and share are recorded either way; a move is a finding."
  },
  "sensitivity": {
-  "base_value_of_foresight_unmet_mt": 37.5224,
+  "base_value_of_foresight_unmet_mt": 39.5633,
   "cases": {
    "spr_carry_+20%": {
-    "value_of_foresight_unmet_mt": 37.5224
+    "value_of_foresight_unmet_mt": 39.5633
    },
    "spr_carry_-20%": {
-    "value_of_foresight_unmet_mt": 37.5224
+    "value_of_foresight_unmet_mt": 39.5633
    },
    "window_-1_month": {
     "value_of_foresight_unmet_mt": 23.6153
    },
    "window_+1_month": {
-    "value_of_foresight_unmet_mt": 52.81
+    "value_of_foresight_unmet_mt": 54.8509
    }
   },
   "sign_flips": []

@@ -562,11 +562,15 @@ def main():
                 f"region runs to {fe['free_up_to_mt']:.3f} Mt and the "
                 f"observed target sits "
                 f"{fe['headroom_above_target_mt']:.3f} Mt inside it; the "
-                "world LNG seam total is 12.537 under every pin, every "
-                "level and every nation. A 0.01% carry bump moves china's "
-                "whole 8.603 Mt holding to zero without changing that "
-                "total. The planner does not choose the location — the "
-                "tie-break does."),
+                f"world LNG seam total is {tw['seam_total_free']:.3f} "
+                "under every pin, every level and every nation. A 0.01% "
+                f"carry bump moves china's whole "
+                f"{s['baseline_china_seam']:.3f} Mt holding by "
+                f"{min(c['moved_mt'] for c in s['cases'].values()):+.3f} "
+                "Mt without changing that total. The planner does not "
+                "choose the location — the tie-break does. (M70.5: these "
+                "figures are read from the rows above, never remembered; "
+                "the prose carried 12.537 and 8.603 as literals before.)"),
         },
         "b_curation": {
             "result": "REAL BUT NOT BINDING",

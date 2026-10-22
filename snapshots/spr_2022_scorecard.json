@@ -2,12 +2,12 @@
  "what": "M25 \u2014 the 2022 SPR backtest: does the LP draw, draw DURING the disruption, and send the barrels where the gap is? Scored on shape and timing against EIA's retrieved monthly SPR series (scorecard, anchors nothing).",
  "scenario": "spr_2022.json",
  "world_periods": 12,
- "baseline_cost": 37116.544080627005,
- "baseline_carrying_charge": 24517.356253490176,
+ "baseline_cost": 36942.400385887006,
+ "baseline_carrying_charge": 24341.286109735807,
  "reference_conclusions": {
   "drew": true,
   "net_drawdown_mt": 24.5566,
-  "gross_drawn_mt": 24.5566000061043,
+  "gross_drawn_mt": 24.556600005697927,
   "authorised_mt": 24.5566,
   "share_of_authorisation_taken": 1.0,
   "monthly_draw_mt": [
@@ -31,11 +31,11 @@
   "commercial_store_moved": false,
   "unmet_total_twin": 0,
   "unmet_total_authorised": 0,
-  "cost_twin": 38896.95394257516,
-  "cost_authorised": 38365.48734525515,
-  "benefit_of_release": 531.4665973200099,
-  "carry_saved": 425.7463895592882,
-  "carry_share_of_benefit": 0.8010783588398035
+  "cost_twin": 38722.810247835136,
+  "cost_authorised": 38191.34365051512,
+  "benefit_of_release": 531.4665973200172,
+  "carry_saved": 425.74638955673436,
+  "carry_share_of_benefit": 0.8010783588349872
  },
  "scorecard": {
   "observed_monthly_draw_mt": [
@@ -134,8 +134,8 @@
     "node": "west_africa",
     "commodity": "crude_oil",
     "before": 90.37853333333332,
-    "after": 84.17726666251822,
-    "delta": -6.201266670815102
+    "after": 84.17726666251876,
+    "delta": -6.201266670814562
    },
    {
     "node": "venezuela",
@@ -148,13 +148,13 @@
     "node": "caspian",
     "commodity": "crude_oil",
     "before": 108.86625,
-    "after": 108.6991500041484,
-    "delta": -0.16709999585160062
+    "after": 108.69915000414784,
+    "delta": -0.16709999585215485
    }
   ],
-  "production_displaced_total_mt": 24.55659999999999,
+  "production_displaced_total_mt": 24.556600000000003,
   "net_drawdown_mt": 24.5566,
-  "displacement_identity_residual_mt": -1.0658141036401503e-14,
+  "displacement_identity_residual_mt": 3.552713678800501e-15,
   "biggest_lane_changes": [
    {
     "edge": "canada__united_states__pipe",
@@ -208,9 +208,9 @@
     "edge": "north_africa__europe_nw",
     "commodity": "crude_oil",
     "before": 66.83274999999999,
-    "after": 59.44330000414839,
-    "delta": -7.389449995851599,
-    "cost_delta": -43.70342411046511
+    "after": 59.44330000414784,
+    "delta": -7.389449995852154,
+    "cost_delta": -43.703424110468404
    },
    {
     "edge": "russia__north_africa",
@@ -253,11 +253,11 @@
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 33992.72815917982,
-    "cost_authorised": 33546.80402505982,
+    "cost_twin": 33853.7984931898,
+    "cost_authorised": 33407.87435906981,
     "benefit_of_release": 445.92413411999587,
-    "carry_saved": 343.64493815426613,
-    "carry_share_of_benefit": 0.7706354329362067
+    "carry_saved": 343.6449381518505,
+    "carry_share_of_benefit": 0.7706354329307896
    },
    "flips_vs_reference": {},
    "shape_correlation": -0.1579917540860777
@@ -291,8 +291,8 @@
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 43794.089204103635,
-    "cost_authorised": 43177.32134302525,
+    "cost_twin": 43584.73148061363,
+    "cost_authorised": 42967.96361953524,
     "benefit_of_release": 616.7678610783842,
     "carry_saved": 512.7785794999836,
     "carry_share_of_benefit": 0.83139640026544
@@ -305,7 +305,7 @@
    "conclusions": {
     "drew": true,
     "net_drawdown_mt": 19.64528,
-    "gross_drawn_mt": 19.645280000439342,
+    "gross_drawn_mt": 19.64528000026364,
     "authorised_mt": 19.64528,
     "share_of_authorisation_taken": 1.0,
     "monthly_draw_mt": [
@@ -329,11 +329,11 @@
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 38896.95394257516,
-    "cost_authorised": 38464.98092427613,
+    "cost_twin": 38722.810247835136,
+    "cost_authorised": 38290.83722953611,
     "benefit_of_release": 431.97301829902426,
-    "carry_saved": 348.29734991943405,
-    "carry_share_of_benefit": 0.8062942247895968
+    "carry_saved": 348.2973499183281,
+    "carry_share_of_benefit": 0.8062942247870365
    },
    "flips_vs_reference": {},
    "shape_correlation": -0.21412745805075054
@@ -343,7 +343,7 @@
    "conclusions": {
     "drew": true,
     "net_drawdown_mt": 29.46792,
-    "gross_drawn_mt": 29.4679200061043,
+    "gross_drawn_mt": 29.467920005697927,
     "authorised_mt": 29.46792,
     "share_of_authorisation_taken": 1.0,
     "monthly_draw_mt": [
@@ -367,11 +367,11 @@
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 38896.95394257516,
-    "cost_authorised": 38269.490538870785,
-    "benefit_of_release": 627.4634037043725,
-    "carry_saved": 502.72239983012696,
-    "carry_share_of_benefit": 0.8011979612869712
+    "cost_twin": 38722.810247835136,
+    "cost_authorised": 38095.34684413077,
+    "benefit_of_release": 627.4634037043652,
+    "carry_saved": 502.7223998275731,
+    "carry_share_of_benefit": 0.8011979612829103
    },
    "flips_vs_reference": {},
    "shape_correlation": -0.11786575891294651

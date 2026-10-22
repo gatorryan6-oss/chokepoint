@@ -156,7 +156,10 @@ def main():
           f"{price_moves[0][2]}")
     print(f"    largest AWAY from korea: {worst_far[0]:.4f} at "
           f"{worst_far[1]}/{worst_far[2]} — the mandate's footprint is "
-          "local")
+          + ("local" if worst_far[0] < 1e-3 else
+             "NOT local (M70.5: with Europe's LNG tanks cycling, korea's "
+             "floor shifts the world's seasonal LNG build by a month and "
+             "every LNG importer's annual price by one carry step)"))
     jp_b = monthly(base, "japan", "crude_oil")
     jp_t = monthly(twin, "japan", "crude_oil")
     print(f"    japan crude path identical (its mandate idles below the "

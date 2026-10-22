@@ -94,6 +94,18 @@ def sweep(world, solution, through, bisect, label):
     }
 
 
+def _twin_seam(rows):
+    """M60 row (b)'s two seam totals, quoted from the trial file rather
+    than remembered (M62.5's rule: a measured figure belongs to the
+    artifact that measured it — this prose carried 12.537 as a literal
+    for three data rounds after the number moved)."""
+    tw = rows.get("b_twin", {})
+    free, twin = tw.get("seam_total_free"), tw.get("seam_total_twin")
+    if free is None or twin is None:
+        return "an identical total"
+    return f"{free:.3f} against {twin:.3f} Mt"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--quick", action="store_true",
@@ -146,14 +158,32 @@ def main(argv=None):
         "target_is_free": None, "basis": jp["basis"],
         "penalty_at_step": jp["penalty"],
     }
+    trial_rows = None
     if TRIAL.exists():
         trial = json.loads(TRIAL.read_text(encoding="utf-8"))
+        trial_rows = trial["rows"]
         edge = trial["rows"]["a1b_free_edge"]["free_up_to_mt"]
         check["m60_free_edge_mt"] = edge
+        # M70.5: THE TWO INSTRUMENTS MUST HAVE MEASURED THE SAME WORLD.
+        # M70's regeneration ran this tool BEFORE tools/m60_probe.py, so
+        # the cross-check compared this instrument on the new world
+        # against M60's trial of the OLD one and reported a 0.127 Mt
+        # "disagreement" that was a driver-ordering artifact (re-run
+        # after M60: 2e-04, inside resolution). A trial file older than
+        # the world it is checked against is said so here, and the
+        # agreement verdict is withheld rather than reported as false.
+        world_file = ROOT / "data" / "world.json"
+        stale = TRIAL.stat().st_mtime < world_file.stat().st_mtime
+        check["trial_predates_world"] = stale
         if jp.get("free_to") is not None:
             check["gap_mt"] = abs(jp["free_to"] - edge)
             check["agrees_within_resolution"] = (
-                check["gap_mt"] <= jp["resolution"])
+                None if stale else check["gap_mt"] <= jp["resolution"])
+            if stale:
+                check["note"] = ("snapshots/location_trial.json predates "
+                                 "data/world.json — run tools/m60_probe.py "
+                                 "first, then this tool, before reading "
+                                 "the agreement verdict")
     if jp.get("free_to") is not None:
         check["target_is_free"] = TARGET <= jp["free_to"]
     out["cross_check"] = check
@@ -183,7 +213,9 @@ def main(argv=None):
             "unaffected: M40's implied fear, M26's each-channel-erases-"
             "its-own-volume identity and M36's value of foresight are all "
             "about HOW MUCH is stored, which row (b) of M60 measured as "
-            "identical (12.537 Mt) whichever tanks hold it."),
+            + (f"identical ({_twin_seam(trial_rows)}) whichever tanks hold "
+               "it." if trial_rows else "identical whichever tanks hold it "
+               "(see snapshots/location_trial.json row b).")),
         "the_rule_this_leaves": (
             "A stock location may be quoted as a finding only when its "
             "basis is `cost`. `tie` means the tie-break chose it and "

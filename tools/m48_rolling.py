@@ -168,11 +168,12 @@ def carry_residuals(sol, world, commodity="lng"):
     attribution rule (whose bound owns which dual) applied to the
     plateau classifier.
     """
-    carry, floor = {}, {}
+    carry, floor, cap = {}, {}, {}
     for n in world.nodes:
         for st in (n.stores or {}).get(commodity, []):
             carry[(n.id, st.label)] = st.carry_cost / 12.0
             floor[(n.id, st.label)] = (st.obligation_level or 0.0)
+            cap[(n.id, st.label)] = st.capacity
     price = {}
     for r in sol.period_prices:
         if r["commodity"] == commodity:
@@ -182,7 +183,17 @@ def carry_residuals(sol, world, commodity="lng"):
         if r["commodity"] == commodity:
             lvl[(r["node"], r["store"], r["month"])] = (r["opening"],
                                                         r["closing"])
-    drains, plateaus, mandated = [], [], []
+    # AMENDED AT M70.5, the same correction one bound further: a store
+    # sitting flat AT ITS CAPACITY is held by PHYSICS (M61's basis
+    # vocabulary — there is no room to hold more), not by dread. The
+    # cycle world put six such store-months into the FEARLESS baseline
+    # (argentina's 0.0525 Mt tank full through autumn, brazil's and
+    # europe_med's full for a month at the top of their seasonal
+    # build), and the test that says a fearless plateau is a
+    # contradiction in terms fired — correctly: the classifier was
+    # wrong, not the world. Capacity-held months are now classified
+    # apart, as mandate-held ones have been since M58.
+    drains, plateaus, mandated, full = [], [], [], []
     for (nid, label), cpm in sorted(carry.items()):
         for m in range(1, 12):
             a, b = lvl.get((nid, label, m)), lvl.get((nid, label, m + 1))
@@ -199,12 +210,16 @@ def carry_residuals(sol, world, commodity="lng"):
             elif flat:
                 at_mandate = (floor.get((nid, label), 0.0) > 1e-9
                               and abs(closing - floor[(nid, label)]) < 1e-6)
-                (mandated if at_mandate else plateaus).append(
+                at_capacity = abs(closing - cap[(nid, label)]) < 1e-6
+                held_by = ("mandate" if at_mandate else
+                           "physics" if at_capacity else "fear")
+                bucket = (mandated if at_mandate else
+                          full if at_capacity else plateaus)
+                bucket.append(
                     {"node": nid, "store": label, "month": m,
                      "residual": round(resid, 6),
-                     "held_mt": round(closing, 4),
-                     "held_by": "mandate" if at_mandate else "fear"})
-    return drains, plateaus, mandated
+                     "held_mt": round(closing, 4), "held_by": held_by})
+    return drains, plateaus, mandated, full
 
 
 def main():
@@ -332,8 +347,8 @@ def main():
     # -- (d) the fear in the prices -------------------------------------
     print("\n(d) THE FEAR IN THE PRICES — M23's carry identity, and where "
           "it fails")
-    d_roll, p_roll, m_roll = carry_residuals(sol, world)
-    d_base, p_base, m_base = carry_residuals(base, world)
+    d_roll, p_roll, m_roll, f_roll = carry_residuals(sol, world)
+    d_base, p_base, m_base, f_base = carry_residuals(base, world)
     worst_drain = max((abs(r["residual"]) for r in d_roll), default=0.0)
     worst_base = max((abs(r["residual"]) for r in d_base), default=0.0)
     print(f"   along interior drains, worst |resid|: rolled "
@@ -344,6 +359,9 @@ def main():
     print(f"   mandate-held plateaus (statute, not dread): rolled "
           f"{len(m_roll)}, fearless {len(m_base)} — M54's 'law is a "
           "floor, not a level', in the price identity")
+    print(f"   capacity-held plateaus (physics, not dread): rolled "
+          f"{len(f_roll)}, fearless {len(f_base)} — a full tank is held "
+          "by its wall (M70.5)")
     if p_roll:
         vals = sorted(r["residual"] for r in p_roll)
         print(f"     residual range {vals[0]:+.3f} .. {vals[-1]:+.3f} /t "
@@ -380,12 +398,20 @@ def main():
         "plateau_store_months_fearless": len(p_base),
         "mandate_held_store_months_rolled": len(m_roll),
         "mandate_held_store_months_fearless": len(m_base),
+        "capacity_held_store_months_rolled": len(f_roll),
+        "capacity_held_store_months_fearless": len(f_base),
+        "capacity_held_note": (
+            "a store flat AT its capacity is held by physics (M61's "
+            "basis), not by dread; counted apart since M70.5, when the "
+            "cycle world put six full-tank months into the fearless "
+            "baseline and the contradiction-in-terms test caught it"),
         "mandate_held_note": (
             "a store flat AT its obligation level is held by statute, not "
             "by dread; counted apart since M58 so the fearless baseline "
             "cannot show fear-held plateaus"),
         "plateaus": p_roll[:40],
         "mandate_plateaus": m_roll[:20],
+        "capacity_plateaus": f_roll[:20],
     }
 
     # -- (e) sensitivity -------------------------------------------------

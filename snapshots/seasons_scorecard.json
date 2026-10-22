@@ -172,10 +172,10 @@
   "note": "the frozen hormuz_2026_contested ops, values untouched, four months long, landed at five different starting months \u2014 no authorisation, so this is the shock alone. Before the seasons every window was the same window.",
   "sweep": {
    "months_1-4": {
-    "unmet_total_mt": 54.328,
+    "unmet_total_mt": 52.287,
     "unmet_by_commodity": {
      "crude_oil": 39.193,
-     "lng": 15.135
+     "lng": 13.094
     }
    },
    "months_3-6": {
@@ -205,6 +205,6 @@
   },
   "worst_window": "months_1-4",
   "best_window": "months_5-8",
-  "spread_mt": 48.109
+  "spread_mt": 46.068
  }
 }

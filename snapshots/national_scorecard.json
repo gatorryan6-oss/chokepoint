@@ -39,19 +39,19 @@
       0.0,
       0.0,
       0.0,
-      0.0,
+      0.278,
       4.9034
     ],
-    "cost_of_mandate": 89.8595,
+    "cost_of_mandate": 86.9129,
     "largest_price_move": [
-      0.196131,
-      "south_korea",
+      10.807435,
+      "china",
       "lng"
     ],
     "largest_price_move_away_from_korea": [
-      0.0,
-      "west_africa",
-      "grain"
+      10.807435,
+      "china",
+      "lng"
     ],
     "japan_crude_path_unchanged": true
   },
@@ -116,8 +116,8 @@
         "commodity": "lng",
         "store": "terminal_tanks",
         "month": 7,
-        "column_dual": 7.105427357601002e-15,
-        "mandate_dual": 7.105427357601002e-15,
+        "column_dual": -7.105427357601002e-15,
+        "mandate_dual": -7.105427357601002e-15,
         "governs": true
       },
       {
@@ -143,8 +143,8 @@
         "commodity": "lng",
         "store": "terminal_tanks",
         "month": 10,
-        "column_dual": -1.0658141036401503e-14,
-        "mandate_dual": -1.0658141036401503e-14,
+        "column_dual": 0.0,
+        "mandate_dual": 0.0,
         "governs": true
       },
       {
@@ -168,20 +168,20 @@
     ],
     "referee_measured": 80.029633,
     "referee_dual_sum": 80.029633,
-    "referee_gap": 1.5142873621698527e-08,
+    "referee_gap": 7.866916007515101e-09,
     "reading": "deep-empty months price at the full cryo rent (17.2542/t-month); December's column dual belongs to the closing bound, mandate 0"
   },
   "rider": {
     "curve": [
       {
         "hazard": 0.0,
-        "winter_mean_mt": 3.169,
+        "winter_mean_mt": 1.1281,
         "lng_path": [
-          3.169,
-          3.169,
-          3.169,
-          3.169,
-          3.169,
+          1.128,
+          1.128,
+          1.128,
+          1.128,
+          1.128,
           3.511,
           6.57,
           8.607,
@@ -190,18 +190,18 @@
           14.538,
           12.258
         ],
-        "cost": 37116.5441,
+        "cost": 36942.4004,
         "unmet_mt": 0
       },
       {
         "hazard": 0.02,
-        "winter_mean_mt": 3.169,
+        "winter_mean_mt": 1.1281,
         "lng_path": [
-          3.169,
-          3.169,
-          3.169,
-          3.169,
-          3.169,
+          1.128,
+          1.128,
+          1.128,
+          1.128,
+          1.128,
           3.511,
           6.57,
           8.607,
@@ -210,19 +210,19 @@
           14.538,
           12.258
         ],
-        "cost": 38196.3215,
+        "cost": 38021.6763,
         "unmet_mt": 0
       },
       {
         "hazard": 0.05,
-        "winter_mean_mt": 5.6037,
+        "winter_mean_mt": 3.5628,
         "lng_path": [
-          5.915,
-          5.448,
-          5.448,
-          5.448,
-          5.448,
-          5.448,
+          3.875,
+          3.407,
+          3.407,
+          3.407,
+          3.407,
+          3.511,
           6.57,
           8.607,
           11.628,
@@ -230,47 +230,47 @@
           14.538,
           12.258
         ],
-        "cost": 38432.2086,
+        "cost": 38225.0456,
         "unmet_mt": 0
       },
       {
         "hazard": 0.06,
-        "winter_mean_mt": 8.8455,
+        "winter_mean_mt": 7.2884,
         "lng_path": [
-          8.562,
-          8.987,
-          8.987,
-          8.987,
-          8.987,
-          9.641,
-          12.701,
-          14.737,
-          17.389,
-          19.028,
-          20.299,
+          6.521,
+          7.672,
+          7.672,
+          7.672,
+          7.672,
+          9.692,
+          10.888,
+          12.924,
+          15.945,
+          17.584,
+          18.855,
           12.258
         ],
-        "cost": 39296.2365,
+        "cost": 39034.0957,
         "unmet_mt": 0
       },
       {
         "hazard": 0.07,
-        "winter_mean_mt": 13.2025,
+        "winter_mean_mt": 12.5779,
         "lng_path": [
           12.486,
-          14.134,
-          12.987,
-          13.2,
-          12.695,
-          15.368,
-          18.427,
-          20.45,
-          22.9,
-          24.54,
-          25.81,
+          13.384,
+          11.863,
+          12.076,
+          13.388,
+          14.692,
+          17.42,
+          19.456,
+          22.477,
+          24.117,
+          25.387,
           12.258
         ],
-        "cost": 40260.2248,
+        "cost": 40151.3017,
         "unmet_mt": 0
       },
       {
@@ -280,17 +280,17 @@
           12.486,
           14.526,
           14.912,
-          16.451,
-          15.546,
-          18.887,
-          21.946,
-          23.869,
-          26.319,
-          27.958,
-          29.229,
+          15.388,
+          14.827,
+          18.167,
+          21.227,
+          23.263,
+          26.284,
+          27.923,
+          29.194,
           12.258
         ],
-        "cost": 40839.7458,
+        "cost": 40773.0758,
         "unmet_mt": 0
       },
       {
@@ -310,31 +310,31 @@
           32.53,
           12.258
         ],
-        "cost": 41240.6547,
+        "cost": 41240.6554,
         "unmet_mt": 0
       }
     ],
     "implied_hazard_interval": [
-      0.04625,
-      0.046367187500000004
+      0.058671875,
+      0.0587109375
     ]
   },
   "sensitivity": {
     "obligation_+20%": [
-      0.046337890625,
-      0.04634521484375
+      0.058674316406249996,
+      0.058676757812499994
     ],
     "obligation_-20%": [
-      0.04375,
-      0.04625
+      0.058674316406249996,
+      0.058676757812499994
     ],
     "lng_carry_+20%": [
-      0.0576171875,
-      0.0613671875
+      0.0662109375,
+      0.0699609375
     ],
     "lng_carry_-20%": [
-      0.028749999999999998,
-      0.03125
+      0.043671875,
+      0.046171875
     ]
   },
   "what_this_does_not_fix": [
@@ -343,5 +343,5 @@
     "japan's observed hold remains explained by NO law (sourced absence, meti_aperc_2025) \u2014 fear and commerce, which Phase 10 priced and this phase does not touch",
     "obligations that change with the year (korea's 2026-05-29 cut to 20 days) are outside a single-year world"
   ],
-  "runtime_seconds": 668.6
+  "runtime_seconds": 1977.6
 }

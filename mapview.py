@@ -48,8 +48,25 @@ COMMODITY_LABELS = {"crude_oil": "Crude oil", "lng": "LNG", "grain": "Grain"}
 # template because every on-screen number starts life in this file (the
 # M4 rule); M41 hardcoded its 10.3% in the markup, which is the older
 # habit. IMPLIED, model- and event-conditional, and never written into
-# the dataset as fact.
-IMPLIED_HAZARD = 0.05932
+# the dataset as fact. M70.5: READ FROM THE SCORECARD, as the fear below
+# is — M62.5 left this one hardcoded ("stale only in the fifth
+# decimal"), and one data round later it was 5.93% on screen against a
+# measured 5.87%. The fallback is used only when the artifact is missing.
+IMPLIED_HAZARD_FALLBACK = 0.05932
+
+
+def _implied_hazard():
+    card = (pathlib.Path(__file__).resolve().parent / "snapshots"
+            / "rolling_scorecard.json")
+    try:
+        lo, hi = json.loads(card.read_text(encoding="utf-8"))[
+            "implied_hazard_interval"]
+        return (lo + hi) / 2
+    except (OSError, KeyError, ValueError, TypeError):
+        return IMPLIED_HAZARD_FALLBACK
+
+
+IMPLIED_HAZARD = _implied_hazard()
 
 # M62: the console's default FEAR, and it is the same KIND of number as
 # the dread above — M40's one-shot implied probability

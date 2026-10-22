@@ -14,7 +14,7 @@
   "lng_in_window_pct": -0.6328618527498611,
   "grain_in_window_pct": 0.0,
   "peak_month": 5,
-  "centre_of_mass": 4.601482566527587,
+  "centre_of_mass": 4.6641888801163045,
   "months_drawn": 4,
   "drew_in_every_shocked_month": true,
   "months_still_short": []
@@ -56,15 +56,15 @@
     0.0,
     0.0,
     0.0,
-    0.05011012855166541,
-    4.171293819201873,
-    3.6142779322958094,
+    0.0,
+    3.0505039477535405,
+    2.744277932295806,
     0.0,
     0.0,
     0.0,
     0.0,
     0.0,
-    0.34192185328389524
+    2.382821853283896
    ],
    "authorised": [
     0.0,
@@ -99,9 +99,9 @@
    "authorised": 0,
    "erased_share": 1.0
   },
-  "stock_draw_2q26_model_mt": 142.09746304690532,
+  "stock_draw_2q26_model_mt": 144.13836304676252,
   "stock_draw_2q26_observed_mt": 52.141882673942696,
-  "stock_draw_2q26_model_mbd": 11.445872572899077,
+  "stock_draw_2q26_model_mbd": 11.610265946513948,
   "stock_draw_2q26_observed_mbd": 4.2
  },
  "through_the_strait": {
@@ -121,9 +121,9 @@
      69.45384166666666,
      71.86434166666666,
      17.985986566666668,
-     17.065876438114998,
-     12.577092747464793,
-     13.87705718108689,
+     17.985986566666668,
+     13.697882618913123,
+     11.83615718108689,
      65.67556666666667,
      65.67556666666667,
      65.67556666666667,
@@ -159,19 +159,19 @@
     "post_window_mt": 14.075
    },
    "lng": {
-    "in_window_mt": 10.437933333333314,
+    "in_window_mt": 10.437933333333318,
     "in_window_baseline_mt": 28.430533333333333,
     "in_window_pct": -0.6328618527498611,
     "blended_year_mt": 67.29899999999998,
-    "blended_year_baseline_mt": 82.29195830951369,
-    "blended_year_pct": -0.18219226541094952,
+    "blended_year_baseline_mt": 80.97675830951368,
+    "blended_year_pct": -0.16890967970382129,
     "per_month": [
-     7.107633333333334,
+     7.107633333333333,
      7.107633333333333,
      0.0,
-     0.9201101285516653,
-     5.408893819201875,
-     4.108929385579774,
+     0.0,
+     4.288103947753541,
+     6.1498293855797765,
      7.107633333333333,
      7.107633333333333,
      7.107633333333333,
@@ -179,7 +179,7 @@
      7.107633333333334,
      7.107633333333333
     ],
-    "pre_window_mt": 14.215266666666668,
+    "pre_window_mt": 14.215266666666666,
     "post_window_mt": 42.6458
    }
   },
@@ -210,78 +210,81 @@
    {
     "case": "tanks, no release",
     "mix_in_window_mt": {
-     "crude_oil": 69.6836166666666,
+     "crude_oil": 69.68361666666658,
      "grain": 9.38333333333333,
-     "lng": 2.2603296000000705
+     "lng": 2.260329600000073
     },
-    "total_in_window_mt": 81.3272796,
-    "per_shocked_month_mt": 20.3318199,
+    "total_in_window_mt": 81.32727959999998,
+    "per_shocked_month_mt": 20.331819899999996,
     "min_utilization": 1.0,
-    "max_utilization": 1.0000000000000002,
+    "max_utilization": 1.0,
     "stores_that_drew_mt": {
      "united_states/all_positions": 307.7829363401725,
      "united_states/spr": 39.04268333333337,
-     "china/terminal_tanks": 17.229978059058066,
+     "china/terminal_tanks": 16.880187093347327,
      "japan/terminal_tanks": 5.3132,
      "south_korea/terminal_tanks": 3.7753301369863017,
      "india/strategic": 2.4105,
-     "india/terminal_tanks": 2.3556333333333335,
-     "europe_med/terminal_tanks": 1.5743968942925637,
-     "brazil/terminal_tanks": 1.1737333333333333,
+     "europe_med/terminal_tanks": 2.2504836115300977,
+     "india/terminal_tanks": 1.6052,
+     "brazil/terminal_tanks": 1.4858000000000002,
+     "europe_nw/terminal_tanks": 0.7257,
      "argentina/terminal_tanks": 0.105
     }
    },
    {
     "case": "US 172 Mbbl",
     "mix_in_window_mt": {
-     "crude_oil": 61.50601293333335,
+     "crude_oil": 61.506012933333345,
      "grain": 9.38333333333333,
-     "lng": 10.437933333333314
+     "lng": 10.437933333333318
     },
     "total_in_window_mt": 81.3272796,
     "per_shocked_month_mt": 20.3318199,
     "min_utilization": 1.0,
-    "max_utilization": 1.0000000000000002,
+    "max_utilization": 1.0,
     "stores_that_drew_mt": {
      "united_states/all_positions": 307.7829363401725,
      "united_states/spr": 47.22028706666663,
-     "china/terminal_tanks": 17.622010040893628,
+     "china/terminal_tanks": 19.263008946631224,
      "japan/terminal_tanks": 5.3132,
      "south_korea/terminal_tanks": 3.7753301369863017,
      "india/strategic": 2.4105,
-     "india/terminal_tanks": 2.305523204781668,
-     "europe_med/terminal_tanks": 1.5743968942925637,
-     "brazil/terminal_tanks": 1.303363517751536,
+     "india/terminal_tanks": 2.3556333333333335,
+     "europe_med/terminal_tanks": 2.2504836115300977,
+     "brazil/terminal_tanks": 1.4858000000000002,
+     "europe_nw/terminal_tanks": 0.7257,
      "argentina/terminal_tanks": 0.105
     }
    },
    {
     "case": "IEA-wide (DERIVED)",
     "mix_in_window_mt": {
-     "crude_oil": 42.73930225102312,
+     "crude_oil": 42.73930225102311,
      "grain": 9.38333333333333,
-     "lng": 10.437933333333314
+     "lng": 10.437933333333318
     },
-    "total_in_window_mt": 62.560568917689764,
-    "per_shocked_month_mt": 15.640142229422441,
+    "total_in_window_mt": 62.56056891768976,
+    "per_shocked_month_mt": 15.64014222942244,
     "min_utilization": 0.18133767749929738,
-    "max_utilization": 1.0000000000000002,
+    "max_utilization": 1.0,
     "stores_that_drew_mt": {
      "united_states/all_positions": 307.7829363401725,
      "united_states/spr": 34.881950000000046,
-     "china/terminal_tanks": 17.622010040893628,
+     "china/terminal_tanks": 19.263008946631224,
      "europe_nw/emergency": 9.979205318028512,
      "europe_med/emergency": 7.903759649762257,
      "japan/strategic": 5.332977192085888,
      "japan/terminal_tanks": 5.3132,
+     "europe_med/commercial": 4.635436026072362,
      "europe_nw/commercial": 4.147174220548585,
-     "europe_med/commercial": 4.0629455116521385,
+     "india/strategic": 3.8789094855797774,
      "south_korea/terminal_tanks": 3.7753301369863017,
-     "india/strategic": 3.137973919201875,
-     "india/terminal_tanks": 2.305523204781668,
+     "india/terminal_tanks": 2.3556333333333335,
+     "europe_med/terminal_tanks": 2.2504836115300977,
      "south_korea/strategic": 1.6019190406167478,
-     "europe_med/terminal_tanks": 1.5743968942925637,
-     "brazil/terminal_tanks": 1.303363517751536,
+     "brazil/terminal_tanks": 1.4858000000000002,
+     "europe_nw/terminal_tanks": 0.7257,
      "united_kingdom/strategic": 0.3354523347283198,
      "turkey/strategic": 0.2460043241653782,
      "argentina/terminal_tanks": 0.105,
@@ -297,8 +300,8 @@
   "non_binding_cases": [
    "IEA-wide (DERIVED)"
   ],
-  "total_spread_mt": 0.0,
-  "total_spread_all_cases_mt": 18.766710682310233,
+  "total_spread_mt": 1.4210854715202004e-14,
+  "total_spread_all_cases_mt": 18.76671068231024,
   "condition_note": "the spread is over cases where the ceiling binds in EVERY month (min_utilization > 0.99). A case listed in non_binding_cases has slack somewhere in the window, so the identity says nothing about it \u2014 see DATA_NOTES M57.",
   "verdict": "the ceiling pins the total and storage picks the mix (in the 3 binding cases; IEA-wide (DERIVED) has slack and is excluded)"
  },
@@ -435,14 +438,14 @@
    },
    {
     "month": 4,
-    "level": 59.6456500714483,
+    "level": 60.56576019999998,
     "price": 15.9065,
     "next_price": 17.739,
     "gap": 1.5543122344752192e-15
    },
    {
     "month": 5,
-    "level": 44.438542818913106,
+    "level": 46.47944281891311,
     "price": 17.739,
     "next_price": 19.5715,
     "gap": -2.220446049250313e-16
@@ -459,9 +462,9 @@
    0.0,
    0.0,
    9.79821343333333,
-   10.718323561885,
-   15.207107252535195,
-   11.496642818913102,
+   9.798213433333324,
+   14.086317381086872,
+   13.537542818913103,
    0.0,
    0.0,
    0.0,
@@ -470,21 +473,21 @@
    0.0
   ],
   "all_stores_draw_per_month_mt": [
-   52.06522983615546,
-   44.2298336292132,
+   52.79092983615546,
+   44.42924719827927,
    58.16863555399244,
-   52.71026355331903,
-   50.51402391920186,
-   38.87317557438442,
-   20.182829601605235,
+   52.710263553319024,
+   50.514023919201875,
+   40.91407557424163,
+   20.05319941718703,
    28.059670839131726,
    0.07040000000000013,
-   0.43869304453826163,
-   2.2321145607181188,
-   41.86767708928504
+   0.24166666666666659,
+   2.7373373238115897,
+   41.99842955333335
   ],
   "peak_month": 5,
-  "centre_of_mass": 4.601482566527587,
+  "centre_of_mass": 4.6641888801163045,
   "months_drawn": 4,
   "drawn_months": [
    3,
@@ -504,7 +507,7 @@
     "crude_erased_share": 1.0,
     "lng_erased_share": 1.0,
     "crude_in_window_pct": -0.8608618781109367,
-    "lng_in_window_pct": -0.9352731010872115,
+    "lng_in_window_pct": -1.0,
     "grain_in_window_pct": 0.0,
     "peak_month": 3,
     "centre_of_mass": 3.409884625142804,
@@ -527,10 +530,10 @@
     },
     "lng_in_window_pct": {
      "reference": -0.6328618527498611,
-     "case": -0.9352731010872115
+     "case": -1.0
     },
     "centre_of_mass": {
-     "reference": 4.601482566527587,
+     "reference": 4.6641888801163045,
      "case": 3.409884625142804
     }
    }
@@ -540,20 +543,20 @@
    "conclusions": {
     "erased_share_of_twin_gap": 0.9351204576273491,
     "crude_erased_share": 1.0,
-    "lng_erased_share": 0.4361387605756567,
+    "lng_erased_share": 0.4361387605756569,
     "crude_in_window_pct": -0.7416928348628217,
     "lng_in_window_pct": -0.8562788660704358,
     "grain_in_window_pct": 0.0,
     "peak_month": 5,
-    "centre_of_mass": 5.459441893862453,
+    "centre_of_mass": 5.473360138307887,
     "months_drawn": 6,
     "drew_in_every_shocked_month": true,
     "months_still_short": [
-     4,
      5,
      6,
      7,
      8,
+     11,
      12
     ]
    },
@@ -568,7 +571,7 @@
     },
     "lng_erased_share": {
      "reference": 1.0,
-     "case": 0.4361387605756567
+     "case": 0.4361387605756569
     },
     "crude_in_window_pct": {
      "reference": -0.7658717843825227,
@@ -579,8 +582,8 @@
      "case": -0.8562788660704358
     },
     "centre_of_mass": {
-     "reference": 4.601482566527587,
-     "case": 5.459441893862453
+     "reference": 4.6641888801163045,
+     "case": 5.473360138307887
     }
    }
   },
@@ -594,7 +597,7 @@
     "lng_in_window_pct": -0.6328618527498611,
     "grain_in_window_pct": 0.0,
     "peak_month": 5,
-    "centre_of_mass": 4.601482566527587,
+    "centre_of_mass": 4.6641888801163045,
     "months_drawn": 4,
     "drew_in_every_shocked_month": true,
     "months_still_short": []
@@ -611,7 +614,7 @@
     "lng_in_window_pct": -0.6328618527498611,
     "grain_in_window_pct": 0.0,
     "peak_month": 5,
-    "centre_of_mass": 4.601482566527587,
+    "centre_of_mass": 4.6641888801163045,
     "months_drawn": 4,
     "drew_in_every_shocked_month": true,
     "months_still_short": []
@@ -643,7 +646,7 @@
      "case": -0.8373089703666187
     },
     "centre_of_mass": {
-     "reference": 4.601482566527587,
+     "reference": 4.6641888801163045,
      "case": 4.038744728051805
     }
    }

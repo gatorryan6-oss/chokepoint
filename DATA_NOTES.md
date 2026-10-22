@@ -8502,3 +8502,192 @@ is made, M70 is STOPPED with those four tests red and the reason on
 their faces; the three failures that were plain consequences of the data
 (2022's foresight value, M62's argentina exclusion, the regenerated
 severity sweep) were re-pinned or regenerated with their reasons.
+
+
+## M70.5 — the European openings cycle (2026-10-21)
+
+The human's choice at M70's stop: the two European LNG openings sourced
+from GIE ALSI (europe_nw 0.7257 Mt, europe_med 1.3152 Mt; gas day
+2025-12-31) are CYCLE stores, not FLOOR stores. The argument is M30/M31's,
+applied per store: ALSI is a daily series showing the same seasonal
+swing JODI's monthly series showed for japan and korea — working stock
+with a seasonal job, drawn through winter and rebuilt by autumn, closing
+>= opening. One builder line per store (`boundary: "cycle"`) and the
+note rewritten; nothing else in the dataset moved. Five cycle stores now
+(the US grain silo, japan, korea, and the two European tanks).
+
+### The baseline, before and after the flip
+
+| | M70 (floor) | M70.5 (cycle) | move |
+|---|---|---|---|
+| bill | 37,116.5441 | **36,942.4004** | −174.1437 |
+| carrying charge | 24,517.3563 | 24,341.2861 | −176.0701 |
+| freight (bill − carry) | 12,599.1878 | 12,601.1143 | +1.9264 |
+| unmet demand | 0.0 | **0.0** | — |
+| chokepoint saturating | none (max 0.592) | **none (max 0.594)** | — |
+| determinate prices | — | **unchanged** (the snapshot diff reports none) | — |
+
+**The carry saved is NOT the two openings' frozen rent.** M70 measured
+the frozen floors at 422.6 of rent (europe_med 311.49, europe_nw
+150.26); cycling them saves 176.07, because the LP re-sites seasonal
+stock rather than abolishing it: europe_med −169.11, europe_nw −127.06,
+**china +108.59, brazil +11.52**. The two European tanks do what japan's
+and korea's do — europe_nw drains to zero in month 1 and rebuilds in
+months 10–12; europe_med drains to zero by month 7, rebuilds from
+August and touches its 2.18 Mt capacity in October–November — and the
+seasonal LNG stock the world still wants to hold moves into china's and
+brazil's spare tanks. In the annual production mix 1.3152 Mt of US LNG
+displaces Qatari LNG one for one (qatar 76.446 → 75.131, US 99.428 →
+100.743).
+
+### The sensitivity record gets its producer
+
+`tools/m70_tranche_sensitivity.py` is the committed tool
+`snapshots/tranche_sensitivity.json` never had (the M70 open bug):
+24 cases on both Phase 4 backtests, the fear-only ladder, the reference
+row solved in the same run, on the COLLAPSED world (M24's rule). First
+honest run: **24 of 24 cases hold every conclusion on both backtests**
+(LNG through Hormuz 0, crude 215.83, grain 28.15, unmet 184.88, every
+captive core fed; 2022: Europe served, cores fed, shed price-sensitive
+only, unmet 29.23) — and the 2022 shed's GEOGRAPHY moves in four cases,
+reported in the record's diagnosis column, never as a flip: a buyer's
+switchable value ×0.8 makes that buyer the cheapest to drop (india or
+china joins japan), and japan's or korea's ×1.2 hands its place to
+china. The ladder reproduces M19's peel: Qatar's sales 79.45 → 61.45 at
+severity 1.0, flat to 2.5, and between premiums 260.42 and 312.50/t
+(against the 303.01 stop-price) all 67.299 Mt of switchable demand stops
+buying at once.
+
+### The regeneration, scored — fifteen tools, all exit 0 (driver 1 h 25 min under a shared CPU)
+
+Every row below was written in `snapshots/pre_m70_5/EXPECTATIONS.md`
+and committed (`c060bc7`) before the first tool ran. **Ten held, five
+wrong** — and the five wrong share a cause that M70 had not seen,
+stated after the table.
+
+| instrument | expectation | measured | verdict |
+|---|---|---|---|
+| fear (M40) | implied p back to 0.17358 ± 0.02 | **0.15171** (M70 0.05945; pre-M70 0.17358); carry ±20% → 0.227 / 0.080; window −1/+1 → 0.196 / 0.104 | **wrong by 0.002**, in the predicted direction |
+| rolling (M48) | fearless baseline = korea's 1.1281 mandate; hazard 0.0593 ± 0.005 | fearless **1.128** in every reading month; hazard **0.0587** (M70 0.0463; pre-M70 0.0593); ratio to the arithmetic 1.031; held 5.49 / 4.95 / 5.13 Mt | **held** — the M70 tripwire clears |
+| foresight (M36) | identity holds; value falls back toward 31.59 ± 2.5 | identity holds (39.5633 == 39.5633); value **37.52 → 39.56**, UP by **2.0409** — exactly the two openings (0.7257 + 1.3152) | **wrong in direction**; see the cause |
+| hormuz 2026 | 81.327 identity; twin's LNG gap closes back toward 0.24 | 81.3273 identity exact; no-authorisation unmet **8.1776 → 8.1776, identical to the digit** (only its months move: 4.17/3.61/0.34 → 3.05/2.74/2.38); crude twin 31.18 unchanged | **wrong**: the gap was never the floors' doing |
+| duration (M67) | 2022 zero; asymmetry > 10:1; too-short < 10%; too-long < 15% | 2022 zero (2.18); asymmetry **22.2 → 16.9**; too-short 7,918.95 → 8,078.39 (+2.0%); too-long 355.96 → **476.78 (+33.9%)**, extra unmet 0.34 → 1.62 Mt; bracket holds everywhere | **wrong on the too-long side** (same cause) |
+| ownership (M62) | japan seam 0.0; premium ±10% of 503; S* unchanged; binds europe_nw | japan **0.0000** (M70 0.041); premium **508.99** (+1.1%); S* **10.1569**, identical; binds europe_nw; confirmation agrees with the new fear file (5.162 / 5.162) | **held** — the M70 tripwire clears |
+| location (M61) | agrees with M60 within resolution again | **gap 1.6e-04 Mt, agrees** — once run in order; the 0.127 at M70 was the driver running M61 BEFORE M60 (two worlds compared); baseline no ties, seam ties 11 | **held**, and the M70 firing explained |
+| M60 trial | row (a) 0.0; free seam total ~12.5 ± 0.3 | row (a) 7.3e-12; free seam total **14.5258, identical to M70** — europe_nw leaves the free list, china 8.68 → 9.81 and brazil 0.43 → 0.67 take exactly its place | **wrong on the total; the invariance is the finding** |
+| clock (M64) | identity < 1e-9; cycle term + and larger; seasons − | identity **0.0**; cycle +286.84 → **+288.77** (five stores listed); seasons −131.07 → −131.08 | held |
+| census (M56) | 33 leaves, same top group | 33 leaves, 20 inert, top group 4,078.5 — identical | held |
+| seasons (M32) | trough 8; amplitude ±1% | trough 8; the whole closing path identical to the hundredth | held |
+| 2022 reserve (M25) | unchanged in kind | draws 100% at month 3, unmet 0.0 | held |
+| national (M54) | korea's mandate cost unchanged to 0.01 | binds in 11 months, shadow price 80.0296 identical; cost **89.8595 → 86.9129** | **wrong**: not gas-local once Europe's tanks swing |
+| severity sweep | LNG tipping within ±5% | no flip on the tranched grid in either world (LNG at 0 from severity 0, as M19 recorded) | held, trivially |
+| tranche sensitivity | first committed run; replays by construction | 24/24 hold on both backtests; the 2022 shed geography moves in 4 (diagnosis column) | the instrument exists |
+
+**The cause the five wrong rows share, and it is M62's identity wearing
+a cycle store.** A cycle store must CLOSE at its opening (M30's rule),
+so every tonne it draws is a tonne it owes back by December — and in a
+shocked year that rebuild is DEMAND, tonne for tonne, exactly as the
+national obligation was at M62 ("extra stock held == demand not
+served"). Frozen as floors, the two openings were a 2.04 Mt pre-build
+the dataset had done for free: the surprise world inherited it, the
+foresight world did not need to build it, and the too-long believer
+never owed it. Cycled, they are a decision: foresight pre-builds the
+2.04 (value of foresight +2.0409, to the fourth decimal), the surprise
+world finds the tanks empty and owing, and a belief that runs too long
+drains them past the truth and rebuilds them dear (too-long +120.8, its
+extra unmet +1.28 Mt). The fear extraction is the same arithmetic from
+the other side: with nothing frozen at the seam the fear buys the whole
+target again, and the implied p returns most of the way. None of this
+was visible at M70, because a floor store never owes anything.
+
+**And two things the cycle world is INDIFFERENT to, each a finding.**
+(1) The Hormuz twin's no-authorisation gap is 8.1776 Mt under floors
+and 8.1776 under cycles — the digit does not move, only the months do.
+M70 blamed the frozen floors for it; the flip proves it is the sourced
+crude production block's doing, via M26's mix rule (less crude surplus
+means crude takes more of the throttled strait and LNG is what goes
+short), and the SPR release erases it by VACATING the strait. (2) The
+world's foresight LNG seam total is 14.5258 Mt whether the European
+tanks hold 2.68 of it (floors) or 1.26 (cycles): china and brazil take
+up exactly the difference. The quantity is determinate and the
+location is a tie — M60's finding on a third instrument.
+
+### Two tripwires the full suite fired AFTER the scoring — one a classifier bug, one a finding
+
+The first full run read **346 passed, 2 failed**. Neither was among
+M70's four; both are the cycle world's doing.
+
+**`test_the_implied_hazard_extraction_direction_holds` — "the FEARLESS
+baseline grew fear-held plateaus, which is a contradiction in terms —
+the classifier is wrong".** It was. The plateau classifier in
+`tools/m48_rolling.py` (M48, amended at M58 to set mandate-held months
+apart) counted six store-months in the fearless baseline as held by
+dread: argentina's 0.0525 Mt tank full through months 8–11, brazil's
+full in month 8, europe_med's full in month 11 — every one of them
+**flat AT CAPACITY**, held by its wall (M61's `physics` basis), not by
+fear. The same mis-attribution M58 fixed one bound down. Capacity-held
+months are now a third class, recorded apart
+(`capacity_held_store_months_*`); the corrected classifier reads the
+fearless baseline at **0 fear-held, 10 mandate-held, 6 capacity-held**,
+and the rolling scorecard was regenerated with it. The test gained one
+line: the record must carry the class.
+
+**`test_the_national_backtest_direction_holds` — "the korea gas mandate
+moved a determinate price somewhere else — its footprint stopped being
+local".** It has, and this one is a finding, OVERTURNED deliberately
+and pinned as the measured thing it is (M57's precedent). On the
+floor world no determinate price moved away from korea; on the cycle
+world korea's 1.128 Mt floor shifts the WORLD's seasonal LNG build by
+one month (china's tank starts filling in month 6 instead of 5), and
+because every importer's LNG forward curve is the carry staircase
+anchored at that build, **each annual LNG price moves by exactly 7/12
+of the monthly cryo rent — 10.0649/t at 8 of 12 importers (china
+10.81, the tank holder's own kink) — while no crude or grain price
+moves at all** (largest non-LNG move 0.0). The mandate's QUANTITY
+effect is still local; its PRICE footprint travels through the
+calendar. The test now pins the LNG-only, one-carry-step shape; the
+tool's "the footprint is local" sentence is conditional on its own
+number. The mandate's cost moving 89.86 → 86.91 (my wrong expectation
+above) is the same mechanism seen from the bill.
+
+### The M70 tripwires, re-read against the chosen world
+
+| test | at M70 | at M70.5 | what was done |
+|---|---|---|---|
+| `test_the_implied_fear_extraction_direction_holds` | window −1 month 0.06013 vs 0.23628 pinned | window −1/+1 **0.19585 / 0.10396**, base 0.15171 | re-pinned with the reason (the only tripwire the chosen world still moved) |
+| `test_the_implied_hazard_extraction_direction_holds` | fearless baseline 3.169 vs korea's 1.1281 mandate | fearless **1.128** in every reading month; hazard 0.0587 | cleared itself — nothing touched |
+| `test_the_pooling_premium_scorecard_direction_holds` | japan seam 0.041 vs 0.0 | japan **0.0000** | cleared itself — nothing touched |
+| `test_the_location_determinacy_table_is_committed` | M61 free_to 6.111 vs M60 edge 5.984 | gap **1.6e-04** once run in ORDER | explained: a driver-ordering artifact; the tool records `trial_predates_world`, the test fails by name on it |
+| `test_the_sensitivity_records_exist_and_one_replays_live` | stale, no producer | replays by construction | `tools/m70_tranche_sensitivity.py` |
+
+Nothing was widened. The console's **hazard** default was the one
+figure still hardcoded in `mapview.py` (0.05932, M49; M62.5 left it
+"stale only in the fifth decimal") — this round's hazard is 0.0587 and
+the page would have shown 5.93; `IMPLIED_HAZARD` now reads
+`rolling_scorecard.json` as `IMPLIED_FEAR` reads the fear file, and the
+guard test checks both.
+
+### Driven live
+
+The console's fear input reads **15.17** from the regenerated
+scorecard (no literal, no restart drift). Mediterranean Europe's panel:
+store `terminal_tanks` "1.3 Mt opening, 2.2 Mt capacity (0.9 Mt of room
+to build)", stock by month **0 0 0 0 0 0 0 1 2 2 2 1** — the cycle on
+screen. `hormuz_2026_timed` loaded with "the world fears: these shocks"
+at the implied p: **37,775.1** against the scorecard's insurance table
+at p = 0.1517 (0.8483 × 37,326.27 + 0.1517 × 40,285.21 = 37,775.14),
+unmet 0.4 Mt (= 0.1517 × 2.383); the HEDGED stamp in the alarm ink;
+three chips naming their months; zero console messages.
+
+### What the cycle world does NOT represent (the M8 treatment)
+
+A cycle store returns to its opening by December because the rule says
+so, not because anyone refills European tanks on a schedule; the
+rebuild obligation that drives this round's five wrong rows is the
+periodic boundary doing its job, and a model with a longer horizon would
+spread it. The two tanks drain first-chance for the same reason japan's
+and korea's do (M25's rule: a riskless model holds stock only for
+arbitrage or a bound) — ALSI's real winter path is not reproduced, and
+is not claimed. The implied p, the hazard and the pooling premium
+remain model- and event-conditional readings, never estimates of the
+world's.

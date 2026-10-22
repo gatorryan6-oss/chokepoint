@@ -11,8 +11,8 @@
    "what": "THE UNDISTURBED BASELINE, month 1 \u2014 the reference every diff is measured against",
    "through": 1,
    "bisect": 12,
-   "seconds": 16.3,
-   "reference_cost": 37116.544080627005,
+   "seconds": 23.9,
+   "reference_cost": 36942.400385887006,
    "census": {
     "cost": 16,
     "physics": 20
@@ -34,7 +34,7 @@
       56.4071
      ],
      "step": 2.0500400000000027,
-     "penalty": 3.8739591893390752,
+     "penalty": 3.8739591893317993,
      "determinate": true,
      "basis": "cost",
      "why": "holding 2.0500 Mt more costs 3.873959"
@@ -72,7 +72,7 @@
       299.842783
      ],
      "step": 19.177099999999996,
-     "penalty": 2349.0692138024897,
+     "penalty": 2349.0692138024533,
      "determinate": true,
      "basis": "cost",
      "why": "holding 19.1771 Mt more costs 2,349.069214"
@@ -129,7 +129,7 @@
       0.0
      ],
      "step": 0.037145000000000004,
-     "penalty": 0.6409060208388837,
+     "penalty": 0.6409060208316077,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0371 Mt more costs 0.640906"
@@ -148,7 +148,7 @@
       0.0
      ],
      "step": 0.002625,
-     "penalty": 0.04529218750394648,
+     "penalty": 0.04529218749667052,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0026 Mt more costs 0.045292"
@@ -195,20 +195,20 @@
      "node": "europe_nw",
      "commodity": "lng",
      "store": "terminal_tanks",
-     "boundary": "floor",
+     "boundary": "cycle",
      "through": 1,
      "capacity": 2.0286,
-     "natural_floor": 0.7257,
-     "headroom": 1.3029,
-     "held_floor": 0.7257,
+     "natural_floor": 0.0,
+     "headroom": 2.0286,
+     "held_floor": 0.0,
      "held_path": [
-      0.7257
+      0.0
      ],
-     "step": 0.06514500000000001,
-     "penalty": 1.124022687501565,
+     "step": 0.10143,
+     "penalty": 1.7500901249950402,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 0.0651 Mt more costs 1.124023"
+     "why": "holding 0.1014 Mt more costs 1.750090"
     },
     {
      "node": "europe_med",
@@ -271,20 +271,20 @@
      "node": "europe_med",
      "commodity": "lng",
      "store": "terminal_tanks",
-     "boundary": "floor",
+     "boundary": "cycle",
      "through": 1,
      "capacity": 2.1813,
-     "natural_floor": 1.3152,
-     "headroom": 0.8660999999999999,
-     "held_floor": 1.3152,
+     "natural_floor": 0.0,
+     "headroom": 2.1813,
+     "held_floor": 0.0,
      "held_path": [
-      1.3152
+      0.0
      ],
-     "step": 0.04330499999999993,
-     "penalty": 0.6823424500034889,
+     "step": 0.109065,
+     "penalty": 1.718500850001874,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 0.0433 Mt more costs 0.682342"
+     "why": "holding 0.1091 Mt more costs 1.718501"
     },
     {
      "node": "norway",
@@ -338,7 +338,7 @@
       0.0
      ],
      "step": 0.043995000000000006,
-     "penalty": 0.7590970625024056,
+     "penalty": 0.7590970624951296,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0440 Mt more costs 0.759097"
@@ -395,7 +395,7 @@
       0.0
      ],
      "step": 0.022155,
-     "penalty": 0.27681934000429465,
+     "penalty": 0.2768193399970187,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0222 Mt more costs 0.276819"
@@ -680,7 +680,7 @@
       1.12807
      ],
      "step": 0.2569165068493151,
-     "penalty": 2.8294129260539194,
+     "penalty": 2.8294129260466434,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.2569 Mt more costs 2.829413"
@@ -710,15 +710,15 @@
    "what": "THE 2026 TIMED SHOCK at the SEAM (months 1-2) \u2014 the world M40's and M48's retired claim was made about",
    "through": 2,
    "bisect": 12,
-   "seconds": 129.8,
-   "reference_cost": 39588.48638034533,
+   "seconds": 181.3,
+   "reference_cost": 39551.732212456096,
    "census": {
     "cost": 4,
     "physics": 21,
     "tie": 11
    },
    "indeterminate_tanks": 11,
-   "free_slack_total_mt": 16.6686,
+   "free_slack_total_mt": 19.9081,
    "stores": [
     {
      "node": "united_states",
@@ -769,13 +769,13 @@
      "capacity": 383.542,
      "natural_floor": 0.0,
      "headroom": 383.542,
-     "held_floor": 256.6508666716176,
+     "held_floor": 256.65086667147483,
      "held_path": [
       299.842783,
       256.650867
      ],
      "step": 19.177099999999996,
-     "penalty": 94.5117450443795,
+     "penalty": 94.51174504219671,
      "determinate": true,
      "basis": "cost",
      "why": "holding 19.1771 Mt more costs 94.511745"
@@ -795,13 +795,13 @@
       0.0
      ],
      "step": 0.02312,
-     "penalty": 0.0,
+     "penalty": -1.4551915228366852e-11,
      "determinate": false,
      "basis": "tie",
      "why": "holding 0.0231 Mt more is FREE, so this level is the tie-break's, not a result",
-     "free_to": 0.06660546875000001,
-     "free_slack": 0.06660546875000001,
-     "costs_from": 0.06671835937500001,
+     "free_to": 0.09990820312499998,
+     "free_slack": 0.09990820312499998,
+     "costs_from": 0.10002109374999998,
      "resolution": 0.000112890625
     },
     {
@@ -833,20 +833,20 @@
      "capacity": 0.7429,
      "natural_floor": 0.0,
      "headroom": 0.7429,
-     "held_floor": 0.40293271777264605,
+     "held_floor": 0.6724999999999999,
      "held_path": [
-      0.402933,
-      0.430833
+      0.7429,
+      0.6725
      ],
      "step": 0.037144999999999984,
      "penalty": 0.0,
      "determinate": false,
      "basis": "tie",
      "why": "holding 0.0371 Mt more is FREE, so this level is the tie-break's, not a result",
-     "free_to": 0.45547160684733234,
-     "free_slack": 0.05253888907468629,
-     "costs_from": 0.45555460667209485,
-     "resolution": 8.299982476253759e-05
+     "free_to": 0.724990625,
+     "free_slack": 0.052490625000000124,
+     "costs_from": 0.7250078125,
+     "resolution": 1.718750000000003e-05
     },
     {
      "node": "argentina",
@@ -912,25 +912,25 @@
      "node": "europe_nw",
      "commodity": "lng",
      "store": "terminal_tanks",
-     "boundary": "floor",
+     "boundary": "cycle",
      "through": 2,
      "capacity": 2.0286,
-     "natural_floor": 0.7257,
-     "headroom": 1.3029,
-     "held_floor": 0.7257,
+     "natural_floor": 0.0,
+     "headroom": 2.0286,
+     "held_floor": 0.0,
      "held_path": [
-      0.7257,
-      0.7257
+      0.0,
+      0.0
      ],
-     "step": 0.06514500000000001,
+     "step": 0.10143,
      "penalty": -7.275957614183426e-12,
      "determinate": false,
      "basis": "tie",
-     "why": "holding 0.0651 Mt more is FREE, so this level is the tie-break's, not a result",
-     "free_to": 1.1808879638671874,
-     "free_slack": 0.4551879638671874,
-     "costs_from": 1.1812060546874998,
-     "resolution": 0.0003180908203125
+     "why": "holding 0.1014 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 2.0286,
+     "free_slack": 2.0286,
+     "costs_from": null,
+     "resolution": 0.000495263671875
     },
     {
      "node": "europe_med",
@@ -996,25 +996,25 @@
      "node": "europe_med",
      "commodity": "lng",
      "store": "terminal_tanks",
-     "boundary": "floor",
+     "boundary": "cycle",
      "through": 2,
      "capacity": 2.1813,
-     "natural_floor": 1.3152,
-     "headroom": 0.8660999999999999,
-     "held_floor": 1.3152,
+     "natural_floor": 0.0,
+     "headroom": 2.1813,
+     "held_floor": 1.2553700426068248,
      "held_path": [
-      1.3152,
-      1.957223
+      1.384384,
+      1.25537
      ],
-     "step": 0.04330499999999993,
+     "step": 0.10906499999999997,
      "penalty": 0.0,
      "determinate": false,
      "basis": "tie",
-     "why": "holding 0.0433 Mt more is FREE, so this level is the tie-break's, not a result",
-     "free_to": 1.770663720703125,
-     "free_slack": 0.45546372070312513,
-     "costs_from": 1.7708751708984374,
-     "resolution": 0.00021145019531249997
+     "why": "holding 0.1091 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 2.179717600170471,
+     "free_slack": 0.924347557563646,
+     "costs_from": 2.179943657288975,
+     "resolution": 0.0002260571185041931
     },
     {
      "node": "norway",
@@ -1075,9 +1075,9 @@
      "determinate": false,
      "basis": "tie",
      "why": "holding 0.0440 Mt more is FREE, so this level is the tie-break's, not a result",
-     "free_to": 0.45541699218750004,
-     "free_slack": 0.45541699218750004,
-     "costs_from": 0.45563181152343757,
+     "free_to": 0.8799,
+     "free_slack": 0.8799,
+     "costs_from": null,
      "resolution": 0.0002148193359375
     },
     {
@@ -1280,7 +1280,7 @@
      "held_floor": 0.0,
      "held_path": [
       0.0,
-      1.55509
+      1.6052
      ],
      "step": 0.08026,
      "penalty": 0.0,
@@ -1361,16 +1361,16 @@
      "capacity": 11.8348,
      "natural_floor": 0.0,
      "headroom": 11.8348,
-     "held_floor": 7.824167003243754,
+     "held_floor": 8.140716109486302,
      "held_path": [
-      7.824167,
-      8.676416
+      8.140716,
+      9.812192
      ],
-     "step": 0.5917400000000006,
-     "penalty": 0.7102401776937768,
+     "step": 0.5917399999999997,
+     "penalty": 1.5272217659949092,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 0.5917 Mt more costs 0.710240"
+     "why": "holding 0.5917 Mt more costs 1.527222"
     },
     {
      "node": "japan",
@@ -1407,13 +1407,13 @@
       0.0
      ],
      "step": 0.41954,
-     "penalty": 7.275957614183426e-12,
+     "penalty": 0.0,
      "determinate": false,
      "basis": "tie",
      "why": "holding 0.4195 Mt more is FREE, so this level is the tie-break's, not a result",
-     "free_to": 6.11078037109375,
-     "free_slack": 6.11078037109375,
-     "costs_from": 6.11282890625,
+     "free_to": 6.8503015625,
+     "free_slack": 6.8503015625,
+     "costs_from": 6.852350097656251,
      "resolution": 0.00204853515625
     },
     {
@@ -1489,19 +1489,20 @@
  },
  "cross_check": {
   "what": "the instrument against M60's hand-built measurement \u2014 japan's LNG tank, pinned through the seam",
-  "m60_free_edge_mt": 5.983913818359375,
-  "m61_free_to_mt": 6.11078037109375,
+  "m60_free_edge_mt": 6.85046484375,
+  "m61_free_to_mt": 6.8503015625,
   "observed_target_mt": 4.803,
   "target_is_free": true,
   "basis": "tie",
-  "penalty_at_step": 7.275957614183426e-12,
-  "gap_mt": 0.12686655273437442,
-  "agrees_within_resolution": false
+  "penalty_at_step": 0.0,
+  "trial_predates_world": false,
+  "gap_mt": 0.00016328124999986926,
+  "agrees_within_resolution": true
  },
  "verdict": {
   "headline": "21 of 36 stores CANNOT hold more than they do in any month \u2014 M24 set capacity equal to the opening level wherever no tank size was published, so most of this world's stock levels were never a choice. Of the rest, 11 are TIES and 4 are economic results.",
   "the_retired_claim": "M40's and M48's 'a world planner insures collectively at whichever tank is cheapest' is WITHDRAWN. japan's LNG tank reads basis=tie at the seam: holding more is free, and M60 bisected the free region to 5.984 Mt with the observed 4.803 comfortably inside it. The planner is not choosing a cheap tank over japan's; it is indifferent, and M3.5's squared-index tie-break is what picks.",
-  "what_survives": "M40's OBSERVATION survives untouched \u2014 no p makes the hedged model hold japan's observed stock, and the location of the world's precaution really does sit away from japan. What is withdrawn is the EXPLANATION. The quantity findings are unaffected: M40's implied fear, M26's each-channel-erases-its-own-volume identity and M36's value of foresight are all about HOW MUCH is stored, which row (b) of M60 measured as identical (12.537 Mt) whichever tanks hold it.",
+  "what_survives": "M40's OBSERVATION survives untouched \u2014 no p makes the hedged model hold japan's observed stock, and the location of the world's precaution really does sit away from japan. What is withdrawn is the EXPLANATION. The quantity findings are unaffected: M40's implied fear, M26's each-channel-erases-its-own-volume identity and M36's value of foresight are all about HOW MUCH is stored, which row (b) of M60 measured as identical (14.526 against 14.526 Mt) whichever tanks hold it.",
   "the_rule_this_leaves": "A stock location may be quoted as a finding only when its basis is `cost`. `tie` means the tie-break chose it and `physics` means the curation did \u2014 neither is evidence about what a cost-minimising planner prefers."
  }
 }

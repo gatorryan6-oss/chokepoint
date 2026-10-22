@@ -3422,10 +3422,21 @@ def test_the_implied_fear_extraction_direction_holds():
     # asserted. Window-insensitivity is not: it is now pinned as the
     # measured sensitivity it is, so a return to insensitivity would
     # itself be a finding.
-    for k, expected in (("window_-1_month", 0.23628),
-                        ("window_+1_month", 0.13169)):
+    #
+    # RE-PINNED AT M70.5 (window -1: 0.23628 -> 0.19585; window +1:
+    # 0.13169 -> 0.10396; base 0.17358 -> 0.15171), against the world the
+    # human chose at M70's stop. This tripwire FIRED at M70 (base
+    # 0.05945, window -1 0.06013): two sourced European LNG openings
+    # written as FLOOR stores sat frozen at the seam and were counted as
+    # precaution, so a third of the fear closed the target. Cycling them
+    # (M70.5) returns the implied p most of the way (0.059 -> 0.152
+    # against 0.174 before M70); the residual is M70's other data (the
+    # sourced crude production block, +0.31 Mt net LNG demand). The
+    # window DIRECTION below is unchanged, and still asserted.
+    for k, expected in (("window_-1_month", 0.19585),
+                        ("window_+1_month", 0.10396)):
         assert abs(mid(k) - expected) < 5e-3, (
-            f"the implied p under {k} moved to {mid(k):.5f}, where M57 "
+            f"the implied p under {k} moved to {mid(k):.5f}, where M70.5 "
             f"measured {expected:.5f}. M40's window-INsensitivity was "
             "overturned at M57; if it has come back, or moved again, "
             "read DATA_NOTES M57 before touching this pin.")
@@ -3675,6 +3686,13 @@ def test_the_implied_hazard_extraction_direction_holds():
     assert stored["fear_in_prices"]["plateau_store_months_fearless"] == 0, (
         "the FEARLESS baseline grew fear-held plateaus, which is a "
         "contradiction in terms — the classifier is wrong")
+    # M70.5: this fired, and the classifier WAS wrong — six store-months
+    # of tanks flat AT CAPACITY (held by their walls, not by dread) were
+    # being counted as fear. They are classified apart now, as
+    # mandate-held months have been since M58, and the record says so.
+    assert "capacity_held_store_months_fearless" in stored["fear_in_prices"], (
+        "the rolling scorecard predates the M70.5 classifier — re-run "
+        "tools/m48_rolling.py")
 
 
 # ===================================================================== #
@@ -4107,9 +4125,30 @@ def test_the_national_backtest_direction_holds():
     assert c["japan_crude_path_unchanged"], (
         "japan's idle mandate changed its stock path — an obligation "
         "below the curated floor must be invisible (M51 reduction ii)")
-    assert c["largest_price_move_away_from_korea"][0] < 1e-3, (
-        "the korea gas mandate moved a determinate price somewhere "
-        "else — its footprint stopped being local")
+    # OVERTURNED AT M70.5, deliberately, and recorded as a finding rather
+    # than silenced. M54 measured the mandate's footprint as LOCAL (no
+    # determinate price moved away from korea) on a world whose only
+    # seasonal LNG stores were japan's and korea's. With Europe's two
+    # sourced tanks cycling (the human's choice at M70's stop), korea's
+    # 1.128 Mt floor shifts the WORLD's seasonal LNG build by one month
+    # (china's tank starts filling in month 6 instead of 5), and because
+    # every LNG importer's forward curve is the carry staircase anchored
+    # at that build, each annual price moves by exactly 7/12 of the
+    # monthly cryo rent — 10.0649/t at 8 of 12 importers, china 10.81 —
+    # while NO crude or grain price moves at all. The mandate's QUANTITY
+    # effect is still local (korea's own path, the twin); its PRICE
+    # footprint travels through the calendar. That is the finding, and
+    # it is pinned as the uniform shift it is, so a return to locality
+    # would itself be a finding.
+    far = c["largest_price_move_away_from_korea"]
+    assert far[2] == "lng", (
+        f"the korea gas mandate moved a {far[2]} price at {far[1]} — its "
+        "footprint left the LNG market, which M70.5 did not measure")
+    assert 9.0 < far[0] < 12.0, (
+        f"the mandate's far footprint is {far[0]:.4f}/t at {far[1]}; "
+        "M70.5 measured a one-month shift of the LNG carry staircase "
+        "(7/12 of 17.254 = 10.065/t, china 10.807). A different size "
+        "means a different mechanism — read it, do not re-pin it")
 
     sp = stored["shadow_price"]
     assert sp["referee_gap"] < 1e-4, (
@@ -4416,6 +4455,17 @@ def test_the_location_determinacy_table_is_committed():
     stored = json.loads(card.read_text(encoding="utf-8"))
 
     c = stored["cross_check"]
+    # M70.5: the cross-check is only a cross-check if both instruments
+    # measured the SAME world. M70's regeneration ran M61 before M60 and
+    # compared the new world's instrument against the old world's trial
+    # (a 0.127 Mt "disagreement" that was a driver-ordering artifact —
+    # re-run in order it is 2e-04, inside resolution). The tool now
+    # records the ordering; a stale trial is a regeneration-order error,
+    # said so by name, never a measurement.
+    assert not c.get("trial_predates_world"), (
+        "snapshots/location_trial.json predates data/world.json — run "
+        "tools/m60_probe.py BEFORE tools/m61_locations.py and re-read "
+        "the cross-check; the stored verdict compares two worlds")
     if c.get("m60_free_edge_mt") is not None:
         assert c["agrees_within_resolution"], (
             f"the general instrument reads japan's free edge at "
@@ -4761,6 +4811,18 @@ def test_no_measured_figure_is_hardcoded_where_it_can_go_stale():
         f"scorecard's {implied} — the console would show a stale implied "
         "fear. It is meant to READ the scorecard, so this firing means "
         "someone hardcoded it again")
+
+    # M70.5: the hazard too — the one copy M62.5 left hardcoded, caught
+    # one data round later at 5.93% on screen against a measured 5.87%.
+    rolling = ROOT / "snapshots" / "rolling_scorecard.json"
+    if rolling.exists():
+        lo, hi = json.loads(rolling.read_text(encoding="utf-8"))[
+            "implied_hazard_interval"]
+        assert mapview.IMPLIED_HAZARD == pytest.approx((lo + hi) / 2,
+                                                       abs=1e-9), (
+            f"mapview.IMPLIED_HAZARD is {mapview.IMPLIED_HAZARD} against "
+            f"the rolling scorecard's {(lo + hi) / 2} — the console would "
+            "show a stale dread. It is meant to READ the scorecard")
 
     # and the markup must not carry its own copy
     tpl = (ROOT / "templates" / "map.html").read_text(encoding="utf-8")
