@@ -5368,6 +5368,86 @@ def test_the_duration_backtest_direction_holds():
 
 
 # ---------------------------------------------------------------------------
+# M71 — the stop-price sweep still brackets the committed scorecards
+# ---------------------------------------------------------------------------
+def test_the_stop_price_sweep_still_brackets_the_scorecards():
+    """M71's sweep (`snapshots/stop_price_sweep.json`, tools/m71_sweep.py)
+    re-measures every headline that rests on the crude `inelastic core`
+    stop-price at the band's floor, the carried value and the ceiling.
+    It is a data product, and a data product that drifts from the world
+    reads as measurement while being memory (M64's lesson), so this pins:
+
+      * the sweep's band IS the dataset's band — floor, ceiling and the
+        carried value read off the leaf, never a tool constant;
+      * the CARRIED column agrees with the committed scorecard that
+        measured each headline (the cross-check the sweep records);
+      * the one world deep enough to cut into the core, `hormuz_closed`,
+        has a bill MONOTONE in the value and an unmet that does NOT move
+        (the number prices a fixed shortfall — M69's preview, measured);
+      * the headlines the kickoff named — M67's regrets, M62's premium,
+        the baseline bill — are ROBUST across the band, because the core
+        never binds in a world without a crude shortage (M64's depth
+        rule).
+
+    NOT pinned: any figure's value, or which way a bracketed headline
+    leans. A firing is a STOP-and-report: regenerate the sweep and read
+    which side moved, never widen the band — "band" here is the sourced
+    interval on a value, not a tolerance on a test."""
+    card = ROOT / "snapshots" / "stop_price_sweep.json"
+    if not card.exists():
+        pytest.skip("M71 has not been run yet")
+    stored = json.loads(card.read_text(encoding="utf-8"))
+    world = _world_or_skip()
+
+    bands, values = set(), set()
+    for n in world.nodes:
+        for t in (n.tranches or {}).get("crude_oil", []):
+            if t["label"] == "inelastic core":
+                b = t.get("band") or {}
+                bands.add((b.get("floor"), b.get("ceiling")))
+                values.add(round(t["value"], 6))
+    assert len(bands) == 1 and len(values) == 1, (
+        "the crude cores no longer carry one band and one value")
+    (floor, ceiling), = bands
+    sb = stored["band"]
+    assert sb["floor"] == floor and sb["ceiling"] == ceiling, (
+        f"the sweep's band ({sb['floor']}, {sb['ceiling']}) is not the "
+        f"dataset's ({floor}, {ceiling}) — regenerate the sweep")
+    assert round(sb["carried"], 6) in values, (
+        "the sweep's carried column is not the dataset's carried value")
+
+    by = {h["headline"]: h for h in stored["headlines"]}
+    for name, h in by.items():
+        chk = h.get("carried_cross_check") or {}
+        if chk.get("committed") is not None:
+            assert chk["agrees"], (
+                f"the sweep's carried column for '{name}' reads "
+                f"{h['values']['carried']} against the committed "
+                f"{chk['committed']} in {chk['generator_record']} — the "
+                "sweep describes a world that is gone; regenerate it")
+
+    closed = by["hormuz_closed bill"]["values"]
+    assert closed["floor"] < closed["carried"] < closed["ceiling"], (
+        "hormuz_closed's bill is no longer monotone in the core value — "
+        "the one world where the core binds has stopped pricing it")
+    unmet = by["hormuz_closed unmet_mt"]["values"]
+    assert max(unmet.values()) - min(unmet.values()) < 1e-6, (
+        "hormuz_closed's unmet moved with the core value; it is meant to "
+        "price a FIXED shortfall (M69's preview), so the value has started "
+        "changing WHAT goes short rather than what it costs — read it")
+
+    for name in ("baseline bill", "hormuz_2026 bill", "hormuz_2026 unmet_mt",
+                 "M67 one_month_short regret", "M67 one_month_long regret",
+                 "M62 pooling premium"):
+        assert by[name]["robust"], (
+            f"'{name}' is now BRACKETED by the core's band "
+            f"({by[name]['values']}); M71 measured it robust because the "
+            "core never binds in a world without a crude shortage. If it "
+            "binds now, that world has started going short of crude — "
+            "a finding, not a re-pin")
+
+
+# ---------------------------------------------------------------------------
 # M70 — a banded value sits inside its band; an overland ceiling is a product
 # ---------------------------------------------------------------------------
 def test_a_banded_value_sits_inside_its_band():

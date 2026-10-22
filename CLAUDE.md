@@ -1632,3 +1632,51 @@ never a flip). **And the last hardcoded measured figure is gone**:
 `mapview.IMPLIED_HAZARD` reads the rolling scorecard as `IMPLIED_FEAR`
 reads the fear file (M62.5 left it; one round later it was 5.93% on
 screen against 5.87%), and the guard test covers both.
+
+## What M71 added (the re-run and the sweep — PHASE 15 COMPLETE)
+
+**A BAND IS HONEST ONLY IF THE HEADLINES ARE READ ACROSS IT.**
+`tools/m71_sweep.py` → `snapshots/stop_price_sweep.json` re-measures
+every headline that rests on the crude `inelastic core` stop-price at
+the band's floor (815.5), the carried value (1,096.6) and the ceiling
+(1,548.8), with the retired 1,000 as a dated column. **The band is read
+from the dataset leaf, never a tool constant; the generators are
+IMPORTED from the tools that published each headline; the carried
+column is cross-checked against the committed scorecards to the digit**
+(worst gap 2e-04) — `test_the_stop_price_sweep_still_brackets_the_
+scorecards` is the guard, and a firing is a STOP-and-report, never a
+band to widen ("band" is the sourced interval on a value, not a
+tolerance on a test). **Eleven headlines are ROBUST — identical at
+every value — and one is BRACKETED: `hormuz_closed`'s bill moves by
+109.466 Mt per dollar on either side of the carried value, the core
+tonnes a permanent closure strands, with its unmet 428.8594 fixed.**
+The number prices a fixed shortfall; it does not change it. The
+robustness is M64's depth rule measured: the core never binds in a
+world that is not short of crude, so M67's regrets, M62's premium and
+M40's implied fear cannot move with it. **The implied fear is swept
+through its seam and event unmet at the carried p**, identical to the
+fourth decimal — the extraction would land on the same p by
+construction, stated rather than re-run four times.
+
+**`tools/m71_rerun.py` → `snapshots/hardening_scorecard.json`** is
+M58's pattern extended to every instrument Phases 13 and 14 added: 37
+rows before / floor world / after with the expectation per row —
+**18 held, 19 moved as predicted, 0 unexpected**; the standing
+identities re-read from the round's own records (strait 0.0 across the
+BINDING storage rows — the IEA-wide release row has sat below the
+ceiling since M57 and is listed apart; release residual 0.0; value ==
+pre-build 0.0; M62 closure 0.0; clock 0.0; M61/M60 1.6e-04); the census
+compared on the same aim (77 → 33 leaves; 44 LEFT because sourced;
+nothing inert became load-bearing). **The next hunt list, by rank: the
+LNG `switchable` stop-price ×4 (303.01 — M16's fallback iii, never
+retrieved; it prices the Phase 4 overshoot, M19's peel, M62's induced
+shortage and the top of this census), north_africa and norway LNG
+production (GIIGNL's exports table, already in hand), iraq / uae /
+kuwait / qatar grain consumption (USDA PSD).**
+
+**Operational, seen three times this phase**: under a shared CPU the
+regeneration driver took 1 h 25 min against M70's 40 min and
+`verify.py --restart` could not bring the server up inside its 20 s —
+the server was started detached and verified after. The M68.6 margin
+item stands. Regenerate in dependency order: `m40_fear` before
+`m62_ownership` and `m60_probe`; `m60_probe` before `m61_locations`.

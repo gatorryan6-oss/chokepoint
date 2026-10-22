@@ -18,6 +18,25 @@ Entry format:
 
 ## Current state
 
+- **PHASE 15 IS COMPLETE (2026-10-21): M70 the data, M70.5 the cycle
+  choice, M71 the re-run and the sweep — STOPPED for the human's
+  confirmation before Phase 16.** Recollection leaves 77 → 33; baseline
+  36,942.40, no shortage, nothing saturates, prices unchanged by the
+  cycle flip. Every scorecard regenerated behind committed expectations
+  (M70: 9 held / 4 wrong; M70.5: 10 held / 5 wrong on ONE cause — a
+  cycle store owes its opening back and the rebuild is demand); the
+  headline table 18 held / 19 moved as predicted / 0 unexpected; the
+  sweep across the crude core's band 815.5–1,548.8: eleven headlines
+  robust, `hormuz_closed`'s bill bracketed at 109.466 Mt per dollar with
+  its unmet fixed. Two claims overturned and pinned as measured (korea's
+  mandate is price-global on the cycle world; the plateau classifier
+  gained a capacity-held class); one tripwire explained (M61 before M60
+  is a driver-ordering artifact); the sensitivity record has its
+  producer; the last hardcoded measured figure (the console's hazard)
+  reads its scorecard. Suite green, `verify.py` PASS, driven live.
+  **Next: the human's choice of Phase 16** — the hunt list leads with
+  the LNG `switchable` stop-price (303.01 ×4) and two GIIGNL LNG
+  production figures already in hand.
 - **M70 HAS LANDED THE DATA AND IS STOPPED AT FOUR TRIPWIRES
   (2026-10-21), waiting for ONE choice: FLOOR or CYCLE for the two
   European LNG openings.** The human's M69 choices are in the world
@@ -7726,3 +7745,70 @@ STOPS HERE for the human's confirmation before Phase 13.**
     moved them** (the fear window figures); two cleared on their own
     (ownership, hazard) and one was explained (location). Nothing
     widened.
+
+
+## 2026-10-21 — M71: the re-run and the sweep — what the data moved, and how much of each headline is data (PHASE 15 COMPLETE)
+
+- Shipped: `tools/m71_rerun.py` → `snapshots/hardening_scorecard.json`
+  (37 rows before / floor world / after with the expectation per row;
+  standing identities re-read from this round's records; the census
+  compared; the sweep cross-referenced) and `tools/m71_sweep.py` →
+  `snapshots/stop_price_sweep.json` (twelve headlines at the band's
+  floor / recollection / carried / ceiling, the band READ FROM THE
+  LEAF, the carried column cross-checked against the scorecards, the
+  generators imported from the tools that published each headline);
+  `test_the_stop_price_sweep_still_brackets_the_scorecards`; the M71
+  memo in DATA_NOTES. Suite **349 passed, 0 failed, 5 skipped** (detached; the runner's completion marker was lost overnight but every dot is green); `verify.py --restart` PASS.
+- **THE HEADLINE TABLE: 18 held, 19 moved as predicted, 0 unexpected.**
+  The no-scarcity rows did not move (2022's zeros, three instruments);
+  the identities are exact (strait 0.0 across the binding rows; release
+  residual 0.0; value == pre-build 0.0; M62 closure 0.0; clock 0.0;
+  M61/M60 1.6e-04). The IEA-wide release row has sat BELOW the strait's
+  ceiling since M57 (min utilisation 0.18) and is listed apart.
+- **THE SWEEP: ELEVEN ROBUST, ONE BRACKETED.** `hormuz_closed`'s bill
+  is 342,987 at the floor, 373,758 carried, 423,258 at the ceiling —
+  **109.466 Mt per dollar on either side, the core tonnes a permanent
+  closure strands — with its unmet 428.8594 identical in every
+  column.** The baseline, the 2026 event (bill and unmet), M67's
+  regrets and asymmetry, M62's premium, M40's seam and event unmet at
+  the implied p, and the census top group are IDENTICAL at every value:
+  the core never binds in a world not short of crude (M64's depth rule,
+  measured). Every carried value agrees with its committed scorecard
+  (worst gap 2e-04, rounding).
+- **THE CENSUS: 77 → 33 leaves, same aim, so one question asked twice.**
+  44 leaves LEFT the list because they were sourced (the core ×31,
+  norway's and the rest of the production block, four LNG consumptions,
+  two openings); nothing inert became load-bearing; caspian grain
+  consumption became inert. **The next hunt list, by rank**: the LNG
+  `switchable` stop-price ×4 (303.01, group 4,078.5 — a gas-to-coal
+  parity document), north_africa and norway LNG production (GIIGNL's
+  exports table, already in hand — a quick win), iraq / uae / kuwait /
+  qatar grain consumption (USDA PSD).
+- Driven live: `hormuz_2026_timed` under a May belief reads 47,630.1,
+  unmet 16 Mt, against the scorecard's 47,630.1184 / 15.948; the
+  MISJUDGED stamp; zero console messages.
+- Deferred: the Phase 16 hand (the human's choice at this STOP): the
+  hunt list above; the mechanism items the Phase 15 kickoff set aside
+  (risk aversion and the objective; dreading two things at once;
+  floating storage; revisions before a believed end; the fixed-total
+  pooling premium; the regret on screen; M24's `freight_before`); the
+  Australian Petroleum Statistics workbook (retry); the `verify.py`
+  startup margin (seen three times this phase under a shared CPU; M68.6
+  still offered); the study-queue prunes (7 proposed at M68, unanswered).
+- Open bugs: none new.
+- Decisions:
+  * **The sweep's columns are floor / recollection / carried / ceiling**
+    — the retired 1,000 kept as a dated reference column so the round's
+    move can be read on the same line, never as a live value.
+  * **The implied fear is swept through its seam, not re-extracted
+    four times**: identical seam and event unmet at the carried p at
+    every value means the extraction lands on the same p by
+    construction; the record says so in its honesty clause.
+  * **`hardening_scorecard.json` is M71's record now**; M58's is kept
+    under `snapshots/pre_m70/` as the dated Phase 12 artifact.
+  * **The ceiling identity is read over the rows where the ceiling
+    BINDS**; a storage row that un-binds the strait is a different
+    statement and is listed apart, not averaged in.
+
+**STATUS: PHASE 15 COMPLETE. STOPPED for the human's confirmation
+before Phase 16.**

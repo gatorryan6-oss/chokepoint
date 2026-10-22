@@ -8691,3 +8691,151 @@ arbitrage or a bound) — ALSI's real winter path is not reproduced, and
 is not claimed. The implied p, the hazard and the pooling premium
 remain model- and event-conditional readings, never estimates of the
 world's.
+
+
+## M71 — the re-run and the sweep: what the data moved, and how much of each headline is data (2026-10-21)
+
+Two data products, both regenerable by one command and both guarded:
+`tools/m71_rerun.py` → `snapshots/hardening_scorecard.json` (M58's
+pattern extended to every instrument Phases 13 and 14 added — 37 rows,
+before / floor world / after, the expectation per row written before
+the number was read) and `tools/m71_sweep.py` →
+`snapshots/stop_price_sweep.json` (twelve headlines at the band's floor,
+the carried value and the ceiling, the band read from the dataset leaf,
+the carried column cross-checked against the committed scorecards).
+
+### (a) The headline table — 37 rows: 18 held, 19 moved as predicted, 0 unexpected
+
+The quotable rows (the full table is the record):
+
+| instrument | headline | before (pre-M70) | floor world (M70) | after (M70.5) | verdict |
+|---|---|---|---|---|---|
+| baseline | bill | 36,356.26 | 37,116.54 | **36,942.40** | moved as predicted |
+| M26 | the strait's total in the window | 81.3273 | 81.3273 | **81.3273** | held |
+| M26 | twin's gap (no tanks) | 253.64 | 260.81 | 260.81 | moved as predicted |
+| M26 | gap with tanks, no release | 0.2393 | 8.1776 | 8.1776 | moved as predicted |
+| M32 | US grain trough month | 8 | 8 | 8 | held |
+| M36 | value of foresight (Mt) | 31.594 | 37.522 | **39.563** | moved as predicted |
+| M36 | 2022 knowledge-sensitivity | 0.0578 | 0.0000 | 0.0000 | moved as predicted |
+| M40 | implied fear | 0.17358 | 0.05945 | **0.15171** | moved as predicted |
+| M40 | japan's seam at the implied p | 0.0 | 0.0 | 0.0 | held |
+| M54 | months korea sits at its floor | 11 | 11 | 11 | held |
+| M54 | cost of the mandate | 89.86 | 89.86 | 86.91 | moved as predicted |
+| M54 | the mandate's far price footprint | 0.0 | 0.0 | **10.81** | moved as predicted (overturned at M70.5) |
+| M48 | implied hazard | 0.0593 | 0.0462 | **0.0587** | moved as predicted |
+| M48 | fearless holding, month 1 | 1.128 | 3.169 | 1.128 | held |
+| M62 | pooling premium | 514.76 | 503.41 | **508.99** | moved as predicted |
+| M62 | the frontier S* / binds first | 10.1286 / europe_nw | 10.1569 | 10.1569 / europe_nw | moved / held |
+| M61 | M61 vs M60 free-edge gap | 1.4e-04 | 0.1269 | **1.6e-04** | held |
+| M60 | cost of pinning japan | 0.0 | 0.0 | 0.0 | held |
+| M60 | foresight LNG seam total | 12.537 | 14.526 | 14.526 | moved as predicted |
+| M64 | clock alone | 0.0 | 0.0 | 0.0 | held |
+| M67 | one month too short / too long | 6,869.99 / 299.05 | 7,918.95 / 355.96 | **8,078.39 / 476.78** | moved as predicted |
+| M67 | asymmetry | 23.0 | 22.2 | **16.9** | moved as predicted |
+| M67 | 2022 largest unmet under any belief | 0 | 0 | 0 | held |
+
+The no-scarcity rows did not move at all — 2022's zeros on three
+instruments (M25, M36, M67) — exactly as the spec required. The
+standing identities, re-read from this round's own records: the strait
+total's spread across the three binding storage rows 0.0 (the IEA-wide
+release row has sat BELOW the ceiling since M57's split, min
+utilisation 0.18, and is listed apart rather than averaged in); the
+release identity residual 0.0; value of foresight minus the pre-build
+0.0; M62's closure gap 0.0 and extra-stock-equals-unmet gap 0.0; the
+clock alone 0.0 and the decomposition closing to 0.0; the M61/M60 gap
+1.6e-04 with the trial measured AFTER the world it is checked against.
+
+### (c) The sweep — eleven headlines robust, one bracketed
+
+| headline | floor 815.5 | recollection 1,000 | carried 1,096.6 | ceiling 1,548.8 | reading |
+|---|---|---|---|---|---|
+| baseline bill | 36,942.40 | 36,942.40 | 36,942.40 | 36,942.40 | robust |
+| hormuz_2026 bill / unmet | 146,263.47 / 184.88 | same | same | same | robust |
+| **hormuz_closed bill** | **342,986.92** | 363,183.43 | **373,757.86** | **423,258.45** | **BRACKETED** |
+| hormuz_closed unmet (Mt) | 428.8594 | 428.8594 | 428.8594 | 428.8594 | robust |
+| M67 one month too short / too long | 8,078.39 / 476.78 | same | same | same | robust |
+| M67 asymmetry | 16.94 | same | same | same | robust |
+| M62 pooling premium | 508.99 | same | same | same | robust |
+| M40 world LNG seam at the implied p / event unmet | 5.162 / 2.383 | same | same | same | robust |
+| M64 census top group (LNG switchable ×4) | 4,078.45 | same | same | same | robust |
+
+Every carried value agrees with the committed scorecard that measured
+it (worst gap 2.1e-04 on the fear seam, rounding in the record). **The
+one bracketed headline moves by arithmetic: 109.466 Mt per dollar on
+either side of the carried value** — the crude core tonnes a permanent
+Hormuz closure strands — so the bill is the value times a FIXED
+shortfall, and the unmet does not move by a tonne. Read beside M69's
+preview on the pre-M70 world (328k–396k, unmet 411.539): the sourced
+production block raised the stranded core from 411.5 to 428.9 Mt and
+the band's width in bill terms from 68k to 80k, and the shape is the
+same line. **Everything the kickoff named — M67's regrets and
+asymmetry, M62's premium, M40's implied fear — is robust across the
+band by construction**: the core never binds in a world that is not
+short of crude (M64's depth rule), and the 2026 event, timed or
+permanent-throttled, strands only the margins. The implied fear is
+swept through its seam and event unmet at the carried p: identical to
+the fourth decimal at every value, so the extraction would land on the
+same p — stated as the construction it is rather than re-run four
+times.
+
+### (d) The census compared — 77 → 33 leaves, same aim, one question asked twice
+
+Inert 19 → 14. **Everything that was load-bearing and got sourced has
+LEFT the list**: 44 leaves — the crude core ×31 (the top fifteen of
+twenty before the round), norway's crude production (the highest
+non-tranche leaf), the UK's, india's and the rest of the production
+block, the four LNG consumptions, the two openings. Nothing became
+load-bearing that was inert; `caspian.consumption.grain` became inert.
+**What is still load-bearing and unsourced — the next round's hunt
+list, in rank order:**
+
+| rank | leaf | value | leverage | the document that would retire it |
+|---|---|---|---|---|
+| 1–3, 6 | china / india / south_korea / japan `switchable` LNG stop-price | 303.01 | 1,510.7 / 1,091.5 / 1,076.8 / 752.4 (group 4,078.5) | a gas-to-coal parity document (M16's fallback iii was never retrieved) |
+| 4 | north_africa production LNG | 13.49 | 1,042.3 | GIIGNL 2026 exports table — the document is already in hand (`giignl_2026`), a quick win |
+| 5 | iraq consumption grain | 5.0 | 1,000.0 | USDA PSD / FAO balance sheet |
+| 7 | uae consumption grain | 2.0 | 400.0 | the same |
+| 8 | norway production LNG | 4.50 | 340.2 | GIIGNL 2026 exports table, the same quick win |
+| 9–10 | kuwait / qatar consumption grain | 1.0 / 0.8 | 200.0 / 160.0 | USDA PSD |
+
+The reading is the one M64 left: a stop-price is load-bearing only in a
+shock deep enough to reach its own tranche, and the LNG `switchable`
+value is now the top of the list because `hormuz_2026` strands exactly
+those slices. It was M16's fallback (iii), "$6/MMBtu, the recalled
+middle", and it prices the Phase 4 overshoot, M19's peel, M62's induced
+shortage (303.01/t to the digit) and the top of this census.
+
+### (e) Direction tests re-armed
+
+Every direction test is green against the regenerated scorecards, and
+the sweep has its own guard,
+`test_the_stop_price_sweep_still_brackets_the_scorecards`: the sweep's
+band must be the dataset's; the carried column must agree with the
+committed scorecards; `hormuz_closed`'s bill must stay monotone in the
+value and its unmet must not move; the kickoff's headlines must stay
+robust. A firing is a STOP-and-report — "band" is the sourced interval
+on a value, never a tolerance on a test.
+
+### Driven live
+
+`hormuz_2026_timed` under "the world expects this to last: until month
+5" (one month short): **47,630.1**, unmet 16 Mt, against the
+regenerated duration scorecard's 47,630.1184 / 15.948; the MISJUDGED
+stamp ("expected to end in May; it ran on to Jun: caught out"); zero
+console messages.
+
+### What the sweep does NOT represent (the M8 treatment)
+
+A band on a stop-price is the honest width of what was never observed,
+and sweeping it tells you which headlines a wrong guess could move —
+not where demand actually stops, not a forecast, not a per-nation
+preference. "Robust across the band" means the core never bound in
+that world; it is a statement about the SHOCK's depth, and a deeper
+shock than any shipped here could bring the core into play on every
+instrument at once. The bracketed bill is a line through a fixed
+shortfall, and the shortfall itself (428.86 Mt) is the dataset's
+production and demand figures, which this phase sourced but did not
+make true.
+
+**PHASE 15 IS COMPLETE.** The build STOPS here for the human's
+confirmation before Phase 16.
