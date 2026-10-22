@@ -625,8 +625,15 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # Mediterranean Europe (turkey relays 20.6 Mt), the route it takes in
     # reality. Freight +291.8 on the undisturbed world; rent +468.5, of
     # which the two European LNG openings (frozen floors) are 422.6.
-    assert bill["freight_before"] == pytest.approx(12653.6, abs=0.1)
-    assert bill["freight_after"] == pytest.approx(13035.2, abs=0.1)
+    # RE-PINNED at M70.5 (12,653.6 -> 12,655.5; after 13,035.2 ->
+    # 13,032.1): the two European LNG openings are CYCLE stores now (the
+    # human's choice at M70's stop), so they drain first-chance and
+    # rebuild by December as japan's and korea's do. Rent -176.07 on the
+    # undisturbed world (the frozen stock no longer held all year);
+    # freight +1.93 (1.3 Mt of US LNG displaces Qatari in the annual
+    # mix). Prices did not move at all.
+    assert bill["freight_before"] == pytest.approx(12655.5, abs=0.1)
+    assert bill["freight_after"] == pytest.approx(13032.1, abs=0.1)
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
         "the freight percentage must be larger than the rent-diluted one; "
@@ -645,7 +652,10 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # overland corridors leave less Caspian crude reaching the
     # Mediterranean by land, so more of what Suez carried has to sail
     # round when it closes; the rent half is unchanged by the closure.
-    assert bill["freight_pct"] == pytest.approx(3.02, abs=0.05)
+    # RE-PINNED at M70.5 (3.02 -> 2.98): the same detour (376.6 of
+    # freight) on a freight half that barely moved; the record, not the
+    # invariant.
+    assert bill["freight_pct"] == pytest.approx(2.98, abs=0.05)
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -696,7 +706,11 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # argentina replacing four recollections) and froze 2.04 Mt of
     # European tankage at sourced openings, which is consistent with the
     # +0.3 but was not decomposed -- recorded, not explained away.
-    assert vm["report"]["bill"]["after"] == pytest.approx(45776.5, abs=0.1)
+    # RE-PINNED at M70.5 (45,776.5 -> 45,594.6): -181.9, the cycle flip's
+    # -174.1 on the undisturbed world plus the squeeze costing 7.8 less
+    # on a world whose European tanks may now swing. The 29.2 Mt Asian
+    # LNG shortage stands: cycling Europe's 2.04 Mt does not feed Asia.
+    assert vm["report"]["bill"]["after"] == pytest.approx(45594.6, abs=0.1)
     b = vm["report"]["bill"]
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (
@@ -722,7 +736,12 @@ def test_the_node_panel_carries_the_tranche_composition(client):
     # RE-PINNED at M70 (8.55 -> 8.77): japan's switchable slice goes 0.22
     # Mt more unserved on the hardened world -- the same +0.3 that moved
     # the Asian shortage above, landing on the buyer who drops first.
-    assert switch["unmet"] == pytest.approx(8.77, abs=0.2)
+    # RE-PINNED at M70.5 (8.77 -> 8.61): with Europe's tanks cycling,
+    # 0.16 Mt of japan's switchable slice is served that the frozen
+    # floors had kept out of reach; the 29.2 total is unchanged to the
+    # tenth, the 0.16 landing elsewhere in the same four switchable
+    # slices (japan 8.61, china 8.06, korea 7.93, india 4.63).
+    assert switch["unmet"] == pytest.approx(8.61, abs=0.2)
     assert switch["value"] < core["value"], (
         "the panel's tranche rows must arrive in canonical descending-"
         "value order — the captive core first")

@@ -1,0 +1,197 @@
+{
+ "built": "2026-10-21",
+ "what": "M64: clock neutrality CORRECTED, not retired. M24 recorded that the static and twelve-month worlds give the same freight answer, on its own stated precondition 'no store may move'. Phase 6 broke that precondition deliberately (three CYCLE stores move stock by design; collapsed() strips the seasons too) and M58 read the residue as an EXPIRED identity. Measured here: restore the precondition on BOTH sides and the gap falls to the solver's canonicalisation noise \u2014 see clock_alone and clock_alone_relative below, against the 249.8 and -69.3 the two mechanisms carry. The clock by itself still changes nothing. What Phase 6 added was two named mechanisms, decomposed below.",
+ "supersedes": "the per-scenario table M24 wrote on 2026-08-26, which was measured on the pre-Phase-6 world and had no direction test behind it. The table is kept, restated on the FLATTENED world where the claim is still true, and across every shipped scenario rather than M24's eleven.",
+ "armed_by": "tests/test_invariants.py::test_the_clock_neutrality_record_still_describes_this_world",
+ "regenerate": "python tools/m64_clock.py",
+ "world": "data/world.json",
+ "periods": 12,
+ "decomposition": {
+  "freight_static": 12443.420167630004,
+  "freight_both_removed": 12443.420167630116,
+  "freight_cycle_stores_only": 12730.259706461547,
+  "freight_as_shipped": 12599.18782713683,
+  "freight_seasons_with_stores_frozen": 191748.12056017644,
+  "clock_alone": 1.127773430198431e-10,
+  "cycle_stores_term": 286.8395388314311,
+  "seasons_term": -131.07187932471788,
+  "total_gap": 155.76765950682602,
+  "closes": 0.0,
+  "clock_alone_relative": 9.063211038490785e-15,
+  "tie_break_noise_floor": 1e-09,
+  "frozen_cycle_penalty": 179148.9327330396
+ },
+ "cycle_stores": [
+  "united_states/grain/all_positions",
+  "japan/lng/terminal_tanks",
+  "south_korea/lng/terminal_tanks"
+ ],
+ "profiles": [
+  "china/lng",
+  "europe_med/lng",
+  "europe_nw/lng",
+  "japan/lng",
+  "south_korea/lng",
+  "united_states/grain"
+ ],
+ "reading": "The clock alone is exact. The cycle stores make the twelve-month world dearer in FREIGHT (they move cargo the static world never moves) and the seasons pull the other way. Freezing the cycle stores while the seasons still run costs the penalty recorded above \u2014 a seasonal world denied its seasonal stores starves, which is M30's per-store boundary decision measured on the real dataset.",
+ "scenarios": [
+  {
+   "scenario": "china_demand_surge",
+   "comparable": true,
+   "static_freight": 14207.128277709999,
+   "timed_freight": 14207.128277710195,
+   "freight_gap": 1.964508555829525e-10,
+   "carrying_charge": 28054.327876579984,
+   "unmet_static": 0,
+   "unmet_timed": 0,
+   "unmet_gap": 0,
+   "price_gap": 1.7763568394002505e-15
+  },
+  {
+   "scenario": "europe_2022_gas",
+   "comparable": true,
+   "static_freight": 21374.204831666197,
+   "timed_freight": 21374.20483166619,
+   "freight_gap": -7.275957614183426e-12,
+   "carrying_charge": 28054.327876579984,
+   "unmet_static": 29.22744096000001,
+   "unmet_timed": 29.227440959999996,
+   "unmet_gap": -1.4210854715202004e-14,
+   "price_gap": 5.684341886080802e-14
+  },
+  {
+   "scenario": "hormuz_2026",
+   "comparable": true,
+   "static_freight": 121224.82915879552,
+   "timed_freight": 121224.82915879617,
+   "freight_gap": 6.548361852765083e-10,
+   "carrying_charge": 28054.327876579984,
+   "unmet_static": 184.87756119999997,
+   "unmet_timed": 184.87756119999983,
+   "unmet_gap": -1.4210854715202004e-13,
+   "price_gap": 1.1368683772161603e-13
+  },
+  {
+   "scenario": "hormuz_2026_contested",
+   "comparable": true,
+   "static_freight": 124052.62969640152,
+   "timed_freight": 124052.62969640217,
+   "freight_gap": 6.548361852765083e-10,
+   "carrying_charge": 28054.327876579984,
+   "unmet_static": 184.87756119999997,
+   "unmet_timed": 184.87756119999983,
+   "unmet_gap": -1.4210854715202004e-13,
+   "price_gap": 1.1368683772161603e-13
+  },
+  {
+   "scenario": "hormuz_2026_timed",
+   "comparable": false,
+   "why": "scenarios\\hormuz_2026_timed.json, modification 1: this modification applies to months [3, 6], but this world has a single period \u2014 the period IS the year. A month range here would read like a timed shock and behave like a permanent one. Load a world with a clock, or drop 'periods'.",
+   "timed_freight": 15648.021993533013,
+   "carrying_charge": 27962.220818691316,
+   "unmet_timed": 0
+  },
+  {
+   "scenario": "hormuz_closed",
+   "comparable": true,
+   "static_freight": 348744.98174575035,
+   "timed_freight": 348744.98174575035,
+   "freight_gap": 0.0,
+   "carrying_charge": 28054.327876579984,
+   "unmet_static": 428.8594,
+   "unmet_timed": 428.8593999999999,
+   "unmet_gap": -1.1368683772161603e-13,
+   "price_gap": 1.7763568394002505e-15
+  },
+  {
+   "scenario": "hormuz_contested",
+   "comparable": true,
+   "static_freight": 24249.98613701001,
+   "timed_freight": 24249.986137010004,
+   "freight_gap": -7.275957614183426e-12,
+   "carrying_charge": 28054.327876579984,
+   "unmet_static": 0,
+   "unmet_timed": 0,
+   "unmet_gap": 0,
+   "price_gap": 1.4210854715202004e-14
+  },
+  {
+   "scenario": "iran_blockaded",
+   "comparable": true,
+   "static_freight": 22983.652735150004,
+   "timed_freight": 22983.652735150034,
+   "freight_gap": 2.9103830456733704e-11,
+   "carrying_charge": 28054.327876579984,
+   "unmet_static": 10.55,
+   "unmet_timed": 10.549999999999999,
+   "unmet_gap": -1.7763568394002505e-15,
+   "price_gap": 5.329070518200751e-15
+  },
+  {
+   "scenario": "russia_oil_embargo",
+   "comparable": true,
+   "static_freight": 14719.756506139996,
+   "timed_freight": 14719.756506140235,
+   "freight_gap": 2.382876118645072e-10,
+   "carrying_charge": 28054.327876579984,
+   "unmet_static": 0,
+   "unmet_timed": 0,
+   "unmet_gap": 0,
+   "price_gap": 1.7763568394002505e-15
+  },
+  {
+   "scenario": "russia_sanctioned",
+   "comparable": true,
+   "static_freight": 12548.058886099996,
+   "timed_freight": 12548.058886100145,
+   "freight_gap": 1.4915713109076023e-10,
+   "carrying_charge": 28054.327876579984,
+   "unmet_static": 0,
+   "unmet_timed": 0,
+   "unmet_gap": 0,
+   "price_gap": 1.7763568394002505e-15
+  },
+  {
+   "scenario": "spr_2022",
+   "comparable": false,
+   "why": "scenarios\\spr_2022.json, modification 1: this modification applies to months [3, 12], but this world has a single period \u2014 the period IS the year. A month range here would read like a timed shock and behave like a permanent one. Load a world with a clock, or drop 'periods'.",
+   "timed_freight": 14120.381171561032,
+   "carrying_charge": 27628.581487059146,
+   "unmet_timed": 0
+  },
+  {
+   "scenario": "spr_release_example",
+   "comparable": false,
+   "why": "scenarios\\spr_release_example.json, modification 1: this modification applies to months [3, 8], but this world has a single period \u2014 the period IS the year. A month range here would read like a timed shock and behave like a permanent one. Load a world with a clock, or drop 'periods'.",
+   "timed_freight": 19902.987183532707,
+   "carrying_charge": 28099.231370807895,
+   "unmet_timed": 23.430230599999938
+  },
+  {
+   "scenario": "suez_closed",
+   "comparable": true,
+   "static_freight": 12858.507917280001,
+   "timed_freight": 12858.507917280127,
+   "freight_gap": 1.255102688446641e-10,
+   "carrying_charge": 28054.327876579984,
+   "unmet_static": 0,
+   "unmet_timed": 0,
+   "unmet_gap": 0,
+   "price_gap": 1.7763568394002505e-15
+  },
+  {
+   "scenario": "ukraine_harvest_halved",
+   "comparable": true,
+   "static_freight": 12558.482279419999,
+   "timed_freight": 12558.48227942011,
+   "freight_gap": 1.1095835361629725e-10,
+   "carrying_charge": 28054.327876579984,
+   "unmet_static": 0,
+   "unmet_timed": 0,
+   "unmet_gap": 0,
+   "price_gap": 1.7763568394002505e-15
+  }
+ ],
+ "seconds": 12.1
+}

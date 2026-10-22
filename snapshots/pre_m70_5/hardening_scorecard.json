@@ -1,0 +1,415 @@
+{
+ "what": "M58: every instrument re-run on the hardened world, against its pre-M57 archive. Each row carries the expectation written before the number was read.",
+ "tolerance": 0.0001,
+ "rows": [
+  {
+   "instrument": "spr_2022",
+   "label": "share of the authorisation drawn",
+   "path": "reference_conclusions.share_of_authorisation_taken",
+   "before": 1.0,
+   "after": 1.0,
+   "expectation": "unmoved",
+   "why": "M25's first answer: the LP draws, and draws all of it. Nothing in a European re-curation touches a US reserve's incentive to empty.",
+   "verdict": "held"
+  },
+  {
+   "instrument": "spr_2022",
+   "label": "peak draw month",
+   "path": "reference_conclusions.peak_month",
+   "before": 3,
+   "after": 3,
+   "expectation": "unmoved",
+   "why": "M25's timing residual, and it is carry-driven: waiting pays only when the month-on-month price rise covers the carry, and the carry did not change.",
+   "verdict": "held"
+  },
+  {
+   "instrument": "spr_2022",
+   "label": "centre of mass",
+   "path": "reference_conclusions.centre_of_mass",
+   "before": 3.3478345264952525,
+   "after": 3.5496251516903805,
+   "expectation": "moves",
+   "why": "the release still empties early, but the demand correction reshapes the price path it is emptying into.",
+   "verdict": "moved as predicted"
+  },
+  {
+   "instrument": "hormuz_2026",
+   "label": "storage erases share of the twin's gap",
+   "path": "reference_conclusions.erased_share_of_twin_gap",
+   "before": 0.9004362933896873,
+   "after": 1.0,
+   "expectation": "moves",
+   "why": "PREDICTED at M57: removing 105.8 Mt/yr of phantom European crude demand closes the residual gap, so storage erases all of it.",
+   "verdict": "moved as predicted"
+  },
+  {
+   "instrument": "hormuz_2026",
+   "label": "crude through the strait, in window",
+   "path": "reference_conclusions.crude_in_window_pct",
+   "before": -0.7430061195528728,
+   "after": -0.7605685782071779,
+   "expectation": "moves",
+   "why": "EXPECTATION CORRECTED AT M58, and the correction is the finding. It was written as `unmoved`, on the reasoning that the depth of crude's fall is set by the throttle rather than by Europe. That is wrong, and the run caught it: this figure is a PERCENTAGE OF BASELINE, and BOTH of its ends move. The baseline fell 279.944 -> 247.593 Mt (Europe buys less Gulf crude), and the shocked level fell 71.944 -> 61.816 because the ceiling is fixed and LNG took berth space crude used to have (61.816 + 10.128 + 9.383 = 81.327, the ceiling exactly). A ratio of two moving things is not a measurement of the throttle \u2014 M26's like-with-like rule wearing a new costume.",
+   "verdict": "moved as predicted"
+  },
+  {
+   "instrument": "hormuz_2026",
+   "label": "LNG through the strait, in window",
+   "path": "reference_conclusions.lng_in_window_pct",
+   "before": -1.0,
+   "after": -0.643772657565341,
+   "expectation": "moves",
+   "why": "PREDICTED at M57: crude stops competing so hard for the ceiling, so LNG keeps berth space it used to lose. The MIX moves; the total does not.",
+   "verdict": "moved as predicted"
+  },
+  {
+   "instrument": "hormuz_2026",
+   "label": "the strait's total, contested window",
+   "path": "strait_mix.rows.0.total_in_window_mt",
+   "before": 81.3272796,
+   "after": 81.3272796,
+   "expectation": "unmoved",
+   "why": "THE CEILING IDENTITY. 81.3273 Mt has survived the flat world, the seasons and this re-curation. A ceiling is physics.",
+   "verdict": "held"
+  },
+  {
+   "instrument": "hormuz_2026",
+   "label": "months the reserve drew",
+   "path": "reference_conclusions.months_drawn",
+   "before": 4,
+   "after": 4,
+   "expectation": "unmoved",
+   "why": "M26's retrial of M25's timing failure: the reserve draws inside the shocked window and nowhere else.",
+   "verdict": "held"
+  },
+  {
+   "instrument": "seasons",
+   "label": "US grain cycle, trough month",
+   "path": "us_grain_cycle.trough_month",
+   "before": 8,
+   "after": 8,
+   "expectation": "unmoved",
+   "why": "M32's best result \u2014 the trough lands on the observed month with nothing fitted. A crude re-curation cannot move a harvest.",
+   "verdict": "held"
+  },
+  {
+   "instrument": "seasons",
+   "label": "US grain cycle, amplitude ratio",
+   "path": "us_grain_cycle.amplitude_ratio",
+   "before": 1.0878,
+   "after": 1.0878,
+   "expectation": "unmoved",
+   "why": "same reason. The silo's swing is grain physics and grain data.",
+   "verdict": "held"
+  },
+  {
+   "instrument": "seasons",
+   "label": "window sweep spread",
+   "path": "window_sweep.spread_mt",
+   "before": 44.777,
+   "after": 48.316,
+   "expectation": "moves",
+   "why": "the sweep measures a Hormuz closure landed in different months, and one of those windows is the one whose gap just closed.",
+   "verdict": "moved as predicted"
+  },
+  {
+   "instrument": "foresight",
+   "label": "value of foresight, unmet",
+   "path": "hormuz_2026.headline.value_of_foresight_unmet_mt",
+   "before": 38.091,
+   "after": 31.5939,
+   "expectation": "moves",
+   "why": "it is the gap that warning buys you out of, and the gap moved.",
+   "verdict": "moved as predicted"
+  },
+  {
+   "instrument": "foresight",
+   "label": "2022 knowledge-sensitivity",
+   "path": "spr_2022.value_of_foresight_cost",
+   "before": 0.0,
+   "after": 0.0578,
+   "expectation": "moves",
+   "why": "EXPECTATION CORRECTED AT M59, and the correction was chased before it was written. It read `unmoved` \u2014 M36's cleanest finding, a no-scarcity event giving early warning nothing worth doing, zero before and zero after \u2014 and it held through M57 and M58. The overland ceilings (M59) moved it 0.0000 -> 0.0578. The probe: before M59 no overland lane bound in any month and the foresight and announced-at-onset plans were IDENTICAL cell for cell; after, 33 lane-months bind and the plans differ in exactly THREE grain cells (Canada-US months 2 and 4, Russia-China month 2), 2.97 Mt annualised swapped between two near-tied grain routes that the announcement date resolves differently. Unmet is zero under both calendars and the reserve draws the identical volume on the identical schedule, so M36's substance survives; what moved is a rail ceiling's price on grain TIMING. See DATA_NOTES M59.",
+   "verdict": "moved as predicted"
+  },
+  {
+   "instrument": "fear",
+   "label": "implied fear (midpoint)",
+   "path": "implied_p_midpoint",
+   "before": 0.10229,
+   "after": 0.17358,
+   "expectation": "moves",
+   "why": "PREDICTED at M57: a world with a fifth less European crude demand needs a bigger fright to justify holding the same LNG.",
+   "verdict": "moved as predicted"
+  },
+  {
+   "instrument": "fear",
+   "label": "japan's own seam under foresight",
+   "path": "japan_extraction.foresight_japan_unmet_mt",
+   "before": 1.979,
+   "after": 0,
+   "expectation": "moves",
+   "why": "japan stops going short at all once LNG regains berth space \u2014 M40's diagnosis is not refuted, it is off trial in this scenario.",
+   "verdict": "moved as predicted"
+  },
+  {
+   "instrument": "fear",
+   "label": "seam gain == unmet erased",
+   "path": "plateau_identity.unmet_erased_mt",
+   "before": 38.091,
+   "after": 31.594,
+   "expectation": "moves",
+   "why": "the identity holds (it is checked live below); the LEVEL it holds at moves with the gap.",
+   "verdict": "moved as predicted"
+  },
+  {
+   "instrument": "national",
+   "label": "korea's mandated level",
+   "path": "mandate_mt",
+   "before": 1.1281,
+   "after": 1.1281,
+   "expectation": "unmoved",
+   "why": "9 days of Korean gas demand. Nothing European enters it.",
+   "verdict": "held"
+  },
+  {
+   "instrument": "national",
+   "label": "months korea sits exactly at its floor",
+   "path": "retrial.months_at_floor_exactly",
+   "before": 11,
+   "after": 11,
+   "expectation": "unmoved",
+   "why": "M54's verdict \u2014 law is a floor, not a level.",
+   "verdict": "held"
+  },
+  {
+   "instrument": "national",
+   "label": "cost of the mandate",
+   "path": "control.cost_of_mandate",
+   "before": 89.8595,
+   "after": 89.8595,
+   "expectation": "unmoved",
+   "why": "EXPECTATION CORRECTED AT M58, and the measurement is stronger than the guess was. It was written as `moves`, reasoning that the mandate's price is paid in a world whose freight bill moved by 2,096.60. It did not move \u2014 89.8595 before and after, difference EXACTLY 0.00e+00. M54 measured the mandate's footprint as 'perfectly local' WITHIN one world; this measures the same claim ACROSS two, and a re-curation that moved a fifth of European crude demand left korea's gas mandate costing the same to the tenth decimal. That is what local means.",
+   "verdict": "held"
+  },
+  {
+   "instrument": "national",
+   "label": "the mandate's shadow price, referee gap",
+   "path": "shadow_price.referee_gap",
+   "before": 1.5142859410843812e-08,
+   "after": 7.866916007515101e-09,
+   "expectation": "unmoved",
+   "why": "an identity between a dual and a perturbation, not a level.",
+   "verdict": "held"
+  },
+  {
+   "instrument": "rolling",
+   "label": "implied hazard, arithmetic prediction",
+   "path": "threshold_predicted",
+   "before": 0.056945,
+   "after": 0.056945,
+   "expectation": "unmoved",
+   "why": "one month's cryo rent over the switchable tranche value \u2014 both inputs untouched by a crude re-curation.",
+   "verdict": "held"
+  }
+ ],
+ "counts": {
+  "held": 11,
+  "moved_as_predicted": 10,
+  "unexpected": 0
+ },
+ "iea_wide": {
+  "before": {
+   "total_in_window_mt": 81.32727959999997,
+   "min_utilization": 1.0,
+   "mix": {
+    "crude_oil": 61.81621293333331,
+    "grain": 9.38333333333333,
+    "lng": 10.127733333333323
+   },
+   "european_draw_mt": 12.9582,
+   "european_stores": {
+    "europe_nw/strategic": 5.307153236052468,
+    "europe_med/strategic": 3.535928642977442,
+    "europe_med/terminal_tanks": 2.2713918840424805,
+    "united_kingdom/strategic": 0.9876653614940518,
+    "turkey/strategic": 0.7243054365761908,
+    "norway/strategic": 0.13172372449364597
+   },
+   "asian_draw_mt": 52.1135
+  },
+  "after": {
+   "total_in_window_mt": 56.23969391768979,
+   "min_utilization": 0.14602931175219905,
+   "mix": {
+    "crude_oil": 36.72862725102314,
+    "grain": 9.38333333333333,
+    "lng": 10.127733333333323
+   },
+   "european_draw_mt": 27.6995,
+   "european_stores": {
+    "europe_nw/emergency": 9.979205318028512,
+    "europe_med/emergency": 7.910772534490484,
+    "europe_nw/commercial": 4.147174220548585,
+    "europe_med/commercial": 2.76477290475804,
+    "europe_med/terminal_tanks": 2.2713918840424805,
+    "united_kingdom/strategic": 0.3354523347283198,
+    "turkey/strategic": 0.2460043241653782,
+    "norway/strategic": 0.0447388686929967
+   },
+   "asian_draw_mt": 37.8438
+  }
+ },
+ "standing_identities": {
+  "clock_neutrality_freight_gap": 180.5252724998827,
+  "clock_neutrality_status": "EXPIRED since Phase 6 \u2014 M24's precondition was 'no store may move', and cycle stores move by design. Not a regression.",
+  "cycle_stores": [
+   "united_states/grain/all_positions",
+   "japan/lng/terminal_tanks",
+   "south_korea/lng/terminal_tanks"
+  ],
+  "freight_timed": 12307.365415239881,
+  "freight_flat": 12126.840142739999,
+  "carrying_charge": 24048.894464831574,
+  "price_referee_worst_gap": 1.4064212017217415e-09,
+  "prices_checked": 73,
+  "prices_disagreeing": 0,
+  "kinks": 0
+ },
+ "census_comparison": {
+  "leaves_before": 83,
+  "leaves_after": 82,
+  "top": [
+   {
+    "rank": 1,
+    "rank_before": 8,
+    "name": "north_africa.production.lng",
+    "value": 13.4908,
+    "leverage": 373.3137298565998,
+    "leverage_before": 724.2017225965683
+   },
+   {
+    "rank": 2,
+    "rank_before": 9,
+    "name": "turkey.consumption.lng",
+    "value": 11.2423,
+    "leverage": 322.5376761845764,
+    "leverage_before": 615.3813158472476
+   },
+   {
+    "rank": 3,
+    "rank_before": 1,
+    "name": "norway.production.crude_oil",
+    "value": 89.6317,
+    "leverage": 213.22616629037657,
+    "leverage_before": 6829.479513311904
+   },
+   {
+    "rank": 4,
+    "rank_before": 15,
+    "name": "norway.production.lng",
+    "value": 4.4969,
+    "leverage": 124.72333015582262,
+    "leverage_before": 242.36951497077098
+   },
+   {
+    "rank": 5,
+    "rank_before": 3,
+    "name": "united_kingdom.production.crude_oil",
+    "value": 34.8568,
+    "leverage": 85.98971924137004,
+    "leverage_before": 2661.1341584173642
+   },
+   {
+    "rank": 6,
+    "rank_before": 4,
+    "name": "india.production.crude_oil",
+    "value": 34.8568,
+    "leverage": 58.063179600037984,
+    "leverage_before": 2624.671189894725
+   },
+   {
+    "rank": 7,
+    "rank_before": 6,
+    "name": "australia.production.crude_oil",
+    "value": 14.9386,
+    "leverage": 47.98160176201782,
+    "leverage_before": 1147.6163058063757
+   },
+   {
+    "rank": 8,
+    "rank_before": 19,
+    "name": "brazil.consumption.lng",
+    "value": 1.499,
+    "leverage": 41.40975192733458,
+    "leverage_before": 80.97815447478933
+   },
+   {
+    "rank": 9,
+    "rank_before": 20,
+    "name": "mexico.consumption.lng",
+    "value": 1.499,
+    "leverage": 38.68759790734475,
+    "leverage_before": 78.25600045480678
+   },
+   {
+    "rank": 10,
+    "rank_before": 7,
+    "name": "europe_med.production.crude_oil",
+    "value": 9.9591,
+    "leverage": 27.77576104569016,
+    "leverage_before": 760.8174592125652
+   },
+   {
+    "rank": 11,
+    "rank_before": 14,
+    "name": "iraq.consumption.grain",
+    "value": 5.0,
+    "leverage": 21.650381716681295,
+    "leverage_before": 267.07620312726795
+   },
+   {
+    "rank": 12,
+    "rank_before": 23,
+    "name": "argentina.consumption.lng",
+    "value": 0.7495,
+    "leverage": 20.948706129165657,
+    "leverage_before": 40.96407240002736
+   },
+   {
+    "rank": 13,
+    "rank_before": 2,
+    "name": "argentina.production.crude_oil",
+    "value": 39.8363,
+    "leverage": 20.71347779368807,
+    "leverage_before": 2954.5086215921838
+   },
+   {
+    "rank": 14,
+    "rank_before": 24,
+    "name": "australia.consumption.grain",
+    "value": 8.0,
+    "leverage": 17.299674558322295,
+    "leverage_before": 17.299674558344122
+   },
+   {
+    "rank": 15,
+    "rank_before": 11,
+    "name": "turkey.production.crude_oil",
+    "value": 4.9795,
+    "leverage": 12.482353325831355,
+    "leverage_before": 378.9626054897526
+   }
+  ],
+  "inert_before": 47,
+  "inert_after": 51,
+  "became_load_bearing": [],
+  "became_inert": [
+   "china.tranches.lng.switchable.value",
+   "india.tranches.lng.switchable.value",
+   "japan.tranches.lng.switchable.value",
+   "south_korea.tranches.lng.switchable.value"
+  ],
+  "reading": "almost everything got LESS load-bearing because the 2026 shock stopped going short, not because the figures improved; shortage was what priced these perturbations. The next census needs a shocked world that still produces a gap."
+ }
+}

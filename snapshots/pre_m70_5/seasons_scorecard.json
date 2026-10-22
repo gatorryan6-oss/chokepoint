@@ -1,0 +1,210 @@
+{
+ "what": "M32 \u2014 the seasons backtest: the baseline's own cycle scored like-with-like, the sensitivities, and the window sweep",
+ "built_with": "tools/m32_seasons.py",
+ "us_grain_cycle": {
+  "monthly_closing_path_mt": [
+   299.84,
+   256.65,
+   215.0,
+   177.65,
+   142.34,
+   117.37,
+   97.32,
+   69.26,
+   141.01,
+   309.78,
+   377.04,
+   343.86
+  ],
+  "points": {
+   "Mar 1 2026": {
+    "period_closing": 2,
+    "observed_mt": 264.488,
+    "model_mt": 256.651,
+    "error_pct": -3.0
+   },
+   "Jun 1 2026": {
+    "period_closing": 5,
+    "observed_mt": 159.404,
+    "model_mt": 142.338,
+    "error_pct": -10.7
+   },
+   "Sep 1 2025": {
+    "period_closing": 8,
+    "observed_mt": 96.559,
+    "model_mt": 69.26,
+    "error_pct": -28.3
+   },
+   "Dec 1 2025": {
+    "period_closing": 11,
+    "observed_mt": 383.542,
+    "model_mt": 377.042,
+    "error_pct": -1.7
+   }
+  },
+  "trough_month": 8,
+  "peak_month": 11,
+  "amplitude_model_mt": 307.78,
+  "amplitude_observed_quarterly_mt": 286.98,
+  "amplitude_ratio": 1.0725,
+  "caveats": [
+   "the Mar-1 point is PARTIALLY CONSTRAINED: the store's opening interpolates the Dec-1 and Mar-1 readings, so agreement there is earned only against the interpolation's linearity",
+   "the model's one silo also bridges the WORLD's seasons (non-US harvests are unprofiled for want of sourced silo peaks), so a somewhat DEEPER drawdown than observed is structural, not a surprise"
+  ]
+ },
+ "lng_cycles": {
+  "japan": {
+   "monthly_closing_path_mt": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.69,
+    5.31
+   ],
+   "observed_vs_model": {
+    "month_1": {
+     "observed_mt": 4.694,
+     "model_mt": 0.0
+    },
+    "month_2": {
+     "observed_mt": 4.803,
+     "model_mt": 0.0
+    },
+    "month_3": {
+     "observed_mt": 4.894,
+     "model_mt": 0.0
+    }
+   },
+   "finding": "the model DUMPS the opening stock at the first opportunity and rebuilds at the last month the closing bound allows; reality holds through winter. The same mechanism M25 measured on the SPR: waiting pays only when the month-on-month price rise covers the carry, and cryogenic carry (17.25/t-month) dwarfs this baseline's gradients. A riskless model holds stock for arbitrage or a bound, never for fear; the gap between these rows is the price of assuming away the tail."
+  },
+  "south_korea": {
+   "monthly_closing_path_mt": [
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    1.13,
+    4.9
+   ],
+   "observed_vs_model": {
+    "month_1": {
+     "observed_mt": 3.201,
+     "model_mt": 1.128
+    },
+    "month_2": {
+     "observed_mt": 2.706,
+     "model_mt": 1.128
+    },
+    "month_3": {
+     "observed_mt": 2.439,
+     "model_mt": 1.128
+    }
+   },
+   "finding": "the model DUMPS the opening stock at the first opportunity and rebuilds at the last month the closing bound allows; reality holds through winter. The same mechanism M25 measured on the SPR: waiting pays only when the month-on-month price rise covers the carry, and cryogenic carry (17.25/t-month) dwarfs this baseline's gradients. A riskless model holds stock for arbitrage or a bound, never for fear; the gap between these rows is the price of assuming away the tail."
+  }
+ },
+ "sensitivity": {
+  "base": {
+   "grain_trough_month": 8,
+   "grain_amplitude_ratio": 1.0725,
+   "no_month_short": true,
+   "japan_tank_empty_by_end_feb": true
+  },
+  "cases": {
+   "grain_carry_+20%": {
+    "grain_trough_month": 8,
+    "grain_amplitude_ratio": 1.0771,
+    "no_month_short": true,
+    "japan_tank_empty_by_end_feb": true,
+    "flips": []
+   },
+   "grain_carry_-20%": {
+    "grain_trough_month": 8,
+    "grain_amplitude_ratio": 1.0713,
+    "no_month_short": true,
+    "japan_tank_empty_by_end_feb": true,
+    "flips": []
+   },
+   "lng_carry_+20%": {
+    "grain_trough_month": 8,
+    "grain_amplitude_ratio": 1.0725,
+    "no_month_short": true,
+    "japan_tank_empty_by_end_feb": true,
+    "flips": []
+   },
+   "lng_carry_-20%": {
+    "grain_trough_month": 8,
+    "grain_amplitude_ratio": 1.0725,
+    "no_month_short": true,
+    "japan_tank_empty_by_end_feb": true,
+    "flips": []
+   },
+   "harvest_amplitude_+20%": {
+    "grain_trough_month": 8,
+    "grain_amplitude_ratio": 1.1315,
+    "no_month_short": true,
+    "japan_tank_empty_by_end_feb": true,
+    "flips": []
+   },
+   "harvest_amplitude_-20%": {
+    "grain_trough_month": 8,
+    "grain_amplitude_ratio": 0.877,
+    "no_month_short": true,
+    "japan_tank_empty_by_end_feb": true,
+    "flips": []
+   }
+  }
+ },
+ "window_sweep": {
+  "note": "the frozen hormuz_2026_contested ops, values untouched, four months long, landed at five different starting months \u2014 no authorisation, so this is the shock alone. Before the seasons every window was the same window.",
+  "sweep": {
+   "months_1-4": {
+    "unmet_total_mt": 54.328,
+    "unmet_by_commodity": {
+     "crude_oil": 39.193,
+     "lng": 15.135
+    }
+   },
+   "months_3-6": {
+    "unmet_total_mt": 8.178,
+    "unmet_by_commodity": {
+     "lng": 8.178
+    }
+   },
+   "months_5-8": {
+    "unmet_total_mt": 6.219,
+    "unmet_by_commodity": {
+     "lng": 6.219
+    }
+   },
+   "months_7-10": {
+    "unmet_total_mt": 6.219,
+    "unmet_by_commodity": {
+     "lng": 6.219
+    }
+   },
+   "months_9-12": {
+    "unmet_total_mt": 6.219,
+    "unmet_by_commodity": {
+     "lng": 6.219
+    }
+   }
+  },
+  "worst_window": "months_1-4",
+  "best_window": "months_5-8",
+  "spread_mt": 48.109
+ }
+}

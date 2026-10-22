@@ -1793,8 +1793,9 @@
             "initial": {
               "value": 0.7257,
               "src": "gie_alsi",
-              "note": "1,727.80 thousand m3 of LNG in tank on gas day 2025-12-31 (GIE ALSI, summed over this node's countries by the M28 map) x 0.42 t/m3 - the January 1 opening under this calendar origin. A FLOOR store: the stock is held, not cycled (M70; no seasonal argument was made for it)."
-            }
+              "note": "1,727.80 thousand m3 of LNG in tank on gas day 2025-12-31 (GIE ALSI, summed over this node's countries by the M28 map) x 0.42 t/m3 - the January 1 opening under this calendar origin. A CYCLE store (M70.5, the human's choice at M70's stop): ALSI's daily series shows the seasonal swing JODI's monthly series showed for japan and korea - working stock with a seasonal job, drawn through winter and rebuilt by autumn, closing >= opening. M70 wrote it as a FLOOR and measured the consequence: 2.04 Mt frozen in the tanks the world pre-builds in, counted as precaution by the fear extraction (implied p 0.174 -> 0.059)."
+            },
+            "boundary": "cycle"
           }
         ]
       },
@@ -2014,8 +2015,9 @@
             "initial": {
               "value": 1.3152,
               "src": "gie_alsi",
-              "note": "3,131.31 thousand m3 of LNG in tank on gas day 2025-12-31 (GIE ALSI, summed over this node's countries by the M28 map) x 0.42 t/m3 - the January 1 opening under this calendar origin. A FLOOR store: the stock is held, not cycled (M70; no seasonal argument was made for it)."
-            }
+              "note": "3,131.31 thousand m3 of LNG in tank on gas day 2025-12-31 (GIE ALSI, summed over this node's countries by the M28 map) x 0.42 t/m3 - the January 1 opening under this calendar origin. A CYCLE store (M70.5, the human's choice at M70's stop): ALSI's daily series shows the seasonal swing JODI's monthly series showed for japan and korea - working stock with a seasonal job, drawn through winter and rebuilt by autumn, closing >= opening. M70 wrote it as a FLOOR and measured the consequence: 2.04 Mt frozen in the tanks the world pre-builds in, counted as precaution by the fear extraction (implied p 0.174 -> 0.059)."
+            },
+            "boundary": "cycle"
           }
         ],
         "grain": [

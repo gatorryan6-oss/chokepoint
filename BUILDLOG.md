@@ -7608,3 +7608,17 @@ STOPS HERE for the human's confirmation before Phase 13.**
     command line mangled by quoting left no log and touched no file;
     the second is a Python driver that writes its own markers. Logged
     because the quiet failure is the kind this project hunts.
+
+
+## 2026-10-21 — M70's stop answered (the human's choice, recorded; no milestone)
+
+- **The human chose CYCLE (2026-10-21): the two European LNG openings
+  (europe_nw 0.7257 Mt, europe_med 1.3152 Mt, GIE ALSI gas day
+  2025-12-31) become CYCLE stores — working stock with a seasonal job,
+  closing >= opening, never counted as precaution — on the same argument
+  M31 made for japan and korea from JODI's monthly series: ALSI's daily
+  series shows the seasonal swing.** M70.5 flips the two stores,
+  regenerates every scorecard, re-pins the four tripwires against the
+  chosen world, and writes the producer `tranche_sensitivity.json` never
+  had.
+- Open bugs: none new.

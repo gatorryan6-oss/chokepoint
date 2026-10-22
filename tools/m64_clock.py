@@ -4,7 +4,8 @@ M24 measured that the static world and the twelve-month world give the
 same freight answer, and recorded it per scenario in
 `snapshots/clock_neutrality.json`. Its precondition was stated in as
 many words: **"no store may move"**. Phase 6 broke that precondition on
-purpose — three CYCLE stores exist whose entire job is to move stock
+purpose — CYCLE stores exist whose entire job is to move stock (three at
+Phase 6; M70.5 made the two European LNG tanks cycle stores too)
 across months, and `World.collapsed()` strips the seasons as well — so
 M58 re-read the identity, found a freight gap of 182.3, and wrote it up
 as EXPIRED. Nothing was ever checking it.
@@ -28,7 +29,7 @@ plus two named, quantified mechanisms:
 
     freight(seasonal, 12 months) - freight(static)
         = 0                     <- the clock alone
-        + cycle stores          <- the three Phase 6 stores that move
+        + cycle stores          <- the Phase 6 stores (and M70.5's two) that move
         + seasons               <- the profiles, which collapsed() strips
 
 This writes that decomposition, and — because M24's per-scenario table

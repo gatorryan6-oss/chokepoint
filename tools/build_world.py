@@ -2506,9 +2506,22 @@ def _lng_stores():
                                  "over this node's countries by the M28 "
                                  f"map) x {LNG_DENSITY_T_PER_M3} t/m3 - the "
                                  "January 1 opening under this calendar "
-                                 "origin. A FLOOR store: the stock is held, "
-                                 "not cycled (M70; no seasonal argument "
-                                 "was made for it).")
+                                 "origin. A CYCLE store (M70.5, the "
+                                 "human's choice at M70's stop): ALSI's "
+                                 "daily series shows the seasonal swing "
+                                 "JODI's monthly series showed for japan "
+                                 "and korea - working stock with a "
+                                 "seasonal job, drawn through winter and "
+                                 "rebuilt by autumn, closing >= opening. "
+                                 "M70 wrote it as a FLOOR and measured "
+                                 "the consequence: 2.04 Mt frozen in the "
+                                 "tanks the world pre-builds in, counted "
+                                 "as precaution by the fear extraction "
+                                 "(implied p 0.174 -> 0.059).")
+            # The sourced daily stock series is the seasonal gradient the
+            # boundary rule requires (M29's decision), exactly as for the
+            # two JODI-opened stores above.
+            store["boundary"] = "cycle"
         else:
             store["initial"] = q(0.0, "derived",
                                  "no inventory reading retrieved — empty "

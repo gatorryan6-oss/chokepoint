@@ -1,5 +1,5 @@
 {
-  "carrying_charge": 24517.356253490176,
+  "carrying_charge": 24341.286109735807,
   "census": {
     "azmoe_btc_2026": 1,
     "aztransit_rail_2026": 1,
@@ -45,23 +45,23 @@
   "flows": {
     "argentina__brazil|lng": 1.0,
     "australia__china|grain": 1.522283333333337,
-    "australia__china|lng": 4.777300104786956,
+    "australia__china|lng": 3.7369970268158945,
     "australia__india|crude_oil": 6.402299999999993,
-    "australia__japan|lng": 36.356589388105995,
+    "australia__japan|lng": 38.397489388105996,
     "australia__south_korea|grain": 0.09583333333333277,
-    "australia__south_korea|lng": 31.067627430123252,
+    "australia__south_korea|lng": 30.067030508094316,
     "australia__southeast_asia|crude_oil": 22.9059,
     "australia__southeast_asia|grain": 18.38188333333334,
     "brazil__southeast_asia|grain": 1.2320249999999962,
-    "brazil__united_states|lng": 2.9,
+    "brazil__united_states|lng": 2.8999999999999995,
     "canada__china|grain": 18.915749999999992,
     "canada__europe_nw|crude_oil": 82.68610000000012,
-    "canada__europe_nw|grain": 0.4833333330067422,
+    "canada__europe_nw|grain": 0.48333333369875064,
     "canada__europe_nw|lng": 0.18737499999999999,
     "canada__japan|grain": 37.15416666666667,
     "canada__japan|lng": 2.061125,
     "canada__united_states__pipe|crude_oil": 70.80389999999986,
-    "canada__united_states|grain": 33.32824999967339,
+    "canada__united_states|grain": 33.328250000365394,
     "caspian__china__pipe|crude_oil": 17.5,
     "caspian__china|crude_oil": 0.18666666666666668,
     "caspian__china|grain": 0.9333333333333336,
@@ -75,7 +75,7 @@
     "europe_med__north_africa|crude_oil": 53.87589999999998,
     "europe_med__north_africa|lng": 0.37475,
     "europe_med__turkey|crude_oil": 20.608625000000018,
-    "europe_med__turkey|lng": 4.7776272785606615,
+    "europe_med__turkey|lng": 2.7367272785606613,
     "iran__india|grain": 10.549999999999999,
     "iran__southeast_asia|crude_oil": 96.52640000000002,
     "iraq__europe_med|crude_oil": 57.930199999999935,
@@ -96,23 +96,23 @@
     "oman__india|grain": 0.5386666666666525,
     "oman__india|lng": 11.616999999999997,
     "qatar__china|crude_oil": 53.25060000000001,
-    "qatar__china|lng": 47.38015818525427,
+    "qatar__china|lng": 48.9158354221608,
     "qatar__europe_med|grain": 0.7999999999999999,
-    "qatar__europe_med|lng": 11.967285844423895,
+    "qatar__europe_med|lng": 8.611185844423893,
     "qatar__india|lng": 9.0052,
-    "qatar__south_korea|lng": 8.093314279835521,
+    "qatar__south_korea|lng": 8.598537042928992,
     "russia__china__pipe|crude_oil": 30.0,
     "russia__china|grain": 4.928633333333315,
     "russia__europe_nw__pipe|crude_oil": 49.79999999999999,
-    "russia__europe_nw|grain": 8.274750000326593,
+    "russia__europe_nw|grain": 8.274749999634585,
     "russia__europe_nw|lng": 1.4982916666666668,
     "russia__india|grain": 9.754908333333324,
     "russia__japan|crude_oil": 229.29129999999998,
-    "russia__japan|lng": 25.381085611893997,
+    "russia__japan|lng": 23.340185611893997,
     "russia__north_africa|grain": 23.46109166666667,
     "russia__north_africa|lng": 4.122250000000001,
     "russia__turkey|grain": 1.1999999999999984,
-    "russia__turkey|lng": 7.2223727214393385,
+    "russia__turkey|lng": 9.263272721439339,
     "russia__ukraine__pipe|crude_oil": 6.012300000000002,
     "saudi_arabia__china|crude_oil": 120.0696000000001,
     "saudi_arabia__europe_med|grain": 0.334341666666667,
@@ -122,8 +122,8 @@
     "south_africa__east_africa|crude_oil": 26.445999999999994,
     "south_africa__east_africa|grain": 0.4500000000000004,
     "southeast_asia__china|grain": 2.7333333333333325,
-    "southeast_asia__china|lng": 11.548941709958775,
-    "southeast_asia__south_korea|lng": 6.588558290041227,
+    "southeast_asia__china|lng": 11.05356755102331,
+    "southeast_asia__south_korea|lng": 7.083932448976693,
     "uae__china|crude_oil": 142.4424,
     "uae__india|grain": 2.0,
     "uae__india|lng": 5.846000000000001,
@@ -132,8 +132,8 @@
     "ukraine__southeast_asia|grain": 14.886091666666667,
     "united_kingdom__europe_nw|grain": 5.800000000000001,
     "united_kingdom__europe_nw|lng": 8.1694,
-    "united_states__europe_med|lng": 30.434591434136763,
-    "united_states__europe_nw|lng": 65.69313333333332,
+    "united_states__europe_med|lng": 31.749791434136764,
+    "united_states__europe_nw|lng": 65.69313333333334,
     "united_states__mexico|crude_oil": 0.5744999999999933,
     "united_states__mexico|grain": 42.89999999999999,
     "united_states__mexico|lng": 0.39999999999999997,
@@ -152,7 +152,7 @@
     "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
     "tie_broken": true,
     "world": "data/world.json",
-    "world_sha256": "d6d1faa280cc84f01096f5ad81a727e275bc7f31eccecb162e9435e8bdd661eb"
+    "world_sha256": "ab81a8a1463cee916e1caca687105aaae3786a842505cbfe4a0232bcf49de008"
   },
   "period_flows": {
     "argentina__brazil|lng|1": 0.08333333333333333,
@@ -173,8 +173,7 @@
     "australia__china|lng|1": 2.9410881399999997,
     "australia__china|lng|5": 0.10402336210302465,
     "australia__china|lng|6": 0.6290573253839908,
-    "australia__china|lng|7": 0.7302329827020744,
-    "australia__china|lng|9": 0.3728982945978676,
+    "australia__china|lng|7": 0.06282819932887929,
     "australia__india|crude_oil|1": 0.5335249999999996,
     "australia__india|crude_oil|10": 0.5335249999999996,
     "australia__india|crude_oil|11": 0.5335249999999996,
@@ -188,21 +187,21 @@
     "australia__india|crude_oil|8": 0.5335249999999996,
     "australia__india|crude_oil|9": 0.5335249999999996,
     "australia__japan|lng|1": 1.0224996991691722,
-    "australia__japan|lng|10": 2.5210851750000005,
-    "australia__japan|lng|11": 5.02533999321812,
+    "australia__japan|lng|10": 3.016459333935466,
+    "australia__japan|lng|11": 5.530562756311591,
     "australia__japan|lng|12": 5.8631848755136975,
     "australia__japan|lng|2": 3.8621892449507365,
     "australia__japan|lng|3": 3.254510738938286,
     "australia__japan|lng|4": 2.8568348662372256,
     "australia__japan|lng|5": 2.5192356962303095,
     "australia__japan|lng|6": 2.32092941211601,
-    "australia__japan|lng|7": 2.368058383964593,
+    "australia__japan|lng|7": 3.035463167337788,
     "australia__japan|lng|8": 2.3634994473657165,
-    "australia__japan|lng|9": 2.379221855402133,
+    "australia__japan|lng|9": 2.7521201500000005,
     "australia__south_korea|grain|12": 0.09583333333333277,
     "australia__south_korea|lng|1": 0.9090374171803646,
-    "australia__south_korea|lng|10": 3.599723158333333,
-    "australia__south_korea|lng|11": 1.0954683401152137,
+    "australia__south_korea|lng|10": 3.1043489993978675,
+    "australia__south_korea|lng|11": 0.5902455770217427,
     "australia__south_korea|lng|12": 0.25762345781963614,
     "australia__south_korea|lng|2": 2.258619088382597,
     "australia__south_korea|lng|3": 2.8662975943950477,
@@ -243,8 +242,8 @@
     "brazil__united_states|lng|4": 0.24166666666666664,
     "brazil__united_states|lng|5": 0.24166666666666664,
     "brazil__united_states|lng|6": 0.24166666666666664,
-    "brazil__united_states|lng|7": 0.36966188329347116,
-    "brazil__united_states|lng|8": 0.9090714500398622,
+    "brazil__united_states|lng|7": 1.0370666666666666,
+    "brazil__united_states|lng|8": 0.24166666666666664,
     "brazil__united_states|lng|9": 0.17126666666666657,
     "canada__china|grain|1": 3.3503666666666665,
     "canada__china|grain|10": 1.2945249999999981,
@@ -309,7 +308,7 @@
     "canada__united_states|grain|1": 8.2212,
     "canada__united_states|grain|10": 1.3903583333333311,
     "canada__united_states|grain|11": 1.2320249999999962,
-    "canada__united_states|grain|2": 7.398499999673411,
+    "canada__united_states|grain|2": 7.398500000365419,
     "canada__united_states|grain|3": 5.8551666666666655,
     "canada__united_states|grain|4": 1.5634999999999992,
     "canada__united_states|grain|5": 1.5634999999999992,
@@ -432,12 +431,11 @@
     "europe_med__turkey|crude_oil|7": 1.5451833333333354,
     "europe_med__turkey|crude_oil|8": 1.5451833333333354,
     "europe_med__turkey|crude_oil|9": 2.011933333333331,
-    "europe_med__turkey|lng|10": 0.7552233056237722,
-    "europe_med__turkey|lng|11": 0.5052227630934718,
+    "europe_med__turkey|lng|10": 0.2598491466883064,
     "europe_med__turkey|lng|12": 1.0,
-    "europe_med__turkey|lng|7": 0.7423745989549926,
+    "europe_med__turkey|lng|7": 0.0749698155817975,
     "europe_med__turkey|lng|8": 1.0,
-    "europe_med__turkey|lng|9": 0.7748066108884251,
+    "europe_med__turkey|lng|9": 0.40190831629055757,
     "iran__india|grain|1": 0.8791666666666667,
     "iran__india|grain|10": 0.8791666666666667,
     "iran__india|grain|11": 0.8791666666666667,
@@ -652,12 +650,12 @@
     "qatar__china|crude_oil|8": 4.43755,
     "qatar__china|crude_oil|9": 4.43755,
     "qatar__china|lng|10": 5.870033333333333,
-    "qatar__china|lng|11": 4.042548185948547,
+    "qatar__china|lng|11": 3.537325422855077,
     "qatar__china|lng|2": 4.104815706666667,
     "qatar__china|lng|3": 5.098732288938285,
     "qatar__china|lng|4": 3.577683637903892,
     "qatar__china|lng|5": 3.790537231230309,
-    "qatar__china|lng|6": 3.2857078012332384,
+    "qatar__china|lng|6": 5.326607801233239,
     "qatar__china|lng|7": 5.870033333333333,
     "qatar__china|lng|8": 5.870033333333333,
     "qatar__china|lng|9": 5.870033333333333,
@@ -673,12 +671,12 @@
     "qatar__europe_med|grain|7": 0.06666666666666667,
     "qatar__europe_med|grain|8": 0.06666666666666667,
     "qatar__europe_med|grain|9": 0.06666666666666667,
-    "qatar__europe_med|lng|1": 2.8703916428470233,
+    "qatar__europe_med|lng|1": 1.5551916428470234,
     "qatar__europe_med|lng|2": 1.3694218275492636,
     "qatar__europe_med|lng|3": 0.7713010443950479,
     "qatar__europe_med|lng|4": 2.292349695429441,
     "qatar__europe_med|lng|5": 2.0794961021030236,
-    "qatar__europe_med|lng|6": 2.5843255321000944,
+    "qatar__europe_med|lng|6": 0.5434255321000938,
     "qatar__india|lng|1": 0.7504333333333333,
     "qatar__india|lng|10": 0.7504333333333333,
     "qatar__india|lng|11": 1.5008666666666666,
@@ -690,7 +688,7 @@
     "qatar__india|lng|7": 0.7504333333333333,
     "qatar__india|lng|8": 0.7504333333333333,
     "qatar__india|lng|9": 0.7504333333333333,
-    "qatar__south_korea|lng|11": 1.0770518140514524,
+    "qatar__south_korea|lng|11": 1.5822745771449234,
     "qatar__south_korea|lng|12": 6.620466666666666,
     "qatar__south_korea|lng|2": 0.3957957991174026,
     "russia__china__pipe|crude_oil|1": 2.5,
@@ -732,7 +730,7 @@
     "russia__europe_nw|grain|10": 1.0416666666666665,
     "russia__europe_nw|grain|11": 1.0416666666666665,
     "russia__europe_nw|grain|12": 1.0416666666666665,
-    "russia__europe_nw|grain|2": 0.4833333336599246,
+    "russia__europe_nw|grain|2": 0.48333333296791614,
     "russia__europe_nw|grain|3": 0.4833333333333334,
     "russia__europe_nw|grain|4": 0.4833333333333334,
     "russia__europe_nw|grain|5": 0.4833333333333334,
@@ -765,17 +763,17 @@
     "russia__japan|crude_oil|7": 19.10760833333333,
     "russia__japan|crude_oil|8": 19.10760833333333,
     "russia__japan|crude_oil|9": 19.10760833333333,
-    "russia__japan|lng|10": 2.628264972290439,
-    "russia__japan|lng|11": 2.3782644297601387,
+    "russia__japan|lng|10": 2.1328908133549733,
+    "russia__japan|lng|11": 1.873041666666667,
     "russia__japan|lng|12": 2.873041666666667,
     "russia__japan|lng|2": 1.873041666666667,
     "russia__japan|lng|3": 1.873041666666667,
     "russia__japan|lng|4": 1.873041666666667,
     "russia__japan|lng|5": 1.873041666666667,
     "russia__japan|lng|6": 1.873041666666667,
-    "russia__japan|lng|7": 2.6154162656216595,
+    "russia__japan|lng|7": 1.9480114822484644,
     "russia__japan|lng|8": 2.873041666666667,
-    "russia__japan|lng|9": 2.647848277555092,
+    "russia__japan|lng|9": 2.2749499829572244,
     "russia__north_africa|grain|1": 0.7145833333333336,
     "russia__north_africa|grain|10": 2.187725000000001,
     "russia__north_africa|grain|11": 2.346058333333336,
@@ -812,15 +810,15 @@
     "russia__turkey|grain|8": 0.09999999999999987,
     "russia__turkey|grain|9": 0.09999999999999987,
     "russia__turkey|lng|1": 1.0,
-    "russia__turkey|lng|10": 0.24477669437622784,
-    "russia__turkey|lng|11": 0.4947772369065282,
+    "russia__turkey|lng|10": 0.7401508533116936,
+    "russia__turkey|lng|11": 1.0,
     "russia__turkey|lng|2": 1.0,
     "russia__turkey|lng|3": 1.0,
     "russia__turkey|lng|4": 1.0,
     "russia__turkey|lng|5": 1.0,
     "russia__turkey|lng|6": 1.0,
-    "russia__turkey|lng|7": 0.2576254010450074,
-    "russia__turkey|lng|9": 0.22519338911157494,
+    "russia__turkey|lng|7": 0.9250301844182025,
+    "russia__turkey|lng|9": 0.5980916837094424,
     "russia__ukraine__pipe|crude_oil|1": 0.501025,
     "russia__ukraine__pipe|crude_oil|10": 0.501025,
     "russia__ukraine__pipe|crude_oil|11": 0.501025,
@@ -894,7 +892,7 @@
     "southeast_asia__china|grain|1": 1.3666666666666663,
     "southeast_asia__china|grain|2": 1.3666666666666663,
     "southeast_asia__china|lng|1": 1.5114583333333336,
-    "southeast_asia__china|lng|10": 1.5114583333333336,
+    "southeast_asia__china|lng|10": 1.016084174397868,
     "southeast_asia__china|lng|3": 0.026978477728381467,
     "southeast_asia__china|lng|4": 1.1360590754294417,
     "southeast_asia__china|lng|5": 1.5114583333333336,
@@ -902,6 +900,7 @@
     "southeast_asia__china|lng|7": 1.5114583333333336,
     "southeast_asia__china|lng|8": 1.3171541568009508,
     "southeast_asia__china|lng|9": 1.5114583333333336,
+    "southeast_asia__south_korea|lng|10": 0.49537415893546566,
     "southeast_asia__south_korea|lng|11": 1.5114583333333336,
     "southeast_asia__south_korea|lng|12": 1.5114583333333336,
     "southeast_asia__south_korea|lng|2": 1.5114583333333336,
@@ -1002,21 +1001,21 @@
     "united_kingdom__europe_nw|lng|7": 0.6807833333333333,
     "united_kingdom__europe_nw|lng|8": 0.6807833333333333,
     "united_kingdom__europe_nw|lng|9": 0.6807833333333333,
-    "united_states__europe_med|lng|10": 3.744122968802519,
-    "united_states__europe_med|lng|11": 3.7529894643566495,
-    "united_states__europe_med|lng|12": 3.5484267455006577,
+    "united_states__europe_med|lng|10": 3.7206721097675857,
+    "united_states__europe_med|lng|11": 3.181492787439895,
+    "united_states__europe_med|lng|12": 3.4176742814523453,
     "united_states__europe_med|lng|2": 1.6987063318520643,
     "united_states__europe_med|lng|3": 2.6486374550924485,
     "united_states__europe_med|lng|4": 1.2457033466792433,
     "united_states__europe_med|lng|5": 1.3388590925235984,
-    "united_states__europe_med|lng|6": 0.5689844288162464,
-    "united_states__europe_med|lng|7": 3.7436872932274445,
-    "united_states__europe_med|lng|8": 3.735634138617822,
+    "united_states__europe_med|lng|6": 2.609884428816247,
+    "united_states__europe_med|lng|7": 3.0762825098542494,
+    "united_states__europe_med|lng|8": 4.403038921991017,
     "united_states__europe_med|lng|9": 4.408840168668073,
-    "united_states__europe_nw|lng|1": 4.086349745622879,
-    "united_states__europe_nw|lng|10": 5.653585364530815,
-    "united_states__europe_nw|lng|11": 5.6447188689766845,
-    "united_states__europe_nw|lng|12": 5.849281587832676,
+    "united_states__europe_nw|lng|1": 3.3606497456228794,
+    "united_states__europe_nw|lng|10": 5.677036223565748,
+    "united_states__europe_nw|lng|11": 6.216215545893439,
+    "united_states__europe_nw|lng|12": 5.980034051880988,
     "united_states__europe_nw|lng|2": 5.417989911235371,
     "united_states__europe_nw|lng|3": 6.121609665566658,
     "united_states__europe_nw|lng|4": 6.3578384399731105,
@@ -1138,7 +1137,7 @@
     },
     "argentina|lng": {
       "determinate": true,
-      "price": 43.786741666666664
+      "price": 43.78674166666667
     },
     "australia|crude_oil": {
       "determinate": true,
@@ -1162,7 +1161,7 @@
     },
     "brazil|lng": {
       "determinate": true,
-      "price": 40.593241666666664
+      "price": 40.59324166666667
     },
     "canada|crude_oil": {
       "determinate": true,
@@ -1198,7 +1197,7 @@
     },
     "china|lng": {
       "determinate": true,
-      "price": 45.983797928611104
+      "price": 45.98379792861111
     },
     "east_africa|crude_oil": {
       "determinate": true,
@@ -1210,7 +1209,7 @@
     },
     "east_africa|lng": {
       "determinate": false,
-      "price": 31.555208333333326
+      "price": 31.555208333333322
     },
     "europe_med|crude_oil": {
       "determinate": true,
@@ -1222,7 +1221,7 @@
     },
     "europe_med|lng": {
       "determinate": true,
-      "price": 39.581531314149835
+      "price": 39.58153131414984
     },
     "europe_nw|crude_oil": {
       "determinate": true,
@@ -1234,7 +1233,7 @@
     },
     "europe_nw|lng": {
       "determinate": true,
-      "price": 38.93911887987955
+      "price": 38.93911887987956
     },
     "india|crude_oil": {
       "determinate": true,
@@ -1246,7 +1245,7 @@
     },
     "india|lng": {
       "determinate": true,
-      "price": 33.534299999999995
+      "price": 33.5343
     },
     "iran|crude_oil": {
       "determinate": true,
@@ -1258,7 +1257,7 @@
     },
     "iran|lng": {
       "determinate": false,
-      "price": 30.994399999999995
+      "price": 30.9944
     },
     "iraq|crude_oil": {
       "determinate": true,
@@ -1270,7 +1269,7 @@
     },
     "iraq|lng": {
       "determinate": false,
-      "price": 30.095966666666666
+      "price": 30.09596666666667
     },
     "japan|crude_oil": {
       "determinate": true,
@@ -1294,7 +1293,7 @@
     },
     "kuwait|lng": {
       "determinate": false,
-      "price": 30.168658333333326
+      "price": 30.168658333333337
     },
     "mexico|crude_oil": {
       "determinate": true,
@@ -1318,7 +1317,7 @@
     },
     "north_africa|lng": {
       "determinate": true,
-      "price": 38.59811666666666
+      "price": 38.598116666666655
     },
     "norway|crude_oil": {
       "determinate": true,
@@ -1330,7 +1329,7 @@
     },
     "norway|lng": {
       "determinate": false,
-      "price": 38.95224166666666
+      "price": 38.952241666666666
     },
     "oman|crude_oil": {
       "determinate": true,
@@ -1342,7 +1341,7 @@
     },
     "oman|lng": {
       "determinate": false,
-      "price": 31.119399999999995
+      "price": 31.1194
     },
     "qatar|crude_oil": {
       "determinate": true,
@@ -1354,7 +1353,7 @@
     },
     "qatar|lng": {
       "determinate": false,
-      "price": 30.567499999999995
+      "price": 30.5675
     },
     "russia|crude_oil": {
       "determinate": true,
@@ -1378,7 +1377,7 @@
     },
     "saudi_arabia|lng": {
       "determinate": false,
-      "price": 30.407816666666662
+      "price": 30.407816666666665
     },
     "south_africa|crude_oil": {
       "determinate": true,
@@ -1390,7 +1389,7 @@
     },
     "south_africa|lng": {
       "determinate": false,
-      "price": 28.86759166666666
+      "price": 28.86759166666667
     },
     "south_korea|crude_oil": {
       "determinate": true,
@@ -1438,7 +1437,7 @@
     },
     "uae|lng": {
       "determinate": false,
-      "price": 30.632499999999997
+      "price": 30.632500000000004
     },
     "ukraine|crude_oil": {
       "determinate": true,
@@ -1450,7 +1449,7 @@
     },
     "ukraine|lng": {
       "determinate": false,
-      "price": 36.05604999999999
+      "price": 36.056050000000006
     },
     "united_kingdom|crude_oil": {
       "determinate": true,
@@ -1462,7 +1461,7 @@
     },
     "united_kingdom|lng": {
       "determinate": true,
-      "price": 40.92064166666666
+      "price": 40.92064166666667
     },
     "united_states|crude_oil": {
       "determinate": true,
@@ -1474,7 +1473,7 @@
     },
     "united_states|lng": {
       "determinate": false,
-      "price": 29.18424166666666
+      "price": 29.18424166666667
     },
     "venezuela|crude_oil": {
       "determinate": true,
@@ -1486,7 +1485,7 @@
     },
     "venezuela|lng": {
       "determinate": false,
-      "price": 30.41604166666666
+      "price": 30.416041666666672
     },
     "west_africa|crude_oil": {
       "determinate": true,
@@ -1498,7 +1497,7 @@
     },
     "west_africa|lng": {
       "determinate": false,
-      "price": 30.28784166666666
+      "price": 30.28784166666667
     }
   },
   "production_used": {
@@ -1537,9 +1536,9 @@
     "oman|crude_oil": 38.3424,
     "oman|lng": 11.616999999999997,
     "qatar|crude_oil": 64.5846,
-    "qatar|lng": 76.44595830951368,
+    "qatar|lng": 75.1307583095137,
     "russia|crude_oil": 454.1336999999999,
-    "russia|grain": 101.51938333365992,
+    "russia|grain": 101.5193833329679,
     "russia|lng": 29.9795,
     "saudi_arabia|crude_oil": 464.5907,
     "south_africa|grain": 15.75,
@@ -1555,8 +1554,8 @@
     "united_kingdom|crude_oil": 28.826700000000006,
     "united_kingdom|grain": 12.0,
     "united_states|crude_oil": 676.719,
-    "united_states|grain": 443.4911666663401,
-    "united_states|lng": 99.42772476747011,
+    "united_states|grain": 443.49116666703213,
+    "united_states|lng": 100.74292476747011,
     "venezuela|crude_oil": 46.80759999999999,
     "west_africa|crude_oil": 59.256199999999865,
     "west_africa|grain": 11.500000000000002,
@@ -1597,7 +1596,7 @@
     "brazil|lng|terminal_tanks|4": 0.0,
     "brazil|lng|terminal_tanks|5": 0.0,
     "brazil|lng|terminal_tanks|6": 0.0,
-    "brazil|lng|terminal_tanks|7": 0.07549521662680447,
+    "brazil|lng|terminal_tanks|7": 0.7429,
     "brazil|lng|terminal_tanks|8": 0.7429,
     "brazil|lng|terminal_tanks|9": 0.6724999999999999,
     "china|crude_oil|commercial|1": 136.4256,
@@ -1637,17 +1636,17 @@
     "china|grain|carryover|8": 300.3,
     "china|grain|carryover|9": 300.3,
     "china|lng|terminal_tanks|1": 0.0,
-    "china|lng|terminal_tanks|10": 8.945594114051453,
+    "china|lng|terminal_tanks|10": 9.450816877144923,
     "china|lng|terminal_tanks|11": 6.9551462200000005,
     "china|lng|terminal_tanks|12": 0.0,
     "china|lng|terminal_tanks|2": 0.0,
     "china|lng|terminal_tanks|3": 0.0,
     "china|lng|terminal_tanks|4": 0.0,
     "china|lng|terminal_tanks|5": 0.0,
-    "china|lng|terminal_tanks|6": 0.3419218532838957,
-    "china|lng|terminal_tanks|7": 3.273254409319303,
-    "china|lng|terminal_tanks|8": 4.642454919453586,
-    "china|lng|terminal_tanks|9": 6.867660247384786,
+    "china|lng|terminal_tanks|6": 2.3828218532838967,
+    "china|lng|terminal_tanks|7": 4.646749625946109,
+    "china|lng|terminal_tanks|8": 6.0159501360803915,
+    "china|lng|terminal_tanks|9": 7.868257169413724,
     "europe_med|crude_oil|commercial|1": 18.6012,
     "europe_med|crude_oil|commercial|10": 18.6012,
     "europe_med|crude_oil|commercial|11": 18.6012,
@@ -1684,18 +1683,18 @@
     "europe_med|grain|carryover|7": 34.7,
     "europe_med|grain|carryover|8": 34.7,
     "europe_med|grain|carryover|9": 34.7,
-    "europe_med|lng|terminal_tanks|1": 1.3152,
-    "europe_med|lng|terminal_tanks|10": 1.9842736221284047,
-    "europe_med|lng|terminal_tanks|11": 2.0505475359516874,
+    "europe_med|lng|terminal_tanks|1": 0.0,
+    "europe_med|lng|terminal_tanks|10": 2.1813,
+    "europe_med|lng|terminal_tanks|11": 2.1813,
     "europe_med|lng|terminal_tanks|12": 1.3152,
-    "europe_med|lng|terminal_tanks|2": 1.3152,
-    "europe_med|lng|terminal_tanks|3": 1.3152,
-    "europe_med|lng|terminal_tanks|4": 1.3152,
-    "europe_med|lng|terminal_tanks|5": 1.3152,
-    "europe_med|lng|terminal_tanks|6": 1.3152,
-    "europe_med|lng|terminal_tanks|7": 1.3152,
-    "europe_med|lng|terminal_tanks|8": 1.3152,
-    "europe_med|lng|terminal_tanks|9": 2.1813,
+    "europe_med|lng|terminal_tanks|2": 0.0,
+    "europe_med|lng|terminal_tanks|3": 0.0,
+    "europe_med|lng|terminal_tanks|4": 0.0,
+    "europe_med|lng|terminal_tanks|5": 0.0,
+    "europe_med|lng|terminal_tanks|6": 0.0,
+    "europe_med|lng|terminal_tanks|7": 0.0,
+    "europe_med|lng|terminal_tanks|8": 0.6674047833731955,
+    "europe_med|lng|terminal_tanks|9": 1.906403077971063,
     "europe_nw|crude_oil|commercial|1": 27.9019,
     "europe_nw|crude_oil|commercial|10": 27.9019,
     "europe_nw|crude_oil|commercial|11": 27.9019,
@@ -1720,18 +1719,18 @@
     "europe_nw|crude_oil|emergency|7": 67.1394,
     "europe_nw|crude_oil|emergency|8": 67.1394,
     "europe_nw|crude_oil|emergency|9": 67.1394,
-    "europe_nw|lng|terminal_tanks|1": 0.7257,
-    "europe_nw|lng|terminal_tanks|10": 0.7257,
-    "europe_nw|lng|terminal_tanks|11": 0.7257,
+    "europe_nw|lng|terminal_tanks|1": 0.0,
+    "europe_nw|lng|terminal_tanks|10": 0.02345085903493338,
+    "europe_nw|lng|terminal_tanks|11": 0.5949475359516878,
     "europe_nw|lng|terminal_tanks|12": 0.7257,
-    "europe_nw|lng|terminal_tanks|2": 0.7257,
-    "europe_nw|lng|terminal_tanks|3": 0.7257,
-    "europe_nw|lng|terminal_tanks|4": 0.7257,
-    "europe_nw|lng|terminal_tanks|5": 0.7257,
-    "europe_nw|lng|terminal_tanks|6": 0.7257,
-    "europe_nw|lng|terminal_tanks|7": 0.7257,
-    "europe_nw|lng|terminal_tanks|8": 0.7257,
-    "europe_nw|lng|terminal_tanks|9": 0.7257,
+    "europe_nw|lng|terminal_tanks|2": 0.0,
+    "europe_nw|lng|terminal_tanks|3": 0.0,
+    "europe_nw|lng|terminal_tanks|4": 0.0,
+    "europe_nw|lng|terminal_tanks|5": 0.0,
+    "europe_nw|lng|terminal_tanks|6": 0.0,
+    "europe_nw|lng|terminal_tanks|7": 0.0,
+    "europe_nw|lng|terminal_tanks|8": 0.0,
+    "europe_nw|lng|terminal_tanks|9": 0.0,
     "india|crude_oil|strategic|1": 2.9195,
     "india|crude_oil|strategic|10": 2.9195,
     "india|crude_oil|strategic|11": 2.9195,
@@ -1988,36 +1987,36 @@
     "united_states|grain|all_positions|10": 309.78368466399047,
     "united_states|grain|all_positions|11": 377.04248333333334,
     "united_states|grain|all_positions|12": 343.8574,
-    "united_states|grain|all_positions|2": 256.65086666699324,
-    "united_states|grain|all_positions|3": 215.0022833336599,
-    "united_states|grain|all_positions|4": 177.64536666699323,
-    "united_states|grain|all_positions|5": 142.33845000032656,
+    "united_states|grain|all_positions|2": 256.6508666663012,
+    "united_states|grain|all_positions|3": 215.0022833329679,
+    "united_states|grain|all_positions|4": 177.64536666630121,
+    "united_states|grain|all_positions|5": 142.33844999963455,
     "united_states|grain|all_positions|6": 117.37241724947962,
     "united_states|grain|all_positions|7": 97.3192178322926,
     "united_states|grain|all_positions|8": 69.25954699316087,
     "united_states|grain|all_positions|9": 141.00731232530478
   },
-  "total_cost": 37116.544080627005,
+  "total_cost": 36942.400385887006,
   "utilizations": {
     "bab_el_mandeb": {
       "capacity": 463.8437999999999,
-      "used": 104.27234417775722,
-      "utilization": 0.22480055608753904
+      "used": 100.91624417775722,
+      "utilization": 0.2175651462362055
     },
     "bosphorus": {
       "capacity": 369.92969999999997,
-      "used": 113.04472272143931,
-      "utilization": 0.3055843386498552
+      "used": 115.08562272143931,
+      "utilization": 0.3111013328246943
     },
     "hormuz": {
       "capacity": 1546.1459999999995,
-      "used": 898.5487583095139,
-      "utilization": 0.5811538873492634
+      "used": 897.2335583095139,
+      "utilization": 0.5803032561669559
     },
     "malacca": {
       "capacity": 1058.1863999999998,
-      "used": 626.7653974650898,
-      "utilization": 0.5923015051649595
+      "used": 628.8062974650898,
+      "utilization": 0.5942301823809962
     },
     "panama": {
       "capacity": 103.48950000000004,
@@ -2026,8 +2025,8 @@
     },
     "suez": {
       "capacity": 337.2968999999999,
-      "used": 104.27234417775722,
-      "utilization": 0.30914112812112193
+      "used": 100.91624417775722,
+      "utilization": 0.29919114043964606
     }
   }
 }

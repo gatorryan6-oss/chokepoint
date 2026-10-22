@@ -1,0 +1,713 @@
+{
+ "what": "M19/M19.5/M20 tranche-value sensitivity on BOTH backtests (+/-20% per value; per-node for the LNG buyers, global for the crude block) and the fear-only peel ladder (contest with no throttle)",
+ "reference_conclusions": {
+  "lng_through_hormuz": 0,
+  "crude_through_hormuz": 215.8318,
+  "grain_through_hormuz": 28.15,
+  "unmet_total": 167.5574,
+  "all_captive_cores_fed": true,
+  "unmet_total_m57_note": "RE-MEASURED AT M57: 273.3412 -> 167.5574, a fall of 105.7838 Mt which is EXACTLY the phantom European crude demand M56's double-count finding removed (europe_nw + europe_med carried the whole OECD Europe aggregate while united_kingdom, turkey and norway \u2014 inside it \u2014 carried their own). Under a permanent Hormuz closure, demand that never existed can no longer go unserved. Every OTHER reference conclusion in this file survived the re-curation to the digit: lng_through_hormuz 0, crude_through_hormuz 215.8318, grain_through_hormuz 28.15, all_captive_cores_fed true. The per-case sensitivity rows below are M19/M19.5/M20's measurements and still replay live (the test checks the ALL-cores-x0.8 case on every run)."
+ },
+ "reference_conclusions_2022": {
+  "europe_unmet": 0,
+  "all_cores_fed": true,
+  "shed_is_price_sensitive_only": true,
+  "unmet_total": 28.92,
+  "who_shed_lng": [
+   "japan",
+   "south_korea"
+  ]
+ },
+ "sensitivity": [
+  {
+   "case": "india/captive core x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "india/captive core x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "india/switchable x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "india",
+     "japan"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": true
+  },
+  {
+   "case": "india/switchable x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "china/captive core x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "china/captive core x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "china/switchable x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "china",
+     "japan"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": true
+  },
+  {
+   "case": "china/switchable x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "japan/captive core x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "japan/captive core x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "japan/switchable x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "japan/switchable x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "china",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": true
+  },
+  {
+   "case": "south_korea/captive core x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "south_korea/captive core x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "south_korea/switchable x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "south_korea/switchable x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "china",
+     "japan"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": true
+  },
+  {
+   "case": "ALL LNG cores x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "ALL LNG cores x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "ALL LNG switchable x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "ALL LNG switchable x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "CRUDE core x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "CRUDE core x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "CRUDE margin x0.8",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  },
+  {
+   "case": "CRUDE margin x1.2",
+   "conclusions": {
+    "lng_through_hormuz": 0,
+    "crude_through_hormuz": 215.8318,
+    "grain_through_hormuz": 28.15,
+    "unmet_total": 273.3412,
+    "all_captive_cores_fed": true
+   },
+   "conclusions_2022": {
+    "europe_unmet": 0,
+    "all_cores_fed": true,
+    "shed_is_price_sensitive_only": true,
+    "unmet_total": 28.92,
+    "who_shed_lng": [
+     "japan",
+     "south_korea"
+    ]
+   },
+   "flips_vs_reference": {},
+   "flips_vs_reference_2022": {},
+   "shed_geography_moved_2022": false
+  }
+ ],
+ "fear_only_ladder": [
+  {
+   "severity": 0.0,
+   "lng_premium_per_tonne": 0.0,
+   "qatar_lng_sold": 79.4,
+   "lng_through_hormuz": 85.3,
+   "lng_unmet_by_tranche": {},
+   "total_cost": 13008.5
+  },
+  {
+   "severity": 1.0,
+   "lng_premium_per_tonne": 104.17,
+   "qatar_lng_sold": 61.1,
+   "lng_through_hormuz": 67.0,
+   "lng_unmet_by_tranche": {},
+   "total_cost": 25610.7
+  },
+  {
+   "severity": 2.0,
+   "lng_premium_per_tonne": 208.33,
+   "qatar_lng_sold": 61.1,
+   "lng_through_hormuz": 67.0,
+   "lng_unmet_by_tranche": {},
+   "total_cost": 37685.4
+  },
+  {
+   "severity": 2.5,
+   "lng_premium_per_tonne": 260.42,
+   "qatar_lng_sold": 61.1,
+   "lng_through_hormuz": 67.0,
+   "lng_unmet_by_tranche": {},
+   "total_cost": 43722.7
+  },
+  {
+   "severity": 3.0,
+   "lng_premium_per_tonne": 312.5,
+   "qatar_lng_sold": 0.0,
+   "lng_through_hormuz": 0,
+   "lng_unmet_by_tranche": {
+    "china/switchable": 21.1,
+    "india/switchable": 14.9,
+    "japan/switchable": 12.8,
+    "south_korea/switchable": 18.3
+   },
+   "total_cost": 48508.0
+  },
+  {
+   "severity": 3.5,
+   "lng_premium_per_tonne": 364.58,
+   "qatar_lng_sold": 0.0,
+   "lng_through_hormuz": 0,
+   "lng_unmet_by_tranche": {
+    "china/switchable": 21.1,
+    "india/switchable": 14.9,
+    "japan/switchable": 12.8,
+    "south_korea/switchable": 18.3
+   },
+   "total_cost": 51056.3
+  },
+  {
+   "severity": 4.0,
+   "lng_premium_per_tonne": 416.67,
+   "qatar_lng_sold": 0.0,
+   "lng_through_hormuz": 0,
+   "lng_unmet_by_tranche": {
+    "china/switchable": 21.1,
+    "india/switchable": 14.9,
+    "japan/switchable": 12.8,
+    "south_korea/switchable": 18.3
+   },
+   "total_cost": 53604.6
+  },
+  {
+   "severity": 4.5,
+   "lng_premium_per_tonne": 468.75,
+   "qatar_lng_sold": 0.0,
+   "lng_through_hormuz": 0,
+   "lng_unmet_by_tranche": {
+    "china/switchable": 21.1,
+    "india/switchable": 14.9,
+    "japan/switchable": 12.8,
+    "south_korea/switchable": 18.3
+   },
+   "total_cost": 56152.9
+  },
+  {
+   "severity": 5.0,
+   "lng_premium_per_tonne": 520.83,
+   "qatar_lng_sold": 0.0,
+   "lng_through_hormuz": 0,
+   "lng_unmet_by_tranche": {
+    "china/switchable": 21.1,
+    "india/switchable": 14.9,
+    "japan/switchable": 12.8,
+    "south_korea/switchable": 18.3
+   },
+   "total_cost": 58701.3
+  },
+  {
+   "severity": 5.5,
+   "lng_premium_per_tonne": 572.92,
+   "qatar_lng_sold": 0.0,
+   "lng_through_hormuz": 0,
+   "lng_unmet_by_tranche": {
+    "china/switchable": 21.1,
+    "india/switchable": 14.9,
+    "japan/switchable": 12.8,
+    "south_korea/switchable": 18.3
+   },
+   "total_cost": 61249.6
+  },
+  {
+   "severity": 6.0,
+   "lng_premium_per_tonne": 625.0,
+   "qatar_lng_sold": 0.0,
+   "lng_through_hormuz": 0,
+   "lng_unmet_by_tranche": {
+    "china/switchable": 21.1,
+    "india/switchable": 14.9,
+    "japan/switchable": 12.8,
+    "south_korea/switchable": 18.3
+   },
+   "total_cost": 63797.9
+  },
+  {
+   "severity": 7.0,
+   "lng_premium_per_tonne": 729.17,
+   "qatar_lng_sold": 0.0,
+   "lng_through_hormuz": 0,
+   "lng_unmet_by_tranche": {
+    "china/switchable": 21.1,
+    "india/switchable": 14.9,
+    "japan/switchable": 12.8,
+    "south_korea/switchable": 18.3
+   },
+   "total_cost": 68894.5
+  }
+ ]
+}
