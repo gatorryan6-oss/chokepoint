@@ -43,6 +43,8 @@ const state = {
      end. null = it knows. POSTed like `announced` (and composes with
      it); the server runs solve_duration_surprise and the stamp shows
      ITS words (vm.believed.stamp). */
+  risk: null,        /* M75: the planner's risk preference, riding only
+     with a contemplated fear; the stamp line follows vm.risk. */
   contemplate: null, /* M41: the hedge mode. null = the shocks are real;
      {probability, branch_month} = they are a FEARED future the world
      plans against. POSTed like `announced`; the server runs
@@ -855,6 +857,7 @@ async function applyMods() {
                             announced: state.announced,
                             believed_end: state.believedEnd,
                             contemplate: state.contemplate,
+                            risk: state.risk,
                             rolling: state.rolling}),
     });
     const data = await resp.json();
@@ -866,7 +869,7 @@ async function applyMods() {
     state.shocked = data;
     updateSurpriseBadge(data.vm.announced);
     updateMisjudgedBadge(data.vm.believed);
-    updateHedgedBadge(data.vm.contemplated);
+    updateHedgedBadge(data.vm.contemplated, data.vm.risk);
     updateRolledBadge(data.vm.rolled);
     renderReport(data.vm.report);
     setMode(state.mode === "baseline" ? "shocked" : state.mode);
@@ -1209,14 +1212,48 @@ const fearsParams = document.getElementById("fears-params");
 const fearsProb   = document.getElementById("fears-prob");
 const fearsMonth  = document.getElementById("fears-month");
 const hedgedBadge = document.getElementById("hedged-badge");
+/* M75: the risk preference — a second caption line INSIDE the hedged
+   stamp (it is a property of the hedge, not a fifth knowledge mode),
+   so the M68.5 takedown rule needs no new updater: hiding the stamp
+   hides the line, and updateHedgedBadge(null) does both. */
+const riskSelect = document.getElementById("risk-select");
+const riskParams = document.getElementById("risk-params");
+const riskWeight = document.getElementById("risk-weight");
+const hedgedRisk = document.getElementById("hedged-risk");
 
-function updateHedgedBadge(contemplated) {
+function updateHedgedBadge(contemplated, risk) {
   /* the badge follows the SERVER's answer (vm.contemplated — the hedged
      Solution's own branch records), never these inputs. A single
-     certain branch is the ordinary solve, so only real hedges badge. */
+     certain branch is the ordinary solve, so only real hedges badge.
+     The risk line follows vm.risk the same way — the stamp text is
+     the server's (mapview builds it), the JS only reveals it. */
   if (hedgedBadge) {
     hedgedBadge.hidden = !(contemplated && contemplated.length >= 2);
   }
+  if (hedgedRisk) {
+    const on = !!(risk && risk.stamp && contemplated && contemplated.length >= 2);
+    hedgedRisk.hidden = !on;
+    hedgedRisk.textContent = on ? " · " + risk.stamp : "";
+    hedgedRisk.title = on ? (risk.detail || "") : "";
+  }
+}
+
+function syncRiskUI() {
+  if (riskParams) riskParams.hidden = !riskSelect || !riskSelect.value;
+}
+
+function readRisk() {
+  /* build state.risk from the inputs; it rides only with a contemplated
+     fear (the server refuses it otherwise, in plain English). alpha is
+     the scorecard's, carried on the input by the view model. */
+  if (!riskSelect || !riskSelect.value || !state.contemplate) {
+    state.risk = null;
+    return;
+  }
+  state.risk = {
+    alpha: parseFloat(riskWeight.dataset.alpha) / 100.0,
+    weight: parseFloat(riskWeight.value) / 100.0,
+  };
 }
 
 function syncFearsUI() {
@@ -1227,11 +1264,16 @@ function readFears() {
   /* build state.contemplate from the inputs; the server validates for
      real (probability bounds, branch month, past-rewriting branches)
      and refuses in plain English, which the status line shows */
-  if (!fearsSelect || !fearsSelect.value) { state.contemplate = null; return; }
+  if (!fearsSelect || !fearsSelect.value) {
+    state.contemplate = null;
+    state.risk = null;                 // a dread needs a fear to ride on
+    return;
+  }
   state.contemplate = {
     probability: parseFloat(fearsProb.value) / 100.0,
     branch_month: parseInt(fearsMonth.value, 10),
   };
+  readRisk();
   clearBelief();
   if (state.announced) {
     state.announced = null;
@@ -1312,4 +1354,15 @@ if (fearsSelect) {
   fearsSelect.addEventListener("change", onFears);
   fearsProb.addEventListener("change", onFears);
   fearsMonth.addEventListener("change", onFears);
+}
+
+if (riskSelect) {
+  const onRisk = () => {
+    readRisk();
+    syncRiskUI();
+    if (state.mods.length && state.contemplate) applyMods();
+    else if (!state.mods.length) updateHedgedBadge(null);
+  };
+  riskSelect.addEventListener("change", onRisk);
+  if (riskWeight) riskWeight.addEventListener("change", onRisk);
 }

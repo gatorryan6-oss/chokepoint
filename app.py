@@ -197,6 +197,19 @@ def api_shock():
     contemplate = body.get("contemplate")
     rolling = body.get("rolling")
     believed_end = body.get("believed_end")
+    # M75: the planner's risk preference — a parameter of the hedge's
+    # question and nothing else's, so it is refused outside the hedge
+    # in plain English (the surprise, the belief and the roll each ask a
+    # different question, and none has a tail of futures to dread).
+    risk = body.get("risk")
+    if risk and float(risk.get("weight", 0.0)) > 0.0 and not contemplate:
+        return jsonify({"error":
+                        "a risk preference needs a contemplated risk: it "
+                        "weights the worst of the futures a hedge weighs. "
+                        "Turn on 'the world fears: these shocks' first — "
+                        "the surprise, the belief and the renewing fear "
+                        "each ask a different question, and none of them "
+                        "has a tail of futures to dread at once."}), 400
     if believed_end is not None and (contemplate or rolling):
         return jsonify({"error":
                         "a duration belief cannot combine with a "
@@ -254,9 +267,15 @@ def api_shock():
         elif contemplate:
             p = float(contemplate.get("probability"))
             b = int(contemplate.get("branch_month"))
+            risk_param = None
+            if risk and float(risk.get("weight", 0.0)) > 0.0:
+                risk_param = {"measure": "cvar",
+                              "alpha": float(risk.get("alpha", 0.9)),
+                              "weight": float(risk.get("weight"))}
             shot = shock.solve_hedged(_world, [
                 {"probability": 1.0 - p, "scenario": None},
-                {"probability": p, "scenario": scenario}], b)
+                {"probability": p, "scenario": scenario}], b,
+                risk=risk_param)
             shocked = _world
         # M68: the duration mode. Still a pure stateless pipe —
         # solve_duration_surprise is deterministic given (world,

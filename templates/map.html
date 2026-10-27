@@ -276,9 +276,41 @@ world commits one shared plan">
         <option value="{{ m }}">month {{ m }}</option>
         {% endfor %}
       </select>
+      {# M75: the planner's risk preference. Only meaningful inside the
+         hedge (it weights the worst of the futures the hedge weighs),
+         so it lives inside the fear's parameters and goes with them.
+         With TWO futures it is a relabelling of the fear (M72's theorem,
+         exact) — the live drive proves that on screen; with three or
+         more it does what a single probability cannot. The default
+         weight is the M74 scorecard's quoted row, read through the view
+         model, never a literal in this markup (the M62.5 rule). #}
+      <span class="console-label">· and dreads the worst case:</span>
+      <select id="risk-select"
+              title="weight the WORST of the contemplated futures beyond
+their probability (M73): the bill becomes (1 − weight) × the expected
+bill + weight × the expected bill in the dreaded tail (CVaR). With two
+futures this is exactly the plain hedge at a higher, risk-adjusted
+probability — the stamp says which.">
+        <option value="" selected>not at all</option>
+        <option value="cvar">at a weight</option>
+      </select>
+      <span id="risk-params" hidden>
+        <input id="risk-weight" type="number" min="0.1" max="100"
+               step="0.1"
+               value="{{ '%.1f'|format(vm.implied_risk_weight_pct) }}"
+               data-alpha="{{ vm.risk_alpha_pct }}"
+               title="the weight on the dreaded tail, in percent — the
+default is the M74 backtest's quoted row: the weight at which a planner
+who fears a 10% chance of the 2026 event holds the world's observed
+winter LNG (re-read from snapshots/risk_scorecard.json whenever the data
+moves). Model- and event-conditional, never a measured preference">
+        <span class="console-label">% on the worst
+          {{ '%.0f'|format(100 - vm.risk_alpha_pct) }}% of futures</span>
+      </span>
     </span>
     <span class="console-label warn" id="hedged-badge" hidden>
-      HEDGED — every figure is an EXPECTED value over the futures
+      HEDGED — every figure is an EXPECTED value over the futures<span
+        id="hedged-risk" hidden></span>
     </span>
   </div>
   {# M49: the rolling mode. The same shocks become the event the world

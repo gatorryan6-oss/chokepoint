@@ -18,6 +18,21 @@ Entry format:
 
 ## Current state
 
+- **PHASE 16 IS COMPLETE (2026-10-27): risk aversion and the objective
+  — M72 the probe, M73 the mechanism, M74 the backtest, M75 the console
+  — STOPPED for the human's confirmation before Phase 17.** The
+  theorem: with two futures a CVaR hedge is the plain hedge at
+  p' = p + λ(1 − p), exact to the digit, so M40's implied fear is a
+  risk-adjusted probability (its own clause says so now). With three
+  durations the dread holds the foresight pre-build (14.5258 Mt) by
+  λ = 0.25 for +0.43% of expected bill and −4.7% of tail bill; the
+  (p, λ) identification curve is committed (λ = 0.056 at p = 0.10;
+  p = 0.027 at λ = 0.5); the address is a TIE under every weight
+  (japan's tanks fill, capping them costs 0.0), M61 confirmed on a third
+  instrument. `solve_hedged(..., risk=None)`; the plain hedge
+  bit-identical; the console's risk row proves the theorem on screen.
+  Suite green, `verify.py` PASS. **Next: the human's choice of Phase
+  17** — national ownership as a CONSTRAINT leads the hand.
 - **M74 IS DONE (2026-10-27): the identification curve is committed**
   (`snapshots/risk_scorecard.json`, 6 of 7 expectations held): λ =
   0.056 at p = 0.10, p = 0.027 at λ = 0.5, p* the λ = 0 end; the
@@ -8029,3 +8044,45 @@ before Phase 16.**
     p = 0.10 row from the scorecard.
   * **The three wrong sub-rows stay scored wrong** with their readings
     beside them — never re-written to match (the M65/M72 pattern).
+
+
+## 2026-10-27 — M75: the console — the worst case on screen (PHASE 16 COMPLETE)
+
+- Shipped: the risk row inside the fear's parameters (`risk-select`,
+  `risk-weight` defaulting to the M74 quoted row through
+  `vm.implied_risk_weight_pct`, α on the input from `vm.risk_alpha_pct`);
+  `POST /api/shock` takes `risk` beside `contemplate` (refused outside the
+  hedge in plain English); `vm.risk` with the stamp text and the hover
+  slip built in `mapview`; the RISK-AVERSE line as a second caption
+  inside the HEDGED stamp (the M68.5 takedown covers it with no new
+  updater); `mapview.IMPLIED_RISK_WEIGHT` / `RISK_ALPHA` read the
+  scorecard and the hardcoded-figure guard checks them; two app tests.
+  Suite **352 passed, 0 failed, 5 skipped** (5 min 18 s detached); `verify.py --restart` PASS.
+- **DRIVEN LIVE — THE THEOREM ON SCREEN**: fear 20% + dread 50% reads
+  38,751.1 with both stamp lines and the slip's risk-adjusted probability
+  0.6000; dread off + fear 60% reads 38,751.1, identical to the digit;
+  CLEAR ALL takes both lines down to the 36,942.4 baseline; zero console
+  messages.
+- Deferred: Phase 17's hand (the human's choice at this STOP): national
+  ownership as a CONSTRAINT ("draw only your own tanks" — the address
+  question M72/M74 answered as a tie on the objective side); a second
+  feared event and a console branch-set editor; rolling fear under CVaR;
+  floating storage; the M71 hunt list (the LNG switchable stop-price,
+  which every Phase 16 quantity rests on); the small items (regret on
+  screen, M24's `freight_before`, the `verify.py` margin, the study-queue
+  prunes).
+- Open bugs: none new.
+- Decisions:
+  * **The risk line is a caption inside the hedged stamp, not a fifth
+    stamp** — a risk preference is a property of the hedge's question,
+    and the takedown rule (M68.5) is satisfied by construction rather
+    than by one more updater.
+  * **On screen the risk weight is always the two-branch relabelling**,
+    said in the stamp's own slip; the three-duration question stays a
+    CLI and scorecard instrument.
+  * **The default weight reads the scorecard from the day it was born**
+    — the fourth live copy of a measured figure, and the first that was
+    never a literal.
+
+**STATUS: PHASE 16 COMPLETE. STOPPED for the human's confirmation
+before Phase 17.**

@@ -1680,3 +1680,90 @@ regeneration driver took 1 h 25 min against M70's 40 min and
 the server was started detached and verified after. The M68.6 margin
 item stands. Regenerate in dependency order: `m40_fear` before
 `m62_ownership` and `m60_probe`; `m60_probe` before `m61_locations`.
+
+## What M72–M75 added (Phase 16: risk aversion and the objective — the theorem, the tilt, and the tie)
+
+**WITH TWO FUTURES, RISK AVERSION IS A RELABELLING OF THE FEAR.** The
+CVaR of a two-point distribution is a convex combination of its two
+outcomes, so `(1 − λ)E + λ CVaR_α` is a hedge at **`p′ = p + λ(1 − p)`**
+(tail inside the event, α ≥ 1 − p; `p(1 + λα/(1 − α))` when it
+straddles) — exact: toy 0.0e+00 across 27 cells, real world 2.7e-15.
+**M40's implied fear (0.15171) is a RISK-ADJUSTED probability, the
+λ = 0 end of a curve**, and its own clause now says so
+(`tools/m40_fear.py` writes it; the scorecard regenerated with every
+number identical). Generally **CVaR-hedging IS a hedge at endogenous
+risk-adjusted weights `w_s = (1 − λ) p_s + μ_s`** — μ_s the LP's own
+multiplier on branch s's CVaR row (the multipliers sum to λ; μ_s/λ is
+the tail's composition) — reproduced by the plain hedge at w to 1e-14.
+What λ adds is the RULE: weight moves off the quiet and SHORT branches
+onto the dear tail. Risk aversion has distinct content only with THREE
+OR MORE futures.
+
+**THE MECHANISM** (`shock.solve_hedged(world, branches, branch_month,
+risk=None)`; `risk = {"measure": "cvar", "alpha": a, "weight": l}`):
+Rockafellar–Uryasev's form — one free η, one u_s ≥ 0 per branch,
+appended AFTER every block column; one row per branch LAST in A_ub —
+so every block's plan and duals are untouched; **tail duals divided by
+the EFFECTIVE weight, never p_s**; a zero-weight branch (the minimax
+corner's quiet future) marked indeterminate, never NaN; weight 0
+DELEGATES before any column exists. `total_cost` is the OBJECTIVE (M38's
+convention); `expected_cost`, `cvar`, `eta` ride beside it; branches
+carry `effective_weight`, `tail_weight`, `in_tail`. `solve()` keeps one
+argument, `VALID_OPS` stays 8, the M39 signature pin was amended with
+its reason (`risk=None`, the M66 precedent). The plain hedge is
+bit-identical (`tools/m73_reduction.py` against
+`snapshots/pre_m73_hedge.json`, four hashes). CLI `--risk-weight` /
+`--risk-alpha` with `--contemplate` only.
+
+**THE DREAD BUYS THE FORESIGHT PRE-BUILD.** On the sourced 2026 event
+dreaded at three durations (ends 5 / 6 / 7, the event mass p* split
+equally), the world's LNG seam goes 5.162 → 11.78 (λ = 0.1) → **14.5258
+Mt by λ = 0.25 — M60's foresight figure to the fourth decimal** — for
++162 of expected bill (0.43%) and −1,977 of tail bill (4.7%); the tail
+identity (all-commodity seam bought == month-7 unmet erased) holds to
+1e-13; E rises and CVaR falls monotonically; 8–11 s per four-branch
+solve. **The plateau is carry-sensitive at the top** (+20% cryo rent
+holds 12.535, not 14.526) and **a long-heavy split RAISES the dread's
+gain** (a heavier tail is more to fear and more to insure) — two of
+M74's three wrong sub-expectations, recorded as findings.
+
+**THE IDENTIFICATION CURVE** (`snapshots/risk_scorecard.json`, row d):
+against the unchanged JODI target, λ = 0.725 / 0.223 / 0.098 / **0.056**
+/ 0.035 / 0.000 at p = 0.02 / 0.05 / 0.08 / 0.10 / 0.12 / 0.15; p =
+0.079 / 0.046 / **0.027** / 0.019 at λ = 0.10 / 0.25 / 0.50 / 0.75; p*
+is the λ = 0 end by construction (the fear alone already overshoots).
+**One stock level never identified fear and risk aversion separately,
+and the curve is the honest shape of the extraction.** The same-set
+denominator rule: a λ row compares only with the three-duration
+risk-neutral row (5.1622 Mt — the two-branch seam to the third decimal:
+the seam responds to the event MASS, not its split).
+
+**THE ADDRESS IS A TIE UNDER EVERY RISK WEIGHT — M61 ON A THIRD
+INSTRUMENT.** The committed prediction (japan's tanks stay empty) was
+wrong in its letter: they hold 3.1–5.5 Mt under the CVaR columns. It was
+right in its substance: **capping them at zero costs 0.0 at every λ**
+(≤ 1e-10), the plain hedge at the same effective weights holds 0.0, and
+the stock moves to korea/Europe/China with the objective unchanged. The
+CVaR columns change the column set M3.5's tie-break canonicalises; a
+different equally-cheap plan is not a preference. **A cap on a store's
+seam closing is the address instrument under a hedge** (verify_locations
+refuses hedged solutions): a restriction, so 0.0 is a tie by M61's own
+rule — probe-only, in `tools/m72_probe.py`.
+
+**THE CONSOLE** ("and dreads the worst case: at a weight", inside the
+fear row; `POST /api/shock` takes `risk` beside `contemplate`, refused
+outside the hedge): the RISK-AVERSE line is a second caption INSIDE the
+HEDGED stamp — a property of the hedge's question, not a fifth mode,
+so M68.5's takedown covers it with no new updater. The default weight
+reads the M74 quoted row through `mapview.IMPLIED_RISK_WEIGHT`, the
+fourth live copy of a measured figure and the first never written as a
+literal (the guard checks it). **On screen a risk weight is always the
+two-branch relabelling and the slip says so**; driven live, fear 20% +
+dread 50% and fear 60% alone read the same bill to the digit.
+
+**Operational**: the effective-weight convention bit the first probe run
+(the CVaR rows' multipliers sum to λ, not 1 — `w = (1 − λ)p + μ`); the
+shipped hedge refuses a zero-probability branch, so a two-branch
+relabelling ladder stops short of λ = 1; the plain hedge carries no
+CVaR (no α) and a backtest must compute it at its own α for the
+neutral row. Regenerate `m40_fear` before `m74_risk`.

@@ -9147,3 +9147,54 @@ world; the split is a choice; the curve is model- and event-conditional
 and says how an implied number decomposes, never what any planner
 feels. The address finding is about this model's objective; a national
 constraint is Phase 17's question and is not refuted here.
+
+
+## M75 — the console: the worst case on screen — PHASE 16 COMPLETE (2026-10-27)
+
+**"and dreads the worst case: [not at all / at a weight]"**, inside the
+fear row's parameters — a risk preference is a property of the hedge's
+question, so it goes with the fear and comes down with it. The weight
+input defaults to the M74 scorecard's quoted row (5.6%, the weight at
+which a planner who fears a 10% chance holds what japan held) and the
+tail's size to the scorecard's α (the worst 10% of futures), both read
+through `mapview.IMPLIED_RISK_WEIGHT` / `RISK_ALPHA` from
+`snapshots/risk_scorecard.json` — never a literal in the markup (the
+M62.5 rule, applied on the day the figure was born; the guard test
+checks it beside the fear and the hazard). `POST /api/shock` takes
+`risk` beside `contemplate` and STAYS a pure stateless pipe; a risk
+preference outside the hedge is refused in plain English.
+
+**The stamp is a second caption line INSIDE the hedged stamp**:
+"HEDGED — every figure is an EXPECTED value over the futures ·
+RISK-AVERSE — the worst 10% of futures weighted 0.50", the text built in
+`mapview` (the JS reveals it), the hover slip carrying the
+decomposition ("the bill is the planner's OBJECTIVE: (1 − 0.50) ×
+expected 37,949.4 + 0.50 × tail 39,552.8. With two futures this is the
+plain hedge at a risk-adjusted probability of 0.6000"). Because it lives
+inside the hedged stamp, M68.5's takedown rule needs no new updater:
+`updateHedgedBadge(null)` takes both lines down, and the guard test
+that reads the template's stamps is satisfied as it stands.
+
+### Driven live — M72's theorem on screen
+
+`hormuz_2026_timed` loaded with "the world fears: these shocks" at **20%**
+and "dreads the worst case at **50%**": bill **38,751.1**, both stamp
+lines lit, the slip naming the risk-adjusted probability 0.6000. Dread
+off and the fear set to **60%**: bill **38,751.1 — identical to the
+digit**, the risk line taken down. CLEAR ALL: both lines down, the bill
+back to the baseline's 36,942.4, zero console messages throughout. The
+same equality is pinned without a browser in
+`test_the_shock_pipe_takes_a_risk_preference` (the bill at (0.15, 0.25)
+against the plain hedge at 0.3625, to 0.1).
+
+### What the console does NOT do, stated
+
+The three-duration question needs a branch set the console cannot
+author (it has one shock list and one fear), so on screen a risk weight
+is always the two-branch case — exactly the relabelling — and the stamp
+says so. The three-duration backtest and its identification curve stay
+a CLI and scorecard instrument; a console branch-set editor is Phase
+17's if it is anyone's.
+
+**PHASE 16 IS COMPLETE.** The build STOPS here for the human's
+confirmation before Phase 17.

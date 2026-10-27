@@ -1525,3 +1525,97 @@ def test_an_emptied_shock_list_takes_every_knowledge_stamp_down():
             f"applyMods' empty-list branch never calls {fn}(null), so the "
             f"{name.upper()} stamp stays printed in the alarm ink over the "
             "undisturbed baseline after CLEAR ALL")
+
+
+def test_the_shock_pipe_takes_a_risk_preference(client):
+    """M75: /api/shock accepts `risk` beside `contemplate` and stays a
+    pure stateless pipe; the vm carries `risk` (the Solution's own
+    parameters, the two figures the objective blends, and the stamp text
+    built in mapview) so the HEDGED stamp's second line follows the
+    SERVER's answer. And the live-drive claim, checked here without a
+    browser: with two futures the bill at (p, l) equals the plain hedge
+    at p' = p + l(1 - p) to the digit (M72's theorem on screen)."""
+    import app as appmod
+    from engine import shock as shock_mod
+    if appmod._world.periods < 3:
+        pytest.skip("no clock in the dataset yet")
+    scn_path = ROOT / "scenarios" / "hormuz_2026_timed.json"
+    if not scn_path.exists():
+        pytest.skip("hormuz_2026_timed.json is missing")
+    import json as _json
+    mods = _json.loads(scn_path.read_text(encoding="utf-8"))["modifications"]
+    p, lam = 0.15, 0.25
+    r = client.post("/api/shock", json={
+        "modifications": mods,
+        "contemplate": {"probability": p, "branch_month": 3},
+        "risk": {"alpha": 0.9, "weight": lam}})
+    assert r.status_code == 200, r.get_json()
+    vm = r.get_json()["vm"]
+    assert vm["risk"] and vm["risk"]["weight"] == lam and vm["risk"]["alpha"] == 0.9
+    assert vm["risk"]["stamp"].startswith("RISK-AVERSE")
+    assert len(vm["risk"]["stamp"]) <= 90, "a stamp is a caption, not a paragraph"
+    assert "risk-adjusted probability" in vm["risk"]["detail"]
+    pp = p + lam * (1 - p)
+    assert vm["contemplated"][1]["effective_weight"] == pytest.approx(pp, abs=1e-9)
+    plain = client.post("/api/shock", json={
+        "modifications": mods,
+        "contemplate": {"probability": pp, "branch_month": 3}}).get_json()["vm"]
+    assert vm["report"]["bill"]["after"] == pytest.approx(
+        plain["report"]["bill"]["after"], abs=0.1), (
+        "the risk-averse bill is not the plain hedge's at p' — M72's "
+        "theorem failed on screen")
+    assert plain["risk"] is None
+    # the blend is what it claims to be
+    assert vm["risk"]["objective"] == pytest.approx(
+        (1 - lam) * vm["risk"]["expected_cost"] + lam * vm["risk"]["cvar"],
+        rel=1e-9)
+    # a weight of zero is the plain hedge and carries no risk record
+    r0 = client.post("/api/shock", json={
+        "modifications": mods,
+        "contemplate": {"probability": p, "branch_month": 3},
+        "risk": {"alpha": 0.9, "weight": 0.0}})
+    assert r0.status_code == 200 and r0.get_json()["vm"]["risk"] is None
+    # a risk preference outside the hedge is refused in plain English
+    r2 = client.post("/api/shock", json={
+        "modifications": mods, "risk": {"alpha": 0.9, "weight": lam}})
+    assert r2.status_code == 400 and "needs a contemplated risk" in r2.get_json()["error"]
+    r3 = client.post("/api/shock", json={
+        "modifications": mods, "announced": 3,
+        "risk": {"alpha": 0.9, "weight": lam}})
+    assert r3.status_code == 400
+    # an impossible weight is the engine's refusal, as a 400
+    r4 = client.post("/api/shock", json={
+        "modifications": mods,
+        "contemplate": {"probability": p, "branch_month": 3},
+        "risk": {"alpha": 0.9, "weight": 1.5}})
+    assert r4.status_code == 400 and "weight" in r4.get_json()["error"]
+
+
+def test_the_risk_row_ships_and_reads_its_default_from_the_scorecard(client):
+    """The control is in the page inside the fear's parameters; its
+    default weight is the M74 scorecard's quoted row through the view
+    model (never a literal — the M62.5 rule); the risk line lives INSIDE
+    the hedged stamp so the M68.5 takedown covers it; and the JS reveals
+    the server's stamp text rather than composing one."""
+    import json as _json
+    import mapview
+    html = client.get("/").get_data(as_text=True)
+    assert 'id="risk-select"' in html and 'id="risk-weight"' in html
+    assert 'id="hedged-risk"' in html
+    tpl = (ROOT / "templates" / "map.html").read_text(encoding="utf-8")
+    i = tpl.find('id="risk-weight"')
+    assert "vm.implied_risk_weight_pct" in tpl[i:i + 400], (
+        "the risk input's default must come from the view model")
+    card = ROOT / "snapshots" / "risk_scorecard.json"
+    if card.exists():
+        quoted = _json.loads(card.read_text(encoding="utf-8"))[
+            "d_curve"]["quoted"]["l_at_p_0.10"]["implied_l"]
+        assert mapview.IMPLIED_RISK_WEIGHT == pytest.approx(quoted, abs=1e-9)
+        assert f'value="{quoted * 100:.1f}"' in html
+    js = (ROOT / "static" / "map.js").read_text(encoding="utf-8")
+    body = js[js.index("function updateHedgedBadge("):]
+    body = body[:body.index("\n}\n")]
+    assert "hedgedRisk" in body and "risk.stamp" in body, (
+        "the hedged badge's updater must reveal the server's risk stamp, "
+        "so that updateHedgedBadge(null) takes the line down with it")
+    assert '"risk": state.risk' in js.replace("risk: state.risk", '"risk": state.risk')

@@ -4831,6 +4831,18 @@ def test_no_measured_figure_is_hardcoded_where_it_can_go_stale():
             f"the rolling scorecard's {(lo + hi) / 2} — the console would "
             "show a stale dread. It is meant to READ the scorecard")
 
+    # M75: the console's default risk weight — the M74 backtest's
+    # quoted row — is the fourth live copy of a measured figure, and it
+    # reads its scorecard from day one.
+    risk_card = ROOT / "snapshots" / "risk_scorecard.json"
+    if risk_card.exists():
+        quoted = json.loads(risk_card.read_text(encoding="utf-8"))[
+            "d_curve"]["quoted"]["l_at_p_0.10"]["implied_l"]
+        assert mapview.IMPLIED_RISK_WEIGHT == pytest.approx(quoted, abs=1e-9), (
+            f"mapview.IMPLIED_RISK_WEIGHT is {mapview.IMPLIED_RISK_WEIGHT} "
+            f"against the risk scorecard's {quoted} — it is meant to READ "
+            "the scorecard")
+
     # and the markup must not carry its own copy
     tpl = (ROOT / "templates" / "map.html").read_text(encoding="utf-8")
     i = tpl.find('id="fears-prob"')

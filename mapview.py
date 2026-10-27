@@ -96,6 +96,30 @@ def _implied_fear():
 
 IMPLIED_FEAR = _implied_fear()
 
+# M75: the console's default RISK WEIGHT, and the alpha it is read at —
+# the M74 backtest's quoted row (the risk weight at which a planner who
+# fears a 10% chance holds what japan held), READ from
+# snapshots/risk_scorecard.json, never written here (the M62.5 rule,
+# applied before it can be broken). The fallback is used only when the
+# artifact is missing. Model- and event-conditional, never a measured
+# preference of any planner.
+IMPLIED_RISK_WEIGHT_FALLBACK = 0.056
+RISK_ALPHA_FALLBACK = 0.9
+
+
+def _implied_risk():
+    card = (pathlib.Path(__file__).resolve().parent / "snapshots"
+            / "risk_scorecard.json")
+    try:
+        doc = json.loads(card.read_text(encoding="utf-8"))
+        return (float(doc["d_curve"]["quoted"]["l_at_p_0.10"]["implied_l"]),
+                float(doc["event"]["alpha"]))
+    except (OSError, KeyError, ValueError, TypeError):
+        return IMPLIED_RISK_WEIGHT_FALLBACK, RISK_ALPHA_FALLBACK
+
+
+IMPLIED_RISK_WEIGHT, RISK_ALPHA = _implied_risk()
+
 # Perpendicular offset (px) per commodity, so three flows on one lane read
 # as three parallel metro lines rather than one smear.
 LANE_OFFSET = {"crude_oil": 0.0, "lng": 5.0, "grain": -5.0}
@@ -597,6 +621,8 @@ def view_model(world, sol, solve_ms=None, vmax=None, with_months=True):
         "periods": sol.periods,
         "implied_hazard_pct": IMPLIED_HAZARD * 100.0,
         "implied_fear_pct": IMPLIED_FEAR * 100.0,
+        "implied_risk_weight_pct": IMPLIED_RISK_WEIGHT * 100.0,
+        "risk_alpha_pct": RISK_ALPHA * 100.0,
     }
     if with_months and sol.periods > 1:
         vm["months"] = months_view(world, sol, vmax, vm)
@@ -1250,6 +1276,36 @@ def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
     # branch_month, realized cost, unmet). The badge follows THIS, the
     # server's answer, never the console's inputs.
     vm["contemplated"] = getattr(shocked_sol, "branches", None)
+    # M75: the planner's risk preference — None for every solve without
+    # one; for a risk-averse hedge the Solution's own parameters and the
+    # two figures the objective blends, with the stamp's TEXT built here
+    # (the JS computes nothing). A stamp is a caption (DESIGN.md): the
+    # decomposition goes on the hover slip, the caption names the tail
+    # and the weight. Follows the SERVER's answer, never the inputs.
+    risk = getattr(shocked_sol, "risk", None)
+    if risk:
+        ew = (shocked_sol.branches[1]["effective_weight"]
+              if len(shocked_sol.branches) == 2 else None)
+        vm["risk"] = {
+            "alpha": risk["alpha"], "weight": risk["weight"],
+            "objective": shocked_sol.total_cost,
+            "expected_cost": shocked_sol.expected_cost,
+            "cvar": shocked_sol.cvar,
+            "effective_weights": [b["effective_weight"]
+                                  for b in shocked_sol.branches],
+            "stamp": (f"RISK-AVERSE — the worst {1 - risk['alpha']:.0%} of "
+                      f"futures weighted {risk['weight']:.2f}"),
+            "detail": (
+                f"The bill is the planner's OBJECTIVE: (1 − {risk['weight']:.2f}) × "
+                f"expected {shocked_sol.expected_cost:,.1f} + {risk['weight']:.2f} × "
+                f"tail {shocked_sol.cvar:,.1f}."
+                + (f" With two futures this is the plain hedge at a "
+                   f"risk-adjusted probability of {ew:.4f} (M72's theorem)."
+                   if ew is not None else "")
+                + " A parameter of the question, not a measured preference."),
+        }
+    else:
+        vm["risk"] = None
     # M47/M49: the roll. None for every other mode; for a rolled solve,
     # the hazard the world carried and what each roll committed. Like
     # the two badges above this follows the SERVER's answer — the solve
