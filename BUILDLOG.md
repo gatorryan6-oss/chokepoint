@@ -18,6 +18,15 @@ Entry format:
 
 ## Current state
 
+- **PHASE 16 IS SCOPED (2026-10-26): risk aversion and the objective
+  — CVaR as a parameter of the hedge, probe first (M72, STOP), then the
+  mechanism (M73), the three-duration backtest with its (p, l)
+  identification curve (M74) and the console row (M75).**
+  `chokepoint_phase16_kickoff.md` is drafted and awaits review; nothing
+  builds until confirmed. The scoping theorem: with two branches risk
+  aversion only relabels the fear, so M40's 0.15171 is a risk-adjusted
+  probability — the probe proves it to the digit before anything is
+  built.
 - **PHASE 15 IS COMPLETE (2026-10-21): M70 the data, M70.5 the cycle
   choice, M71 the re-run and the sweep — STOPPED for the human's
   confirmation before Phase 16.** Recollection leaves 77 → 33; baseline
@@ -7812,3 +7821,55 @@ STOPS HERE for the human's confirmation before Phase 13.**
 
 **STATUS: PHASE 15 COMPLETE. STOPPED for the human's confirmation
 before Phase 16.**
+
+
+## 2026-10-26 — Phase 16 scoped: risk aversion and the objective (kickoff drafted, awaiting review)
+
+- Shipped: `chokepoint_phase16_kickoff.md`. No code, no dataset change
+  — a scoping session. **Phase 16 is RISK AVERSION AND THE OBJECTIVE**,
+  chosen by the human from a five-option hand ("b") over data
+  hardening round 5, dreading two things at once, floating storage and
+  the small probes; the three scoping questions answered "write it",
+  so every structural call is the builder's recommendation, stated as
+  such. The phase runs **M72–M75** (probe with a STOP; the mechanism;
+  the backtest; the console), the Phase 7/8 shape.
+- **THE OBJECTIVE IS CVaR, as a PARAMETER OF THE QUESTION**:
+  `solve_hedged(..., risk={"measure": "cvar", "alpha", "weight"})`
+  minimises `(1 - l) E[bill] + l CVaR_a[bill]` in the
+  Rockafellar-Uryasev linear form (one free threshold column, one
+  non-negative excess column per branch, one row per branch), columns
+  appended AFTER every block so the tie-break's indices are untouched;
+  `solve()` keeps one argument and `VALID_OPS` stays 8.
+- **A THEOREM STATED BEFORE IT IS MEASURED, and the phase's first
+  finding**: with TWO branches CVaR-hedging is a plain hedge at a
+  relabelled probability (`p' = p + l(1 - p)` for a above the quiet
+  mass), so M40's implied fear has always been a risk-ADJUSTED
+  probability and one stock level cannot identify p and l separately.
+  Risk aversion has distinct content only with three or more branches,
+  so the backtest dreads the sourced 2026 event at THREE DURATIONS
+  (ends 5 / 6 / 7 — M66's windows), the event mass split equally.
+- **Predictions committed at scoping**: the two-branch equivalence to
+  zero snapshot differences; the address does NOT move (japan's tanks
+  0.0 at the seam under every l — M60/M62's tie; a fill is a STOP with
+  M61's retirement on trial); E rises and CVaR falls monotonically in
+  l; the quantity l buys erases tail unmet tonne for tonne (M26's
+  identity on the risk axis, the first stated for a tail); the duals
+  obey `price_s = dual_s / w_s` with w_s the branch's EFFECTIVE weight
+  read from HiGHS's own CVaR-row dual.
+- **The extraction maps the (p, l) IDENTIFICATION CURVE** against the
+  unchanged JODI target and quotes two rows (l at p = 0.15171; p at
+  l = 0.5) — chosen over fixing p, which would promote M40's reading
+  to a fact. Like-with-like gains a risk axis: a l row compares only
+  against the SAME branch set's risk-neutral hedge.
+- Deferred (named in the spec's §5 so the list survives): a second
+  feared event; national ownership as a constraint (Phase 17's question
+  if the address prediction holds); per-nation risk preferences;
+  rolling fear under CVaR; floating storage; the M71 hunt list; the
+  console items.
+- Open bugs: none. The kickoff is DRAFTED and awaits the human's
+  review; nothing builds until it is confirmed.
+- Decisions: the nine in the kickoff's opening block; the one worth
+  repeating here is that the three-duration question stays a CLI and
+  scorecard instrument — the console's risk row applies to the
+  two-branch fear it already has, and its live drive proves the
+  relabelling theorem on screen.
