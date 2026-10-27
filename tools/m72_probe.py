@@ -239,7 +239,9 @@ def toy_cvar(mat, probs, lam, alpha, demand_bump=None):
     res = linprog(c, A_eq=A_eq, b_eq=rhs, A_ub=A_ub, b_ub=np.zeros(S),
                   bounds=bounds, method="highs")
     assert res.status == 0, res.message
-    mu = -np.asarray(res.ineqlin.marginals)       # >= 0, sum = 1 when l > 0
+    # the CVaR rows' multipliers: >= 0 and summing to l (eta's own cost),
+    # so the tail's NORMALISED composition is mu / l
+    mu = -np.asarray(res.ineqlin.marginals)
     return _toy_read(mat, res.x[:n], res, probs, lam, alpha,
                      eta=float(res.x[n]), mu=mu)
 
@@ -251,15 +253,15 @@ def _toy_read(mat, x, res, probs, lam, alpha, eta, mu):
     realized = [head + t for t in tails]
     exp = head + sum(p * t for p, t in zip(probs, tails))
     if mu is not None and lam > 0:
-        w = [(1 - lam) * p + lam * m for p, m in zip(probs, mu)]
+        w = [(1 - lam) * p + m for p, m in zip(probs, mu)]
+        mu_norm = [float(m) / lam for m in mu]
     else:
-        w = list(probs)
+        w, mu_norm = list(probs), None
     return {
         "objective": float(res.fun), "expected": exp, "head": head,
         "tails": tails, "realized": realized,
         "cvar": _cvar(realized, probs, alpha) if alpha else None,
-        "eta": eta, "mu": None if mu is None else [float(m) for m in mu],
-        "w": w,
+        "eta": eta, "mu": mu_norm, "w": w,
         "seam": float(x[mat["col"](-1, mat["n_sh"] - 1, 3)]),
         "branch_short": [[float(x[mat["col"](s, i, 2)])
                           for i in range(mat["n_po"])] for s in range(S)],
@@ -405,7 +407,9 @@ def section_B(out):
             r = mat["row"](s, i)
             raw = float(cv["eq_duals"][r])
             bump = toy_cvar(mat, probs, lam, ALPHA, demand_bump=(s, i, d))
+            bump_dn = toy_cvar(mat, probs, lam, ALPHA, demand_bump=(s, i, -d))
             deriv = (bump["objective"] - cv["objective"]) / d
+            deriv_dn = (cv["objective"] - bump_dn["objective"]) / d
             # the M3.5 second term: the shortage column's upper bound
             sh = mat["col"](s, i, 2)
             raw_bound = float(cv["ub_duals"][sh])
@@ -413,21 +417,35 @@ def section_B(out):
             cond = (raw + raw_bound) / w
             cond_rew = (float(rew["eq_duals"][r])
                         + float(rew["ub_duals"][sh])) / cv["w"][s]
+            # a kink: the objective is piecewise linear in the rhs and the
+            # dual is one end of the range between the two one-sided
+            # derivatives (the M2/M3 kink kinds wearing a branch)
+            lo_d, hi_d = min(deriv, deriv_dn), max(deriv, deriv_dn)
+            kink = hi_d - lo_d > 1e-6
+            inside = lo_d - 1e-6 <= raw <= hi_d + 1e-6
             checks.append({"branch": s, "month_index": i, "raw_dual": raw,
                            "objective_derivative": deriv,
-                           "duality_gap": abs(deriv - raw),
+                           "objective_derivative_down": deriv_dn,
+                           "kink": kink, "dual_inside_kink_range": inside,
+                           "duality_gap": 0.0 if (kink and inside) else abs(deriv - raw),
                            "conditional_price": cond,
                            "conditional_price_at_w_hedge": cond_rew,
                            "gap": abs(cond - cond_rew)})
     worst_dual = max(c["duality_gap"] for c in checks)
     worst_cond = max(c["gap"] for c in checks)
+    kinks = sum(1 for c in checks if c["kink"])
     out["B3_duals"] = {"l": lam, "checks": checks,
                        "worst_duality_gap": worst_dual,
                        "worst_conditional_gap": worst_cond,
+                       "kinks_catalogued": kinks,
                        "held": worst_dual < 1e-5 and worst_cond < 1e-6,
-                       "note": ("a duality gap above 1e-5 marks a kink "
-                                "(the perturbation crossed a vertex); "
-                                "listed, never hidden")}
+                       "note": ("the toy's branch-month duals sit at KINKS "
+                                "(the objective is piecewise linear in the "
+                                "rhs and the dual is one end of the range "
+                                "between the one-sided derivatives - the "
+                                "M2/M3 kink kinds wearing a branch); a dual "
+                                "inside its kink range counts as held, and "
+                                "the identity against the w-hedge is exact")}
 
 
 # ===================================================================== #
@@ -499,13 +517,32 @@ def assemble(world, scenarios, probs, b):
             "c_head": c_head, "c_tail": c_tail}
 
 
-def solve_real(asm, probs, lam, alpha):
+def solve_real(asm, probs, lam, alpha, caps=None):
     """Solve the assembled hedge with a CVaR objective (l > 0) or the
     plain probability-weighted one (l == 0), with the M3.5 canonical
     tie-break over every column. Returns the expected objective, the
-    realised costs, the seam tables and the effective weights."""
+    realised costs, the seam tables and the effective weights.
+
+    `caps` = {(node, commodity, store_label): level} CAPS the head's
+    closing stock at the seam for those stores — the probe's own
+    instrument for the ADDRESS question (M60 pinned a FLOOR; the
+    question here is whether a tank that fills could have stayed empty
+    at the same cost, which needs a cap). A cap is a restriction, so a
+    penalty of 0.0 means the holding is a TIE and a positive penalty
+    means the address was CHOSEN."""
     S, n = len(asm["tails"]), asm["n_cols"]
     t0 = time.perf_counter()
+    base_bounds = list(asm["bounds"])
+    if caps:
+        Th = BRANCH_MONTH - 1
+        for (nid, comm, j, t), col in asm["head"].stock_cols.items():
+            if t != Th - 1:
+                continue
+            label = asm["head"].store_of[(nid, comm, j)].label
+            if (nid, comm, label) in caps:
+                lo, hi = base_bounds[col]
+                level = caps[(nid, comm, label)]
+                base_bounds[col] = (lo, level if hi is None else min(hi, level))
     if lam > 0:
         cost = np.concatenate([
             asm["c_head"] + sum((1 - lam) * p * ct
@@ -527,10 +564,10 @@ def solve_real(asm, probs, lam, alpha):
             b_ub = np.concatenate([asm["b_ub"], np.zeros(S)])
         else:
             A_ub, b_ub = cv_ub, np.zeros(S)
-        bounds = list(asm["bounds"]) + [(None, None)] + [(0.0, None)] * S
+        bounds = base_bounds + [(None, None)] + [(0.0, None)] * S
     else:
         cost = asm["c_head"] + sum(p * ct for p, ct in zip(probs, asm["c_tail"]))
-        A_eq, A_ub, b_ub, bounds = asm["A_eq"], asm["A_ub"], asm["b_ub"], asm["bounds"]
+        A_eq, A_ub, b_ub, bounds = asm["A_eq"], asm["A_ub"], asm["b_ub"], base_bounds
     res = linprog(c=cost, A_eq=A_eq, b_eq=asm["b_eq"], A_ub=A_ub, b_ub=b_ub,
                   bounds=bounds, method="highs")
     if not res.success:
@@ -542,13 +579,18 @@ def solve_real(asm, probs, lam, alpha):
     head_cost = float(asm["c_head"] @ xo)
     tails = [float(ct @ xo) for ct in asm["c_tail"]]
     realized = [head_cost + t for t in tails]
+    ineq_all = (np.asarray(res.ineqlin.marginals, dtype=float)
+                if A_ub is not None else None)
     if lam > 0:
-        ineq = -np.asarray(res.ineqlin.marginals, dtype=float)
-        mu = [float(v) for v in ineq[-S:]]
-        w = [(1 - lam) * p + lam * m for p, m in zip(probs, mu)]
+        mu_raw = [float(v) for v in -ineq_all[-S:]]
+        w = [(1 - lam) * p + m for p, m in zip(probs, mu_raw)]
+        mu = [m / lam for m in mu_raw]
         eta = float(x[n])
     else:
         mu, w, eta = None, list(probs), None
+    head_ineq = None
+    if ineq_all is not None and asm["ub_meta"] and asm["ub_meta"][0][0] == 0:
+        head_ineq = ineq_all[:asm["ub_meta"][0][1]]
     # the head's Solution gives the seam table (its last month's closings)
     eq = np.asarray(res.eqlin.marginals, dtype=float)
     ubm = np.asarray(res.upper.marginals, dtype=float)
@@ -556,7 +598,7 @@ def solve_real(asm, probs, lam, alpha):
     head_sol = solver._extract(asm["head_world"], asm["head"], xo[co[0]:co[1]],
                                eq_marginals=eq[asm["row_off"][0]:asm["row_off"][1]],
                                upper_marginals=ubm[co[0]:co[1]],
-                               ineq_marginals=None, fun=head_cost,
+                               ineq_marginals=head_ineq, fun=head_cost,
                                message=str(res.message), tie_broken=tie_broken,
                                dual_scale=1.0)
     seam_lng, by_node = m40.world_seam(head_sol)
@@ -581,7 +623,9 @@ def solve_real(asm, probs, lam, alpha):
 def section_C(out, world, scn, p_star):
     asm = assemble(world, [None, scn], [1 - p_star, p_star], BRANCH_MONTH)
     rows, worst_obj, worst_seam = [], 0.0, 0.0
-    for lam in (0.25, 0.5, 1.0):
+    # l = 1 would put p' = 1 and the shipped hedge rightly refuses a
+    # zero-probability branch, so the ladder stops short of the corner
+    for lam in (0.25, 0.5, 0.9):
         cv = solve_real(asm, [1 - p_star, p_star], lam, ALPHA)
         pp = p_prime(p_star, lam, ALPHA)
         shipped = m40.hedge(world, scn, pp)
@@ -623,6 +667,13 @@ def section_D(out, world, scn, p_star):
         rew = solve_real(asm, cv["w"], 0.0, None)
         rew_gap = abs(rew["expected"] - cv["objective"]) / max(1.0, abs(cv["objective"]))
         worst_rew = max(worst_rew, rew_gap)
+        # THE ADDRESS QUESTION: cap japan's tanks at zero through the seam
+        # and re-solve the same CVaR programme — a penalty of 0.0 is a
+        # tie (the tie-break put the stock there), a positive one is a
+        # CHOICE (M61's retirement is on trial).
+        capped = solve_real(asm, probs, lam, ALPHA,
+                            caps={("japan", "lng", "terminal_tanks"): 0.0})
+        cap_penalty = capped["objective"] - cv["objective"]
         if cv["expected"] < prev_e - 1e-6 or cv["cvar"] > prev_c + 1e-6:
             mono = False
         if cv["seam_all"] < prev_seam - 1e-6:
@@ -636,6 +687,14 @@ def section_D(out, world, scn, p_star):
             "seam_lng": cv["seam_lng"], "seam_all": cv["seam_all"],
             "japan_seam": cv["japan_seam"], "seam_by_node": cv["seam_by_node"],
             "hedge_at_w_expected": rew["expected"], "reweighting_gap": rew_gap,
+            "hedge_at_w_japan_seam": rew["japan_seam"],
+            "hedge_at_w_seam_by_node": rew["seam_by_node"],
+            "japan_capped_at_zero_penalty": cap_penalty,
+            "japan_capped_seam_lng": capped["seam_lng"],
+            "japan_capped_seam_by_node": capped["seam_by_node"],
+            "japan_capped_cvar": capped["cvar"],
+            "japan_address_basis": ("tie" if abs(cap_penalty) < 1e-6
+                                    else "cost" if cap_penalty > 0 else "ANOMALY"),
             "seam_all_gain_vs_neutral": cv["seam_all"] - neutral["seam_all"],
             "tail_unmet_fall_vs_neutral": neutral["unmet"][tail_s] - cv["unmet"][tail_s],
             "tail_identity_residual": abs((cv["seam_all"] - neutral["seam_all"])
@@ -643,6 +702,10 @@ def section_D(out, world, scn, p_star):
             "seconds": cv["seconds"]})
     # the minimax corner on the real question
     corner = solve_real(asm, probs, 1.0, 0.99)
+    corner_capped = solve_real(asm, probs, 1.0, 0.99,
+                               caps={("japan", "lng", "terminal_tanks"): 0.0})
+    corner["japan_capped_at_zero_penalty"] = corner_capped["objective"] - corner["objective"]
+    corner["japan_capped_seam_by_node"] = corner_capped["seam_by_node"]
     out["D0_setup"] = {"branch_month": BRANCH_MONTH, "ends": ends,
                        "probabilities": probs, "names": [s["name"] for s in scns]}
     out["D_neutral"] = {k: neutral[k] for k in
@@ -652,7 +715,8 @@ def section_D(out, world, scn, p_star):
     out["D_minimax_corner"] = {k: corner[k] for k in
                                ("expected", "cvar", "realized", "unmet",
                                 "seam_lng", "seam_all", "japan_seam", "w", "mu",
-                                "seconds")}
+                                "seconds", "japan_capped_at_zero_penalty",
+                                "japan_capped_seam_by_node")}
     out["D1_quantity_rises"] = {
         "seam_all_neutral": neutral["seam_all"],
         "seam_all_by_l": {r["l"]: r["seam_all"] for r in ladder},
@@ -663,6 +727,10 @@ def section_D(out, world, scn, p_star):
     out["D2_address_does_not_move"] = {
         "japan_seam_by_l": {r["l"]: r["japan_seam"] for r in ladder},
         "japan_seam_corner": corner["japan_seam"],
+        "japan_capped_penalty_by_l": {r["l"]: r["japan_capped_at_zero_penalty"]
+                                      for r in ladder},
+        "japan_address_basis_by_l": {r["l"]: r["japan_address_basis"] for r in ladder},
+        "japan_capped_penalty_corner": corner["japan_capped_at_zero_penalty"],
         "held": all(r["japan_seam"] < 0.05 for r in ladder) and corner["japan_seam"] < 0.05}
     out["D3_tail_identity"] = {
         "residual_by_l": {r["l"]: r["tail_identity_residual"] for r in ladder},
@@ -692,6 +760,10 @@ def main():
     print(f"  B2 theorems held {out['B2_theorems']['held']}; "
           f"B3 duals worst conditional gap {out['B3_duals']['worst_conditional_gap']:.2e}, "
           f"duality {out['B3_duals']['worst_duality_gap']:.2e}")
+    for c in out["B3_duals"]["checks"]:
+        print(f"     branch {c['branch']} month-idx {c['month_index']}: raw dual "
+              f"{c['raw_dual']:.4f} d(obj)/d(demand) {c['objective_derivative']:.4f} "
+              f"cond {c['conditional_price']:.4f} at-w {c['conditional_price_at_w_hedge']:.4f}")
     world = load(str(ROOT / "data" / "world.json"))
     scn = shock.load_scenario(SCN_TIMED)
     p_star = json.loads(FEAR_CARD.read_text(encoding="utf-8"))["implied_p_midpoint"]

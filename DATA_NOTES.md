@@ -8839,3 +8839,130 @@ make true.
 
 **PHASE 15 IS COMPLETE.** The build STOPS here for the human's
 confirmation before Phase 16.
+
+
+## M72 — the probe: what risk aversion does to a hedge, measured before anything was built (2026-10-26)
+
+`tools/m72_probe.py`, `snapshots/risk_probe.json`; thirteen expectations
+git-committed (`6a2bedf`) BEFORE the first number was read, scored by
+the probe from its own run: **12 held, 1 wrong** — and the wrong one is
+the phase's headline, wrong in its letter and confirmed in its
+substance. Four runs to get here: the first mis-stated the effective
+weight by a factor of the risk weight (the CVaR rows' multipliers sum
+to λ, not to 1, because the threshold column η carries cost λ — so
+`w_s = (1 − λ) p_s + μ_s`, with the NORMALISED tail composition μ_s/λ
+summing to 1), the second crashed on the head block's inequality duals,
+the third hit the shipped hedge's refusal of a zero-probability branch
+at the λ = 1 corner. Each fix is in the tool; the expectations were not
+touched.
+
+### The theorem, exact: with two branches risk aversion relabels the fear
+
+| | toy (27 cells: p ∈ {0.05, 0.2, 0.5} × λ ∈ {0.25, 0.5, 1} × α ∈ {0.5, 0.9, 0.99}) | the real 2026 question at p = 0.15171, α = 0.9, λ ∈ {0.25, 0.5, 0.9} |
+|---|---|---|
+| CVaR objective vs the plain hedge at p′ | worst gap **0.00e+00** | worst relative gap **4.5e-15** |
+| seam stock | worst gap **0.00e+00** | world LNG seam gap **1.3e-08 Mt** |
+| the closed form | `p′ = p + λ(1 − p)` (tail inside the event, α ≥ 1 − p); `p′ = p(1 + λα/(1 − α))` (tail straddling both) | the first regime (1 − p = 0.848 > 0.1) |
+
+Both regimes exact. **M40's implied fear has always been a
+risk-adjusted probability.** The minimax corner (λ = 1, α = 0.99)
+reproduces a hand-built min-max LP to 0.00e+00.
+
+### CVaR is a hedge at endogenous risk-adjusted weights — and that is all it is
+
+With three branches the effective weights `w_s = (1 − λ) p_s + μ_s`
+sum to 1 (gap 1.1e-16 on the toy), every w_s ≥ 0, and **the plain hedge
+AT THOSE WEIGHTS reproduces the CVaR objective** — toy 2.3e-13, the
+real four-branch question ≤ 1.0e-14 relative at every λ. So a risk
+weight never produces a plan a reweighted hedge could not; what it adds
+is the RULE for the reweighting: the tail is whatever the plan makes
+dear, and the weight moves from the quiet and the SHORT branches to the
+truth and the LONG one. On the real three-duration question at λ = 0.25:
+quiet 0.848 → **0.636**, ends-month-5 0.0506 → **0.038**, ends-month-6
+0.0506 → **0.162**, ends-month-7 0.0506 → **0.164**. The two monotone
+theorems hold on both worlds (E[plan] non-decreasing, CVaR
+non-increasing in λ, tolerance 1e-9 toy / 1e-6 real).
+
+### The duals under effective weights
+
+Each branch's conditional price — the raw IN-row dual plus the
+shortage-bound term, both divided by w_s — agrees with the plain hedge
+at w to **0.00e+00** in every cell tried (three branches × two months).
+The toy's branch-month duals all sit at KINKS: the objective is
+piecewise linear in the right-hand side and the raw dual is one end of
+the range between the two one-sided derivatives — 6 of 6 inside their
+ranges, the M2/M3 kink kinds wearing a branch. `verify_prices` stays
+the referee, as it has since M3.
+
+### The three-duration question — the dread buys the foresight pre-build
+
+Branches: quiet (0.84829), the strait shut months 3–5 / 3–6 / 3–7 at
+0.05057 each (the event mass split equally); branch month 3; α = 0.9.
+
+| λ | E[bill] | CVaR₀.₉ | world LNG seam (Mt) | all-commodity seam | japan's own tanks | tail identity residual |
+|---|---|---|---|---|---|---|
+| 0 (risk-neutral) | 37,916.20 | 42,346.02 | 5.162 | 1,213.71 | 0.000 | — |
+| 0.10 | 38,023.37 | 40,616.98 | 11.777 | 1,227.56 | 3.442 | 1.4e-13 |
+| 0.25 | 38,078.09 | 40,369.40 | **14.526** | 1,230.31 | 3.113 | 6.4e-14 |
+| 0.50 | 38,093.91 | 40,335.31 | 14.526 | 1,231.38 | 3.113 | 6.8e-14 |
+| 0.75 | 38,096.63 | 40,333.79 | 14.526 | 1,231.38 | 3.362 | 5.0e-14 |
+| 1.00 (minimax, α = 0.99) | 39,713.18 | 40,333.76 | 14.526 | 1,231.38 | 5.493 | 6.5e-10 |
+
+**By λ = 0.25 the dreading planner holds exactly the FORESIGHT
+pre-build — 14.5258 Mt of LNG at the seam, M60's figure to the fourth
+decimal — for an expected bill 162 dearer (0.43%) and a tail bill 1,977
+cheaper (4.7%).** Beyond it the LNG seam is flat and only the mix and
+the crude seam move; the minimax corner pays 1,797 of expected bill for
+the last 1.5 of CVaR. The tail identity holds at every λ: the
+all-commodity seam stock bought equals the fall in the month-7 branch's
+unmet demand tonne for tonne (residual ≤ 6.5e-10 Mt) — M26's identity
+stated for a TAIL rather than an expectation, and it held. Solve time
+8–11 s per four-branch solve (first solve plus the canonical tie-break),
+against the 30 s bar.
+
+### The address — the prediction was wrong in its letter and M61 is confirmed in its substance
+
+Decision 5 predicted japan's own LNG tanks would hold < 0.05 Mt at the
+seam at every λ. They do not: **3.44 Mt at λ = 0.1, 3.11 at 0.25–0.5,
+3.36 at 0.75, 5.49 at the corner**, where the risk-neutral hedge holds
+0.000. The kickoff said a fill is a STOP with M61's retirement on trial,
+so the probe put the question the only way it can be put: **cap japan's
+tanks at zero through the seam and re-solve the same CVaR programme.
+The penalty is 0.0 at every λ** (|penalty| ≤ 1.0e-10; corner 0.0), the
+world's LNG seam is unchanged to the digit (11.777 / 14.526), and the
+stock japan held moves to south_korea (3.69 → 5.48), europe_med and
+china. **The location is a TIE, exactly as M60 measured under
+foresight** — a different column set (the CVaR columns appended last
+change the LP the tie-break canonicalises) landed the squared-index
+tie-break on a different equally-cheap plan, and the plain hedge at the
+same effective weights (no extra columns) puts japan back at 0.000 for
+λ ≤ 0.5 with the identical objective. Nothing about a risk-averse
+objective chooses the address; M61's "quantity determinate, location a
+tie" survives a third instrument, and the stronger for it: the SAME
+objective value with japan at 3.1 Mt or at 0.0. The committed
+expectation stays as written, scored WRONG, with this paragraph beside
+it.
+
+### What this means for the build (the STOP)
+
+The two-branch theorem makes one half of the phase a relabelling, and
+the probe has measured exactly where the other half has content: a
+dreading planner facing three durations holds the full foresight
+pre-build at a λ a reweighted single p cannot reach (the risk-neutral
+curve over p keeps the three durations EQUAL; the dread tilts them). The
+build as probed is M73 (the `risk` parameter, columns last, duals by
+effective weight, delegation at λ = 0), M74 (the identification curve
+against the unchanged JODI target, with the address reported as the tie
+it is) and M75 (the console row, its live drive proving the relabelling
+on screen). The honest alternatives the kickoff named — minimax only;
+stop at the theorem — are weaker on this evidence: α does work the
+ladder shows (0.9 against the 0.99 corner differ in E by 1,617), and the
+three-duration row is not a reweighting over p.
+
+### What the probe does NOT represent (the M8 treatment)
+
+A risk weight is a parameter of the question, not a measured
+preference of any planner; the planner is still the world; the
+three-duration split is a choice (equal thirds) stated on every output;
+and the address finding is about THIS model's objective — a national
+constraint (Phase 17's question) is a different model, not refuted here.

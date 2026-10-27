@@ -18,6 +18,16 @@ Entry format:
 
 ## Current state
 
+- **M72 IS DONE AND THE BUILD IS STOPPED AT ITS STOP CLAUSE
+  (2026-10-26), waiting for ONE choice: build the `risk` parameter as
+  probed, minimax only, or stop at the theorem.** The probe scored 12 of
+  13 expectations: with two branches CVaR is the plain hedge at p′ =
+  p + λ(1 − p) to the digit (M40's fear is a risk-adjusted probability);
+  with three durations the dread buys the full foresight pre-build
+  (14.5258 Mt LNG at the seam by λ = 0.25); and the ADDRESS prediction
+  was wrong in its letter — japan's tanks hold 3.1–5.5 Mt — but capping
+  them at zero costs 0.0 at every λ: a tie, M61 confirmed on a third
+  instrument. Builder's recommendation: build (M73–M75).
 - **PHASE 16 IS SCOPED (2026-10-26): risk aversion and the objective
   — CVaR as a parameter of the hedge, probe first (M72, STOP), then the
   mechanism (M73), the three-duration backtest with its (p, l)
@@ -7873,3 +7883,65 @@ before Phase 16.**
   scorecard instrument — the console's risk row applies to the
   two-branch fear it already has, and its live drive proves the
   relabelling theorem on screen.
+
+
+## 2026-10-26 — M72: the probe — what risk aversion does to a hedge (STOPPED for the human's choice)
+
+- Shipped: `tools/m72_probe.py` (the CVaR hedge by hand on the M38 toy
+  and through the engine's own block assembly on the real world; the
+  japan CAP instrument; kink-aware duals) and `snapshots/risk_probe.json`;
+  thirteen expectations committed BEFORE the first run (`6a2bedf`),
+  scored by the run: **12 held, 1 wrong**. Four runs: an effective-weight
+  convention (the CVaR rows' multipliers sum to λ, so `w_s = (1 − λ) p_s
+  + μ_s`), a missing per-block dual slice, and the shipped hedge's refusal
+  of a zero-probability branch at λ = 1 — each fixed in the tool, the
+  expectations untouched. Suite **349 passed, 0 failed, 5 skipped** (14 min 48 s detached); `verify.py --restart` PASS.
+- **THE THEOREM IS EXACT: two branches, CVaR == the plain hedge at p′**
+  (toy 0.00e+00 across 27 cells in both regimes; real 4.5e-15 relative,
+  seam 1.3e-08 Mt). M40's implied fear has always been a risk-adjusted
+  probability. The minimax corner equals a hand-built min-max LP to
+  0.00e+00.
+- **CVaR IS A HEDGE AT ENDOGENOUS RISK-ADJUSTED WEIGHTS** `w_s = (1 − λ)
+  p_s + μ_s` (sum 1 to 1e-16; the plain hedge at w reproduces the CVaR
+  objective to ≤ 1e-14 on the real four-branch question). What λ adds is
+  the RULE: weight moves from the quiet and SHORT branches to the truth
+  and the LONG one (quiet 0.848 → 0.636; ends-7 0.051 → 0.164 at λ =
+  0.25). Both monotone theorems hold on both worlds; the duals obey
+  `price_s = dual_s / w_s` to 0.0 against the w-hedge (the toy's duals
+  all at kinks, 6 of 6 inside their one-sided ranges).
+- **THE DREAD BUYS THE FORESIGHT PRE-BUILD**: on the three-duration
+  question the world's LNG seam goes 5.162 → 11.777 (λ = 0.1) → **14.5258
+  at λ ≥ 0.25 — M60's foresight figure to the fourth decimal** — for an
+  expected bill +162 (0.43%) and a tail bill −1,977 (4.7%); the tail
+  identity (seam bought == month-7 unmet erased) holds to 6.5e-10 Mt.
+  Solve time 8–11 s per four-branch solve.
+- **THE ADDRESS: the prediction's LETTER was wrong, M61's SUBSTANCE is
+  confirmed.** japan's own tanks hold 3.1–5.5 Mt under every λ where the
+  risk-neutral hedge holds 0.0 — and capping them at ZERO costs **0.0 at
+  every λ** (≤ 1e-10), the LNG seam unchanged to the digit, the stock
+  moving to korea/europe/china. The CVaR columns change the column set
+  the tie-break canonicalises; the plain hedge at the same weights puts
+  japan back at 0.0 with the identical objective. The location is a TIE
+  — the same objective with japan at 3.1 or at 0.0 — M61 on a third
+  instrument.
+- **STATUS: STOPPED for the human's choice (the kickoff's M72 stop)**:
+  build the `risk` parameter as probed (M73–M75) — the builder's
+  recommendation, because α does measurable work and the three-duration
+  row is not a reweighting over p — or re-scope to minimax only, or stop
+  at the theorem.
+- Deferred: M73–M75 per the kickoff. The M38/M39 assembly is copied in
+  the probe (`assemble()`); M73 lifts `_hedge_blocks` into assemble +
+  solve so the engine and its probes share one matrix.
+- Open bugs: none new.
+- Decisions:
+  * **The effective-weight convention is written at the probe**: the
+    raw CVaR-row multipliers sum to λ; the tail composition reported on
+    every output is the NORMALISED μ_s/λ (sum 1), and `w_s = (1 − λ)
+    p_s + λ(μ_s/λ)`. The kickoff's decision 6 reads correctly on the
+    normalised μ.
+  * **A cap is the address instrument under the hedge** (verify_locations
+    refuses hedged solutions): capping a store's seam closing is a
+    restriction, so a 0.0 penalty is a tie by the same rule M61 uses for
+    a floor pin. Probe-only; M73 decides whether it ships.
+  * **The expectation stays as written and is scored wrong**, with the
+    cap verdict beside it — the M65 pattern, never re-written to match.
