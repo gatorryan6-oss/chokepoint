@@ -2225,8 +2225,42 @@ def _head_world(world, branch_month):
                  calendar_origin=getattr(world, "calendar_origin", None))
 
 
-def solve_hedged(world, branches, branch_month):
+def solve_hedged(world, branches, branch_month, risk=None):
     """The world under a DISTRIBUTION of futures (M39, probed at M38).
+
+    M73 (Phase 16, probed at M72): `risk` gives the planner a RISK
+    PREFERENCE — `{"measure": "cvar", "alpha": a, "weight": l}` makes it
+    minimise `(1 - l) E[bill] + l CVaR_a[bill]`, the expected bill
+    blended with the expected bill in the worst (1 - a) tail of futures,
+    in Rockafellar-Uryasev's linear form: one free threshold column eta
+    and one non-negative excess column u_s per branch, appended AFTER
+    every block column (so the tie-break's squared-index weights over the
+    old columns are untouched), one row per branch
+    `tail_cost_s - eta <= u_s`. Still ONE HiGHS call. A risk weight is a
+    parameter of the QUESTION, like the announcement, the fear and the
+    belief: `solve()` keeps its one argument, VALID_OPS stays 8.
+
+    WHAT THE PROBE PROVED (tools/m72_probe.py, snapshots/risk_probe.json):
+    the risk-averse hedge IS the plain hedge at risk-adjusted weights
+    `w_s = (1 - l) p_s + mu_s`, mu_s the LP's own multiplier on branch
+    s's CVaR row (the multipliers sum to l; mu_s / l is the tail's
+    normalised composition) — so with TWO branches it is a relabelling
+    of the fear, `p' = p + l (1 - p)`, exact to the digit, and only with
+    three or more does the weight do anything a single p cannot: tilt
+    weight from the quiet and short branches onto the dear tail. The
+    branch duals are therefore divided by w_s, never by p_s, so each
+    branch's conditional prices still obey M17's identity.
+
+    THE SHAPES: `total_cost` is the OBJECTIVE the planner minimised —
+    the expected bill at l = 0, the blended bill at l > 0 — exactly as
+    M38 set it to the LP's own value; `expected_cost` (under the TRUE
+    probabilities) and `cvar` ride beside it, `eta` is the tail's
+    threshold, and each `branches[s]` carries `effective_weight`,
+    `tail_weight` and `in_tail`. The period and annual records stay
+    EXPECTED under the true probabilities, as before. `risk` is None,
+    or a weight of 0.0 (which DELEGATES to the plain hedge — the CVaR
+    columns are never emitted, because a free eta with no cost would
+    hand the tie-break an unbounded second LP).
 
     `branches` is a list of {"probability": p, "scenario": scn-or-None};
     at month `branch_month` reality picks one. Months before it are
@@ -2316,6 +2350,8 @@ def solve_hedged(world, branches, branch_month):
                 "that rewrites them is not a future, it is a different "
                 "past.")
 
+    risk_ = _validate_risk(risk)
+
     if len(branches) == 1:
         scn = branches[0].get("scenario")
         sol = solver.solve(apply(world, scn) if scn is not None else world)
@@ -2323,25 +2359,93 @@ def solve_hedged(world, branches, branch_month):
                          "probability": 1.0, "branch_month": b,
                          "realized_cost": sol.total_cost,
                          "unmet_mt": sum(x["volume"]
-                                         for x in sol.shortages)}]
+                                         for x in sol.shortages),
+                         "effective_weight": 1.0, "tail_weight": 1.0,
+                         "in_tail": True}]
+        # a single certain future has no tail to dread: the CVaR of a
+        # point is the point, so the risk preference changes nothing
+        sol.risk = risk_
+        sol.expected_cost = sol.total_cost
+        sol.cvar = sol.total_cost
+        sol.eta = None
         return sol
 
     scenarios = [br.get("scenario") for br in branches]
     names = [(scn or {}).get("name") or
              ("nothing happens" if scn is None else f"branch {i + 1}")
              for i, scn in enumerate(scenarios)]
-    blk = _hedge_blocks(world, scenarios, probs, b)
+    blk = _hedge_blocks(world, scenarios, probs, b, risk_)
     head_sol, tail_sols = blk["head_sol"], blk["tail_sols"]
     realized, tie_broken = blk["realized"], blk["tie_broken"]
-    expected_cost, message = blk["expected_cost"], blk["message"]
+    objective, message = blk["objective"], blk["message"]
     S = len(scenarios)
-    return _merge_hedge(world, b, probs, names, head_sol, tail_sols,
-                        realized, tie_broken, expected_cost, message, S)
+    sol = _merge_hedge(world, b, probs, names, head_sol, tail_sols,
+                       realized, tie_broken, objective, message, S)
+    sol.risk = risk_
+    sol.expected_cost = blk["expected_cost"]
+    sol.cvar = blk["cvar"]
+    sol.eta = blk["eta"]
+    for s, bm in enumerate(sol.branches):
+        bm["effective_weight"] = blk["effective_weights"][s]
+        bm["tail_weight"] = blk["tail_weights"][s]
+        bm["in_tail"] = blk["tail_weights"][s] > 1e-9
+    return sol
 
 
-def _hedge_blocks(world, scenarios, probs, b):
+def _validate_risk(risk):
+    """None, or {"measure": "cvar", "alpha": a, "weight": l} with
+    0 < a < 1 and 0 < l <= 1 — rejected in plain English otherwise,
+    never clamped or renormalised (the M38 rule for probabilities). A
+    weight of exactly 0 is the plain hedge and returns None: delegation,
+    not a special case of the CVaR columns."""
+    if risk is None:
+        return None
+    if not isinstance(risk, dict):
+        raise ScenarioError(
+            f"risk={risk!r} is not a mapping. A risk preference is "
+            "{'measure': 'cvar', 'alpha': a, 'weight': l}.")
+    measure = risk.get("measure", "cvar")
+    if measure != "cvar":
+        raise ScenarioError(
+            f"risk measure {measure!r} is not one this engine knows. Only "
+            "'cvar' (conditional value at risk) is built: it is the one "
+            "form that stays a single linear programme and contains both "
+            "the expected bill (weight 0) and the worst branch (weight 1, "
+            "alpha near 1) as corners.")
+    try:
+        alpha = float(risk.get("alpha", 0.9))
+        weight = float(risk.get("weight"))
+    except (TypeError, ValueError):
+        raise ScenarioError(
+            f"risk={risk!r}: 'alpha' and 'weight' must be numbers") from None
+    if not (0.0 < alpha < 1.0):
+        raise ScenarioError(
+            f"risk alpha {alpha:g} is outside (0, 1). alpha is the "
+            "probability mass OUTSIDE the dreaded tail: 0.9 means the "
+            "worst 10% of futures; 1 would be an empty tail and 0 the "
+            "whole distribution, which is the expected bill again.")
+    if not (0.0 <= weight <= 1.0):
+        raise ScenarioError(
+            f"risk weight {weight:g} is outside [0, 1]. The weight blends "
+            "the expected bill (0) with the tail bill (1); it is never "
+            "clamped, because a wrong value is an input bug.")
+    if weight == 0.0:
+        return None
+    return {"measure": "cvar", "alpha": alpha, "weight": weight}
+
+
+def _hedge_blocks(world, scenarios, probs, b, risk=None):
     """Assemble and solve ONE block-structured hedge LP, and hand back
     the per-block Solutions (M39's assembly, lifted out at M47).
+
+    M73: with `risk` (validated by _validate_risk; None means the plain
+    hedge) the objective becomes `(1-l) E + l CVaR_a` — the CVaR columns
+    (eta, then one u_s per branch) are appended AFTER every block column
+    and one row per branch `tail_cost_s - eta - u_s <= 0` goes LAST in
+    A_ub, so every block's own slices of x, the equality duals and the
+    inequality duals are untouched. The tail duals are divided by the
+    EFFECTIVE weight `w_s = (1-l) p_s + mu_s` (mu_s the CVaR row's
+    multiplier; the multipliers sum to l), which is p_s at l = 0.
 
     The head is months 1..b-1 of `world`; each entry of `scenarios`
     (a scenario dict, or None for "nothing happens") becomes a tail
@@ -2428,6 +2532,36 @@ def _hedge_blocks(world, scenarios, probs, b):
     else:
         A_ub, b_ub, ub_row_meta = None, None, []
 
+    S = len(tails)
+    weights = list(probs)
+    tail_weights = [0.0] * S
+    eta = None
+    if risk is not None:
+        lam, alpha = risk["weight"], risk["alpha"]
+        from scipy.sparse import hstack as _hstack, csr_matrix as _csr
+        # the objective over the plan's columns, tails at (1-l) p_s
+        cost = np.concatenate(
+            [head.cost] + [(1.0 - lam) * p * lp.cost
+                           for p, lp in zip(probs, tails)]
+            + [np.array([lam]),
+               np.array([lam * p / (1.0 - alpha) for p in probs])])
+        A_eq = _hstack([A_eq, _csr((A_eq.shape[0], 1 + S))]).tocsr()
+        cv_rows = []
+        for s, lp in enumerate(tails):
+            r = np.zeros(n_cols + 1 + S)
+            r[col_off[1 + s]:col_off[2 + s]] = lp.cost
+            r[n_cols] = -1.0
+            r[n_cols + 1 + s] = -1.0
+            cv_rows.append(r)
+        cv_ub = _csr(np.vstack(cv_rows))
+        if A_ub is not None:
+            A_ub = _vstack_sparse([_hstack([A_ub, _csr((A_ub.shape[0], 1 + S))]),
+                                   cv_ub]).tocsr()
+            b_ub = np.concatenate([b_ub, np.zeros(S)])
+        else:
+            A_ub, b_ub = cv_ub, np.zeros(S)
+        bounds = bounds + [(None, None)] + [(0.0, None)] * S
+
     res = linprog(c=cost, A_eq=A_eq, b_eq=b_eq, A_ub=A_ub, b_ub=b_ub,
                   bounds=bounds, method="highs")
     if not res.success:
@@ -2443,6 +2577,13 @@ def _hedge_blocks(world, scenarios, probs, b):
     ubm = np.asarray(res.upper.marginals, dtype=float)
     ineq = (np.asarray(res.ineqlin.marginals, dtype=float)
             if A_ub is not None else None)
+    if risk is not None:
+        # the CVaR rows are the LAST S inequality rows; their multipliers
+        # (non-negative, summing to l) are the tail's composition
+        mu_raw = [float(v) for v in -ineq[-S:]]
+        weights = [(1.0 - lam) * p + m for p, m in zip(probs, mu_raw)]
+        tail_weights = [m / lam for m in mu_raw]
+        eta = float(x[n_cols])
 
     def block_slice(arr, k, offsets):
         return arr[offsets[k]:offsets[k + 1]]
@@ -2470,13 +2611,55 @@ def _hedge_blocks(world, scenarios, probs, b):
     for s, (lp, tw) in enumerate(zip(tails, tail_worlds)):
         xs = x[col_off[1 + s]:col_off[2 + s]]
         fun_s = float(lp.cost @ xs)          # UNscaled: the realized cost
-        tail_sols.append(extract_block(1 + s, tw, lp, probs[s], fun_s))
+        # a branch the planner weighs at ZERO (the minimax corner's quiet
+        # future) prices nothing: its duals are 0/0, so they are left
+        # unscaled and every price in it is marked indeterminate rather
+        # than divided into NaN (M73)
+        weightless = weights[s] <= 1e-15
+        ts = extract_block(1 + s, tw, lp, 1.0 if weightless else weights[s],
+                           fun_s)
+        if weightless:
+            for rec in ts.prices:
+                rec["determinate"] = False
+                rec["zero_effective_weight"] = True
+            for rec in ts.period_prices:
+                rec["determinate"] = False
+                rec["zero_effective_weight"] = True
+        tail_sols.append(ts)
         realized.append(head_cost + fun_s)
+    expected_cost = head_cost + sum(p * (r - head_cost)
+                                    for p, r in zip(probs, realized))
+    cvar = (_cvar_of(realized, probs, risk["alpha"]) if risk is not None
+            else None)
     return {"head_sol": head_sol, "tail_sols": tail_sols,
             "head_cost": head_cost, "realized": realized,
-            "tie_broken": tie_broken, "expected_cost": float(res.fun),
+            "tie_broken": tie_broken, "objective": float(res.fun),
+            "expected_cost": (float(res.fun) if risk is None
+                              else expected_cost),
+            "cvar": cvar, "eta": eta, "effective_weights": weights,
+            "tail_weights": tail_weights,
             "message": str(res.message), "head_world": head_world,
             "tail_worlds": tail_worlds}
+
+
+def _vstack_sparse(parts):
+    from scipy.sparse import vstack as _vs
+    return _vs(parts)
+
+
+def _cvar_of(costs, probs, alpha):
+    """CVaR_a of a finite distribution, computed directly: the mean of
+    the worst (1 - a) of probability mass. At the LP's optimum it equals
+    eta + sum_s p_s u_s / (1 - a); this is the reportable form."""
+    order = sorted(range(len(costs)), key=lambda s: -costs[s])
+    need, acc = 1.0 - alpha, 0.0
+    for s in order:
+        take = min(probs[s], need)
+        acc += take * costs[s]
+        need -= take
+        if need <= 1e-15:
+            break
+    return acc / (1.0 - alpha)
 
 
 def _merge_hedge(world, b, probs, names, head_sol, tail_sols, realized,
@@ -3662,6 +3845,16 @@ def main(argv=None):
     p.add_argument("--branch-month", type=int, default=None, metavar="B",
                    help="with --contemplate: the month reality reveals "
                         "which future came (>= 3)")
+    p.add_argument("--risk-weight", type=float, default=None, metavar="L",
+                   help="with --contemplate: the planner's RISK AVERSION "
+                        "(M73): minimise (1-L) x the expected bill + L x "
+                        "the expected bill in the worst tail of futures "
+                        "(CVaR). 0 is the plain hedge; 1 with --risk-alpha "
+                        "near 1 is the worst branch alone.")
+    p.add_argument("--risk-alpha", type=float, default=None, metavar="A",
+                   help="with --risk-weight: the probability mass OUTSIDE "
+                        "the dreaded tail (default 0.9 = the worst 10%% "
+                        "of futures).")
     p.add_argument("--feared", default=None, metavar="FILE",
                    help="roll the year under a RENEWING fear of this "
                         "scenario: every month the world dreads it "
@@ -3749,6 +3942,18 @@ def main(argv=None):
             print(f"FAIL: {e}", file=sys.stderr)
             return 2
 
+    risk = None
+    if args.risk_weight is not None or args.risk_alpha is not None:
+        if not args.contemplate:
+            print("FAIL: --risk-weight / --risk-alpha need --contemplate. A "
+                  "risk preference is about the futures a hedge weighs; "
+                  "the surprise, the belief and the renewing fear each "
+                  "take a different question, and none of them has a "
+                  "tail of futures to dread at once.")
+            return 2
+        risk = {"measure": "cvar",
+                "alpha": 0.9 if args.risk_alpha is None else args.risk_alpha,
+                "weight": 0.0 if args.risk_weight is None else args.risk_weight}
     if args.believed_end is not None and (args.contemplate
                                           or feared_scn is not None):
         print("FAIL: --believed-end cannot be combined with --contemplate "
@@ -3781,7 +3986,7 @@ def main(argv=None):
             shot = solve_hedged(world, [
                 {"probability": 1.0 - args.probability, "scenario": None},
                 {"probability": args.probability, "scenario": combined},
-            ], args.branch_month)
+            ], args.branch_month, risk=risk)
             shocked = apply(world, combined)
         elif args.believed_end is not None:
             shot = solve_duration_surprise(world, combined,
@@ -3828,7 +4033,21 @@ def main(argv=None):
         for bm in shot.branches:
             print(f"  {bm['name'][:52]:<52} p={bm['probability']:.3f}  "
                   f"realized {bm['realized_cost']:12,.1f}  unmet "
-                  f"{bm['unmet_mt']:8.3f} Mt")
+                  f"{bm['unmet_mt']:8.3f} Mt"
+                  + (f"  w={bm['effective_weight']:.4f}"
+                     f"{' TAIL' if bm.get('in_tail') else ''}"
+                     if getattr(shot, "risk", None) else ""))
+        if getattr(shot, "risk", None):
+            r = shot.risk
+            print(f"  RISK-AVERSE — the worst {1 - r['alpha']:.0%} of "
+                  f"futures weighted {r['weight']:.2f} (M73). The bill "
+                  f"above is the OBJECTIVE the planner minimised: "
+                  f"(1 - {r['weight']:.2f}) x expected {shot.expected_cost:,.1f} "
+                  f"+ {r['weight']:.2f} x tail {shot.cvar:,.1f}. With two "
+                  "futures this is the plain hedge at a risk-adjusted "
+                  f"probability of {shot.branches[1]['effective_weight']:.4f} "
+                  "(M72's theorem); each branch's prices are conditional "
+                  "on its effective weight w.")
         print()
 
     if args.believed_end is not None:

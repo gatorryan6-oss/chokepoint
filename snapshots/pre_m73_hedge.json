@@ -1,0 +1,77 @@
+{
+ "p_star": {
+  "p": 0.15171,
+  "total_cost": 37775.16960958192,
+  "branches": [
+   {
+    "name": "nothing happens",
+    "probability": 0.84829,
+    "branch_month": 3,
+    "realized_cost": 37326.26925453311,
+    "unmet_mt": 0
+   },
+   {
+    "name": "Hormuz 2026, contested \u2014 given its duration (backtest)",
+    "probability": 0.15171,
+    "branch_month": 3,
+    "realized_cost": 40285.20640468135,
+    "unmet_mt": 2.382821853283888
+   }
+  ],
+  "seam": [
+   5.16221378223382,
+   {
+    "argentina": 0.052,
+    "europe_nw": 0.619,
+    "india": 0.48,
+    "mexico": 0.033,
+    "south_korea": 1.613,
+    "southeast_asia": 1.684,
+    "united_kingdom": 0.681
+   }
+  ],
+  "flows_hash": "cc985820698664295a8045a0ee24e6e9b3bd16da700b0839a5ce551681ccb807",
+  "price_hash": "31f773db90293a8f53b0a29dc0ab8ceb82f54b387b2be5428957d8f45b8ab479",
+  "branch_detail_type": "dict",
+  "stock_hash": "e5f56612bb1c86b98c4f56662d4800919ea0c6a7887893baf2c76ff79f001bd4"
+ },
+ "p_prime_025": {
+  "p": 0.3637825,
+  "total_cost": 38277.358766603764,
+  "branches": [
+   {
+    "name": "nothing happens",
+    "probability": 0.6362175,
+    "branch_month": 3,
+    "realized_cost": 37541.27281485887,
+    "unmet_mt": 0
+   },
+   {
+    "name": "Hormuz 2026, contested \u2014 given its duration (backtest)",
+    "probability": 0.3637825,
+    "branch_month": 3,
+    "realized_cost": 39564.696018957264,
+    "unmet_mt": 0
+   }
+  ],
+  "seam": [
+   14.25521565143948,
+   {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 2.181,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "mexico": 0.033,
+    "north_africa": 0.496,
+    "south_korea": 5.105,
+    "southeast_asia": 1.684,
+    "united_kingdom": 0.88
+   }
+  ],
+  "flows_hash": "6828e7baa18b3a3567b175bdf02459bb90230cc13f321f0e71b324a15477c6df",
+  "price_hash": "fcdced20822cb376a9c948a816cf7e278f264a0c253a4391998fca22d8d50a16",
+  "branch_detail_type": "dict",
+  "stock_hash": "f3d27e1554a0e5a52da6110fed6e65701bde0b1b03b61fb7b08b79060a69f116"
+ }
+}

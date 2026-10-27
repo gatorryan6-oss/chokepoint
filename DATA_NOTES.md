@@ -8966,3 +8966,47 @@ preference of any planner; the planner is still the world; the
 three-duration split is a choice (equal thirds) stated on every output;
 and the address finding is about THIS model's objective — a national
 constraint (Phase 17's question) is a different model, not refuted here.
+
+
+## M73 — the mechanism: `risk` on the hedge, built as probed (2026-10-27)
+
+`shock.solve_hedged(world, branches, branch_month, risk=None)`; `risk =
+{"measure": "cvar", "alpha": a, "weight": l}`, validated in plain
+English (alpha in (0, 1), weight in [0, 1], never clamped), weight 0
+DELEGATING to the plain hedge before any CVaR column exists. The
+assembly in `_hedge_blocks` appends eta and one u_s per branch AFTER
+every block column and one row per branch LAST in A_ub, so every
+block's slices of the plan and its duals are untouched; the tail duals
+are divided by the EFFECTIVE weight `w_s = (1 − l) p_s + mu_s`. A
+branch the planner weighs at zero (the minimax corner's quiet future)
+has 0/0 duals and is marked indeterminate rather than divided into
+NaN.
+
+**The shapes.** `total_cost` is the OBJECTIVE the planner minimised
+(the expected bill at l = 0, the blend at l > 0 — M38's convention that
+total_cost is the LP's own value, kept); `expected_cost` (under the
+true probabilities), `cvar` and `eta` ride beside it; each branch
+carries `effective_weight`, `tail_weight` (mu_s / l, summing to 1) and
+`in_tail`. Period and annual records stay expected under the true
+probabilities. CLI: `--risk-weight L [--risk-alpha A]` with
+`--contemplate`, refused with the surprise, belief and rolling modes;
+the hedged report prints each branch's w and a RISK-AVERSE line that
+takes the objective apart and names the risk-adjusted probability.
+
+**Proofs** (`tools/m73_reduction.py`, `snapshots/pre_m73_hedge.json` —
+the shipped engine's hedge recorded BEFORE the refactor): the plain
+hedge is IDENTICAL after it — total cost, every period flow, every
+price and every stock level hashed, at p* and at p′ — and the
+risk-averse hedge at (p*, 0.25, 0.9) reaches the plain hedge's objective
+at p′ to 2.7e-15 relative with the world LNG seam to 1.3e-08 Mt, the
+effective weights landing on p′ to six decimals. Eight invariant tests:
+delegation at weight 0 (bit-exact flows); the two-branch theorem on the
+real world; the minimax corner equals the worst branch; E rises and
+CVaR falls; effective and tail weights are probabilities; branch prices
+obey M17's identity and equal the reweighted hedge's to 1e-6;
+validation in plain English; the parameter lives on the question
+(`solve()` one argument, VALID_OPS 8, `risk=None` default).
+
+The probe's hand assembly (`assemble()` in `tools/m72_probe.py`) is
+left as the probe's own record; the engine's `_hedge_blocks` is the one
+matrix, and the reduction tool is the check that the two agree.

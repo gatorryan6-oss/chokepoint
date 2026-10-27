@@ -3188,8 +3188,15 @@ def test_the_hedge_rejects_what_it_cannot_mean():
             {"probability": 0.5, "scenario": None},
             {"probability": 0.5, "scenario": scn}], 2)
     assert "single-period" in str(e.value) or "M23" in str(e.value)
+    # AMENDED AT M73, deliberately, per the Phase 16 kickoff (decision
+    # 1): the hedge gains `risk=None` — the planner's risk preference,
+    # a parameter of the QUESTION like the announcement (M34), the fear
+    # (M38) and the belief (M66); its default keeps every existing
+    # caller bit-exact (tools/m73_reduction.py proves it). The signature
+    # stays pinned so a FIFTH parameter is a conversation, not a commit.
     assert set(inspect.signature(shock.solve_hedged).parameters) == \
-        {"world", "branches", "branch_month"}
+        {"world", "branches", "branch_month", "risk"}
+    assert inspect.signature(shock.solve_hedged).parameters["risk"].default is None
     assert set(inspect.signature(solver.solve).parameters) == {"world"}
     assert len(shock.VALID_OPS) == 8
 
@@ -5518,3 +5525,175 @@ def test_an_overland_ceiling_is_a_real_capacity_times_a_modelled_share():
             assert e.modelled_share == 1.0, (
                 f"{e.id} is a {e.mode} lane with a share — the ocean is not "
                 "the constraint and a pipeline's ceiling is its own")
+
+
+# ---------------------------------------------------------------------------
+# M73 — the `risk` parameter on the hedge, as probed at M72
+# ---------------------------------------------------------------------------
+def _risk_fixture():
+    """A two-branch real-world question small enough for a test: the 2026
+    timed scenario at p = 0.2, branch month 3. Each hedge is a few
+    seconds; the tests below share this and solve as little as they
+    can."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    solver = _module_or_skip("engine.solver", "M2")
+    if solver.periods_of(world) < 3:
+        pytest.skip("the hedge needs a clock")
+    scn = _hormuz_scn()
+    branches = [{"probability": 0.8, "scenario": None},
+                {"probability": 0.2, "scenario": scn}]
+    return world, shock, scn, branches
+
+
+def _risk(alpha, weight):
+    return {"measure": "cvar", "alpha": alpha, "weight": weight}
+
+
+def test_a_zero_risk_weight_delegates_to_the_plain_hedge():
+    """M73: weight 0 IS the plain hedge — the CVaR columns are never
+    emitted (a free eta with no cost would hand the tie-break an
+    unbounded second LP), so the delegation is literal and bit-exact,
+    the S = 1 and believed_end = None precedent."""
+    world, shock, scn, branches = _risk_fixture()
+    plain = shock.solve_hedged(world, branches, 3)
+    zero = shock.solve_hedged(world, branches, 3, risk=_risk(0.9, 0.0))
+    assert zero.risk is None
+    assert zero.total_cost == plain.total_cost
+    assert zero.expected_cost == plain.total_cost
+    assert [b["effective_weight"] for b in zero.branches] == [0.8, 0.2]
+    assert sorted((r["edge"], r["commodity"], r["direction"], r["month"],
+                   r["volume"]) for r in zero.period_flows) == \
+        sorted((r["edge"], r["commodity"], r["direction"], r["month"],
+                r["volume"]) for r in plain.period_flows)
+
+
+def test_a_two_branch_risk_averse_hedge_is_the_plain_hedge_at_p_prime():
+    """M72's theorem, test-armed on the real world: with two futures the
+    risk-averse hedge is the plain hedge at the relabelled probability
+    p' = p + l (1 - p) (the tail inside the event, a >= 1 - p) — the same
+    OBJECTIVE and the same world LNG seam. Flows are not compared: the
+    CVaR columns change the column set the tie-break canonicalises, so a
+    tied tank may differ (M72 measured japan's doing exactly that at a
+    penalty of 0.0)."""
+    world, shock, scn, branches = _risk_fixture()
+    m40 = _module_or_skip("tools.m40_fear", "M40")
+    lam, p = 0.5, 0.2
+    pp = p + lam * (1 - p)
+    ra = shock.solve_hedged(world, branches, 3, risk=_risk(0.9, lam))
+    plain = shock.solve_hedged(world, [
+        {"probability": 1 - pp, "scenario": None},
+        {"probability": pp, "scenario": scn}], 3)
+    assert ra.total_cost == pytest.approx(plain.total_cost, rel=1e-9), (
+        "with two branches a risk weight must be a relabelling of the "
+        "fear (M72's theorem) — the objectives differ, so either the "
+        "CVaR assembly or the closed form is wrong")
+    assert m40.world_seam(ra)[0] == pytest.approx(m40.world_seam(plain)[0],
+                                                  abs=1e-6)
+    assert [round(b["effective_weight"], 9) for b in ra.branches] == \
+        [round(1 - pp, 9), round(pp, 9)]
+    assert ra.branches[1]["in_tail"] and not ra.branches[0]["in_tail"]
+
+
+def test_the_minimax_corner_is_the_worst_branch():
+    """l = 1 with the tail narrower than the smallest branch is the
+    worst branch alone: the objective equals the dearest realised cost,
+    and CVaR equals the objective."""
+    world, shock, scn, branches = _risk_fixture()
+    corner = shock.solve_hedged(world, branches, 3, risk=_risk(0.99, 1.0))
+    worst = max(b["realized_cost"] for b in corner.branches)
+    assert corner.total_cost == pytest.approx(worst, rel=1e-9)
+    assert corner.cvar == pytest.approx(worst, rel=1e-9)
+    assert corner.branches[1]["effective_weight"] == pytest.approx(1.0, abs=1e-9)
+
+
+def test_risk_aversion_raises_the_expected_bill_and_lowers_the_tail():
+    """The two monotone theorems (M72 B2/D4): the risk-neutral plan is
+    feasible for the risk-averse programme and optimal for E, so E can
+    only rise with l; and the risk-averse plan is optimal for the
+    blended objective, so CVaR can only fall."""
+    world, shock, scn, branches = _risk_fixture()
+    neutral = shock.solve_hedged(world, branches, 3)
+    averse = shock.solve_hedged(world, branches, 3, risk=_risk(0.9, 0.5))
+    assert averse.expected_cost >= neutral.expected_cost - 1e-6, (
+        "a risk-averse plan beat the risk-neutral one on the expected "
+        "bill, which the feasibility argument forbids")
+    n_cvar = shock._cvar_of([b["realized_cost"] for b in neutral.branches],
+                            [b["probability"] for b in neutral.branches], 0.9)
+    assert averse.cvar <= n_cvar + 1e-6, (
+        "the risk-averse plan has a worse tail than the risk-neutral one")
+    assert averse.total_cost == pytest.approx(
+        0.5 * averse.expected_cost + 0.5 * averse.cvar, rel=1e-9), (
+        "the objective is not the blend it claims to be")
+
+
+def test_effective_weights_are_a_probability_and_tails_normalise():
+    """w_s = (1 - l) p_s + mu_s sums to 1 and is non-negative; the
+    normalised tail weights mu_s / l sum to 1; in_tail follows them."""
+    world, shock, scn, branches = _risk_fixture()
+    averse = shock.solve_hedged(world, branches, 3, risk=_risk(0.9, 0.5))
+    w = [b["effective_weight"] for b in averse.branches]
+    tw = [b["tail_weight"] for b in averse.branches]
+    assert sum(w) == pytest.approx(1.0, abs=1e-9) and min(w) >= -1e-12
+    assert sum(tw) == pytest.approx(1.0, abs=1e-9) and min(tw) >= -1e-12
+    assert all(b["in_tail"] == (b["tail_weight"] > 1e-9)
+               for b in averse.branches)
+    assert averse.eta is not None and averse.risk == _risk(0.9, 0.5)
+
+
+def test_a_risk_averse_branch_price_obeys_the_identity_under_its_weight():
+    """Each branch's conditional prices are its duals divided by its
+    EFFECTIVE weight (M72 B3, exact against the reweighted hedge). Two
+    things pinned: M17's identity term for term inside every branch
+    detail, and the event branch's determinate prices equal to the same
+    branch's in the plain hedge at the effective weights."""
+    world, shock, scn, branches = _risk_fixture()
+    lam = 0.5
+    ra = shock.solve_hedged(world, branches, 3, risk=_risk(0.9, lam))
+    w = [b["effective_weight"] for b in ra.branches]
+    rew = shock.solve_hedged(world, [
+        {"probability": w[0], "scenario": None},
+        {"probability": w[1], "scenario": scn}], 3)
+    for name, det in ra.branch_detail.items():
+        for r in det.prices:
+            assert r["price"] == pytest.approx(
+                r["dual"] + r["shortage_bound_dual"], abs=1e-9), (
+                f"{name}: a branch price is no longer the sum of its "
+                "two duals")
+    event = ra.branches[1]["name"]
+    a = {(r["node"], r["commodity"]): r for r in ra.branch_detail[event].prices}
+    b = {(r["node"], r["commodity"]): r for r in rew.branch_detail[event].prices}
+    checked = 0
+    for k, ra_r in a.items():
+        rw_r = b.get(k)
+        if rw_r is None or not (ra_r["determinate"] and rw_r["determinate"]):
+            continue
+        assert ra_r["price"] == pytest.approx(rw_r["price"], abs=1e-6), (
+            f"{k}: the risk-averse conditional price differs from the "
+            "reweighted hedge's — the duals were divided by the wrong weight")
+        checked += 1
+    assert checked > 10
+
+
+def test_the_risk_parameter_is_validated_in_plain_english():
+    world, shock, scn, branches = _risk_fixture()
+    for bad, needle in ((_risk(1.0, 0.5), "alpha"), (_risk(0.9, 1.5), "weight"),
+                        (_risk(0.9, -0.1), "weight"),
+                        ({"measure": "variance", "alpha": 0.9, "weight": 0.5},
+                         "measure"), ("cvar", "mapping")):
+        with pytest.raises(shock.ScenarioError, match=needle):
+            shock.solve_hedged(world, branches, 3, risk=bad)
+
+
+def test_the_risk_parameter_lives_on_the_question_not_the_world():
+    """A risk preference is a parameter of the QUESTION (the M34/M38/M66
+    precedent): solve() keeps its one argument, the op vocabulary is
+    untouched, and the hedge's signature names `risk` with a default of
+    None so every existing caller is unchanged."""
+    import inspect
+    shock = _module_or_skip("engine.shock", "M3")
+    solver = _module_or_skip("engine.solver", "M2")
+    assert set(inspect.signature(solver.solve).parameters) == {"world"}
+    assert len(shock.VALID_OPS) == 8
+    sig = inspect.signature(shock.solve_hedged)
+    assert "risk" in sig.parameters and sig.parameters["risk"].default is None

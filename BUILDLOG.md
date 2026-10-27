@@ -18,6 +18,11 @@ Entry format:
 
 ## Current state
 
+- **M73 IS DONE (2026-10-27): the `risk` parameter on the hedge, as
+  probed** — the human chose "a" at M72's stop. The plain hedge is
+  bit-identical after the refactor; the two-branch theorem holds by
+  snapshot; eight tests. Next: M74 (the three-duration backtest and the
+  (p, l) identification curve), then M75 (the console row).
 - **M72 IS DONE AND THE BUILD IS STOPPED AT ITS STOP CLAUSE
   (2026-10-26), waiting for ONE choice: build the `risk` parameter as
   probed, minimax only, or stop at the theorem.** The probe scored 12 of
@@ -7945,3 +7950,32 @@ before Phase 16.**
     a floor pin. Probe-only; M73 decides whether it ships.
   * **The expectation stays as written and is scored wrong**, with the
     cap verdict beside it — the M65 pattern, never re-written to match.
+
+
+## 2026-10-27 — M73: the mechanism — `risk` on the hedge, built as probed
+
+- Shipped: `solve_hedged(..., risk=None)` with `_validate_risk` and the
+  CVaR assembly in `_hedge_blocks` (columns last, rows last, tail duals
+  by effective weight, zero-weight branches marked indeterminate);
+  `Solution.risk / expected_cost / cvar / eta` and per-branch
+  `effective_weight / tail_weight / in_tail`; CLI `--risk-weight` /
+  `--risk-alpha` composing with `--contemplate` and refusing the other
+  modes; `tools/m73_reduction.py` + `snapshots/pre_m73_hedge.json`;
+  eight invariant tests; DATA_NOTES M73. Suite: first run 1 failed — the M39 signature pin on `solve_hedged`, amended with its reason (the M66 `believed_end` precedent) — then **349 passed, 0 failed, 5 skipped** (9 min 16 s detached);
+  `verify.py --restart` PASS.
+- **THE PLAIN HEDGE IS BIT-IDENTICAL after the refactor** (cost, flows,
+  prices, stock hashed at p* and p′); **the two-branch theorem holds by
+  snapshot** (2.7e-15 relative; effective weights on p′ to six
+  decimals).
+- Deferred: M74 (the backtest and the identification curve) and M75
+  (the console row) per the kickoff.
+- Open bugs: none new.
+- Decisions:
+  * **`total_cost` is the objective, as M38 set it** — the blend at
+    l > 0 — with `expected_cost` beside it, so the console's bill and
+    the theorem's E are both on the Solution and neither is inferred.
+  * **A zero-effective-weight branch prices nothing**: duals left
+    unscaled and every price marked `determinate=False` with
+    `zero_effective_weight=True`, never NaN.
+  * **The probe keeps its own matrix**; the engine's is the one that
+    ships, and the reduction tool is what says they agree.
