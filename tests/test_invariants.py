@@ -5697,3 +5697,88 @@ def test_the_risk_parameter_lives_on_the_question_not_the_world():
     assert len(shock.VALID_OPS) == 8
     sig = inspect.signature(shock.solve_hedged)
     assert "risk" in sig.parameters and sig.parameters["risk"].default is None
+
+
+def test_the_risk_scorecard_direction_holds():
+    """M74's earned parts, pinned against the stored scorecard
+    (`snapshots/risk_scorecard.json`; the identification curve is tens
+    of minutes of solving and does not belong in a test run).
+
+    What is pinned:
+      * THE RELABELLING is exact — with two futures the risk-averse
+        hedge equals the plain hedge at p' to the digit (M72's theorem,
+        through the engine),
+      * the SAME-SET denominator: every l row is a delta from the
+        three-duration risk-neutral row, and that row holds the same
+        seam as M40's two-branch hedge at p*,
+      * the two monotone theorems on the ladder, and the seam at the
+        FORESIGHT pre-build from l = 0.25 on (read from the probe's
+        record, never a literal),
+      * the identification curve is downward-sloping and its p* end
+        reads l = 0 by construction,
+      * the insurance table's break-even sits below its row's p,
+      * the ADDRESS is reported as a tie — japan's tanks fill under the
+        CVaR columns, stay empty under the plain hedge at the same
+        weights, and M72's cap penalties are 0.0.
+
+    NOT pinned: any curve value, the premium, or which tank holds what.
+    A firing is a STOP-and-report: if japan's capped penalty is ever
+    positive, the objective has started choosing the address and M61's
+    retirement is back on trial — read it, do not re-pin it."""
+    card = ROOT / "snapshots" / "risk_scorecard.json"
+    probe = ROOT / "snapshots" / "risk_probe.json"
+    if not card.exists() or not probe.exists():
+        pytest.skip("M74 has not been run yet")
+    stored = json.loads(card.read_text(encoding="utf-8"))
+    pr = json.loads(probe.read_text(encoding="utf-8"))
+
+    a = stored["a_relabelling"]
+    assert a["worst_relative_gap"] < 1e-9 and a["worst_seam_gap"] < 1e-4, (
+        "with two futures a risk weight must relabel the fear exactly; "
+        "the stored rows disagree with the plain hedge at p' — the CVaR "
+        "assembly or the closed form has changed")
+
+    b = stored["b_neutral_row"]
+    assert b["two_branch_seam_at_p_star"] is not None
+    assert abs(b["seam_lng"] - b["two_branch_seam_at_p_star"]) < 1e-3, (
+        "the three-duration risk-neutral hedge no longer holds the same "
+        "seam as M40's two-branch one at p* — the event mass stopped "
+        "being what the seam responds to")
+
+    ladder = stored["c_ladder"]
+    for r0, r1 in zip(ladder, ladder[1:]):
+        assert r1["expected"] >= r0["expected"] - 1e-6
+        assert r1["cvar"] <= r0["cvar"] + 1e-6
+    fore = pr["D1_quantity_rises"]["seam_lng_by_l"]["0.25"]
+    for r in ladder:
+        if r["l"] >= 0.25:
+            assert abs(r["seam_lng"] - fore) < 1e-3, (
+                f"at l={r['l']} the seam is {r['seam_lng']:.4f}, not the "
+                f"foresight pre-build {fore:.4f} the probe measured")
+        assert r["tail_identity_residual"] < 1e-6
+
+    d = stored["d_curve"]
+    ls = [c["implied_l"] for c in d["l_at_p"] if c["implied_l"] is not None]
+    assert all(x >= y - 1e-9 for x, y in zip(ls, ls[1:])), (
+        "the identification curve is no longer downward-sloping in p")
+    assert d["quoted"]["l_at_p_star"]["implied_l"] == 0.0
+
+    e = stored["e_insurance"]
+    assert e["premium_in_quiet_years"] > 0
+    assert all(v > 0 for v in e["loss_avoided_by_branch"])
+    assert e["break_even_p"] is not None and e["break_even_p"] < e["p"], (
+        "break-even crossed the row's p — the feasibility theorem says "
+        "this cannot happen")
+
+    f = stored["f_address"]
+    assert any(r["japan_seam"] > 0.5 for r in f["rows"]), (
+        "japan's tanks no longer fill under the CVaR columns; the tie "
+        "re-broke — not wrong, but M74's address paragraph is stale")
+    for r in f["rows"]:
+        if r["l"] <= 0.5 and r["japan_seam_at_effective_weights"] is not None:
+            assert r["japan_seam_at_effective_weights"] < 0.05
+    for l, pen in (f["m72_cap_penalty_by_l"] or {}).items():
+        assert abs(pen) < 1e-6, (
+            f"M72's cap on japan costs {pen} at l={l}: the objective has "
+            "started CHOOSING the address, and M61's retirement is on "
+            "trial — read it, do not re-pin it")

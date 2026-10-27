@@ -1,0 +1,711 @@
+{
+ "what": "m74_risk.py \u2014 the backtest: the identification curve, and what the\ntail buys.",
+ "built_with": {
+  "tool": "tools/m74_risk.py",
+  "implied_p_source": "snapshots/fear_scorecard.json (read, never restated)",
+  "probe": "snapshots/risk_probe.json"
+ },
+ "honesty_clause": "A risk weight is a parameter of the question, not a measured preference of any planner; the planner is still the world. The three-duration split is a choice (equal thirds, varied in (g)) stated on every output. With two futures a risk weight is a relabelling of the fear (M72's theorem, row a), so M40's implied p was always a risk-adjusted probability; the curve in (d) says how it decomposes and that one stock level never identified both. Where the stock sits is a tie (M60, M61, M72's cap), reported as such.",
+ "event": {
+  "scenario": "scenarios/hormuz_2026_timed.json",
+  "durations_end_at": [
+   5,
+   6,
+   7
+  ],
+  "branch_month": 3,
+  "alpha": 0.9,
+  "p_star": 0.15171,
+  "target_mt": 4.803,
+  "split": "equal thirds of the event mass"
+ },
+ "expectations": {
+  "a_relabelling": "At p* and every l on the ladder the CVaR two-branch objective equals the plain hedge at p' to 1e-9 relative and the world LNG seam to 1e-4 Mt.",
+  "b_neutral_row": "The three-duration risk-neutral hedge at p* holds the SAME world LNG seam as M40's two-branch hedge at p* (5.162 Mt, within 1e-3): the event mass is what the fearless-to-fearful seam responds to, not how the mass is split across durations.",
+  "c_ladder": "E non-decreasing and CVaR non-increasing in l; the LNG seam reaches the foresight pre-build (14.5258 Mt within 1e-3) by l = 0.25 and stays there; the tail identity residual < 1e-6 at every l (M72 D1/D3/D4 reproduced through the engine).",
+  "d_curve": "The curve is DOWNWARD-SLOPING: at every p below p* the implied l is positive and falls as p rises, reaching 0 at p* (where the fear alone already holds the target); the p bisected at each l falls as l rises. The quoted row at p* reads l = 0 \u2014 stated as the construction it is.",
+  "e_insurance": "At the quoted (p, l) the premium paid in quiet years is positive, the loss avoided in every loud branch is positive, and break-even sits below the row's p (the fearless plan is feasible for the risk-averse programme).",
+  "f_address": "japan's own tanks hold stock at some l on the ladder (M72 measured 3.1-5.5 Mt), and the plain hedge at the same effective weights holds 0.0 there at l <= 0.5 \u2014 the tie M72 proved with its cap (penalty 0.0). The address is reported as a tie, never as a finding.",
+  "g_sensitivity": "Carry +/-20% moves the l = 0.25 row's expected bill by under 2% and its seam not at all (the seam is at the foresight pre-build, a logistics quantity); the duration split tilted to the long end raises CVaR at l = 0 and lowers the l = 0.25 gain; a = 0.8 and 0.95 bracket a = 0.9 on E at every l."
+ },
+ "verdicts": {
+  "a_relabelling": {
+   "held": true,
+   "expectation": "At p* and every l on the ladder the CVaR two-branch objective equals the plain hedge at p' to 1e-9 relative and the world LNG seam to 1e-4 Mt."
+  },
+  "b_neutral_row": {
+   "held": true,
+   "expectation": "The three-duration risk-neutral hedge at p* holds the SAME world LNG seam as M40's two-branch hedge at p* (5.162 Mt, within 1e-3): the event mass is what the fearless-to-fearful seam responds to, not how the mass is split across durations."
+  },
+  "c_ladder": {
+   "held": true,
+   "expectation": "E non-decreasing and CVaR non-increasing in l; the LNG seam reaches the foresight pre-build (14.5258 Mt within 1e-3) by l = 0.25 and stays there; the tail identity residual < 1e-6 at every l (M72 D1/D3/D4 reproduced through the engine)."
+  },
+  "d_curve": {
+   "held": true,
+   "expectation": "The curve is DOWNWARD-SLOPING: at every p below p* the implied l is positive and falls as p rises, reaching 0 at p* (where the fear alone already holds the target); the p bisected at each l falls as l rises. The quoted row at p* reads l = 0 \u2014 stated as the construction it is."
+  },
+  "e_insurance": {
+   "held": true,
+   "expectation": "At the quoted (p, l) the premium paid in quiet years is positive, the loss avoided in every loud branch is positive, and break-even sits below the row's p (the fearless plan is feasible for the risk-averse programme)."
+  },
+  "f_address": {
+   "held": true,
+   "expectation": "japan's own tanks hold stock at some l on the ladder (M72 measured 3.1-5.5 Mt), and the plain hedge at the same effective weights holds 0.0 there at l <= 0.5 \u2014 the tie M72 proved with its cap (penalty 0.0). The address is reported as a tie, never as a finding."
+  },
+  "g_sensitivity": {
+   "held": false,
+   "expectation": "Carry +/-20% moves the l = 0.25 row's expected bill by under 2% and its seam not at all (the seam is at the foresight pre-build, a logistics quantity); the duration split tilted to the long end raises CVaR at l = 0 and lowers the l = 0.25 gain; a = 0.8 and 0.95 bracket a = 0.9 on E at every l."
+  }
+ },
+ "a_relabelling": {
+  "rows": [
+   {
+    "l": 0.1,
+    "p_prime": 0.236539,
+    "cvar_objective": 38000.371826453964,
+    "plain_at_p_prime": 38000.371826454066,
+    "relative_gap": 2.680589733799801e-15,
+    "seam_gap": 1.5698731203883654e-10,
+    "w_event": 0.23653900000000003
+   },
+   {
+    "l": 0.25,
+    "p_prime": 0.3637825,
+    "cvar_objective": 38277.358766603866,
+    "plain_at_p_prime": 38277.358766603764,
+    "relative_gap": 2.661192148070618e-15,
+    "seam_gap": 1.2506740532103322e-08,
+    "w_event": 0.3637825
+   },
+   {
+    "l": 0.5,
+    "p_prime": 0.575855,
+    "cvar_objective": 38702.67912962931,
+    "plain_at_p_prime": 38702.679129629134,
+    "relative_gap": 4.5119094250691875e-15,
+    "seam_gap": 0.0,
+    "w_event": 0.575855
+   },
+   {
+    "l": 0.75,
+    "p_prime": 0.7879275,
+    "cvar_objective": 39127.52188941871,
+    "plain_at_p_prime": 39127.5218894187,
+    "relative_gap": 3.7190996326046765e-16,
+    "seam_gap": 1.7763568394002505e-15,
+    "w_event": 0.7879275
+   },
+   {
+    "l": 0.9,
+    "p_prime": 0.9151710000000001,
+    "cvar_objective": 39382.06576215857,
+    "plain_at_p_prime": 39382.06576215857,
+    "relative_gap": 0.0,
+    "seam_gap": 1.7763568394002505e-15,
+    "w_event": 0.9151710000000001
+   }
+  ],
+  "worst_relative_gap": 4.5119094250691875e-15,
+  "worst_seam_gap": 1.2506740532103322e-08
+ },
+ "b_neutral_row": {
+  "objective": 37916.199275880535,
+  "expected": 37916.199275880535,
+  "cvar": 42346.01647814154,
+  "eta": null,
+  "realized": [
+   37326.26925500892,
+   38998.84410593288,
+   40285.20640202035,
+   44360.36969274843
+  ],
+  "unmet": [
+   0,
+   0,
+   2.382821853283888,
+   19.288668619950563
+  ],
+  "effective_weights": [
+   0.84829,
+   0.050570000000000004,
+   0.050570000000000004,
+   0.050570000000000004
+  ],
+  "tail_weights": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "seam_lng": 5.162213816493633,
+  "seam_all": 1213.7123638551561,
+  "seam_by_node": {
+   "argentina": 0.052,
+   "europe_nw": 0.619,
+   "india": 0.48,
+   "mexico": 0.033,
+   "south_korea": 1.613,
+   "southeast_asia": 1.684,
+   "united_kingdom": 0.681
+  },
+  "japan_seam": 0.0,
+  "two_branch_seam_at_p_star": 5.162
+ },
+ "c_ladder": [
+  {
+   "objective": 38282.72677276721,
+   "expected": 38023.36539689703,
+   "cvar": 40616.97915559756,
+   "eta": 32726.890776393637,
+   "realized": [
+    37676.57255496724,
+    38673.0279394935,
+    39748.00507362651,
+    41466.36394641877
+   ],
+   "unmet": [
+    0,
+    0,
+    0,
+    5.442149625946101
+   ],
+   "effective_weights": [
+    0.7634610000000001,
+    0.045513000000000005,
+    0.094943,
+    0.09608300000000003
+   ],
+   "tail_weights": [
+    0.0,
+    0.0,
+    0.49429999999999985,
+    0.5057000000000001
+   ],
+   "seam_lng": 11.776899515827328,
+   "seam_all": 1227.5588828491605,
+   "seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 0.773,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "japan": 3.442,
+    "mexico": 0.033,
+    "south_korea": 2.972,
+    "united_kingdom": 0.681
+   },
+   "japan_seam": 3.442,
+   "seam_all_gain_vs_neutral": 13.846518994004327,
+   "tail_unmet_fall_vs_neutral": 13.846518994004462,
+   "tail_identity_residual": 1.3500311979441904e-13,
+   "expected_delta_vs_neutral": 107.16612101649662,
+   "cvar_delta_vs_neutral": -1729.0373225439762,
+   "l": 0.1
+  },
+  {
+   "objective": 38650.91387825421,
+   "expected": 38078.086182225714,
+   "cvar": 40369.396966340806,
+   "eta": 32490.031270003772,
+   "realized": [
+    37777.06551844912,
+    38561.53708321146,
+    39633.90056879359,
+    41088.31306147149
+   ],
+   "unmet": [
+    0,
+    0,
+    0,
+    2.693217166666612
+   ],
+   "effective_weights": [
+    0.6362175,
+    0.0379275,
+    0.16150249999999997,
+    0.16435250000000004
+   ],
+   "tail_weights": [
+    0.0,
+    0.0,
+    0.49429999999999985,
+    0.5057000000000001
+   ],
+   "seam_lng": 14.525831975106822,
+   "seam_all": 1230.30781530844,
+   "seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 2.181,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "japan": 3.113,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 3.693,
+    "united_kingdom": 0.88
+   },
+   "japan_seam": 3.113,
+   "seam_all_gain_vs_neutral": 16.595451453283886,
+   "tail_unmet_fall_vs_neutral": 16.59545145328395,
+   "tail_identity_residual": 6.394884621840902e-14,
+   "expected_delta_vs_neutral": 161.88690634517843,
+   "cvar_delta_vs_neutral": -1976.6195118007308,
+   "l": 0.25
+  },
+  {
+   "objective": 39214.60625061757,
+   "expected": 38093.90702288957,
+   "cvar": 40335.30547834562,
+   "eta": 32480.080948550436,
+   "realized": [
+    37798.88196694912,
+    38575.57281547323,
+    39645.76669584026,
+    41009.29998139565
+   ],
+   "unmet": [
+    0,
+    0,
+    0,
+    1.618250499999949
+   ],
+   "effective_weights": [
+    0.424145,
+    0.025285000000000002,
+    0.2724349999999999,
+    0.2781350000000001
+   ],
+   "tail_weights": [
+    0.0,
+    0.0,
+    0.49429999999999985,
+    0.5057000000000001
+   ],
+   "seam_lng": 14.525831975106822,
+   "seam_all": 1231.3827819751068,
+   "seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 2.181,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "japan": 3.113,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 3.693,
+    "united_kingdom": 0.88
+   },
+   "japan_seam": 3.113,
+   "seam_all_gain_vs_neutral": 17.670418119950682,
+   "tail_unmet_fall_vs_neutral": 17.670418119950615,
+   "tail_identity_residual": 6.750155989720952e-14,
+   "expected_delta_vs_neutral": 177.70774700903712,
+   "cvar_delta_vs_neutral": -2010.7109997959196,
+   "l": 0.5
+  },
+  {
+   "objective": 39774.50029679314,
+   "expected": 38096.627073936754,
+   "cvar": 40333.79137107897,
+   "eta": 32475.360169042153,
+   "realized": [
+    37802.359263935046,
+    38574.058708214696,
+    39644.25258857361,
+    41007.785874129004
+   ],
+   "unmet": [
+    0,
+    0,
+    0,
+    1.6182504999999312
+   ],
+   "effective_weights": [
+    0.2120725,
+    0.012642500000000001,
+    0.38336749999999986,
+    0.39191750000000014
+   ],
+   "tail_weights": [
+    0.0,
+    0.0,
+    0.4942999999999998,
+    0.5057000000000001
+   ],
+   "seam_lng": 14.525831975106822,
+   "seam_all": 1231.3827819751068,
+   "seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 1.262,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "japan": 3.362,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 4.563,
+    "united_kingdom": 0.681
+   },
+   "japan_seam": 3.362,
+   "seam_all_gain_vs_neutral": 17.670418119950682,
+   "tail_unmet_fall_vs_neutral": 17.670418119950632,
+   "tail_identity_residual": 4.973799150320701e-14,
+   "expected_delta_vs_neutral": 180.4277980562183,
+   "cvar_delta_vs_neutral": -2012.2251070625643,
+   "l": 0.75
+  },
+  {
+   "objective": 40333.76190621656,
+   "expected": 39713.177001961834,
+   "cvar": 40333.76190621661,
+   "eta": 32460.931624024597,
+   "realized": [
+    39644.22312371131,
+    39644.22312371124,
+    39644.2231237112,
+    41007.75640926659
+   ],
+   "unmet": [
+    0.5482877669298762,
+    0,
+    0,
+    1.618250499999949
+   ],
+   "effective_weights": [
+    0.0,
+    0.0,
+    0.49429999999999985,
+    0.5057000000000001
+   ],
+   "tail_weights": [
+    0.0,
+    0.0,
+    0.49429999999999985,
+    0.5057000000000001
+   ],
+   "seam_lng": 14.52583197510682,
+   "seam_all": 1231.3827819744574,
+   "seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.158,
+    "europe_med": 0.415,
+    "india": 1.605,
+    "japan": 5.493,
+    "south_korea": 5.479,
+    "turkey": 0.443,
+    "united_kingdom": 0.88
+   },
+   "japan_seam": 5.493,
+   "seam_all_gain_vs_neutral": 17.670418119301303,
+   "tail_unmet_fall_vs_neutral": 17.670418119950615,
+   "tail_identity_residual": 6.493117155059736e-10,
+   "expected_delta_vs_neutral": 1796.977726081299,
+   "cvar_delta_vs_neutral": -2012.2545719249247,
+   "l": 1.0
+  }
+ ],
+ "d_curve": {
+  "l_at_p": [
+   {
+    "p": 0.02,
+    "implied_l_interval": [
+     0.724609375,
+     0.7255859375
+    ],
+    "implied_l": 0.72509765625
+   },
+   {
+    "p": 0.05,
+    "implied_l_interval": [
+     0.22265625,
+     0.2236328125
+    ],
+    "implied_l": 0.22314453125
+   },
+   {
+    "p": 0.08,
+    "implied_l_interval": [
+     0.09765625,
+     0.0986328125
+    ],
+    "implied_l": 0.09814453125
+   },
+   {
+    "p": 0.1,
+    "implied_l_interval": [
+     0.0556640625,
+     0.056640625
+    ],
+    "implied_l": 0.05615234375
+   },
+   {
+    "p": 0.12,
+    "implied_l_interval": [
+     0.0341796875,
+     0.03515625
+    ],
+    "implied_l": 0.03466796875
+   },
+   {
+    "p": 0.15,
+    "implied_l_interval": [
+     0.0,
+     0.0009765625
+    ],
+    "implied_l": 0.00048828125
+   },
+   {
+    "p": 0.15171,
+    "implied_l_interval": [
+     0.0,
+     0.0
+    ],
+    "implied_l": 0.0,
+    "note": "at p* the risk-neutral hedge already holds 5.162 >= 4.803: l = 0 by construction"
+   }
+  ],
+  "p_at_l": [
+   {
+    "l": 0.1,
+    "implied_p_interval": [
+     0.07915137695312502,
+     0.07929855468750001
+    ],
+    "implied_p": 0.07922496582031252
+   },
+   {
+    "l": 0.25,
+    "implied_p_interval": [
+     0.04633074218750001,
+     0.04647791992187501
+    ],
+    "implied_p": 0.04640433105468751
+   },
+   {
+    "l": 0.5,
+    "implied_p_interval": [
+     0.027344814453125,
+     0.0274919921875
+    ],
+    "implied_p": 0.0274184033203125
+   },
+   {
+    "l": 0.75,
+    "implied_p_interval": [
+     0.019397216796875002,
+     0.019544394531250002
+    ],
+    "implied_p": 0.0194708056640625
+   }
+  ],
+  "quoted": {
+   "l_at_p_0.10": {
+    "p": 0.1,
+    "implied_l_interval": [
+     0.0556640625,
+     0.056640625
+    ],
+    "implied_l": 0.05615234375
+   },
+   "p_at_l_0.5": {
+    "l": 0.5,
+    "implied_p_interval": [
+     0.027344814453125,
+     0.0274919921875
+    ],
+    "implied_p": 0.0274184033203125
+   },
+   "l_at_p_star": {
+    "p": 0.15171,
+    "implied_l_interval": [
+     0.0,
+     0.0
+    ],
+    "implied_l": 0.0,
+    "note": "at p* the risk-neutral hedge already holds 5.162 >= 4.803: l = 0 by construction"
+   }
+  },
+  "reading": "ONE STOCK LEVEL DOES NOT IDENTIFY p AND l: every pair on this curve holds the observed seam. The fear scorecard's p* is the l = 0 end of it."
+ },
+ "e_insurance": {
+  "p": 0.1,
+  "l": 0.05615234375,
+  "premium_in_quiet_years": 375.9362003075221,
+  "loss_avoided_by_branch": [
+   8077.851217896197,
+   15996.300973709142,
+   21393.672086375234
+  ],
+  "cvar_bought": 41259.555417106065,
+  "expected_hedged": 37712.45846928568,
+  "expected_fearless_same_split": 38889.710031608265,
+  "break_even_p": 0.024204169602194594,
+  "unmet_hedged_by_branch": [
+   0,
+   0,
+   2.382821853283888,
+   19.28866861995057
+  ],
+  "unmet_fearless_by_branch": [
+   0.0,
+   23.615306359846652,
+   39.56334917875972,
+   56.46919594542638
+  ]
+ },
+ "f_address": {
+  "rows": [
+   {
+    "l": 0.1,
+    "japan_seam": 3.442,
+    "japan_seam_at_effective_weights": 0.0,
+    "seam_lng": 11.776899515827328
+   },
+   {
+    "l": 0.25,
+    "japan_seam": 3.113,
+    "japan_seam_at_effective_weights": 0.0,
+    "seam_lng": 14.525831975106822
+   },
+   {
+    "l": 0.5,
+    "japan_seam": 3.113,
+    "japan_seam_at_effective_weights": 0.0,
+    "seam_lng": 14.525831975106822
+   },
+   {
+    "l": 0.75,
+    "japan_seam": 3.362,
+    "japan_seam_at_effective_weights": 0.762,
+    "seam_lng": 14.525831975106822
+   },
+   {
+    "l": 1.0,
+    "japan_seam": 5.493,
+    "japan_seam_at_effective_weights": null,
+    "seam_lng": 14.52583197510682
+   }
+  ],
+  "m72_cap_penalty_by_l": {
+   "0.1": -1.0186340659856796e-10,
+   "0.25": 5.820766091346741e-11,
+   "0.5": -2.1827872842550278e-11,
+   "0.75": 1.4551915228366852e-11,
+   "1.0": 0.0
+  },
+  "m72_basis_by_l": {
+   "0.1": "tie",
+   "0.25": "tie",
+   "0.5": "tie",
+   "0.75": "tie",
+   "1.0": "tie"
+  },
+  "verdict": "A TIE. japan's tanks fill under the CVaR columns and stay empty under the plain hedge at the same effective weights; M72 capped them at zero at every l for a penalty of 0.0. Fear, and now dread, buy the quantity and never the address (M60/M61/M62)."
+ },
+ "g_sensitivity": {
+  "lng_carry_+20%": {
+   "neutral": {
+    "expected": 38180.971783071276,
+    "cvar": 42697.14381250968,
+    "seam_lng": 3.1674152865929295
+   },
+   "l_0.25": {
+    "expected": 38359.76590360462,
+    "cvar": 40871.98284915627,
+    "seam_lng": 12.53504210365849,
+    "japan_seam": 2.721
+   }
+  },
+  "lng_carry_-20%": {
+   "neutral": {
+    "expected": 37627.396805965356,
+    "cvar": 41410.07128587606,
+    "seam_lng": 10.416106720729701
+   },
+   "l_0.25": {
+    "expected": 37733.14122536256,
+    "cvar": 40008.12793483783,
+    "seam_lng": 14.525831975106822,
+    "japan_seam": 3.113
+   }
+  },
+  "split_long_heavy": {
+   "split": [
+    0.25,
+    0.25,
+    0.5
+   ],
+   "neutral": {
+    "expected": 38029.31976612229,
+    "cvar": 42949.44051543935,
+    "seam_lng": 5.913890030243393
+   },
+   "l_0.25": {
+    "expected": 38141.9138881476,
+    "cvar": 40680.0748695983,
+    "seam_lng": 14.525831975106822,
+    "japan_seam": 3.113,
+    "expected_delta_vs_neutral": 112.5941220253153,
+    "cvar_delta_vs_neutral": -2269.365645841055
+   }
+  },
+  "split_short_heavy": {
+   "split": [
+    0.5,
+    0.25,
+    0.25
+   ],
+   "neutral": {
+    "expected": 37831.100727020654,
+    "cvar": 42156.74724333403,
+    "seam_lng": 4.415598363576727
+   },
+   "l_0.25": {
+    "expected": 37997.4676675863,
+    "cvar": 40002.71783589847,
+    "seam_lng": 14.525831975106822,
+    "japan_seam": 3.113,
+    "expected_delta_vs_neutral": 166.36694056564738,
+    "cvar_delta_vs_neutral": -2154.0294074355625
+   }
+  },
+  "alpha_0.8": {
+   "alpha": 0.8,
+   "by_l": {
+    "0.25": {
+     "expected": 38043.718985287385,
+     "cvar": 39326.6507478334,
+     "seam_lng": 14.255215651941093
+    },
+    "0.75": {
+     "expected": 38094.40626348631,
+     "cvar": 39273.80794282083,
+     "seam_lng": 14.525831975106822
+    }
+   }
+  },
+  "alpha_0.95": {
+   "alpha": 0.95,
+   "by_l": {
+    "0.25": {
+     "expected": 38093.907022890045,
+     "cvar": 41009.29998139565,
+     "seam_lng": 14.525831975106822
+    },
+    "0.75": {
+     "expected": 38096.627073935895,
+     "cvar": 41007.785874129004,
+     "seam_lng": 14.525831975106819
+    }
+   }
+  },
+  "checks": {
+   "carry_ok": false,
+   "long_split_ok": false,
+   "alpha_brackets_ok": false
+  }
+ },
+ "seconds": 1044.8
+}

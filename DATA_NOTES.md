@@ -9010,3 +9010,140 @@ validation in plain English; the parameter lives on the question
 The probe's hand assembly (`assemble()` in `tools/m72_probe.py`) is
 left as the probe's own record; the engine's `_hedge_blocks` is the one
 matrix, and the reduction tool is the check that the two agree.
+
+
+## M74 — the backtest: the identification curve, and what the tail buys (2026-10-27)
+
+`tools/m74_risk.py`, `snapshots/risk_scorecard.json` — seven
+expectations committed before the run (`0d74990`, the pre-run
+commit), scored by the run: **6 held, 1 wrong**,
+the wrong one in three parts below. 17 min 25 s. The fear scorecard
+was regenerated with its generator's new clause: every number
+identical, only `event_definition` changed — the cross-check that the
+world and the two-branch hedge are untouched by Phase 16.
+
+### (a) The relabelling, through the engine
+
+| λ | p′ = p* + λ(1 − p*) | objective gap vs the plain hedge at p′ | seam gap (Mt) |
+|---|---|---|---|
+| 0.10 | 0.23654 | 2.7e-15 | 1.6e-10 |
+| 0.25 | 0.36378 | 2.7e-15 | 1.3e-08 |
+| 0.50 | 0.57586 | 4.5e-15 | 0.0 |
+| 0.75 | 0.78793 | 3.7e-16 | 1.8e-15 |
+| 0.90 | 0.91517 | 0.0 | 1.8e-15 |
+
+**M40's implied fear, 0.15171, is a risk-adjusted probability** — the
+λ = 0 end of a curve — and the fear scorecard now says so in its own
+clause.
+
+### (b) The same-set denominator
+
+The three-duration risk-neutral hedge at p* (quiet 0.84829; ends 5 / 6
+/ 7 at 0.05057 each; branch month 3): E 37,916.20, CVaR₀.₉ 42,346.02,
+world LNG seam **5.1622 Mt — the two-branch hedge's 5.162 to the
+third decimal.** The seam responds to the event MASS, not to how the
+mass is split across durations; every λ row below is a delta from this
+row.
+
+### (c) The ladder (α = 0.9)
+
+| λ | E | CVaR₀.₉ | LNG seam | all-commodity seam | japan's tanks | tail identity |
+|---|---|---|---|---|---|---|
+| 0 | 37,916.20 | 42,346.02 | 5.162 | 1,213.71 | 0.000 | — |
+| 0.10 | 38,023.37 | 40,616.98 | 11.777 | 1,227.56 | 3.442 | 1.4e-13 |
+| 0.25 | 38,078.09 | 40,369.40 | **14.526** | 1,230.31 | 3.113 | 6.4e-14 |
+| 0.50 | 38,093.91 | 40,335.31 | 14.526 | 1,231.38 | 3.113 | 6.8e-14 |
+| 0.75 | 38,096.63 | 40,333.79 | 14.526 | 1,231.38 | 3.362 | 5.0e-14 |
+| 1.00 (minimax) | 39,713.18 | 40,333.76 | 14.526 | 1,231.38 | 5.493 | 6.5e-10 |
+
+The probe's ladder reproduced through the shipped engine to the digit.
+**By λ = 0.25 the dread holds the full foresight pre-build (M60's
+14.5258) for +162 of expected bill (0.43%) and −1,977 of tail bill
+(4.7%).** Monotone throughout; the tail identity (all-commodity seam
+bought == month-7 unmet erased) at every row.
+
+### (d) The identification curve — one stock level never identified both
+
+Against the unchanged JODI target (4.803 Mt of world LNG at the seam):
+
+| event mass p | implied λ (interval) | | risk weight λ | implied p (interval) |
+|---|---|---|---|---|
+| 0.02 | 0.7246–0.7256 | | 0.10 | 0.07915–0.07930 |
+| 0.05 | 0.2227–0.2236 | | 0.25 | 0.04633–0.04648 |
+| 0.08 | 0.0977–0.0986 | | 0.50 | 0.02734–0.02749 |
+| **0.10** | **0.0557–0.0566** | | 0.75 | 0.01940–0.01954 |
+| 0.12 | 0.0342–0.0352 | | | |
+| 0.15 | 0.0000–0.0010 | | | |
+| p* = 0.15171 | **0 by construction** (the fear alone holds 5.162 ≥ 4.803) | | | |
+
+**The two quoted rows: λ = 0.056 at p = 0.10** ("a planner who fears a
+10% chance must weight the worst tenth of futures at 5.6% to hold what
+japan held") and **p = 0.027 at λ = 0.5** ("a planner who weights the
+worst tenth at one half needs only a 2.7% fear"). The curve is
+downward-sloping in both directions; the fear scorecard's p* sits at
+its λ = 0 end. Every pair on it holds the observed stock, which is the
+honest shape of a one-number extraction done twice.
+
+### (e) The insurance table at (p = 0.10, λ = 0.056)
+
+Premium in quiet years **375.94**; loss avoided in the loud branches
+**8,077.9 / 15,996.3 / 21,393.7** (ends 5 / 6 / 7); CVaR bought
+41,259.56; expected hedged 37,712.46 against a fearless expected
+38,889.71 on the same split; **break-even p = 0.0242 < 0.10** — the
+fearless plan is feasible for the risk-averse programme, so the
+inequality is a theorem wearing a number.
+
+### (f) The address — a tie, reported as one
+
+japan's own tanks under the CVaR columns: 3.44 / 3.11 / 3.11 / 3.36 /
+5.49 Mt at λ = 0.1 … 1.0. The plain hedge at the SAME effective weights:
+**0.0 / 0.0 / 0.0 / 0.76** (λ ≤ 0.75; at the corner one weight is zero
+and the plain hedge is not defined). M72's cap penalties at every λ:
+0.0 (≤ 1e-10). The quantity is determinate; the address is the
+tie-break's — M60, M61, M72 and now M74. Never a finding.
+
+### (g) Sensitivity — the expectation scored WRONG in three parts, two of them findings
+
+| case | risk-neutral (E / CVaR / seam) | λ = 0.25 (E / CVaR / seam) |
+|---|---|---|
+| base | 37,916.20 / 42,346.02 / 5.162 | 38,078.09 / 40,369.40 / 14.526 |
+| LNG carry +20% | 38,180.97 / 42,697.14 / 3.167 | 38,359.77 / 40,871.98 / **12.535** |
+| LNG carry −20% | 37,627.40 / 41,410.07 / 10.416 | 37,733.14 / 40,008.13 / 14.526 |
+| split long-heavy (¼ ¼ ½) | 38,029.32 / 42,949.44 / 5.914 | 38,141.91 / 40,680.07 / 14.526 (ΔCVaR **−2,269**) |
+| split short-heavy (½ ¼ ¼) | 37,831.10 / 42,156.75 / 4.416 | 37,997.47 / 40,002.72 / 14.526 (ΔCVaR −2,154) |
+| α = 0.8 | — | 38,043.72 / 39,326.65 / 14.255 |
+| α = 0.95 | — | 38,093.91 / 41,009.30 / 14.526 |
+
+1. **The λ = 0.25 plateau is carry-sensitive at the top** (I predicted
+   the seam would not move): at +20% cryo rent the dread holds 12.535
+   Mt, not the full 14.526 — the last two megatonnes are exactly the
+   ones a fifth more rent makes not worth dreading at this weight. At
+   −20% the plateau is intact. The expected bill moved 0.74% / 0.91%,
+   inside the 2% I expected; the seam did not sit still.
+2. **A long-heavy split RAISES the dread's gain, it does not lower it**
+   (I had the sign backwards): with half the event mass on the
+   month-7 ending the risk-neutral tail is dearer (42,949 vs 42,346) AND
+   λ = 0.25 buys more of it back (−2,269 vs −1,977). A heavier tail is
+   both more to fear and more to insure.
+3. **α brackets held in substance and failed on tolerance**: at λ = 0.25
+   E rises 38,043.7 → 38,078.1 → 38,093.9 across α = 0.8 / 0.9 / 0.95;
+   at λ = 0.75 the three agree to the fourth decimal (38,094.4 /
+   38,096.63 / 38,096.63) and α = 0.9's figure sits above α = 0.95's by
+   less than a hundredth — tie-break noise, not a reversal. The check
+   asked for 1e-6 and should have asked for the solver's noise floor;
+   the expectation stays as written and scored.
+
+`test_the_risk_scorecard_direction_holds` pins the earned parts: the
+relabelling exact, the same-set denominator, the two monotone
+theorems and the foresight plateau from λ = 0.25, the curve's slope
+and its p* end, break-even below p, and the address as a tie with
+M72's cap penalties at zero — a positive cap penalty is a
+STOP-and-report naming M61's retirement.
+
+### What the backtest does NOT represent (the M8 treatment)
+
+A risk weight is a parameter of the question; the planner is the
+world; the split is a choice; the curve is model- and event-conditional
+and says how an implied number decomposes, never what any planner
+feels. The address finding is about this model's objective; a national
+constraint is Phase 17's question and is not refuted here.

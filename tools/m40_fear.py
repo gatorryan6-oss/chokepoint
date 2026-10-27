@@ -328,7 +328,14 @@ def main():
             "null, revealed at month 3. One event-shape among many "
             "consistent with the same stocks — the implied p is "
             "model-conditional and event-conditional, and is NOT a "
-            "hazard-rate claim about the world."),
+            "hazard-rate claim about the world. M72/M73 (Phase 16): "
+            "with two futures a risk-averse (CVaR) hedge is this plain "
+            "hedge at a relabelled probability, p' = p + l(1 - p), exact "
+            "to the digit — so this p is a RISK-ADJUSTED probability, the "
+            "l = 0 end of a curve of (p, l) pairs that hold the same "
+            "stock (snapshots/risk_scorecard.json, row d), and one stock "
+            "level was never going to identify fear and risk aversion "
+            "separately."),
         "target": {
             "quantity": "WORLD total LNG in store at the seam (end-"
                         "February closings, every node) — the quantity "

@@ -119,8 +119,13 @@ def risk(lam, alpha=ALPHA):
 def row_of(sol, neutral=None):
     seam_lng, by_node = m40.world_seam(sol)
     seam_all, _ = m40.world_seam(sol, None)
+    # the plain hedge carries no CVaR (it has no alpha); report it at the
+    # backtest's alpha so every row is comparable
+    cvar = (sol.cvar if sol.cvar is not None else
+            shock._cvar_of([b["realized_cost"] for b in sol.branches],
+                           [b["probability"] for b in sol.branches], ALPHA))
     r = {"objective": sol.total_cost, "expected": sol.expected_cost,
-         "cvar": sol.cvar, "eta": sol.eta,
+         "cvar": cvar, "eta": sol.eta,
          "realized": [b["realized_cost"] for b in sol.branches],
          "unmet": [b["unmet_mt"] for b in sol.branches],
          "effective_weights": [b["effective_weight"] for b in sol.branches],
