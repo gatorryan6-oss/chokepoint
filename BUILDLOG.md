@@ -18,6 +18,15 @@ Entry format:
 
 ## Current state
 
+- **PHASE 17 IS SCOPED (2026-10-28): the nation as owner — "drawn
+  stock stays home" as per-store data (`discharge`), probed first (M78,
+  STOP), after the switchable stop-price is sourced and swept (M76,
+  STOP; M77 the data); then the mechanism and the curation (M79), the
+  backtest with two extractions under the rule (M80), the console
+  (M81).** `chokepoint_phase17_kickoff.md` is drafted and awaits
+  review; nothing builds until confirmed. The prediction: under the
+  rule the address becomes determinate (capping japan costs more than
+  zero for the first time).
 - **PHASE 16 IS COMPLETE (2026-10-27): risk aversion and the objective
   — M72 the probe, M73 the mechanism, M74 the backtest, M75 the console
   — STOPPED for the human's confirmation before Phase 17.** The
@@ -8086,3 +8095,40 @@ before Phase 16.**
 
 **STATUS: PHASE 16 COMPLETE. STOPPED for the human's confirmation
 before Phase 17.**
+
+
+## 2026-10-28 — Phase 17 scoped: the nation as owner — stock that stays home, and the price every LNG finding rests on (kickoff drafted, awaiting review)
+
+- Shipped: `chokepoint_phase17_kickoff.md`. No code, no dataset change
+  — a scoping session. **Phase 17 is NATIONAL OWNERSHIP AS A
+  CONSTRAINT**, chosen by the human from a six-option hand ("do that
+  recommendation") with data hardening round 5's switchable stop-price
+  folded in as the first milestone; the three scoping questions answered
+  "write it", so every structural call is the builder's recommendation,
+  stated as such. The phase runs **M76–M81** (the stop-price hunt and
+  sweep with a STOP; the data; the probe with a STOP; the mechanism and
+  the curation; the backtest; the console).
+- **THE RULE: "drawn stock stays home" — one row per node-month,
+  `transit <= inflow`, at a node whose tanks discharge at home.** The
+  objective side of the address question is closed (M60/M72: a tie
+  under every fear and every risk weight); this is the constraint side.
+  Per-store data `discharge: "home" | "any"`, default "any" bit-exact;
+  `VALID_OPS` stays 8. Which tanks are home is the human's choice at
+  the probe's stop, off a three-curation table.
+- **The prediction committed at scoping**: under the rule the address
+  becomes DETERMINATE — capping japan's tank costs more than zero for
+  the first time; a surviving tie is the finding and a STOP.
+- **The stop-price first**: 303.01/t is M16's fallback (iii), never
+  retrieved, the top of the census, and the number M19, M40, M62 and M74
+  all price at; M76 hunts a gas-to-coal switching range, lands a band or
+  a value at the M69 standard, and sweeps every headline that rests on it
+  — including M40's implied fear re-extracted at the band's ends —
+  before the constraint is built.
+- **M61's guard is re-aimed, not silenced**: it keeps measuring the
+  POOLED world (the rule stripped); a new guard asserts the ruled
+  world's pin costs more than zero.
+- Deferred (named in the spec's §5): crude and grain tanks under the
+  rule; a second feared event; rolling fear under a risk weight;
+  floating storage; the rest of the hunt list; the console items.
+- Open bugs: none. The kickoff is DRAFTED and awaits the human's
+  review; nothing builds until it is confirmed.
