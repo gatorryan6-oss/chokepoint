@@ -1,0 +1,71 @@
+{
+ "what": "M76: the LNG `switchable` stop-price as a sourced BAND — the gas-to-coal switching range at the 2025 Newcastle coal price between the plant efficiencies the IEA's convention compares (gas 50% vs coal 35-42%), no carbon price (Japan and India have none comparable)",
+ "retrieved": "2026-10-28",
+ "carried_today": {
+  "value": 303.01,
+  "src": "recollection",
+  "note": "~$6/MMBtu x 50.50; M16 fallback (iii), never retrieved"
+ },
+ "band": {
+  "floor": 262.61,
+  "ceiling": 315.13,
+  "floor_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+  "ceiling_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+  "note": "FLOOR 262.61 = $5.200/MMBtu: Newcastle FOB 6 000 kcal/kg 2025 average USD 104/t (iea_coal_2025 p.76) = $4.368/MMBtu of coal, x (50% gas / 42% coal) — the most efficient coal plant the IEA's range admits (and Japan's regulatory threshold, iea_gmr_q3_2026 p.50). CEILING 315.13 = $6.240/MMBtu: the same coal x (50% / 35%) — the least efficient coal plant (iea_gmr_q3_2026 p.48). Both DERIVED from fetched inputs and the definitions of the units; neither is an observation of a buyer stopping. The range is the IEA's switching convention applied to the Asian coal marker at zero carbon price; a USD 10/t carbon price (China's CEA 2025 average CNY 62.36, lseg_china_ets_2026; Korea's KAU25 KRW 8 580-12 750 = USD 5.9-9.6, ecobusiness_kets_2026) would lift the ends to 293.6-357.66. The carried 303.01 sits inside the band (coal at 36.4% efficiency)."
+ },
+ "arithmetic": {
+  "coal_mmbtu_per_t": 23.8099,
+  "coal_mwh_per_t": 6.978,
+  "iea_own_conversion_check": {
+   "stated": "USD 104/t = USD 15/MWh (iea_coal_2025 p.81)",
+   "computed_usd_per_mwh": 14.9
+  },
+  "newcastle_usd_per_mmbtu": 4.3679,
+  "switching_usd_per_mmbtu": {
+   "gas50_vs_coal42": 5.1999,
+   "gas50_vs_coal35": 6.2399,
+   "carried_implies_coal_efficiency": 0.364
+  },
+  "ara_cross_check_usd_per_t_lng": {
+   "gas50_vs_coal42": 255.03,
+   "gas50_vs_coal35": 306.04,
+   "note": "ARA CIF USD 101/t, 2025 (iea_coal_2025 p.76): the European marker at zero carbon; the Asian nodes use Newcastle"
+  },
+  "carbon_sensitivity_usd10_per_t_co2": {
+   "floor": 293.6,
+   "ceiling": 357.66,
+   "ef_coal_kg_per_mmbtu": 95.99,
+   "ef_gas_kg_per_mmbtu": 52.91,
+   "src": "eia_co2_coefficients"
+  },
+  "iea_europe_reproduced": {
+   "what": "the IEA's own March-June 2026 EU comparison (iea_gmr_q3_2026 p.48) reproduced by the same formula",
+   "inputs": "TTF USD 16/MBtu, Rotterdam coal USD 120/t, EUA USD 86/t, gas 50%, least-efficient coal 35%",
+   "gas_usd_per_mwh_computed": 140.2,
+   "iea_states": "over USD 140/MWh",
+   "coal35_usd_per_mwh_computed": 129.6,
+   "iea_states_coal": "gas stands ABOVE the generation costs of the least efficient coal plants"
+  },
+  "woodmac_2023_reference": "around US$10/mmbtu for Europe at US$80/t coal with the 2023 EUA (fetched at M69): consistent with the carbon-inclusive European arithmetic, silent on Asia",
+  "outer_neighbours": "the 2020 glut floor ~$2/MMBtu (eia_ngwu_1021) and oil parity 613.76/t above (the captive core) — M16's sourced ends, unchanged"
+ },
+ "what_the_band_does_not_represent": "an observation of any buyer stopping; a forecast; a per-nation figure (one Asian block, as the registry carries it); interruptible industrial or spot-exposed South Asian buyers, whose alternatives are not coal plants — the band is the coal-capable power buyer's",
+ "choice_for_the_human": [
+  {
+   "option": "keep 303.01",
+   "label": "recollection, now BRACKETED by a sourced band (inside it, at coal 36.4%)"
+  },
+  {
+   "option": "the band's midpoint 288.87",
+   "label": "derived: gas 50% vs coal 38.5%"
+  },
+  {
+   "option": "the ceiling 315.13",
+   "label": "derived: the least efficient coal (35%)"
+  },
+  {
+   "option": "the floor 262.61",
+   "label": "derived: the most efficient coal the IEA range admits (42%)"
+  }
+ ]
+}

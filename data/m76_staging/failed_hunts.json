@@ -1,0 +1,12 @@
+{
+ "what": "M76: hunts that failed, recorded so they are not repeated",
+ "rows": [
+  "IEA Coal 2025 'Prices and costs' web page: Cloudflare bot check in the browser pane and 403 to the fetch tool — the report PDF was read from a mirror (bta.bg) instead, cover verified",
+  "World Bank Pink Sheet (CMO-Historical-Data-Annual.xlsx and -Monthly.xlsx at the documented URL): both files served are the January 2025 edition — 2024 is the last year present (Coal, Australian 136.15 $/t), no 2025 average; the current edition sits at a different document id",
+  "EEX / EC primary-auction 2025 annual average EUA price: no official full-year figure found; Instrat's volume-weighted EUR 73.43 kept as a secondary cross-check only",
+  "Korea K-ETS 2025 annual average KAU price: not found; the KRX spot levels (via Eco-Business) kept for the carbon sensitivity only",
+  "China CEA: LSEG's CNY 62.36 (2025 average) and ICAP's CNY 70.78 (secondary market) differ by series — LSEG's figure cited, the gap noted",
+  "a per-nation switching price for the four Asian nodes: no document differentiates them; the IEA spotlight gives policies and volumes per country, not prices — one block, as the registry carries it",
+  "EIA Today in Energy 2024-2025 fuel-switching breakevens: none found (older pieces only)"
+ ]
+}

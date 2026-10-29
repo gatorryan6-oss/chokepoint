@@ -1,0 +1,21 @@
+{
+ "what": "M76: expectations for the switchable sweep, written BEFORE the sweep was run (the M58 rule)",
+ "band_usd_per_t_lng": [
+  262.61,
+  315.13
+ ],
+ "rows": {
+  "M40 implied fear": "moves INVERSELY with the value, near one-for-one by M40's arithmetic (two months' cryo rent over the value): ~0.152 x 303.01/262.61 = 0.175 at the floor and 0.146 at the ceiling, within +/-0.02 of each",
+  "M19 peel severity": "scales with the value: the peel is where the war-risk premium per tonne (104.17 x severity) meets the switchable value, so ~2.52 at the floor, ~2.91 carried (inside the ladder's 2.5-3.0 step), ~3.03 at the ceiling",
+  "2026 contested: unmet (Mt)": "UNCHANGED — the throttle pins the total (M14/M26's ceiling rule); only its price moves",
+  "2026 contested: LNG through Hormuz (Mt)": "0 at every value — the crude penalty outbids the switchable value at every point of the band",
+  "M62 induced shortage price (/t)": "EQUALS the value in every column (M17 drops the cheapest-to-lose buyers at their own stop-price)",
+  "M62 pooling premium": "moves with the value through its shortage component only: ~2.04 Mt x (value - 303.01)",
+  "hormuz_closed bill": "moves by the switchable tonnes stranded under a permanent closure x (value - 303.01): monotone, bracketed",
+  "hormuz_2026 bill": "moves by the switchable tonnes stranded x (value - 303.01) — the 2026 shock strands LNG switchable slices (M64's census said so); bracketed",
+  "baseline bill": "UNCHANGED — no tranche is at its bound in the undisturbed world",
+  "M74 risk weight at p = 0.10": "falls as the value rises (a dearer tail is worth more dread at the same weight); bracketed",
+  "M74 event mass at l = 0.5": "falls as the value rises; bracketed",
+  "M64 census top group leverage": "scales with the value (the perturbation is +/-20% of the value itself); bracketed"
+ }
+}
