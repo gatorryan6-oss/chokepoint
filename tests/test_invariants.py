@@ -5387,6 +5387,82 @@ def test_the_duration_backtest_direction_holds():
 
 
 # ---------------------------------------------------------------------------
+# M76 — the switchable sweep still brackets the committed scorecards
+# ---------------------------------------------------------------------------
+def test_the_switchable_sweep_still_brackets_the_scorecards():
+    """M76's sweep (`snapshots/switchable_sweep.json`, tools/m76_sweep.py)
+    re-measures every headline that rests on the LNG `switchable`
+    stop-price at the sourced band's floor, the carried value and the
+    ceiling — the M71 guard's twin. Pinned:
+
+      * the sweep's band is the band the dataset carries (the staged
+        band until M77 lands it on the leaf; the leaf's thereafter) and
+        its carried column is the dataset's carried value;
+      * the carried column agrees with the committed scorecard that
+        measured each headline;
+      * the throttled 2026 event's unmet does NOT move with the value
+        (the ceiling pins the total — M14/M26), and the induced
+        shortage prices at the value itself in every column (M17 drops
+        the cheapest-to-lose buyers at their own stop-price);
+      * the shocked bills are MONOTONE in the value.
+
+    NOT pinned: which headlines are robust (the implied fear's
+    robustness is M76's finding, recorded in DATA_NOTES, not a law).
+    A firing is a STOP-and-report; "band" is the sourced interval on a
+    value, never a tolerance on a test."""
+    card = ROOT / "snapshots" / "switchable_sweep.json"
+    if not card.exists():
+        pytest.skip("M76 has not been run yet")
+    stored = json.loads(card.read_text(encoding="utf-8"))
+    world = _world_or_skip()
+
+    values, bands = set(), set()
+    for n in world.nodes:
+        for t in (n.tranches or {}).get("lng", []):
+            if t["label"] == "switchable":
+                values.add(round(t["value"], 6))
+                b = t.get("band")
+                if b:
+                    bands.add((b.get("floor"), b.get("ceiling")))
+    assert len(values) == 1, "the switchable values no longer agree across nodes"
+    assert round(stored["band"]["carried"], 6) in values, (
+        "the sweep's carried column is not the dataset's carried value — "
+        "regenerate the sweep")
+    if bands:
+        (floor, ceiling), = bands
+        assert stored["band"]["floor"] == floor and stored["band"]["ceiling"] == ceiling, (
+            "the sweep's band is not the leaf's band — regenerate the sweep")
+    else:
+        staged = ROOT / "data" / "m76_staging" / "switchable_band.json"
+        if staged.exists():
+            b = json.loads(staged.read_text(encoding="utf-8"))["band"]
+            assert stored["band"]["floor"] == b["floor"] and stored["band"]["ceiling"] == b["ceiling"]
+
+    by = {h["headline"]: h for h in stored["headlines"]}
+    for name, h in by.items():
+        chk = h.get("carried_cross_check") or {}
+        if chk.get("committed") is not None:
+            assert chk["agrees"], (
+                f"the sweep's carried column for '{name}' reads "
+                f"{h['values']['carried']} against the committed "
+                f"{chk['committed']} in {chk['generator_record']} — the sweep "
+                "describes a world that is gone; regenerate it")
+
+    unmet = by["2026 contested: unmet (Mt)"]["values"]
+    assert max(unmet.values()) - min(unmet.values()) < 1e-6, (
+        "the throttled event's unmet moved with the switchable value; the "
+        "ceiling is meant to pin the total")
+    price = by["M62 induced shortage price (/t)"]["values"]
+    cols = stored["columns"]
+    for c, v in price.items():
+        assert v == pytest.approx(cols[c], abs=0.5), (
+            f"the induced shortage prices at {v} in the {c} column where the "
+            f"value is {cols[c]} — a different set of buyers was dropped")
+    for name in ("hormuz_2026 bill", "hormuz_closed bill"):
+        assert by[name]["monotone_in_value"], f"{name} is no longer monotone in the value"
+
+
+# ---------------------------------------------------------------------------
 # M71 — the stop-price sweep still brackets the committed scorecards
 # ---------------------------------------------------------------------------
 def test_the_stop_price_sweep_still_brackets_the_scorecards():

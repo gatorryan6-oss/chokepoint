@@ -18,6 +18,15 @@ Entry format:
 
 ## Current state
 
+- **M76 IS DONE AND THE BUILD IS STOPPED AT ITS STOP CLAUSE
+  (2026-10-28), waiting for ONE choice: the carried switchable
+  stop-price inside its sourced band 262.61–315.13 $/t** (keep 303.01,
+  the midpoint 288.87, the ceiling, the floor). The band is the IEA's
+  switching convention at the 2025 Newcastle coal price, every input
+  fetched; the sweep found the implied fear ROBUST to the whole band
+  (0.1517 at every value — the "rent over the switchable value"
+  arithmetic was a coincidence), the bills and the pooling premium
+  moving by exactly the tonnes stranded. Next: M77 after the answer.
 - **PHASE 17 IS SCOPED (2026-10-28): the nation as owner — "drawn
   stock stays home" as per-store data (`discharge`), probed first (M78,
   STOP), after the switchable stop-price is sourced and swept (M76,
@@ -8132,3 +8141,52 @@ before Phase 17.**
   floating storage; the rest of the hunt list; the console items.
 - Open bugs: none. The kickoff is DRAFTED and awaits the human's
   review; nothing builds until it is confirmed.
+
+
+## 2026-10-28 — M76: sourcing pass 8 — the switchable stop-price, and the sweep across its band (STOPPED for the human's choice)
+
+- Shipped: `tools/m76_stage.py` → `data/m76_staging/` (the band with its
+  arithmetic and sources, the sweep's expectations committed BEFORE the
+  sweep, the failed hunts); `tools/m76_sweep.py` →
+  `snapshots/switchable_sweep.json` (fifteen headlines at floor /
+  carried / ceiling, generators imported, carried column cross-checked);
+  `test_the_switchable_sweep_still_brackets_the_scorecards`; DATA_NOTES
+  M76. Suite **353 passed, 0 failed, 5 skipped** (8 min 31 s detached); `verify.py --restart` PASS.
+- **THE BAND IS SOURCED: 262.61–315.13 $/t LNG** — the IEA's own
+  switching convention (a 50% gas plant against coal at 35–42%, Gas
+  Market Report Q3-2026 pp. 48–50) at the 2025 Newcastle coal price
+  (USD 104/t, IEA Coal 2025 p. 76), every input fetched, the arithmetic
+  reproducing the IEA's own EU comparison (gas $140 vs coal $130/MWh).
+  **The carried 303.01 sits inside it** (coal at 36.4%). Carbon is a
+  stated sensitivity (China/Korea ~USD 10/t → 293.7–357.6); Japan and
+  India have none comparable.
+- **THE SWEEP: nine expectations held, three wrong — and the wrong one
+  that matters is the implied fear, which is 0.1517 at EVERY value.**
+  M40's and M48's "cryo rent over the switchable value" arithmetic is a
+  coincidence, not a mechanism: the value moves 17% and p* moves 0.
+  The bills and the pooling premium move by exactly the tonnes stranded
+  (67.3 and 2.04 Mt per dollar); the peel moves with the value; the
+  throttled unmet does not.
+- **STATUS: STOPPED for ONE choice that is not the builder's** — the
+  carried switchable value (keep 303.01 inside the band and say so;
+  the midpoint 288.87; the ceiling 315.13; the floor 262.61), off the
+  sweep's table.
+- Deferred: M77 (the data, if the value moves; the band on the leaf
+  either way), then M78 (the probe). The rolling hazard was not swept
+  (26 min an extraction) — M77's regeneration is its test if the value
+  moves.
+- Open bugs: none new. The study queue stands at 45 active against its
+  ~35 cap; prunes proposed at this stop (see the checkpoint message),
+  nothing added.
+- Decisions:
+  * **The band is the IEA's convention applied to the Asian marker at
+    zero carbon** — one block for four nodes, as the registry carries
+    it; the carbon term a sensitivity, never folded in.
+  * **The sweep's M74 row bisects on M74's own bracket** (0.001 … p*),
+    so the carried column reproduces the committed row to its own
+    resolution — the first run used a wider bracket and read a
+    "disagreement" that was grid resolution.
+  * **The 1% robustness rule misclassifies a linear 0.9% move** (the
+    closed bill moves 67.3 Mt per dollar, same as the 2026 bill, and is
+    called robust); the reading column says so rather than the rule
+    being moved.

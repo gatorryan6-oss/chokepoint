@@ -9198,3 +9198,134 @@ a CLI and scorecard instrument; a console branch-set editor is Phase
 
 **PHASE 16 IS COMPLETE.** The build STOPS here for the human's
 confirmation before Phase 17.
+
+
+## M76 — Sourcing pass 8: the switchable stop-price, and the sweep across its band (2026-10-28)
+
+The LNG `switchable` tranche's value — 303.01/t, ~$6/MMBtu × 50.50 —
+was M16's fallback (iii), "the recalled middle of the pre-2021 Asian
+spot range", never retrieved, carried by four nodes, the top of the M71
+census, and the number that prices the Phase 4 overshoot, M19's peel,
+M62's induced shortage and (the project believed) M40's implied fear.
+This pass sourced the switching range it stands for and swept every
+headline that rests on it across that range. Staged in
+`data/m76_staging/` (`tools/m76_stage.py`: the band, the arithmetic,
+the sources, the expectations, the failed hunts); wired into nothing.
+
+### The measure, written down before use
+
+A gas-to-coal switching price is the gas price at which a gas-fired
+plant's fuel cost per MWh equals a coal-fired plant's, so it is a RANGE
+between the plant efficiencies compared. **The IEA's own convention
+(Gas Market Report Q3-2026, "Spotlight on gas-to-coal switching",
+pp. 46–53, fetched as a PDF and parsed) is a 50%-efficient gas plant
+against coal plants of 35–42%** — "the least efficient coal-fired power
+plants (around 35% of efficiency rate)" on p. 48, the chart's
+"Coal-fired power generation cost (35–42% efficiency range)" on p. 49,
+and Japan's 42% regulatory threshold on p. 50. Per MMBtu of gas at zero
+carbon price, `P_gas = P_coal × η_gas/η_coal`; with a carbon price the
+emission factors enter (EIA's 95.99 kg/MMBtu coal, 52.91 gas).
+
+### The inputs, each from a fetched document
+
+| input | figure | document |
+|---|---|---|
+| Newcastle FOB 6 000 kcal/kg, 2025 average | **USD 104/t** (−22% y-o-y) | IEA Coal 2025, p. 76 (the IEA page is behind a bot check; the report PDF was read from a mirror, cover verified, 128 pp.) |
+| ARA CIF 6 000 kcal/kg, 2025 average | USD 101/t | the same, p. 76 — the European marker, cross-check only |
+| the IEA's own energy conversion | "USD 19/MWh (USD 134/t) in 2024 to USD 15/MWh (USD 104/t) in 2025" | the same, p. 81 — reproduces 6.978 MWh/t = 23.811 MMBtu/t for 6 000 kcal/kg |
+| plant efficiencies | gas 50%; coal 35–42% | IEA GMR Q3-2026, pp. 48–50 |
+| US fleet cross-check | coal 10,647 Btu/kWh (32.0%), gas CCGT tested 7,535 (45.3%) | EIA Electric Power Annual Tables 8.1 / 8.2, 2025 |
+| emission factors | coal 95.99, gas 52.91 kg CO₂/MMBtu | EIA CO₂ coefficients |
+| carbon prices (sensitivity only) | China CEA 2025 average CNY 62.36; Korea KAU25 KRW 8,580–12,750 (USD 5.9–9.6) | LSEG H1 2026 China ETS update; Eco-Business quoting KRX (secondary) |
+
+### The band
+
+Newcastle USD 104/t ÷ 23.811 MMBtu/t = **$4.368/MMBtu of coal**.
+Against the IEA's range: gas 50% vs coal 42% → **$5.200/MMBtu →
+262.61 $/t LNG (the floor)**; gas 50% vs coal 35% → **$6.240/MMBtu →
+315.13 $/t (the ceiling)**. Both DERIVED from fetched inputs and the
+definitions of the units; neither is an observation of a buyer
+stopping. **The carried 303.01 sits inside the band, at an implied coal
+efficiency of 36.4%.** A USD 10/t carbon price (China's and Korea's
+order of magnitude) would lift the ends to 293.7–357.6; Japan and India
+have no comparable price, so the band is quoted at zero carbon and the
+carbon term is a stated sensitivity. ARA at zero carbon gives
+255.0–306.0. **The formula reproduces the IEA's own March–June 2026
+European comparison**: TTF $16/MBtu, coal $120/t and EUA $86/t give a
+50% gas plant $140/MWh (the IEA: "over USD 140/MWh") against $130/MWh
+for 35% coal (the IEA: gas "standing above the generation costs of the
+least efficient coal-fired power plants") — the cross-check that the
+arithmetic is the IEA's. Wood Mackenzie's 2023 "around US$10/mmbtu" for
+Europe (fetched at M69) is the carbon-inclusive European case and sits
+above, as it should.
+
+### The sweep (`tools/m76_sweep.py` → `snapshots/switchable_sweep.json`), scored against the committed expectations
+
+| headline | floor 262.61 | carried 303.01 | ceiling 315.13 | reading |
+|---|---|---|---|---|
+| 2026 contested: LNG through Hormuz (Mt) | 0.0000 | 0.0000 | 0.0000 | robust |
+| 2026 contested: unmet (Mt) | 184.8776 | 184.8776 | 184.8776 | robust — the ceiling pins the total |
+| M19 peel severity | 2.5028 | 2.8906 | 3.0070 | **bracketed**: value ÷ 104.17/t per severity point, as predicted (2.52 / 2.91 / 3.03) |
+| hormuz_2026 bill | 143,544.6 | 146,263.5 | 147,079.1 | **bracketed**: 67.3 Mt per dollar — exactly the 67.299 Mt of switchable demand the event strands |
+| hormuz_closed bill | 371,039.0 | 373,757.9 | 374,573.5 | moves by the same 67.3 Mt per dollar (0.9% of the bill, so the 1% rule calls it robust) |
+| hormuz_2026 / hormuz_closed unmet | 184.8776 / 428.8594 | same | same | robust |
+| M62 pooling premium | 426.6050 | 508.9946 | 533.7115 | **bracketed**: 2.04 Mt per dollar — exactly M62's induced tonnes, as predicted |
+| M62 induced shortage price | 262.6100 | 303.0100 | 315.1300 | equals the value in every column, as predicted |
+| **M40 implied fear** | **0.1517** | **0.1517** | **0.1517** | **ROBUST — the expectation was wrong, see below** |
+| M74 risk weight at p = 0.10 | 0.0562 | 0.0562 | 0.0552 | robust (falls 1.8% across the band) |
+| M74 event mass at λ = 0.5 | 0.0274 | 0.0274 | 0.0271 | robust |
+| M64 census top group leverage | 3,534.7 | 4,078.5 | 4,241.6 | bracketed — the perturbation is ±20% of the value itself |
+| baseline bill | 36,942.40 | 36,942.40 | 36,942.40 | robust — no tranche at its bound undisturbed |
+
+Every carried value agrees with its committed scorecard. The
+expectations held on nine rows and were wrong on three, and **the
+wrong one that matters is the implied fear: it is 0.1517 at the floor,
+the carried value and the ceiling — re-extracted at each, bisection
+intervals identical to the fourth decimal.** M40 explained its number
+"first-order by arithmetic: two months' cryo rent over the switchable
+tranche value, 34.51/303.01 = 0.114", and M48 repeated the form for the
+hazard (0.05695, "within 25%"). The sweep shows the explanation is a
+coincidence: the value moves 17% across the band and the implied p does
+not move at all. Whatever pins the seam's staircase at 0.1517, it is not
+the switchable stop-price — the marginal tonne the hedge insures is
+priced at something else (the captive core, the crude channel, or the
+strait's physics), and that is a question for M80's extraction under
+the rule to read off its own duals. The M48 hazard was not swept (26
+minutes an extraction); if the value moves at M77, its regeneration is
+the test. The M74 rows were predicted bracketed and came back robust
+(the risk weight falls 1.8%), a classification miss in the same
+direction.
+
+### The choice for the human (the M69 precedent)
+
+The band is data; the carried value is a decision inside it, and the
+sweep says what each choice does: the shocked bills and the pooling
+premium move linearly (67.3 and 2.04 Mt per dollar), the peel moves
+with it, the throttled unmet and the implied fear do not move at all.
+
+| option | value | what it is |
+|---|---|---|
+| keep | 303.01 | recollection, now BRACKETED by a sourced band — inside it, coal at 36.4% |
+| the midpoint | 288.87 | derived — gas 50% vs coal 38.5% |
+| the ceiling | 315.13 | derived — the least efficient coal (35%) |
+| the floor | 262.61 | derived — the most efficient coal the IEA range admits (42%, Japan's regulatory line) |
+
+### What the band does NOT represent (the M8 treatment)
+
+An observation of any buyer stopping; a forecast; a per-nation figure
+(no document differentiates the four nodes); the interruptible
+industrial and spot-exposed South Asian buyers inside the switchable
+slice, whose alternatives are not coal plants. It is the coal-capable
+power buyer's switching range at the 2025 Asian coal marker and the
+IEA's efficiency convention, at zero carbon price.
+
+### Failed hunts, recorded so they are not repeated
+
+The IEA Coal 2025 web page (bot check; the PDF mirror was read
+instead); the World Bank Pink Sheet at its documented URL (both the
+annual and monthly files served are the January 2025 edition — 2024 is
+the last year present); an official full-year 2025 EUA auction average
+(Instrat's volume-weighted EUR 73.43 kept as a secondary cross-check);
+a 2025 K-ETS annual average (KRX spot levels via Eco-Business kept for
+the sensitivity); a per-nation Asian switching price (none); EIA
+Today-in-Energy fuel-switching breakevens for 2024–2025 (none).

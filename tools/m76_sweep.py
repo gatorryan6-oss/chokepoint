@@ -157,7 +157,11 @@ def h_m74_rows(world, scn_timed):
     ends, scns = m74.three_durations(world, scn_timed)
     lo, hi = m74.bisect(lambda l: m74.seam3(world, scns, 0.10, l), 0.0, 1.0, m74.TARGET)
     l_at = None if lo is None else (lo + hi) / 2
-    plo, phi = m74.bisect(lambda p: m74.seam3(world, scns, p, 0.5), 0.001, 0.5, m74.TARGET)
+    # the same bracket M74 bisected (0.001 .. p*), so the carried column
+    # reproduces the committed row to its own resolution rather than a
+    # different grid's
+    p_star = json.loads((SNAP / "fear_scorecard.json").read_text(encoding="utf-8"))["implied_p_midpoint"]
+    plo, phi = m74.bisect(lambda p: m74.seam3(world, scns, p, 0.5), 0.001, p_star, m74.TARGET)
     p_at = None if plo is None else (plo + phi) / 2
     return {"M74 risk weight at p = 0.10": l_at, "M74 event mass at l = 0.5": p_at}
 
