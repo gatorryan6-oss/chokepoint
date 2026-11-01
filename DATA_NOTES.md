@@ -9369,3 +9369,103 @@ value the dataset still carries. The rolling hazard's sensitivity to
 the switchable value stays unmeasured (M76 swept the one-shot fear and
 found it robust; the hazard would take 26 minutes an extraction and is
 deferred to a round in which the value moves).
+
+
+## M78 — the probe: drawn stock stays home — and a rule about tanks cannot pin an address in a fungible market (2026-11-01; STOPPED)
+
+`tools/m78_probe.py`, `snapshots/ownership_probe.json`; nine
+expectations committed (`681232d`) BEFORE the first number was read,
+scored by the run: **7 held, 2 wrong** — and the two that held on the
+address are the ones the kickoff said would be a STOP. 77 seconds.
+
+### The rule, and the leak the toy's own logic predicted
+
+Kickoff decision 1 wrote the rule as one row per node-month at a home
+node, `transit ≤ inflow`: the relay may carry what arrived from abroad,
+never a tank's draw (variant A). Writing the toy exposed the hole before
+the run: a home nation can re-export its FRESH imports and eat its own
+stock, so the stock "stays home" while the supply it was holding leaks
+to the neighbour through the relay anyway. The probe therefore also
+measured the stronger form the scoping did not name — no relay at all
+from a home node, `transit ≤ 0` (variant B) — and committed the
+reversed prediction (B2/B3): a tie under both.
+
+**The toy** (exporter X; importers A and B with tanks; X→B closed in
+month 3; A can relay to B): without any rule, A imports 20 in month 3
+and relays 10 to B — no stock is needed at all, because A's import lane
+has the room. Variant A changes nothing (objective 75.0 → 75.0, no row
+binds, no dual to check — expectation A3 was vacuous, scored wrong). Variant
+B bans the relay: B goes short 10 Mt, the objective goes 75 → 1,050, and
+the row's dual is 97.5/t — the penalty less the lane cost, the price of
+the ban, not a rent on being national. The ban does not move stock to
+B's tank; it strands B.
+
+### The real world — three curations × two variants, foresight and the hedge at p* = 0.15171
+
+| curation / variant | undisturbed bill Δ (rows binding) | foresight premium vs pooled | hedge E Δ vs pooled | japan's tank (hedge) | cap penalty on japan | address |
+|---|---|---|---|---|---|---|
+| all 12 LNG tanks / A | 0.000 (0) | 0.000 | 0.000 | 0.000 | 0.0 | tie |
+| all 12 LNG tanks / B | **+7,893.66 (41)** | **+7,326.83** | **+7,737.57** | 0.000 | 0.0 | tie |
+| the four sourced-opening tanks / A | 0.000 (0) | 0.000 | 0.000 | 0.000 | 0.0 | tie |
+| the four sourced-opening tanks / B | +7,883.70 (17) | +7,314.75 | +7,727.40 | 0.000 | 0.0 | tie |
+| none | 0 | 0 | 0 | 0.000 | 0.0 | tie |
+
+**Variant A is INERT on the real world**: not one row binds in the
+undisturbed baseline, under foresight on the 2026 event, or under the
+hedge; every bill is identical to the pooled world's to the digit; the
+seam by node is identical; japan's tank holds 0.000 and capping it
+costs 0.0. The relay at a home node always carries fresh imports, and
+the stock is always eaten at home — exactly the toy.
+
+**Variant B is DESTRUCTIVE and still does not pin the address.** It
+binds UNDISTURBED (41 node-months of rent with every tank home, 17 with
+the four): the baseline bill rises 7,893.66 — 21% — because the model's
+LNG moves through relays in the ordinary year (brazil's rent 12.50/t
+every month; europe_nw's 884–962/t, the price of the UK and Türkiye
+losing their relayed cargoes). Under foresight the premium of 7,326.83
+decomposes (closure 0.0) as **shortage +8,169.4**, relay −609.0, carry
+−148.1, freight −85.4: the ban strands demand that the relays fed, and
+saves the relay charge on cargo that no longer moves. Under the hedge
+the QUIET branch goes 6.8 Mt short — the ban hurts the world whether or
+not the strait closes. And japan's tank still holds 0.000 at the seam
+under every curation, with a cap penalty of exactly 0.0: **the stock
+that stays home is not japan's, and the pre-build for japan's shortfall
+still sits in korea, Europe and south-east Asia, because a nation that
+eats its own stock imports less and the cargoes it releases reach japan
+on the water, not through a relay.** The seam totals barely move (5.162
+→ 5.294 / 5.127 Mt); the address does not move at all.
+
+**Decision 4's prediction — that the rule makes the address determinate
+— was wrong, and the probe committed the reversal before the run.** The
+failure clause said what that means: *pooling was never the reason
+either, and M61's retirement extends to the constraint side.* A
+cost-minimising world planner does not choose where its precaution sits
+because the tie-break picks; a rule that pins a tank's draw to its
+nation does not choose either, because the market pins nothing — supply
+is fungible at the IN row and on the water. The two-branch relabelling
+holds on the ruled world (2.7e-15) and a ruled hedge solves in under
+6 s; the frontier is unchanged by construction. The things that WOULD
+put stock in japan's tank are a FLOOR on japan's tank (M62's
+instrument — the price of which is known: 514.76 on the whole world as
+equal cover, a supply cost) or a rule on IMPORTS in the shocked months
+(no nation may draw more from the water in a shock than before — a
+market-access constraint, not a tank's), and neither is this phase's
+rule.
+
+### The STOP (kickoff M78, the failure clause)
+
+M79–M81 as specified would build a `discharge` field whose variant A
+changes nothing a test could detect and whose variant B wrecks the
+baseline without moving the address. Neither is worth an engine
+milestone. The build STOPS here for the human's re-scoping choice;
+M76 and M77 stand (the switchable band is sourced, on the leaves and
+swept).
+
+### What the probe does NOT represent (the M8 treatment)
+
+A rule about tanks in this model is a rule about the transit arc at a
+node; reality's national reserves are national because of law and
+ownership, not because the molecules cannot be re-exported, and the
+probe says only that THIS form of the constraint has no address to
+offer. The toy is a three-node sketch; the real-world numbers are the
+instrument.

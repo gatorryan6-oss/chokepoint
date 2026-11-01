@@ -18,6 +18,15 @@ Entry format:
 
 ## Current state
 
+- **M78 IS DONE AND THE BUILD IS STOPPED AT DECISION 4'S FAILURE CLAUSE
+  (2026-11-01), waiting for the human's RE-SCOPING choice.** "Drawn
+  stock stays home" as `transit <= inflow` is INERT on the real world
+  (no row ever binds; every figure identical to the pooled world); the
+  stronger no-relay form costs 21% of the baseline bill in shortage and
+  STILL leaves japan's tank at 0.000 with a cap penalty of 0.0. A rule
+  about tanks cannot pin a location in a fungible market — M61's
+  retirement extends to the constraint side. M79–M81 as specified would
+  build an inert field; M76/M77 (the switchable band) stand.
 - **M77 IS DONE (2026-11-01): the human kept 303.01; the switchable band
   262.61–315.13 is on the four leaves (zero snapshot differences, eight
   registry entries, the panel shows it). Next: M78, the probe — drawn
@@ -8206,7 +8215,7 @@ before Phase 17.**
   the band test knows both bands and counts 4 + 31; the sweep guard
   reads the leaf; `mapview._tranche_band` and the panel's tranche row
   show the band; `test_the_panel_tranche_row_carries_the_leaf_band`.
-  Suite **360 passed, 0 failed, 6 skipped** (11 min 15 s detached); `verify.py --restart` PASS; driven live.
+  Suite **362 passed, 0 failed, 5 skipped** (11 min 15 s detached; first recorded as 360/6 from a character count that caught the marker lines, then as 355/5 from a miscount — the 362/5 figure is the progress lines counted by script, and the M78 run reproduced it exactly); `verify.py --restart` PASS; driven live.
 - **Nothing regenerated, nothing re-pinned** — the human kept the value,
   and the kickoff said this milestone would then be the band, the guard
   and a line. The recollection census stays at 33 leaves.
@@ -8220,3 +8229,44 @@ before Phase 17.**
     as a derivation because a derivation now surrounds it.
   * **The panel shows the band where one exists and nothing where none
     does**, so a bare number on screen means the record has none.
+
+
+## 2026-11-01 — M78: the probe — drawn stock stays home (STOPPED at decision 4's failure clause)
+
+- Shipped: `tools/m78_probe.py` + `snapshots/ownership_probe.json` (the
+  home-discharge row by hand on a three-node toy and through `_build` /
+  the M72 assembly on the real world; three curations × two variants
+  under foresight and the hedge at p*; M72's cap as the address
+  instrument; M62's decomposition for the premium); nine expectations
+  committed pre-run (`681232d`), **7 held, 2 wrong** (A3 vacuous — the
+  row never bound on the toy; B4 — variant B's premium is 19% of the
+  bill, not under 1%). Suite **362 passed, 0 failed, 5 skipped** (10 min 7 s detached; identical to M77's — the probe adds no test); `verify.py --restart` PASS.
+- **VARIANT A (`transit <= inflow`) IS INERT**: no row binds anywhere
+  (baseline, foresight, hedge); every bill and every seam identical to
+  the pooled world's; japan 0.000, cap penalty 0.0. A home nation
+  re-exports fresh imports and eats its stock — the toy predicted it,
+  the reversed expectation was committed, and it held.
+- **VARIANT B (no relay from a home node) IS DESTRUCTIVE AND STILL DOES
+  NOT PIN THE ADDRESS**: binds undisturbed (41 node-months; the baseline
+  bill +7,893.66, +21%), the foresight premium +7,326.83 is **shortage
+  +8,169.4** (relay −609, carry −148, freight −85; closure 0.0), the
+  hedge's quiet branch goes 6.8 Mt short — and japan's tank holds 0.000
+  under every curation with a cap penalty of 0.0.
+- **THE FINDING, per the kickoff's failure clause: a rule about tanks
+  cannot pin a location in a fungible market.** M61's retirement extends
+  to the constraint side: not the objective (M60/M72), not a tank rule
+  (M78) — the market reroutes supply on the water. What would put stock
+  in japan's tank is a FLOOR (M62's instrument, a supply cost) or a rule
+  on imports in the shocked months; neither is this phase's rule.
+- **STATUS: STOPPED for the human's re-scoping choice.** M79–M81 as
+  specified would build an inert field. M76 and M77 stand.
+- Deferred: the phase's remaining milestones, pending re-scope; the
+  rolling hazard's switchable sensitivity (M77 note).
+- Open bugs: none.
+- Decisions:
+  * **The stronger variant was measured without being asked for**,
+    because the toy's logic said the specified one could not bind; a
+    probe that only measures the spec's form would have reported
+    "inert" without saying why or what else was possible.
+  * **The reversed prediction was committed before the run** (B2/B3),
+    so the scoring is honest in both directions.
