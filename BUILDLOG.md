@@ -18,6 +18,11 @@ Entry format:
 
 ## Current state
 
+- **PHASE 17 IS CLOSED AT THE FINDING (2026-11-01, the human's choice
+  at M78's stop): M76/M77 stand (the switchable band, the value kept);
+  M79–M81 are STRUCK. Next: the human confirms, then a new phase is
+  scoped — the hand on the table is national FLOORS (M62's instrument),
+  an import-access rule (needs a probe), or the M71 hunt list.**
 - **M78 IS DONE AND THE BUILD IS STOPPED AT DECISION 4'S FAILURE CLAUSE
   (2026-11-01), waiting for the human's RE-SCOPING choice.** "Drawn
   stock stays home" as `transit <= inflow` is INERT on the real world
@@ -8270,3 +8275,45 @@ before Phase 17.**
     "inert" without saying why or what else was possible.
   * **The reversed prediction was committed before the run** (B2/B3),
     so the scoring is honest in both directions.
+
+
+## 2026-11-01 — Phase 17 closed at the finding (PHASE 17 COMPLETE, by the human's choice)
+
+- Shipped: the CLAUDE.md section "What M76–M78 added"; this entry. No
+  code, no dataset change. `verify.py` PASS; the documentation tests in
+  `tests/test_invariants.py` re-run green (the full suite ran at M78,
+  362 passed / 5 skipped, and nothing executable changed since).
+- **THE CHOICE**: at M78's stop the human took option (a) — close the
+  phase at the finding; M79–M81 (the `discharge` mechanism, the
+  national-ownership backtest, the console) are STRUCK, not deferred,
+  because the probe showed the specified rule inert and its strong form
+  destructive without moving the address. **M76 and M77 stand**: the
+  switchable stop-price is sourced, banded on the four leaves and swept;
+  the value 303.01 kept inside 262.61–315.13.
+- **What the phase settled**: the implied fear is ROBUST to the
+  switchable band (0.1517 at every value); the address of the
+  precaution is a TIE on the objective side (M60/M72) AND under a tank
+  rule (M78) — M61's retirement extends to the constraint side.
+- **Not taken, recorded for a later hand**: (b) national FLOORS as
+  per-store data (M62's instrument; known supply cost 514.76 world-wide
+  as equal cover; infeasible above S* = 10.13 Mt on europe_nw's tank);
+  (c) a market-access rule capping shocked-month imports at the
+  baseline rate (closes the leak the probe found; needs its own probe).
+- Deferred: the M71 hunt list (north_africa / norway LNG production;
+  Gulf grain consumption); the rolling hazard's switchable sensitivity;
+  `argentina`'s LNG tank (a DATA item at the M50/M56 standard); the
+  small items (regret on screen, M24 `freight_before`, the `verify.py`
+  margin). The study queue stands at 35 active (all box 1, none yet
+  drilled) — two Phase 17 items proposed with two prunes at this
+  checkpoint, nothing written until the human chooses.
+- Open bugs: none.
+- Decisions:
+  * **A phase may close on a negative result.** The probe's job was to
+    say whether the rule had an address to offer; it said no, with the
+    reversed prediction committed in advance, and that is a finished
+    finding rather than an unfinished build.
+  * **The kickoff is left as written** — a dated record of what was
+    predicted and why; the build log and CLAUDE.md say what happened.
+
+**STATUS: PHASE 17 COMPLETE (closed at the finding). STOPPED for the
+human's confirmation before the next phase is scoped.**

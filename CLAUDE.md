@@ -1767,3 +1767,81 @@ shipped hedge refuses a zero-probability branch, so a two-branch
 relabelling ladder stops short of λ = 1; the plain hedge carries no
 CVaR (no α) and a backtest must compute it at its own α for the
 neutral row. Regenerate `m40_fear` before `m74_risk`.
+
+
+## What M76–M78 added (Phase 17: the nation as owner — the band, and the address no rule pins — CLOSED AT THE FINDING)
+
+**The phase was scoped as six milestones and closed after three, by the
+human's choice (2026-11-01, option (a) at M78's stop).** The first
+half — the LNG `switchable` stop-price sourced, banded and swept — is
+done and stands. The second half — national ownership as a CONSTRAINT
+("drawn stock stays home") — was probed, the probe said the rule has
+nothing to offer, and M79–M81 were struck rather than built.
+
+**M76 — THE SWITCHABLE STOP-PRICE HAS A SOURCED BAND: 262.61–315.13
+$/t LNG**, the IEA's own gas-to-coal switching convention (a 50% gas
+plant against coal at 35–42%, Gas Market Report Q3-2026) at the 2025
+Newcastle coal price (IEA Coal 2025), every input fetched, the
+arithmetic reproducing the IEA's own EU comparison. The carried 303.01
+sits inside it (coal at 36.4%) and the human KEPT it. **The sweep's
+headline: M40's implied fear is 0.1517 at EVERY value in the band** —
+the "cryo rent over the switchable value" arithmetic M40 and M48 gave
+as its explanation is a coincidence, not a mechanism (the value moves
+17%, p* moves 0). Bills and the pooling premium move by exactly the
+tonnes stranded (67.3 and 2.04 Mt per dollar); the peel moves with the
+value; the throttled unmet does not. **A 1% robustness rule
+misclassifies a linear 0.9% move** — the reading column says so, the
+rule was not moved.
+
+**M77 — the band rides on the leaf** (`band: {floor, ceiling,
+floor_src, ceiling_src, note}` on the four `switchable` tranches),
+loader-carried and solver-ignored — ZERO snapshot differences — with
+the value's own label untouched: `recollection`, bracketed, dated. A
+derivation that surrounds a recollection never re-labels it. The panel
+shows the band where one exists and nothing where none does, so a bare
+number on screen means the record has none. `_tranche_band` in
+`mapview.py` reads the leaf; the JS only formats.
+
+**M78 — A RULE ABOUT TANKS CANNOT PIN A LOCATION IN A FUNGIBLE MARKET.**
+Nine expectations committed before the run; 7 held, 2 wrong. The
+kickoff's rule — one row per node-month at a home node, `transit <=
+inflow` — is INERT on the real world: no row binds in the baseline,
+under foresight or under the hedge, every bill and seam identical to
+the pooled world's, japan's tank 0.000, cap penalty 0.0. The toy said
+why before the run: a home nation re-exports its FRESH imports and eats
+its own stock, so the supply leaks through the relay anyway. The
+stronger form the scoping never named — no relay at all from a home
+node — binds UNDISTURBED (41 node-months, the baseline bill +21%),
+costs 7,326.83 under foresight of which **shortage is +8,169**, sends
+the hedge's quiet branch 6.8 Mt short, **and still leaves japan at
+0.000 with a cap penalty of 0.0.** The reversed prediction (a tie under
+both) was committed before the run and held. **M61's retirement
+extends to the constraint side: not the objective (M60, M72), not a
+tank rule (M78).** What WOULD put stock in japan's tank is a FLOOR
+(M62's instrument, a supply cost — 514.76 world-wide as equal cover) or
+a rule on IMPORTS in the shocked months; neither is a rule about where
+drawn stock goes. Decision 4's failure clause said what a surviving tie
+means, and it was followed: STOP and report, and the phase closed.
+
+**Three rules this phase leaves.** (1) **A probe measures the spec's
+form AND the strongest form the logic admits** — a probe that only
+measures what was asked reports "inert" without saying why or what else
+was possible; the reversed prediction is committed beside the spec's.
+(2) **A failure clause written at scoping is binding at the stop** — the
+address prediction was wrong, the clause named the consequence, and an
+engine milestone was not built to rescue a prediction. (3) **Count the
+suite by script, never by eye**: M77's count was recorded wrong twice
+(360/6 from a character count that caught the marker lines, then 355/5
+from a miscount) before the progress lines were counted by script at
+362/5 — and M78's run reproduced that figure exactly.
+
+**What Phase 17 leaves open, stated plainly**: japan's observed 4.803 Mt
+is unreproduced at any p, under any risk weight, and under any tank
+rule; the thing that would reproduce it is a national FLOOR with a
+known supply cost (M62) or an import-access rule nobody has probed.
+`argentina` still consumes LNG with no tank. The rolling hazard's
+sensitivity to the switchable value is unmeasured (26 min an
+extraction; deferred to a round in which the value moves). The rest of
+the M71 hunt list stands: north_africa and norway LNG production
+(GIIGNL's exports table, in hand), iraq / uae / kuwait / qatar grain
+consumption (USDA PSD).
