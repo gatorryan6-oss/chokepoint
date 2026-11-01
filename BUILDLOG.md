@@ -18,6 +18,11 @@ Entry format:
 
 ## Current state
 
+- **M77 IS DONE (2026-11-01): the human kept 303.01; the switchable band
+  262.61–315.13 is on the four leaves (zero snapshot differences, eight
+  registry entries, the panel shows it). Next: M78, the probe — drawn
+  stock stays home — with its expectations committed before the first
+  number, then a STOP for the curation choice.**
 - **M76 IS DONE AND THE BUILD IS STOPPED AT ITS STOP CLAUSE
   (2026-10-28), waiting for ONE choice: the carried switchable
   stop-price inside its sourced band 262.61–315.13 $/t** (keep 303.01,
@@ -8190,3 +8195,28 @@ before Phase 17.**
     closed bill moves 67.3 Mt per dollar, same as the 2026 bill, and is
     called robust); the reading column says so rather than the rule
     being moved.
+
+
+## 2026-11-01 — M77: the data — the switchable band on the leaf; the value kept
+
+- Shipped: `LNG_SWITCH_BAND` in `tools/build_world.py` on the four
+  `switchable` tranches (value unchanged at 303.01, recollection, now
+  bracketed and dated); eight registry entries; `data/world.json`
+  rebuilt — **ZERO snapshot differences** (the band is solver-ignored);
+  the band test knows both bands and counts 4 + 31; the sweep guard
+  reads the leaf; `mapview._tranche_band` and the panel's tranche row
+  show the band; `test_the_panel_tranche_row_carries_the_leaf_band`.
+  Suite **360 passed, 0 failed, 6 skipped** (11 min 15 s detached); `verify.py --restart` PASS; driven live.
+- **Nothing regenerated, nothing re-pinned** — the human kept the value,
+  and the kickoff said this milestone would then be the band, the guard
+  and a line. The recollection census stays at 33 leaves.
+- Deferred: M78 (the probe: drawn stock stays home). The rolling
+  hazard's sensitivity to the switchable value (deferred to a round in
+  which the value moves).
+- Open bugs: none.
+- Decisions:
+  * **The band rides on the leaf with the value's own label untouched**:
+    `recollection`, bracketed — the record never dresses a recollection
+    as a derivation because a derivation now surrounds it.
+  * **The panel shows the band where one exists and nothing where none
+    does**, so a bare number on screen means the record has none.

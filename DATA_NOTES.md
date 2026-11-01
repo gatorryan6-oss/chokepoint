@@ -9329,3 +9329,43 @@ the last year present); an official full-year 2025 EUA auction average
 a 2025 K-ETS annual average (KRX spot levels via Eco-Business kept for
 the sensitivity); a per-nation Asian switching price (none); EIA
 Today-in-Energy fuel-switching breakevens for 2024–2025 (none).
+
+
+## M77 — the data: the switchable band enters the world; the value stays (2026-11-01)
+
+The human kept 303.01 at the M76 stop, so this milestone is what the
+kickoff said it would be in that case: **the band on the four leaves,
+the guard, and a short entry — nothing regenerates.** `tools/build_world.py`
+writes `band: {floor 262.61, ceiling 315.13, floor_src / ceiling_src
+"derived:iea_coal_2025+iea_gmr_q3_2026+units", note}` on every LNG
+`switchable` tranche; the value is still `recollection` and its note now
+says "bracketed" with the date of the choice. Eight registry entries
+landed with the band (IEA Coal 2025; IEA Gas Market Report Q3-2026; EIA
+Electric Power Annual Tables 8.1 and 8.2; EIA CO₂ coefficients; LSEG's
+China ETS update; Eco-Business quoting KRX; Instrat's EU ETS summary —
+the last three marked for the carbon sensitivity and the European
+cross-check only). The recollection census is unchanged at 33 leaves,
+because the value did not move.
+
+**Measured, not assumed**: `tools/snapshot.py diff` against the frozen
+baseline reports ZERO differences above 1e-9 — the band is
+loader-carried and solver-ignored, so the world solves identically.
+`test_a_banded_value_sits_inside_its_band` now knows both bands (the
+crude core's sourced 2011 floor; the switchable's derived ends) and
+counts four switchable leaves beside the 31 cores;
+`test_the_switchable_sweep_still_brackets_the_scorecards` reads the
+band off the leaf from here on.
+
+**On the panel**: a tranche row whose value the record brackets shows
+its band beside the value — "worth 303/t [263–315]", the band's
+sources on the hover — read off the leaf by `mapview._tranche_band`,
+formatted by the JS. Driven live under the 2022 gas squeeze: japan's
+switchable row shows the band and its unmet; the captive core row,
+which carries no band, shows none.
+
+**What did not happen, said plainly**: no scorecard was regenerated and
+no pin moved, because the value every scorecard was measured at is the
+value the dataset still carries. The rolling hazard's sensitivity to
+the switchable value stays unmeasured (M76 swept the one-shot fear and
+found it robust; the hazard would take 26 minutes an extraction and is
+deferred to a round in which the value moves).

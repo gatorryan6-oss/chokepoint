@@ -397,8 +397,14 @@ function selectNode(id) {
           const state = t.unmet > 0
             ? `<span class="bad">unmet ${fmt(t.unmet)} of ${fmt(t.demand)} Mt</span>`
             : `served in full (${fmt(t.demand)} Mt)`;
+          /* M77: a value the record BRACKETS shows its band beside it —
+             the band is on the dataset leaf, the view model copies it,
+             this only formats it */
+          const band = t.band
+            ? ` <span class="band" title="the sourced band this value was argued inside (${esc(t.band.floor_src || "")}): ${fmt(t.band.floor, 0)}–${fmt(t.band.ceiling, 0)}/t">[${fmt(t.band.floor, 0)}–${fmt(t.band.ceiling, 0)}]</span>`
+            : "";
           html += `<div class="kv tranche-row"><span class="k">&nbsp;&nbsp;↳ ${esc(t.tranche)}
-            <em>(worth ${fmt(t.value, 0)}/t)</em></span>
+            <em>(worth ${fmt(t.value, 0)}/t${band})</em></span>
             <span class="v">${state}</span></div>`;
         }
       }

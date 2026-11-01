@@ -5569,16 +5569,33 @@ def test_a_banded_value_sits_inside_its_band():
                 assert band["floor"] < value < band["ceiling"], (
                     f"{n['id']} {comm} {t['label']!r}: value {value} is "
                     f"outside its band [{band['floor']}, {band['ceiling']}]")
-                assert band["floor"] == pytest.approx(111.26 * 7.33, abs=0.05), (
-                    "the floor must be the sourced 2011 Brent x 7.33 "
-                    "(eia_tie_4550), not a restated recollection")
-                assert band.get("floor_src") == "eia_tie_4550"
                 assert "derived" in str(band.get("ceiling_src", "")), (
-                    "the ceiling is DERIVED by precedent and must say so")
+                    "the ceiling is DERIVED and must say so")
+                if (comm, t["label"]) == ("crude_oil", "inelastic core"):
+                    assert band["floor"] == pytest.approx(111.26 * 7.33, abs=0.05), (
+                        "the crude floor must be the sourced 2011 Brent x 7.33 "
+                        "(eia_tie_4550), not a restated recollection")
+                    assert band.get("floor_src") == "eia_tie_4550"
+                elif (comm, t["label"]) == ("lng", "switchable"):
+                    # M77: the switching range at the 2025 Newcastle price
+                    # between the IEA's efficiency ends (gas 50%, coal 42% /
+                    # 35%) — both ends DERIVED from fetched inputs, the
+                    # arithmetic in data/m76_staging/switchable_band.json
+                    assert band["floor"] == pytest.approx(262.61, abs=0.01)
+                    assert band["ceiling"] == pytest.approx(315.13, abs=0.01)
+                    assert str(band.get("floor_src", "")).startswith("derived:iea_coal_2025")
+                else:
+                    raise AssertionError(
+                        f"{n['id']} {comm} {t['label']!r} carries a band this "
+                        "test does not know — add its rule here")
     cores = [b for b in banded if b[2] == "inelastic core" and b[1] == "crude_oil"]
     assert len(cores) == 31, (
         f"{len(cores)} crude inelastic-core tranches carry a band; all 31 "
         "did at M70 — one global block, one band")
+    switch = [b for b in banded if b[2] == "switchable" and b[1] == "lng"]
+    assert len(switch) == 4, (
+        f"{len(switch)} LNG switchable tranches carry a band; all 4 did at "
+        "M77 — one Asian block, one band")
 
 
 def test_an_overland_ceiling_is_a_real_capacity_times_a_modelled_share():

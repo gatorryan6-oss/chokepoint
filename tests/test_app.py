@@ -1619,3 +1619,22 @@ def test_the_risk_row_ships_and_reads_its_default_from_the_scorecard(client):
         "the hedged badge's updater must reveal the server's risk stamp, "
         "so that updateHedgedBadge(null) takes the line down with it")
     assert '"risk": state.risk' in js.replace("risk: state.risk", '"risk": state.risk')
+
+
+def test_the_panel_tranche_row_carries_the_leaf_band(client):
+    """M77: a tranche value the record BRACKETS (M70's crude core, M76's
+    LNG switchable) shows its band on the panel. The band is read off the
+    dataset leaf by mapview; the JS only formats it. Under the 2022 gas
+    squeeze japan's LNG rows are explicit, so the switchable row is on
+    the panel with its band and the captive core (no band) without."""
+    vm = _shock_2022(client)
+    lng = vm["panel"]["japan"]["commodities"]["lng"]
+    by = {t["tranche"]: t for t in lng["tranches"]}
+    assert by["switchable"]["band"] is not None
+    assert by["switchable"]["band"]["floor"] == pytest.approx(262.61, abs=0.01)
+    assert by["switchable"]["band"]["ceiling"] == pytest.approx(315.13, abs=0.01)
+    assert by["switchable"]["band"]["floor"] < by["switchable"]["value"] < by["switchable"]["band"]["ceiling"]
+    assert by["captive core"]["band"] is None
+    js = (ROOT / "static" / "map.js").read_text(encoding="utf-8")
+    assert "t.band" in js and "t.band.floor" in js, (
+        "the panel's tranche row must render the band the view model carries")

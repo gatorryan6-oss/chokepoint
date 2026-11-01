@@ -606,6 +606,62 @@
       "published": "current",
       "retrieved": "2026-08-26",
       "used_for": "natural gas heat content, 1 cubic foot = 1,036 Btu — one link of the LNG carrying-cost chain"
+    },
+    "iea_coal_2025": {
+      "title": "IEA — Coal 2025: Analysis and forecast to 2030 (December 2025)",
+      "url": "https://www.iea.org/reports/coal-2025 (the page sits behind a bot check; the report PDF was fetched from the mirror https://www.bta.bg/upload/11928241/Coal2025.pdf — 128 pages, cover 'Coal 2025 Analysis and forecast to 2030', CC BY 4.0)",
+      "published": "2025-12-17",
+      "retrieved": "2026-10-28",
+      "used_for": "Newcastle FOB 6 000 kcal/kg averaged USD 104/t in 2025 (p.76; ARA CIF USD 101/t); 'USD 19/MWh (USD 134/t) in 2024 to USD 15/MWh (USD 104/t) in 2025' (p.81) — the energy conversion check for the switchable band"
+    },
+    "iea_gmr_q3_2026": {
+      "title": "IEA — Gas Market Report, Q3-2026, 'Spotlight on gas-to-coal switching' (pp. 46-53)",
+      "url": "https://iea.blob.core.windows.net/assets/72079a0a-ec1e-48a1-b8e9-3042160b9378/GasMarketReport,Q3-2026.pdf",
+      "published": "2026 (Q3)",
+      "retrieved": "2026-10-28",
+      "used_for": "the switching convention — 'a gas-fired power plant with an efficiency of 50%' against 'the least efficient coal-fired power plants (around 35% of efficiency rate)' and the chart's 'Coal-fired power generation cost (35-42% efficiency range)' (pp. 48-49); Japan's 42% threshold (p.50); the EU March-June 2026 figures as the formula's cross-check (TTF > USD 16/MBtu, coal ~USD 120/t, EUA USD 86/t, gas > USD 140/MWh)"
+    },
+    "eia_epa_8_1": {
+      "title": "EIA Electric Power Annual, Table 8.1 — Average operating heat rate for selected energy sources, 2015-2025",
+      "url": "https://www.eia.gov/electricity/annual/html/epa_08_01.html",
+      "published": "2026",
+      "retrieved": "2026-10-28",
+      "used_for": "US fleet 2025: coal 10,647 Btu/kWh (32.0%), natural gas 7,781 (43.9%) — a cross-check on the IEA efficiency range, not an input to the band"
+    },
+    "eia_epa_8_2": {
+      "title": "EIA Electric Power Annual, Table 8.2 — Average tested heat rates by prime mover and energy source, 2015-2025",
+      "url": "https://www.eia.gov/electricity/annual/html/epa_08_02.html",
+      "published": "2026",
+      "retrieved": "2026-10-28",
+      "used_for": "2025: coal steam 10,040 Btu/kWh (34.0%); gas combined cycle 7,535 (45.3%); gas turbine 10,975 — the US fleet's tested ends, bracketing the IEA convention"
+    },
+    "eia_co2_coefficients": {
+      "title": "EIA — Carbon Dioxide Emissions Coefficients (per million Btu)",
+      "url": "https://www.eia.gov/environment/emissions/co2_vol_mass.php",
+      "published": "coefficients based on 2022 data",
+      "retrieved": "2026-10-28",
+      "used_for": "natural gas 52.91 kg CO2/MMBtu; coal (all types) 95.99 — the band's carbon SENSITIVITY only"
+    },
+    "lseg_china_ets_2026": {
+      "title": "LSEG Carbon Research — H1 2026 China ETS Supply, Demand & Price Update (summary)",
+      "url": "https://www.lseg.com/content/dam/data-analytics/en_us/documents/reports/lseg-china-ets-supply-demand-and-price-forecast-2026-summary.pdf",
+      "published": "2026",
+      "retrieved": "2026-10-28",
+      "used_for": "'In 2025, the Carbon Emission Allowance (CEA) price averaged CNY62.36/tonne, down from the 2024 average CNY96' — the carbon sensitivity only"
+    },
+    "ecobusiness_kets_2026": {
+      "title": "Eco-Business — South Korea carbon prices jump nearly 50 per cent as tighter emissions caps loom (17 Feb 2026), quoting the Korea Exchange",
+      "url": "https://www.eco-business.com/news/south-korea-carbon-prices-jump-nearly-50-per-cent-as-tighter-emissions-caps-loom",
+      "published": "2026-02-17",
+      "retrieved": "2026-10-28",
+      "used_for": "KAU25 KRW 12,750 (US$9.6)/t on 12 Feb 2026, from KRW 8,580 (US$5.94) in Aug 2025 — SECONDARY (quotes KRX); the carbon sensitivity only"
+    },
+    "instrat_euets_2025": {
+      "title": "Instrat — EU ETS 2025 summary (volume-weighted average of primary auctions)",
+      "url": "https://energy.instrat.pl/en/eu-ets-2025-summary/",
+      "published": "2026",
+      "retrieved": "2026-10-28",
+      "used_for": "'The average CO2 allowance price in 2025 amounted to EUR 73.43 per tCO2' — SECONDARY, no primary named; the European cross-check only, not an input to the Asian band"
     }
   },
   "conversions": {
@@ -4400,7 +4456,14 @@
             "value": {
               "value": 303.01,
               "src": "recollection",
-              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. FLAGGED for a coal-parity hunt."
+              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable at M16/M18 (fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. M76 (2026-10-28) sourced the switching RANGE it stands for and found 303.01 INSIDE it (262.61-315.13, see `band`); the human kept the value at the M76 stop (2026-11-01). Still a recollection — now bracketed."
+            },
+            "band": {
+              "floor": 262.61,
+              "floor_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+              "ceiling": 315.13,
+              "ceiling_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+              "note": "FLOOR 262.61 = $5.200/MMBtu x 50.50: Newcastle FOB 6 000 kcal/kg 2025 average USD 104/t (iea_coal_2025 p.76) = $4.368/MMBtu of coal (23.811 MMBtu/t by the definitions of the units; the IEA's own 'USD 104/t = USD 15/MWh' on p.81 reproduces it) x (50% gas / 42% coal) - the most efficient coal plant the IEA's range admits and Japan's regulatory threshold (iea_gmr_q3_2026 p.50). CEILING 315.13 = $6.240/MMBtu: the same coal x (50% / 35%), the least efficient coal plant (p.48). Both DERIVED from fetched inputs; the IEA convention applied to the Asian marker at zero carbon price (Japan and India have none comparable; China's CEA ~CNY 62 and Korea's KAU ~KRW 9-13k, order USD 10/t, would lift the ends to 293.7-357.6 - a stated sensitivity, lseg_china_ets_2026 / ecobusiness_kets_2026). The carried 303.01 sits inside the band at an implied coal efficiency of 36.4%. M76's sweep (snapshots/switchable_sweep.json) read every headline across it."
             }
           }
         ],
@@ -4628,7 +4691,14 @@
             "value": {
               "value": 303.01,
               "src": "recollection",
-              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. FLAGGED for a coal-parity hunt."
+              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable at M16/M18 (fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. M76 (2026-10-28) sourced the switching RANGE it stands for and found 303.01 INSIDE it (262.61-315.13, see `band`); the human kept the value at the M76 stop (2026-11-01). Still a recollection — now bracketed."
+            },
+            "band": {
+              "floor": 262.61,
+              "floor_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+              "ceiling": 315.13,
+              "ceiling_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+              "note": "FLOOR 262.61 = $5.200/MMBtu x 50.50: Newcastle FOB 6 000 kcal/kg 2025 average USD 104/t (iea_coal_2025 p.76) = $4.368/MMBtu of coal (23.811 MMBtu/t by the definitions of the units; the IEA's own 'USD 104/t = USD 15/MWh' on p.81 reproduces it) x (50% gas / 42% coal) - the most efficient coal plant the IEA's range admits and Japan's regulatory threshold (iea_gmr_q3_2026 p.50). CEILING 315.13 = $6.240/MMBtu: the same coal x (50% / 35%), the least efficient coal plant (p.48). Both DERIVED from fetched inputs; the IEA convention applied to the Asian marker at zero carbon price (Japan and India have none comparable; China's CEA ~CNY 62 and Korea's KAU ~KRW 9-13k, order USD 10/t, would lift the ends to 293.7-357.6 - a stated sensitivity, lseg_china_ets_2026 / ecobusiness_kets_2026). The carried 303.01 sits inside the band at an implied coal efficiency of 36.4%. M76's sweep (snapshots/switchable_sweep.json) read every headline across it."
             }
           }
         ],
@@ -4902,7 +4972,14 @@
             "value": {
               "value": 303.01,
               "src": "recollection",
-              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. FLAGGED for a coal-parity hunt."
+              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable at M16/M18 (fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. M76 (2026-10-28) sourced the switching RANGE it stands for and found 303.01 INSIDE it (262.61-315.13, see `band`); the human kept the value at the M76 stop (2026-11-01). Still a recollection — now bracketed."
+            },
+            "band": {
+              "floor": 262.61,
+              "floor_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+              "ceiling": 315.13,
+              "ceiling_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+              "note": "FLOOR 262.61 = $5.200/MMBtu x 50.50: Newcastle FOB 6 000 kcal/kg 2025 average USD 104/t (iea_coal_2025 p.76) = $4.368/MMBtu of coal (23.811 MMBtu/t by the definitions of the units; the IEA's own 'USD 104/t = USD 15/MWh' on p.81 reproduces it) x (50% gas / 42% coal) - the most efficient coal plant the IEA's range admits and Japan's regulatory threshold (iea_gmr_q3_2026 p.50). CEILING 315.13 = $6.240/MMBtu: the same coal x (50% / 35%), the least efficient coal plant (p.48). Both DERIVED from fetched inputs; the IEA convention applied to the Asian marker at zero carbon price (Japan and India have none comparable; China's CEA ~CNY 62 and Korea's KAU ~KRW 9-13k, order USD 10/t, would lift the ends to 293.7-357.6 - a stated sensitivity, lseg_china_ets_2026 / ecobusiness_kets_2026). The carried 303.01 sits inside the band at an implied coal efficiency of 36.4%. M76's sweep (snapshots/switchable_sweep.json) read every headline across it."
             }
           }
         ],
@@ -5130,7 +5207,14 @@
             "value": {
               "value": 303.01,
               "src": "recollection",
-              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable (M16 memo, fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. FLAGGED for a coal-parity hunt."
+              "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable at M16/M18 (fallback iii) — $6 is the recalled middle of the pre-2021 Asian spot range; its sourced neighbours are the 2020 glut floor ~$2 (eia_ngwu_1021) and oil parity above. M76 (2026-10-28) sourced the switching RANGE it stands for and found 303.01 INSIDE it (262.61-315.13, see `band`); the human kept the value at the M76 stop (2026-11-01). Still a recollection — now bracketed."
+            },
+            "band": {
+              "floor": 262.61,
+              "floor_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+              "ceiling": 315.13,
+              "ceiling_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+              "note": "FLOOR 262.61 = $5.200/MMBtu x 50.50: Newcastle FOB 6 000 kcal/kg 2025 average USD 104/t (iea_coal_2025 p.76) = $4.368/MMBtu of coal (23.811 MMBtu/t by the definitions of the units; the IEA's own 'USD 104/t = USD 15/MWh' on p.81 reproduces it) x (50% gas / 42% coal) - the most efficient coal plant the IEA's range admits and Japan's regulatory threshold (iea_gmr_q3_2026 p.50). CEILING 315.13 = $6.240/MMBtu: the same coal x (50% / 35%), the least efficient coal plant (p.48). Both DERIVED from fetched inputs; the IEA convention applied to the Asian marker at zero carbon price (Japan and India have none comparable; China's CEA ~CNY 62 and Korea's KAU ~KRW 9-13k, order USD 10/t, would lift the ends to 293.7-357.6 - a stated sensitivity, lseg_china_ets_2026 / ecobusiness_kets_2026). The carried 303.01 sits inside the band at an implied coal efficiency of 36.4%. M76's sweep (snapshots/switchable_sweep.json) read every headline across it."
             }
           }
         ],

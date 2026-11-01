@@ -352,7 +352,13 @@ def _node_panel(world, sol, node):
                  "value": round(t["value"], 2),
                  "demand": round(t["demand"], 2),
                  "served": round(t["served"], 2),
-                 "unmet": round(t["unmet"], 2)}
+                 "unmet": round(t["unmet"], 2),
+                 # M77: the sourced BAND a value was argued inside (M70's
+                 # crude core, M76's LNG switchable) — read off the
+                 # dataset leaf, so the panel can say "bracketed" where
+                 # the value itself is still a recollection. None where
+                 # no band is carried.
+                 "band": _tranche_band(node, c, t["tranche"])}
                 for t in sol.shortage_detail_at(node.id, c)],
             # M27: the clock, on the panel. Twelve figures, numbers only —
             # the redesign stays deferred, so no new chart machinery — and
@@ -882,6 +888,21 @@ def _month_labels(world, T):
         return None
     m0 = int(origin[5:7])
     return [_MONTH_NAMES[(m0 - 1 + i) % 12] for i in range(T)]
+
+
+def _tranche_band(node, commodity, label):
+    """The band on a tranche leaf, as the loader carried it (floor,
+    ceiling, their sources), or None. The value's own provenance is on
+    the leaf too; the panel shows the band so a recollection the record
+    brackets reads as bracketed rather than as a bare number."""
+    for t in (node.tranches or {}).get(commodity, []) or []:
+        if t.get("label") == label and t.get("band"):
+            b = t["band"]
+            return {"floor": round(float(b["floor"]), 2),
+                    "ceiling": round(float(b["ceiling"]), 2),
+                    "floor_src": b.get("floor_src"),
+                    "ceiling_src": b.get("ceiling_src")}
+    return None
 
 
 def _price_strip(sol, node_id, commodity):
