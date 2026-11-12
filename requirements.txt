@@ -1,3 +1,13 @@
-scipy
-flask
-pytest
+# The versions this project was built and verified against (Python 3.13).
+# The LP formulation was probed against this exact scipy, whose bundled
+# HiGHS solver is what the "bit-exact" claims in the notes refer to; a
+# different scipy may be fine, but it is not what was measured.
+scipy==1.18.1
+numpy==2.5.2
+Flask==3.1.3
+pytest==9.1.1
+
+# Only needed to REBUILD data/world.json from its sources
+# (tools/build_world.py measures sea-lane distances with it).
+# Running the app, the CLI and the tests does not need it.
+searoute==1.6.0

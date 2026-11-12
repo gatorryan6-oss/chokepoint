@@ -15,7 +15,8 @@ satisfy world demand (minimum-cost flow), which gives a baseline: who ships
 what to whom, through where, at what delivered cost. Then you shock it —
 close Suez, sanction a producer, halve a harvest — it re-solves, and reports
 the delta: what reroutes, whose costs spike, who goes short, which chokepoint
-saturates next. The full spec is `chokepoint_v1_kickoff_1.md` — read it before
+saturates next. The full spec is `docs/kickoffs/chokepoint_v1_kickoff_1.md`
+(every phase's brief lives in `docs/kickoffs/` since M82) — read it before
 proposing changes.
 
 Priorities in order: a correct LP formulation > honest, sourced data >
@@ -1059,7 +1060,10 @@ compare with **ZERO differences above 1e-9**; eight new invariant tests;
 
 Headless engine CLI (arrives by milestone):
 
-- `python -m engine.inspect` — query the world dataset (M1).
+- `python -m engine check` — query the world dataset (M1); also
+  `nodes`, `node <id>`, `routes <a> <b>`, `chokepoint <id>`, `sources`.
+  (This line read `python -m engine.inspect` until M82; no such module
+  has existed since M1 shipped `engine/__main__.py`.)
 - `python -m engine.solve` — the baseline world: top flows, chokepoint
   utilizations, prices (M2).
 - `python -m engine.shock scenarios/suez_closed.json` — impact report
@@ -1845,3 +1849,31 @@ extraction; deferred to a round in which the value moves). The rest of
 the M71 hunt list stands: north_africa and norway LNG production
 (GIIGNL's exports table, in hand), iraq / uae / kuwait / qatar grain
 consumption (USDA PSD).
+
+## What M82 added (the publication pass)
+
+**The repository now has a front door.** `README.md` (what it is, how to
+run it, what it has said, what it does not represent), pinned
+`requirements.txt` (the versions actually verified here), two plates in
+`docs/img/` and the tool that regenerates them, and the phase briefs
+moved out of the root into `docs/kickoffs/` with an index. **A new
+kickoff is written into `docs/kickoffs/`, not the root.**
+
+**The README's figures obey the M62.5 rule.**
+`test_the_readme_quotes_the_scorecards` formats each quoted figure from
+the committed scorecard and requires the string on the page, so a data
+round that moves a headline fails the suite until the README is
+re-read. If it fires, update the sentence from the scorecard; never
+edit the scorecard to match the page.
+
+**The plates are captures, never illustrations** (`tools/make_screenshots.py`):
+the real app on an OS-chosen free port, one extra route on that
+throwaway copy that presses the console's own "load" button, headless
+Edge or Chrome. Captured at 1760 px on purpose — at narrower widths the
+title block wraps its ink key onto a second line once a shock adds the
+change figure, which is a known cosmetic wrap, not fixed here.
+
+**Three things deliberately NOT done, each the human's call**: no
+LICENSE file (the README says all rights are reserved until one is
+chosen); nothing pushed to any remote; `verify.py --restart` stays
+Windows-only and the README says so.

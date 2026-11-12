@@ -5887,3 +5887,77 @@ def test_the_risk_scorecard_direction_holds():
             f"M72's cap on japan costs {pen} at l={l}: the objective has "
             "started CHOOSING the address, and M61's retirement is on "
             "trial — read it, do not re-pin it")
+
+
+def test_the_readme_quotes_the_scorecards():
+    """THE M62.5 RULE, applied to the front door (M82). The README quotes
+    measured figures, and a README is exactly the kind of place a figure
+    goes stale: nobody re-reads it after a data round. So each quoted
+    figure is FORMATTED HERE from the committed scorecard that measured
+    it, and the resulting string must appear on the page.
+
+    If this fires after a data round, the scorecard moved and the page
+    did not: re-read the sentence against the scorecard and update the
+    README. Never edit a scorecard to match the page, and never delete
+    the figure from this test to make it pass."""
+    readme = ROOT / "README.md"
+    if not readme.exists():
+        pytest.skip("README.md arrives at M82")
+    page = readme.read_text(encoding="utf-8")
+    snap = ROOT / "snapshots"
+
+    def card(name):
+        path = snap / name
+        if not path.exists():
+            pytest.skip(f"snapshots/{name} is missing")
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    h26 = card("hormuz_2026_scorecard.json")
+    ref = h26["reference_conclusions"]
+    obs = h26["through_the_strait"]["observed_2q26"]
+    fore = card("foresight_scorecard.json")["hormuz_2026"]["headline"]
+    dur = card("duration_scorecard.json")["hormuz_2026"]["headline"]
+    fear = card("fear_scorecard.json")
+    risk = card("risk_scorecard.json")
+    own = card("national_ownership_scorecard.json")["rows"]
+
+    quarter = [row for row in risk["c_ladder"]
+               if row["l"] == pytest.approx(0.25)]
+    assert len(quarter) == 1, (
+        "the risk ladder no longer has exactly one row at weight 0.25, "
+        "which is the row the README quotes")
+
+    quoted = {
+        "crude through the strait, model, in-window":
+            f"{abs(ref['crude_in_window_pct']) * 100:.1f}%",
+        "crude through the strait, observed":
+            f"{abs(obs['crude_oil']) * 100:.1f}%",
+        "LNG through the strait, model, in-window":
+            f"{abs(ref['lng_in_window_pct']) * 100:.1f}%",
+        "LNG through the strait, observed":
+            f"{abs(obs['lng']) * 100:.1f}%",
+        "the value of foresight":
+            f"{fore['value_of_foresight_unmet_mt']:.1f} Mt",
+        "the duration asymmetry":
+            f"{dur['asymmetry']:.0f} to 1",
+        "the implied fear":
+            f"{fear['implied_p_midpoint'] * 100:.1f}%",
+        "the LNG seam under a quarter risk weight":
+            f"{quarter[0]['seam_lng']:.1f} Mt",
+        "the pooling premium's share of the bill":
+            f"{own['premium_foresight']['premium_share_of_bill'] * 100:.1f}%",
+    }
+    stale = {what: text for what, text in quoted.items() if text not in page}
+    assert not stale, (
+        "README.md no longer quotes what the scorecards say. Expected "
+        f"these strings on the page and did not find them: {stale}. The "
+        "scorecard is the measurement; update the README's sentence.")
+
+    # and the pictures the page shows must exist, or the front door
+    # renders with two broken images
+    for plate in ("atlas-baseline.png", "atlas-suez-closed.png"):
+        assert f"docs/img/{plate}" in page
+        assert (ROOT / "docs" / "img" / plate).is_file(), (
+            f"docs/img/{plate} is missing — regenerate it with "
+            "python tools/make_screenshots.py")
+

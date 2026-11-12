@@ -18,6 +18,12 @@ Entry format:
 
 ## Current state
 
+- **M82 IS DONE (2026-11-11): THE REPOSITORY IS READY TO PUBLISH AND
+  NOTHING HAS BEEN PUBLISHED.** README with two captured plates, pinned
+  requirements, the briefs in `docs/kickoffs/`, and a test that makes
+  the README read its figures from the scorecards. Two decisions wait
+  for the human: a LICENSE, and the push (no remote exists yet). The
+  modelling state is unchanged from the Phase 17 close below.
 - **PHASE 17 IS CLOSED AT THE FINDING (2026-11-01, the human's choice
   at M78's stop): M76/M77 stand (the switchable band, the value kept);
   M79–M81 are STRUCK. Next: the human confirms, then a new phase is
@@ -8317,3 +8323,60 @@ before Phase 17.**
 
 **STATUS: PHASE 17 COMPLETE (closed at the finding). STOPPED for the
 human's confirmation before the next phase is scoped.**
+
+
+## 2026-11-11 — M82: the publication pass — a front door, pinned versions, and a README that reads its scorecards
+
+- Shipped: `README.md` (what it is, two plates, quick start, the
+  knowledge modes with their console controls and CLI flags, seven
+  findings, the retraction, what the model does not represent, the repo
+  map, how it was built); `requirements.txt` pinned to the versions
+  verified here (scipy 1.18.1, numpy 2.5.2, Flask 3.1.3, pytest 9.1.1;
+  searoute 1.6.0 marked as needed only to rebuild the dataset);
+  `tools/make_screenshots.py` → `docs/img/atlas-baseline.png` and
+  `docs/img/atlas-suez-closed.png`; the 24 phase briefs moved with
+  `git mv` from the root into `docs/kickoffs/` with an index;
+  `test_the_readme_quotes_the_scorecards`; two stale lines in CLAUDE.md
+  corrected. Suite **363 passed, 0 failed, 5 skipped** (6 min 16 s detached, counted by script; one more than M78 — the README guard); `verify.py --restart` PASS.
+- **The milestone number skips M79–M81**, which Phase 17 struck; reusing
+  a struck number would make the log ambiguous.
+- **THE README QUOTES NINE MEASURED FIGURES AND A TEST OWNS EVERY ONE.**
+  Each is formatted in the test from the scorecard that measured it and
+  must appear on the page. Proved to fire: the crude figure changed to
+  70.0% on the page failed the test; restored, it passed. Writing the
+  page from CLAUDE.md would have published four stale figures on day
+  one — the duration asymmetry is 17 to 1 on today's scorecard, not the
+  23 to 1 M67 measured before M70.5; the pooling premium 1.29% of the
+  bill, not 1.33%; the foresight seam 14.53 Mt, not 12.54; the implied
+  fear 15.2%, not 10.3%.
+- **A stale instruction found by trying it**: CLAUDE.md's "How to run"
+  listed `python -m engine.inspect`, and no such module exists — the
+  dataset query has been `python -m engine <command>` since M1 shipped
+  `engine/__main__.py`. The README was written from commands that were
+  run, not from the list.
+- **The plates are captures of the real page** — the app served on an
+  OS-chosen free port (never 5087), one extra route on that throwaway
+  copy that presses the console's own "load" button, headless Edge.
+  Captured at 1760 px: at 1600 the title block wraps its ink key onto a
+  second line once a shock adds the change figure to the bill, so the
+  header grows a line when a shock lands. Cosmetic, observed, NOT fixed
+  (a header change is DESIGN.md's business and wants its own look).
+- Deferred, each the human's decision: a LICENSE (the README says all
+  rights are reserved until one is chosen); creating the remote and
+  pushing; the header wrap between roughly 1500 and 1700 px. Still
+  standing from Phase 17: the M71 hunt list, `argentina`'s LNG tank, the
+  rolling hazard's switchable sensitivity, the `verify.py` margin, regret
+  on screen, M24's `freight_before`.
+- Open bugs: none. Not tested: a fresh clone on a machine other than
+  this one, and any platform other than Windows 11 — the README says so.
+- Decisions:
+  * **The briefs moved, unedited.** The append-only entries above still
+    name them by file name, which still resolves by search; CLAUDE.md
+    carries the new path and the rule that the next brief is written
+    there.
+  * **No licence was added on the human's behalf.** A licence is a
+    grant of rights; choosing one is his, and "all rights reserved, to
+    be chosen" is the honest state of the page until he does.
+  * **Nothing was pushed.** The repository has no remote; publishing it
+    is one command the human runs after choosing the licence and the
+    visibility.
