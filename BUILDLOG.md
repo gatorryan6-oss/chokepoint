@@ -18,6 +18,10 @@ Entry format:
 
 ## Current state
 
+- **M82.1 IS DONE (2026-11-26): MIT LICENSE ADDED; THE REPOSITORY IS
+  ON GITHUB AND PRIVATE** (`gatorryan6-oss/chokepoint`). Waiting on the
+  human: whether and when to make it public (the commits carry his
+  email). Modelling state unchanged from the Phase 17 close.
 - **M82 IS DONE (2026-11-11): THE REPOSITORY IS READY TO PUBLISH AND
   NOTHING HAS BEEN PUBLISHED.** README with two captured plates, pinned
   requirements, the briefs in `docs/kickoffs/`, and a test that makes
@@ -8380,3 +8384,25 @@ human's confirmation before the next phase is scoped.**
   * **Nothing was pushed.** The repository has no remote; publishing it
     is one command the human runs after choosing the licence and the
     visibility.
+
+
+## 2026-11-26 — M82.1: the licence and the upload (private)
+
+- Shipped: `LICENSE` (MIT, copyright 2026 gatorryan6-oss); the README's
+  licence section and clone URL; the repository created PRIVATE at
+  `github.com/gatorryan6-oss/chokepoint` and `master` pushed. Invariants
+  and `verify.py` re-run before the push (see below).
+- **The human chose MIT and the upload; the private-first order is the
+  M82 recommendation he accepted.** The repository is NOT public. Making
+  it public is one command and his decision after reading the page.
+- **The copyright name is an assumption, stated**: the GitHub profile
+  carries no display name and the commits say `gator`, so the licence
+  names the account `gatorryan6-oss`. One line to change.
+- **Flagged, not changed**: all 124+ commits carry the author's Gmail
+  address. Private, nobody sees it; public, anyone can. Rewriting the
+  history to hide it would be destructive and is his call.
+- **The dataset is not relicensed**: the README says the figures remain
+  their publishers' and reuse follows the publishers' terms. MIT covers
+  the code and the notes.
+- Deferred: making the repository public; the header wrap (M82).
+- Open bugs: none.

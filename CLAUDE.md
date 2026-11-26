@@ -1873,7 +1873,13 @@ Edge or Chrome. Captured at 1760 px on purpose — at narrower widths the
 title block wraps its ink key onto a second line once a shock adds the
 change figure, which is a known cosmetic wrap, not fixed here.
 
-**Three things deliberately NOT done, each the human's call**: no
-LICENSE file (the README says all rights are reserved until one is
-chosen); nothing pushed to any remote; `verify.py --restart` stays
-Windows-only and the README says so.
+**Three things deliberately NOT done at M82, each the human's call**:
+no LICENSE file; nothing pushed to any remote; `verify.py --restart`
+stays Windows-only and the README says so. **The first two were
+answered at M82.1 (2026-11-26): MIT, copyright line in the GitHub
+account's name (`gatorryan6-oss`, because the profile carries no
+display name — one line in `LICENSE` to change), and the repository
+lives at `github.com/gatorryan6-oss/chokepoint`, created PRIVATE.
+Making it public is a separate decision the human takes after looking
+at the rendered page.** Every commit carries the author email in its
+metadata; that becomes public with the repository.

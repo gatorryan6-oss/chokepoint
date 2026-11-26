@@ -50,7 +50,7 @@ It needs Python 3.13 and a handful of packages. It runs fully offline: no map
 tiles, no CDN, no network calls.
 
 ```bash
-git clone <this-repo> chokepoint
+git clone https://github.com/gatorryan6-oss/chokepoint.git
 cd chokepoint
 python -m venv .venv
 .venv\Scripts\activate          # Windows; use "source .venv/bin/activate" elsewhere
@@ -244,7 +244,8 @@ python tools/make_screenshots.py
 
 ## License
 
-No license has been chosen yet. Until one is added, the code and notes
-are published for reading and all rights are reserved. The dataset is a
-curation of figures from the public sources listed in its registry,
-which remain the property of their publishers.
+The code and the notes are released under the [MIT License](LICENSE):
+use them for anything, keep the copyright notice. The dataset is a
+curation of figures from the public sources listed in its registry;
+the underlying figures remain the property of their publishers, and
+reusing them is governed by those publishers' own terms.
