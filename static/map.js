@@ -499,7 +499,7 @@ function selectChokepoint(id) {
       : `${fmt(d.capacity_real)} × ${fmt(d.modelled_share_pct)}%
          = ${fmt(d.capacity_unshocked)} Mt/yr`}</span></div>`;
   html += `<div class="kv"><span class="k">kind of ceiling</span>
-    <span class="v${d.capacity_basis === "observed_peak" ? " bad" : ""}">${esc(d.capacity_basis_label)}</span></div>`;
+    <span class="v${d.capacity_basis === "observed_peak" ? " caveat" : ""}">${esc(d.capacity_basis_label)}</span></div>`;
   html += `<p class="explainer">${d.share_is_structural
     ? `No all-cargo capacity figure has been found for this passage, so its
        ceiling is already a crude/LNG/grain figure and no share is taken
@@ -834,9 +834,9 @@ async function applyMods() {
     ++applySeq;
     state.shocked = null;
     /* M68 / M68.5: every knowledge stamp describes a solve, and with no
-       shocks there is none — so they ALL come down, and the second ink
-       leaves the baseline with them (DESIGN.md: the alarm ink never
-       prints on the undisturbed world). The knowledge controls stay
+       shocks there is none — so they ALL come down, and red
+       leaves the baseline with them (DESIGN.md: red never appears on
+       the undisturbed world). The knowledge controls stay
        selected, for the next shock to be solved under. A new stamp needs
        its line here: test_an_emptied_shock_list_takes_every_knowledge_
        stamp_down reads the template's stamps and checks. */

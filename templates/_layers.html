@@ -3,11 +3,19 @@
    state of the app — the JS only swaps whole layers in and out.
    Offline rule: nothing in this file may mention a URL, even in a comment. #}
 
+{# M83: bands are opaque, so ORDER matters. Crude first, then LNG, then
+   grain: each commodity's casings (a field-coloured outline that keeps
+   crossings legible) go down before any of its bands, so a casing can never
+   cut a slice out of a band of its own commodity and make a trunk look
+   thinner than it is. `data-i` stays the index into the whole arc list. #}
 {% macro arcs(arc_list) -%}
-{% for a in arc_list %}
-<path class="arc c-{{ a.commodity }}{% if a.mode != 'sea' %} pipe{% endif %}"
-      d="{{ a.path }}"
-      stroke-width="{{ a.width }}" data-i="{{ loop.index0 }}"/>
+{% for c in ["crude_oil", "lng", "grain"] %}
+{% for a in arc_list if a.commodity == c -%}
+<path class="casing k-{{ c }}" d="{{ a.path }}" stroke-width="{{ (a.width + 3) | round(2) }}"/>
+{% endfor %}
+{% for a in arc_list %}{% if a.commodity == c -%}
+<path class="arc c-{{ c }}{% if a.mode != 'sea' %} pipe{% endif %}" d="{{ a.path }}" stroke-width="{{ a.width }}" data-i="{{ loop.index0 }}"/>
+{% endif %}{% endfor %}
 {% endfor %}
 {%- endmacro %}
 
@@ -18,8 +26,8 @@
 {% endfor %}
 {%- endmacro %}
 
-{# M43: absence, drawn — a lane emptied by the shock prints as a hatched
-   ghost band along its old route at its old width. Decoration only: no
+{# M43: absence, drawn — a lane emptied by the shock is drawn as a
+   dotted ghost along its old route at its old width. Decoration only: no
    pointer events, no data index; the delta view carries the numbers. #}
 {% macro ghost_arcs(arc_list) -%}
 {% for a in arc_list %}
@@ -31,13 +39,15 @@
 {% for cp in cp_list %}
 <g class="cp cp-{{ cp.level }}" data-id="{{ cp.id }}"
    transform="translate({{ cp.x }},{{ cp.y }})">
-  <circle class="cp-hit" r="20"/>
-  <circle class="cp-ring-bg" r="13" pathLength="100"/>
-  <circle class="cp-ring" r="13" pathLength="100"
-          stroke-dasharray="{{ cp.pct }} 100"
-          transform="rotate(-90)"/>
+  <circle class="cp-hit" r="24"/>
+  {# a tag that fills from the left as the strait fills #}
+  <rect class="cp-tag" x="-23" y="-12" width="46" height="24"/>
+  <rect class="cp-trough" x="-23" y="7" width="46" height="5"/>
+  <rect class="cp-fill" x="-23" y="7" height="5"
+        width="{{ ([cp.pct, 100] | min * 0.46) | round(2) }}"/>
+  <rect class="cp-edge" x="-23" y="-12" width="46" height="24"/>
   {% if cp.closed %}
-  <text class="cp-x" y="4.5">×</text>
+  <text class="cp-pct" y="5">SHUT</text>
   {% else %}
   <text class="cp-pct" y="3.5">{{ cp.pct | round | int }}%</text>
   {% endif %}
@@ -51,7 +61,6 @@
 <g class="node{% if n.has_shortage %} short{% endif %}"
    data-id="{{ n.id }}" transform="translate({{ n.x }},{{ n.y }})">
   <circle class="node-hit" r="{{ [n.r + 6, 12] | max }}"/>
-  <circle class="node-ring" r="{{ n.r + 2.5 }}"/>
   <circle class="node-dot" r="{{ n.r }}"/>
   <text class="node-name" x="{{ n.label_x }}" y="{{ n.label_y }}"
         style="text-anchor: {{ n.anchor }}">{{ n.label }}</text>

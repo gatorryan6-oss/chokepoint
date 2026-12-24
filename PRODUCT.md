@@ -70,10 +70,11 @@ disk work identically from browser and CLI.
 
 ## Brand Commitments
 
-None binding. Confirmed 2026-08-29: the incumbent look (dark navy
-ocean, burnt-orange/teal/gold commodity colours) is evidence, not
-authority — everything visual is on the table, including the
-cartography (arcs, node marks, chokepoint badges, labels).
+Chosen by the human 2026-12-23 (M83) from three captures of the real page:
+navy field, white crude, sky LNG, yellow grain, red reserved for trouble;
+solid blocks and Franklin Gothic lettering. DESIGN.md is the authority. The
+standing complaint it answers: "washed out", "hard to read", "not very
+distinctive". Any later visual change is judged against those three first.
 
 ## Evidence on Hand
 
@@ -97,4 +98,5 @@ steps, chrome crowding the map).
 ## Accessibility & Inclusion
 
 No product-specific requirement established (single known user, no
-stated needs). Standard contrast sanity applies.
+stated needs), but legibility is a stated preference (M83): lettering and cargo
+colours clear their ground at 4.5 to 1, test-enforced.

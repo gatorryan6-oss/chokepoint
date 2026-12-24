@@ -321,7 +321,13 @@ def test_shock_svg_layers_are_server_rendered(suez_response):
     """The map stays server-generated SVG in every state: the endpoint
     hands back rendered layers, and their arc count matches the data."""
     svg = suez_response["svg"]
-    assert svg["arcs"].count("<path") == len(suez_response["vm"]["arcs"])
+    # AMENDED at M83: each band now has a casing (a field-coloured outline)
+    # under it, so the layer holds two paths per flow. What must equal the
+    # data is the BANDS; the casings must match them one for one.
+    n = len(suez_response["vm"]["arcs"])
+    assert svg["arcs"].count('class="arc ') == n
+    assert svg["arcs"].count('class="casing ') == n
+    assert svg["arcs"].count("<path") == 2 * n
     assert svg["delta_arcs"].count("<path") == len(
         suez_response["vm"]["delta_arcs"])
     assert 'class="arc darc d-' in svg["delta_arcs"]
@@ -1638,3 +1644,90 @@ def test_the_panel_tranche_row_carries_the_leaf_band(client):
     js = (ROOT / "static" / "map.js").read_text(encoding="utf-8")
     assert "t.band" in js and "t.band.floor" in js, (
         "the panel's tranche row must render the band the view model carries")
+
+
+# ===================================================================== #
+#  M83 — the hull-paint redesign: legibility, armed
+# ===================================================================== #
+
+def _palette():
+    css = (Path(mapview.__file__).parent / "static" / "style.css"
+           ).read_text(encoding="utf-8")
+    return dict(re.findall(r"--([a-z-]+):\s*(#[0-9a-f]{6});", css))
+
+
+def _contrast(a, b):
+    """WCAG contrast ratio between two #rrggbb colours, 1 (same) to 21."""
+    def lum(h):
+        parts = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+                   for c in parts]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def test_everything_readable_clears_its_background():
+    """The complaint that caused M83 was 'washed out, hard to read'. The old
+    grain band sat at 3.1 to 1 on its paper. Lettering and cargo colours
+    must clear the field by the 4.5 to 1 that small text needs, and the
+    controls' lettering must clear the controls."""
+    c = _palette()
+    for name in ("ink", "ink-soft", "crude", "lng", "grain", "alarm",
+                 "sound", "rev"):
+        for ground in ("field", "deep"):
+            r = _contrast(c[name], c[ground])
+            assert r >= 4.5, f"--{name} on --{ground} is only {r:.1f} to 1"
+    assert _contrast(c["ink"], c["lift"]) >= 4.5
+    for block in ("crude", "lng", "grain", "alarm"):
+        assert _contrast(c["deep"], c[block]) >= 4.5, (
+            f"dark lettering on a --{block} block is hard to read")
+
+
+def test_red_is_never_a_cargo_colour(client):
+    """Red only ever means trouble. The old crude ink (#a34a26) and alarm ink
+    (#a02818) were nearly the same red-brown, so an alarm could not stand
+    out. And the undisturbed page may not carry a shut strait or a shortage."""
+    import colorsys
+
+    def hue(h):
+        r, g, b = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        hh, _, sat = colorsys.rgb_to_hls(r, g, b)
+        return hh * 360 if sat > 0.05 else None
+    c = _palette()
+    alarm = hue(c["alarm"])
+    for cargo in ("crude", "lng", "grain"):
+        h = hue(c[cargo])
+        gap = 180 if h is None else abs((h - alarm + 180) % 360 - 180)
+        assert gap > 30, f"--{cargo} is within {gap:.0f} degrees of red"
+    body = client.get("/").data.decode("utf-8")
+    svg = body[body.index('<svg id="map"'):body.index("</svg>")]
+    for mark in ("cp-high", "cp-closed", "node short", "SHUT"):
+        assert mark not in svg, f"the undisturbed map prints '{mark}'"
+
+
+def test_the_map_fills_its_canvas_and_nothing_leaves_it(vm):
+    """The old map used the middle half of its frame. Places and straits must
+    span most of the canvas and stay inside it."""
+    w, h = vm["canvas"]["w"], vm["canvas"]["h"]
+    marks = vm["nodes"] + vm["chokepoints"]
+    xs, ys = [m["x"] for m in marks], [m["y"] for m in marks]
+    assert min(xs) > 0 and max(xs) < w and min(ys) > 0 and max(ys) < h
+    assert (max(xs) - min(xs)) / w > 0.85
+    assert (max(ys) - min(ys)) / h > 0.80
+
+
+def test_no_cargo_hides_another_down_a_shared_strait(world):
+    """Bands are opaque since M83, so lanes through a strait must sit side by
+    side: the offset has to clear half of the widest band, and every strait
+    needs its own sideways direction or lanes would cross inside it."""
+    widest_half = mapview.MAX_ARC_WIDTH / 2
+    for c in ("lng", "grain"):
+        assert abs(mapview.LANE_OFFSET[c]) > widest_half, (
+            f"{c} would be drawn over the middle of the crude trunk")
+    assert mapview.LANE_OFFSET["lng"] * mapview.LANE_OFFSET["grain"] < 0
+    for cp in world.chokepoints:
+        assert cp.id in mapview.STRAIT_SIDE, (
+            f"{cp.id} has no sideways direction in mapview.STRAIT_SIDE")
+        assert math.hypot(*mapview.STRAIT_SIDE[cp.id]) == pytest.approx(
+            1.0, abs=0.01)

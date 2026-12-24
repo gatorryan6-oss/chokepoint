@@ -36,7 +36,12 @@ from engine.solve import (DUAL_EXPLAINER, FORESIGHT_EXPLAINER,
                           TRANCHE_EXPLAINER)
 
 CANVAS_W, CANVAS_H = 1240, 700
-MARGIN_X, MARGIN_Y = 50, 40
+# M83: the map FILLS its canvas. The dataset's nodes occupy only x 19-88 and
+# y 17-78 of the 0-100 square, so drawing the whole square left the map in
+# the middle half of its frame. These are the drawn extents and the room
+# kept around them for labels (left, top, right, bottom). Display only.
+XY_X, XY_Y = (19.0, 88.0), (17.0, 78.0)
+MARGIN_L, MARGIN_T, MARGIN_R, MARGIN_B = 62, 38, 88, 62
 EPS = 1e-9
 
 COMMODITY_LABELS = {"crude_oil": "Crude oil", "lng": "LNG", "grain": "Grain"}
@@ -122,7 +127,24 @@ IMPLIED_RISK_WEIGHT, RISK_ALPHA = _implied_risk()
 
 # Perpendicular offset (px) per commodity, so three flows on one lane read
 # as three parallel metro lines rather than one smear.
-LANE_OFFSET = {"crude_oil": 0.0, "lng": 5.0, "grain": -5.0}
+# M83: 12 rather than 5, because the bands are now OPAQUE — the offset has to
+# clear half of the widest crude band or grain would hide the oil under it.
+LANE_OFFSET = {"crude_oil": 0.0, "lng": 12.0, "grain": -12.0}
+
+# M83: which way "sideways" is at each strait (a unit vector, y downward).
+# One direction per strait, shared by every lane through it, so the three
+# commodities run side by side down a shared corridor. Before this each lane
+# used its own end-to-end direction, so two lanes through Malacca could shift
+# opposite ways and cross. Each is the across-the-water direction, averaged
+# between the way in and the way out. Display only, like DISPLAY_NUDGE.
+STRAIT_SIDE = {
+    "hormuz": (-0.34, 0.94),
+    "malacca": (0.57, 0.82),
+    "suez": (-0.97, 0.24),
+    "bab_el_mandeb": (-0.43, 0.90),
+    "bosphorus": (-1.0, 0.0),
+    "panama": (-0.71, 0.71),
+}
 
 # DISPLAY-ONLY nudges, in the dataset's 0-100 units. Metro maps displace
 # geography for legibility; the Persian Gulf cluster (seven nodes plus the
@@ -182,8 +204,8 @@ def _short_name(node):
 def _node_xy(node):
     return DISPLAY_NUDGE.get(node.id, node.xy)
 
-MAX_ARC_WIDTH = 11.0   # px, for the single biggest flow on the map
-MIN_ARC_WIDTH = 1.1    # px, so the smallest real flow is still a line
+MAX_ARC_WIDTH = 15.0   # px, for the single biggest flow on the map
+MIN_ARC_WIDTH = 2.0    # px, so the smallest real flow is still a line
 
 # Shown on an idle chokepoint so 0% does not read as a bug (M2 deferral):
 # the model carries crude, LNG and grain on hand-curated lanes, and some
@@ -222,8 +244,10 @@ BASIS_NOTES = {
 def _px(xy):
     """Dataset 0-100 coordinates -> canvas pixels."""
     x, y = xy
-    return (MARGIN_X + x / 100.0 * (CANVAS_W - 2 * MARGIN_X),
-            MARGIN_Y + y / 100.0 * (CANVAS_H - 2 * MARGIN_Y))
+    fx = (x - XY_X[0]) / (XY_X[1] - XY_X[0])
+    fy = (y - XY_Y[0]) / (XY_Y[1] - XY_Y[0])
+    return (MARGIN_L + fx * (CANVAS_W - MARGIN_L - MARGIN_R),
+            MARGIN_T + fy * (CANVAS_H - MARGIN_T - MARGIN_B))
 
 
 def _unit_perp(p0, p1):
@@ -276,15 +300,16 @@ def arc_points(world, flow):
     if offset and len(points) >= 2:
         perp = _unit_perp(points[0], points[-1])
         # endpoints stay pinned to their nodes; only the middle shifts
+        sides = [STRAIT_SIDE.get(cp, perp) for cp in cps]
         points = ([points[0]]
-                  + [(x + perp[0] * offset, y + perp[1] * offset)
-                     for x, y in points[1:-1]]
+                  + [(x + sx * offset, y + sy * offset)
+                     for (x, y), (sx, sy) in zip(points[1:-1], sides)]
                   + [points[-1]])
         if len(points) == 2:
             # a straight lane bows gently instead, so parallel commodities
             # separate: quadratic through an offset midpoint
-            mid = ((points[0][0] + points[1][0]) / 2 + perp[0] * offset * 3,
-                   (points[0][1] + points[1][1]) / 2 + perp[1] * offset * 3)
+            mid = ((points[0][0] + points[1][0]) / 2 + perp[0] * offset * 2,
+                   (points[0][1] + points[1][1]) / 2 + perp[1] * offset * 2)
             points = [points[0], mid, points[1]]
     return points
 
@@ -527,19 +552,19 @@ def view_model(world, sol, solve_ms=None, vmax=None, with_months=True):
     for n in world.nodes:
         x, y = _px(_node_xy(n))
         t = sum(n.production.values()) + sum(n.consumption.values())
-        r = round(4.0 + 9.0 * math.sqrt(t / tmax), 1)
+        r = round(5.0 + 9.0 * math.sqrt(t / tmax), 1)
         side, dy = LABEL_POS.get(n.id, ("middle", 0))
         if dy == "above":
             label_x, label_y = 0, -(r + 6)
         elif dy == "below":
             # below the dot but left-aligned at its edge, for a wide label
             # that must not spill sideways into a neighbour
-            label_x, label_y = -r, r + 11
+            label_x, label_y = -r, r + 15
         elif side == "middle":
-            label_x, label_y = 0, r + 11
+            label_x, label_y = 0, r + 15
         else:
-            label_x = (r + 5) if side == "start" else -(r + 5)
-            label_y = 3.5 + dy
+            label_x = (r + 6) if side == "start" else -(r + 6)
+            label_y = 4.5 + dy
         nodes.append({
             "id": n.id, "name": n.name,
             "label": _short_name(n),
@@ -558,7 +583,7 @@ def view_model(world, sol, solve_ms=None, vmax=None, with_months=True):
         chokepoints.append({
             "id": cp.id, "name": cp.name,
             "label": CP_SHORT_NAMES.get(cp.id, cp.name),
-            "label_y": -20 if cp.id in CP_LABEL_ABOVE else 27,
+            "label_y": -17 if cp.id in CP_LABEL_ABOVE else 27,
             "x": round(x, 1), "y": round(y, 1),
             "used": round(u["used"], 1),
             "capacity": round(u["capacity"], 1),

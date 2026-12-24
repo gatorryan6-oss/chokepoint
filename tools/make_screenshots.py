@@ -1,10 +1,10 @@
 """tools/make_screenshots.py — regenerate the README's plates.
 
-The README shows the atlas in two states: the undisturbed baseline and a
+The README shows the map in two states: the undisturbed baseline and a
 shocked world. Both pictures are CAPTURES OF THE REAL PAGE, taken by a
 headless browser from a throwaway copy of the server, so they can never
-drift from what the app actually draws (the rule static/grain.png already
-follows: a picture in this repo is regenerable, never hand-made).
+drift from what the app actually draws: a picture in this repo is
+regenerable, never hand-made.
 
     python tools/make_screenshots.py            # both plates
     python tools/make_screenshots.py --list     # what would be captured
@@ -37,11 +37,9 @@ sys.path.insert(0, str(ROOT))
 OUT = ROOT / "docs" / "img"
 
 # (file name, saved scenario stem or None for the baseline, width, height)
-# 1760 wide on purpose: at narrower widths the title block wraps its ink
-# key onto a second line once a shock adds the change figure to the bill.
 PLATES = [
-    ("atlas-baseline.png", None, 1760, 1080),
-    ("atlas-suez-closed.png", "suez_closed", 1760, 1080),
+    ("atlas-baseline.png", None, 1600, 1000),
+    ("atlas-suez-closed.png", "suez_closed", 1600, 1000),
 ]
 
 BROWSERS = [

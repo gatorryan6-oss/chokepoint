@@ -4,7 +4,7 @@
 way to feed the planet its crude oil, LNG and grain, then break something
 and read the damage.**
 
-![The baseline world: flows of crude oil, LNG and grain between 31 regions, drawn as an atlas plate](docs/img/atlas-baseline.png)
+![The baseline world: flows of crude oil, LNG and grain between 31 regions, on a navy map with a report and a console](docs/img/atlas-baseline.png)
 
 The world is a graph. Thirty-one regions produce and consume three
 commodities. One hundred and nine shipping lanes and pipelines connect
@@ -19,7 +19,7 @@ merely *fear* a closure at some probability. It re-solves and reports
 the difference: what reroutes, whose costs rise, who goes short, which
 chokepoint fills up next.
 
-![The same world with the Suez Canal closed: emptied lanes drawn as ghosts, the bill up 1.0%](docs/img/atlas-suez-closed.png)
+![The same world with the Suez Canal closed: Suez marked SHUT in red, emptied lanes dotted, the bill up 1.0%](docs/img/atlas-suez-closed.png)
 
 Think of it as fault injection at planetary scale.
 
@@ -193,7 +193,7 @@ The model is stylised on purpose, and the notes say where.
 | `engine/` | The headless solver: `load`, `solve`, `apply`, `diff` and the knowledge modes. Never imports Flask. |
 | `data/world.json` | The dataset: regions, lanes, chokepoints, stores, tranches and a registry of 93 sources. |
 | `scenarios/` | Fourteen saved shocks, from a closed canal to the 2022 and 2026 backtests. |
-| `app.py`, `mapview.py`, `templates/`, `static/` | The atlas. Server-rendered SVG; the browser computes nothing. |
+| `app.py`, `mapview.py`, `templates/`, `static/` | The map page. Server-rendered SVG; the browser computes nothing. |
 | `tools/` | Probes, backtests and sweeps. Each one regenerates a scorecard. |
 | `snapshots/` | The committed scorecards the findings are read from. |
 | `tests/` | About 360 tests, including the architecture invariants. |
@@ -235,7 +235,7 @@ code. Three habits did most of the work:
 
 ## Regenerating the pictures
 
-The two plates above are captures of the real page, not illustrations.
+The two pictures above are captures of the real page, not illustrations.
 They need Microsoft Edge or Google Chrome installed.
 
 ```bash

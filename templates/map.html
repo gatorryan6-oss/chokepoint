@@ -7,22 +7,18 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<!-- DIRECTION CONTRACT (Phase 9, seed baff7a22)
-THESIS: the world's plumbing as an atlas plate — flow bands whose width
-IS the tonnage, engraved on paper, annotated like evidence; refuses the
-dark glowing control room.
-OWN-WORLD: aged plate paper, engraving ink, three spot inks (vermilion
-crude, Prussian LNG, ochre grain), one alarm second ink only shocked
-states may print; hairline rules, Perpetua Titling cartouche, Century
-Schoolbook annotations, Franklin Gothic marginalia, Cambria figures;
-every control is printed marginalia; absence is drawn (ghost bands).
-STORY: read the plate as Minard's readers did — width is quantity, ink
-is commodity — then shock the world from the margins and watch the
-plate reprint its deltas in the second ink.
-FIRST VIEWPORT: one full-bleed plate; letterpress title block with
-headline figures; the map is the page; annotations right, apparatus in
-the bottom margin.
-FORM: the statistical atlas, candidate 4 of 7, seed baff7a22.
+<!-- DIRECTION CONTRACT (M83, chosen by the human from three real captures)
+THESIS: the world's plumbing in ship's paint: four flat colours legible at
+a glance, where red is never a commodity and only ever means trouble.
+OWN-WORLD: navy hull field; white crude, sky LNG, yellow grain, red
+trouble; Franklin Gothic in three weights; solid square blocks; no paper,
+hairlines, italics or blending.
+STORY: read colour as cargo and width as tonnage, find the strait tags,
+then break something and look for red.
+FIRST VIEWPORT: the map fills its field; name and bill top left; the
+colour key as solid blocks top right; report right; console below.
+FORM: signal-flag layout in hull-paint colours. Replaces the statistical
+atlas (Phase 9, seed baff7a22). Roll 9010f72a.
 FINISH: unreviewed and undocumented is unfinished; this build ends with
 the finish review, the verdict, DESIGN.md, and every shipping raster
 carrying its provenance. -->
@@ -31,9 +27,11 @@ carrying its provenance. -->
 <header>
   <div class="brand">
     <h1>Chokepoint <span class="dim">· world trade network</span></h1>
-    <p class="sub">baseline {{ vm.meta.baseline_year }} —
+    <p class="sub">The world in {{ vm.meta.baseline_year }}:
       {{ vm.meta.n_nodes }} regions, {{ vm.meta.n_edges }} lanes,
-      {{ vm.meta.n_chokepoints }} chokepoints · unit {{ vm.meta.unit }}</p>
+      {{ vm.meta.n_chokepoints }} chokepoints,
+      {{ "Mt a year" if vm.meta.unit == "Mt_per_year"
+         else vm.meta.unit }}</p>
   </div>
   <div class="stats">
     <div class="stat">
@@ -66,31 +64,9 @@ carrying its provenance. -->
          data-filter="all" data-mode="baseline" role="img"
          aria-label="Schematic map of world trade flows">
 
-      {# M43: the plate's ground — a graticule and a double-rule frame,
-         DISPLAY ONLY. Deliberately a graticule and not a coastline: the
-         node positions are schematic (canvas xy + DISPLAY_NUDGE), not
-         geographic, so drawing real coasts would put countries off their
-         shores. The grid is drawn once here and never re-rendered. #}
-      <g id="plate-ground" aria-hidden="true">
-        {% set gw = vm.canvas.w %}{% set gh = vm.canvas.h %}
-        {% for i in range(1, 16) %}
-        <line class="graticule" x1="{{ (gw * i / 16) | round(1) }}" y1="14"
-              x2="{{ (gw * i / 16) | round(1) }}" y2="{{ gh - 14 }}"/>
-        {% endfor %}
-        {% for i in range(1, 9) %}
-        <line class="graticule" x1="14" y1="{{ (gh * i / 9) | round(1) }}"
-              x2="{{ gw - 14 }}" y2="{{ (gh * i / 9) | round(1) }}"/>
-        {% endfor %}
-        <rect class="plate-frame outer" x="6" y="6"
-              width="{{ gw - 12 }}" height="{{ gh - 12 }}"/>
-        <rect class="plate-frame inner" x="14" y="14"
-              width="{{ gw - 28 }}" height="{{ gh - 28 }}"/>
-        {# the frame's slack band carries the plate's imprint (M45) #}
-        <text class="plate-imprint" x="26" y="{{ gh - 24 }}">PLATE I
-          · THE WORLD'S TRADE IN CRUDE OIL, LNG &amp; GRAIN · DRAWN FROM
-          THE SOLVER'S OWN FIGURES · WIDTH IS TONNAGE, INK IS
-          COMMODITY</text>
-      </g>
+      {# No coastline, on purpose (M43): node positions are schematic
+         (dataset xy + DISPLAY_NUDGE), so real coasts would put countries
+         off their shores. #}
       <g id="ghost-arcs">{{ layers.ghost_arcs(vm.ghost_arcs) }}</g>
       <g id="arcs">{{ layers.arcs(vm.arcs) }}</g>
       <g id="delta-arcs"></g>
@@ -99,7 +75,8 @@ carrying its provenance. -->
     </svg>
     <div id="tooltip" hidden></div>
     <p class="mapnote" id="mapnote">{{ vm.explainers.width }}
-      Click a region or a chokepoint to open its balance sheet.</p>
+      Dashed lines are pipelines and overland lanes. Click a region or a
+      chokepoint to open its balance sheet.</p>
   </div>
 
   <aside id="panel">
@@ -115,9 +92,9 @@ carrying its provenance. -->
         {{ vm.meta.n_chokepoints }} chokepoints.</p>
       <p>Click any <strong>region</strong> for its balance sheet —
         production, consumption, imports by route, and its price proxy.
-        Click a <strong>chokepoint ring</strong> for how full it is and
+        Click a <strong>chokepoint tag</strong> for how full it is and
         what passes through.</p>
-      <p>Or break something: close a chokepoint above, halve a harvest,
+      <p>Or break something: close a chokepoint below, halve a harvest,
         and read the damage.</p>
       <p class="explainer">{{ vm.explainers.dual }}</p>
       <p class="explainer">{{ vm.explainers.rent }}</p>

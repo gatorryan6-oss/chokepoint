@@ -1150,6 +1150,11 @@ fear sits.
 
 ## What M42–M45 added (Phase 9: the visual redesign — the atlas)
 
+**SUPERSEDED AT M83 as a look** (paper, inks, multiply blending, faces,
+"the protected spine" item 1). What survives: width is tonnage, red only in
+shocked states, ghost lanes, no coastline, the `[hidden]` rule, the
+headless-capture trap. Read "What M83 added" and DESIGN.md instead.
+
 **The world is THE STATISTICAL ATLAS** (human's choice 2026-08-29 from
 a structured hand; seed baff7a22; PRODUCT.md and DESIGN.md are now the
 design authorities — read DESIGN.md before touching anything visual).
@@ -1883,3 +1888,33 @@ lives at `github.com/gatorryan6-oss/chokepoint`, created PRIVATE.
 Making it public is a separate decision the human takes after looking
 at the rendered page.** Every commit carries the author email in its
 metadata; that becomes public with the repository.
+
+## What M83 added (the hull-paint redesign)
+
+**The human found the atlas "washed out", "hard to read" and "not very
+distinctive", and chose the replacement from three captures of the REAL
+page**: one option's colours (navy field, white crude, sky LNG, yellow
+grain) with another's formatting and lettering (solid blocks, Franklin
+Gothic). DESIGN.md was rewritten and is the authority. **Show him pictures
+of the real page, not descriptions of styles.**
+
+**Rules that now bind, each armed in `tests/test_app.py`:** lettering and
+cargo colours clear the ground at 4.5 to 1; red is never a cargo colour and
+never on the undisturbed map (the old crude and alarm inks were almost the
+same red-brown); the map fills its canvas (`XY_X`/`XY_Y` in `mapview.py`
+are the extents the places occupy, so a NEW NODE outside them needs them
+widened); cargoes run side by side through a strait (`LANE_OFFSET` clears
+half the widest band, `STRAIT_SIDE` gives each strait one sideways
+direction, so a NEW CHOKEPOINT needs an entry).
+
+**Bands are OPAQUE, not multiplied, and casings are an honesty hazard.** The
+first draft outlined each band as it was drawn, which sliced the
+Hormuz to Malacca crude trunk into thin strips: the world's biggest flow
+looked small. All of a cargo's casings now go down before any of its bands.
+**A dash always means pipeline or overland lane**, so a selection dims the
+other lanes instead of dashing its own.
+
+**The repository is PUBLIC since 2026-12-23** and the human edits it on
+GitHub too (he put his own name on the licence there; M82.1's account-name
+assumption is retired). So `git fetch` before committing, and a push now
+publishes: ask first.

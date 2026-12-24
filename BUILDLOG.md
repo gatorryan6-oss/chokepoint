@@ -18,6 +18,11 @@ Entry format:
 
 ## Current state
 
+- **M83 IS DONE (2026-12-23): THE HULL-PAINT REDESIGN**, chosen by the
+  human from three captures of the real page. Committed locally, NOT
+  pushed: he looks first. **The repository is PUBLIC and the licence
+  carries his own name** (both done by him on GitHub, found 2026-12-23).
+  Modelling state unchanged.
 - **M82.1 IS DONE (2026-11-26): MIT LICENSE ADDED; THE REPOSITORY IS
   ON GITHUB AND PRIVATE** (`gatorryan6-oss/chokepoint`). Waiting on the
   human: whether and when to make it public (the commits carry his
@@ -8405,4 +8410,44 @@ human's confirmation before the next phase is scoped.**
   their publishers' and reuse follows the publishers' terms. MIT covers
   the code and the notes.
 - Deferred: making the repository public; the header wrap (M82).
+- Open bugs: none.
+
+
+## 2026-12-23 — M83: the hull-paint redesign (the human: "washed out", "hard to read", "not very distinctive")
+
+- Shipped: a new look for the map page. Navy field; white crude, sky LNG,
+  yellow grain; red reserved for trouble; Franklin Gothic; solid blocks.
+  The map fills its canvas, text is 13px and up at full size, straits are
+  tags that fill and read SHUT when closed. DESIGN.md rewritten, README
+  pictures recaptured, PRODUCT.md records the choice.
+- **How it was chosen**: three candidates (signal flags, hull paint, the
+  atlas re-inked) built in a throwaway copy and captured from the REAL page
+  with Suez closed. He took hull paint's colours with signal flags'
+  formatting and lettering.
+- **The complaint was measurable**: grain on paper stood at 3.1 to 1;
+  labels ran 9 to 12px; the map used the middle half of its frame; the
+  crude and alarm inks were 1.3 to 1 apart and nearly the same hue.
+- **An honesty fault caught in the drafts**: outlining bands one at a time
+  sliced the Hormuz to Malacca crude trunk into thin strips, so the
+  world's biggest flow looked small. Casings now go down per cargo, before
+  any of that cargo's bands, and cargoes run side by side through straits
+  (`STRAIT_SIDE`, `LANE_OFFSET`).
+- **An older fault fixed on the way**: a strait whose ceiling is "inferred
+  from observed traffic" printed that caveat in the alarm colour on the
+  undisturbed world. It is now a dashed underline.
+- Tests: one amended with its reason (the arcs layer now holds a casing per
+  band, so the count is of bands); four added (contrast, red is never a
+  cargo, the map fills its canvas, no cargo hides another). Full suite, run
+  as eight parallel parts on the committed tree: 367 passed, 0 failed, 5 skipped. The page is
+  1.06 MB against the 1.4 MB ceiling.
+- Driven live: tooltip, month scrub, close Suez (37,319, +1.0%), clear all
+  (back to 36,942.4 with nothing red left), no console errors; no overflow
+  at 390px. Captured: hedge with risk, contested strait, Hormuz closed with
+  428.9 Mt unmet, changes only. NOT driven under the new look: the rolling
+  mode (about 30 s a solve; it shares the stamp style).
+- Removed: `static/grain.png` and `tools/make_grain.py` (the paper texture;
+  in git history).
+- Deferred: "changes only" tells growth from shrinkage by green and red
+  alone, which is hard for some colour-blind readers. The M82 header wrap
+  is gone.
 - Open bugs: none.

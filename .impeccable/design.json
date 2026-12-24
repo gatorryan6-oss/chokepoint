@@ -1,134 +1,123 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-29T00:00:00Z",
+  "generatedAt": "2026-12-23T00:00:00Z",
   "title": "Design System: Chokepoint",
   "extensions": {
     "colorMeta": {
-      "paper": { "role": "neutral", "displayName": "Plate Paper", "canonical": "#ece4cf", "tonalRamp": ["oklch(15% 0.02 95)", "oklch(27% 0.02 95)", "oklch(39% 0.02 95)", "oklch(51% 0.02 95)", "oklch(63% 0.02 95)", "oklch(75% 0.02 95)", "oklch(87% 0.02 95)", "oklch(95% 0.02 95)"] },
-      "ink": { "role": "primary", "displayName": "Engraving Ink", "canonical": "#221c12", "tonalRamp": ["oklch(15% 0.02 80)", "oklch(25% 0.02 80)", "oklch(35% 0.02 80)", "oklch(45% 0.02 80)", "oklch(55% 0.02 80)", "oklch(68% 0.02 80)", "oklch(82% 0.02 80)", "oklch(95% 0.02 80)"] },
-      "crude-vermilion": { "role": "primary", "displayName": "Crude Vermilion", "canonical": "#a34a26", "tonalRamp": ["oklch(15% 0.12 45)", "oklch(26% 0.12 45)", "oklch(37% 0.12 45)", "oklch(48% 0.12 45)", "oklch(59% 0.12 45)", "oklch(71% 0.10 45)", "oklch(83% 0.07 45)", "oklch(95% 0.03 45)"] },
-      "prussian-lng": { "role": "primary", "displayName": "Prussian LNG", "canonical": "#1f6376", "tonalRamp": ["oklch(15% 0.06 215)", "oklch(26% 0.07 215)", "oklch(37% 0.08 215)", "oklch(48% 0.08 215)", "oklch(59% 0.08 215)", "oklch(71% 0.06 215)", "oklch(83% 0.04 215)", "oklch(95% 0.02 215)"] },
-      "ochre-grain": { "role": "primary", "displayName": "Ochre Grain", "canonical": "#9c7b1f", "tonalRamp": ["oklch(15% 0.08 95)", "oklch(26% 0.09 95)", "oklch(37% 0.10 95)", "oklch(48% 0.11 95)", "oklch(59% 0.11 95)", "oklch(71% 0.09 95)", "oklch(83% 0.06 95)", "oklch(95% 0.03 95)"] },
-      "alarm": { "role": "secondary", "displayName": "Alarm (the second ink)", "canonical": "#a02818", "tonalRamp": ["oklch(15% 0.13 32)", "oklch(26% 0.14 32)", "oklch(37% 0.15 32)", "oklch(48% 0.15 32)", "oklch(59% 0.13 32)", "oklch(71% 0.10 32)", "oklch(83% 0.07 32)", "oklch(95% 0.03 32)"] },
-      "engraver-green": { "role": "secondary", "displayName": "Engraver's Green", "canonical": "#3f6b35", "tonalRamp": ["oklch(15% 0.07 140)", "oklch(26% 0.08 140)", "oklch(37% 0.09 140)", "oklch(48% 0.09 140)", "oklch(59% 0.09 140)", "oklch(71% 0.08 140)", "oklch(83% 0.06 140)", "oklch(95% 0.03 140)"] }
+      "field": {
+        "role": "neutral",
+        "displayName": "Field",
+        "canonical": "#0b2c4d"
+      },
+      "deep": {
+        "role": "neutral",
+        "displayName": "Deep",
+        "canonical": "#061d35"
+      },
+      "lift": {
+        "role": "neutral",
+        "displayName": "Lift",
+        "canonical": "#1d4a75"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#f7fafc"
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#bfd2e4"
+      },
+      "crude": {
+        "role": "primary",
+        "displayName": "Crude White",
+        "canonical": "#ffffff"
+      },
+      "lng": {
+        "role": "primary",
+        "displayName": "LNG Sky",
+        "canonical": "#38c6f4"
+      },
+      "grain": {
+        "role": "primary",
+        "displayName": "Grain Yellow",
+        "canonical": "#ffc926"
+      },
+      "alarm": {
+        "role": "secondary",
+        "displayName": "Trouble Red",
+        "canonical": "#ff5a45"
+      },
+      "sound": {
+        "role": "secondary",
+        "displayName": "Relief Green",
+        "canonical": "#5fe08f"
+      },
+      "rev": {
+        "role": "secondary",
+        "displayName": "Reversal Violet",
+        "canonical": "#d59bff"
+      }
     },
     "typographyMeta": {
-      "titling": { "displayName": "Cartouche", "purpose": "The H1 cartouche and panel headings only; Perpetua Titling caps, wide-tracked." },
-      "text": { "displayName": "Annotation Serif", "purpose": "Body prose; its italic is the plate's written-annotation voice (explainers, subtitles, place names)." },
-      "gothic": { "displayName": "Marginalia Gothic", "purpose": "Every control label, table header, chip, stamp and the plate imprint; uppercase, letterspaced." },
-      "figures": { "displayName": "Figure Case", "purpose": "Every numeral, always tabular-nums; 25px headline stats down to 11px strips." },
-      "mono": { "displayName": "CLI Block", "purpose": "The impact-report timeline table only — must match the CLI to the digit." }
+      "heavy": {
+        "displayName": "Heavy",
+        "purpose": "Name and report titles."
+      },
+      "medium": {
+        "displayName": "Medium",
+        "purpose": "Headings, figures, place names, buttons."
+      },
+      "book": {
+        "displayName": "Book",
+        "purpose": "Reading text and labels."
+      },
+      "mono": {
+        "displayName": "CLI Block",
+        "purpose": "The impact-report timeline table only; must match the CLI to the digit."
+      }
     },
     "shadows": [
-      { "name": "slip", "value": "2px 3px 8px rgba(34, 28, 18, 0.25)", "purpose": "The tooltip slip — the system's only drop shadow." },
-      { "name": "stamp-double-rule", "value": "inset 0 0 0 1.5px #ece4cf, inset 0 0 0 2.5px currentColor", "purpose": "Not elevation: a printed double border on verdicts and knowledge badges (paper gap between two rules)." }
+      {
+        "name": "tooltip",
+        "value": "0 6px 18px rgba(2, 12, 24, 0.55)",
+        "purpose": "The only shadow."
+      }
     ],
     "motion": [
-      { "name": "arc-hover", "value": "opacity 0.15s; flowdash 0.9s linear infinite (stroke-dashoffset to -18)", "purpose": "Highlighted flow bands run a dashed current; disabled under prefers-reduced-motion. The only animation in the build." }
+      {
+        "name": "arc-hover",
+        "value": "flowdash 0.9s linear infinite",
+        "purpose": "The hovered band runs; off under prefers-reduced-motion."
+      }
     ],
     "breakpoints": [
-      { "name": "column-stack", "value": "1000px", "purpose": "Plate/panel row stacks; panel goes full-width under a top rule; desk instrument, not a mobile design." },
-      { "name": "title-step", "value": "420px", "purpose": "Cartouche steps to 21px / 0.1em tracking." }
+      {
+        "name": "tighten",
+        "value": "1420px",
+        "purpose": "Report narrows, figures step down."
+      },
+      {
+        "name": "key-row",
+        "value": "1240px",
+        "purpose": "Colour key becomes a full-width row."
+      },
+      {
+        "name": "column-stack",
+        "value": "1000px",
+        "purpose": "Report stacks under the map."
+      },
+      {
+        "name": "key-grid",
+        "value": "520px",
+        "purpose": "Colour key becomes two by two."
+      }
     ]
   },
-  "components": [
-    {
-      "name": "Marginalia Button",
-      "kind": "button",
-      "refersTo": "button-marginalia",
-      "description": "Every console action: a printed label — square, hairline border, gothic caps.",
-      "html": "<button class=\"ds-btn-marginalia\">ADD</button>",
-      "css": ".ds-btn-marginalia { background: #ece4cf; color: #221c12; border: 1px solid #57503f; border-radius: 0; padding: 3px 9px; font-family: 'Franklin Gothic Book', Bahnschrift, 'Segoe UI', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; cursor: pointer; } .ds-btn-marginalia:hover { background: #f5efdf; border-color: #221c12; } .ds-btn-marginalia:focus-visible { outline: 2px solid #1f6376; outline-offset: 2px; }"
-    },
-    {
-      "name": "Ink-Fill Active Button",
-      "kind": "button",
-      "refersTo": "button-marginalia-active",
-      "description": "A selected mode prints in solid ink with paper text (view modes, tabs, ink key).",
-      "html": "<button class=\"ds-btn-active\">SHOCKED FLOWS</button>",
-      "css": ".ds-btn-active { background: #221c12; color: #ece4cf; border: 1px solid #221c12; border-radius: 0; padding: 3px 9px; font-family: 'Franklin Gothic Book', Bahnschrift, 'Segoe UI', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; cursor: pointer; }"
-    },
-    {
-      "name": "Closed-Chokepoint Toggle",
-      "kind": "button",
-      "description": "A closure prints in the alarm second ink with the label struck through.",
-      "html": "<button class=\"ds-cp-toggle\">HORMUZ</button>",
-      "css": ".ds-cp-toggle { background: #a02818; color: #ece4cf; border: 1px solid #a02818; border-radius: 0; padding: 3px 9px; font-family: 'Franklin Gothic Book', Bahnschrift, 'Segoe UI', sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; text-decoration: line-through; cursor: pointer; }"
-    },
-    {
-      "name": "Console Select",
-      "kind": "input",
-      "description": "Paper-faced square select with a CSS two-triangle ink chevron replacing the OS arrow.",
-      "html": "<select class=\"ds-select\"><option>production</option><option>demand</option></select>",
-      "css": ".ds-select { background-color: #ece4cf; color: #221c12; border: 1px solid #b3a67f; border-radius: 0; padding: 3px 20px 3px 9px; font-family: 'Franklin Gothic Book', Bahnschrift, 'Segoe UI', sans-serif; font-size: 12px; appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, #221c12 50%), linear-gradient(135deg, #221c12 50%, transparent 50%); background-position: calc(100% - 11px) 55%, calc(100% - 7px) 55%; background-size: 4px 4px, 4px 4px; background-repeat: no-repeat; } .ds-select:focus-visible { outline: 2px solid #1f6376; outline-offset: 2px; }"
-    },
-    {
-      "name": "Specimen Chip",
-      "kind": "chip",
-      "refersTo": "chip-specimen",
-      "description": "An active shock, printed as a specimen label with a dismiss cross.",
-      "html": "<span class=\"ds-chip\">close hormuz · months 3–6<button class=\"ds-chip-x\">×</button></span>",
-      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; background: #ece4cf; border: 1px solid #57503f; padding: 1px 4px 1px 9px; font-family: 'Franklin Gothic Book', Bahnschrift, 'Segoe UI', sans-serif; font-size: 11.5px; color: #221c12; } .ds-chip-x { cursor: pointer; color: #57503f; border: none; background: none; font-size: 13px; padding: 0 3px; font-family: inherit; } .ds-chip-x:hover { color: #a02818; }"
-    },
-    {
-      "name": "Knowledge Stamp",
-      "kind": "custom",
-      "description": "SURPRISE / HEDGED badge in the second ink with the printed double-rule stamp; only shocked states may print it.",
-      "html": "<span class=\"ds-stamp\">HEDGED — EVERY FIGURE IS AN EXPECTED VALUE</span>",
-      "css": ".ds-stamp { display: inline-block; color: #a02818; border: 1px solid #a02818; box-shadow: inset 0 0 0 1.5px #e3d9bd, inset 0 0 0 2.5px #a02818; padding: 3px 9px; font-family: 'Franklin Gothic Book', Bahnschrift, 'Segoe UI', sans-serif; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.09em; }"
-    },
-    {
-      "name": "Tooltip Slip",
-      "kind": "card",
-      "refersTo": "tooltip-slip",
-      "description": "A printed paper slip laid on the plate — the system's only drop shadow.",
-      "html": "<div class=\"ds-slip\"><div class=\"ds-slip-head\">SAUDI ARABIA → CHINA</div>crude oil · 142.3 Mt <span class=\"ds-slip-dim\">via Hormuz, Malacca</span></div>",
-      "css": ".ds-slip { background: #f5efdf; color: #221c12; border: 1px solid #221c12; padding: 7px 10px; font-family: 'Century Schoolbook', Georgia, serif; font-size: 12px; max-width: 280px; box-shadow: 2px 3px 8px rgba(34, 28, 18, 0.25); } .ds-slip-head { font-family: 'Franklin Gothic Book', Bahnschrift, 'Segoe UI', sans-serif; text-transform: uppercase; letter-spacing: 0.07em; font-size: 11px; margin-bottom: 2px; } .ds-slip-dim { color: #57503f; font-style: italic; font-size: 11px; }"
-    },
-    {
-      "name": "Figures Line Stat",
-      "kind": "custom",
-      "description": "A headline figure printed as a sentence — gothic label, Cambria tabular numeral — never a tile.",
-      "html": "<span class=\"ds-stat\"><span class=\"ds-stat-label\">TOTAL SYSTEM COST</span><span class=\"ds-stat-value\">34,110.1</span></span>",
-      "css": ".ds-stat { display: inline-flex; align-items: baseline; gap: 7px; } .ds-stat-label { font-family: 'Franklin Gothic Book', Bahnschrift, 'Segoe UI', sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #57503f; } .ds-stat-value { font-family: Cambria, Georgia, serif; font-size: 25px; line-height: 1; font-variant-numeric: tabular-nums; color: #221c12; }"
-    }
-  ],
+  "components": [],
   "narrative": {
-    "northStar": "The Statistical Atlas Plate",
-    "overview": "The interface is a printed nineteenth-century atlas plate, not a screen: Minard's flow grammar (band width IS quantity, ink IS commodity) engraved on aged paper, annotated like evidence, with every control set as printed marginalia in the page's own type cases. The refusal is the dark glowing control room: the ground is warm paper carrying a real seeded grain material, the map sits in a double-rule plate frame over a faint graticule, and the plate signs itself with an imprint line. Everything is either engraving (server-generated SVG) or letterpress apparatus; state is expressed as a printer would — a second ink, a hatched ghost, an ink-filled label, a double-rule stamp.",
-    "keyCharacteristics": [
-      "Paper is a material (seeded grain tile over #ece4cf), never a flat hex.",
-      "Three spot inks for three commodities; overlaps multiply to honest near-black.",
-      "One alarm second ink that only shocked states may print.",
-      "Hairline rules and square corners everywhere; controls are printed marginalia in gothic caps.",
-      "Absence is drawn: an emptied lane prints as a hatched ghost band.",
-      "Fully offline: locally-installed faces only, no external URL anywhere (test-enforced)."
-    ],
-    "rules": [
-      { "name": "The Second Ink Rule", "body": "The alarm ink #a02818 is strictly reserved: only shocked states may print in it. A contested strait prints in Ochre Ink #79600f, never alarm; the baseline never shows a drop of it.", "section": "colors" },
-      { "name": "The Overprint Rule", "body": "Flow bands and delta arcs carry mix-blend-mode: multiply. Where spot inks cross they darken toward near-black exactly as overprinted ink would — overlap is shown honestly, never hidden by z-order.", "section": "colors" },
-      { "name": "The Two-Cut Ochre Rule", "body": "Ochre has a band cut (#9c7b1f) and a text cut (#79600f). Bands get the band cut; any ochre-family text gets the darker text cut.", "section": "colors" },
-      { "name": "The Figure Case Rule", "body": "A numeral is always Cambria tabular. Labels around it stay gothic caps; the two never swap jobs.", "section": "typography" },
-      { "name": "The Italic Voice Rule", "body": "Italic Century Schoolbook marks annotation — explainers, notes, place names, field labels — never emphasis of body prose.", "section": "typography" },
-      { "name": "The Flat Plate Rule", "body": "No element floats. New surfaces distinguish themselves by paper tone and hairline rules; the tooltip slip is the sole shadowed exception.", "section": "elevation" }
-    ],
-    "dos": [
-      "Do print flow bands and delta arcs with mix-blend-mode: multiply — overlapping inks must darken honestly (protected spine).",
-      "Do keep the tonnage-width grammar: width = √volume, 1.1–11px, one shared vmax between baseline and shocked views; annualize drawn months ×T (protected spine, test-pinned).",
-      "Do reserve #a02818 for shocked states only; contested prints in #79600f (protected spine).",
-      "Do set every numeral in Cambria with tabular-nums, every control label in Franklin Gothic caps, every annotation aside in italic Century Schoolbook.",
-      "Do draw absence: an emptied lane gets a hatched ghost band, a closed strait a struck-through toggle and dashed ring — state prints, it never just vanishes.",
-      "Do keep [hidden] { display: none !important; } — several containers carry display: flex, which would otherwise silently defeat it.",
-      "Do start any new on-screen number in mapview.py; the JS formats and reveals, computing nothing."
-    ],
-    "donts": [
-      "Don't reference any external URL — no web fonts, CDNs, or tiles; the invariant test greps templates/ and static/ for http, comments included.",
-      "Don't round a corner, glow, or float a surface; the tooltip slip is the only shadow.",
-      "Don't use round or lozenge line caps on flow bands — an atlas band ends flat (butt caps).",
-      "Don't draw coastlines: node xy is schematic (canvas + DISPLAY_NUDGE); real coasts would put countries off their shores. The graticule is the ground.",
-      "Don't print alarm ink in an unshocked state, or use raw band-ochre (#9c7b1f) as text.",
-      "Don't restyle the timeline table out of Consolas — it must match the CLI block to the digit.",
-      "Don't replace the grain tile with a flat hex or an unseeded raster — regenerate it only via tools/make_grain.py (seeded, provenance in the PNG's tEXt chunk)."
-    ]
+    "northStar": "Hull Paint",
+    "summary": "See DESIGN.md. Colour is cargo, width is tonnage, red is trouble."
   }
 }
