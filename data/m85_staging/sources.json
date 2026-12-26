@@ -1,0 +1,30 @@
+{
+ "retrieved": "2026-12-26",
+ "japan_lng_floor": {
+  "finding": "No legal or mandatory LNG stockholding obligation was found. The only government instrument is the Strategic Buffer LNG (SBL) programme.",
+  "documents": [
+   {"publisher": "S&P Global Commodity Insights (Platts), republished by Hellenic Shipping News",
+    "url": "https://www.hellenicshippingnews.com/?p=1016331", "dated": "2023-11-28",
+    "read": "full article text, through the web-fetch agent",
+    "quotes": ["is the first of its kind for Japan, which to date has only had commercial stocks for LNG, unlike crude oil and refined product reserves which are held by both the government and the private sector, as well as national LPG reserves.",
+               "based on one standard 70,000 mt LNG cargo a month.",
+               "the government is already looking at expanding holding volumes fourfold to a minimum of 840,000 mt a year by the mid-2020s."]},
+   {"publisher": "Reuters, republished by BOE Report",
+    "url": "https://boereport.com/2025/11/06/japan-to-step-up-lng-purchases-for-emergency-reserve-from-january-industry-ministry-sources-say/amp/", "dated": "2025-11-06",
+    "read": "full article text, through the web-fetch agent",
+    "quotes": ["will ensure at least one LNG cargo – about 70,000 metric tons – is secured each month to mitigate supply risks.",
+               "If there is no emergency, SBL cargoes may be used or resold. JERA holds SBL cargoes until 18 days before port arrival.",
+               "Japan has no underground gas storage but has LNG storage capacity of around 12 billion cubic meters, or about 9 million tons, which would be just over a month's consumption, at its receiving terminals, according to the International Energy Agency."]}
+  ],
+  "carried_floor_mt": 0.07,
+  "label": "derived: one SBL cargo. An upper reading of what the programme holds at any moment; it is cargoes in the commercial flow, not a tank level, and no source says it is stock in a tank.",
+  "not_retrieved": "METI's weekly utility LNG inventory survey and its five-year average (the Argus page refused the fetch, HTTP 403). A search-result summary quoted 1.98 Mt as a five-year end-February average for the main power utilities; that document was NOT read and the figure is not used."
+ },
+ "spot_share": {
+  "document": "GIIGNL Annual Report 2026 (data/m84_staging/giignl_exports.json for the file's hash)",
+  "spot_basis": {"value": 0.35, "where": "PDF p.3: '35 % of total trade imported on a spot basis'"},
+  "spot_and_short_term": {"value": 0.4267, "where": "PDF p.12 table 'Spot and Short-Term LNG Quantities (in MT) received in 2025', GRAND TOTAL 182.6 of 427.9; 'Quantities delivered under contracts of a duration of 4 years or less'"},
+  "japan_row": {"middle_east_mt": 7.1, "total_mt": 65.9, "spot_and_short_term_mt": 18.7,
+                "where": "PDF p.11 and p.12, the Japan rows. Blank cells are dropped by the text extraction, so only the subtotals that add up are used: Atlantic 5.6 + Middle East 7.1 + Pacific 52.8 + re-exports 0.4 = 65.9."}
+ }
+}
