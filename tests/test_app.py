@@ -638,8 +638,8 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # undisturbed world (the frozen stock no longer held all year);
     # freight +1.93 (1.3 Mt of US LNG displaces Qatari in the annual
     # mix). Prices did not move at all.
-    assert bill["freight_before"] == pytest.approx(12655.5, abs=0.1)
-    assert bill["freight_after"] == pytest.approx(13032.1, abs=0.1)
+    assert bill["freight_before"] == pytest.approx(12656.3, abs=0.1)  # M84: was 12655.5 before the GIIGNL exports round
+    assert bill["freight_after"] == pytest.approx(13039.7, abs=0.1)  # M84: was 13032.1
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
         "the freight percentage must be larger than the rent-diluted one; "
@@ -716,12 +716,12 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # -174.1 on the undisturbed world plus the squeeze costing 7.8 less
     # on a world whose European tanks may now swing. The 29.2 Mt Asian
     # LNG shortage stands: cycling Europe's 2.04 Mt does not feed Asia.
-    assert vm["report"]["bill"]["after"] == pytest.approx(45594.6, abs=0.1)
+    assert vm["report"]["bill"]["after"] == pytest.approx(45709.9, abs=0.1)  # M84: was 45594.6 before the GIIGNL exports round
     b = vm["report"]["bill"]
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (
         "the bill no longer decomposes into freight + rent")
-    assert vm["report"]["shortage"]["after"] == pytest.approx(29.2, abs=0.1)
+    assert vm["report"]["shortage"]["after"] == pytest.approx(29.6, abs=0.1)  # M84: was 29.2; less LNG outside the Gulf (301.6 -> 301.0 Mt)
 
 
 def test_the_node_panel_carries_the_tranche_composition(client):
@@ -905,8 +905,16 @@ def test_months_of_cover_is_stock_over_that_months_demand(world, vm):
                             f"{node.id}/{cid} consumes nothing, so months "
                             "of cover is undefined rather than infinite")
                         continue
+                    # Both sides are ROUNDED for display: cover to one
+                    # decimal (half a unit is 0.05) and the closing level
+                    # to two (0.005 Mt, which is 0.005 / monthly months).
+                    # The bound is that arithmetic, not a tolerance to
+                    # tune. It read a flat 0.06 until M84, which a small
+                    # consumer (brazil LNG, 0.158 Mt a month) exceeded by
+                    # rounding alone.
+                    slack = 0.05 + 0.005 / monthly + 1e-9
                     assert abs(row["months_of_cover"]
-                               - row["closing"] / monthly) < 0.06, (
+                               - row["closing"] / monthly) < slack, (
                         f"{node.id}/{cid} months of cover is "
                         f"{row['months_of_cover']}")
                     checked += 1

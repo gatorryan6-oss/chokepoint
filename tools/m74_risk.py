@@ -71,7 +71,8 @@ EXPECT = {
         "not how the mass is split across durations."),
     "c_ladder": (
         "E non-decreasing and CVaR non-increasing in l; the LNG seam "
-        "reaches the foresight pre-build (14.5258 Mt within 1e-3) by "
+        "reaches the foresight pre-build (read from "
+        "snapshots/location_trial.json, within 1e-3) by "
         "l = 0.25 and stays there; the tail identity residual < 1e-6 at "
         "every l (M72 D1/D3/D4 reproduced through the engine)."),
     "d_curve": (
@@ -90,7 +91,10 @@ EXPECT = {
         "measured 3.1-5.5 Mt), and the plain hedge at the same effective "
         "weights holds 0.0 there at l <= 0.5 — the tie M72 proved with its "
         "cap (penalty 0.0). The address is reported as a tie, never as a "
-        "finding."),
+        "finding. [AMENDED AT M84: scored by the cap penalty re-measured on "
+        "the current world, under both objectives. The 'holds 0.0' clause "
+        "read a level off a tie and is retired; it failed at M84 on 0.175 "
+        "Mt that cost 3e-11 to remove.]"),
     "g_sensitivity": (
         "Carry +/-20% moves the l = 0.25 row's expected bill by under 2% "
         "and its seam not at all (the seam is at the foresight pre-build, "
@@ -241,7 +245,16 @@ def main():
               f"tail-id {r['tail_identity_residual']:.2e}")
     out["c_ladder"] = ladder
     at25 = next(r for r in ladder if r["l"] == 0.25)
-    scored["c_ladder"] = (mono and abs(at25["seam_lng"] - 14.5258) < 1e-3
+    # M84: the foresight pre-build is M60's measurement, so it is READ from
+    # M60's record and never typed here. It stood as the literal 14.5258
+    # until a data round moved it to 14.4588 and this verdict failed against
+    # a world that was gone (the M62.5 rule, sixth sighting). Regenerate
+    # tools/m60_probe.py BEFORE this tool.
+    fore_prebuild = json.loads((ROOT / "snapshots" / "location_trial.json")
+                               .read_text(encoding="utf-8")
+                               )["rows"]["a1_foresight"]["free_seam_total"]
+    out["foresight_prebuild_mt"] = fore_prebuild
+    scored["c_ladder"] = (mono and abs(at25["seam_lng"] - fore_prebuild) < 1e-3
                           and all(r["tail_identity_residual"] < 1e-6 for r in ladder)
                           and all(abs(r["seam_lng"] - at25["seam_lng"]) < 1e-3
                                   for r in ladder if r["l"] >= 0.25))
@@ -326,21 +339,57 @@ def main():
                          None if rew is None else m40.world_seam(rew)[1].get("japan", 0.0)),
                      "seam_lng": r["seam_lng"]})
     cap = probe.get("D2_address_does_not_move", {})
+    # M84: THE ADDRESS IS SCORED BY THE CAP, MEASURED ON THIS WORLD. Until
+    # M84 this verdict required the plain hedge at the effective weights to
+    # hold under 0.05 Mt in japan - which reads a level off a TIE, the thing
+    # M61 forbids - and took its cap penalty from M72's dated probe file. A
+    # data round then left 0.175 Mt in japan at a cap penalty of 3e-11: the
+    # tie had re-broken, the address had not been chosen, and the verdict
+    # failed for the wrong reason. The cap (M72's own instrument, imported,
+    # never re-implemented) is now re-measured here at every rung where the
+    # effective weights are all positive, under both objectives.
+    import m72_probe as m72                                   # noqa: E402
+    asm = m72.assemble(world, [None] + scns,
+                       [1 - p_star] + [p_star / 3] * 3, BRANCH_MONTH)
+    JAPAN = {("japan", "lng", "terminal_tanks"): 0.0}
+    cap_now = {}
+    for r in ladder:
+        w = r["effective_weights"]
+        if min(w) <= 0:
+            continue
+        probs = [1 - p_star] + [p_star / 3] * 3
+        free_c = m72.solve_real(asm, probs, r["l"], ALPHA)
+        capd_c = m72.solve_real(asm, probs, r["l"], ALPHA, caps=JAPAN)
+        free_w = m72.solve_real(asm, free_c["w"], 0.0, None)
+        capd_w = m72.solve_real(asm, free_c["w"], 0.0, None, caps=JAPAN)
+        cap_now[str(r["l"])] = {
+            "cvar_objective": capd_c["objective"] - free_c["objective"],
+            "plain_hedge_at_effective_weights":
+                capd_w["objective"] - free_w["objective"],
+            "seam_lng_free": free_w["seam_lng"],
+            "seam_lng_capped": capd_w["seam_lng"]}
+        print(f"   l={r['l']}: cap penalty CVaR "
+              f"{cap_now[str(r['l'])]['cvar_objective']:.2e}, plain "
+              f"{cap_now[str(r['l'])]['plain_hedge_at_effective_weights']:.2e}")
+    worst_cap = max((abs(v) for c in cap_now.values()
+                     for k, v in c.items() if not k.startswith("seam")),
+                    default=None)
     out["f_address"] = {"rows": addr,
+                        "cap_penalty_on_this_world_by_l": cap_now,
+                        "worst_cap_penalty_on_this_world": worst_cap,
                         "m72_cap_penalty_by_l": cap.get("japan_capped_penalty_by_l"),
                         "m72_basis_by_l": cap.get("japan_address_basis_by_l"),
                         "verdict": (
-                            "A TIE. japan's tanks fill under the CVaR columns and "
-                            "stay empty under the plain hedge at the same effective "
-                            "weights; M72 capped them at zero at every l for a "
-                            "penalty of 0.0. Fear, and now dread, buy the quantity "
+                            "A TIE. japan's tanks hold stock under the CVaR columns, "
+                            "and capping them at zero costs nothing under either "
+                            "objective on this world (see "
+                            "cap_penalty_on_this_world_by_l). What the plain hedge "
+                            "leaves there is a tie-break outcome and is not scored. "
+                            "Fear, and now dread, buy the quantity "
                             "and never the address (M60/M61/M62).")}
     scored["f_address"] = (any(a["japan_seam"] > 0.5 for a in addr)
-                           and all(a["japan_seam_at_effective_weights"] is not None
-                                   and a["japan_seam_at_effective_weights"] < 0.05
-                                   for a in addr if a["l"] <= 0.5)
-                           and all(abs(v) < 1e-6 for v in
-                                   (cap.get("japan_capped_penalty_by_l") or {}).values()))
+                           and worst_cap is not None
+                           and worst_cap < 1e-6)
 
     # (g) sensitivity
     print("(g) sensitivity")

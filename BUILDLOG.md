@@ -18,6 +18,17 @@ Entry format:
 
 ## Current state
 
+- **M84 IS DONE (2026-12-26): PHASE 18 IS OPEN AND ITS DATA STEP HAS
+  LANDED.** All eleven LNG exporters come from GIIGNL 2026's exports
+  table; the export side of the LNG identity closes by construction and
+  is a test for the first time. 13 of 14 committed predictions held.
+  Committed locally, NOT pushed (the repository is public: ask first).
+  **Next: M85, the probe** (a national floor and an import-access rule
+  for japan's tank), which ends in a STOP for the human's choice. Brief:
+  `docs/kickoffs/chokepoint_phase18_kickoff.md`.
+- **Correction to the M83 bullet below: M83 WAS pushed** (2026-12-26, on
+  the human's "yes, upload it to github"). New commits from this machine
+  carry GitHub's noreply address, by his choice (b); older ones do not.
 - **M83 IS DONE (2026-12-23): THE HULL-PAINT REDESIGN**, chosen by the
   human from three captures of the real page. Committed locally, NOT
   pushed: he looks first. **The repository is PUBLIC and the licence
@@ -8451,3 +8462,53 @@ human's confirmation before the next phase is scoped.**
   alone, which is hard for some colour-blind readers. The M82 header wrap
   is gone.
 - Open bugs: none.
+
+
+## 2026-12-26 — M84: every LNG exporter from one table (Phase 18, the data step)
+
+- Shipped: eleven LNG production figures from GIIGNL Annual Report 2026,
+  "Source of LNG imports in 2025" (PDF p.9), fetched and read this
+  session, staged verbatim in `data/m84_staging/giignl_exports.json`.
+  `tools/run_suite.py` (the suite in eight parallel parts, counted by
+  script). `tools/m84_rerun.py` and `snapshots/hardening_m84.json`.
+  The Phase 18 brief. DATA_NOTES M84.
+- **Two stops, both at the brief's own tripwire.** The hunt was for
+  north_africa (13.49 -> 9.9) and norway (4.50 -> 3.2). Those two alone
+  left exports 1.1% under the world total. Rebuilding the omitted list
+  from the same table did not close it either: the other nine exporters
+  (EIA, mixed years) were off in both directions and the two
+  recollections had been covering the gap. The human chose to take all
+  eleven. Modelled 398.1 + omitted 29.7 = 427.8 against 427.9.
+- **The 0.5% rule is a test now** (`test_lng_exports_reconcile_to_the_
+  giignl_table`); it had been prose since M9.5, which is how it broke
+  unnoticed.
+- Regenerated: eighteen tools in dependency order, four workers, 46
+  minutes, all exit 0. Scorecards archived to `snapshots/pre_m84/` and
+  `EXPECTATIONS.md` committed there first (`4d78a2c`).
+- Scored: 13 of 14 held. Baseline 36,942.40 -> 36,955.34; implied fear
+  0.1517 -> 0.1311; value of foresight 39.56 -> 40.00 Mt; asymmetry
+  16.9 -> 15.7; premium 509.0 -> 501.5; foresight pre-build 14.5258 ->
+  14.4588. Every identity held. **Wrong: prices.** I predicted European
+  LNG dearer and Asian cheaper; no baseline price moved.
+- **A verdict that read a tie, fixed.** The plain hedge now leaves 0.175
+  Mt in japan's tank (was 0.0). Capping it costs 3e-11: a tie-break. The
+  risk scorecard's `f_address` had scored the LEVEL and took its cap from
+  M72's dated probe; it now scores the cap, re-measured on this world.
+  Risk scorecard back to 6 held, 1 wrong, as at M74.
+- **Two more hardcoded measurements** (`m74_risk.py` and its test, the
+  literal 14.5258): both read `location_trial.json` now.
+- Pins re-read, each because the world moved, none silently: the fear
+  window pins (0.19585 -> 0.17974; 0.10396 -> 0.09876), two console
+  bills (45,594.6 -> 45,709.9; 12,655.5 -> 12,656.3), five README
+  figures, `current.json` refrozen. One test's flat 0.06 rounding
+  allowance replaced by the arithmetic it stood for.
+- CLAUDE.md corrected: argentina HAS a tank (since M70); thirteen LNG
+  stores.
+- Tests: 369 passed, 0 failed, 5 skipped (374 tests, counted by `tools/run_suite.py`, 196 s). `verify.py` PASS.
+- Deferred: the two world totals disagree (GIIGNL 427.9, EIA about 422);
+  the import side is still argued against EIA. Whether west_africa's LNG
+  should include Equatorial Guinea and Congo, as its crude does.
+  `hardening_m84.json` is one file per round rather than merged into
+  M71's, a departure from the brief, stated.
+- Open bugs: none.
+- Decisions: all eleven exporters from one table (the human, 2026-12-26).

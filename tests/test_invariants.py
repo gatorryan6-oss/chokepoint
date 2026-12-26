@@ -3440,10 +3440,16 @@ def test_the_implied_fear_extraction_direction_holds():
     # against 0.174 before M70); the residual is M70's other data (the
     # sourced crude production block, +0.31 Mt net LNG demand). The
     # window DIRECTION below is unchanged, and still asserted.
-    for k, expected in (("window_-1_month", 0.19585),
-                        ("window_+1_month", 0.10396)):
+    #
+    # RE-PINNED AT M84 (window -1: 0.19585 -> 0.17974; window +1: 0.10396 ->
+    # 0.09876; base 0.15171 -> 0.1311), after all eleven LNG exporters were
+    # taken from GIIGNL 2026's exports table. Predicted before the run
+    # (snapshots/pre_m84/EXPECTATIONS.md row 4: "falls, 0.10 to 0.15").
+    # The window still matters in the same direction; DATA_NOTES M84.
+    for k, expected in (("window_-1_month", 0.17974),
+                        ("window_+1_month", 0.09876)):
         assert abs(mid(k) - expected) < 5e-3, (
-            f"the implied p under {k} moved to {mid(k):.5f}, where M70.5 "
+            f"the implied p under {k} moved to {mid(k):.5f}, where M84 "
             f"measured {expected:.5f}. M40's window-INsensitivity was "
             "overturned at M57; if it has come back, or moved again, "
             "read DATA_NOTES M57 before touching this pin.")
@@ -5854,12 +5860,21 @@ def test_the_risk_scorecard_direction_holds():
     for r0, r1 in zip(ladder, ladder[1:]):
         assert r1["expected"] >= r0["expected"] - 1e-6
         assert r1["cvar"] <= r0["cvar"] + 1e-6
-    fore = pr["D1_quantity_rises"]["seam_lng_by_l"]["0.25"]
+    # M84: read from M60's record of THIS world, not from M72's dated
+    # probe. The probe's 14.5258 belonged to the world before the GIIGNL
+    # exports round; the foresight pre-build is 14.4588 now, and a dread
+    # that buys "the foresight pre-build" must be checked against today's.
+    fore = json.loads((ROOT / "snapshots" / "location_trial.json").read_text(
+        encoding="utf-8"))["rows"]["a1_foresight"]["free_seam_total"]
+    assert abs(stored["foresight_prebuild_mt"] - fore) < 1e-6, (
+        "the risk scorecard was generated against a different foresight "
+        "pre-build than location_trial.json now holds - regenerate "
+        "tools/m60_probe.py and then tools/m74_risk.py, in that order")
     for r in ladder:
         if r["l"] >= 0.25:
             assert abs(r["seam_lng"] - fore) < 1e-3, (
                 f"at l={r['l']} the seam is {r['seam_lng']:.4f}, not the "
-                f"foresight pre-build {fore:.4f} the probe measured")
+                f"foresight pre-build {fore:.4f} M60 measured")
         assert r["tail_identity_residual"] < 1e-6
 
     d = stored["d_curve"]
@@ -5879,14 +5894,21 @@ def test_the_risk_scorecard_direction_holds():
     assert any(r["japan_seam"] > 0.5 for r in f["rows"]), (
         "japan's tanks no longer fill under the CVaR columns; the tie "
         "re-broke — not wrong, but M74's address paragraph is stale")
-    for r in f["rows"]:
-        if r["l"] <= 0.5 and r["japan_seam_at_effective_weights"] is not None:
-            assert r["japan_seam_at_effective_weights"] < 0.05
-    for l, pen in (f["m72_cap_penalty_by_l"] or {}).items():
-        assert abs(pen) < 1e-6, (
-            f"M72's cap on japan costs {pen} at l={l}: the objective has "
-            "started CHOOSING the address, and M61's retirement is on "
-            "trial — read it, do not re-pin it")
+    # M84: the address is judged by what the CAP costs on the current
+    # world, under both objectives - never by the level the plain hedge
+    # happens to leave in japan, which is a tie-break outcome (it was 0.0
+    # until M84 and 0.175 after, at a cap penalty of 3e-11 both times).
+    caps = f["cap_penalty_on_this_world_by_l"]
+    assert caps, "the scorecard carries no cap measurement of its own"
+    for l, c in caps.items():
+        for which in ("cvar_objective", "plain_hedge_at_effective_weights"):
+            assert abs(c[which]) < 1e-6, (
+                f"capping japan's tanks costs {c[which]} at l={l} "
+                f"({which}): the objective has started CHOOSING the "
+                "address, and M61's retirement is on trial — read it, do "
+                "not re-pin it")
+        assert abs(c["seam_lng_free"] - c["seam_lng_capped"]) < 1e-3, (
+            "the cap changed HOW MUCH is held, not only where")
 
 
 def test_the_readme_quotes_the_scorecards():
@@ -5961,3 +5983,81 @@ def test_the_readme_quotes_the_scorecards():
             f"docs/img/{plate} is missing — regenerate it with "
             "python tools/make_screenshots.py")
 
+
+
+def test_lng_exports_reconcile_to_the_giignl_table():
+    """THE LNG IDENTITY, EXPORT SIDE, armed at M84. CLAUDE.md has said since
+    M9.5 that both sides of the LNG balance reconcile to a sourced world
+    total within 0.5% - "keep it that way" - and nothing checked it. M84
+    found out the hard way: two sourced corrections put the export side 1.1%
+    under, because the other nine exporters came from a different source and
+    two recollections had been covering the difference.
+
+    Every exporter now comes from ONE table (GIIGNL 2026, "Source of LNG
+    imports in 2025"), staged verbatim in data/m84_staging. So: the dataset
+    must carry exactly the staged figure at every exporting node, no node
+    may export LNG that the table does not list, and modelled + omitted
+    must come to the table's own total within 0.5%.
+
+    If this fires, a production figure was changed without the table, or a
+    new exporter was added without moving it off the omitted list. Fix the
+    data - never the band.
+    """
+    stage = json.loads((ROOT / "data" / "m84_staging" / "giignl_exports.json")
+                       .read_text(encoding="utf-8"))
+    raw = json.loads((ROOT / "data" / "world.json").read_text(encoding="utf-8"))
+    nodes = raw["nodes"] if isinstance(raw["nodes"], list) else list(raw["nodes"].values())
+    carried = {n["id"]: n["production"]["lng"] for n in nodes
+               if n["production"]["lng"]["value"] > 0}
+    assert set(carried) == set(stage["node_map"]), (
+        "the set of LNG-exporting nodes no longer matches the GIIGNL table: "
+        f"{sorted(set(carried) ^ set(stage['node_map']))}")
+    for nid, countries in stage["node_map"].items():
+        want = sum(countries.values())
+        assert carried[nid]["value"] == pytest.approx(want, abs=1e-6), (
+            f"{nid} carries {carried[nid]['value']} Mt of LNG production; "
+            f"the staged table says {want} ({countries})")
+        assert carried[nid]["src"] == "giignl_2026"
+    modelled = sum(rec["value"] for rec in carried.values())
+    omitted = sum(stage["omitted_exporters"].values())
+    total = stage["table_total"]
+    gap = (modelled + omitted - total) / total
+    assert abs(gap) < 0.005, (
+        f"LNG exports no longer reconcile: {modelled:.1f} modelled + "
+        f"{omitted:.1f} omitted = {modelled + omitted:.1f} against the "
+        f"table's {total} ({gap:+.2%})")
+    # the verbatim rows must really contain every figure the map uses
+    printed = " | ".join(stage["rows_verbatim"])
+    for group in list(stage["node_map"].values()) + [stage["omitted_exporters"]]:
+        for country, mt in group.items():
+            assert f"{country} {mt} " in printed, (
+                f"{country} {mt} is in the node map but not in the rows "
+                "copied from the document")
+
+
+def test_the_m84_round_record_still_describes_this_world():
+    """THE M64 LESSON, applied to M84's own record. `hardening_m84.json`
+    stores each headline's value after the round. If a later round moves a
+    scorecard and nobody re-runs `tools/m84_rerun.py`, the record would go
+    stale in place. It solves nothing, so this is cheap: every stored
+    "after" must equal what the live scorecard says now.
+
+    If this fires after a NEW data round, that is expected: the M84 record
+    is then history. Archive it under its round's folder and drop this
+    test's live comparison - do not regenerate it to make it pass.
+    """
+    sys.path.insert(0, str(ROOT / "tools"))
+    import m84_rerun
+    stored = json.loads((ROOT / "snapshots" / "hardening_m84.json")
+                        .read_text(encoding="utf-8"))
+    by_name = {r["headline"]: r for r in stored["rows"]}
+    for name, fname, read, _prediction, _test in m84_rerun.ROWS:
+        live = read(json.loads((ROOT / "snapshots" / fname)
+                               .read_text(encoding="utf-8")))
+        assert by_name[name]["after"] == pytest.approx(live, rel=1e-9, abs=1e-12), (
+            f"hardening_m84.json says {name!r} is {by_name[name]['after']} "
+            f"but snapshots/{fname} now says {live}")
+    assert stored["scored"] >= 14 and stored["wrong"] == [
+        "determinate baseline prices that moved"], (
+        "the M84 record's score changed - it held 13 of 14, with the price "
+        "prediction the one that was wrong")

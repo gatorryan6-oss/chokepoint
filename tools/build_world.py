@@ -2896,7 +2896,11 @@ SOURCES.update({
                     "with the headerless-row fix, 203 rows - argentina's "
                     "Escobar FSRU (125,000 m3) enters; and the 'LNG imports "
                     "in 2025' table (p.9) gives turkey 12.0, brazil 1.9, "
-                    "mexico 0.4, argentina 1.0 Mt.",
+                    "mexico 0.4, argentina 1.0 Mt. M84: the PDF re-fetched "
+                    "2026-12-26 (sha256 cf3acf5b...451c5d) and the facing "
+                    "'Source of LNG imports in 2025' table read for ALL "
+                    "ELEVEN LNG production figures "
+                    "(data/m84_staging/giignl_exports.json).",
     },
     "clng_physics": {
         "title": "Center for LNG (liquefiednaturalgas.org) — The Physics "

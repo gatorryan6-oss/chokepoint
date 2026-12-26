@@ -1918,3 +1918,63 @@ other lanes instead of dashing its own.
 GitHub too (he put his own name on the licence there; M82.1's account-name
 assumption is retired). So `git fetch` before committing, and a push now
 publishes: ask first.
+
+## What M84 added (Phase 18 opens: every LNG exporter from one table)
+
+**Phase 18's brief is `docs/kickoffs/chokepoint_phase18_kickoff.md`**: what
+would actually put stock in japan's own tank. M84 is its data step; M85 is
+the probe (a national FLOOR and an IMPORT-ACCESS rule, both forms,
+expectations committed first) and ends in a STOP.
+
+**All eleven LNG production figures now come from GIIGNL 2026's "Source of
+LNG imports in 2025"** (staged verbatim in `data/m84_staging/`). The hunt
+was for two (north_africa, norway). Putting those two in alone left the
+export side 1.1% under the world total, because the other nine were EIA
+figures of mixed years and the two recollections had been covering the
+difference: M9's failure mode again. The human chose all eleven. Modelled
+398.1 + omitted 29.7 = 427.8 against the table's 427.9, and
+**`test_lng_exports_reconcile_to_the_giignl_table` now holds it there. The
+0.5% rule had been prose since M9.5; it is a test now.** A new LNG exporter
+must come off the staged omitted list in the same commit.
+
+**Still open: the two world totals disagree** (GIIGNL 427.9 Mt, EIA about
+422). Exports are checked against GIIGNL, imports still against EIA. One
+source for both sides is the next data step.
+
+**What moved, and what did not** (`snapshots/hardening_m84.json`, 13 of 14
+predictions held): baseline 36,942.40 → 36,955.34; implied fear 0.1517 →
+0.1311; value of foresight 39.56 → 40.00 Mt; duration asymmetry 16.9 →
+15.7; pooling premium 509.0 → 501.5; foresight LNG pre-build 14.5258 →
+14.4588. Every identity held. **No baseline price moved** (the one wrong
+prediction: supply was redistributed, not removed). **The rolling hazard
+did not move** and that is real: it is a rent-over-value threshold.
+
+**CORRECTIONS TO THIS FILE, dated 2026-12-26.** (1) The three statements
+above that `argentina` "has no tank" are stale: M70 gave it one (0.0525 Mt,
+the Escobar FSRU, GIIGNL 2026). **The dataset holds THIRTEEN LNG stores.**
+Read the data, not this file, for a count. (2) Figures quoted in the older
+sections (asymmetry "23 to 1", premium "514.76", implied fear "0.1517")
+are the values at the time each section was written; the scorecards are
+the measurement.
+
+**A level read off a tie is not a finding, and a verdict was doing it.**
+After the round the plain hedge left 0.175 Mt in japan's tank where it had
+left 0.0. Capping the tank costs 3e-11: a tie-break outcome. The risk
+scorecard's `f_address` verdict had scored "holds under 0.05 Mt"; it now
+scores the CAP, re-measured on the current world. **When checking an
+address, score what the restriction costs, never what level the solver
+happened to leave.**
+
+**The M62.5 rule, sixth and seventh sightings**: `tools/m74_risk.py` and
+its test both carried M60's foresight pre-build as the literal 14.5258.
+Both read `snapshots/location_trial.json` now, so **`m60_probe` runs
+before `m74_risk`**.
+
+**Operational.** `tools/run_suite.py` runs the whole suite in eight
+parallel parts in about three minutes and refuses to report unless the
+parts ran exactly as many tests as pytest collects. It replaces the
+25-minute detached run. The full regeneration took 46 minutes at four
+workers (waves: the independent tools and `m40_fear`; then `m67`, `m60`,
+`m74`; then `m61`; then `m62`; then the two sweeps). A data round archives
+the scorecards under `snapshots/pre_mNN/` and commits `EXPECTATIONS.md`
+there BEFORE regenerating.

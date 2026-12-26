@@ -9469,3 +9469,124 @@ ownership, not because the molecules cannot be re-exported, and the
 probe says only that THIS form of the constraint has no address to
 offer. The toy is a three-node sketch; the real-world numbers are the
 instrument.
+
+## M84 — Sourcing pass 9: every LNG exporter from one table (2026-12-26)
+
+**The source.** GIIGNL Annual Report 2026 Edition, the spread "LNG imports
+in 2025" / "Source of LNG imports in 2025" (PDF page 9, Source
+GIIGNL/Kpler), 2025 exports in MT. The PDF was fetched this session from
+the mirror the registry already names (sha256 `cf3acf5b…451c5d`, 5,066,910
+bytes, 41 pages) and its text extracted locally with pypdf. The 82 table
+rows are staged verbatim in `data/m84_staging/giignl_exports.json` beside
+the node map, and a test checks that every figure the map uses appears in
+those rows.
+
+**What was asked for and what happened.** The hunt was for two figures that
+had stayed recollections since M1 because EIA's gas series cannot separate
+piped gas from LNG: north_africa (13.49 Mt) and norway (4.50 Mt). The table
+gives Algeria 9.4 + Egypt 0.5 = **9.9** and Norway **3.2**. 2025 was a bad
+year for both (Algeria −19%, Norway −40% on 2024, per the same table).
+
+Putting those two in alone broke the export side of the LNG identity:
+393.6 modelled + 29.7 omitted = 423.3 Mt against the table's 427.9, **1.1%
+under**, where the limit is 0.5%. The cause was not the two new figures.
+The other nine exporters came from EIA documents of mixed years and were
+off in both directions, and the two recollections had been covering the
+difference. This is the M9 failure mode exactly: a balance that held by
+luck, tipped by one honest correction. The build stopped twice and the
+human chose to take all eleven from the one table.
+
+| node | was (source) | GIIGNL 2025 | countries |
+|---|---:|---:|---|
+| united_states | 113.17 (eia_lng_2025) | **109.1** | USA |
+| australia | 73.45 (derived) | **78.8** | Australia |
+| qatar | 79.45 (eia_lng_2025) | **80.5** | Qatar |
+| southeast_asia | 47.97 (eia_ies) | **48.2** | Malaysia 27.3, Indonesia 15.9, Brunei 5.0 |
+| russia | 29.98 (eia_lng_2024) | **30.7** | Russia Europe 20.9, Russia Asia 9.8 |
+| west_africa | 16.79 (eia_ies) | **19.1** | Nigeria 14.2, Angola 4.9 |
+| oman | 11.62 (eia_ies) | **11.5** | Oman |
+| north_africa | 13.49 (recollection) | **9.9** | Algeria 9.4, Egypt 0.5 |
+| uae | 5.85 (eia_ies) | **5.1** | UAE |
+| norway | 4.50 (recollection) | **3.2** | Norway |
+| canada | 2.25 (eia_lng_2025) | **2.0** | Canada |
+| **modelled** | **398.50** | **398.1** | |
+
+*Omitted exporters* (29.7 Mt): Papua New Guinea 8.7, Trinidad & Tobago 6.7,
+Mozambique 3.6, Peru 3.5, Equatorial Guinea 2.8, Cameroon 1.4, Mauritania
+1.2, Mexico 1.1, Congo 0.7. Modelled 398.1 + omitted 29.7 = 427.8 against
+the table's 427.9; the 0.1 is the table's own rounding. The export side now
+closes **by construction**, and `test_lng_exports_reconcile_to_the_giignl_table`
+holds it there. That test is new: the 0.5% rule had been prose since M9.5.
+
+**What these figures are and are not.** They are 2025 EXPORTS, used as the
+model's production ceiling, as the EIA figures were. They are not nameplate
+capacity. Norway at 3.2 is a year with an outage, not what Hammerfest can
+do; a scenario about a normal year would want more. Egypt's 0.5 is gross
+exports from a country that imported 9.2 the same year; its imports stay on
+north_africa's consumption side.
+
+**Judgement calls, flagged.**
+- west_africa carries Nigeria + Angola only, matching the scope its LNG
+  note has had since M9.5. Its CRUDE figure also counts Congo and
+  Equatorial Guinea, so there is a case for adding their 3.5 Mt of LNG to
+  the node. Not done; they are on the omitted list.
+- Mexico exported 1.1 Mt (US gas liquefied on the Pacific coast). The
+  model's mexico node has no LNG production; omitted.
+- Libya is not in the table and adds nothing.
+
+**Open, not resolved here: the two world totals disagree.** GIIGNL's is
+427.9 Mt; `eia_lng_2025`'s 56.3 Bcf/d is about 422 Mt. That 1.4% gap is
+larger than the 0.5% band. The export side is now checked against GIIGNL
+and the import side (unchanged this round) is still argued against EIA in
+M9.5's table. One source for both sides is the obvious next data step; the
+same GIIGNL spread carries the import table.
+
+**What moved** (`snapshots/hardening_m84.json`, expectations committed
+first in `snapshots/pre_m84/EXPECTATIONS.md`; 13 of 14 predictions held):
+
+| headline | before | after |
+|---|---:|---:|
+| baseline bill | 36,942.40 | 36,955.34 |
+| implied fear | 0.1517 | 0.1311 |
+| value of foresight (Mt) | 39.56 | 40.00 |
+| duration asymmetry | 16.9 | 15.7 |
+| pooling premium | 509.0 | 501.5 |
+| foresight LNG pre-build (Mt) | 14.5258 | 14.4588 |
+| hormuz_closed unmet (Mt) | 428.86 | 429.57 |
+| 2022 gas backtest, LNG shed (Mt) | 29.23 | 29.63 |
+| implied rolling hazard | 0.0587 | 0.0587 |
+| census leaves | 33 | 31 |
+
+Every identity held: the strait total across the binding storage cases
+(spread 1.4e-14), value of foresight == pre-build, M62's four-way closure,
+the location tie (pinning japan costs 7e-12).
+
+**The one wrong prediction: prices.** I expected LNG to get dearer in
+Europe and a little cheaper in Asia. No determinate baseline price moved at
+all. Supply was redistributed, not removed, and the marginal supplier at
+every importer is the same as before.
+
+**The rolling hazard did not move, and that is real.** The tool re-ran on
+the new world (its bills and stock paths changed). The hazard is a
+threshold set by the tank's rent against the switchable value, and this
+round touched neither.
+
+**The address is still a tie, and a verdict that was reading the tie was
+fixed.** In the new world the plain hedge at the risk scorecard's
+effective weights leaves 0.175 Mt in japan's own tank where it left 0.0
+before. Capping that tank at zero costs 3e-11 under both objectives and the
+seam total is unchanged, so it is a tie-break outcome and means nothing
+(M61's rule). The scorecard's `f_address` verdict had been scoring "holds
+under 0.05 Mt", which is a level read off a tie, with its cap penalty taken
+from M72's dated probe file. It now scores the cap, re-measured on the
+current world by M72's own imported instrument.
+
+**Two more hardcoded measurements found (the M62.5 rule, sixth and
+seventh sightings).** `tools/m74_risk.py` and its test both compared the
+dread's plateau against the literal 14.5258, M60's foresight pre-build for
+the previous world. Both now read `snapshots/location_trial.json`.
+
+**Staged for M85, not used yet.** The same document says 35% of 2025
+trade was imported "on a spot basis" (PDF p.3), and its p.12 table gives
+spot and short-term deliveries (contracts of four years or less) as 182.6
+MT. Those are two different definitions; M85 picks one and says which.

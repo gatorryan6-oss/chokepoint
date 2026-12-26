@@ -123,23 +123,23 @@ read from the committed scorecards in [`snapshots/`](snapshots/), and a
 test fails if this page and those files ever disagree.
 
 - **It reproduces the 2026 Hormuz disruption in direction and, for
-  crude, in size.** Crude through the strait falls 76.6% in the contested
+  crude, in size.** Crude through the strait falls 76.8% in the contested
   months against an observed 77.3%. That match is partly by construction,
   because the strait's ceiling is taken from the same event. LNG falls
-  63.3% against an observed 93.2%, a miss the notes discuss rather than
+  61.6% against an observed 93.2%, a miss the notes discuss rather than
   tune away.
 - **A chokepoint's ceiling pins the total; storage only picks the mix.**
   With the strait at its limit, drawing a reserve does not change how
   much crosses. It changes which cargo crosses.
 - **The value of foresight is the stock built in advance, tonne for
-  tonne.** Losing all warning of that event leaves an extra 39.6 Mt of
+  tonne.** Losing all warning of that event leaves an extra 40.0 Mt of
   demand unserved, which is exactly what a forewarned world would have
   stored ahead of it.
-- **Being wrong about duration is lopsided, about 17 to 1.** Believing a
-  shock will end a month too early costs seventeen times what believing
+- **Being wrong about duration is lopsided, about 16 to 1.** Believing a
+  shock will end a month too early costs sixteen times what believing
   it will end a month too late does. Too short strands demand; too long
   mostly pays rent on a tank.
-- **The observed winter stock implies a fear of about 15.2%.** That is
+- **The observed winter stock implies a fear of about 13.1%.** That is
   the probability of disruption at which a hedging planner holds, across
   the world, the winter LNG stock Japan was observed to hold. It is an
   implied volatility, not a hazard
