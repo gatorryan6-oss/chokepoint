@@ -29,4 +29,5 @@ build followed the revision.
 | 15 | [phase 15](chokepoint_phase15_kickoff.md) | Data hardening round 4: the price of the last tonne |
 | 16 | [phase 16](chokepoint_phase16_kickoff.md) | Risk aversion and the objective |
 | 17 | [phase 17](chokepoint_phase17_kickoff.md) | The nation as owner (closed after its probe; see the build log) |
-| 18 | [phase 18](chokepoint_phase18_kickoff.md) | The nation as holder: what would put stock in Japan's tank (drafted, awaiting review) |
+| 18 | [phase 18](chokepoint_phase18_kickoff.md) | The nation as holder: what would put stock in Japan's tank (closed after its probe; see the build log) |
+| 19 | [phase 19](chokepoint_phase19_kickoff.md) | Exposure: who actually buys from whom (drafted, awaiting review) |

@@ -2008,3 +2008,8 @@ more stored tonne pays for itself exactly, so world seam totals there differ
 by tie. Quote costs and cap penalties, never those totals. (2) **Score a
 prediction on the quantity that can move.** Prediction 5 was written on extra
 unmet, which was zero everywhere; it could not pass and is recorded void.
+
+**Phase 18 was CLOSED at this finding (the human, 2026-12-26); its drafted
+M86 to M88 were struck. Phase 19 (exposure: contracts as lane minimums from
+GIIGNL's trade matrix) is scoped in
+`docs/kickoffs/chokepoint_phase19_kickoff.md` and reuses M86 onward.**

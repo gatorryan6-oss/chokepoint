@@ -18,6 +18,12 @@ Entry format:
 
 ## Current state
 
+- **PHASE 18 IS CLOSED AT THE FINDING (the human, 2026-12-26, at M85's
+  stop).** M86 to M88 as drafted in the Phase 18 brief are STRUCK. M84 and
+  M85 are pushed. **Phase 19 (exposure) is SCOPED, not started**:
+  `docs/kickoffs/chokepoint_phase19_kickoff.md`. Its milestones reuse the
+  numbers M86 to M90. Awaiting the human's "go". Study items for Phases 17
+  and 18 are still owed; the queue is at its cap and needs his prunes.
 - **M85 IS DONE (2026-12-26) AND IS A STOP FOR THE HUMAN.** The probe
   ran (`tools/m85_probe.py`, `snapshots/holder_probe.json`, 47 s): **neither
   a buying limit nor a floor EXPLAINS japan's tank.** japan's address is a
@@ -8579,3 +8585,14 @@ human's confirmation before the next phase is scoped.**
 - Open bugs: none.
 - Decisions: awaiting the human.
 - Verification: 370 passed, 0 failed, 5 skipped (375 tests, `tools/run_suite.py`, 140 s); `verify.py` PASS. The first run failed one test: the runner's parallel parts shared pytest's one temp folder and cleared each other's files. Each part now has its own.
+
+## Phase 18 closed; Phase 19 scoped (2026-12-26)
+
+- Decisions: the human closed Phase 18 at M85's finding (decision 8's
+  failure clause) and asked for the exposure phase to be scoped. The
+  provisional M86 to M88 of the Phase 18 brief are struck, unbuilt.
+- Shipped: `docs/kickoffs/chokepoint_phase19_kickoff.md` (eight decisions:
+  contracts as lane minimums, force majeure, the GIIGNL matrix read by
+  position, one source for both sides of the LNG ledger, probe first, a
+  stated prior that the address stays a tie, a failure clause).
+- Open bugs: none.
