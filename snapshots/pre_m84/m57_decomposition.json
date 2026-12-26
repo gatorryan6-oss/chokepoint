@@ -1,0 +1,129 @@
+{
+ "what": "M57: the three data changes, measured one at a time. The frozen-store prediction (spec decision 5) is checked at W2.",
+ "stages": [
+  {
+   "step": "W0  as M56 left it",
+   "bill": 34199.98251902397,
+   "carry": 21009.204138336525,
+   "freight": 13190.778380687447,
+   "unmet": 0,
+   "bill_delta": 0.0,
+   "carry_delta": 0.0,
+   "freight_delta": 0.0,
+   "lanes_moved": 0,
+   "tonnes_moved": 0.0,
+   "top_moves": []
+  },
+  {
+   "step": "W1  + demand correction",
+   "bill": 33253.32776702394,
+   "bill_delta": -946.6547520000313,
+   "carry": 21009.204138327554,
+   "carry_delta": -8.971255738288164e-09,
+   "freight": 12244.123628696387,
+   "freight_delta": -946.65475199106,
+   "unmet": 0,
+   "lanes_moved": 8,
+   "tonnes_moved": 325.0453999999995,
+   "top_moves": [
+    {
+     "edge": "iraq__europe_med",
+     "commodity": "crude_oil",
+     "from": 109.50659999999989,
+     "to": 12.453199999999981
+    },
+    {
+     "edge": "russia__europe_nw__pipe",
+     "commodity": "crude_oil",
+     "from": 72.85699999999981,
+     "to": 18.041599999999935
+    },
+    {
+     "edge": "russia__china__pipe",
+     "commodity": "crude_oil",
+     "from": 24.857200000000137,
+     "to": 79.67259999999999
+    },
+    {
+     "edge": "qatar__china",
+     "commodity": "crude_oil",
+     "from": 53.40000000000001,
+     "to": 7.390399999999971
+    },
+    {
+     "edge": "qatar__europe_med",
+     "commodity": "crude_oil",
+     "from": 0.0,
+     "to": 46.00960000000003
+    },
+    {
+     "edge": "oman__europe_med",
+     "commodity": "crude_oil",
+     "from": 29.536600000000128,
+     "to": 38.3424
+    },
+    {
+     "edge": "oman__china",
+     "commodity": "crude_oil",
+     "from": 8.80579999999986,
+     "to": 0.0
+    },
+    {
+     "edge": "west_africa__europe_nw",
+     "commodity": "crude_oil",
+     "from": 58.82309999999999,
+     "to": 50.09269999999991
+    }
+   ]
+  },
+  {
+   "step": "W2  + Europe's stores",
+   "bill": 36292.23361802395,
+   "bill_delta": 3038.9058510000104,
+   "carry": 24048.10998932809,
+   "carry_delta": 3038.905851000538,
+   "freight": 12244.12362869586,
+   "freight_delta": -5.275069270282984e-10,
+   "unmet": 0,
+   "lanes_moved": 0,
+   "tonnes_moved": 0,
+   "top_moves": []
+  },
+  {
+   "step": "W3  + pipeline ceiling",
+   "bill": 36296.58619802395,
+   "bill_delta": 4.352579999998852,
+   "carry": 24048.10998932739,
+   "carry_delta": -7.021299097687006e-10,
+   "freight": 12248.47620869656,
+   "freight_delta": 4.352580000700982,
+   "unmet": 0,
+   "lanes_moved": 2,
+   "tonnes_moved": 4.836200000000012,
+   "top_moves": [
+    {
+     "edge": "caspian__china",
+     "commodity": "crude_oil",
+     "from": 34.16330000000001,
+     "to": 36.58140000000002
+    },
+    {
+     "edge": "caspian__china__pipe",
+     "commodity": "crude_oil",
+     "from": 19.918099999999995,
+     "to": 17.5
+    }
+   ]
+  }
+ ],
+ "frozen_store_prediction": {
+  "stock_added_mt": 138.1949,
+  "carry_per_t_year": 21.99,
+  "predicted_bill_rise": 3038.9058509999995,
+  "measured_carry_rise": 3038.905851000538,
+  "residual": 5.384208634495735e-10,
+  "freight_delta": -5.275069270282984e-10,
+  "lanes_moved": 0,
+  "verdict": "HOLDS"
+ }
+}

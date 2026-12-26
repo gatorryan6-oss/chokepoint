@@ -775,11 +775,12 @@
           }
         },
         "lng": {
-          "value": 113.1725,
-          "src": "eia_lng_2025",
+          "value": 109.1,
+          "src": "giignl_2026",
+          "note": "USA 109.1: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 113.17 Mt (eia_lng_2025).",
           "original": {
-            "value": 15.1,
-            "unit": "bcf_per_day"
+            "value": 109.1,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -1002,12 +1003,12 @@
           }
         },
         "lng": {
-          "value": 2.2485,
-          "src": "eia_lng_2025",
-          "note": "first exports began June 2025",
+          "value": 2.0,
+          "src": "giignl_2026",
+          "note": "Canada 2.0 (LNG Canada, first cargoes 2025): GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 2.25 Mt (eia_lng_2025).",
           "original": {
-            "value": 0.3,
-            "unit": "bcf_per_day"
+            "value": 2.0,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -2156,12 +2157,12 @@
           }
         },
         "lng": {
-          "value": 4.4969,
-          "src": "recollection",
-          "note": "Hammerfest/Snohvit LNG. STAYS RECALLED BY MEASUREMENT, not by neglect: Norway's total gas exports are 12.19 Bcf/d (EIA IES 2024) and almost all of it is piped to Europe, so the exports series cannot separate the LNG.",
+          "value": 3.2,
+          "src": "giignl_2026",
+          "note": "Norway 3.2 (down 40% on 2024): GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 4.50 Mt (recollection).",
           "original": {
-            "value": 0.6,
-            "unit": "bcf_per_day"
+            "value": 3.2,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -2590,12 +2591,12 @@
           }
         },
         "lng": {
-          "value": 29.9795,
-          "src": "eia_lng_2024",
-          "note": "4.4 Bcf/d in 2024, less the 8% 2025 fall reported in eia_lng_2025",
+          "value": 30.7,
+          "src": "giignl_2026",
+          "note": "Russia Europe 20.9 + Russia Asia 9.8: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 29.98 Mt (eia_lng_2024).",
           "original": {
-            "value": 4.0,
-            "unit": "bcf_per_day"
+            "value": 30.7,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -3523,12 +3524,12 @@
           }
         },
         "lng": {
-          "value": 5.846,
-          "src": "eia_ies",
-          "note": "EIA IES dry natural gas exports, 0.78 Bcf/d in 2024. Effectively confirms M1's recalled 0.8. Some of it is Dolphin pipeline gas moving on to Oman.",
+          "value": 5.1,
+          "src": "giignl_2026",
+          "note": "UAE 5.1: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 5.85 Mt (eia_ies).",
           "original": {
-            "value": 0.78,
-            "unit": "bcf_per_day"
+            "value": 5.1,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -3669,11 +3670,12 @@
           }
         },
         "lng": {
-          "value": 79.4456,
-          "src": "eia_lng_2025",
+          "value": 80.5,
+          "src": "giignl_2026",
+          "note": "Qatar 80.5: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 79.45 Mt (eia_lng_2025).",
           "original": {
-            "value": 10.6,
-            "unit": "bcf_per_day"
+            "value": 80.5,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -3781,12 +3783,12 @@
           }
         },
         "lng": {
-          "value": 11.617,
-          "src": "eia_ies",
-          "note": "EIA IES dry natural gas exports, 1.55 Bcf/d in 2024. Oman's gas exports are LNG plus a small line to the UAE. Close to M1's recalled 1.4.",
+          "value": 11.5,
+          "src": "giignl_2026",
+          "note": "Oman 11.5: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 11.62 Mt (eia_ies).",
           "original": {
-            "value": 1.55,
-            "unit": "bcf_per_day"
+            "value": 11.5,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -3895,12 +3897,12 @@
           }
         },
         "lng": {
-          "value": 13.4908,
-          "src": "recollection",
-          "note": "Algerian LNG; Egypt was a net importer in 2025 per eia_lng_2025. STAYS RECALLED BY MEASUREMENT: Algeria's total gas exports are 4.73 Bcf/d and Egypt's 0.08 (EIA IES 2024), but the Medgaz and Transmed pipelines to Spain and Italy carry most of Algeria's, and the series cannot separate them from the LNG.",
+          "value": 9.9,
+          "src": "giignl_2026",
+          "note": "Algeria 9.4 + Egypt 0.5 (gross exports; Egypt is a net importer and its imports stay on the consumption side); Libya is not listed: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 13.49 Mt (recollection).",
           "original": {
-            "value": 1.8,
-            "unit": "bcf_per_day"
+            "value": 9.9,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -4040,12 +4042,12 @@
           }
         },
         "lng": {
-          "value": 16.7885,
-          "src": "eia_ies",
-          "note": "EIA IES dry natural gas exports, Nigeria 1.79 + Angola 0.45 + Gabon 0 Bcf/d in 2024. Nigeria's only gas pipeline is the small West African line to Ghana, so this is very nearly all LNG. It CONFIRMS M1's recalled 2.2 rather than correcting it.",
+          "value": 19.1,
+          "src": "giignl_2026",
+          "note": "Nigeria 14.2 + Angola 4.9; Equatorial Guinea 2.8, Cameroon 1.4, Mauritania 1.2 and Congo 0.7 are NOT in this node and are counted as omitted exporters: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 16.79 Mt (eia_ies).",
           "original": {
-            "value": 2.24,
-            "unit": "bcf_per_day"
+            "value": 19.1,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -5380,12 +5382,12 @@
           }
         },
         "lng": {
-          "value": 47.9671,
-          "src": "eia_ies",
-          "note": "EIA IES dry natural gas exports, Malaysia 3.78 + Indonesia 2.00 + Brunei 0.62 = 6.40 Bcf/d in 2024. BEFORE M9.5 THIS COUNTED MALAYSIA ALONE, at 3.7, while the node stands for the whole region everywhere else in this file. Indonesia and Brunei were simply missing. Their only pipeline exports run to Singapore, which is inside this node, so they net out.",
+          "value": 48.2,
+          "src": "giignl_2026",
+          "note": "Malaysia 27.3 + Indonesia 15.9 + Brunei 5.0: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 47.97 Mt (eia_ies).",
           "original": {
-            "value": 6.4,
-            "unit": "bcf_per_day"
+            "value": 48.2,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -5525,12 +5527,12 @@
           }
         },
         "lng": {
-          "value": 73.4497,
-          "src": "derived",
-          "note": "eia_lng_2025 gives the top three exporters as 63% of 56.3 Bcf/d = 35.5; less US 15.1 and Qatar 10.6 leaves 9.8 for Australia",
+          "value": 78.8,
+          "src": "giignl_2026",
+          "note": "Australia 78.8: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 73.45 Mt (derived).",
           "original": {
-            "value": 9.8,
-            "unit": "bcf_per_day"
+            "value": 78.8,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
