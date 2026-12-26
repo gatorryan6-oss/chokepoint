@@ -9590,3 +9590,27 @@ the previous world. Both now read `snapshots/location_trial.json`.
 trade was imported "on a spot basis" (PDF p.3), and its p.12 table gives
 spot and short-term deliveries (contracts of four years or less) as 182.6
 MT. Those are two different definitions; M85 picks one and says which.
+
+
+## M85 — two parameters for a probe (nothing written into the dataset)
+
+Staged in `data/m85_staging/sources.json`; neither figure is in
+`data/world.json`.
+
+- **A basis for a japanese LNG floor: none found in law.** S&P Global
+  (2023-11-28, read in full via Hellenic Shipping News' republication):
+  japan "to date has only had commercial stocks for LNG". The one
+  government instrument is the Strategic Buffer LNG programme: one cargo of
+  about 70,000 t a month, year-round from 2026 (Reuters 2025-11-06, read in
+  full via BOE Report), held by JERA "until 18 days before port arrival"
+  and resold if unused. It is cargoes in the commercial flow, not a tank
+  level; 0.07 Mt is carried in the probe as `derived` and as an upper
+  reading. The same Reuters piece quotes the IEA on japan's storage:
+  "around 12 billion cubic meters, or about 9 million tons".
+- **The spot share**: GIIGNL 2026, "35 % of total trade imported on a spot
+  basis" (p. 3) and 182.6 of 427.9 MT on contracts of four years or less
+  (p. 12). Japan's row: 7.1 Mt from the Middle East of 65.9 (p. 11), 18.7
+  Mt spot and short-term (p. 12). Blank cells are lost in the PDF's text
+  extraction, so only subtotals that add up are used.
+- **Not retrieved**: METI's weekly LNG inventory survey of the main power
+  utilities. The Argus page refused the fetch. Nothing from it is used.

@@ -18,6 +18,15 @@ Entry format:
 
 ## Current state
 
+- **M85 IS DONE (2026-12-26) AND IS A STOP FOR THE HUMAN.** The probe
+  ran (`tools/m85_probe.py`, `snapshots/holder_probe.json`, 47 s): **neither
+  a buying limit nor a floor EXPLAINS japan's tank.** japan's address is a
+  tie in all twelve cells. A floor at the observed level costs 7.91 a year
+  in expectation and strands nothing, but it reproduces the level because
+  it was told the level. Decision 8's failure clause is in play. Awaiting
+  the human's choice: close at the finding, build the floor as data, or
+  scope the exposure question (the model's japan buys no Gulf LNG; the real
+  one bought 7.1 Mt).
 - **M84 IS DONE (2026-12-26): PHASE 18 IS OPEN AND ITS DATA STEP HAS
   LANDED.** All eleven LNG exporters come from GIIGNL 2026's exports
   table; the export side of the LNG identity closes by construction and
@@ -8512,3 +8521,61 @@ human's confirmation before the next phase is scoped.**
   M71's, a departure from the brief, stated.
 - Open bugs: none.
 - Decisions: all eleven exporters from one table (the human, 2026-12-26).
+
+## M85 — the probe: a floor and a buying limit, both forms (2026-12-26) — STOP
+
+- Shipped: `data/m85_staging/expectations.md` and `sources.json`
+  (committed as a9660d8 BEFORE the tool existed), `tools/m85_probe.py`,
+  `snapshots/holder_probe.json`, one guard test. Engine untouched;
+  `VALID_OPS` still 8.
+- The instruments: FLOOR(L) on japan's seam closing at three levels (0.07
+  Mt, one Strategic Buffer LNG cargo, the only government instrument
+  found; 2.424 equal cover; 4.803 observed, BY CONSTRUCTION). NODE
+  RULE(k), the brief's form: each importer's LNG inflow in the shocked
+  months at most k x its baseline. LANE RULE(s), the strongest form: each
+  LNG lane at most its baseline + s x the receiver's baseline inflow; s = 0
+  is contracts only, s = 0.35 and 0.427 are GIIGNL 2026's spot and
+  spot-plus-short-term shares. CAP on japan's tank to score the address.
+- The toy, by hand first: 60.6 / 60.6 / 258.6, cap penalty 0 / 0 / 395.4.
+  Solved to the fourth decimal. In the toy the lane rule DOES make the
+  address chosen, because the toy's J buys from behind the strait.
+- **The real world: japan's address is a TIE in all twelve cells** (seven
+  rule cells under foresight, five under the hedge; worst cap penalty
+  1.5e-11; japan's seam 0.000 everywhere). **Why: the model's japan buys
+  0.000 Mt of LNG from the Gulf** (australia 42.8, russia 19.2, canada
+  1.8), where GIIGNL's matrix has the real japan taking 7.1 Mt, 10.8%,
+  from the Middle East. A Hormuz event does not threaten its supply, so a
+  rule that holds everyone to their normal lanes protects it.
+- The lane rule at s = 0 costs 456.73 under foresight and strands NOTHING:
+  relay +395.51, freight +37.54, carry +23.68, shortage 0.00 (closure 0.0).
+  The world reroutes through third ports. At the sourced spot shares it
+  costs 1.65 and 0.52: reality's spot market is deep enough that the rule
+  barely binds. The node rule costs 0.63 at k = 1 and nothing above.
+- Floors under foresight: all three free (1.5e-11), world seam 14.4588
+  unchanged. M60 again. Under the hedge: 0.07 and equal cover free; **the
+  observed 4.803 Mt costs 7.91 in expectation, 0.02% of the bill, and
+  strands nothing.** The world then holds 5.931 Mt = the floor 4.803 +
+  south_korea's 1.128 mandate, and no other tank holds anything.
+- Scored: 4 of 8 held. Held: the builder's prediction that the rule
+  protects japan (2), the node rule inert (3), floors free under foresight
+  (6), japan empty under the hedged lane rule (8). Wrong: the brief's
+  prediction that the address becomes determinate (1); contracts-only
+  strands supply (4: it strands none); the observed floor costs 20 to 300
+  (7: 7.91). Void as written: (5) was scored on extra unmet, which is zero
+  everywhere; in cost the direction held.
+- A caveat that must travel with the record: the hedge is read AT the
+  implied fear, the knife edge where one more stored tonne pays for itself
+  exactly, so world seam totals there (4.2 to 4.8 Mt across rules, event
+  unmet identical at 2.584) differ by tie. Quote costs and cap penalties.
+- Sources consulted this session: Reuters 2025-11-06 (via BOE Report) and
+  S&P Global 2023-11-28 (via Hellenic Shipping News), both read in full
+  through the fetch agent; GIIGNL 2026 pp. 3, 11, 12 from the staged PDF
+  text. NOT retrieved: METI's weekly utility stock survey (the Argus page
+  refused the fetch); a 1.98 Mt five-year average seen in a search summary
+  is not used anywhere.
+- Deferred: M86 to M88 are provisional and not started. The exposure
+  question (lanes pinned to GIIGNL's matrix, or an event that threatens
+  japan's own suppliers) is unscoped.
+- Open bugs: none.
+- Decisions: awaiting the human.
+- Verification: 370 passed, 0 failed, 5 skipped (375 tests, `tools/run_suite.py`, 140 s); `verify.py` PASS. The first run failed one test: the runner's parallel parts shared pytest's one temp folder and cleared each other's files. Each part now has its own.

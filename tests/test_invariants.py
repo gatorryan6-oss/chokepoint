@@ -6061,3 +6061,32 @@ def test_the_m84_round_record_still_describes_this_world():
         "determinate baseline prices that moved"], (
         "the M84 record's score changed - it held 13 of 14, with the price "
         "prediction the one that was wrong")
+
+
+def test_the_holder_probe_record_still_describes_this_world():
+    """M85. The probe's record must have been taken at today's implied fear
+    (M62.5: a measured figure belongs to its artifact, and something has to
+    check the artifact still means what it says), its toy must match the
+    hand calculation, and japan's address must be a tie in every cell. If
+    an address ever comes back CHOSEN the phase's finding is on trial:
+    read it, do not re-pin it."""
+    import json
+    snaps = Path(__file__).resolve().parent.parent / "snapshots"
+    rec = json.loads((snaps / "holder_probe.json").read_text(encoding="utf-8"))
+    fear = json.loads((snaps / "fear_scorecard.json").read_text(encoding="utf-8"))
+    assert rec["setup"]["implied_p"] == fear["implied_p_midpoint"], (
+        "holder_probe.json was taken at a different implied fear than the "
+        "fear scorecard now holds; re-run tools/m85_probe.py")
+    assert rec["toy"]["worst_gap"] < 1e-6
+    cells = rec["foresight"]["rules"] + rec["hedge"]["rules"]
+    assert len(cells) == 12
+    for c in cells:
+        assert c["address"] == "tie", (
+            f"japan's tank is no longer a tie under {c['rule']}: the address "
+            f"has become determinate. That is a finding, not a failure to fix.")
+        assert c["japan_seam_mt"] < 0.5
+    floors = {r["floor"]: r for r in rec["hedge"]["floors"]}
+    assert floors["sbl_one_cargo"]["cost_against_pooled_twin"] < 1e-6
+    assert 0 < floors["observed"]["cost_against_pooled_twin"] < 20
+    assert abs(floors["observed"]["extra_event_unmet_mt"]) < 1e-6
+    assert rec["held"] == 4 and rec["scored"] == 8

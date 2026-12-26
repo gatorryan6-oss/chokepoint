@@ -85,7 +85,12 @@ def run_part(k, units, out):
     t = time.time()
     r = subprocess.run([sys.executable, "-m", "pytest", "-q",
                         "-p", "no:cacheprovider", "-rfEs",
-                        f"--junitxml={out / f'{k}.xml'}", *units],
+                        f"--junitxml={out / f'{k}.xml'}",
+                        # pytest.ini points every run at one temp folder and
+                        # clears it at start, so parallel parts would delete
+                        # each other's files. One folder per part.
+                        f"--basetemp={ROOT / '.pytest_tmp' / f'part_{k}'}",
+                        *units],
                        cwd=ROOT, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     (out / f"{k}.txt").write_text(r.stdout + r.stderr, encoding="utf-8")

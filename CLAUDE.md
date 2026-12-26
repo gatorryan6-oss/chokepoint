@@ -1978,3 +1978,33 @@ workers (waves: the independent tools and `m40_fear`; then `m67`, `m60`,
 `m74`; then `m61`; then `m62`; then the two sweeps). A data round archives
 the scorecards under `snapshots/pre_mNN/` and commits `EXPECTATIONS.md`
 there BEFORE regenerating.
+
+## What M85 added (the probe: a floor and a buying limit — STOPPED for the human)
+
+`tools/m85_probe.py`, `snapshots/holder_probe.json`; expectations committed
+(a9660d8) before the tool existed; 4 of 8 held.
+
+**JAPAN'S ADDRESS IS A TIE UNDER A BUYING LIMIT TOO, and the reason is
+exposure.** In all twelve cells (both forms of the rule, every strength,
+foresight and hedge) capping japan's tank costs nothing. **The model's japan
+buys no LNG from the Gulf** (australia, russia, canada); GIIGNL's matrix has
+the real one taking 7.1 Mt. So a Hormuz event never threatens its supply, and
+a rule that holds everyone to their normal lanes protects it. Not the
+objective (M60, M72), not a tank rule (M78), not an import rule (M85).
+**Before asking why a nation does not insure against an event, check that the
+event reaches it in the model.**
+
+**A floor at the observed level is CHEAP: 7.91 a year in expectation, nothing
+stranded.** It reproduces the level because it was told the level. The world
+then holds exactly the floor plus south_korea's mandate. Compare M62's 501:
+that was every nation at foresight's total; this is one nation at the fear's.
+
+**Contracts-only strands nothing.** The lane rule at s = 0 costs 456.73 and
+395.51 of it is relay: the world reroutes through third ports. At GIIGNL's
+real spot shares the rule costs under 2.
+
+**Two rules.** (1) **The hedge AT the implied fear is a knife edge**: one
+more stored tonne pays for itself exactly, so world seam totals there differ
+by tie. Quote costs and cap penalties, never those totals. (2) **Score a
+prediction on the quantity that can move.** Prediction 5 was written on extra
+unmet, which was zero everywhere; it could not pass and is recorded void.
