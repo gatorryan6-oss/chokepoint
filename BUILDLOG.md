@@ -18,6 +18,15 @@ Entry format:
 
 ## Current state
 
+- **M87.5 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** Why fear
+  pins japan's tank and foresight does not (`tools/m87_why.py`,
+  `snapshots/exposure_why.json`, 3 of 4 predictions): **NOT scarcity of
+  stock** (the builder's guess, wrong: foresight held to 2 Mt still caps
+  the tank for nothing) **but the two futures**. The cap's cost always
+  lands on one future: the event future at low fear (4.97 at 0.0985), the
+  quiet future at high fear (4.99 at 0.90). M87 pushed (bd91382); M87.5's
+  commits are local, NOT pushed. The human's choice is still open: build
+  contracts into the engine (M88) or close the phase here.
 - **M87 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** The contracts
   probe ran (`tools/m87_probe.py`, `snapshots/exposure_probe.json`, 3 min;
   5 of 8 committed predictions held). **With GIIGNL's long-term contracts
@@ -8740,3 +8749,34 @@ human's confirmation before the next phase is scoped.**
   already staged at M86. Nothing else.
 
 - Verification: 373 passed, 0 failed, 5 skipped (378 tests, `tools/run_suite.py`, 287 s); `verify.py --restart` PASS.
+
+## 2026-12-27 — M87.5: why fear pins japan's tank and foresight does not (STOPPED)
+- Shipped: `tools/m87_why.py` -> `snapshots/exposure_why.json`;
+  expectations committed first (bf104f1). World-wide contracts, suspend
+  form. Guard: `test_the_exposure_why_record_still_says_two_futures`.
+- What it measured:
+  1. **Scarcity is not the reason** (prediction 1, wrong). Foresight with
+     the world's LNG seam stock held to 9, 7, 5.852 (the hedge's level), 4
+     and 2 Mt: capping japan's tank costs nothing at every budget (worst
+     3.6e-11), and japan holds 0.000.
+  2. **The fear sweep.** Cap penalty 0.000 at fear 0.05 (nothing is
+     stored beyond korea's mandate), 0.026 at 0.0985, 0.463 at 0.164,
+     **1.42 at 0.30 (the peak)**, 1.16 at 0.50, 0.88 at 0.70, 0.50 at
+     0.90, 0.054 at 0.99. Japan holds 1.09 to 1.57 Mt from 0.164 up.
+  3. **The cost lands on one future or the other.** Reading a future as
+     the shared months plus its branch (the block split shuffles between
+     them by tie; the path does not): event / quiet = 4.97 / -0.51 at
+     0.0985, 2.83 / 0.00 at 0.164, 0.84 / 1.67 at 0.30, 0.00 / 2.93 at
+     0.70, 0.01 / 4.99 at 0.90, 0.00 / 5.12 at 0.99. The split closes on
+     the penalty to 1e-6 (the tool refuses otherwise).
+- The reading: with one future there is always another tank that does as
+  well. With two, no other tank is as good in both. The address is the
+  hedge's doing, which is why M60 (foresight) and M72 (which scored the
+  cap on an unexposed japan) found a tie.
+- Deferred / open, unmeasured: WHY japan's tank is the one that serves
+  both futures. A guess, labelled as one: japan can burn unneeded stock in
+  place of spot cargo, and it is where the suspended contract is missed.
+- Open bugs: none known.
+- Decisions: none.
+
+- Verification: 374 passed, 0 failed, 5 skipped (379 tests, `tools/run_suite.py`, 233 s); `verify.py --restart` PASS.

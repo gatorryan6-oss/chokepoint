@@ -2109,7 +2109,15 @@ noise. It is reported as both.
 **The contracted world's implied fear is 0.0985, not 0.1636.** Any hedge
 figure on a contracted world must say which fear it was read at.
 
-**Not measured**: why the hedge pins the address and foresight does not.
+**M87.5 measured why the hedge pins the address and foresight does not
+(`tools/m87_why.py`, `snapshots/exposure_why.json`): NOT scarcity of stock
+(foresight held to 2 Mt still caps the tank for nothing) but THE TWO
+FUTURES.** The cap's cost always lands on one future: the event future at
+low fear, the quiet future at high fear; it peaks at fear 0.30 (1.42 a
+year). **Read a future as the shared months PLUS its branch**: the block
+split shuffles cost between them by tie, the path does not. With one future
+some other tank always does as well; with two, none is as good in both.
+Why japan's tank is the one that serves both is not measured.
 **Contracts are not in the engine or the dataset.** Whether they go in
 (M88) is the human's choice at this stop.
 

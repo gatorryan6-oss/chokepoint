@@ -6442,3 +6442,36 @@ def test_the_exposure_probe_record_still_describes_this_world():
     assert caps[0][1] > 0.1 and abs(caps[-1][1]) < 1e-3 and floors[-1][1] > 1.0
     assert 0.5 < held < 0.5 * rec["setup"]["seam_target_mt"]
     assert rec["held"] == 5 and rec["scored"] == 8
+
+
+def test_the_exposure_why_record_still_says_two_futures():
+    """M87.5. Why the hedge pins japan's tank and foresight does not: NOT
+    scarcity of stock (foresight on any stock budget caps the tank for
+    nothing) but the two futures the shared months serve. Reads the record,
+    no solve. If a stock budget ever shows a cap penalty under foresight,
+    scarcity is back on trial: read it, do not re-pin it."""
+    import json
+    root = Path(__file__).resolve().parent.parent
+    rec = json.loads((root / "snapshots" / "exposure_why.json").read_text(encoding="utf-8"))
+    probe = json.loads((root / "snapshots" / "exposure_probe.json").read_text(encoding="utf-8"))
+    held = next(r["world_lng_seam_mt"] for r in probe["hedge"]["rows"]
+                if r["world"] == "world-wide, suspend" and r["rule"] == "none")
+    assert abs(rec["hedge_held_mt"] - held) < 1e-9, (
+        "exposure_why.json was taken against a different exposure probe; "
+        "re-run tools/m87_why.py after tools/m87_probe.py")
+    for r in rec["B_foresight_on_a_budget"]:
+        assert abs(r["japan_cap_penalty"]) < 1e-6, r
+        assert r["unmet_mt"] < 1e-6
+    sweep = rec["A_fear_sweep"]
+    pinned = [r for r in sweep if r["japan_cap_penalty"] > 1e-3]
+    assert len(pinned) >= 6
+    for r in pinned:
+        # the cost lands on at least one future, and the split closes
+        assert max(r["cap_costs_the_event_future"], r["cap_costs_the_quiet_future"]) > 0.5
+        mix = (r["fear"] * r["cap_costs_the_event_future"]
+               + (1 - r["fear"]) * r["cap_costs_the_quiet_future"])
+        assert abs(mix - r["japan_cap_penalty"]) < 1e-6
+    low, high = min(pinned, key=lambda r: r["fear"]), max(pinned, key=lambda r: r["fear"])
+    assert low["cap_costs_the_event_future"] > low["cap_costs_the_quiet_future"]
+    assert high["cap_costs_the_quiet_future"] > high["cap_costs_the_event_future"]
+    assert rec["held"] == 3 and rec["scored"] == 4
