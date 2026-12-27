@@ -40,6 +40,10 @@ Entry format:
   measure why the hedge pins it and foresight does not. M86, M86.5 pushed
   (6290a14); M87's two commits are local, NOT pushed. The human KEPT the
   ceiling rule (2026-12-27). Study items for Phases 17 and 18 still owed.
+- **PHASE 20 (grain for the rest of the world) IS SCOPED, not started
+  (2026-12-27)**: `docs/kickoffs/chokepoint_phase20_kickoff.md`, M91 to
+  M94. Awaiting the human's review and "go". The brief is committed
+  locally, NOT pushed.
 - **PHASE 19 IS CLOSED AT THE FINDING (the human, 2026-12-27, at M87.5's
   stop).** M88 to M90 as drafted in the Phase 19 brief are STRUCK, unbuilt:
   contracts stay a probe (`tools/m87_contracts.py`, `tools/m87_probe.py`,
@@ -8808,3 +8812,15 @@ human's confirmation before the next phase is scoped.**
 - Open bugs: none known.
 - Verification: no code or data changed since M87.5's run (374 passed, 0
   failed, 5 skipped); `verify.py` PASS.
+
+## Phase 20 scoped (2026-12-27)
+
+- Decisions: the human chose "grain for the rest of the world" from four
+  offered directions. Eight builder's decisions are in the brief, all
+  open to change before the build: a grower gets a season only with both
+  a fetched harvest calendar and a fetched within-year stock reading;
+  wheat and corn blended; new silos are cycle stores; probe before the
+  data is written; the question on trial is M32's untested explanation
+  of the US silo's too-deep summer.
+- Shipped: `docs/kickoffs/chokepoint_phase20_kickoff.md`.
+- Open bugs: none known.

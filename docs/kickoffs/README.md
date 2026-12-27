@@ -31,3 +31,4 @@ build followed the revision.
 | 17 | [phase 17](chokepoint_phase17_kickoff.md) | The nation as owner (closed after its probe; see the build log) |
 | 18 | [phase 18](chokepoint_phase18_kickoff.md) | The nation as holder: what would put stock in Japan's tank (closed after its probe; see the build log) |
 | 19 | [phase 19](chokepoint_phase19_kickoff.md) | Exposure: who actually buys from whom (closed after its probes, M88 to M90 struck; see the build log) |
+| 20 | [phase 20](chokepoint_phase20_kickoff.md) | Grain for the rest of the world: harvests and silos outside the US (drafted, awaiting review) |

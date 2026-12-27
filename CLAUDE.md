@@ -2121,6 +2121,7 @@ Why japan's tank is the one that serves both is not measured.
 **Phase 19 was CLOSED at this finding (the human, 2026-12-27); its drafted
 M88 to M90 were struck. Contracts are NOT in the engine or the dataset and
 stay a probe.** Exposure plus fear explains that japan holds some stock of
-its own (about a quarter of the observed 4.803 Mt), not how much. No phase
-is scoped; the next milestone number is M91.
+its own (about a quarter of the observed 4.803 Mt), not how much. Phase 20
+(grain for the rest of the world, M91 to M94) is scoped in
+`docs/kickoffs/chokepoint_phase20_kickoff.md`.
 
