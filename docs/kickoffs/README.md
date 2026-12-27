@@ -30,4 +30,4 @@ build followed the revision.
 | 16 | [phase 16](chokepoint_phase16_kickoff.md) | Risk aversion and the objective |
 | 17 | [phase 17](chokepoint_phase17_kickoff.md) | The nation as owner (closed after its probe; see the build log) |
 | 18 | [phase 18](chokepoint_phase18_kickoff.md) | The nation as holder: what would put stock in Japan's tank (closed after its probe; see the build log) |
-| 19 | [phase 19](chokepoint_phase19_kickoff.md) | Exposure: who actually buys from whom (drafted, awaiting review) |
+| 19 | [phase 19](chokepoint_phase19_kickoff.md) | Exposure: who actually buys from whom (closed after its probes, M88 to M90 struck; see the build log) |

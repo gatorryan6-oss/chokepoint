@@ -40,6 +40,16 @@ Entry format:
   measure why the hedge pins it and foresight does not. M86, M86.5 pushed
   (6290a14); M87's two commits are local, NOT pushed. The human KEPT the
   ceiling rule (2026-12-27). Study items for Phases 17 and 18 still owed.
+- **PHASE 19 IS CLOSED AT THE FINDING (the human, 2026-12-27, at M87.5's
+  stop).** M88 to M90 as drafted in the Phase 19 brief are STRUCK, unbuilt:
+  contracts stay a probe (`tools/m87_contracts.py`, `tools/m87_probe.py`,
+  `tools/m87_why.py`) and are NOT in the engine or the dataset. The
+  finding: real exposure plus fear gives japan a reason to hold some stock
+  of its own (1.1 to 1.6 Mt, about a quarter of the observed 4.803), worth
+  at most 1.42 a year; it explains the address, not the level. M86 to
+  M87.5 are pushed. No phase is scoped. The next milestone number is M91
+  (a struck number is not reused). Study items for Phases 17, 18 and 19
+  are owed; the queue is at its cap and needs his prunes.
 - **M86 AND M86.5 ARE DONE (2026-12-27) AND ARE A STOP FOR THE HUMAN.**
   Phase 19 is open. Both sides of the LNG ledger read GIIGNL's trade
   matrix, netted cell by cell; the slack is 26.2 Mt of SOURCED spare.
@@ -8780,3 +8790,21 @@ human's confirmation before the next phase is scoped.**
 - Decisions: none.
 
 - Verification: 374 passed, 0 failed, 5 skipped (379 tests, `tools/run_suite.py`, 233 s); `verify.py --restart` PASS.
+
+## Phase 19 closed (2026-12-27)
+
+- Decisions: the human closed Phase 19 at M87.5's finding. M88 (the
+  mechanism), M89 (the data and the re-run) and M90 (on screen) are
+  struck, unbuilt. Contracts stay instrumentation; `VALID_OPS` stays 8;
+  the dataset carries no contract.
+- What the phase leaves: the LNG ledger closed on one netted table (M86,
+  M86.5); japan's address weakly CHOSEN under the hedge once its real
+  Gulf contracts are forced on, and a tie under foresight (M87); the
+  reason is the two futures, not scarcity of stock (M87.5).
+- Deferred / open, unmeasured: why japan's tank is the one that serves
+  both futures; why it holds 1.090 Mt across the hedge rows; the 20.0 Mt
+  of contracts with no lane to sit on; the level itself (4.803 Mt
+  observed, at most 1.6 reproduced). M86.5's three items stand.
+- Open bugs: none known.
+- Verification: no code or data changed since M87.5's run (374 passed, 0
+  failed, 5 skipped); `verify.py` PASS.

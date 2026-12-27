@@ -2118,6 +2118,9 @@ year). **Read a future as the shared months PLUS its branch**: the block
 split shuffles cost between them by tie, the path does not. With one future
 some other tank always does as well; with two, none is as good in both.
 Why japan's tank is the one that serves both is not measured.
-**Contracts are not in the engine or the dataset.** Whether they go in
-(M88) is the human's choice at this stop.
+**Phase 19 was CLOSED at this finding (the human, 2026-12-27); its drafted
+M88 to M90 were struck. Contracts are NOT in the engine or the dataset and
+stay a probe.** Exposure plus fear explains that japan holds some stock of
+its own (about a quarter of the observed 4.803 Mt), not how much. No phase
+is scoped; the next milestone number is M91.
 
