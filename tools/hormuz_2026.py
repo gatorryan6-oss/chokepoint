@@ -399,6 +399,8 @@ def strait_mix(world, scn):
                                  for c in sorted(world.commodities)},
             "total_in_window_mt": sum(per.values()),
             "per_shocked_month_mt": sum(per.values()) / months,
+            "unmet_in_window_mt": sum(r["volume"] for r in sol.period_shortages
+                                      if lo <= r["month"] <= hi),
             "min_utilization": min(util) if util else None,
             "max_utilization": max(util) if util else None,
             "stores_that_drew_mt": dict(sorted(drew.items(),
@@ -422,9 +424,17 @@ def strait_mix(world, scn):
     #
     # So the spread is taken over BINDING cases only, and the non-binding
     # ones are named rather than quietly averaged in.
+    #
+    # TIGHTENED AT M93: "binds" used to mean above 99%. The US-release case
+    # rose from 97.7% to 99.46% of the ceiling, 0.11 Mt of it unused, and was
+    # counted as full. Full now means full. That makes the spread close to
+    # true by construction, so the claim that CAN fail is carried separately:
+    # a case where somebody goes short must be using the whole strait.
     binding = [r for r in rows
                if r["min_utilization"] is not None
-               and r["min_utilization"] > 0.99]
+               and r["min_utilization"] > 1 - 1e-6]
+    short_with_room = [r["case"] for r in rows
+                       if r["unmet_in_window_mt"] > 1e-6 and r not in binding]
     slack = [r["case"] for r in rows if r not in binding]
     totals = [r["total_in_window_mt"] for r in binding]
     spread = (max(totals) - min(totals)) if len(totals) > 1 else 0.0
@@ -434,12 +444,13 @@ def strait_mix(world, scn):
         "binding_cases": [r["case"] for r in binding],
         "non_binding_cases": slack,
         "total_spread_mt": spread,
+        "short_with_room_in_the_strait": short_with_room,
         "total_spread_all_cases_mt": (
             max(r["total_in_window_mt"] for r in rows)
             - min(r["total_in_window_mt"] for r in rows)),
         "condition_note": (
             "the spread is over cases where the ceiling binds in EVERY "
-            "month (min_utilization > 0.99). A case listed in "
+            "month (min_utilization is 1). A case listed in "
             "non_binding_cases has slack somewhere in the window, so the "
             "identity says nothing about it — see DATA_NOTES M57."),
         "verdict": ("the ceiling pins the total and storage picks the mix"

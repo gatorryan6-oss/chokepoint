@@ -74,12 +74,12 @@
   "rows": [
    {
     "world": "no contracts",
-    "bill": 36338.40216714815,
+    "bill": 38828.6499589715,
     "cost_of_contracts": 0.0,
     "share_of_bill": 0.0,
     "unmet_mt": 0,
-    "worst_chokepoint": "malacca",
-    "worst_utilization": 0.5708897847732385,
+    "worst_chokepoint": "hormuz",
+    "worst_utilization": 0.5671749789111761,
     "japan_lng_through_the_strait_mt": 0.0,
     "japan_lng_total_mt": 61.39999999999999,
     "japan_lng_price": 35.114622124815625,
@@ -92,51 +92,51 @@
    },
    {
     "world": "japan-only",
-    "bill": 36391.35518715496,
-    "cost_of_contracts": 52.953020006803854,
-    "share_of_bill": 0.0014572192735176506,
+    "bill": 38881.60297897832,
+    "cost_of_contracts": 52.953020006818406,
+    "share_of_bill": 0.0013637615539755178,
     "unmet_mt": 0,
-    "worst_chokepoint": "malacca",
-    "worst_utilization": 0.5760901296435476,
+    "worst_chokepoint": "hormuz",
+    "worst_utilization": 0.5673312813403273,
     "japan_lng_through_the_strait_mt": 2.900000000000001,
     "japan_lng_total_mt": 69.40983767532921,
     "japan_lng_price": 33.42615923033974,
     "four_way": {
-     "freight_component": 47.035949905335656,
+     "freight_component": 47.035949350765804,
      "shortage_component": 0.0,
-     "carry_component": -1.5861587598919868e-09,
-     "relay_component": 5.917070103052538
+     "carry_component": -3.637978807091713e-12,
+     "relay_component": 5.91707065605442
     }
    },
    {
     "world": "world-wide",
-    "bill": 36621.402665389454,
-    "cost_of_contracts": 283.0004982413011,
-    "share_of_bill": 0.00778791805263107,
+    "bill": 39111.65045721282,
+    "cost_of_contracts": 283.00049824131565,
+    "share_of_bill": 0.007288445478798506,
     "unmet_mt": 0,
-    "worst_chokepoint": "malacca",
-    "worst_utilization": 0.5758303641028403,
+    "worst_chokepoint": "hormuz",
+    "worst_utilization": 0.5680751577786747,
     "japan_lng_through_the_strait_mt": 2.900000000000001,
     "japan_lng_total_mt": 67.86627303836786,
-    "japan_lng_price": 34.072610104915796,
+    "japan_lng_price": 34.07261010491579,
     "four_way": {
-     "freight_component": 266.51936546815887,
+     "freight_component": 266.5193652552789,
      "shortage_component": 0.0,
-     "carry_component": 4.845787771046162e-09,
-     "relay_component": 16.481132768298266
+     "carry_component": 3.637978807091713e-12,
+     "relay_component": 16.481132986031298
     }
    }
   ],
-  "seconds": 5.118539999937639
+  "seconds": 8.957466599997133
  },
  "foresight": {
-  "twin_bill": 37766.640443227705,
+  "twin_bill": 40263.579737751046,
   "twin_unmet_mt": 0,
   "rows": [
    {
     "world": "no contracts",
     "rule": "none",
-    "bill": 37766.640443227705,
+    "bill": 40263.579737751046,
     "cost_against_uncontracted_twin": 0.0,
     "unmet_mt": 0,
     "capped_unmet_mt": 0,
@@ -152,7 +152,7 @@
      "south_korea": 1.097
     },
     "japan_lng_through_the_strait_mt": 0.0,
-    "japan_cap_penalty": 7.275957614183426e-12,
+    "japan_cap_penalty": -7.275957614183426e-12,
     "address": "tie",
     "four_way_against_twin": {
      "freight_component": 0.0,
@@ -161,17 +161,17 @@
      "relay_component": 0.0
     },
     "cap_four_way": {
-     "freight_component": -7.585185812786222e-10,
+     "freight_component": 9.010727808345109e-08,
      "shortage_component": 0.0,
-     "carry_component": 1.1132215149700642e-09,
-     "relay_component": -3.4924596548080444e-10
+     "carry_component": 0.0,
+     "relay_component": -9.011273505166173e-08
     }
    },
    {
     "world": "japan-only, suspend",
     "rule": "none",
-    "bill": 37825.38584520214,
-    "cost_against_uncontracted_twin": 58.74540197443275,
+    "bill": 40322.3251397255,
+    "cost_against_uncontracted_twin": 58.74540197445458,
     "unmet_mt": 0,
     "capped_unmet_mt": 0,
     "japan_seam_mt": 0.0,
@@ -188,10 +188,10 @@
     "japan_cap_penalty": 0.0,
     "address": "tie",
     "four_way_against_twin": {
-     "freight_component": 52.13545471814177,
+     "freight_component": 52.13545404029719,
      "shortage_component": 0.0,
-     "carry_component": -1.1714291758835316e-09,
-     "relay_component": 6.60994725746059
+     "carry_component": -3.637978807091713e-12,
+     "relay_component": 6.609947934161028
     },
     "cap_four_way": {
      "freight_component": 0.0,
@@ -203,8 +203,8 @@
    {
     "world": "japan-only, prorata",
     "rule": "none",
-    "bill": 37832.698854411465,
-    "cost_against_uncontracted_twin": 66.05841118375974,
+    "bill": 40329.67990417686,
+    "cost_against_uncontracted_twin": 66.10016642581468,
     "unmet_mt": 0,
     "capped_unmet_mt": 0,
     "japan_seam_mt": 0.0,
@@ -218,26 +218,26 @@
      "south_korea": 1.097
     },
     "japan_lng_through_the_strait_mt": 2.0858733333333337,
-    "japan_cap_penalty": 7.275957614183426e-12,
+    "japan_cap_penalty": 0.0,
     "address": "tie",
     "four_way_against_twin": {
-     "freight_component": 52.19886822391163,
+     "freight_component": 52.631651391007836,
      "shortage_component": 0.0,
-     "carry_component": -8.792532714593108,
-     "relay_component": 22.652075674439402
+     "carry_component": -8.714326992005226,
+     "relay_component": 22.182842026813887
     },
     "cap_four_way": {
-     "freight_component": 1.5170371625572443e-09,
+     "freight_component": 0.0,
      "shortage_component": 0.0,
-     "carry_component": -2.2118911147117615e-09,
-     "relay_component": 7.021299097687006e-10
+     "carry_component": 0.0,
+     "relay_component": 0.0
     }
    },
    {
     "world": "world-wide, suspend",
     "rule": "none",
-    "bill": 38006.69991909502,
-    "cost_against_uncontracted_twin": 240.05947586731781,
+    "bill": 40503.639213618415,
+    "cost_against_uncontracted_twin": 240.05947586736875,
     "unmet_mt": 0,
     "capped_unmet_mt": 0,
     "japan_seam_mt": 1.9690901720599798,
@@ -255,23 +255,23 @@
     "japan_cap_penalty": 0.0,
     "address": "tie",
     "four_way_against_twin": {
-     "freight_component": 224.16932860653287,
+     "freight_component": 224.16932759492374,
      "shortage_component": 0.0,
-     "carry_component": 5.4060365073382854e-09,
-     "relay_component": 15.890147255377087
+     "carry_component": 3.637978807091713e-12,
+     "relay_component": 15.890148272443184
     },
     "cap_four_way": {
-     "freight_component": 1.418811734765768e-10,
+     "freight_component": 2.2650056052953005e-08,
      "shortage_component": 0.0,
-     "carry_component": -2.0372681319713593e-10,
-     "relay_component": 6.184563972055912e-11
+     "carry_component": 0.0,
+     "relay_component": -2.2650056052953005e-08
     }
    },
    {
     "world": "world-wide, suspend",
     "rule": "lane s=0",
-    "bill": 38859.01016635279,
-    "cost_against_uncontracted_twin": 1092.3697231250844,
+    "bill": 41356.342064576194,
+    "cost_against_uncontracted_twin": 1092.7623268251482,
     "unmet_mt": 0,
     "capped_unmet_mt": 0,
     "japan_seam_mt": 0.9666666666666655,
@@ -288,23 +288,23 @@
     "japan_cap_penalty": 30.832493982903543,
     "address": "CHOSEN",
     "four_way_against_twin": {
-     "freight_component": 249.80259003468927,
+     "freight_component": 253.43871792993195,
      "shortage_component": 0.0,
-     "carry_component": 291.10026885179104,
-     "relay_component": 551.4668642386023
+     "carry_component": 291.7489738405784,
+     "relay_component": 547.5746350546397
     },
     "cap_four_way": {
-     "freight_component": 4.827341635153061,
+     "freight_component": 4.827341581249129,
      "shortage_component": 0.0,
-     "carry_component": 1.4046098301187158,
-     "relay_component": 24.600542517633585
+     "carry_component": 1.4046098268627247,
+     "relay_component": 24.60054257478987
     }
    },
    {
     "world": "world-wide, suspend",
     "rule": "lane s=0.35",
-    "bill": 38010.30036163862,
-    "cost_against_uncontracted_twin": 243.65991841091454,
+    "bill": 40507.239656162,
+    "cost_against_uncontracted_twin": 243.65991841095092,
     "unmet_mt": 0,
     "capped_unmet_mt": 0,
     "japan_seam_mt": 1.3729382075913255,
@@ -319,26 +319,26 @@
      "south_korea": 1.693
     },
     "japan_lng_through_the_strait_mt": 1.9333333333333336,
-    "japan_cap_penalty": 7.275957614183426e-12,
+    "japan_cap_penalty": 0.0,
     "address": "tie",
     "four_way_against_twin": {
-     "freight_component": 229.91067343948635,
+     "freight_component": 229.9106720850341,
      "shortage_component": 0.0,
-     "carry_component": -5.456968210637569e-10,
-     "relay_component": 13.749244971972075
+     "carry_component": 3.637978807091713e-12,
+     "relay_component": 13.74924632591501
     },
     "cap_four_way": {
-     "freight_component": 1.3769749784842134e-09,
+     "freight_component": 4.530011210590601e-08,
      "shortage_component": 0.0,
-     "carry_component": -2.000888343900442e-09,
-     "relay_component": 6.330083124339581e-10
+     "carry_component": 0.0,
+     "relay_component": -4.530011210590601e-08
     }
    },
    {
     "world": "world-wide, prorata",
     "rule": "none",
-    "bill": 38127.63612825479,
-    "cost_against_uncontracted_twin": 360.9956850270828,
+    "bill": 40624.983443178135,
+    "cost_against_uncontracted_twin": 361.4037054270884,
     "unmet_mt": 0,
     "capped_unmet_mt": 0,
     "japan_seam_mt": 1.2134147043609123,
@@ -353,26 +353,26 @@
      "south_korea": 1.097
     },
     "japan_lng_through_the_strait_mt": 2.0858733333333337,
-    "japan_cap_penalty": 0.0,
+    "japan_cap_penalty": 1.4551915228366852e-11,
     "address": "tie",
     "four_way_against_twin": {
-     "freight_component": 245.2475922603844,
+     "freight_component": 248.89913707274354,
      "shortage_component": 0.0,
-     "carry_component": -141.46135699302977,
-     "relay_component": 257.20944975972816
+     "carry_component": -140.8126519920006,
+     "relay_component": 253.3172203463473
     },
     "cap_four_way": {
-     "freight_component": 3.80168785341084e-10,
+     "freight_component": -4.850044206250459e-07,
      "shortage_component": 0.0,
-     "carry_component": -5.529727786779404e-10,
-     "relay_component": 1.709850039333105e-10
+     "carry_component": 0.0,
+     "relay_component": 4.850189725402743e-07
     }
    },
    {
     "world": "world-wide, prorata",
     "rule": "lane s=0",
-    "bill": 38927.098825390116,
-    "cost_against_uncontracted_twin": 1160.458382162411,
+    "bill": 41425.09484531349,
+    "cost_against_uncontracted_twin": 1161.5151075624453,
     "unmet_mt": 0,
     "capped_unmet_mt": 0,
     "japan_seam_mt": 0.8141266666666658,
@@ -386,26 +386,26 @@
      "south_korea": 2.95
     },
     "japan_lng_through_the_strait_mt": 2.0858733333333337,
-    "japan_cap_penalty": 39.342413827784185,
+    "japan_cap_penalty": 39.34241382779146,
     "address": "CHOSEN",
     "four_way_against_twin": {
-     "freight_component": 259.55223360368836,
+     "freight_component": 263.2037789565529,
      "shortage_component": 0.0,
-     "carry_component": 262.2088885476187,
-     "relay_component": 638.6972600111039
+     "carry_component": 263.5062985337827,
+     "relay_component": 634.8050300721115
     },
     "cap_four_way": {
-     "freight_component": 8.246140219376684,
+     "freight_component": 8.246139789620429,
      "shortage_component": 0.0,
-     "carry_component": -43.94316527422052,
-     "relay_component": 75.03943888262438
+     "carry_component": -43.943165272226906,
+     "relay_component": 75.03943931039976
     }
    },
    {
     "world": "world-wide, prorata",
     "rule": "lane s=0.35",
-    "bill": 38132.237805844394,
-    "cost_against_uncontracted_twin": 365.59736261668877,
+    "bill": 40629.5851207678,
+    "cost_against_uncontracted_twin": 366.0053830167526,
     "unmet_mt": 0,
     "capped_unmet_mt": 0,
     "japan_seam_mt": 1.334803207591325,
@@ -420,59 +420,59 @@
      "south_korea": 1.714
     },
     "japan_lng_through_the_strait_mt": 2.0858733333333337,
-    "japan_cap_penalty": 7.275957614183426e-12,
+    "japan_cap_penalty": -7.275957614183426e-12,
     "address": "tie",
     "four_way_against_twin": {
-     "freight_component": 252.40060837551755,
+     "freight_component": 256.0521524008818,
      "shortage_component": 0.0,
-     "carry_component": -141.46135698894795,
-     "relay_component": 254.65811123011736
+     "carry_component": -140.81265199199697,
+     "relay_component": 250.76588260786957
     },
     "cap_four_way": {
-     "freight_component": 1.8517312128096819e-09,
+     "freight_component": 1.807075022952631e-07,
      "shortage_component": 0.0,
-     "carry_component": -2.699380274862051e-09,
-     "relay_component": 8.549250196665525e-10
+     "carry_component": 0.0,
+     "relay_component": -1.8071295926347375e-07
     }
    }
   ],
-  "seconds": 18.695396000053734
+  "seconds": 41.027317399857566
  },
  "hedge": {
   "p": 0.16362,
-  "twin_bill": 36796.54447050182,
+  "twin_bill": 39292.0682670383,
   "rows": [
    {
     "world": "no contracts",
     "rule": "none",
-    "expected_bill": 36796.54447050182,
+    "expected_bill": 39292.0682670383,
     "cost_against_uncontracted_twin": 0.0,
     "event_unmet_mt": 0.0,
     "quiet_unmet_mt": 0.0,
     "japan_seam_mt": 0.0,
-    "world_lng_seam_mt": 4.568524169824808,
+    "world_lng_seam_mt": 4.649679265521022,
     "seam_by_node": {
      "argentina": 0.05,
-     "europe_nw": 0.937,
-     "india": 0.733,
+     "europe_nw": 1.018,
+     "india": 0.814,
      "mexico": 0.017,
      "south_korea": 1.097,
-     "southeast_asia": 1.409,
+     "southeast_asia": 1.328,
      "united_kingdom": 0.325
     },
-    "japan_cap_penalty": -5.093170329928398e-11,
+    "japan_cap_penalty": -7.275957614183426e-12,
     "cap_penalty_by_block_unweighted": {
      "shared_months_1_2": 0.0,
      "quiet_branch": 0.0,
-     "event_branch": 0.0
+     "event_branch": 8.731149137020111e-11
     },
     "address": "tie"
    },
    {
     "world": "japan-only, suspend",
     "rule": "none",
-    "expected_bill": 36848.37906172817,
-    "cost_against_uncontracted_twin": 51.834591226346674,
+    "expected_bill": 39343.90250931399,
+    "cost_against_uncontracted_twin": 51.834242275690485,
     "event_unmet_mt": 0.0,
     "quiet_unmet_mt": 0.0,
     "japan_seam_mt": 0.182,
@@ -488,19 +488,19 @@
      "southeast_asia": 0.256,
      "united_kingdom": 0.325
     },
-    "japan_cap_penalty": 0.0564503209097893,
+    "japan_cap_penalty": 0.056450320917065255,
     "cap_penalty_by_block_unweighted": {
-     "shared_months_1_2": 0.12132193481738796,
-     "quiet_branch": -0.12132193481374998,
-     "event_branch": 0.22368674934841692
+     "shared_months_1_2": 0.12132193481647846,
+     "quiet_branch": -0.12132193481738796,
+     "event_branch": 0.22368674939934863
     },
     "address": "CHOSEN"
    },
    {
     "world": "japan-only, prorata",
     "rule": "none",
-    "expected_bill": 36848.56000889587,
-    "cost_against_uncontracted_twin": 52.01553839404369,
+    "expected_bill": 39344.08345648173,
+    "cost_against_uncontracted_twin": 52.01518944342388,
     "event_unmet_mt": 0.0,
     "quiet_unmet_mt": 0.0,
     "japan_seam_mt": 0.182,
@@ -516,19 +516,19 @@
      "southeast_asia": 0.218,
      "united_kingdom": 0.325
     },
-    "japan_cap_penalty": 0.05645032089523738,
+    "japan_cap_penalty": 0.05645032093161717,
     "cap_penalty_by_block_unweighted": {
      "shared_months_1_2": 0.12132193481738796,
      "quiet_branch": -0.12132193481738796,
-     "event_branch": 0.22368674934841692
+     "event_branch": 0.22368674940662459
     },
     "address": "CHOSEN"
    },
    {
     "world": "world-wide, suspend",
     "rule": "none",
-    "expected_bill": 37070.26495047864,
-    "cost_against_uncontracted_twin": 273.7204799768151,
+    "expected_bill": 39565.13969306451,
+    "cost_against_uncontracted_twin": 273.07142602621025,
     "event_unmet_mt": 0.0,
     "quiet_unmet_mt": 0.0,
     "japan_seam_mt": 1.09,
@@ -536,87 +536,92 @@
     "seam_by_node": {
      "argentina": 0.05,
      "brazil": 0.1,
-     "china": 0.207,
      "europe_med": 0.328,
-     "europe_nw": 1.487,
+     "europe_nw": 1.045,
      "india": 0.683,
      "japan": 1.09,
      "mexico": 0.017,
      "north_africa": 0.233,
-     "south_korea": 1.097,
-     "southeast_asia": 0.558
+     "south_korea": 1.305,
+     "southeast_asia": 0.558,
+     "united_kingdom": 0.442
     },
-    "japan_cap_penalty": 0.4632565547799459,
+    "japan_cap_penalty": 0.46325655476539396,
     "cap_penalty_by_block_unweighted": {
-     "shared_months_1_2": 0.7703553151986853,
-     "quiet_branch": -0.7703553151950473,
-     "event_branch": 2.060940093586396
+     "shared_months_1_2": -1.544202883485923,
+     "quiet_branch": 1.544202883487742,
+     "event_branch": 4.375498292371049
     },
     "address": "CHOSEN"
    },
    {
     "world": "world-wide, suspend",
     "rule": "lane s=0",
-    "expected_bill": 37372.8728630891,
-    "cost_against_uncontracted_twin": 576.3283925872747,
+    "expected_bill": 39869.18980333277,
+    "cost_against_uncontracted_twin": 577.121536294464,
     "event_unmet_mt": 0.0,
     "quiet_unmet_mt": 0.0,
     "japan_seam_mt": 0.483,
-    "world_lng_seam_mt": 7.127652540299136,
+    "world_lng_seam_mt": 7.127652540299138,
     "seam_by_node": {
-     "china": 1.689,
+     "china": 1.431,
      "europe_med": 1.612,
      "europe_nw": 0.57,
      "india": 0.683,
      "japan": 0.483,
      "south_korea": 1.647,
+     "southeast_asia": 0.258,
      "united_kingdom": 0.442
     },
-    "japan_cap_penalty": 0.6639198119519278,
+    "japan_cap_penalty": 0.6639198119082721,
     "cap_penalty_by_block_unweighted": {
-     "shared_months_1_2": -0.3943966454698966,
-     "quiet_branch": 1.6418316454728483,
-     "event_branch": -1.9244511323086044
+     "shared_months_1_2": 0.6571883333335791,
+     "quiet_branch": 0.5902466666702821,
+     "event_branch": -2.9760361111548264
     },
     "address": "CHOSEN"
    },
    {
     "world": "world-wide, suspend",
     "rule": "lane s=0.35",
-    "expected_bill": 37072.166822360174,
-    "cost_against_uncontracted_twin": 275.62235185835016,
+    "expected_bill": 39567.04156494597,
+    "cost_against_uncontracted_twin": 274.97329790766526,
     "event_unmet_mt": 0.0,
     "quiet_unmet_mt": 0.0,
-    "japan_seam_mt": 1.09,
-    "world_lng_seam_mt": 5.851857498854349,
+    "japan_seam_mt": 0.647,
+    "world_lng_seam_mt": 5.85185749885435,
     "seam_by_node": {
-     "brazil": 0.15,
+     "argentina": 0.05,
+     "brazil": 0.1,
      "china": 0.207,
-     "europe_med": 0.562,
-     "europe_nw": 1.487,
+     "europe_med": 0.328,
+     "europe_nw": 1.045,
      "india": 0.683,
-     "japan": 1.09,
+     "japan": 0.647,
      "mexico": 0.017,
+     "north_africa": 0.233,
      "south_korea": 1.097,
-     "southeast_asia": 0.558
+     "southeast_asia": 0.558,
+     "turkey": 0.443,
+     "united_kingdom": 0.442
     },
-    "japan_cap_penalty": 0.44525380123377545,
+    "japan_cap_penalty": 0.44525380137201864,
     "cap_penalty_by_block_unweighted": {
-     "shared_months_1_2": -0.32898610784377524,
-     "quiet_branch": 0.7294977233323152,
-     "event_branch": 1.0029495371127268
+     "shared_months_1_2": -0.7631503578431875,
+     "quiet_branch": 1.163661973332637,
+     "event_branch": 1.437113787214912
     },
     "address": "CHOSEN"
    },
    {
     "world": "world-wide, prorata",
     "rule": "none",
-    "expected_bill": 37072.656599013746,
-    "cost_against_uncontracted_twin": 276.1121285119225,
+    "expected_bill": 39567.533864080084,
+    "cost_against_uncontracted_twin": 275.4655970417807,
     "event_unmet_mt": 0.0,
     "quiet_unmet_mt": 0.0,
     "japan_seam_mt": 1.09,
-    "world_lng_seam_mt": 5.7778488513515995,
+    "world_lng_seam_mt": 5.777848840195528,
     "seam_by_node": {
      "argentina": 0.05,
      "brazil": 0.026,
@@ -630,70 +635,75 @@
      "southeast_asia": 0.558,
      "united_kingdom": 0.442
     },
-    "japan_cap_penalty": 0.4632565547944978,
+    "japan_cap_penalty": 0.4632565547799459,
     "cap_penalty_by_block_unweighted": {
-     "shared_months_1_2": -1.5442028657826086,
-     "quiet_branch": 1.5442028753423074,
-     "event_branch": 4.375498225672345
+     "shared_months_1_2": -1.544202916280483,
+     "quiet_branch": 1.54420289857444,
+     "event_branch": 4.375498415669426
     },
     "address": "CHOSEN"
    },
    {
     "world": "world-wide, prorata",
     "rule": "lane s=0",
-    "expected_bill": 37374.03195181032,
-    "cost_against_uncontracted_twin": 577.4874813084971,
+    "expected_bill": 39870.348892054026,
+    "cost_against_uncontracted_twin": 578.2806250157228,
     "event_unmet_mt": 0.0,
     "quiet_unmet_mt": 0.0,
     "japan_seam_mt": 0.407,
     "world_lng_seam_mt": 6.877190981563928,
     "seam_by_node": {
-     "china": 1.852,
+     "china": 1.635,
      "europe_med": 1.476,
      "europe_nw": 0.457,
      "india": 0.683,
      "japan": 0.407,
      "south_korea": 1.56,
+     "southeast_asia": 0.218,
      "united_kingdom": 0.442
     },
-    "japan_cap_penalty": 0.6767194110580022,
+    "japan_cap_penalty": 0.6767194109925185,
     "cap_penalty_by_block_unweighted": {
-     "shared_months_1_2": -3.2956600172146864,
-     "quiet_branch": 2.1483161549003853,
-     "event_branch": 13.296484308659274
+     "shared_months_1_2": -2.730745218048469,
+     "quiet_branch": 1.5834013557287108,
+     "event_branch": 12.731569509480323
     },
     "address": "CHOSEN"
    },
    {
     "world": "world-wide, prorata",
     "rule": "lane s=0.35",
-    "expected_bill": 37074.551083634535,
-    "cost_against_uncontracted_twin": 278.0066131327112,
+    "expected_bill": 39569.42834870082,
+    "cost_against_uncontracted_twin": 277.3600816625185,
     "event_unmet_mt": 0.0,
     "quiet_unmet_mt": 0.0,
-    "japan_seam_mt": 1.09,
-    "world_lng_seam_mt": 5.777848831550505,
+    "japan_seam_mt": 0.647,
+    "world_lng_seam_mt": 5.777848831550504,
     "seam_by_node": {
-     "brazil": 0.15,
-     "china": 0.121,
-     "europe_med": 0.562,
-     "europe_nw": 1.413,
+     "argentina": 0.05,
+     "brazil": 0.026,
+     "china": 0.182,
+     "europe_med": 0.328,
+     "europe_nw": 1.045,
      "india": 0.683,
-     "japan": 1.09,
+     "japan": 0.647,
      "mexico": 0.017,
-     "south_korea": 1.184,
-     "southeast_asia": 0.558
+     "north_africa": 0.233,
+     "south_korea": 1.122,
+     "southeast_asia": 0.558,
+     "turkey": 0.443,
+     "united_kingdom": 0.442
     },
-    "japan_cap_penalty": 0.37838154586643213,
+    "japan_cap_penalty": 0.37838154598284746,
     "cap_penalty_by_block_unweighted": {
-     "shared_months_1_2": -1.4628167599094013,
-     "quiet_branch": 1.4628167599075823,
-     "event_branch": 3.77537968544857
+     "shared_months_1_2": -1.7851315616671855,
+     "quiet_branch": 1.785131561668095,
+     "event_branch": 4.097694487252738
     },
     "address": "CHOSEN"
    }
   ],
-  "seconds": 56.75057619996369
+  "seconds": 109.88237650017254
  },
  "how_much_is_pinned": {
   "world": "world-wide, suspend; the hedge at the committed implied fear",
@@ -702,7 +712,7 @@
    {
     "pin": "cap",
     "level_mt": 0.0,
-    "cost": 0.4632565547799459,
+    "cost": 0.46325655476539396,
     "japan_seam_mt": 0.0,
     "world_lng_seam_mt": 5.851857498854349
    },
@@ -725,7 +735,7 @@
     "level_mt": 0.8175000000000001,
     "cost": 0.08466165402205661,
     "japan_seam_mt": 0.818,
-    "world_lng_seam_mt": 5.85185749885435
+    "world_lng_seam_mt": 5.851857498854348
    },
    {
     "pin": "cap",
@@ -751,34 +761,34 @@
    {
     "pin": "floor",
     "level_mt": 1.5,
-    "cost": 0.8382634945519385,
+    "cost": 0.8382634945373866,
     "japan_seam_mt": 1.5,
     "world_lng_seam_mt": 5.851857498854349
    },
    {
     "pin": "floor",
     "level_mt": 2.0,
-    "cost": 2.1691275722405408,
+    "cost": 2.169127572233265,
     "japan_seam_mt": 2.0,
     "world_lng_seam_mt": 5.996001791263025
    },
    {
     "pin": "floor",
     "level_mt": 3.0,
-    "cost": 6.674351606008713,
+    "cost": 6.674351606015989,
     "japan_seam_mt": 3.0,
     "world_lng_seam_mt": 6.521001791263025
    },
    {
     "pin": "floor",
     "level_mt": 4.803,
-    "cost": 21.189038631200674,
+    "cost": 21.18903863125888,
     "japan_seam_mt": 4.803,
-    "world_lng_seam_mt": 6.942852827621149
+    "world_lng_seam_mt": 6.94285282762115
    }
   ],
   "note": "added after the first run; a measurement, not a prediction",
-  "seconds": 32.65871690004133
+  "seconds": 70.3973642999772
  },
  "re_extraction": {
   "target_mt": 4.803,
@@ -817,11 +827,11 @@
   "moved_by": -0.06513367187499998,
   "at_the_new_p": {
    "japan_seam_mt": 0.197,
-   "world_lng_seam_mt": 4.810190761766323,
-   "japan_cap_penalty": 0.026034616988908965,
+   "world_lng_seam_mt": 4.810190694899251,
+   "japan_cap_penalty": 0.026034616930701304,
    "address": "tie"
   },
-  "seconds": 64.26785210007802
+  "seconds": 107.14852080005221
  },
  "verdicts": {
   "1_contracted_baseline_healthy": true,
@@ -854,16 +864,16 @@
    "world-wide, prorata / lane s=0 (hedge)",
    "world-wide, prorata / lane s=0.35 (hedge)"
   ],
-  "worst_cap_penalty_contracts_alone": 0.4632565547944978
+  "worst_cap_penalty_contracts_alone": 0.4632565547799459
  },
  "readings": {
   "the_address": "NOT A TIE UNDER THE HEDGE, for the first time in the project. With world-wide contracts japan's tank holds 1.090 Mt and that level is pinned from both sides: capping it at zero costs 0.4633 a year in expectation, forcing it up to 1.5 Mt costs 0.8383, and forcing the observed 4.803 Mt costs 21.19.",
-  "how_strong": "WEAK. 0.4633 on a bill of 37070 is 0.0012%. The event branch alone costs 2.06 more with the tank capped: a freight difference, toy row D, not a shortage. Nobody goes short in any cell.",
+  "how_strong": "WEAK. 0.4633 on a bill of 39565 is 0.0012%. The event branch alone costs 4.38 more with the tank capped: a freight difference, toy row D, not a shortage. Nobody goes short in any cell.",
   "how_much_of_the_observation": "1.090 Mt of the observed 4.803, about 23%. Exposure explains that japan holds SOME stock of its own; it does not explain the level.",
-  "foresight": "Under foresight contracts alone leave the address an exact tie (worst penalty 7.3e-12). WHY the hedge pins it and foresight does not is NOT MEASURED.",
+  "foresight": "Under foresight contracts alone leave the address an exact tie (worst penalty 1.5e-11). WHY the hedge pins it and foresight does not is NOT MEASURED.",
   "the_strong_form": "Contracts plus no buying above normal (lane s=0): chosen under foresight too, penalty 30.83, japan holding 0.967 Mt, which is the suspended contract cargo (2.9 Mt a year x 4 of 12 months = 0.967).",
   "the_implied_fear": "On the contracted world the fear that reproduces the target is 0.0985, against 0.1636 on the uncontracted one. AT that fear japan holds 0.197 Mt and the cap costs 0.0260, which is UNDER the committed tie threshold (1e-6 of the bill) and far above solver noise (1e-11). The preference scales with the fear.",
   "caveats": "Contracts are ratable, lower bounds only, and cover 168.2 of 188.2 Mt (the rest has no direct lane; oman to japan, 1.6 Mt, is one). GIIGNL's 7.1 Mt 'Middle East' for japan includes 3.0 from Oman, outside the strait: the real exposure is 4.2 Mt, 2.9 on contract. World seam totals at a fear are M85's knife edge; quote costs."
  },
- "seconds": 177.56293909996748
+ "seconds": 337.59450670005754
 }

@@ -1,0 +1,369 @@
+{
+ "what": "m93_rerun.py - the M93 grain round, before and after, scored against the",
+ "round": "M93, 2026-12-27: grain netted to the modelled world on USDA 2025/26, seven counted silos with harvest seasons",
+ "source": "data/m93_staging/psd_net.json",
+ "expectations": "snapshots/pre_m93/EXPECTATIONS.md (commit 959a99c, before the regeneration)",
+ "regenerate": "python tools/m93_rerun.py",
+ "rows": [
+  {
+   "headline": "baseline bill",
+   "file": "current.json",
+   "before": 36338.40216714816,
+   "after": 38828.64995897153,
+   "change": 2490.247791823371,
+   "prediction": "no row: seen before the predictions were written",
+   "held": null
+  },
+  {
+   "headline": "strait total, spread across the binding storage cases (Mt)",
+   "file": "hormuz_2026_scorecard.json",
+   "before": 0.0,
+   "after": 0.0,
+   "change": 0.0,
+   "prediction": "row 1: the strait identity holds (first read 0.1099: the tool counted a strait 99.46% full as full; the tool now requires 100%)",
+   "held": true
+  },
+  {
+   "headline": "south_korea's gas mandate (Mt)",
+   "file": "national_scorecard.json",
+   "before": 1.0973,
+   "after": 1.0973,
+   "change": 0.0,
+   "prediction": "row 2: does not move",
+   "held": true
+  },
+  {
+   "headline": "value of foresight, 2026 window (Mt unmet)",
+   "file": "foresight_scorecard.json",
+   "before": 26.2539,
+   "after": 26.6079,
+   "change": 0.3539999999999992,
+   "prediction": "row 3: between 22 and 31",
+   "held": true
+  },
+  {
+   "headline": "implied fear (p)",
+   "file": "fear_scorecard.json",
+   "before": 0.16362,
+   "after": 0.16362,
+   "change": 0.0,
+   "prediction": "row 4: between 0.13 and 0.20",
+   "held": true
+  },
+  {
+   "headline": "foresight LNG pre-build at the seam (Mt)",
+   "file": "location_trial.json",
+   "before": 11.623528295320217,
+   "after": 11.623528295320217,
+   "change": 0.0,
+   "prediction": "row 5: moves by under 0.5",
+   "held": true
+  },
+  {
+   "headline": "cost of pinning japan under foresight",
+   "file": "location_trial.json",
+   "before": 1.185590763023356,
+   "after": 1.185590763001528,
+   "change": -2.1827872842550278e-11,
+   "prediction": "row 6: under 5",
+   "held": true
+  },
+  {
+   "headline": "duration asymmetry (too short over too long)",
+   "file": "duration_scorecard.json",
+   "before": 17.802321701451433,
+   "after": 17.842876487353713,
+   "change": 0.040554785902280344,
+   "prediction": "row 7: stays above 10",
+   "held": true
+  },
+  {
+   "headline": "2022 largest unmet under any belief (Mt)",
+   "file": "duration_scorecard.json",
+   "before": 0,
+   "after": 0,
+   "change": 0,
+   "prediction": "row 7: still zero",
+   "held": true
+  },
+  {
+   "headline": "pooling premium",
+   "file": "national_ownership_scorecard.json",
+   "before": 58.72563547054597,
+   "after": 58.72563547051686,
+   "change": -2.9103830456733704e-11,
+   "prediction": "row 8: between 40 and 90",
+   "held": true
+  },
+  {
+   "headline": "pooling premium, four-way closure gap",
+   "file": "national_ownership_scorecard.json",
+   "before": 0.0,
+   "after": 1.8189894035458565e-12,
+   "change": 1.8189894035458565e-12,
+   "prediction": "row 8: closes to 1e-6",
+   "held": true
+  },
+  {
+   "headline": "implied rolling hazard",
+   "file": "rolling_scorecard.json",
+   "before": 0.059589843749999996,
+   "after": 0.05955078124999999,
+   "change": -3.9062500000006106e-05,
+   "prediction": "row 9: moves by under 0.003",
+   "held": true
+  },
+  {
+   "headline": "hormuz_closed unmet (Mt)",
+   "file": "stop_price_sweep.json",
+   "before": 396.7603999999999,
+   "after": 397.82239999999985,
+   "change": 1.061999999999955,
+   "prediction": "row 10: rises to between 397 and 408",
+   "held": true
+  },
+  {
+   "headline": "2022 gas backtest, LNG shed (Mt)",
+   "file": "tranche_sensitivity.json",
+   "before": 13.5606,
+   "after": 13.5606,
+   "change": 0.0,
+   "prediction": "row 11: moves by no more than 0.5",
+   "held": true
+  },
+  {
+   "headline": "japan's address under every rule (cells that are a tie, of 12)",
+   "file": "holder_probe.json",
+   "before": 12,
+   "after": 12,
+   "change": 0,
+   "prediction": "row 12: a tie in all twelve",
+   "held": true
+  },
+  {
+   "headline": "remembered or derived leaves in the census",
+   "file": "leverage_census.json",
+   "before": 31,
+   "after": 23,
+   "change": -8,
+   "prediction": "no row: recorded",
+   "held": null
+  },
+  {
+   "headline": "unmet when a four-month closure lands in months 1-4 (Mt)",
+   "file": "seasons_scorecard.json",
+   "before": 41.246,
+   "after": 41.6,
+   "change": 0.3539999999999992,
+   "prediction": "no row: recorded",
+   "held": null
+  },
+  {
+   "headline": "largest unmet of the other closure windows (Mt)",
+   "file": "seasons_scorecard.json",
+   "before": 0,
+   "after": 0,
+   "change": 0,
+   "prediction": "row 13: under 5",
+   "held": true
+  },
+  {
+   "headline": "months 1-4 is the worst window (1 = yes)",
+   "file": "seasons_scorecard.json",
+   "before": 1,
+   "after": 1,
+   "change": 0,
+   "prediction": "row 13: yes",
+   "held": true
+  },
+  {
+   "headline": "storage cases that go short with room left in the strait",
+   "file": "hormuz_2026_scorecard.json",
+   "before": 0,
+   "after": 0,
+   "change": 0,
+   "prediction": "row 1, the half that can fail (added at scoring)",
+   "held": true
+  },
+  {
+   "headline": "month the US grain silo is lowest",
+   "file": "seasons_scorecard.json",
+   "before": 8,
+   "after": 8,
+   "change": 0,
+   "prediction": "row 14: August",
+   "held": true
+  },
+  {
+   "headline": "US silo error, June 1 (%)",
+   "file": "seasons_scorecard.json",
+   "before": -10.7,
+   "after": 3.6,
+   "change": 14.299999999999999,
+   "prediction": "no row: seen before the predictions",
+   "held": null
+  },
+  {
+   "headline": "US silo error, September 1 (%)",
+   "file": "seasons_scorecard.json",
+   "before": -28.3,
+   "after": -10.8,
+   "change": 17.5,
+   "prediction": "no row: seen before the predictions (-17.2 then). Partly a tie: read it as a range, never as this one number",
+   "held": null
+  },
+  {
+   "headline": "largest move in an undisturbed oil or gas price",
+   "file": "current.json",
+   "before": null,
+   "after": 0.2173854166666671,
+   "change": null,
+   "prediction": "row 15: no more than 0.01",
+   "held": false
+  },
+  {
+   "headline": "undisturbed grain prices that moved by more than 0.01",
+   "file": "current.json",
+   "before": null,
+   "after": 29,
+   "change": null,
+   "prediction": "no row: recorded",
+   "held": null,
+   "note": {
+    "argentina|grain": [
+     0.0,
+     2.258
+    ],
+    "australia|grain": [
+     10.123,
+     16.27
+    ],
+    "brazil|grain": [
+     0.0,
+     3.347
+    ],
+    "canada|grain": [
+     2.678,
+     5.664
+    ],
+    "caspian|grain": [
+     0.0,
+     7.652
+    ],
+    "china|grain": [
+     13.15,
+     15.995
+    ],
+    "east_africa|grain": [
+     5.104,
+     19.604
+    ],
+    "europe_med|grain": [
+     3.152,
+     12.651
+    ],
+    "india|grain": [
+     9.834,
+     19.333
+    ],
+    "iran|grain": [
+     11.374,
+     20.873
+    ],
+    "iraq|grain": [
+     12.315,
+     21.814
+    ],
+    "japan|grain": [
+     11.515,
+     14.334
+    ],
+    "kuwait|grain": [
+     20.538,
+     26.679
+    ],
+    "mexico|grain": [
+     2.616,
+     5.494
+    ],
+    "north_africa|grain": [
+     4.056,
+     13.556
+    ],
+    "oman|grain": [
+     11.249,
+     20.748
+    ],
+    "qatar|grain": [
+     11.8,
+     21.3
+    ],
+    "russia|grain": [
+     1.884,
+     11.384
+    ],
+    "saudi_arabia|grain": [
+     11.975,
+     21.474
+    ],
+    "south_africa|grain": [
+     2.301,
+     16.347
+    ],
+    "south_korea|grain": [
+     13.763,
+     16.582
+    ],
+    "southeast_asia|grain": [
+     13.324,
+     19.471
+    ],
+    "turkey|grain": [
+     4.132,
+     13.632
+    ],
+    "uae|grain": [
+     11.735,
+     21.235
+    ],
+    "ukraine|grain": [
+     2.078,
+     11.578
+    ],
+    "united_kingdom|grain": [
+     5.497,
+     12.834
+    ],
+    "united_states|grain": [
+     0.787,
+     3.664
+    ],
+    "venezuela|grain": [
+     4.765,
+     7.642
+    ],
+    "west_africa|grain": [
+     11.993,
+     15.894
+    ]
+   }
+  },
+  {
+   "headline": "room between the worst monthly grain price and the rent bound",
+   "file": "data/world.json",
+   "before": null,
+   "after": 9.969599999999996,
+   "change": null,
+   "prediction": "row 16: never negative",
+   "held": true,
+   "note": {
+    "lowest monthly grain price": -4.996574999999999
+   }
+  }
+ ],
+ "held": 19,
+ "scored": 20,
+ "wrong": [
+  "largest move in an undisturbed oil or gas price"
+ ]
+}

@@ -2931,9 +2931,40 @@ def test_a_surprise_that_never_comes_changes_nothing():
           for p in base.prices if p["determinate"]}
     pt = {(p["node"], p["commodity"]): p["price"]
           for p in st.prices if p["determinate"]}
-    worst = max(abs(pt[k] - v) for k, v in ps.items())
-    assert worst < 1e-6, (
-        f"prices moved by {worst:g} under a non-event")
+    # RESTATED AT M93, where grain prices moved 1.32 under a non-event at
+    # an identical bill. Measured: iraq's grain is worth 24.1763 for a tonne
+    # more AND a tonne less when the whole year is one plan, but once the
+    # first three months are locked in it is a RANGE, 22.41 to 25.18 (seven
+    # silos leave the tail nowhere free to give), and the solver reports an
+    # end of it. So a moved price must be such a range, and the baseline's
+    # price must lie inside it. One region is checked for each distinct
+    # shift: a shared shift is one connected market.
+    moved = {}
+    for k, v in ps.items():
+        if abs(pt[k] - v) > 1e-6:
+            moved.setdefault(round(pt[k] - v, 3), k)
+    worst = sorted(moved.items(), key=lambda kv: -abs(kv[0]))[:2]
+    T = solver.periods_of(world)
+    for shift, (node, com) in worst:
+        weight = {m: world.node(node).consumption_in(com, m)
+                  for m in range(4, T + 1)}
+        demand = sum(weight.values()) / T
+        flat = sum(weight[p["month"]] * p["price"] for p in base.period_prices
+                   if (p["node"], p["commodity"]) == (node, com)
+                   and p["month"] >= 4) / sum(weight.values())
+        ends = []
+        for sign in (-1, 1):
+            f = 1 + sign * 0.02 / demand
+            nudged = shock.solve_surprise(world, {
+                "name": "a tonne", "modifications": [
+                    {"op": "scale_demand", "node": node, "commodity": com,
+                     "factor": f, "periods": [4, T]}]}, 4)
+            ends.append((nudged.total_cost - st.total_cost)
+                        / ((f - 1) * demand))
+        assert ends[0] - 1e-3 <= flat <= ends[1] + 1e-3, (
+            f"{node} {com}: the baseline price {flat:.4f} is outside the "
+            f"range {ends} the locked-in tail allows, so the {shift:+.3f} "
+            "move under a non-event is not a kink; the stitch is wrong")
 
 
 def test_surprise_is_never_cheaper_and_earlier_news_never_hurts():
@@ -3128,11 +3159,18 @@ def test_the_foresight_backtest_direction_holds():
     # the foresight and announced-at-onset plans coincide cell for cell
     # again and 2022 is knowledge-insensitive TO THE DIGIT, as M36 first
     # measured. The pin follows the measurement, with the reason here.
-    assert abs(s22["value_of_foresight_cost"] - 0.0) < 5e-3, (
+    # RE-PINNED at M93 (0.0000 -> 1.5318), traced before it was moved:
+    # seven growers now hold silos with harvests to time, and the embargo
+    # pushes Russian crude onto Caspian lanes that grain shares. Knowing
+    # in January lets a few hundred thousand tonnes of canadian, argentine
+    # and caspian grain sit differently. It is grain logistics, 0.004% of
+    # the bill; the reserve and the unmet demand are still identical under
+    # both calendars, which the loop below asserts.
+    assert abs(s22["value_of_foresight_cost"] - 1.5318) < 5e-3, (
         f"2022's value of foresight is {s22['value_of_foresight_cost']:.4f} "
-        "where M70 measured 0.0000 (M59 measured 0.0578 with the overland "
-        "ceilings, M36 0.0000 before them). A move here means a ceiling's timing effect "
-        "changed — read DATA_NOTES M59 before touching this pin.")
+        "where M93 measured 1.5318, all of it grain timing (0.0000 at M70, "
+        "0.0578 at M59, 0.0000 at M36). Read which flows and silos differ "
+        "between the two calendars before touching this pin.")
     for key in ("unmet_mt", "spr_drawn_mt", "peak_draw_month"):
         assert s22["foresight"][key] == pytest.approx(
             s22["announced_3_sourced"][key], abs=1e-6), (
@@ -3448,7 +3486,26 @@ def test_the_implied_fear_extraction_direction_holds():
     rows = stored["curve_p_to_seam"]["rows"]
     cols = stored["curve_p_to_seam"]["columns"]
     jp_col = cols.index("japan_lng_seam_mt")
-    assert max(r[jp_col] for r in rows) < 0.5
+    # RESTATED AT M93. This asserted japan's column under 0.5 Mt, which
+    # reads a level off a TIE (M61, and M84 fixed the same thing in the
+    # risk scorecard). The p = 0.3 row now leaves 1.2068 Mt there. What is
+    # claimed is that the address is not chosen, so that is what is
+    # measured: at the row where japan holds most, emptying its tank must
+    # cost nothing.
+    most = max(rows, key=lambda r: r[jp_col])
+    if most[jp_col] > 1e-6:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import m72_probe
+        import m85_probe
+        probs = [1 - most[0], most[0]]
+        asm = m72_probe.assemble(world, [None, scn], probs, 3)
+        free = m85_probe.hedge_cell(asm, probs)
+        capped = m85_probe.hedge_cell(asm, probs, cap=0.0)
+        cost = capped["objective"] - free["objective"]
+        assert abs(cost) < 1e-6 * free["objective"], (
+            f"emptying japan's tank costs {cost:.4f} at fear {most[0]}: the "
+            "address is CHOSEN there and the M61 retraction is on trial. "
+            "Read it, do not re-pin it.")
     lng_col = cols.index("world_lng_seam_mt")
     live_02 = next(r[lng_col] for r in rows if r[0] == 0.2)
     assert abs(live_02 - seam(hi, "lng")) < 0.05, (
@@ -5952,16 +6009,41 @@ def test_a_risk_averse_branch_price_obeys_the_identity_under_its_weight():
     event = ra.branches[1]["name"]
     a = {(r["node"], r["commodity"]): r for r in ra.branch_detail[event].prices}
     b = {(r["node"], r["commodity"]): r for r in rew.branch_detail[event].prices}
-    checked = 0
+    checked, differ = 0, {}
     for k, ra_r in a.items():
         rw_r = b.get(k)
         if rw_r is None or not (ra_r["determinate"] and rw_r["determinate"]):
             continue
-        assert ra_r["price"] == pytest.approx(rw_r["price"], abs=1e-6), (
-            f"{k}: the risk-averse conditional price differs from the "
-            "reweighted hedge's — the duals were divided by the wrong weight")
-        checked += 1
-    assert checked > 10
+        if ra_r["price"] == pytest.approx(rw_r["price"], abs=1e-6):
+            checked += 1
+        else:
+            differ[k] = (ra_r["price"], rw_r["price"])
+    # M93: argentina's grain came back 3.5143 against 3.4996. A tonne more
+    # costs 3.5143 and a tonne less saves 3.4996, so both are the price: it
+    # is a kink and the two programmes report opposite ends. A wrong WEIGHT
+    # would move every price, so at most a couple may differ, and each must
+    # lie inside its own measured range.
+    assert checked > 10 and len(differ) <= 2, (
+        f"{len(differ)} conditional prices differ from the reweighted "
+        "hedge's — the duals were divided by the wrong weight")
+    T = world.periods
+    for (node, com), pair in differ.items():
+        demand = sum(world.node(node).consumption_in(com, m)
+                     for m in range(3, T + 1)) / T
+        ends = []
+        for sign in (-1, 1):
+            f = 1 + sign * 0.01 / demand
+            nudged = shock.solve_hedged(world, [
+                {"probability": w[0], "scenario": None},
+                {"probability": w[1], "scenario": {
+                    **scn, "modifications": scn["modifications"] + [
+                        {"op": "scale_demand", "node": node, "commodity": com,
+                         "factor": f, "periods": [3, T]}]}}], 3)
+            ends.append((nudged.total_cost - rew.total_cost)
+                        / ((f - 1) * demand) / w[1])
+        assert all(ends[0] - 1e-3 <= p <= ends[1] + 1e-3 for p in pair), (
+            f"{node} {com}: prices {pair} are not both inside the measured "
+            f"range {ends}")
 
 
 def test_the_risk_parameter_is_validated_in_plain_english():
@@ -6327,34 +6409,34 @@ def test_the_lng_slack_is_the_sourced_spare_and_nothing_else():
             assert c["basis"] in ("observed_peak", "nominal"), (nid, country)
 
 
-def test_the_m86_round_record_still_describes_this_world():
-    """THE M64 LESSON, applied to the round's own record. `hardening_m86.json`
-    stores each headline's value after the M86/M86.5 round. If a later round
-    moves a scorecard and nobody re-runs `tools/m86_rerun.py`, the record
+def test_the_m93_round_record_still_describes_this_world():
+    """THE M64 LESSON, applied to the round's own record. `hardening_m93.json`
+    stores each headline's value after the M93 round. If a later round
+    moves a scorecard and nobody re-runs `tools/m93_rerun.py`, the record
     would go stale in place. It solves nothing, so this is cheap: every
     stored "after" must equal what the live scorecard says now.
 
-    (M84's record is history since this round and lives in
-    snapshots/pre_m86/hardening_m84.json, as its own test said it should.)
+    (M84's and M86's records are history and live in snapshots/pre_m86/ and
+    snapshots/pre_m93/, as their own tests said they should.)
 
     If this fires after a NEW data round, that is expected: archive this
     record under the new round's folder and point this test at the new one.
     Do not regenerate it to make it pass.
     """
     sys.path.insert(0, str(ROOT / "tools"))
-    import m86_rerun
-    stored = json.loads((ROOT / "snapshots" / "hardening_m86.json")
+    import m93_rerun
+    stored = json.loads((ROOT / "snapshots" / "hardening_m93.json")
                         .read_text(encoding="utf-8"))
     by_name = {r["headline"]: r for r in stored["rows"]}
-    for name, fname, read, _prediction, _test in m86_rerun.ROWS:
+    for name, fname, read, _prediction, _test in m93_rerun.ROWS:
         live = read(json.loads((ROOT / "snapshots" / fname)
                                .read_text(encoding="utf-8")))
         assert by_name[name]["after"] == pytest.approx(live, rel=1e-9, abs=1e-12), (
-            f"hardening_m86.json says {name!r} is {by_name[name]['after']} "
+            f"hardening_m93.json says {name!r} is {by_name[name]['after']} "
             f"but snapshots/{fname} now says {live}")
-    assert stored["wrong"] == m86_rerun.KNOWN_WRONG, (
-        "the M86 record's score changed; the rows that missed their "
-        f"prediction were {m86_rerun.KNOWN_WRONG}")
+    assert stored["wrong"] == m93_rerun.KNOWN_WRONG, (
+        "the M93 record's score changed; the rows that missed their "
+        f"prediction were {m93_rerun.KNOWN_WRONG}")
 
 
 def test_the_holder_probe_record_still_describes_this_world():

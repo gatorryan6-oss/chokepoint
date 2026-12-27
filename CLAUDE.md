@@ -2159,3 +2159,25 @@ showed the stock mattered and the seasons did not. (3) **The baseline has had
 negative monthly grain prices since M31 and no test looked.** They come with
 the spare crop. A health check must read prices, not only shortage and strait
 use.
+
+## What M93 added (the grain ledger in the dataset — STOPPED for the human)
+
+**Every grain figure comes from one USDA table (PSD, December 2026, year
+2025/26), netted; seven growers have seasons and counted silos.** The builder
+reads `data/m93_staging/psd_net.json`; never retype a figure from it. Spare
+grain is 59.7 Mt, all of it sourced stock build.
+
+**Zero is the farm price of spare grain**, because growing the crop is not
+charged for. A monthly price may fall below it by at most the storage rent
+still owed until December (a test). `GRAIN_PRICE_LABEL` in `engine/solve.py`
+is the one wording.
+
+**Oil and gas did not move** (`snapshots/hardening_m93.json`, 19 of 20).
+
+**Three rules.** (1) **A price that moves while the bill does not is a range
+until measured**: cost one tonne more and one tonne less. Locking in months
+(surprise, hedge) turns firm prices into ranges, and the screen does not say
+so (open bug). (2) **"Binding" means 100%.** A 99% threshold let a strait with
+room in it onto trial. (3) **Regenerate with `tools/regenerate.py`** (about 80
+minutes on a shared machine; `m74_risk` and `m48_rolling` are 45 each), then
+the round's own `mNN_rerun.py`, which archives the last round's record.

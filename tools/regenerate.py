@@ -53,12 +53,17 @@ JOBS = {
 
 def run(name, logs):
     start = time.time()
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    if name != "snapshot":
+        # one thread each, so the workers do not fight. The snapshot is
+        # exempt: a tie-broken flow lands 4e-8 Mt away under one thread, and
+        # its test compares to 1e-9 against an ordinary run (M93).
+        env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
     with open(logs / f"{name}.log", "w", encoding="utf-8") as fh:
         code = subprocess.run(
             [sys.executable, str(ROOT / "tools" / f"{name}.py"), *JOBS[name][0]],
             cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
-            env={**os.environ, "PYTHONIOENCODING": "utf-8",
-                 "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}).returncode
+            env=env).returncode
     return name, code, time.time() - start
 
 

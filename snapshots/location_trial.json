@@ -10,9 +10,9 @@
  "rows": {
   "a1_foresight": {
    "what": "cost of forcing 4.803 Mt into japan's tank through the seam (months 1-2), under FORESIGHT",
-   "free_cost": 37766.64044322776,
-   "pinned_cost": 37767.82603399079,
-   "penalty": 1.185590763023356,
+   "free_cost": 40263.57973775118,
+   "pinned_cost": 40264.76532851418,
+   "penalty": 1.185590763001528,
    "free_japan_seam": 0.0880007104097853,
    "pinned_japan_seam": 4.803,
    "free_seam_total": 11.623528295320217,
@@ -34,26 +34,26 @@
     "japan": 4.803,
     "south_korea": 1.097
    },
-   "carry_component": -6.257323548197746e-10,
-   "rest_component": 1.1855907636490883,
-   "seconds": 1.3
+   "carry_component": -7.275957614183426e-12,
+   "rest_component": 1.185590763008804,
+   "seconds": 2.2
   },
   "a1_hedged": {
    "what": "japan floored at 4.803 Mt ALL YEAR, hedged at the implied fear p=0.16362 (the seam-only pin is unavailable here: _head_world forbids an authorization on the baseline world)",
-   "free_cost": 36796.54447050182,
-   "pinned_cost": 37322.92958338373,
-   "penalty": 526.3851128819078,
-   "carry_component": 529.3036311156175,
-   "rest_component": -2.9185182337096194,
+   "free_cost": 39292.0682670383,
+   "pinned_cost": 39818.45555345001,
+   "penalty": 526.3872864117075,
+   "carry_component": 526.8005374473396,
+   "rest_component": -0.41325103563212906,
    "free_japan_seam": 0.0,
    "pinned_japan_seam": 4.803,
    "free_by_node": {
     "argentina": 0.05,
-    "europe_nw": 0.937,
-    "india": 0.733,
+    "europe_nw": 1.018,
+    "india": 0.814,
     "mexico": 0.017,
     "south_korea": 1.097,
-    "southeast_asia": 1.409,
+    "southeast_asia": 1.328,
     "united_kingdom": 0.325
    },
    "pinned_by_node": {
@@ -66,11 +66,11 @@
     "southeast_asia": 1.684,
     "united_kingdom": 0.325
    },
-   "seconds": 5.7
+   "seconds": 12.1
   },
   "a1b_level_sweep": {
    "what": "the pin's cost against how much japan is made to hold (capacity 8.391) \u2014 a flat region means indifference",
-   "free_cost": 37766.64044322776,
+   "free_cost": 40263.57973775118,
    "levels": {
     "0.500": {
      "penalty": 0.0,
@@ -111,9 +111,9 @@
      ]
     },
     "2.000": {
-     "penalty": 1.4551915228366852e-11,
+     "penalty": 0.0,
      "japan_seam": 2.0,
-     "seam_total": 11.623528295320217,
+     "seam_total": 11.623528295320215,
      "japan_path": [
       2.463,
       2.0,
@@ -130,7 +130,7 @@
      ]
     },
     "4.803": {
-     "penalty": 1.185590763023356,
+     "penalty": 1.185590763001528,
      "japan_seam": 4.803,
      "seam_total": 11.623528295320215,
      "japan_path": [
@@ -149,7 +149,7 @@
      ]
     },
     "6.000": {
-     "penalty": 3.5526726653260994,
+     "penalty": 3.5526726653042715,
      "japan_seam": 6.0,
      "seam_total": 11.623528295320215,
      "japan_path": [
@@ -168,7 +168,7 @@
      ]
     },
     "7.000": {
-     "penalty": 5.9116908774740295,
+     "penalty": 5.911690877452202,
      "japan_seam": 7.0,
      "seam_total": 11.623528295320215,
      "japan_path": [
@@ -187,7 +187,7 @@
      ]
     },
     "8.000": {
-     "penalty": 12.53298729594826,
+     "penalty": 12.532987295926432,
      "japan_seam": 8.0,
      "seam_total": 11.623528295320215,
      "japan_path": [
@@ -220,15 +220,15 @@
   },
   "a1c_node_sweep": {
    "what": "1.5 Mt pinned into each nation's tank in turn \u2014 does WHICH nation holds it cost anything?",
-   "free_cost": 37766.64044322776,
+   "free_cost": 40263.57973775118,
    "nodes": {
     "japan": {
      "penalty": 0.0,
      "seam_total": 11.623528295320215,
      "by_node": {
       "argentina": 0.052,
-      "brazil": 0.411,
-      "china": 6.957,
+      "brazil": 0.497,
+      "china": 6.871,
       "india": 1.605,
       "japan": 1.5,
       "south_korea": 1.097
@@ -278,8 +278,8 @@
      "seam_total": 11.623528295320215,
      "by_node": {
       "argentina": 0.052,
-      "brazil": 0.164,
-      "china": 7.204,
+      "brazil": 0.355,
+      "china": 7.013,
       "europe_nw": 1.5,
       "india": 1.605,
       "south_korea": 1.097
@@ -329,9 +329,9 @@
     "japan/terminal_tanks": 8.3908,
     "south_korea/terminal_tanks": 6.2664
    },
-   "foresight_cost_free": 37766.64044322776,
-   "foresight_cost_twin": 37784.38693988228,
-   "foresight_penalty": 17.746496654515795,
+   "foresight_cost_free": 40263.57973775118,
+   "foresight_cost_twin": 40281.32623440565,
+   "foresight_penalty": 17.74649665447214,
    "seam_total_free": 11.623528295320217,
    "seam_total_twin": 11.623528295320217,
    "seam_by_node_free": {
@@ -369,74 +369,74 @@
      0.001,
      1.097,
      0.0,
-     1176.501,
-     26.254
+     1263.467,
+     26.608
     ],
     [
      0.002,
      1.097,
      0.0,
-     1176.501,
-     26.254
+     1263.467,
+     26.608
     ],
     [
      0.005,
      1.097,
      0.0,
-     1183.438,
-     19.317
+     1270.404,
+     19.671
     ],
     [
      0.01,
      1.097,
      0.0,
-     1190.328,
-     12.427
+     1277.294,
+     12.781
     ],
     [
      0.02,
      1.097,
      0.0,
-     1192.229,
+     1279.548,
      10.526
     ],
     [
      0.05,
      1.097,
      0.0,
-     1192.693,
-     10.062
+     1279.658,
+     10.416
     ],
     [
      0.1,
      3.881,
      0.0,
-     1202.755,
+     1290.075,
      0
     ],
     [
      0.2,
-     5.059,
+     5.268,
      0.0,
-     1202.755,
+     1290.075,
      0
     ],
     [
      0.3,
      7.797,
      0.0,
-     1202.755,
+     1290.075,
      0
     ],
     [
      0.5,
      10.473,
      0.934,
-     1202.755,
+     1290.075,
      0
     ]
    ],
-   "seconds": 67.7
+   "seconds": 127.8
   },
   "c_leak": {
    "what": "can each holder drink its own tank locally within the 4-month contested window? If it can, the home-discharge rule does not bind it and its imports are freed for japan regardless.",
@@ -503,7 +503,7 @@
   },
   "b_curation": {
    "result": "REAL BUT NOT BINDING",
-   "detail": "with the ten unsourced free tanks removed the seam total is 11.624 against 11.624 \u2014 identical \u2014 and japan holds 4.240 of it. The penalty is 17.75 on a bill of 37767 (0.05%). The asymmetry decides WHICH tank, never HOW MUCH, which is (a) again from the data side."
+   "detail": "with the ten unsourced free tanks removed the seam total is 11.624 against 11.624 \u2014 identical \u2014 and japan holds 4.240 of it. The penalty is 17.75 on a bill of 40264 (0.05%). The asymmetry decides WHICH tank, never HOW MUCH, which is (a) again from the data side."
   },
   "c_fungibility": {
    "result": "INERT \u2014 do not build it",

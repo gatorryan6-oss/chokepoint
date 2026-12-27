@@ -133,7 +133,7 @@ test fails if this page and those files ever disagree.
   reserve does not change how much crosses. It changes which cargo
   crosses.
 - **The value of foresight is the stock built in advance.** Losing all
-  warning of that event leaves an extra 26.3 Mt of demand unserved. A
+  warning of that event leaves an extra 26.6 Mt of demand unserved. A
   forewarned world serves every tonne of it out of stock built ahead.
 - **Being wrong about duration is lopsided, about 18 to 1.** Believing a
   shock will end a month too early costs eighteen times what believing
@@ -150,7 +150,7 @@ test fails if this page and those files ever disagree.
   quarter weight on the worst one, and it stores 10.5 Mt of LNG. A
   heavier weight takes it the rest of the way to what perfect foresight
   would have stored.
-- **Letting each nation hold its own reserve costs about 0.2% of the
+- **Letting each nation hold its own reserve costs about 0.1% of the
   bill.** On the current data the cost is tank rent and freight, and
   nobody goes short. An earlier dataset, whose LNG supply and demand
   were not netted against each other, put this at 1.3% and called it a
@@ -181,6 +181,10 @@ The model is stylised on purpose, and the notes say where.
   hedged modes relax it one assumption at a time.
 - **Demand does not respond to price.** Its volume is fixed. What is
   priced is whether the cheapest-to-lose buyers get served.
+- **Growing grain is free in the model.** So a grain price here means
+  "above or below the farm price", and it can dip below zero before a
+  harvest, by no more than the rent still owed on stored grain. A test
+  holds it to that.
 - **Three commodities, thirty-one regions.** Refined products,
   containers and most countries are not here.
 - **The map is a schematic.** Regions sit where they read clearly, and
@@ -194,12 +198,12 @@ The model is stylised on purpose, and the notes say where.
 | Path | What it is |
 |---|---|
 | `engine/` | The headless solver: `load`, `solve`, `apply`, `diff` and the knowledge modes. Never imports Flask. |
-| `data/world.json` | The dataset: regions, lanes, chokepoints, stores, tranches and a registry of 93 sources. |
+| `data/world.json` | The dataset: regions, lanes, chokepoints, stores, tranches and a registry of 95 sources. |
 | `scenarios/` | Fourteen saved shocks, from a closed canal to the 2022 and 2026 backtests. |
 | `app.py`, `mapview.py`, `templates/`, `static/` | The map page. Server-rendered SVG; the browser computes nothing. |
 | `tools/` | Probes, backtests and sweeps. Each one regenerates a scorecard. |
 | `snapshots/` | The committed scorecards the findings are read from. |
-| `tests/` | About 360 tests, including the architecture invariants. |
+| `tests/` | About 380 tests, including the architecture invariants. |
 | [`DATA_NOTES.md`](DATA_NOTES.md) | Every data decision, with its source or its admission. |
 | [`BUILDLOG.md`](BUILDLOG.md) | The full history, milestone by milestone, including what went wrong. |
 | [`CLAUDE.md`](CLAUDE.md) | The project's working memory: invariants, traps and the reasoning behind them. |

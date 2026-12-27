@@ -629,9 +629,17 @@ def test_the_2026_timed_scorecard_exists_and_replays_live():
         "where the ceiling actually binds: the total through the strait "
         "moved with the amount of storage")
     assert mix["binding_cases"], "no case binds — the identity is vacuous"
+    # M93: "binds" was > 99%, and a case at 99.46% with 0.11 Mt of unused
+    # strait was counted as full. It is exact now, which makes the spread
+    # nearly true by construction; this is the half that can fail.
+    assert mix["short_with_room_in_the_strait"] == [], (
+        "somebody goes short in the window while the strait has unused room: "
+        f"{mix['short_with_room_in_the_strait']}")
+    assert any(r["unmet_in_window_mt"] > 1e-6 for r in mix["rows"]), (
+        "no storage case goes short, so the check above tests nothing")
     for row in mix["rows"]:
         binding = row["case"] in mix["binding_cases"]
-        assert (row["min_utilization"] > 0.99) == binding, (
+        assert (row["min_utilization"] > 1 - 1e-6) == binding, (
             f"case {row['case']!r} is listed as "
             f"{'binding' if binding else 'non-binding'} but its slackest "
             f"month runs at {row['min_utilization']:.1%} — the tool's "

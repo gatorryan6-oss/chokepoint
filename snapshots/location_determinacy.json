@@ -11,11 +11,11 @@
    "what": "THE UNDISTURBED BASELINE, month 1 \u2014 the reference every diff is measured against",
    "through": 1,
    "bisect": 12,
-   "seconds": 20.2,
-   "reference_cost": 36338.40216714816,
+   "seconds": 55.2,
+   "reference_cost": 38828.64995897153,
    "census": {
-    "cost": 16,
-    "physics": 20
+    "cost": 23,
+    "physics": 18
    },
    "indeterminate_tanks": 0,
    "free_slack_total_mt": 0,
@@ -67,15 +67,34 @@
      "capacity": 383.542,
      "natural_floor": 0.0,
      "headroom": 383.542,
-     "held_floor": 299.84278333333333,
+     "held_floor": 305.62334701502425,
      "held_path": [
-      299.842783
+      305.623347
      ],
      "step": 19.177099999999996,
-     "penalty": 2349.0692138024315,
+     "penalty": 146.5027089760406,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 19.1771 Mt more costs 2,349.069214"
+     "why": "holding 19.1771 Mt more costs 146.502709"
+    },
+    {
+     "node": "canada",
+     "commodity": "grain",
+     "store": "counted_silo",
+     "boundary": "cycle",
+     "through": 1,
+     "capacity": 44.0901,
+     "natural_floor": 0.0,
+     "headroom": 44.0901,
+     "held_floor": 31.915944651642434,
+     "held_path": [
+      31.915945
+     ],
+     "step": 2.2045049999999975,
+     "penalty": 2.0466599374994985,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 2.2045 Mt more costs 2.046660"
     },
     {
      "node": "mexico",
@@ -91,7 +110,7 @@
       0.0
      ],
      "step": 0.02312,
-     "penalty": 0.4289772506672307,
+     "penalty": 0.42897725065995473,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0231 Mt more costs 0.428977"
@@ -129,10 +148,29 @@
       0.0
      ],
      "step": 0.037145000000000004,
-     "penalty": 0.6409060208316077,
+     "penalty": 0.6409060208388837,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0371 Mt more costs 0.640906"
+    },
+    {
+     "node": "argentina",
+     "commodity": "grain",
+     "store": "counted_silo",
+     "boundary": "cycle",
+     "through": 1,
+     "capacity": 31.6176,
+     "natural_floor": 0.0,
+     "headroom": 31.6176,
+     "held_floor": 14.726033333333335,
+     "held_path": [
+      14.726033
+     ],
+     "step": 1.5808799999999987,
+     "penalty": 2.9069377620035084,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 1.5809 Mt more costs 2.906938"
     },
     {
      "node": "argentina",
@@ -148,7 +186,7 @@
       0.0
      ],
      "step": 0.002625,
-     "penalty": 0.04529218750394648,
+     "penalty": 0.04529218749667052,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0026 Mt more costs 0.045292"
@@ -281,7 +319,7 @@
       0.0
      ],
      "step": 0.109065,
-     "penalty": 1.718500850001874,
+     "penalty": 1.718500849994598,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.1091 Mt more costs 1.718501"
@@ -344,23 +382,61 @@
      "why": "holding 0.0440 Mt more costs 0.759097"
     },
     {
+     "node": "ukraine",
+     "commodity": "grain",
+     "store": "counted_silo",
+     "boundary": "cycle",
+     "through": 1,
+     "capacity": 21.2,
+     "natural_floor": 0.0,
+     "headroom": 21.2,
+     "held_floor": 17.416666666666664,
+     "held_path": [
+      17.416667
+     ],
+     "step": 1.0599999999999987,
+     "penalty": 0.5649979111112771,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 1.0600 Mt more costs 0.564998"
+    },
+    {
      "node": "russia",
      "commodity": "grain",
-     "store": "carryover",
-     "boundary": "floor",
+     "store": "counted_silo",
+     "boundary": "cycle",
      "through": 1,
-     "capacity": 12.0,
-     "natural_floor": 12.0,
-     "headroom": 0.0,
-     "held_floor": 12.0,
+     "capacity": 45.55,
+     "natural_floor": 0.0,
+     "headroom": 45.55,
+     "held_floor": 32.73166666666667,
      "held_path": [
-      12.0
+      32.731667
      ],
-     "step": null,
-     "penalty": null,
+     "step": 2.2775000000000034,
+     "penalty": 1.7824979111319408,
      "determinate": true,
-     "basis": "physics",
-     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+     "basis": "cost",
+     "why": "holding 2.2775 Mt more costs 1.782498"
+    },
+    {
+     "node": "caspian",
+     "commodity": "grain",
+     "store": "counted_silo",
+     "boundary": "cycle",
+     "through": 1,
+     "capacity": 19.468,
+     "natural_floor": 0.0,
+     "headroom": 19.468,
+     "held_floor": 13.721416666666666,
+     "held_path": [
+      13.721417
+     ],
+     "step": 0.9733999999999998,
+     "penalty": 0.9520035786699736,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.9734 Mt more costs 0.952004"
     },
     {
      "node": "turkey",
@@ -395,7 +471,7 @@
       0.0
      ],
      "step": 0.022155,
-     "penalty": 0.27681934000429465,
+     "penalty": 0.2768193399970187,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0222 Mt more costs 0.276819"
@@ -471,10 +547,29 @@
       0.0
      ],
      "step": 0.057265,
-     "penalty": 0.8367599976700149,
+     "penalty": 0.8367599976627389,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0573 Mt more costs 0.836760"
+    },
+    {
+     "node": "south_africa",
+     "commodity": "grain",
+     "store": "counted_silo",
+     "boundary": "cycle",
+     "through": 1,
+     "capacity": 12.5676,
+     "natural_floor": 0.0,
+     "headroom": 12.5676,
+     "held_floor": 4.625516666666667,
+     "held_path": [
+      4.625517
+     ],
+     "step": 0.6283799999999999,
+     "penalty": 1.5792060850653797,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.6284 Mt more costs 1.579206"
     },
     {
      "node": "india",
@@ -498,21 +593,21 @@
     {
      "node": "india",
      "commodity": "grain",
-     "store": "carryover",
-     "boundary": "floor",
+     "store": "counted_silo",
+     "boundary": "cycle",
      "through": 1,
-     "capacity": 21.8,
-     "natural_floor": 21.8,
-     "headroom": 0.0,
-     "held_floor": 21.8,
+     "capacity": 53.414,
+     "natural_floor": 0.0,
+     "headroom": 53.414,
+     "held_floor": 24.348028748592192,
      "held_path": [
-      21.8
+      24.348029
      ],
-     "step": null,
-     "penalty": null,
+     "step": 2.6707,
+     "penalty": 5.8691124316173955,
      "determinate": true,
-     "basis": "physics",
-     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+     "basis": "cost",
+     "why": "holding 2.6707 Mt more costs 5.869112"
     },
     {
      "node": "india",
@@ -642,7 +737,7 @@
       0.0
      ],
      "step": 0.41954,
-     "penalty": 4.620380035332346,
+     "penalty": 4.620380035339622,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.4195 Mt more costs 4.620380"
@@ -710,15 +805,15 @@
    "what": "THE 2026 TIMED SHOCK at the SEAM (months 1-2) \u2014 the world M40's and M48's retired claim was made about",
    "through": 2,
    "bisect": 12,
-   "seconds": 54.7,
-   "reference_cost": 37766.64044322776,
+   "seconds": 185.9,
+   "reference_cost": 40263.57973775118,
    "census": {
-    "cost": 10,
-    "physics": 20,
-    "tie": 6
+    "cost": 15,
+    "physics": 18,
+    "tie": 8
    },
-   "indeterminate_tanks": 6,
-   "free_slack_total_mt": 12.9198,
+   "indeterminate_tanks": 8,
+   "free_slack_total_mt": 15.0552,
    "stores": [
     {
      "node": "united_states",
@@ -735,10 +830,10 @@
       70.188117
      ],
      "step": 2.0500399999999956,
-     "penalty": 6.1178065120693645,
+     "penalty": 6.071556412069185,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 2.0500 Mt more costs 6.117807"
+     "why": "holding 2.0500 Mt more costs 6.071556"
     },
     {
      "node": "united_states",
@@ -769,16 +864,36 @@
      "capacity": 383.542,
      "natural_floor": 0.0,
      "headroom": 383.542,
-     "held_floor": 256.65086666696027,
+     "held_floor": 268.8415136816909,
      "held_path": [
-      299.842783,
-      256.650867
+      305.623347,
+      268.841514
      ],
      "step": 19.177099999999996,
-     "penalty": 94.51174497357715,
+     "penalty": 76.71996069767192,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 19.1771 Mt more costs 94.511745"
+     "why": "holding 19.1771 Mt more costs 76.719961"
+    },
+    {
+     "node": "canada",
+     "commodity": "grain",
+     "store": "counted_silo",
+     "boundary": "cycle",
+     "through": 2,
+     "capacity": 44.0901,
+     "natural_floor": 0.0,
+     "headroom": 44.0901,
+     "held_floor": 23.044502984975765,
+     "held_path": [
+      31.915945,
+      23.044503
+     ],
+     "step": 2.204505000000001,
+     "penalty": 2.0466599375067744,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 2.2045 Mt more costs 2.046660"
     },
     {
      "node": "mexico",
@@ -839,6 +954,26 @@
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0371 Mt more costs 0.043753"
+    },
+    {
+     "node": "argentina",
+     "commodity": "grain",
+     "store": "counted_silo",
+     "boundary": "cycle",
+     "through": 2,
+     "capacity": 31.6176,
+     "natural_floor": 0.0,
+     "headroom": 31.6176,
+     "held_floor": 4.25,
+     "held_path": [
+      14.726033,
+      4.25
+     ],
+     "step": 1.5808800000000005,
+     "penalty": 2.4198134940015734,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 1.5809 Mt more costs 2.419813"
     },
     {
      "node": "argentina",
@@ -1055,30 +1190,74 @@
       0.0
      ],
      "step": 0.043995000000000006,
-     "penalty": 0.051821710490912665,
+     "penalty": 0.05182171050546458,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0440 Mt more costs 0.051822"
     },
     {
+     "node": "ukraine",
+     "commodity": "grain",
+     "store": "counted_silo",
+     "boundary": "cycle",
+     "through": 2,
+     "capacity": 21.2,
+     "natural_floor": 0.0,
+     "headroom": 21.2,
+     "held_floor": 16.13333333333333,
+     "held_path": [
+      17.416667,
+      16.133333
+     ],
+     "step": 1.0599999999999987,
+     "penalty": -7.275957614183426e-12,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 1.0600 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 17.289908854166665,
+     "free_slack": 1.1565755208333357,
+     "costs_from": 17.29114583333333,
+     "resolution": 0.0012369791666666675
+    },
+    {
      "node": "russia",
      "commodity": "grain",
-     "store": "carryover",
-     "boundary": "floor",
+     "store": "counted_silo",
+     "boundary": "cycle",
      "through": 2,
-     "capacity": 12.0,
-     "natural_floor": 12.0,
-     "headroom": 0.0,
-     "held_floor": 12.0,
+     "capacity": 45.55,
+     "natural_floor": 0.0,
+     "headroom": 45.55,
+     "held_floor": 28.406616514924046,
      "held_path": [
-      12.0,
-      12.0
+      32.731667,
+      28.406617
      ],
-     "step": null,
-     "penalty": null,
+     "step": 2.2775,
+     "penalty": 1.1533710086368956,
      "determinate": true,
-     "basis": "physics",
-     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+     "basis": "cost",
+     "why": "holding 2.2775 Mt more costs 1.153371"
+    },
+    {
+     "node": "caspian",
+     "commodity": "grain",
+     "store": "counted_silo",
+     "boundary": "cycle",
+     "through": 2,
+     "capacity": 19.468,
+     "natural_floor": 0.0,
+     "headroom": 19.468,
+     "held_floor": 12.262562324662664,
+     "held_path": [
+      13.721417,
+      12.262562
+     ],
+     "step": 0.9733999999999998,
+     "penalty": 0.9520035786772496,
+     "determinate": true,
+     "basis": "cost",
+     "why": "holding 0.9734 Mt more costs 0.952004"
     },
     {
      "node": "turkey",
@@ -1209,6 +1388,30 @@
      "resolution": 0.0002796142578125
     },
     {
+     "node": "south_africa",
+     "commodity": "grain",
+     "store": "counted_silo",
+     "boundary": "cycle",
+     "through": 2,
+     "capacity": 12.5676,
+     "natural_floor": 0.0,
+     "headroom": 12.5676,
+     "held_floor": 3.1109333333333336,
+     "held_path": [
+      4.625517,
+      3.110933
+     ],
+     "step": 0.6283799999999999,
+     "penalty": 0.0,
+     "determinate": false,
+     "basis": "tie",
+     "why": "holding 0.6284 Mt more is FREE, so this level is the tie-break's, not a result",
+     "free_to": 4.089846093749999,
+     "free_slack": 0.9789127604166659,
+     "costs_from": 4.092154850260416,
+     "resolution": 0.0023087565104166667
+    },
+    {
      "node": "india",
      "commodity": "crude_oil",
      "store": "strategic",
@@ -1231,22 +1434,22 @@
     {
      "node": "india",
      "commodity": "grain",
-     "store": "carryover",
-     "boundary": "floor",
+     "store": "counted_silo",
+     "boundary": "cycle",
      "through": 2,
-     "capacity": 21.8,
-     "natural_floor": 21.8,
-     "headroom": 0.0,
-     "held_floor": 21.8,
+     "capacity": 53.414,
+     "natural_floor": 0.0,
+     "headroom": 53.414,
+     "held_floor": 21.367182310781622,
      "held_path": [
-      21.8,
-      21.8
+      24.348029,
+      21.367182
      ],
-     "step": null,
-     "penalty": null,
+     "step": 2.6707,
+     "penalty": 6.703342504697503,
      "determinate": true,
-     "basis": "physics",
-     "why": "capacity IS this store's floor \u2014 it cannot hold more in any month"
+     "basis": "cost",
+     "why": "holding 2.6707 Mt more costs 6.703343"
     },
     {
      "node": "india",
@@ -1347,7 +1550,7 @@
       7.716153
      ],
      "step": 0.5917399999999997,
-     "penalty": 0.6806614986708155,
+     "penalty": 0.6806614986562636,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.5917 Mt more costs 0.680661"
@@ -1455,7 +1658,7 @@
       0.0
      ],
      "step": 0.08422,
-     "penalty": 7.275957614183426e-12,
+     "penalty": 0.0,
      "determinate": false,
      "basis": "tie",
      "why": "holding 0.0842 Mt more is FREE, so this level is the tie-break's, not a result",
@@ -1480,7 +1683,7 @@
   "agrees_within_resolution": true
  },
  "verdict": {
-  "headline": "20 of 36 stores CANNOT hold more than they do in any month \u2014 M24 set capacity equal to the opening level wherever no tank size was published, so most of this world's stock levels were never a choice. Of the rest, 6 are TIES and 10 are economic results.",
+  "headline": "18 of 41 stores CANNOT hold more than they do in any month \u2014 M24 set capacity equal to the opening level wherever no tank size was published, so most of this world's stock levels were never a choice. Of the rest, 8 are TIES and 15 are economic results.",
   "the_retired_claim": "M40's and M48's 'a world planner insures collectively at whichever tank is cheapest' is WITHDRAWN. japan's LNG tank reads basis=tie at the seam: holding more is free, and M60 bisected the free region to 5.984 Mt with the observed 4.803 comfortably inside it. The planner is not choosing a cheap tank over japan's; it is indifferent, and M3.5's squared-index tie-break is what picks.",
   "what_survives": "M40's OBSERVATION survives untouched \u2014 no p makes the hedged model hold japan's observed stock, and the location of the world's precaution really does sit away from japan. What is withdrawn is the EXPLANATION. The quantity findings are unaffected: M40's implied fear, M26's each-channel-erases-its-own-volume identity and M36's value of foresight are all about HOW MUCH is stored, which row (b) of M60 measured as identical (11.624 against 11.624 Mt) whichever tanks hold it.",
   "the_rule_this_leaves": "A stock location may be quoted as a finding only when its basis is `cost`. `tie` means the tie-break chose it and `physics` means the curation did \u2014 neither is evidence about what a cost-minimising planner prefers."

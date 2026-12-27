@@ -18,6 +18,14 @@ Entry format:
 
 ## Current state
 
+- **M93 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** The netted USDA
+  grain ledger and seven counted silos are in the dataset, every scorecard is
+  regenerated and scored (`tools/m93_rerun.py`, `snapshots/hardening_m93.json`,
+  19 of 20 checks). Grain prices read "above or below the farm price" on the
+  map and in the terminal, with a test bounding them by storage rent. Next is
+  M94 (score each silo; land a Black Sea closure in each month). **OPEN BUG:
+  prices in the SURPRISE view can be one end of a range without saying so.**
+
 - **M93 STEP 1 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** The human
   chose to count the missing countries too. The closed grain ledger is
   STAGED (`tools/m93_net.py`, `data/m93_staging/psd_net.json`), NOT in
@@ -8980,3 +8988,38 @@ human's confirmation before the next phase is scoped.**
 - Bug caught in the first cut: importers that re-export (uae, south_korea)
   got negative crops. The netting now uses net exports.
 - Verification: SUITE: 376 passed, 0 failed, 0 errors, 5 skipped (381 tests, 297s); verify.py --restart PASS.
+
+## 2026-12-27 — M93: the grain round in the dataset (STOP for the human)
+- The human's "yes": option (a) (save the figures, label the price, bound it
+  by storage rent). Undisturbed bill 36,338.40 -> 38,828.65; nobody short;
+  spare grain 59.7 Mt, all of it sourced stock build.
+- Shipped: `tools/build_world.py` reads the staged ledger; seven counted
+  silos with harvest seasons; the price label and note; two new tests;
+  `tools/regenerate.py` (the whole regeneration in dependency order, six at a
+  time); `tools/m93_rerun.py`; `snapshots/pre_m93/`.
+- **Scored: 19 of 20 checks.** Oil and gas headlines did not move: implied
+  fear 0.1636, foresight pre-build 11.62, pooling premium 58.73, asymmetry
+  17.8, 2022 shed 13.56, japan a tie in 12 of 12. Value of foresight 26.25 ->
+  26.61. hormuz_closed unmet 396.8 -> 397.8. The US silo's error at 1 June
+  went -10.7% -> +3.6%.
+- **Wrong: prediction 15.** Caspian crude moved 0.22/t: its grain now fills
+  the capped railway to china, so 0.19 Mt of crude goes another way.
+- **Prediction 1 first came back 0.1099, not zero.** The Hormuz tool counted
+  a strait over 99% full as full; the US-release case rose from 97.7% to
+  99.46% and joined the list with 0.11 Mt unused. Full now means full (a
+  tightening), and since that makes the spread nearly true by construction,
+  the half that can fail is carried beside it: a case that goes short must be
+  using the whole strait.
+- Eight tests fired and each was traced before it was touched. Two are bill
+  figures; the map test met its first grain lane (drawn to the side on
+  purpose); the snapshot differed by 4e-8 Mt because it was frozen under one
+  thread; japan's tank held 1.21 Mt at fear 0.3, a tie, now tested by emptying
+  the tank; 2022's value of foresight is 1.53 (was 0.00), all grain timing;
+  two were prices that are ranges (next line).
+- **Open bug: a price after a surprise can be one end of a range.** Iraq's
+  grain is worth 24.18 whichever way it is measured in the whole-year plan.
+  With the first three months locked in it is anywhere from 22.41 to 25.18
+  and the solver reports an end. The bill is unaffected. `determinate` does
+  not catch it; `verify_prices` does.
+- Deferred: M94. Study items for Phases 17, 18, 19 still owed.
+- Verification: 378 passed, 0 failed, 5 skipped (383 tests, `tools/run_suite.py`, 301 s); `verify.py` PASS; grain panel driven live.

@@ -11,7 +11,7 @@
    "tools/m56_leverage.py"
   ],
   "extraction_skipped": false,
-  "seconds": 779.4
+  "seconds": 944.1
  },
  "band": {
   "floor": 262.61,
@@ -49,20 +49,20 @@
   {
    "headline": "2026 contested: unmet (Mt)",
    "values": {
-    "floor": 152.7786,
-    "carried": 152.7786,
-    "ceiling": 152.7786
+    "floor": 153.8406,
+    "carried": 153.8406,
+    "ceiling": 153.8406
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/tranche_sensitivity.json",
-    "committed": 152.7786,
+    "committed": 153.8406,
     "gap": 0.0,
     "agrees": true
    },
    "monotone_in_value": true,
-   "reading": "ROBUST across the band: 152.7786 at the floor, 152.7786 at the ceiling, 152.7786 carried"
+   "reading": "ROBUST across the band: 153.8406 at the floor, 153.8406 at the ceiling, 153.8406 carried"
   },
   {
    "headline": "2026 contested: captive cores fed",
@@ -103,105 +103,105 @@
   {
    "headline": "baseline bill",
    "values": {
-    "floor": 36338.40216714816,
-    "carried": 36338.40216714816,
-    "ceiling": 36338.40216714816
+    "floor": 38828.64995897153,
+    "carried": 38828.64995897153,
+    "ceiling": 38828.64995897153
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/leverage_census.json",
-    "committed": 36338.40216714816,
+    "committed": 38828.64995897153,
     "gap": 0.0,
     "agrees": true
    },
    "monotone_in_value": true,
-   "reading": "ROBUST across the band: 36,338.4022 at the floor, 36,338.4022 at the ceiling, 36,338.4022 carried"
+   "reading": "ROBUST across the band: 38,828.6500 at the floor, 38,828.6500 at the ceiling, 38,828.6500 carried"
   },
   {
    "headline": "hormuz_2026 bill",
    "values": {
-    "floor": 134279.0686519647,
-    "carried": 135701.1486519647,
-    "ceiling": 136127.7726519647
+    "floor": 137571.24177698808,
+    "carried": 138993.32177698836,
+    "ceiling": 139419.94577698855
    },
-   "spread_across_band": 1848.703999999998,
+   "spread_across_band": 1848.7040000004636,
    "robust": false,
    "carried_cross_check": {
     "generator_record": "snapshots/leverage_census.json",
-    "committed": 135701.1486519647,
+    "committed": 138993.32177698836,
     "gap": 0.0,
     "agrees": true
    },
    "monotone_in_value": true,
-   "reading": "BRACKETED by the band: 134,279.0687 at the floor and 136,127.7727 at the ceiling, against 135,701.1487 carried \u2014 the honest width of this figure, not a falsification"
+   "reading": "BRACKETED by the band: 137,571.2418 at the floor and 139,419.9458 at the ceiling, against 138,993.3218 carried \u2014 the honest width of this figure, not a falsification"
   },
   {
    "headline": "hormuz_2026 unmet (Mt)",
    "values": {
-    "floor": 152.77856119999984,
-    "carried": 152.77856119999984,
-    "ceiling": 152.77856119999984
+    "floor": 153.84056119999988,
+    "carried": 153.84056119999988,
+    "ceiling": 153.84056119999988
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/leverage_census.json",
-    "committed": 152.77856119999984,
+    "committed": 153.84056119999988,
     "gap": 0.0,
     "agrees": true
    },
    "monotone_in_value": true,
-   "reading": "ROBUST across the band: 152.7786 at the floor, 152.7786 at the ceiling, 152.7786 carried"
+   "reading": "ROBUST across the band: 153.8406 at the floor, 153.8406 at the ceiling, 153.8406 carried"
   },
   {
    "headline": "hormuz_closed bill",
    "values": {
-    "floor": 361773.45041804365,
-    "carried": 363195.53041804367,
-    "ceiling": 363622.15441804356
+    "floor": 365157.48472197086,
+    "carried": 366579.5647219709,
+    "ceiling": 367006.1887219708
    },
    "spread_across_band": 1848.7039999999106,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/leverage_census.json",
-    "committed": 363195.53041804367,
+    "committed": 366579.5647219709,
     "gap": 0.0,
     "agrees": true
    },
    "monotone_in_value": true,
-   "reading": "ROBUST across the band: 361,773.4504 at the floor, 363,622.1544 at the ceiling, 363,195.5304 carried"
+   "reading": "ROBUST across the band: 365,157.4847 at the floor, 367,006.1887 at the ceiling, 366,579.5647 carried"
   },
   {
    "headline": "hormuz_closed unmet (Mt)",
    "values": {
-    "floor": 396.7603999999999,
-    "carried": 396.7603999999999,
-    "ceiling": 396.7603999999999
+    "floor": 397.82239999999985,
+    "carried": 397.82239999999985,
+    "ceiling": 397.82239999999985
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/leverage_census.json",
-    "committed": 396.7603999999999,
+    "committed": 397.82239999999985,
     "gap": 0.0,
     "agrees": true
    },
    "monotone_in_value": true,
-   "reading": "ROBUST across the band: 396.7604 at the floor, 396.7604 at the ceiling, 396.7604 carried"
+   "reading": "ROBUST across the band: 397.8224 at the floor, 397.8224 at the ceiling, 397.8224 carried"
   },
   {
    "headline": "M62 pooling premium",
    "values": {
-    "floor": 58.72563547054597,
-    "carried": 58.72563547054597,
-    "ceiling": 58.72563547054597
+    "floor": 58.72563547051686,
+    "carried": 58.72563547051686,
+    "ceiling": 58.72563547051686
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/national_ownership_scorecard.json",
-    "committed": 58.72563547054597,
+    "committed": 58.72563547051686,
     "gap": 0.0,
     "agrees": true
    },
@@ -274,15 +274,15 @@
   {
    "headline": "M64 census top group leverage",
    "values": {
-    "floor": 1848.7743999999948,
-    "carried": 2133.1904000001377,
-    "ceiling": 2218.515200000198
+    "floor": 1848.7744000004313,
+    "carried": 2133.1904000003124,
+    "ceiling": 2218.515200000431
    },
-   "spread_across_band": 369.7408000002033,
+   "spread_across_band": 369.7407999999996,
    "robust": false,
    "carried_cross_check": {
     "generator_record": "snapshots/leverage_census.json",
-    "committed": 2133.1904000001377,
+    "committed": 2133.1904000003124,
     "gap": 0.0,
     "agrees": true
    },

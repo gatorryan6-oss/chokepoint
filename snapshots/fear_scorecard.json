@@ -48,70 +48,70 @@
     0.001,
     1.0973,
     0.0,
-    1176.501,
-    26.2539
+    1263.4668,
+    26.6079
    ],
    [
     0.002,
     1.0973,
     0.0,
-    1176.501,
-    26.2539
+    1263.4668,
+    26.6079
    ],
    [
     0.005,
     1.0973,
     0.0,
-    1183.4378,
-    19.3172
+    1270.4035,
+    19.6712
    ],
    [
     0.01,
     1.0973,
     0.0,
-    1190.3283,
-    12.4267
+    1277.2941,
+    12.7807
    ],
    [
     0.02,
     1.0973,
     0.0,
-    1192.2287,
+    1279.5485,
     10.5263
    ],
    [
     0.05,
     1.0973,
     0.0,
-    1192.6925,
-    10.0624
+    1279.6583,
+    10.4164
    ],
    [
     0.1,
     3.8809,
     0.0,
-    1202.7549,
+    1290.0747,
     0
    ],
    [
     0.2,
-    5.0592,
+    5.4132,
     0.0,
-    1202.7549,
+    1290.0747,
     0
    ],
    [
     0.3,
     7.7974,
-    0.0,
-    1202.7549,
+    1.2068,
+    1290.0747,
     0
    ],
    [
     0.5,
     10.4734,
     0.0,
-    1202.7549,
+    1290.0747,
     0
    ]
   ]
@@ -124,15 +124,15 @@
  "plateau_identity": {
   "lng_plateau_mt": 10.473,
   "lng_seam_gain_mt": 9.376,
-  "all_seam_gain_mt": 26.254,
-  "crude_grain_share_mt": 16.878,
-  "unmet_erased_mt": 26.254,
+  "all_seam_gain_mt": 26.608,
+  "crude_grain_share_mt": 17.232,
+  "unmet_erased_mt": 26.608,
   "statement": "the ALL-COMMODITY seam gain equals the unmet erased, tonne for tonne \u2014 M26's identity on the fear axis, and the total is M36's value-of-foresight pre-build wearing probability. The decomposition is the finding: the cheap-carry crude channel (M26's SPR-headroom figure) prices in at p ~ 0.005, long before a single LNG tonne is stored \u2014 the fear threshold is per-commodity, ordered by the rent on the tank."
  },
  "target_robustness": {
   "target_halved": [
-   0.05986,
-   0.05991
+   0.05962,
+   0.05967
   ],
   "target_doubled": [
    0.4543,
@@ -140,16 +140,16 @@
   ]
  },
  "rescore_at_implied_p": {
-  "world_seam_mt": 4.569,
+  "world_seam_mt": 4.65,
   "japan_seam_mt": 0.0,
   "observed_japan_end_feb_mt": 4.803,
   "where_the_fear_sits": {
    "argentina": 0.05,
-   "europe_nw": 0.937,
-   "india": 0.733,
+   "europe_nw": 1.018,
+   "india": 0.814,
    "mexico": 0.017,
    "south_korea": 1.097,
-   "southeast_asia": 1.409,
+   "southeast_asia": 1.328,
    "united_kingdom": 0.325
   },
   "divergence_verdict": "the QUANTITY of fear-priced stock is reproduced at the implied p; the LOCATION is not \u2014 japan's own tanks stay near empty while the hedge holds other nations'. The M32 divergence stands for japan and moves to the world's ledger.",
@@ -163,15 +163,15 @@
  },
  "insurance_table": {
   "p": 0.16362,
-  "hedged_no_event": 36547.29,
-  "hedged_event": 38070.68,
-  "fearless_no_event": 36338.4,
-  "fearless_event_solve_surprise": 51985.92,
-  "premium_paid_in_quiet_years": 208.88,
-  "loss_avoided_in_the_loud_one": 13915.24,
-  "break_even_p": 0.01479,
+  "hedged_no_event": 39043.52,
+  "hedged_event": 40562.56,
+  "fearless_no_event": 38828.65,
+  "fearless_event_solve_surprise": 54743.76,
+  "premium_paid_in_quiet_years": 214.87,
+  "loss_avoided_in_the_loud_one": 14181.2,
+  "break_even_p": 0.01493,
   "unmet_hedged_event_mt": 0,
-  "unmet_fearless_event_mt": 26.254
+  "unmet_fearless_event_mt": 26.608
  },
  "sensitivity": {
   "lng_carry_+20%": {

@@ -3,53 +3,53 @@
  "built_with": "tools/m32_seasons.py",
  "us_grain_cycle": {
   "monthly_closing_path_mt": [
-   299.84,
-   256.65,
-   215.0,
-   177.65,
-   142.34,
-   117.37,
-   97.32,
-   69.26,
-   141.01,
-   309.78,
-   377.04,
+   305.62,
+   268.84,
+   234.28,
+   199.71,
+   165.15,
+   140.7,
+   116.24,
+   86.09,
+   150.32,
+   312.72,
+   379.47,
    343.86
   ],
   "points": {
    "Mar 1 2026": {
     "period_closing": 2,
     "observed_mt": 264.488,
-    "model_mt": 256.651,
-    "error_pct": -3.0
+    "model_mt": 268.842,
+    "error_pct": 1.6
    },
    "Jun 1 2026": {
     "period_closing": 5,
     "observed_mt": 159.404,
-    "model_mt": 142.338,
-    "error_pct": -10.7
+    "model_mt": 165.151,
+    "error_pct": 3.6
    },
    "Sep 1 2025": {
     "period_closing": 8,
     "observed_mt": 96.559,
-    "model_mt": 69.26,
-    "error_pct": -28.3
+    "model_mt": 86.089,
+    "error_pct": -10.8
    },
    "Dec 1 2025": {
     "period_closing": 11,
     "observed_mt": 383.542,
-    "model_mt": 377.042,
-    "error_pct": -1.7
+    "model_mt": 379.473,
+    "error_pct": -1.1
    }
   },
   "trough_month": 8,
   "peak_month": 11,
-  "amplitude_model_mt": 307.78,
+  "amplitude_model_mt": 293.38,
   "amplitude_observed_quarterly_mt": 286.98,
-  "amplitude_ratio": 1.0725,
+  "amplitude_ratio": 1.0223,
   "caveats": [
    "the Mar-1 point is PARTIALLY CONSTRAINED: the store's opening interpolates the Dec-1 and Mar-1 readings, so agreement there is earned only against the interpolation's linearity",
-   "the model's one silo also bridges the WORLD's seasons (non-US harvests are unprofiled for want of sourced silo peaks), so a somewhat DEEPER drawdown than observed is structural, not a surprise"
+   "WITHDRAWN at M92: this said the drawdown is too deep because one silo bridges the whole world's seasons. Measured, that is not the cause: giving every grower its own harvest and full-size silo leaves most of the Sep-1 gap. Spare crop that the real world does not have, and stock held elsewhere, each explain more. See snapshots/grain_probe.json"
   ]
  },
  "lng_cycles": {
@@ -119,49 +119,49 @@
  "sensitivity": {
   "base": {
    "grain_trough_month": 8,
-   "grain_amplitude_ratio": 1.0725,
+   "grain_amplitude_ratio": 1.0223,
    "no_month_short": true,
    "japan_tank_empty_by_end_feb": true
   },
   "cases": {
    "grain_carry_+20%": {
     "grain_trough_month": 8,
-    "grain_amplitude_ratio": 1.0771,
+    "grain_amplitude_ratio": 1.0707,
     "no_month_short": true,
     "japan_tank_empty_by_end_feb": true,
     "flips": []
    },
    "grain_carry_-20%": {
     "grain_trough_month": 8,
-    "grain_amplitude_ratio": 1.0713,
+    "grain_amplitude_ratio": 0.9847,
     "no_month_short": true,
     "japan_tank_empty_by_end_feb": true,
     "flips": []
    },
    "lng_carry_+20%": {
     "grain_trough_month": 8,
-    "grain_amplitude_ratio": 1.0725,
+    "grain_amplitude_ratio": 1.0223,
     "no_month_short": true,
     "japan_tank_empty_by_end_feb": true,
     "flips": []
    },
    "lng_carry_-20%": {
     "grain_trough_month": 8,
-    "grain_amplitude_ratio": 1.0725,
+    "grain_amplitude_ratio": 1.0223,
     "no_month_short": true,
     "japan_tank_empty_by_end_feb": true,
     "flips": []
    },
    "harvest_amplitude_+20%": {
     "grain_trough_month": 8,
-    "grain_amplitude_ratio": 1.1315,
+    "grain_amplitude_ratio": 1.0658,
     "no_month_short": true,
     "japan_tank_empty_by_end_feb": true,
     "flips": []
    },
    "harvest_amplitude_-20%": {
     "grain_trough_month": 8,
-    "grain_amplitude_ratio": 0.877,
+    "grain_amplitude_ratio": 0.8638,
     "no_month_short": true,
     "japan_tank_empty_by_end_feb": true,
     "flips": []
@@ -172,9 +172,9 @@
   "note": "the frozen hormuz_2026_contested ops, values untouched, four months long, landed at five different starting months \u2014 no authorisation, so this is the shock alone. Before the seasons every window was the same window.",
   "sweep": {
    "months_1-4": {
-    "unmet_total_mt": 41.246,
+    "unmet_total_mt": 41.6,
     "unmet_by_commodity": {
-     "crude_oil": 39.193,
+     "crude_oil": 39.547,
      "lng": 2.053
     }
    },
@@ -197,6 +197,6 @@
   },
   "worst_window": "months_1-4",
   "best_window": "months_3-6",
-  "spread_mt": 41.246
+  "spread_mt": 41.6
  }
 }

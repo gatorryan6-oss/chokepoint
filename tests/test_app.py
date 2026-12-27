@@ -144,13 +144,17 @@ def test_backward_flows_visit_chokepoints_in_reverse_order(world, solution):
     if flow["direction"] == "backward":
         expected = expected[::-1]
     points = mapview.arc_points(world, flow)
-    # match each interior waypoint back to the chokepoint it sits on
+    # match each interior waypoint back to the chokepoint it sits on. A
+    # cargo with its own lane through a strait sits LANE_OFFSET to the side
+    # on purpose (M83); M93's first multi-strait flow is grain, the first
+    # time this test met one that is not drawn down the middle.
+    reach = 6.0 + abs(mapview.LANE_OFFSET[flow["commodity"]])
     interior = points[1:-1]
     visited = []
     for px, py in interior:
         for cp in world.chokepoints:
             cx, cy = mapview._px(cp.xy)
-            if math.hypot(px - cx, py - cy) <= 6.0:
+            if math.hypot(px - cx, py - cy) <= reach:
                 visited.append(cp.id)
     assert visited == expected
 
@@ -638,8 +642,8 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # undisturbed world (the frozen stock no longer held all year);
     # freight +1.93 (1.3 Mt of US LNG displaces Qatari in the annual
     # mix). Prices did not move at all.
-    assert bill["freight_before"] == pytest.approx(12290.1, abs=0.1)  # M86.5: was 12656.3 before the netted LNG ledger
-    assert bill["freight_after"] == pytest.approx(12670.3, abs=0.1)  # M86.5: was 13039.7
+    assert bill["freight_before"] == pytest.approx(12676.0, abs=0.1)  # M93: was 12290.1 before the netted grain ledger
+    assert bill["freight_after"] == pytest.approx(13088.4, abs=0.1)  # M93: was 12670.3
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
         "the freight percentage must be larger than the rent-diluted one; "
@@ -663,7 +667,7 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # invariant.
     # RE-PINNED at M86.5 (2.98 -> 3.09): the same detour on a smaller
     # freight half (12,290 against 12,656) after the netted LNG ledger.
-    assert bill["freight_pct"] == pytest.approx(3.09, abs=0.05)
+    assert bill["freight_pct"] == pytest.approx(3.25, abs=0.05)  # M93: was 3.09
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -718,7 +722,7 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # -174.1 on the undisturbed world plus the squeeze costing 7.8 less
     # on a world whose European tanks may now swing. The 29.2 Mt Asian
     # LNG shortage stands: cycling Europe's 2.04 Mt does not feed Asia.
-    assert vm["report"]["bill"]["after"] == pytest.approx(41082.0, abs=0.1)  # M86.5: was 45709.9 before the netted LNG ledger
+    assert vm["report"]["bill"]["after"] == pytest.approx(43572.3, abs=0.1)  # M93: was 41082.0 before the netted grain ledger
     b = vm["report"]["bill"]
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (

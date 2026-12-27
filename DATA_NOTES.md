@@ -9760,7 +9760,7 @@ counted growers (counted pile over needed pile), ukraine's 1 January level
 (18.7, inferred between two readings), and silo room above the last reading
 for canada and kazakhstan. World D's silos are invented, for diagnosis only.
 
-## M93 — The grain ledger, netted (STAGED, not in the dataset)
+## M93 — The grain ledger, netted
 
 Consulted: the USDA PSD grains file, December 2026 release (address in the
 M92 section), marketing year 2025/26, wheat + corn. `tools/m93_net.py` builds
@@ -9768,3 +9768,11 @@ M92 section), marketing year 2025/26, wheat + corn. `tools/m93_net.py` builds
 Mt, which equals the stock built by the modelled countries that built stock.
 Derived, not read: the proportional split of sales to omitted countries, and
 the seasonal shares and two silo rooms described under M92.
+
+**In the dataset since step 2 (2026-12-27)**, read by `tools/build_world.py`
+from the staged files, never retyped. All 31 grain uses and every crop come
+from this one table (sources `usda_psd_dec2026` and `m91_grain_stocks`).
+Russia's and india's frozen `carryover` stores are replaced by their counted
+silos, not added to. A grain price of zero in this model is the farm price of
+spare grain, because growing the crop is not charged for; a price below zero
+is storage rent still owed on stock held before the harvest.
