@@ -1,0 +1,239 @@
+{
+ "what": "m86_rerun.py - the M86 data round, before and after, scored against the",
+ "round": "M86, 2026-12-26: LNG imports from GIIGNL 2026's trade matrix",
+ "source": "data/m86_staging/giignl_matrix.json",
+ "expectations": "snapshots/pre_m86/EXPECTATIONS.md (commit 0cf4aa1, before any figure changed). Rows 1 and 4 (baseline fed and unsaturated; japan buys nothing from the Gulf) and row 14 (the suite) are scored by tests, not here.",
+ "regenerate": "python tools/m86_rerun.py",
+ "rows": [
+  {
+   "headline": "baseline bill",
+   "file": "current.json",
+   "before": 36955.33612368865,
+   "after": 36701.986601203345,
+   "change": -253.34952248530317,
+   "prediction": "row 2: falls, to between 36,600 and 36,950",
+   "held": true
+  },
+  {
+   "headline": "strait total, spread across the binding storage cases (Mt)",
+   "file": "hormuz_2026_scorecard.json",
+   "before": 1.4210854715202004e-14,
+   "after": 1.4210854715202004e-14,
+   "change": 0.0,
+   "prediction": "row 5: the strait identity holds",
+   "held": true
+  },
+  {
+   "headline": "south_korea's gas mandate (Mt)",
+   "file": "national_scorecard.json",
+   "before": 1.1281,
+   "after": 1.2008,
+   "change": 0.07269999999999999,
+   "prediction": "row 6: scales with demand to about 1.201",
+   "held": true
+  },
+  {
+   "headline": "value of foresight, 2026 window (Mt unmet)",
+   "file": "foresight_scorecard.json",
+   "before": 40.0012,
+   "after": 34.1831,
+   "change": -5.818099999999994,
+   "prediction": "row 7: stays between 37 and 44",
+   "held": false
+  },
+  {
+   "headline": "value of foresight minus the all-commodity pre-build (Mt)",
+   "file": "fear_scorecard.json",
+   "before": 0.0,
+   "after": 0.0,
+   "change": 0.0,
+   "prediction": "row 7: the identity holds",
+   "held": true
+  },
+  {
+   "headline": "implied fear (p)",
+   "file": "fear_scorecard.json",
+   "before": 0.1311,
+   "after": 0.138135,
+   "change": 0.0070350000000000135,
+   "prediction": "row 8: stays between 0.08 and 0.20; direction not predicted",
+   "held": true
+  },
+  {
+   "headline": "japan's own tanks at the implied fear (Mt)",
+   "file": "fear_scorecard.json",
+   "before": 0.0,
+   "after": 0.0,
+   "change": 0.0,
+   "prediction": "no row: recorded. A level read off a tie is not a finding (M84)",
+   "held": null
+  },
+  {
+   "headline": "cost of pinning japan under foresight",
+   "file": "location_trial.json",
+   "before": 7.275957614183426e-12,
+   "after": 0.0,
+   "change": -7.275957614183426e-12,
+   "prediction": "row 14: still a tie",
+   "held": true
+  },
+  {
+   "headline": "foresight LNG pre-build at the seam (Mt)",
+   "file": "location_trial.json",
+   "before": 14.458815308440158,
+   "after": 15.862835557107136,
+   "change": 1.4040202486669777,
+   "prediction": "no row: recorded",
+   "held": null
+  },
+  {
+   "headline": "duration asymmetry (too short over too long)",
+   "file": "duration_scorecard.json",
+   "before": 15.667418298218868,
+   "after": 26.261325639658903,
+   "change": 10.593907341440035,
+   "prediction": "row 9: stays above 10",
+   "held": true
+  },
+  {
+   "headline": "2022 largest unmet under any belief (Mt)",
+   "file": "duration_scorecard.json",
+   "before": 0,
+   "after": 0,
+   "change": 0,
+   "prediction": "row 9: 2022 still scores zero",
+   "held": true
+  },
+  {
+   "headline": "pooling premium",
+   "file": "national_ownership_scorecard.json",
+   "before": 501.45510572524654,
+   "after": 727.5861425198891,
+   "change": 226.13103679464257,
+   "prediction": "row 10: positive, between 350 and 650",
+   "held": false
+  },
+  {
+   "headline": "pooling premium, four-way closure gap",
+   "file": "national_ownership_scorecard.json",
+   "before": 1.2505552149377763e-12,
+   "after": 1.2505552149377763e-12,
+   "change": 0.0,
+   "prediction": "row 10: the closure holds",
+   "held": true
+  },
+  {
+   "headline": "implied rolling hazard",
+   "file": "rolling_scorecard.json",
+   "before": 0.058691406249999994,
+   "after": 0.059316406249999995,
+   "change": 0.0006250000000000006,
+   "prediction": "row 11: does not move",
+   "held": false
+  },
+  {
+   "headline": "hormuz_closed unmet (Mt)",
+   "file": "stop_price_sweep.json",
+   "before": 429.56989999999985,
+   "after": 420.9603999999999,
+   "change": -8.609499999999969,
+   "prediction": "row 12: moves by less than 5 Mt",
+   "held": false
+  },
+  {
+   "headline": "2022 gas backtest, LNG shed (Mt)",
+   "file": "tranche_sensitivity.json",
+   "before": 29.6295,
+   "after": 16.411,
+   "change": -13.218499999999999,
+   "prediction": "row 13: moves by less than 3 Mt",
+   "held": false
+  },
+  {
+   "headline": "japan's address under every rule (cells that are a tie, of 12)",
+   "file": "holder_probe.json",
+   "before": 12,
+   "after": 12,
+   "change": 0,
+   "prediction": "no row: recorded. M85's finding re-read on the new world",
+   "held": null
+  },
+  {
+   "headline": "remembered or derived leaves in the census",
+   "file": "leverage_census.json",
+   "before": 31,
+   "after": 31,
+   "change": 0,
+   "prediction": "no row: recorded",
+   "held": null
+  },
+  {
+   "headline": "determinate baseline prices that moved by more than 0.01",
+   "file": "current.json",
+   "before": 0,
+   "after": 13,
+   "change": 13,
+   "prediction": "row 3: at least one LNG price moves",
+   "held": true,
+   "note": {
+    "china|lng": [
+     45.984,
+     36.565
+    ],
+    "mexico|lng": [
+     31.513,
+     22.106
+    ],
+    "brazil|lng": [
+     40.593,
+     31.186
+    ],
+    "argentina|lng": [
+     43.787,
+     34.379
+    ],
+    "turkey|lng": [
+     43.842,
+     34.435
+    ],
+    "united_kingdom|lng": [
+     40.921,
+     31.513
+    ],
+    "europe_med|lng": [
+     39.582,
+     30.59
+    ],
+    "europe_nw|lng": [
+     38.939,
+     29.948
+    ],
+    "japan|lng": [
+     43.942,
+     35.205
+    ],
+    "north_africa|lng": [
+     38.598,
+     29.982
+    ],
+    "southeast_asia|lng": [
+     37.941,
+     29.325
+    ],
+    "india|lng": [
+     33.534,
+     24.918
+    ]
+   }
+  }
+ ],
+ "held": 10,
+ "scored": 15,
+ "wrong": [
+  "value of foresight, 2026 window (Mt unmet)",
+  "pooling premium",
+  "implied rolling hazard",
+  "hormuz_closed unmet (Mt)",
+  "2022 gas backtest, LNG shed (Mt)"
+ ]
+}

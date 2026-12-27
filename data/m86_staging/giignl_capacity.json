@@ -1,0 +1,36 @@
+{
+ "document": "GIIGNL Annual Report 2026 Edition (url and sha256 in data/m84_staging/giignl_exports.json)",
+ "table": "'Liquefaction plants', PDF pages 17 to 19: nominal capacity (MTPA) and start date per train, with a printed total under each country that has more than one line",
+ "how_read": "text extracted locally with pypdf at M84; these lines read from that text at M86.5 (2026-12-26). Country totals are the report's own printed figures, not sums made here.",
+ "country_nominal_mtpa": {
+  "Algeria": 25.3, "Angola": 5.2, "Egypt": 12.2, "Nigeria": 22.2,
+  "Norway": 4.5, "Russia": 26.4, "USA": 115.4, "Oman": 11.4, "Qatar": 77.0,
+  "UAE": 5.8, "Australia": 85.8, "Brunei": 7.2, "Canada": 14.3,
+  "Indonesia": 24.9, "Malaysia": 32.0, "Russia (Pacific)": 10.8
+ },
+ "country_lines_verbatim": [
+  "ATLANTIC BASIN: 236.5 MTPA", "Algeria 25.3 MTPA",
+  "Angola Angola LNG T1 5.2 1 2 320,000", "Egypt 12.2 MTPA",
+  "Nigeria 22.2 MTPA", "Norway 4.5 MTPA", "Russia 26.4 MTPA",
+  "USA 115.4 MTPA", "MIDDLE EAST: 101.4 MTPA", "Oman 11.4 MTPA",
+  "Qatar 77.0 MTPA", "UAE 5.8 MTPA", "PACIFIC BASIN: 191.2 MTPA",
+  "Australia 85.8 MTPA", "Brunei 7.2 MTPA", "Canada 14.3 MTPA",
+  "Indonesia 24.9 MTPA", "Malaysia 32.0 MTPA", "Russia 10.8 MTPA"
+ ],
+ "trains_started_2025": {
+  "USA": {"Corpus Christi III T1": 1.5, "Corpus Christi III T2": 1.5,
+          "Corpus Christi III T3": 1.5, "Corpus Christi III T4": 1.5,
+          "Plaquemines LNG T1-18 (Phase 1)": 11.3},
+  "Canada": {"LNG Canada T1, BC": 7.0, "LNG Canada T2, BC": 7.0},
+  "Australia": {"Darwin LNG (new supply source Barossa project)": 3.7}
+ },
+ "trains_listed_but_starting_later": {
+  "USA": {"Golden Pass T1": {"mtpa": 5.2, "start": 2026}}
+ },
+ "the_reports_own_caveats": [
+  "Feedgas constraints continue to weigh on Algerian [output]",
+  "capacity utilization ... approximately 87% of Australia's 86 MTPA nameplate",
+  "The United States ... reaching a liquefaction capacity of nearly 110 MTPA in 2025",
+  "Global liquefaction nominal capacity reached 524 MTPA in 2025"
+ ]
+}

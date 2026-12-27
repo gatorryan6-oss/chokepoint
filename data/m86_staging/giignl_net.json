@@ -1,0 +1,657 @@
+{
+ "what": "GIIGNL 2025 LNG trade netted to the modelled world: each importer's demand is what it bought from modelled exporters, each exporter's production ceiling is what it sold to modelled importers plus its spare capacity",
+ "sources": [
+  "data/m84_staging/giignl_exports.json",
+  "data/m86_staging/giignl_matrix.json",
+  "data/m86_staging/giignl_capacity.json"
+ ],
+ "ceiling_rule": "max(best of 2024 and 2025 exports; 2025 exports + nominal capacity of trains started in 2025, capped at nominal capacity in service at the end of 2025)",
+ "exporters": {
+  "united_states": {
+   "countries": {
+    "USA": {
+     "exports_2025_mt": 109.1,
+     "exports_2024_mt": 85.4,
+     "nominal_mtpa": 115.4,
+     "in_service_end_2025_mtpa": 110.2,
+     "trains_started_2025_mtpa": 17.3,
+     "ceiling_mt": 110.2,
+     "basis": "nominal",
+     "to_modelled_mt": 98.7,
+     "to_omitted_mt": 10.2
+    }
+   },
+   "exports_2025_mt": 109.1,
+   "ceiling_mt": 110.2,
+   "to_omitted_mt": 10.2,
+   "to_modelled_mt": 98.7,
+   "spare_mt": 1.1,
+   "production_mt": 99.8,
+   "cell_rounding_mt": -0.2
+  },
+  "canada": {
+   "countries": {
+    "Canada": {
+     "exports_2025_mt": 2.0,
+     "exports_2024_mt": 0.0,
+     "nominal_mtpa": 14.3,
+     "in_service_end_2025_mtpa": 14.3,
+     "trains_started_2025_mtpa": 14.0,
+     "ceiling_mt": 14.3,
+     "basis": "nominal",
+     "to_modelled_mt": 1.7,
+     "to_omitted_mt": 0.3
+    }
+   },
+   "exports_2025_mt": 2.0,
+   "ceiling_mt": 14.3,
+   "to_omitted_mt": 0.3,
+   "to_modelled_mt": 1.7,
+   "spare_mt": 12.3,
+   "production_mt": 14.0,
+   "cell_rounding_mt": 0.0
+  },
+  "norway": {
+   "countries": {
+    "Norway": {
+     "exports_2025_mt": 3.2,
+     "exports_2024_mt": 5.3,
+     "nominal_mtpa": 4.5,
+     "in_service_end_2025_mtpa": 4.5,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 5.3,
+     "basis": "observed_peak",
+     "to_modelled_mt": 3.0,
+     "to_omitted_mt": 0.0
+    }
+   },
+   "exports_2025_mt": 3.2,
+   "ceiling_mt": 5.3,
+   "to_omitted_mt": 0.0,
+   "to_modelled_mt": 3.0,
+   "spare_mt": 2.1,
+   "production_mt": 5.1,
+   "cell_rounding_mt": -0.2
+  },
+  "russia": {
+   "countries": {
+    "Russia Europe": {
+     "exports_2025_mt": 20.9,
+     "exports_2024_mt": 23.4,
+     "nominal_mtpa": 26.4,
+     "in_service_end_2025_mtpa": 26.4,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 23.4,
+     "basis": "observed_peak",
+     "to_modelled_mt": 20.4,
+     "to_omitted_mt": 0.4
+    },
+    "Russia Asia": {
+     "exports_2025_mt": 9.8,
+     "exports_2024_mt": 9.9,
+     "nominal_mtpa": 10.8,
+     "in_service_end_2025_mtpa": 10.8,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 9.9,
+     "basis": "observed_peak",
+     "to_modelled_mt": 9.9,
+     "to_omitted_mt": 0.0
+    }
+   },
+   "exports_2025_mt": 30.7,
+   "ceiling_mt": 33.3,
+   "to_omitted_mt": 0.4,
+   "to_modelled_mt": 30.3,
+   "spare_mt": 2.6,
+   "production_mt": 32.9,
+   "cell_rounding_mt": 0.0
+  },
+  "uae": {
+   "countries": {
+    "UAE": {
+     "exports_2025_mt": 5.1,
+     "exports_2024_mt": 6.0,
+     "nominal_mtpa": 5.8,
+     "in_service_end_2025_mtpa": 5.8,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 6.0,
+     "basis": "observed_peak",
+     "to_modelled_mt": 4.7,
+     "to_omitted_mt": 0.3
+    }
+   },
+   "exports_2025_mt": 5.1,
+   "ceiling_mt": 6.0,
+   "to_omitted_mt": 0.3,
+   "to_modelled_mt": 4.7,
+   "spare_mt": 0.9,
+   "production_mt": 5.6,
+   "cell_rounding_mt": -0.1
+  },
+  "qatar": {
+   "countries": {
+    "Qatar": {
+     "exports_2025_mt": 80.5,
+     "exports_2024_mt": 78.2,
+     "nominal_mtpa": 77.0,
+     "in_service_end_2025_mtpa": 77.0,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 80.5,
+     "basis": "observed_peak",
+     "to_modelled_mt": 56.6,
+     "to_omitted_mt": 24.1
+    }
+   },
+   "exports_2025_mt": 80.5,
+   "ceiling_mt": 80.5,
+   "to_omitted_mt": 24.1,
+   "to_modelled_mt": 56.6,
+   "spare_mt": 0.0,
+   "production_mt": 56.6,
+   "cell_rounding_mt": 0.2
+  },
+  "oman": {
+   "countries": {
+    "Oman": {
+     "exports_2025_mt": 11.5,
+     "exports_2024_mt": 11.5,
+     "nominal_mtpa": 11.4,
+     "in_service_end_2025_mtpa": 11.4,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 11.5,
+     "basis": "observed_peak",
+     "to_modelled_mt": 9.6,
+     "to_omitted_mt": 2.1
+    }
+   },
+   "exports_2025_mt": 11.5,
+   "ceiling_mt": 11.5,
+   "to_omitted_mt": 2.1,
+   "to_modelled_mt": 9.6,
+   "spare_mt": 0.0,
+   "production_mt": 9.6,
+   "cell_rounding_mt": 0.2
+  },
+  "north_africa": {
+   "countries": {
+    "Algeria": {
+     "exports_2025_mt": 9.4,
+     "exports_2024_mt": 11.6,
+     "nominal_mtpa": 25.3,
+     "in_service_end_2025_mtpa": 25.3,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 11.6,
+     "basis": "observed_peak",
+     "to_modelled_mt": 9.6,
+     "to_omitted_mt": 0.0
+    },
+    "Egypt": {
+     "exports_2025_mt": 0.5,
+     "exports_2024_mt": 0.8,
+     "nominal_mtpa": 12.2,
+     "in_service_end_2025_mtpa": 12.2,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 0.8,
+     "basis": "observed_peak",
+     "to_modelled_mt": 0.4,
+     "to_omitted_mt": 0.2
+    }
+   },
+   "exports_2025_mt": 9.9,
+   "ceiling_mt": 12.4,
+   "to_omitted_mt": 0.2,
+   "to_modelled_mt": 10.0,
+   "spare_mt": 2.5,
+   "production_mt": 12.5,
+   "cell_rounding_mt": 0.3
+  },
+  "west_africa": {
+   "countries": {
+    "Nigeria": {
+     "exports_2025_mt": 14.2,
+     "exports_2024_mt": 13.8,
+     "nominal_mtpa": 22.2,
+     "in_service_end_2025_mtpa": 22.2,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 14.2,
+     "basis": "observed_peak",
+     "to_modelled_mt": 11.9,
+     "to_omitted_mt": 2.4
+    },
+    "Angola": {
+     "exports_2025_mt": 4.9,
+     "exports_2024_mt": 3.7,
+     "nominal_mtpa": 5.2,
+     "in_service_end_2025_mtpa": 5.2,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 4.9,
+     "basis": "observed_peak",
+     "to_modelled_mt": 4.7,
+     "to_omitted_mt": 0.3
+    }
+   },
+   "exports_2025_mt": 19.1,
+   "ceiling_mt": 19.1,
+   "to_omitted_mt": 2.7,
+   "to_modelled_mt": 16.6,
+   "spare_mt": 0.0,
+   "production_mt": 16.6,
+   "cell_rounding_mt": 0.2
+  },
+  "southeast_asia": {
+   "countries": {
+    "Malaysia": {
+     "exports_2025_mt": 27.3,
+     "exports_2024_mt": 27.4,
+     "nominal_mtpa": 32.0,
+     "in_service_end_2025_mtpa": 32.0,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 27.4,
+     "basis": "observed_peak",
+     "to_modelled_mt": 27.1,
+     "to_omitted_mt": 0.2
+    },
+    "Indonesia": {
+     "exports_2025_mt": 15.9,
+     "exports_2024_mt": 16.8,
+     "nominal_mtpa": 24.9,
+     "in_service_end_2025_mtpa": 24.9,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 16.8,
+     "basis": "observed_peak",
+     "to_modelled_mt": 15.3,
+     "to_omitted_mt": 0.5
+    },
+    "Brunei": {
+     "exports_2025_mt": 5.0,
+     "exports_2024_mt": 4.8,
+     "nominal_mtpa": 7.2,
+     "in_service_end_2025_mtpa": 7.2,
+     "trains_started_2025_mtpa": 0.0,
+     "ceiling_mt": 5.0,
+     "basis": "observed_peak",
+     "to_modelled_mt": 4.3,
+     "to_omitted_mt": 0.7
+    }
+   },
+   "exports_2025_mt": 48.2,
+   "ceiling_mt": 49.2,
+   "to_omitted_mt": 1.4,
+   "to_modelled_mt": 46.7,
+   "spare_mt": 1.0,
+   "production_mt": 47.7,
+   "cell_rounding_mt": -0.1
+  },
+  "australia": {
+   "countries": {
+    "Australia": {
+     "exports_2025_mt": 78.8,
+     "exports_2024_mt": 79.2,
+     "nominal_mtpa": 85.8,
+     "in_service_end_2025_mtpa": 85.8,
+     "trains_started_2025_mtpa": 3.7,
+     "ceiling_mt": 82.5,
+     "basis": "nominal",
+     "to_modelled_mt": 70.8,
+     "to_omitted_mt": 8.1
+    }
+   },
+   "exports_2025_mt": 78.8,
+   "ceiling_mt": 82.5,
+   "to_omitted_mt": 8.1,
+   "to_modelled_mt": 70.8,
+   "spare_mt": 3.7,
+   "production_mt": 74.5,
+   "cell_rounding_mt": 0.1
+  }
+ },
+ "importers": {
+  "china": {
+   "countries": {
+    "China": {
+     "imports_mt": 67.0,
+     "net_reloads_mt": -0.3,
+     "from_omitted_exporters": {
+      "Equatorial Guinea": 0.2,
+      "Mauritania": 0.1,
+      "Trinidad & Tobago": 0.3,
+      "Mozambique": 0.2,
+      "Papua New Guinea": 2.4,
+      "Peru": 0.2
+     }
+    }
+   },
+   "imports_mt": 67.0,
+   "from_omitted_mt": 3.4,
+   "demand_mt": 63.6
+  },
+  "japan": {
+   "countries": {
+    "Japan": {
+     "imports_mt": 65.9,
+     "net_reloads_mt": 0.4,
+     "from_omitted_exporters": {
+      "Equatorial Guinea": 0.2,
+      "Mozambique": 0.2,
+      "Papua New Guinea": 3.5,
+      "Peru": 0.6
+     }
+    }
+   },
+   "imports_mt": 65.9,
+   "from_omitted_mt": 4.5,
+   "demand_mt": 61.4
+  },
+  "south_korea": {
+   "countries": {
+    "South Korea": {
+     "imports_mt": 48.7,
+     "net_reloads_mt": 0.4,
+     "from_omitted_exporters": {
+      "Cameroon": 0.1,
+      "Congo": 0.1,
+      "Equatorial Guinea": 0.2,
+      "Mexico": 0.1,
+      "Trinidad & Tobago": 0.9,
+      "Mozambique": 0.9,
+      "Papua New Guinea": 0.8,
+      "Peru": 1.1
+     }
+    }
+   },
+   "imports_mt": 48.7,
+   "from_omitted_mt": 4.2,
+   "demand_mt": 44.5
+  },
+  "india": {
+   "countries": {
+    "India": {
+     "imports_mt": 25.3,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {
+      "Cameroon": 0.4,
+      "Equatorial Guinea": 0.1,
+      "Mauritania": 0.1,
+      "Mexico": 0.1,
+      "Mozambique": 0.6
+     }
+    }
+   },
+   "imports_mt": 25.3,
+   "from_omitted_mt": 1.3,
+   "demand_mt": 24.0
+  },
+  "southeast_asia": {
+   "countries": {
+    "Thailand": {
+     "imports_mt": 10.5,
+     "net_reloads_mt": 0.1,
+     "from_omitted_exporters": {
+      "Cameroon": 0.2,
+      "Congo": 0.2,
+      "Equatorial Guinea": 0.3,
+      "Mozambique": 0.7,
+      "Papua New Guinea": 0.2
+     }
+    },
+    "Singapore": {
+     "imports_mt": 5.7,
+     "net_reloads_mt": -0.4,
+     "from_omitted_exporters": {
+      "Equatorial Guinea": 0.1,
+      "Mozambique": 0.5
+     }
+    },
+    "Indonesia": {
+     "imports_mt": 5.3,
+     "net_reloads_mt": -0.7,
+     "from_omitted_exporters": {
+      "Cameroon": 0.2
+     }
+    },
+    "Malaysia": {
+     "imports_mt": 2.3,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {
+      "Trinidad & Tobago": 0.1
+     }
+    },
+    "Philippines": {
+     "imports_mt": 1.9,
+     "net_reloads_mt": 0.1,
+     "from_omitted_exporters": {}
+    },
+    "Vietnam": {
+     "imports_mt": 0.5,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {}
+    }
+   },
+   "imports_mt": 26.2,
+   "from_omitted_mt": 2.5,
+   "demand_mt": 23.7
+  },
+  "europe_nw": {
+   "countries": {
+    "France": {
+     "imports_mt": 22.8,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {
+      "Cameroon": 0.1,
+      "Congo": 0.1,
+      "Equatorial Guinea": 0.1,
+      "Mexico": 0.1,
+      "Peru": 0.5
+     }
+    },
+    "Netherlands": {
+     "imports_mt": 16.9,
+     "net_reloads_mt": 0.1,
+     "from_omitted_exporters": {
+      "Equatorial Guinea": 0.3,
+      "Trinidad & Tobago": 0.2,
+      "Peru": 0.2
+     }
+    },
+    "Belgium": {
+     "imports_mt": 10.2,
+     "net_reloads_mt": -0.1,
+     "from_omitted_exporters": {
+      "Equatorial Guinea": 0.1,
+      "Mauritania": 0.1,
+      "Trinidad & Tobago": 0.1
+     }
+    },
+    "Germany": {
+     "imports_mt": 7.6,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {
+      "Congo": 0.1,
+      "Equatorial Guinea": 0.1,
+      "Mexico": 0.1,
+      "Trinidad & Tobago": 0.1
+     }
+    },
+    "Poland": {
+     "imports_mt": 6.1,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {
+      "Mauritania": 0.1
+     }
+    },
+    "Lithuania": {
+     "imports_mt": 2.4,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {
+      "Mauritania": 0.1,
+      "Trinidad & Tobago": 0.1
+     }
+    },
+    "Finland": {
+     "imports_mt": 0.9,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {}
+    }
+   },
+   "imports_mt": 66.9,
+   "from_omitted_mt": 2.6,
+   "demand_mt": 64.3
+  },
+  "europe_med": {
+   "countries": {
+    "Spain": {
+     "imports_mt": 16.1,
+     "net_reloads_mt": -0.1,
+     "from_omitted_exporters": {
+      "Cameroon": 0.1,
+      "Congo": 0.2,
+      "Equatorial Guinea": 0.1,
+      "Trinidad & Tobago": 0.2,
+      "Peru": 0.4
+     }
+    },
+    "Italy": {
+     "imports_mt": 14.5,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {
+      "Congo": 0.1,
+      "Equatorial Guinea": 0.2,
+      "Mauritania": 0.2,
+      "Trinidad & Tobago": 0.4
+     }
+    },
+    "Portugal": {
+     "imports_mt": 3.2,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {}
+    },
+    "Greece": {
+     "imports_mt": 2.2,
+     "net_reloads_mt": -0.1,
+     "from_omitted_exporters": {}
+    },
+    "Croatia": {
+     "imports_mt": 1.6,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {
+      "Trinidad & Tobago": 0.3
+     }
+    },
+    "Malta": {
+     "imports_mt": 0.2,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {
+      "Trinidad & Tobago": 0.1
+     }
+    }
+   },
+   "imports_mt": 37.8,
+   "from_omitted_mt": 2.3,
+   "demand_mt": 35.5
+  },
+  "turkey": {
+   "countries": {
+    "Türkiye": {
+     "imports_mt": 12.0,
+     "net_reloads_mt": 0.1,
+     "from_omitted_exporters": {
+      "Cameroon": 0.3,
+      "Equatorial Guinea": 0.4,
+      "Mauritania": 0.2,
+      "Trinidad & Tobago": 0.2,
+      "Mozambique": 0.1
+     }
+    }
+   },
+   "imports_mt": 12.0,
+   "from_omitted_mt": 1.2,
+   "demand_mt": 10.8
+  },
+  "united_kingdom": {
+   "countries": {
+    "UK": {
+     "imports_mt": 9.6,
+     "net_reloads_mt": 0.1,
+     "from_omitted_exporters": {
+      "Equatorial Guinea": 0.1,
+      "Mexico": 0.1,
+      "Trinidad & Tobago": 0.2,
+      "Peru": 0.2
+     }
+    }
+   },
+   "imports_mt": 9.6,
+   "from_omitted_mt": 0.6,
+   "demand_mt": 9.0
+  },
+  "brazil": {
+   "countries": {
+    "Brazil": {
+     "imports_mt": 1.9,
+     "net_reloads_mt": -0.1,
+     "from_omitted_exporters": {
+      "Cameroon": 0.1,
+      "Trinidad & Tobago": 0.2
+     }
+    }
+   },
+   "imports_mt": 1.9,
+   "from_omitted_mt": 0.3,
+   "demand_mt": 1.6
+  },
+  "argentina": {
+   "countries": {
+    "Argentina": {
+     "imports_mt": 1.0,
+     "net_reloads_mt": 0.1,
+     "from_omitted_exporters": {
+      "Trinidad & Tobago": 0.4
+     }
+    }
+   },
+   "imports_mt": 1.0,
+   "from_omitted_mt": 0.4,
+   "demand_mt": 0.6
+  },
+  "mexico": {
+   "countries": {
+    "Mexico": {
+     "imports_mt": 0.4,
+     "net_reloads_mt": 0.0,
+     "from_omitted_exporters": {
+      "Peru": 0.2
+     }
+    }
+   },
+   "imports_mt": 0.4,
+   "from_omitted_mt": 0.2,
+   "demand_mt": 0.2
+  },
+  "north_africa": {
+   "countries": {
+    "Egypt": {
+     "imports_mt": 9.2,
+     "net_reloads_mt": 0.1,
+     "from_omitted_exporters": {
+      "Equatorial Guinea": 0.1,
+      "Mauritania": 0.2,
+      "Trinidad & Tobago": 0.2
+     }
+    }
+   },
+   "imports_mt": 9.2,
+   "from_omitted_mt": 0.5,
+   "demand_mt": 8.7
+  }
+ },
+ "ledger": {
+  "modelled_supply_mt": 374.9,
+  "modelled_demand_mt": 347.9,
+  "slack_mt": 27.0,
+  "spare_capacity_mt": 26.2,
+  "sold_to_modelled_mt": 348.7,
+  "bought_from_modelled_mt": 347.9,
+  "closure_gap_mt": 0.8,
+  "closure_note": "sold-to-modelled and bought-from-modelled differ by net reloads and the table's 0.1 Mt rounding"
+ }
+}
