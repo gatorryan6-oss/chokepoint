@@ -2138,3 +2138,24 @@ Russia, ukraine, argentina, india and brazil show 49% to 9% of it: the rest
 sits on farms nobody counted. **Before giving a node a season, compare the
 swing in its stock series with the pile its harvest needs**, inside one
 twelve-month stretch. EU, australia and china publish no within-year stock.
+
+## What M92 added (the grain probe — STOPPED for the human)
+
+`tools/m92_probe.py`, `snapshots/grain_probe.json`, expectations first
+(fff31d0); 4 of 9 held. Nothing is in the dataset.
+
+**M32's "one silo bridges every harvest" is WITHDRAWN.** Everyone else was
+flat, so there was no foreign harvest to bridge. The US silo is drawn 28% too
+far because storage costs money and the model carries 124.5 Mt a year of idle
+crop to call on later. USDA's world has about none: the omitted countries are
+net buyers of about 142 Mt (M86's LNG fault, in grain). Seven counted silos
+elsewhere bring the gap to between -17% and -12%; those plus no spare crop, to
+between -6% and -3%.
+
+**Three rules.** (1) **An explanation is a prediction until a world built to
+satisfy it is solved.** M32's stood for four months in a caveat. (2) **Check
+the control**: B's silos with flat crops did better than B, which is what
+showed the stock mattered and the seasons did not. (3) **The baseline has had
+negative monthly grain prices since M31 and no test looked.** They come with
+the spare crop. A health check must read prices, not only shortage and strait
+use.

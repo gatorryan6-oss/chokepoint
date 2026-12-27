@@ -2805,13 +2805,11 @@ def test_the_seasons_backtest_direction_holds():
         and carrying costs alone, with nothing fitted to the stocks
         series,
       * its amplitude is the observed quarterly amplitude within a
-        loose band (measured 1.09 — slightly deeper, and STRUCTURALLY
-        so: the model's one sourced silo also bridges the world's
-        unprofiled harvests),
+        loose band (measured 1.09 — slightly deeper; the reason once
+        given here, one silo for every harvest, was WITHDRAWN at M92),
       * the near-harvest readings land within a few percent (Dec-1 and
         Mar-1 both -2.0%), the deep-summer reading is the weakest
-        (-34.1% at Sep-1, the point where one-silo-serves-the-world
-        bites hardest), and
+        (-34.1% at Sep-1, the point furthest from a harvest), and
       * WHEN NOW MATTERS: the same four-month Hormuz closure costs
         2.2x more landed at month 1 than at month 9 (82.7 vs 37.9 Mt),
         through two named mechanisms — a window at the horizon's start
@@ -6475,3 +6473,30 @@ def test_the_exposure_why_record_still_says_two_futures():
     assert low["cap_costs_the_event_future"] > low["cap_costs_the_quiet_future"]
     assert high["cap_costs_the_quiet_future"] > high["cap_costs_the_event_future"]
     assert rec["held"] == 3 and rec["scored"] == 4
+
+def test_the_grain_probe_record_still_describes_this_world():
+    """M92. Reads the record, solves nothing. The US silo's summer gap: the
+    world's harvests do not explain it (D), spare crop explains part
+    (base_tight), and spare crop plus counted silos elsewhere explain most
+    (B_tight). Every verdict is read off the same-bill RANGE, never a level.
+    A firing means re-run tools/m92_probe.py and read it, not re-pin it."""
+    import json
+    root = Path(__file__).resolve().parent.parent
+    rec = json.loads((root / "snapshots" / "grain_probe.json").read_text(encoding="utf-8"))
+    card = json.loads((root / "snapshots" / "seasons_scorecard.json").read_text(encoding="utf-8"))
+    worlds = rec["worlds"]
+    for a, b in zip(card["us_grain_cycle"]["monthly_closing_path_mt"],
+                    worlds["base"]["us_path_mt"]):
+        assert abs(a - b) < 0.01, (
+            "the probe's base is no longer the committed US silo path; "
+            "re-run tools/m92_probe.py")
+    assert all(rec["instrument_checks"].values()), rec["instrument_checks"]
+    gap = {n: w["points"]["Sep 1"]["same_bill_error_pct"] for n, w in worlds.items()}
+    assert all(w["unmet_mt"] < 1e-6 for w in worlds.values())
+    assert max(gap["base"]) < min(gap["base_tight"]) < max(gap["B_tight"]) < 0
+    assert max(gap["D"]) < -8, "every grower's own silo now closes the gap"
+    assert min(gap["B_tight"]) > max(gap["B"]), "spare crop no longer matters"
+    # negative monthly grain prices come with the spare crop, and are not new
+    assert worlds["base"]["months_with_a_negative_grain_price"]
+    assert not worlds["base_tight"]["months_with_a_negative_grain_price"]
+    assert rec["held"] == 4 and rec["scored"] == 9

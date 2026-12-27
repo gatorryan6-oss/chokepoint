@@ -1,0 +1,29 @@
+{
+ "what": "World wheat + corn, every country in USDA PSD, summed; Mt by market year. Shows how much spare crop the real world has.",
+ "url": "https://apps.fas.usda.gov/psdonline/downloads/psd_grains_pulses_csv.zip",
+ "retrieved": "2026-12-27",
+ "release": "December 2026",
+ "years": {
+  "2024": {
+   "production": 2035.1,
+   "consumption": 2051.3,
+   "spare": -16.2
+  },
+  "2025": {
+   "production": 2178.4,
+   "consumption": 2123.9,
+   "spare": 54.5
+  },
+  "2026": {
+   "production": 2111.3,
+   "consumption": 2128.9,
+   "spare": -17.6
+  }
+ },
+ "model_carries": {
+  "production": 1864.6,
+  "consumption": 1740.1,
+  "spare": 124.5
+ },
+ "reading": "The model leaves out about 389 Mt of consumption and 247 Mt of production (against 2026). The omitted countries are net buyers of about 142 Mt, and nobody in the model buys that grain, so it sits as spare crop. The same fault M86 closed for LNG."
+}

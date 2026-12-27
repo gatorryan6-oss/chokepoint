@@ -18,6 +18,16 @@ Entry format:
 
 ## Current state
 
+- **M92 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** The grain probe
+  (`tools/m92_probe.py`, `snapshots/grain_probe.json`; 4 of 9 predictions
+  held). Seven growers with silos shrink the US summer gap from -28% to
+  between -17% and -12%; most of the rest is SPARE CROP. The model carries
+  124.5 Mt a year more grain than it uses; USDA's world has about none.
+  **M32's explanation (one silo bridges every harvest) is WITHDRAWN.**
+  **OPEN BUG: the undisturbed map has had negative grain prices in January
+  to May since M31.** The human chooses whether M93 also closes the grain
+  ledger. M91 is pushed; M92's commits are local, NOT pushed.
+
 - **M91 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** The grain hunt
   (`data/m91_staging/`, `tools/m91_table.py`), wired into nothing. **Eight
   growers have both halves; only THREE have every holder counted**
@@ -8880,3 +8890,56 @@ human's confirmation before the next phase is scoped.**
 - Open bugs: none known.
 - Decisions: large downloads are not committed; their URLs and hashes are.
 - Verification: 374 passed, 0 failed, 5 skipped (379 tests, `tools/run_suite.py`, 209 s); `verify.py --restart` PASS.
+
+## 2026-12-27 — M92: the grain probe (STOP for the human)
+- The human chose (b) at M91's stop: three growers in full, four in part;
+  and (d): at M93 every grain figure comes from one USDA table.
+- Shipped: `data/m92_staging/expectations.md` (committed first, fff31d0),
+  `tools/m92_probe.py` (about 40 s), `snapshots/grain_probe.json`,
+  `data/m92_staging/world_balance.json`, one guard test. Nothing is in the
+  dataset.
+- **The US silo on 1 September**, error against observed stocks, as the range
+  of levels available at the same bill:
+
+  | world | 1 Sep error | bill |
+  |---|---|---|
+  | as it stands | -28.3% | 36,338 |
+  | A: three growers | -22.4 to -16.3% | 37,278 |
+  | B: seven growers | -17.4 to -11.5% | 38,306 |
+  | D: every grower, invented full-size silos | -20.4 to -11.0% | 42,637 |
+  | as it stands, spare crop cut to 5 Mt | -16.9% | 37,643 |
+  | B, spare crop cut to 5 Mt | -6.2 to -3.1% | 39,902 |
+
+  1 June goes from -10.7% to +4.7% in B and +9.9 to +11.1% in B with the
+  spare cut, so the fix at September costs some accuracy in June.
+- **M32's explanation is WITHDRAWN.** With every other grower flat, the US
+  silo had no foreign harvest to bridge. D gives everyone a harvest and a
+  silo and most of the gap stays. B's silos with the crops left FLAT shrink
+  the gap more (-13.5 to -4.6%) than B does: the stock relieves the US silo,
+  the seasons do not. The caveat text is corrected in `tools/m32_seasons.py`;
+  the committed scorecard keeps the old wording until M93 regenerates it.
+- **The spare crop is the other half.** Holding grain costs money, so the
+  model empties silos early and calls on idle crop later. It carries 124.5
+  Mt a year of idle crop. USDA's world total (December 2026, every country,
+  wheat + corn) is -17.6 in 2026/27, +54.5 in 2025/26, -16.2 in 2024/25. The
+  countries the model omits are net buyers of about 142 Mt: M86's LNG fault,
+  in grain.
+- Health: nobody short and no strait full in any world. C (all eight in
+  full) is fed too, against the builder's prediction; its busiest strait
+  reaches 98%.
+- Predictions, 4 of 9 held. Wrong: 1 (negative prices), 2 (A moved the gap by
+  up to 12 points, not under 5), 4 (B's range is 5.8 points, about 6 Mt, not
+  over 10), 5 (C is fed), 6 (D does not close the gap).
+- `B_small` (the eight small nodes on USDA's figures) was added after the
+  first run and is unpredicted. It clears kazakhstan's negative ANNUAL price
+  and none of the monthly ones.
+- **Open bugs: NEGATIVE GRAIN PRICES IN THE UNDISTURBED BASELINE, since M31
+  (2026-08-27).** January to May in the US, January to April in canada and
+  mexico, January to March in venezuela; worst -7.87 a tonne (US, January).
+  No annual price is negative. They are true duals: the US opens the year
+  with more grain than it can use before a harvest whose spare crop is free,
+  so one more buyer in January saves five months of storage. With the spare
+  cut to 5 Mt they vanish. No test checked for them.
+- Decisions: the brief's stop rule (a negative price is a STOP) fired and
+  nothing was tuned. Study items for Phases 17, 18 and 19 still owed.
+- Verification: 375 passed, 0 failed, 5 skipped (380 tests, `tools/run_suite.py`, 262 s); `verify.py --restart` PASS.

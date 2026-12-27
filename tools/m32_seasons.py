@@ -127,10 +127,12 @@ def main():
         "the Mar-1 point is PARTIALLY CONSTRAINED: the store's opening "
         "interpolates the Dec-1 and Mar-1 readings, so agreement there "
         "is earned only against the interpolation's linearity",
-        "the model's one silo also bridges the WORLD's seasons (non-US "
-        "harvests are unprofiled for want of sourced silo peaks), so a "
-        "somewhat DEEPER drawdown than observed is structural, not a "
-        "surprise",
+        "WITHDRAWN at M92: this said the drawdown is too deep because one "
+        "silo bridges the whole world's seasons. Measured, that is not the "
+        "cause: giving every grower its own harvest and full-size silo "
+        "leaves most of the Sep-1 gap. Spare crop that the real world does "
+        "not have, and stock held elsewhere, each explain more. See "
+        "snapshots/grain_probe.json",
     ]
 
     lng_cycles = {}

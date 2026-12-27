@@ -9745,3 +9745,17 @@ Every level is the CLOSE of the named month; a figure published "as of
   AMIS paints February to April as the peak. USDA's is newer and is used.
 - PSD's December figures and the carried August circular are different
   vintages.
+
+## M92 — How much spare grain the world has (a probe input; nothing in the dataset)
+
+Consulted: USDA PSD grains file, December 2026 release
+(https://apps.fas.usda.gov/psdonline/downloads/psd_grains_pulses_csv.zip,
+fetched 2026-12-27), wheat + corn summed over every country listed.
+Production less consumption: -16.2 Mt (2024/25), +54.5 (2025/26), -17.6
+(2026/27). The model carries 1,864.6 against 1,740.1: +124.5. Stored in
+`data/m92_staging/world_balance.json`.
+
+Assumptions in the probe, none sourced: the seasonal share of the four partly
+counted growers (counted pile over needed pile), ukraine's 1 January level
+(18.7, inferred between two readings), and silo room above the last reading
+for canada and kazakhstan. World D's silos are invented, for diagnosis only.
