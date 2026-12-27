@@ -1,0 +1,1698 @@
+{
+ "source": "GIIGNL Annual Report 2026, PDF pages 11 and 12 (url and sha256 in data/m84_staging/giignl_exports.json)",
+ "columns": [
+  "Algeria",
+  "Angola",
+  "Cameroon",
+  "Congo",
+  "Egypt",
+  "Equatorial Guinea",
+  "Mauritania",
+  "Mexico",
+  "Nigeria",
+  "Norway",
+  "Russia Europe",
+  "Trinidad & Tobago",
+  "USA",
+  "Atlantic Basin",
+  "Oman",
+  "Qatar",
+  "UAE",
+  "Middle East",
+  "Australia",
+  "Brunei",
+  "Canada",
+  "Indonesia",
+  "Malaysia",
+  "Mozambique",
+  "Papua New Guinea",
+  "Peru",
+  "Russia Asia",
+  "Pacific Basin",
+  "Net Reloads",
+  "Grand Total"
+ ],
+ "how": "tools/m86_matrix.py: by position, then checked by the table's own row, region and grand totals",
+ "received_2025_mt": {
+  "rows": {
+   "ASIA": {
+    "region": null,
+    "cells": {
+     "Algeria": 0.1,
+     "Angola": 1.9,
+     "Cameroon": 0.9,
+     "Congo": 0.2,
+     "Egypt": 0.1,
+     "Equatorial Guinea": 1.2,
+     "Mauritania": 0.3,
+     "Mexico": 0.1,
+     "Nigeria": 6.1,
+     "Russia Europe": 6.3,
+     "Trinidad & Tobago": 1.4,
+     "USA": 17.9,
+     "Atlantic Basin": 36.4,
+     "Oman": 10.5,
+     "Qatar": 66.4,
+     "UAE": 5.0,
+     "Middle East": 81.8,
+     "Australia": 78.6,
+     "Brunei": 5.0,
+     "Canada": 2.0,
+     "Indonesia": 15.8,
+     "Malaysia": 27.3,
+     "Mozambique": 3.4,
+     "Papua New Guinea": 8.7,
+     "Peru": 2.0,
+     "Russia Asia": 9.8,
+     "Pacific Basin": 152.7,
+     "Net Reloads": 0.1,
+     "Grand Total": 271.0
+    }
+   },
+   "China": {
+    "region": "ASIA",
+    "cells": {
+     "Algeria": 0.1,
+     "Equatorial Guinea": 0.2,
+     "Mauritania": 0.1,
+     "Nigeria": 1.2,
+     "Russia Europe": 5.1,
+     "Trinidad & Tobago": 0.3,
+     "USA": 0.3,
+     "Atlantic Basin": 7.2,
+     "Oman": 1.4,
+     "Qatar": 20.2,
+     "UAE": 0.4,
+     "Middle East": 22.1,
+     "Australia": 21.2,
+     "Brunei": 0.4,
+     "Canada": 0.4,
+     "Indonesia": 3.7,
+     "Malaysia": 7.2,
+     "Mozambique": 0.2,
+     "Papua New Guinea": 2.4,
+     "Peru": 0.2,
+     "Russia Asia": 2.4,
+     "Pacific Basin": 38.0,
+     "Net Reloads": -0.3,
+     "Grand Total": 67.0
+    }
+   },
+   "Japan": {
+    "region": "ASIA",
+    "cells": {
+     "Equatorial Guinea": 0.2,
+     "Nigeria": 0.6,
+     "USA": 4.7,
+     "Atlantic Basin": 5.6,
+     "Oman": 3.0,
+     "Qatar": 3.4,
+     "UAE": 0.8,
+     "Middle East": 7.1,
+     "Australia": 26.2,
+     "Brunei": 2.7,
+     "Canada": 0.6,
+     "Indonesia": 3.8,
+     "Malaysia": 9.6,
+     "Mozambique": 0.2,
+     "Papua New Guinea": 3.5,
+     "Peru": 0.6,
+     "Russia Asia": 5.7,
+     "Pacific Basin": 52.8,
+     "Net Reloads": 0.4,
+     "Grand Total": 65.9
+    }
+   },
+   "South Korea": {
+    "region": "ASIA",
+    "cells": {
+     "Algeria": 0.1,
+     "Cameroon": 0.1,
+     "Congo": 0.1,
+     "Equatorial Guinea": 0.2,
+     "Mexico": 0.1,
+     "Nigeria": 0.6,
+     "Russia Europe": 0.7,
+     "Trinidad & Tobago": 0.9,
+     "USA": 4.5,
+     "Atlantic Basin": 7.2,
+     "Oman": 2.1,
+     "Qatar": 7.3,
+     "UAE": 0.2,
+     "Middle East": 9.6,
+     "Australia": 15.4,
+     "Brunei": 0.9,
+     "Canada": 0.7,
+     "Indonesia": 2.1,
+     "Malaysia": 8.0,
+     "Mozambique": 0.9,
+     "Papua New Guinea": 0.8,
+     "Peru": 1.1,
+     "Russia Asia": 1.7,
+     "Pacific Basin": 31.6,
+     "Net Reloads": 0.4,
+     "Grand Total": 48.7
+    }
+   },
+   "India": {
+    "region": "ASIA",
+    "cells": {
+     "Angola": 1.7,
+     "Cameroon": 0.4,
+     "Equatorial Guinea": 0.1,
+     "Mauritania": 0.1,
+     "Mexico": 0.1,
+     "Nigeria": 1.7,
+     "USA": 3.0,
+     "Atlantic Basin": 7.2,
+     "Oman": 2.1,
+     "Qatar": 11.6,
+     "UAE": 3.2,
+     "Middle East": 16.9,
+     "Australia": 0.5,
+     "Mozambique": 0.6,
+     "Pacific Basin": 1.2,
+     "Grand Total": 25.3
+    }
+   },
+   "Taiwan": {
+    "region": "ASIA",
+    "cells": {
+     "Egypt": 0.1,
+     "Nigeria": 0.2,
+     "Russia Europe": 0.4,
+     "USA": 2.5,
+     "Atlantic Basin": 3.1,
+     "Oman": 1.1,
+     "Qatar": 7.8,
+     "UAE": 0.2,
+     "Middle East": 9.1,
+     "Australia": 7.8,
+     "Brunei": 0.7,
+     "Canada": 0.3,
+     "Indonesia": 0.4,
+     "Malaysia": 0.1,
+     "Papua New Guinea": 1.8,
+     "Peru": 0.1,
+     "Pacific Basin": 11.2,
+     "Net Reloads": 0.1,
+     "Grand Total": 23.5
+    }
+   },
+   "Thailand": {
+    "region": "ASIA",
+    "cells": {
+     "Angola": 0.2,
+     "Cameroon": 0.2,
+     "Congo": 0.2,
+     "Equatorial Guinea": 0.3,
+     "Nigeria": 0.5,
+     "USA": 1.2,
+     "Atlantic Basin": 2.7,
+     "Oman": 0.7,
+     "Qatar": 2.1,
+     "UAE": 0.1,
+     "Middle East": 2.9,
+     "Australia": 2.0,
+     "Brunei": 0.2,
+     "Indonesia": 0.2,
+     "Malaysia": 1.6,
+     "Mozambique": 0.7,
+     "Papua New Guinea": 0.2,
+     "Pacific Basin": 4.9,
+     "Net Reloads": 0.1,
+     "Grand Total": 10.5
+    }
+   },
+   "Bangladesh": {
+    "region": "ASIA",
+    "cells": {
+     "Angola": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Nigeria": 0.2,
+     "Trinidad & Tobago": 0.1,
+     "USA": 1.2,
+     "Atlantic Basin": 1.7,
+     "Qatar": 4.2,
+     "Middle East": 4.2,
+     "Australia": 0.2,
+     "Indonesia": 0.1,
+     "Malaysia": 0.1,
+     "Mozambique": 0.3,
+     "Pacific Basin": 0.7,
+     "Net Reloads": 0.4,
+     "Grand Total": 7.0
+    }
+   },
+   "Pakistan": {
+    "region": "ASIA",
+    "cells": {
+     "Nigeria": 0.1,
+     "Atlantic Basin": 0.1,
+     "Qatar": 6.6,
+     "Middle East": 6.6,
+     "Grand Total": 6.7
+    }
+   },
+   "Singapore": {
+    "region": "ASIA",
+    "cells": {
+     "Equatorial Guinea": 0.1,
+     "USA": 0.3,
+     "Atlantic Basin": 0.3,
+     "Qatar": 2.7,
+     "Middle East": 2.7,
+     "Australia": 2.3,
+     "Indonesia": 0.1,
+     "Malaysia": 0.3,
+     "Mozambique": 0.5,
+     "Pacific Basin": 3.1,
+     "Net Reloads": -0.4,
+     "Grand Total": 5.7
+    }
+   },
+   "Indonesia": {
+    "region": "ASIA",
+    "cells": {
+     "Cameroon": 0.2,
+     "USA": 0.1,
+     "Atlantic Basin": 0.3,
+     "Oman": 0.1,
+     "Middle East": 0.1,
+     "Australia": 0.3,
+     "Indonesia": 5.2,
+     "Pacific Basin": 5.6,
+     "Net Reloads": -0.7,
+     "Grand Total": 5.3
+    }
+   },
+   "Malaysia": {
+    "region": "ASIA",
+    "cells": {
+     "Trinidad & Tobago": 0.1,
+     "Atlantic Basin": 0.1,
+     "Australia": 2.2,
+     "Pacific Basin": 2.2,
+     "Grand Total": 2.3
+    }
+   },
+   "Philippines": {
+    "region": "ASIA",
+    "cells": {
+     "Nigeria": 0.6,
+     "USA": 0.1,
+     "Atlantic Basin": 0.7,
+     "Oman": 0.1,
+     "Qatar": 0.1,
+     "Middle East": 0.1,
+     "Australia": 0.6,
+     "Indonesia": 0.1,
+     "Malaysia": 0.2,
+     "Pacific Basin": 1.0,
+     "Net Reloads": 0.1,
+     "Grand Total": 1.9
+    }
+   },
+   "Hong Kong": {
+    "region": "ASIA",
+    "cells": {
+     "Nigeria": 0.3,
+     "Atlantic Basin": 0.3,
+     "Qatar": 0.3,
+     "Middle East": 0.3,
+     "Grand Total": 0.6
+    }
+   },
+   "Vietnam": {
+    "region": "ASIA",
+    "cells": {
+     "Qatar": 0.1,
+     "Middle East": 0.1,
+     "Brunei": 0.1,
+     "Malaysia": 0.2,
+     "Russia Asia": 0.1,
+     "Pacific Basin": 0.4,
+     "Grand Total": 0.5
+    }
+   },
+   "EUROPE": {
+    "region": null,
+    "cells": {
+     "Algeria": 9.3,
+     "Angola": 2.8,
+     "Cameroon": 0.5,
+     "Congo": 0.5,
+     "Egypt": 0.4,
+     "Equatorial Guinea": 1.3,
+     "Mauritania": 0.7,
+     "Mexico": 0.3,
+     "Nigeria": 6.7,
+     "Norway": 3.0,
+     "Russia Europe": 14.7,
+     "Trinidad & Tobago": 1.9,
+     "USA": 73.8,
+     "Atlantic Basin": 115.7,
+     "Oman": 0.1,
+     "Qatar": 9.0,
+     "Middle East": 9.1,
+     "Australia": 0.1,
+     "Mozambique": 0.1,
+     "Peru": 1.3,
+     "Pacific Basin": 1.4,
+     "Grand Total": 126.3
+    }
+   },
+   "France": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 2.3,
+     "Angola": 0.3,
+     "Cameroon": 0.1,
+     "Congo": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Mexico": 0.1,
+     "Nigeria": 1.4,
+     "Norway": 0.7,
+     "Russia Europe": 6.2,
+     "USA": 10.9,
+     "Atlantic Basin": 22.2,
+     "Australia": 0.1,
+     "Peru": 0.5,
+     "Pacific Basin": 0.6,
+     "Grand Total": 22.8
+    }
+   },
+   "Netherlands": {
+    "region": "EUROPE",
+    "cells": {
+     "Angola": 0.7,
+     "Equatorial Guinea": 0.3,
+     "Nigeria": 0.3,
+     "Norway": 0.8,
+     "Russia Europe": 1.4,
+     "Trinidad & Tobago": 0.2,
+     "USA": 12.8,
+     "Atlantic Basin": 16.7,
+     "Peru": 0.2,
+     "Pacific Basin": 0.2,
+     "Net Reloads": 0.1,
+     "Grand Total": 16.9
+    }
+   },
+   "Spain": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 1.4,
+     "Angola": 1.4,
+     "Cameroon": 0.1,
+     "Congo": 0.2,
+     "Egypt": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Nigeria": 1.8,
+     "Norway": 0.1,
+     "Russia Europe": 2.8,
+     "Trinidad & Tobago": 0.2,
+     "USA": 7.3,
+     "Atlantic Basin": 15.4,
+     "Qatar": 0.4,
+     "Middle East": 0.4,
+     "Peru": 0.4,
+     "Pacific Basin": 0.4,
+     "Net Reloads": -0.1,
+     "Grand Total": 16.1
+    }
+   },
+   "Italy": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 1.6,
+     "Congo": 0.1,
+     "Egypt": 0.1,
+     "Equatorial Guinea": 0.2,
+     "Mauritania": 0.2,
+     "Nigeria": 0.2,
+     "Russia Europe": 0.1,
+     "Trinidad & Tobago": 0.4,
+     "USA": 6.8,
+     "Atlantic Basin": 9.7,
+     "Qatar": 4.8,
+     "Middle East": 4.8,
+     "Grand Total": 14.5
+    }
+   },
+   "Türkiye": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 3.2,
+     "Angola": 0.1,
+     "Cameroon": 0.3,
+     "Egypt": 0.1,
+     "Equatorial Guinea": 0.4,
+     "Mauritania": 0.2,
+     "Nigeria": 0.6,
+     "Trinidad & Tobago": 0.2,
+     "USA": 6.6,
+     "Atlantic Basin": 11.8,
+     "Oman": 0.1,
+     "Middle East": 0.1,
+     "Mozambique": 0.1,
+     "Pacific Basin": 0.1,
+     "Net Reloads": 0.1,
+     "Grand Total": 12.0
+    }
+   },
+   "Belgium": {
+    "region": "EUROPE",
+    "cells": {
+     "Angola": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Mauritania": 0.1,
+     "Nigeria": 0.3,
+     "Norway": 0.1,
+     "Russia Europe": 3.9,
+     "Trinidad & Tobago": 0.1,
+     "USA": 3.8,
+     "Atlantic Basin": 8.6,
+     "Qatar": 1.7,
+     "Middle East": 1.7,
+     "Net Reloads": -0.1,
+     "Grand Total": 10.2
+    }
+   },
+   "UK": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 0.6,
+     "Angola": 0.2,
+     "Equatorial Guinea": 0.1,
+     "Mexico": 0.1,
+     "Nigeria": 0.3,
+     "Norway": 0.2,
+     "Trinidad & Tobago": 0.2,
+     "USA": 7.3,
+     "Atlantic Basin": 8.8,
+     "Qatar": 0.6,
+     "Middle East": 0.6,
+     "Peru": 0.2,
+     "Pacific Basin": 0.2,
+     "Net Reloads": 0.1,
+     "Grand Total": 9.6
+    }
+   },
+   "Germany": {
+    "region": "EUROPE",
+    "cells": {
+     "Congo": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Mexico": 0.1,
+     "Norway": 0.2,
+     "Trinidad & Tobago": 0.1,
+     "USA": 7.0,
+     "Atlantic Basin": 7.6,
+     "Grand Total": 7.6
+    }
+   },
+   "Poland": {
+    "region": "EUROPE",
+    "cells": {
+     "Mauritania": 0.1,
+     "USA": 4.4,
+     "Atlantic Basin": 4.5,
+     "Qatar": 1.6,
+     "Middle East": 1.6,
+     "Grand Total": 6.1
+    }
+   },
+   "Portugal": {
+    "region": "EUROPE",
+    "cells": {
+     "Nigeria": 1.6,
+     "Russia Europe": 0.2,
+     "USA": 1.4,
+     "Atlantic Basin": 3.2,
+     "Grand Total": 3.2
+    }
+   },
+   "Lithuania": {
+    "region": "EUROPE",
+    "cells": {
+     "Mauritania": 0.1,
+     "Norway": 0.6,
+     "Trinidad & Tobago": 0.1,
+     "USA": 1.6,
+     "Atlantic Basin": 2.4,
+     "Grand Total": 2.4
+    }
+   },
+   "Greece": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 0.1,
+     "Egypt": 0.1,
+     "Nigeria": 0.1,
+     "Norway": 0.1,
+     "USA": 2.0,
+     "Atlantic Basin": 2.2,
+     "Net Reloads": -0.1,
+     "Grand Total": 2.2
+    }
+   },
+   "Croatia": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 0.2,
+     "Nigeria": 0.1,
+     "Trinidad & Tobago": 0.3,
+     "USA": 1.0,
+     "Atlantic Basin": 1.6,
+     "Grand Total": 1.6
+    }
+   },
+   "Finland": {
+    "region": "EUROPE",
+    "cells": {
+     "Norway": 0.1,
+     "USA": 0.7,
+     "Atlantic Basin": 0.9,
+     "Grand Total": 0.9
+    }
+   },
+   "Malta": {
+    "region": "EUROPE",
+    "cells": {
+     "Trinidad & Tobago": 0.1,
+     "USA": 0.1,
+     "Atlantic Basin": 0.2,
+     "Grand Total": 0.2
+    }
+   },
+   "AMERICAS": {
+    "region": null,
+    "cells": {
+     "Cameroon": 0.1,
+     "Egypt": 0.1,
+     "Mexico": 0.7,
+     "Nigeria": 0.6,
+     "Trinidad & Tobago": 3.3,
+     "USA": 7.3,
+     "Atlantic Basin": 12.1,
+     "Qatar": 0.1,
+     "Middle East": 0.1,
+     "Australia": 0.1,
+     "Indonesia": 0.1,
+     "Peru": 0.2,
+     "Pacific Basin": 0.4,
+     "Net Reloads": -0.2,
+     "Grand Total": 12.3
+    }
+   },
+   "Brazil": {
+    "region": "AMERICAS",
+    "cells": {
+     "Cameroon": 0.1,
+     "Trinidad & Tobago": 0.2,
+     "USA": 1.7,
+     "Atlantic Basin": 2.1,
+     "Net Reloads": -0.1,
+     "Grand Total": 1.9
+    }
+   },
+   "Chile": {
+    "region": "AMERICAS",
+    "cells": {
+     "Trinidad & Tobago": 1.1,
+     "USA": 0.9,
+     "Atlantic Basin": 2.0,
+     "Net Reloads": -0.1,
+     "Grand Total": 1.9
+    }
+   },
+   "Dominican Republic": {
+    "region": "AMERICAS",
+    "cells": {
+     "USA": 1.7,
+     "Atlantic Basin": 1.7,
+     "Grand Total": 1.7
+    }
+   },
+   "Puerto Rico": {
+    "region": "AMERICAS",
+    "cells": {
+     "Mexico": 0.6,
+     "Nigeria": 0.1,
+     "Trinidad & Tobago": 0.3,
+     "USA": 0.7,
+     "Atlantic Basin": 1.6,
+     "Grand Total": 1.6
+    }
+   },
+   "Colombia": {
+    "region": "AMERICAS",
+    "cells": {
+     "Trinidad & Tobago": 0.6,
+     "USA": 0.8,
+     "Atlantic Basin": 1.4,
+     "Grand Total": 1.4
+    }
+   },
+   "Argentina": {
+    "region": "AMERICAS",
+    "cells": {
+     "Trinidad & Tobago": 0.4,
+     "USA": 0.5,
+     "Atlantic Basin": 0.9,
+     "Net Reloads": 0.1,
+     "Grand Total": 1.0
+    }
+   },
+   "Panama": {
+    "region": "AMERICAS",
+    "cells": {
+     "USA": 0.6,
+     "Atlantic Basin": 0.6,
+     "Grand Total": 0.6
+    }
+   },
+   "Jamaica": {
+    "region": "AMERICAS",
+    "cells": {
+     "Mexico": 0.1,
+     "Nigeria": 0.4,
+     "Trinidad & Tobago": 0.1,
+     "USA": 0.1,
+     "Atlantic Basin": 0.7,
+     "Net Reloads": -0.1,
+     "Grand Total": 0.6
+    }
+   },
+   "Canada": {
+    "region": "AMERICAS",
+    "cells": {
+     "Egypt": 0.1,
+     "Trinidad & Tobago": 0.3,
+     "Atlantic Basin": 0.3,
+     "Australia": 0.1,
+     "Peru": 0.1,
+     "Pacific Basin": 0.1,
+     "Grand Total": 0.5
+    }
+   },
+   "USA": {
+    "region": "AMERICAS",
+    "cells": {
+     "Nigeria": 0.1,
+     "Trinidad & Tobago": 0.2,
+     "Atlantic Basin": 0.3,
+     "Qatar": 0.1,
+     "Middle East": 0.1,
+     "Grand Total": 0.4
+    }
+   },
+   "Mexico": {
+    "region": "AMERICAS",
+    "cells": {
+     "USA": 0.1,
+     "Atlantic Basin": 0.1,
+     "Indonesia": 0.1,
+     "Peru": 0.2,
+     "Pacific Basin": 0.2,
+     "Grand Total": 0.4
+    }
+   },
+   "El Salvador": {
+    "region": "AMERICAS",
+    "cells": {
+     "Nigeria": 0.1,
+     "Trinidad & Tobago": 0.1,
+     "USA": 0.1,
+     "Atlantic Basin": 0.3,
+     "Grand Total": 0.3
+    }
+   },
+   "MIDDLE EAST & AFRICA": {
+    "region": null,
+    "cells": {
+     "Angola": 0.1,
+     "Equatorial Guinea": 0.3,
+     "Mauritania": 0.3,
+     "Nigeria": 0.9,
+     "Norway": 0.1,
+     "Trinidad & Tobago": 0.2,
+     "USA": 10.1,
+     "Atlantic Basin": 12.0,
+     "Oman": 1.0,
+     "Qatar": 5.0,
+     "UAE": 0.1,
+     "Middle East": 6.1,
+     "Mozambique": 0.1,
+     "Pacific Basin": 0.1,
+     "Net Reloads": 0.1,
+     "Grand Total": 18.2
+    }
+   },
+   "Egypt": {
+    "region": "MIDDLE EAST & AFRICA",
+    "cells": {
+     "Equatorial Guinea": 0.1,
+     "Mauritania": 0.2,
+     "Norway": 0.1,
+     "Trinidad & Tobago": 0.2,
+     "USA": 8.5,
+     "Atlantic Basin": 9.1,
+     "Net Reloads": 0.1,
+     "Grand Total": 9.2
+    }
+   },
+   "Kuwait": {
+    "region": "MIDDLE EAST & AFRICA",
+    "cells": {
+     "Angola": 0.1,
+     "Nigeria": 0.8,
+     "USA": 0.1,
+     "Atlantic Basin": 1.0,
+     "Oman": 0.9,
+     "Qatar": 4.8,
+     "UAE": 0.1,
+     "Middle East": 5.7,
+     "Mozambique": 0.1,
+     "Pacific Basin": 0.1,
+     "Grand Total": 6.8
+    }
+   },
+   "Jordan": {
+    "region": "MIDDLE EAST & AFRICA",
+    "cells": {
+     "Mauritania": 0.1,
+     "USA": 0.7,
+     "Atlantic Basin": 0.8,
+     "Grand Total": 0.8
+    }
+   },
+   "Bahrain": {
+    "region": "MIDDLE EAST & AFRICA",
+    "cells": {
+     "Equatorial Guinea": 0.1,
+     "USA": 0.4,
+     "Atlantic Basin": 0.5,
+     "Qatar": 0.2,
+     "Middle East": 0.2,
+     "Grand Total": 0.6
+    }
+   },
+   "UAE": {
+    "region": "MIDDLE EAST & AFRICA",
+    "cells": {
+     "Angola": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Nigeria": 0.1,
+     "USA": 0.1,
+     "Atlantic Basin": 0.3,
+     "Oman": 0.1,
+     "Qatar": 0.1,
+     "Middle East": 0.2,
+     "Grand Total": 0.5
+    }
+   },
+   "Senegal": {
+    "region": "MIDDLE EAST & AFRICA",
+    "cells": {
+     "USA": 0.3,
+     "Atlantic Basin": 0.3,
+     "Grand Total": 0.3
+    }
+   },
+   "GRAND TOTAL": {
+    "region": null,
+    "cells": {
+     "Algeria": 9.4,
+     "Angola": 4.9,
+     "Cameroon": 1.4,
+     "Congo": 0.7,
+     "Egypt": 0.5,
+     "Equatorial Guinea": 2.8,
+     "Mauritania": 1.2,
+     "Mexico": 1.1,
+     "Nigeria": 14.2,
+     "Norway": 3.2,
+     "Russia Europe": 20.9,
+     "Trinidad & Tobago": 6.7,
+     "USA": 109.1,
+     "Atlantic Basin": 176.2,
+     "Oman": 11.5,
+     "Qatar": 80.5,
+     "UAE": 5.1,
+     "Middle East": 97.1,
+     "Australia": 78.8,
+     "Brunei": 5.0,
+     "Canada": 2.0,
+     "Indonesia": 15.9,
+     "Malaysia": 27.3,
+     "Mozambique": 3.6,
+     "Papua New Guinea": 8.7,
+     "Peru": 3.5,
+     "Russia Asia": 9.8,
+     "Pacific Basin": 154.6,
+     "Grand Total": 427.9
+    }
+   }
+  },
+  "countries": 47,
+  "numbers_placed": 560,
+  "worst_position_offset": 6.06,
+  "worst_sum_gap": 0.2,
+  "sums_that_miss": []
+ },
+ "spot_and_short_term_2025_mt": {
+  "rows": {
+   "ASIA": {
+    "region": null,
+    "cells": {
+     "Algeria": 0.1,
+     "Angola": 1.8,
+     "Cameroon": 0.6,
+     "Congo": 0.1,
+     "Equatorial Guinea": 0.9,
+     "Mauritania": 0.1,
+     "Mexico": 0.1,
+     "Nigeria": 2.4,
+     "Russia Europe": 1.9,
+     "Trinidad & Tobago": 0.6,
+     "USA": 6.3,
+     "Atlantic Basin": 14.8,
+     "Oman": 7.2,
+     "Qatar": 11.2,
+     "UAE": 3.7,
+     "Middle East": 22.1,
+     "Australia": 31.7,
+     "Brunei": 2.8,
+     "Canada": 1.1,
+     "Indonesia": 3.4,
+     "Malaysia": 10.5,
+     "Mozambique": 1.5,
+     "Papua New Guinea": 3.3,
+     "Peru": 1.4,
+     "Russia Asia": 3.3,
+     "Pacific Basin": 58.9,
+     "Net Reloads": 0.1,
+     "Grand Total": 95.9
+    }
+   },
+   "China": {
+    "region": "ASIA",
+    "cells": {
+     "Algeria": 0.1,
+     "Equatorial Guinea": 0.2,
+     "Nigeria": 0.1,
+     "Russia Europe": 1.9,
+     "Trinidad & Tobago": 0.1,
+     "USA": 0.1,
+     "Atlantic Basin": 2.5,
+     "Oman": 1.2,
+     "Qatar": 4.8,
+     "UAE": 0.2,
+     "Middle East": 6.2,
+     "Australia": 8.3,
+     "Brunei": 0.2,
+     "Canada": 0.2,
+     "Indonesia": 0.8,
+     "Malaysia": 2.7,
+     "Mozambique": 0.1,
+     "Papua New Guinea": 1.0,
+     "Peru": 0.1,
+     "Russia Asia": 2.4,
+     "Pacific Basin": 15.8,
+     "Net Reloads": -0.3,
+     "Grand Total": 24.2
+    }
+   },
+   "South Korea": {
+    "region": "ASIA",
+    "cells": {
+     "Algeria": 0.1,
+     "Cameroon": 0.1,
+     "Equatorial Guinea": 0.2,
+     "Mexico": 0.1,
+     "Nigeria": 0.1,
+     "Trinidad & Tobago": 0.2,
+     "USA": 1.8,
+     "Atlantic Basin": 2.6,
+     "Oman": 1.5,
+     "Qatar": 0.7,
+     "UAE": 0.1,
+     "Middle East": 2.2,
+     "Australia": 8.4,
+     "Brunei": 0.9,
+     "Canada": 0.4,
+     "Indonesia": 0.5,
+     "Malaysia": 4.5,
+     "Mozambique": 0.3,
+     "Papua New Guinea": 0.6,
+     "Peru": 0.7,
+     "Russia Asia": 0.6,
+     "Pacific Basin": 16.9,
+     "Net Reloads": 0.4,
+     "Grand Total": 22.0
+    }
+   },
+   "Japan": {
+    "region": "ASIA",
+    "cells": {
+     "Equatorial Guinea": 0.1,
+     "Nigeria": 0.4,
+     "USA": 1.4,
+     "Atlantic Basin": 2.0,
+     "Oman": 1.4,
+     "Qatar": 0.7,
+     "UAE": 0.6,
+     "Middle East": 2.7,
+     "Australia": 7.4,
+     "Brunei": 0.9,
+     "Canada": 0.3,
+     "Indonesia": 1.3,
+     "Malaysia": 2.1,
+     "Papua New Guinea": 1.0,
+     "Peru": 0.5,
+     "Russia Asia": 0.2,
+     "Pacific Basin": 13.7,
+     "Net Reloads": 0.4,
+     "Grand Total": 18.7
+    }
+   },
+   "India": {
+    "region": "ASIA",
+    "cells": {
+     "Angola": 1.6,
+     "Cameroon": 0.3,
+     "Equatorial Guinea": 0.1,
+     "Mauritania": 0.1,
+     "Mexico": 0.1,
+     "Nigeria": 0.5,
+     "USA": 0.4,
+     "Atlantic Basin": 3.0,
+     "Oman": 1.5,
+     "Qatar": 0.8,
+     "UAE": 2.7,
+     "Middle East": 5.0,
+     "Australia": 0.5,
+     "Mozambique": 0.2,
+     "Pacific Basin": 0.8,
+     "Grand Total": 8.8
+    }
+   },
+   "Taiwan": {
+    "region": "ASIA",
+    "cells": {
+     "Nigeria": 0.1,
+     "USA": 0.5,
+     "Atlantic Basin": 0.6,
+     "Oman": 0.9,
+     "Qatar": 1.3,
+     "UAE": 0.1,
+     "Middle East": 2.2,
+     "Australia": 2.6,
+     "Brunei": 0.5,
+     "Canada": 0.3,
+     "Indonesia": 0.3,
+     "Malaysia": 0.1,
+     "Papua New Guinea": 0.6,
+     "Peru": 0.1,
+     "Pacific Basin": 4.6,
+     "Net Reloads": 0.1,
+     "Grand Total": 7.5
+    }
+   },
+   "Thailand": {
+    "region": "ASIA",
+    "cells": {
+     "Angola": 0.1,
+     "Cameroon": 0.2,
+     "Congo": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Nigeria": 0.3,
+     "USA": 1.1,
+     "Atlantic Basin": 2.0,
+     "Oman": 0.6,
+     "UAE": 0.1,
+     "Middle East": 0.7,
+     "Australia": 0.8,
+     "Brunei": 0.2,
+     "Indonesia": 0.1,
+     "Malaysia": 0.5,
+     "Papua New Guinea": 0.2,
+     "Pacific Basin": 1.7,
+     "Net Reloads": 0.1,
+     "Grand Total": 4.5
+    }
+   },
+   "Singapore": {
+    "region": "ASIA",
+    "cells": {
+     "Equatorial Guinea": 0.1,
+     "Atlantic Basin": 0.1,
+     "Qatar": 1.7,
+     "Middle East": 1.7,
+     "Australia": 1.9,
+     "Malaysia": 0.3,
+     "Mozambique": 0.5,
+     "Pacific Basin": 2.7,
+     "Net Reloads": -0.4,
+     "Grand Total": 4.0
+    }
+   },
+   "Bangladesh": {
+    "region": "ASIA",
+    "cells": {
+     "Angola": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Nigeria": 0.2,
+     "Trinidad & Tobago": 0.1,
+     "USA": 0.9,
+     "Atlantic Basin": 1.3,
+     "Qatar": 0.3,
+     "Middle East": 0.3,
+     "Australia": 0.2,
+     "Indonesia": 0.1,
+     "Malaysia": 0.1,
+     "Mozambique": 0.3,
+     "Pacific Basin": 0.7,
+     "Net Reloads": 0.4,
+     "Grand Total": 2.8
+    }
+   },
+   "Philippines": {
+    "region": "ASIA",
+    "cells": {
+     "Nigeria": 0.5,
+     "USA": 0.1,
+     "Atlantic Basin": 0.7,
+     "Oman": 0.1,
+     "Qatar": 0.1,
+     "Middle East": 0.1,
+     "Australia": 0.5,
+     "Indonesia": 0.1,
+     "Malaysia": 0.2,
+     "Pacific Basin": 0.9,
+     "Net Reloads": 0.1,
+     "Grand Total": 1.8
+    }
+   },
+   "Malaysia": {
+    "region": "ASIA",
+    "cells": {
+     "Trinidad & Tobago": 0.1,
+     "Atlantic Basin": 0.1,
+     "Australia": 0.8,
+     "Pacific Basin": 0.8,
+     "Grand Total": 0.9
+    }
+   },
+   "Pakistan": {
+    "region": "ASIA",
+    "cells": {
+     "Qatar": 0.9,
+     "Middle East": 0.9,
+     "Grand Total": 0.9
+    }
+   },
+   "Vietnam": {
+    "region": "ASIA",
+    "cells": {
+     "Qatar": 0.1,
+     "Middle East": 0.1,
+     "Brunei": 0.1,
+     "Russia Asia": 0.1,
+     "Pacific Basin": 0.2,
+     "Grand Total": 0.3
+    }
+   },
+   "EUROPE": {
+    "region": null,
+    "cells": {
+     "Algeria": 4.0,
+     "Angola": 2.6,
+     "Cameroon": 0.4,
+     "Congo": 0.2,
+     "Egypt": 0.2,
+     "Equatorial Guinea": 1.1,
+     "Mauritania": 0.7,
+     "Mexico": 0.3,
+     "Nigeria": 4.0,
+     "Norway": 1.3,
+     "Russia Europe": 0.9,
+     "Trinidad & Tobago": 1.5,
+     "USA": 54.3,
+     "Atlantic Basin": 71.5,
+     "Oman": 0.1,
+     "Qatar": 0.1,
+     "Middle East": 0.1,
+     "Australia": 0.1,
+     "Mozambique": 0.1,
+     "Peru": 0.6,
+     "Pacific Basin": 0.8,
+     "Grand Total": 72.5
+    }
+   },
+   "Netherlands": {
+    "region": "EUROPE",
+    "cells": {
+     "Angola": 0.7,
+     "Equatorial Guinea": 0.2,
+     "Nigeria": 0.3,
+     "Norway": 0.6,
+     "Russia Europe": 0.5,
+     "Trinidad & Tobago": 0.1,
+     "USA": 9.0,
+     "Atlantic Basin": 11.3,
+     "Peru": 0.1,
+     "Pacific Basin": 0.1,
+     "Net Reloads": 0.1,
+     "Grand Total": 11.5
+    }
+   },
+   "France": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 0.3,
+     "Angola": 0.3,
+     "Cameroon": 0.1,
+     "Congo": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Mexico": 0.1,
+     "Nigeria": 0.3,
+     "Norway": 0.1,
+     "USA": 7.7,
+     "Atlantic Basin": 9.0,
+     "Australia": 0.1,
+     "Peru": 0.5,
+     "Pacific Basin": 0.6,
+     "Grand Total": 9.6
+    }
+   },
+   "Spain": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 1.3,
+     "Angola": 1.2,
+     "Cameroon": 0.1,
+     "Congo": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Nigeria": 0.8,
+     "Norway": 0.1,
+     "Russia Europe": 0.3,
+     "Trinidad & Tobago": 0.1,
+     "USA": 4.8,
+     "Atlantic Basin": 9.0,
+     "Peru": 0.1,
+     "Pacific Basin": 0.1,
+     "Net Reloads": -0.1,
+     "Grand Total": 8.9
+    }
+   },
+   "Türkiye": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 0.9,
+     "Angola": 0.1,
+     "Cameroon": 0.3,
+     "Egypt": 0.1,
+     "Equatorial Guinea": 0.4,
+     "Mauritania": 0.2,
+     "Nigeria": 0.5,
+     "Trinidad & Tobago": 0.2,
+     "USA": 5.7,
+     "Atlantic Basin": 8.4,
+     "Oman": 0.1,
+     "Middle East": 0.1,
+     "Mozambique": 0.1,
+     "Pacific Basin": 0.1,
+     "Net Reloads": 0.1,
+     "Grand Total": 8.6
+    }
+   },
+   "Italy": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 1.2,
+     "Egypt": 0.1,
+     "Equatorial Guinea": 0.2,
+     "Mauritania": 0.2,
+     "Nigeria": 0.2,
+     "Russia Europe": 0.1,
+     "Trinidad & Tobago": 0.3,
+     "USA": 5.5,
+     "Atlantic Basin": 7.8,
+     "Grand Total": 7.8
+    }
+   },
+   "Germany": {
+    "region": "EUROPE",
+    "cells": {
+     "Congo": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Mexico": 0.1,
+     "Norway": 0.1,
+     "Trinidad & Tobago": 0.1,
+     "USA": 5.9,
+     "Atlantic Basin": 6.2,
+     "Grand Total": 6.2
+    }
+   },
+   "UK": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 0.1,
+     "Angola": 0.2,
+     "Equatorial Guinea": 0.1,
+     "Mexico": 0.1,
+     "Nigeria": 0.1,
+     "Trinidad & Tobago": 0.2,
+     "USA": 5.3,
+     "Atlantic Basin": 5.9,
+     "Net Reloads": 0.1,
+     "Grand Total": 6.0
+    }
+   },
+   "Belgium": {
+    "region": "EUROPE",
+    "cells": {
+     "Angola": 0.1,
+     "Equatorial Guinea": 0.1,
+     "Mauritania": 0.1,
+     "Nigeria": 0.1,
+     "Norway": 0.1,
+     "Russia Europe": 0.1,
+     "Trinidad & Tobago": 0.1,
+     "USA": 2.9,
+     "Atlantic Basin": 3.5,
+     "Qatar": 0.1,
+     "Middle East": 0.1,
+     "Net Reloads": -0.1,
+     "Grand Total": 3.5
+    }
+   },
+   "Portugal": {
+    "region": "EUROPE",
+    "cells": {
+     "Nigeria": 1.6,
+     "USA": 0.9,
+     "Atlantic Basin": 2.5,
+     "Grand Total": 2.5
+    }
+   },
+   "Poland": {
+    "region": "EUROPE",
+    "cells": {
+     "Mauritania": 0.1,
+     "USA": 2.1,
+     "Atlantic Basin": 2.2,
+     "Grand Total": 2.2
+    }
+   },
+   "Greece": {
+    "region": "EUROPE",
+    "cells": {
+     "Egypt": 0.1,
+     "Nigeria": 0.1,
+     "Norway": 0.1,
+     "USA": 1.8,
+     "Atlantic Basin": 2.0,
+     "Net Reloads": -0.1,
+     "Grand Total": 1.9
+    }
+   },
+   "Lithuania": {
+    "region": "EUROPE",
+    "cells": {
+     "Mauritania": 0.1,
+     "Norway": 0.1,
+     "Trinidad & Tobago": 0.1,
+     "USA": 1.4,
+     "Atlantic Basin": 1.6,
+     "Grand Total": 1.6
+    }
+   },
+   "Croatia": {
+    "region": "EUROPE",
+    "cells": {
+     "Algeria": 0.2,
+     "Trinidad & Tobago": 0.3,
+     "USA": 0.9,
+     "Atlantic Basin": 1.4,
+     "Grand Total": 1.4
+    }
+   },
+   "Finland": {
+    "region": "EUROPE",
+    "cells": {
+     "Norway": 0.1,
+     "USA": 0.5,
+     "Atlantic Basin": 0.7,
+     "Grand Total": 0.7
+    }
+   },
+   "AMERICAS": {
+    "region": null,
+    "cells": {
+     "Cameroon": 0.1,
+     "Mexico": 0.1,
+     "Nigeria": 0.1,
+     "Trinidad & Tobago": 1.4,
+     "USA": 3.0,
+     "Atlantic Basin": 4.6,
+     "Australia": 0.1,
+     "Peru": 0.2,
+     "Pacific Basin": 0.3,
+     "Net Reloads": -0.2,
+     "Grand Total": 4.7
+    }
+   },
+   "Brazil": {
+    "region": "AMERICAS",
+    "cells": {
+     "Cameroon": 0.1,
+     "Trinidad & Tobago": 0.1,
+     "USA": 1.3,
+     "Atlantic Basin": 1.5,
+     "Net Reloads": -0.1,
+     "Grand Total": 1.4
+    }
+   },
+   "Colombia": {
+    "region": "AMERICAS",
+    "cells": {
+     "Trinidad & Tobago": 0.6,
+     "USA": 0.6,
+     "Atlantic Basin": 1.3,
+     "Grand Total": 1.3
+    }
+   },
+   "Dominican Republic": {
+    "region": "AMERICAS",
+    "cells": {
+     "USA": 0.5,
+     "Atlantic Basin": 0.5,
+     "Grand Total": 0.5
+    }
+   },
+   "Puerto Rico": {
+    "region": "AMERICAS",
+    "cells": {
+     "Mexico": 0.1,
+     "Nigeria": 0.1,
+     "Trinidad & Tobago": 0.1,
+     "USA": 0.1,
+     "Atlantic Basin": 0.4,
+     "Grand Total": 0.4
+    }
+   },
+   "Canada": {
+    "region": "AMERICAS",
+    "cells": {
+     "Trinidad & Tobago": 0.3,
+     "Atlantic Basin": 0.3,
+     "Australia": 0.1,
+     "Pacific Basin": 0.1,
+     "Grand Total": 0.4
+    }
+   },
+   "Chile": {
+    "region": "AMERICAS",
+    "cells": {
+     "Trinidad & Tobago": 0.2,
+     "USA": 0.1,
+     "Atlantic Basin": 0.4,
+     "Net Reloads": -0.1,
+     "Grand Total": 0.3
+    }
+   },
+   "Mexico": {
+    "region": "AMERICAS",
+    "cells": {
+     "USA": 0.1,
+     "Atlantic Basin": 0.1,
+     "Peru": 0.2,
+     "Pacific Basin": 0.2,
+     "Grand Total": 0.2
+    }
+   },
+   "Panama": {
+    "region": "AMERICAS",
+    "cells": {
+     "USA": 0.2,
+     "Atlantic Basin": 0.2,
+     "Grand Total": 0.2
+    }
+   },
+   "Argentina": {
+    "region": "AMERICAS",
+    "cells": {
+     "Net Reloads": 0.1,
+     "Grand Total": 0.1
+    }
+   },
+   "MIDDLE EAST & AFRICA": {
+    "region": null,
+    "cells": {
+     "Angola": 0.1,
+     "Equatorial Guinea": 0.2,
+     "Mauritania": 0.3,
+     "Nigeria": 0.1,
+     "Trinidad & Tobago": 0.2,
+     "USA": 7.8,
+     "Atlantic Basin": 8.7,
+     "Oman": 0.1,
+     "Qatar": 0.4,
+     "UAE": 0.1,
+     "Middle East": 0.6,
+     "Mozambique": 0.1,
+     "Pacific Basin": 0.1,
+     "Net Reloads": 0.1,
+     "Grand Total": 9.5
+    }
+   },
+   "Egypt": {
+    "region": "MIDDLE EAST & AFRICA",
+    "cells": {
+     "Equatorial Guinea": 0.1,
+     "Mauritania": 0.2,
+     "Trinidad & Tobago": 0.2,
+     "USA": 6.8,
+     "Atlantic Basin": 7.3,
+     "Net Reloads": 0.1,
+     "Grand Total": 7.3
+    }
+   },
+   "Kuwait": {
+    "region": "MIDDLE EAST & AFRICA",
+    "cells": {
+     "Angola": 0.1,
+     "Nigeria": 0.1,
+     "USA": 0.1,
+     "Atlantic Basin": 0.3,
+     "Oman": 0.1,
+     "Qatar": 0.2,
+     "UAE": 0.1,
+     "Middle East": 0.4,
+     "Mozambique": 0.1,
+     "Pacific Basin": 0.1,
+     "Grand Total": 0.8
+    }
+   },
+   "Jordan": {
+    "region": "MIDDLE EAST & AFRICA",
+    "cells": {
+     "Mauritania": 0.1,
+     "USA": 0.5,
+     "Atlantic Basin": 0.6,
+     "Grand Total": 0.6
+    }
+   },
+   "Bahrain": {
+    "region": "MIDDLE EAST & AFRICA",
+    "cells": {
+     "USA": 0.3,
+     "Atlantic Basin": 0.3,
+     "Qatar": 0.2,
+     "Middle East": 0.2,
+     "Grand Total": 0.4
+    }
+   },
+   "UAE": {
+    "region": "MIDDLE EAST & AFRICA",
+    "cells": {
+     "Angola": 0.1,
+     "Equatorial Guinea": 0.1,
+     "USA": 0.1,
+     "Atlantic Basin": 0.2,
+     "Oman": 0.1,
+     "Qatar": 0.1,
+     "Middle East": 0.1,
+     "Grand Total": 0.3
+    }
+   },
+   "GRAND TOTAL": {
+    "region": null,
+    "cells": {
+     "Algeria": 4.1,
+     "Angola": 4.6,
+     "Cameroon": 1.0,
+     "Congo": 0.3,
+     "Egypt": 0.2,
+     "Equatorial Guinea": 2.2,
+     "Mauritania": 1.0,
+     "Mexico": 0.5,
+     "Nigeria": 6.6,
+     "Norway": 1.3,
+     "Russia Europe": 2.8,
+     "Trinidad & Tobago": 3.6,
+     "USA": 71.3,
+     "Atlantic Basin": 99.7,
+     "Oman": 7.4,
+     "Qatar": 11.7,
+     "UAE": 3.8,
+     "Middle East": 22.8,
+     "Australia": 31.8,
+     "Brunei": 2.8,
+     "Canada": 1.1,
+     "Indonesia": 3.4,
+     "Malaysia": 10.5,
+     "Mozambique": 1.6,
+     "Papua New Guinea": 3.3,
+     "Peru": 2.2,
+     "Russia Asia": 3.3,
+     "Pacific Basin": 60.1,
+     "Grand Total": 182.6
+    }
+   }
+  },
+  "countries": 40,
+  "numbers_placed": 475,
+  "worst_position_offset": 6.06,
+  "worst_sum_gap": 0.7,
+  "sums_that_miss": [
+   "ASIA / column Net Reloads: 0.80 against 0.10 (allowance 0.45)"
+  ]
+ },
+ "imports_by_node": {
+  "japan": {
+   "countries": {
+    "Japan": 65.9
+   },
+   "total_mt": 65.9
+  },
+  "south_korea": {
+   "countries": {
+    "South Korea": 48.7
+   },
+   "total_mt": 48.7
+  },
+  "china": {
+   "countries": {
+    "China": 67.0
+   },
+   "total_mt": 67.0
+  },
+  "india": {
+   "countries": {
+    "India": 25.3
+   },
+   "total_mt": 25.3
+  },
+  "southeast_asia": {
+   "countries": {
+    "Thailand": 10.5,
+    "Singapore": 5.7,
+    "Indonesia": 5.3,
+    "Malaysia": 2.3,
+    "Philippines": 1.9,
+    "Vietnam": 0.5
+   },
+   "total_mt": 26.2
+  },
+  "europe_nw": {
+   "countries": {
+    "France": 22.8,
+    "Netherlands": 16.9,
+    "Belgium": 10.2,
+    "Germany": 7.6,
+    "Poland": 6.1,
+    "Lithuania": 2.4,
+    "Finland": 0.9
+   },
+   "total_mt": 66.9
+  },
+  "europe_med": {
+   "countries": {
+    "Spain": 16.1,
+    "Italy": 14.5,
+    "Portugal": 3.2,
+    "Greece": 2.2,
+    "Croatia": 1.6,
+    "Malta": 0.2
+   },
+   "total_mt": 37.8
+  },
+  "united_kingdom": {
+   "countries": {
+    "UK": 9.6
+   },
+   "total_mt": 9.6
+  },
+  "turkey": {
+   "countries": {
+    "Türkiye": 12.0
+   },
+   "total_mt": 12.0
+  },
+  "north_africa": {
+   "countries": {
+    "Egypt": 9.2
+   },
+   "total_mt": 9.2
+  },
+  "mexico": {
+   "countries": {
+    "Mexico": 0.4
+   },
+   "total_mt": 0.4
+  },
+  "brazil": {
+   "countries": {
+    "Brazil": 1.9
+   },
+   "total_mt": 1.9
+  },
+  "argentina": {
+   "countries": {
+    "Argentina": 1.0
+   },
+   "total_mt": 1.0
+  }
+ },
+ "omitted_importers": {
+  "Taiwan": 23.5,
+  "Bangladesh": 7.0,
+  "Kuwait": 6.8,
+  "Pakistan": 6.7,
+  "Chile": 1.9,
+  "Dominican Republic": 1.7,
+  "Puerto Rico": 1.6,
+  "Colombia": 1.4,
+  "Jordan": 0.8,
+  "Panama": 0.6,
+  "Jamaica": 0.6,
+  "Bahrain": 0.6,
+  "Hong Kong": 0.6,
+  "Canada": 0.5,
+  "UAE": 0.5,
+  "USA": 0.4,
+  "El Salvador": 0.3,
+  "Senegal": 0.3
+ },
+ "import_ledger": {
+  "modelled_mt": 371.9,
+  "omitted_mt": 55.8,
+  "table_total_mt": 427.9,
+  "gap_share": -0.00046739892498231313
+ }
+}

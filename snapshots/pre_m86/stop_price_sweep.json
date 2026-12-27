@@ -1,0 +1,262 @@
+{
+ "what": "M71: every published headline that rests on the crude `inelastic core` stop-price, re-measured at the band's floor, the carried value and the ceiling (plus the retired 1,000 recollection as a dated column). The band is read from the dataset leaf; the carried column is cross-checked against the committed scorecard that measured it.",
+ "built_with": {
+  "tool": "tools/m71_sweep.py",
+  "world": "data/world.json",
+  "generators": [
+   "tools/m67_duration.py",
+   "tools/m62_ownership.py",
+   "tools/m40_fear.py",
+   "tools/m56_leverage.py"
+  ],
+  "seconds": 75.6
+ },
+ "band": {
+  "floor": 815.5,
+  "floor_src": "eia_tie_4550",
+  "ceiling": 1548.8,
+  "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
+  "carried": 1096.6,
+  "cores_banded": 31,
+  "recollection_column": 1000.0
+ },
+ "columns": {
+  "floor": 815.5,
+  "recollection": 1000.0,
+  "carried": 1096.6,
+  "ceiling": 1548.8
+ },
+ "implied_p_used": 0.1311,
+ "robust_share": 0.01,
+ "headlines": [
+  {
+   "headline": "baseline bill",
+   "values": {
+    "floor": 36955.33612368865,
+    "recollection": 36955.33612368865,
+    "carried": 36955.33612368865,
+    "ceiling": 36955.33612368865
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/current.json",
+    "committed": 36955.33612368865,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "reading": "ROBUST across the band: 36,955.3361 at the floor, 36,955.3361 at the ceiling, against 36,955.3361 carried (spread 0.00e+00)",
+   "monotone_in_value": true
+  },
+  {
+   "headline": "hormuz_2026 bill",
+   "values": {
+    "floor": 146524.25152995973,
+    "recollection": 146524.25152995973,
+    "carried": 146524.25152995973,
+    "ceiling": 146524.25152995973
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/leverage_census.json",
+    "committed": 146524.25152995973,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "reading": "ROBUST across the band: 146,524.2515 at the floor, 146,524.2515 at the ceiling, against 146,524.2515 carried (spread 0.00e+00)",
+   "monotone_in_value": true
+  },
+  {
+   "headline": "hormuz_2026 unmet_mt",
+   "values": {
+    "floor": 185.58806119999983,
+    "recollection": 185.58806119999983,
+    "carried": 185.58806119999983,
+    "ceiling": 185.58806119999983
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/leverage_census.json",
+    "committed": 185.58806119999983,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "reading": "ROBUST across the band: 185.5881 at the floor, 185.5881 at the ceiling, against 185.5881 carried (spread 0.00e+00)",
+   "monotone_in_value": true
+  },
+  {
+   "headline": "hormuz_closed bill",
+   "values": {
+    "floor": 343247.69909323734,
+    "recollection": 363444.20339923765,
+    "carried": 374018.63329603744,
+    "ceiling": 423519.22542163805
+   },
+   "spread_across_band": 80271.52632840071,
+   "robust": false,
+   "carried_cross_check": {
+    "generator_record": "snapshots/leverage_census.json",
+    "committed": 374018.63329603744,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "reading": "BRACKETED by the band: 343,247.6991 at the floor and 423,519.2254 at the ceiling, against 374,018.6333 carried \u2014 the band is the honest width of this figure, not a falsification of it",
+   "monotone_in_value": true
+  },
+  {
+   "headline": "hormuz_closed unmet_mt",
+   "values": {
+    "floor": 429.56989999999985,
+    "recollection": 429.56989999999985,
+    "carried": 429.56989999999985,
+    "ceiling": 429.56989999999985
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/leverage_census.json",
+    "committed": 429.56989999999985,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "reading": "ROBUST across the band: 429.5699 at the floor, 429.5699 at the ceiling, against 429.5699 carried (spread 0.00e+00)",
+   "monotone_in_value": true
+  },
+  {
+   "headline": "M67 one_month_short regret",
+   "values": {
+    "floor": 8103.480667089927,
+    "recollection": 8103.480667089927,
+    "carried": 8103.480667089927,
+    "ceiling": 8103.480667089927
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/duration_scorecard.json",
+    "committed": 8103.480667089927,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "reading": "ROBUST across the band: 8,103.4807 at the floor, 8,103.4807 at the ceiling, against 8,103.4807 carried (spread 0.00e+00)",
+   "monotone_in_value": true
+  },
+  {
+   "headline": "M67 one_month_long regret",
+   "values": {
+    "floor": 517.2186325050861,
+    "recollection": 517.2186325050861,
+    "carried": 517.2186325050861,
+    "ceiling": 517.2186325050861
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/duration_scorecard.json",
+    "committed": 517.2186325050861,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "reading": "ROBUST across the band: 517.2186 at the floor, 517.2186 at the ceiling, against 517.2186 carried (spread 0.00e+00)",
+   "monotone_in_value": true
+  },
+  {
+   "headline": "M67 asymmetry",
+   "values": {
+    "floor": 15.667418298218868,
+    "recollection": 15.667418298218868,
+    "carried": 15.667418298218868,
+    "ceiling": 15.667418298218868
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/duration_scorecard.json",
+    "committed": 15.667418298218868,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "reading": "ROBUST across the band: 15.6674 at the floor, 15.6674 at the ceiling, against 15.6674 carried (spread 0.00e+00)",
+   "monotone_in_value": true
+  },
+  {
+   "headline": "M62 pooling premium",
+   "values": {
+    "floor": 501.45510572524654,
+    "recollection": 501.45510572524654,
+    "carried": 501.45510572524654,
+    "ceiling": 501.45510572524654
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/national_ownership_scorecard.json",
+    "committed": 501.45510572524654,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "reading": "ROBUST across the band: 501.4551 at the floor, 501.4551 at the ceiling, against 501.4551 carried (spread 0.00e+00)",
+   "monotone_in_value": true
+  },
+  {
+   "headline": "M40 world LNG seam at the implied p",
+   "values": {
+    "floor": 4.827863853603329,
+    "recollection": 4.827863853603329,
+    "carried": 4.827863853603329,
+    "ceiling": 4.827863853603329
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/fear_scorecard.json",
+    "committed": 4.828,
+    "gap": 0.00013614639667114403,
+    "agrees": true
+   },
+   "reading": "ROBUST across the band: 4.8279 at the floor, 4.8279 at the ceiling, against 4.8279 carried (spread 0.00e+00)",
+   "monotone_in_value": true
+  },
+  {
+   "headline": "M40 event-branch unmet at the implied p",
+   "values": {
+    "floor": 2.583871853283897,
+    "recollection": 2.583871853283897,
+    "carried": 2.583871853283897,
+    "ceiling": 2.583871853283897
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/fear_scorecard.json",
+    "committed": 2.584,
+    "gap": 0.00012814671610295036,
+    "agrees": true
+   },
+   "reading": "ROBUST across the band: 2.5839 at the floor, 2.5839 at the ceiling, against 2.5839 carried (spread 0.00e+00)",
+   "monotone_in_value": true
+  },
+  {
+   "headline": "M64 census top group leverage",
+   "values": {
+    "floor": 4121.511719000351,
+    "recollection": 4121.511719000409,
+    "carried": 4121.511719000351,
+    "ceiling": 4121.511719000351
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/leverage_census.json",
+    "committed": 4121.511719000351,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "reading": "ROBUST across the band: 4,121.5117 at the floor, 4,121.5117 at the ceiling, against 4,121.5117 carried (spread 0.00e+00)",
+   "monotone_in_value": true
+  }
+ ],
+ "honesty_clause": "Neither end of the band is an observation of the core stopping; a headline bracketed by it is bracketed, not falsified, and nothing here was tuned to land inside it. The implied fear is swept through its seam at the carried implied p: an identical seam and event unmet at every value means the extraction would land on the same p by construction (the core never binds in that event)."
+}
