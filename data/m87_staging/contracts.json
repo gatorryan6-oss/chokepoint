@@ -1,0 +1,1325 @@
+{
+ "what": "M87 (data half) - GIIGNL's matrix turned into contract tonnes per lane.",
+ "sources": [
+  "data/m86_staging/giignl_matrix.json (GIIGNL Annual Report 2026, PDF pages 11 and 12)",
+  "data/m84_staging/giignl_exports.json (the exporter map)"
+ ],
+ "definition": "contract = received - spot and short-term (contracts of four years or less), per country cell, summed to nodes",
+ "importers_with_no_row_in_the_spot_table": [
+  "Indonesia",
+  "Malta"
+ ],
+ "how_those_are_read": "as zero spot: the spot table's own row and column totals close without them",
+ "placed": {
+  "australia->china": {
+   "received_mt": 21.2,
+   "spot_mt": 8.3,
+   "contract_mt": 12.9,
+   "cells": {
+    "Australia -> China": [
+     21.2,
+     8.3
+    ]
+   },
+   "edge": "australia__china",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "australia->india": {
+   "received_mt": 0.5,
+   "spot_mt": 0.5,
+   "contract_mt": 0.0,
+   "cells": {
+    "Australia -> India": [
+     0.5,
+     0.5
+    ]
+   },
+   "edge": "australia__india",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "australia->japan": {
+   "received_mt": 26.2,
+   "spot_mt": 7.4,
+   "contract_mt": 18.8,
+   "cells": {
+    "Australia -> Japan": [
+     26.2,
+     7.4
+    ]
+   },
+   "edge": "australia__japan",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "australia->south_korea": {
+   "received_mt": 15.4,
+   "spot_mt": 8.4,
+   "contract_mt": 7.0,
+   "cells": {
+    "Australia -> South Korea": [
+     15.4,
+     8.4
+    ]
+   },
+   "edge": "australia__south_korea",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "australia->southeast_asia": {
+   "received_mt": 7.4,
+   "spot_mt": 4.0,
+   "contract_mt": 3.4,
+   "cells": {
+    "Australia -> Thailand": [
+     2.0,
+     0.8
+    ],
+    "Australia -> Singapore": [
+     2.3,
+     1.9
+    ],
+    "Australia -> Indonesia": [
+     0.3,
+     0.0
+    ],
+    "Australia -> Malaysia": [
+     2.2,
+     0.8
+    ],
+    "Australia -> Philippines": [
+     0.6,
+     0.5
+    ]
+   },
+   "edge": "australia__southeast_asia",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "canada->china": {
+   "received_mt": 0.4,
+   "spot_mt": 0.2,
+   "contract_mt": 0.2,
+   "cells": {
+    "Canada -> China": [
+     0.4,
+     0.2
+    ]
+   },
+   "edge": "canada__china",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "canada->japan": {
+   "received_mt": 0.6,
+   "spot_mt": 0.3,
+   "contract_mt": 0.3,
+   "cells": {
+    "Canada -> Japan": [
+     0.6,
+     0.3
+    ]
+   },
+   "edge": "canada__japan",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "north_africa->europe_med": {
+   "received_mt": 3.6,
+   "spot_mt": 2.9,
+   "contract_mt": 0.7,
+   "cells": {
+    "Algeria -> Spain": [
+     1.4,
+     1.3
+    ],
+    "Egypt -> Spain": [
+     0.1,
+     0.0
+    ],
+    "Algeria -> Italy": [
+     1.6,
+     1.2
+    ],
+    "Egypt -> Italy": [
+     0.1,
+     0.1
+    ],
+    "Algeria -> Greece": [
+     0.1,
+     0.0
+    ],
+    "Egypt -> Greece": [
+     0.1,
+     0.1
+    ],
+    "Algeria -> Croatia": [
+     0.2,
+     0.2
+    ]
+   },
+   "edge": "north_africa__europe_med",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 2
+  },
+  "north_africa->europe_nw": {
+   "received_mt": 2.3,
+   "spot_mt": 0.3,
+   "contract_mt": 2.0,
+   "cells": {
+    "Algeria -> France": [
+     2.3,
+     0.3
+    ]
+   },
+   "edge": "north_africa__europe_nw",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "norway->europe_nw": {
+   "received_mt": 2.5,
+   "spot_mt": 1.1,
+   "contract_mt": 1.4,
+   "cells": {
+    "Norway -> France": [
+     0.7,
+     0.1
+    ],
+    "Norway -> Netherlands": [
+     0.8,
+     0.6
+    ],
+    "Norway -> Belgium": [
+     0.1,
+     0.1
+    ],
+    "Norway -> Germany": [
+     0.2,
+     0.1
+    ],
+    "Norway -> Lithuania": [
+     0.6,
+     0.1
+    ],
+    "Norway -> Finland": [
+     0.1,
+     0.1
+    ]
+   },
+   "edge": "norway__europe_nw",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "norway->united_kingdom": {
+   "received_mt": 0.2,
+   "spot_mt": 0.0,
+   "contract_mt": 0.2,
+   "cells": {
+    "Norway -> UK": [
+     0.2,
+     0.0
+    ]
+   },
+   "edge": "norway__united_kingdom",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "oman->china": {
+   "received_mt": 1.4,
+   "spot_mt": 1.2,
+   "contract_mt": 0.2,
+   "cells": {
+    "Oman -> China": [
+     1.4,
+     1.2
+    ]
+   },
+   "edge": "oman__china",
+   "direction": "forward",
+   "chokepoints": [
+    "malacca"
+   ],
+   "parallel_lanes": 1
+  },
+  "oman->india": {
+   "received_mt": 2.1,
+   "spot_mt": 1.5,
+   "contract_mt": 0.6,
+   "cells": {
+    "Oman -> India": [
+     2.1,
+     1.5
+    ]
+   },
+   "edge": "oman__india",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "oman->southeast_asia": {
+   "received_mt": 0.9,
+   "spot_mt": 0.7,
+   "contract_mt": 0.2,
+   "cells": {
+    "Oman -> Thailand": [
+     0.7,
+     0.6
+    ],
+    "Oman -> Indonesia": [
+     0.1,
+     0.0
+    ],
+    "Oman -> Philippines": [
+     0.1,
+     0.1
+    ]
+   },
+   "edge": "oman__southeast_asia",
+   "direction": "forward",
+   "chokepoints": [
+    "malacca"
+   ],
+   "parallel_lanes": 1
+  },
+  "qatar->china": {
+   "received_mt": 20.2,
+   "spot_mt": 4.8,
+   "contract_mt": 15.4,
+   "cells": {
+    "Qatar -> China": [
+     20.2,
+     4.8
+    ]
+   },
+   "edge": "qatar__china",
+   "direction": "forward",
+   "chokepoints": [
+    "hormuz",
+    "malacca"
+   ],
+   "parallel_lanes": 1
+  },
+  "qatar->europe_med": {
+   "received_mt": 5.2,
+   "spot_mt": 0.0,
+   "contract_mt": 5.2,
+   "cells": {
+    "Qatar -> Spain": [
+     0.4,
+     0.0
+    ],
+    "Qatar -> Italy": [
+     4.8,
+     0.0
+    ]
+   },
+   "edge": "qatar__europe_med",
+   "direction": "forward",
+   "chokepoints": [
+    "hormuz",
+    "bab_el_mandeb",
+    "suez"
+   ],
+   "parallel_lanes": 1
+  },
+  "qatar->europe_nw": {
+   "received_mt": 3.3,
+   "spot_mt": 0.1,
+   "contract_mt": 3.2,
+   "cells": {
+    "Qatar -> Belgium": [
+     1.7,
+     0.1
+    ],
+    "Qatar -> Poland": [
+     1.6,
+     0.0
+    ]
+   },
+   "edge": "qatar__europe_nw",
+   "direction": "forward",
+   "chokepoints": [
+    "hormuz"
+   ],
+   "parallel_lanes": 1
+  },
+  "qatar->india": {
+   "received_mt": 11.6,
+   "spot_mt": 0.8,
+   "contract_mt": 10.8,
+   "cells": {
+    "Qatar -> India": [
+     11.6,
+     0.8
+    ]
+   },
+   "edge": "qatar__india",
+   "direction": "forward",
+   "chokepoints": [
+    "hormuz"
+   ],
+   "parallel_lanes": 1
+  },
+  "qatar->japan": {
+   "received_mt": 3.4,
+   "spot_mt": 0.7,
+   "contract_mt": 2.7,
+   "cells": {
+    "Qatar -> Japan": [
+     3.4,
+     0.7
+    ]
+   },
+   "edge": "qatar__japan",
+   "direction": "forward",
+   "chokepoints": [
+    "hormuz",
+    "malacca"
+   ],
+   "parallel_lanes": 1
+  },
+  "qatar->south_korea": {
+   "received_mt": 7.3,
+   "spot_mt": 0.7,
+   "contract_mt": 6.6,
+   "cells": {
+    "Qatar -> South Korea": [
+     7.3,
+     0.7
+    ]
+   },
+   "edge": "qatar__south_korea",
+   "direction": "forward",
+   "chokepoints": [
+    "hormuz",
+    "malacca"
+   ],
+   "parallel_lanes": 1
+  },
+  "qatar->southeast_asia": {
+   "received_mt": 5.0,
+   "spot_mt": 1.9,
+   "contract_mt": 3.1,
+   "cells": {
+    "Qatar -> Thailand": [
+     2.1,
+     0.0
+    ],
+    "Qatar -> Singapore": [
+     2.7,
+     1.7
+    ],
+    "Qatar -> Philippines": [
+     0.1,
+     0.1
+    ],
+    "Qatar -> Vietnam": [
+     0.1,
+     0.1
+    ]
+   },
+   "edge": "qatar__southeast_asia",
+   "direction": "forward",
+   "chokepoints": [
+    "hormuz",
+    "malacca"
+   ],
+   "parallel_lanes": 1
+  },
+  "russia->europe_nw": {
+   "received_mt": 11.5,
+   "spot_mt": 0.6,
+   "contract_mt": 10.9,
+   "cells": {
+    "Russia Europe -> France": [
+     6.2,
+     0.0
+    ],
+    "Russia Europe -> Netherlands": [
+     1.4,
+     0.5
+    ],
+    "Russia Europe -> Belgium": [
+     3.9,
+     0.1
+    ]
+   },
+   "edge": "russia__europe_nw",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "russia->japan": {
+   "received_mt": 5.7,
+   "spot_mt": 0.2,
+   "contract_mt": 5.5,
+   "cells": {
+    "Russia Asia -> Japan": [
+     5.7,
+     0.2
+    ]
+   },
+   "edge": "russia__japan",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "southeast_asia->china": {
+   "received_mt": 11.3,
+   "spot_mt": 3.7,
+   "contract_mt": 7.6,
+   "cells": {
+    "Brunei -> China": [
+     0.4,
+     0.2
+    ],
+    "Indonesia -> China": [
+     3.7,
+     0.8
+    ],
+    "Malaysia -> China": [
+     7.2,
+     2.7
+    ]
+   },
+   "edge": "southeast_asia__china",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "southeast_asia->japan": {
+   "received_mt": 16.1,
+   "spot_mt": 4.3,
+   "contract_mt": 11.8,
+   "cells": {
+    "Brunei -> Japan": [
+     2.7,
+     0.9
+    ],
+    "Indonesia -> Japan": [
+     3.8,
+     1.3
+    ],
+    "Malaysia -> Japan": [
+     9.6,
+     2.1
+    ]
+   },
+   "edge": "southeast_asia__japan",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "southeast_asia->south_korea": {
+   "received_mt": 11.0,
+   "spot_mt": 5.9,
+   "contract_mt": 5.1,
+   "cells": {
+    "Brunei -> South Korea": [
+     0.9,
+     0.9
+    ],
+    "Indonesia -> South Korea": [
+     2.1,
+     0.5
+    ],
+    "Malaysia -> South Korea": [
+     8.0,
+     4.5
+    ]
+   },
+   "edge": "southeast_asia__south_korea",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "uae->china": {
+   "received_mt": 0.4,
+   "spot_mt": 0.2,
+   "contract_mt": 0.2,
+   "cells": {
+    "UAE -> China": [
+     0.4,
+     0.2
+    ]
+   },
+   "edge": "uae__china",
+   "direction": "forward",
+   "chokepoints": [
+    "hormuz",
+    "malacca"
+   ],
+   "parallel_lanes": 1
+  },
+  "uae->india": {
+   "received_mt": 3.2,
+   "spot_mt": 2.7,
+   "contract_mt": 0.5,
+   "cells": {
+    "UAE -> India": [
+     3.2,
+     2.7
+    ]
+   },
+   "edge": "uae__india",
+   "direction": "forward",
+   "chokepoints": [
+    "hormuz"
+   ],
+   "parallel_lanes": 1
+  },
+  "uae->japan": {
+   "received_mt": 0.8,
+   "spot_mt": 0.6,
+   "contract_mt": 0.2,
+   "cells": {
+    "UAE -> Japan": [
+     0.8,
+     0.6
+    ]
+   },
+   "edge": "uae__japan",
+   "direction": "forward",
+   "chokepoints": [
+    "hormuz",
+    "malacca"
+   ],
+   "parallel_lanes": 1
+  },
+  "uae->southeast_asia": {
+   "received_mt": 0.1,
+   "spot_mt": 0.1,
+   "contract_mt": 0.0,
+   "cells": {
+    "UAE -> Thailand": [
+     0.1,
+     0.1
+    ]
+   },
+   "edge": "uae__southeast_asia",
+   "direction": "forward",
+   "chokepoints": [
+    "hormuz",
+    "malacca"
+   ],
+   "parallel_lanes": 1
+  },
+  "united_states->brazil": {
+   "received_mt": 1.7,
+   "spot_mt": 1.3,
+   "contract_mt": 0.4,
+   "cells": {
+    "USA -> Brazil": [
+     1.7,
+     1.3
+    ]
+   },
+   "edge": "brazil__united_states",
+   "direction": "backward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "united_states->china": {
+   "received_mt": 0.3,
+   "spot_mt": 0.1,
+   "contract_mt": 0.2,
+   "cells": {
+    "USA -> China": [
+     0.3,
+     0.1
+    ]
+   },
+   "edge": "united_states__china",
+   "direction": "forward",
+   "chokepoints": [
+    "panama"
+   ],
+   "parallel_lanes": 1
+  },
+  "united_states->europe_med": {
+   "received_mt": 18.6,
+   "spot_mt": 13.9,
+   "contract_mt": 4.7,
+   "cells": {
+    "USA -> Spain": [
+     7.3,
+     4.8
+    ],
+    "USA -> Italy": [
+     6.8,
+     5.5
+    ],
+    "USA -> Portugal": [
+     1.4,
+     0.9
+    ],
+    "USA -> Greece": [
+     2.0,
+     1.8
+    ],
+    "USA -> Croatia": [
+     1.0,
+     0.9
+    ],
+    "USA -> Malta": [
+     0.1,
+     0.0
+    ]
+   },
+   "edge": "united_states__europe_med",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "united_states->europe_nw": {
+   "received_mt": 41.2,
+   "spot_mt": 29.5,
+   "contract_mt": 11.7,
+   "cells": {
+    "USA -> France": [
+     10.9,
+     7.7
+    ],
+    "USA -> Netherlands": [
+     12.8,
+     9.0
+    ],
+    "USA -> Belgium": [
+     3.8,
+     2.9
+    ],
+    "USA -> Germany": [
+     7.0,
+     5.9
+    ],
+    "USA -> Poland": [
+     4.4,
+     2.1
+    ],
+    "USA -> Lithuania": [
+     1.6,
+     1.4
+    ],
+    "USA -> Finland": [
+     0.7,
+     0.5
+    ]
+   },
+   "edge": "united_states__europe_nw",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "united_states->india": {
+   "received_mt": 3.0,
+   "spot_mt": 0.4,
+   "contract_mt": 2.6,
+   "cells": {
+    "USA -> India": [
+     3.0,
+     0.4
+    ]
+   },
+   "edge": "united_states__india",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "united_states->japan": {
+   "received_mt": 4.7,
+   "spot_mt": 1.4,
+   "contract_mt": 3.3,
+   "cells": {
+    "USA -> Japan": [
+     4.7,
+     1.4
+    ]
+   },
+   "edge": "united_states__japan",
+   "direction": "forward",
+   "chokepoints": [
+    "panama"
+   ],
+   "parallel_lanes": 1
+  },
+  "united_states->mexico": {
+   "received_mt": 0.1,
+   "spot_mt": 0.1,
+   "contract_mt": 0.0,
+   "cells": {
+    "USA -> Mexico": [
+     0.1,
+     0.1
+    ]
+   },
+   "edge": "united_states__mexico",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "united_states->north_africa": {
+   "received_mt": 8.5,
+   "spot_mt": 6.8,
+   "contract_mt": 1.7,
+   "cells": {
+    "USA -> Egypt": [
+     8.5,
+     6.8
+    ]
+   },
+   "edge": "united_states__north_africa",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "united_states->south_korea": {
+   "received_mt": 4.5,
+   "spot_mt": 1.8,
+   "contract_mt": 2.7,
+   "cells": {
+    "USA -> South Korea": [
+     4.5,
+     1.8
+    ]
+   },
+   "edge": "united_states__south_korea",
+   "direction": "forward",
+   "chokepoints": [
+    "panama"
+   ],
+   "parallel_lanes": 1
+  },
+  "united_states->southeast_asia": {
+   "received_mt": 1.7,
+   "spot_mt": 1.2,
+   "contract_mt": 0.5,
+   "cells": {
+    "USA -> Thailand": [
+     1.2,
+     1.1
+    ],
+    "USA -> Singapore": [
+     0.3,
+     0.0
+    ],
+    "USA -> Indonesia": [
+     0.1,
+     0.0
+    ],
+    "USA -> Philippines": [
+     0.1,
+     0.1
+    ]
+   },
+   "edge": "united_states__southeast_asia",
+   "direction": "forward",
+   "chokepoints": [
+    "panama"
+   ],
+   "parallel_lanes": 1
+  },
+  "west_africa->china": {
+   "received_mt": 1.2,
+   "spot_mt": 0.1,
+   "contract_mt": 1.1,
+   "cells": {
+    "Nigeria -> China": [
+     1.2,
+     0.1
+    ]
+   },
+   "edge": "west_africa__china",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "west_africa->europe_nw": {
+   "received_mt": 3.1,
+   "spot_mt": 1.8,
+   "contract_mt": 1.3,
+   "cells": {
+    "Angola -> France": [
+     0.3,
+     0.3
+    ],
+    "Nigeria -> France": [
+     1.4,
+     0.3
+    ],
+    "Angola -> Netherlands": [
+     0.7,
+     0.7
+    ],
+    "Nigeria -> Netherlands": [
+     0.3,
+     0.3
+    ],
+    "Angola -> Belgium": [
+     0.1,
+     0.1
+    ],
+    "Nigeria -> Belgium": [
+     0.3,
+     0.1
+    ]
+   },
+   "edge": "west_africa__europe_nw",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  },
+  "west_africa->india": {
+   "received_mt": 3.4,
+   "spot_mt": 2.1,
+   "contract_mt": 1.3,
+   "cells": {
+    "Angola -> India": [
+     1.7,
+     1.6
+    ],
+    "Nigeria -> India": [
+     1.7,
+     0.5
+    ]
+   },
+   "edge": "west_africa__india",
+   "direction": "forward",
+   "chokepoints": [],
+   "parallel_lanes": 1
+  }
+ },
+ "unplaced_no_direct_lane": {
+  "australia->europe_nw": {
+   "received_mt": 0.1,
+   "spot_mt": 0.1,
+   "contract_mt": 0.0,
+   "cells": {
+    "Australia -> France": [
+     0.1,
+     0.1
+    ]
+   }
+  },
+  "canada->south_korea": {
+   "received_mt": 0.7,
+   "spot_mt": 0.4,
+   "contract_mt": 0.3,
+   "cells": {
+    "Canada -> South Korea": [
+     0.7,
+     0.4
+    ]
+   }
+  },
+  "north_africa->china": {
+   "received_mt": 0.1,
+   "spot_mt": 0.1,
+   "contract_mt": 0.0,
+   "cells": {
+    "Algeria -> China": [
+     0.1,
+     0.1
+    ]
+   }
+  },
+  "north_africa->south_korea": {
+   "received_mt": 0.1,
+   "spot_mt": 0.1,
+   "contract_mt": 0.0,
+   "cells": {
+    "Algeria -> South Korea": [
+     0.1,
+     0.1
+    ]
+   }
+  },
+  "north_africa->turkey": {
+   "received_mt": 3.3,
+   "spot_mt": 1.0,
+   "contract_mt": 2.3,
+   "cells": {
+    "Algeria -> T\u00fcrkiye": [
+     3.2,
+     0.9
+    ],
+    "Egypt -> T\u00fcrkiye": [
+     0.1,
+     0.1
+    ]
+   }
+  },
+  "north_africa->united_kingdom": {
+   "received_mt": 0.6,
+   "spot_mt": 0.1,
+   "contract_mt": 0.5,
+   "cells": {
+    "Algeria -> UK": [
+     0.6,
+     0.1
+    ]
+   }
+  },
+  "norway->europe_med": {
+   "received_mt": 0.2,
+   "spot_mt": 0.2,
+   "contract_mt": 0.0,
+   "cells": {
+    "Norway -> Spain": [
+     0.1,
+     0.1
+    ],
+    "Norway -> Greece": [
+     0.1,
+     0.1
+    ]
+   }
+  },
+  "norway->north_africa": {
+   "received_mt": 0.1,
+   "spot_mt": 0.0,
+   "contract_mt": 0.1,
+   "cells": {
+    "Norway -> Egypt": [
+     0.1,
+     0.0
+    ]
+   }
+  },
+  "oman->japan": {
+   "received_mt": 3.0,
+   "spot_mt": 1.4,
+   "contract_mt": 1.6,
+   "cells": {
+    "Oman -> Japan": [
+     3.0,
+     1.4
+    ]
+   }
+  },
+  "oman->south_korea": {
+   "received_mt": 2.1,
+   "spot_mt": 1.5,
+   "contract_mt": 0.6,
+   "cells": {
+    "Oman -> South Korea": [
+     2.1,
+     1.5
+    ]
+   }
+  },
+  "oman->turkey": {
+   "received_mt": 0.1,
+   "spot_mt": 0.1,
+   "contract_mt": 0.0,
+   "cells": {
+    "Oman -> T\u00fcrkiye": [
+     0.1,
+     0.1
+    ]
+   }
+  },
+  "qatar->united_kingdom": {
+   "received_mt": 0.6,
+   "spot_mt": 0.0,
+   "contract_mt": 0.6,
+   "cells": {
+    "Qatar -> UK": [
+     0.6,
+     0.0
+    ]
+   }
+  },
+  "russia->china": {
+   "received_mt": 7.5,
+   "spot_mt": 4.3,
+   "contract_mt": 3.2,
+   "cells": {
+    "Russia Europe -> China": [
+     5.1,
+     1.9
+    ],
+    "Russia Asia -> China": [
+     2.4,
+     2.4
+    ]
+   }
+  },
+  "russia->europe_med": {
+   "received_mt": 3.1,
+   "spot_mt": 0.4,
+   "contract_mt": 2.7,
+   "cells": {
+    "Russia Europe -> Spain": [
+     2.8,
+     0.3
+    ],
+    "Russia Europe -> Italy": [
+     0.1,
+     0.1
+    ],
+    "Russia Europe -> Portugal": [
+     0.2,
+     0.0
+    ]
+   }
+  },
+  "russia->south_korea": {
+   "received_mt": 2.4,
+   "spot_mt": 0.6,
+   "contract_mt": 1.8,
+   "cells": {
+    "Russia Europe -> South Korea": [
+     0.7,
+     0.0
+    ],
+    "Russia Asia -> South Korea": [
+     1.7,
+     0.6
+    ]
+   }
+  },
+  "russia->southeast_asia": {
+   "received_mt": 0.1,
+   "spot_mt": 0.1,
+   "contract_mt": 0.0,
+   "cells": {
+    "Russia Asia -> Vietnam": [
+     0.1,
+     0.1
+    ]
+   }
+  },
+  "southeast_asia->mexico": {
+   "received_mt": 0.1,
+   "spot_mt": 0.0,
+   "contract_mt": 0.1,
+   "cells": {
+    "Indonesia -> Mexico": [
+     0.1,
+     0.0
+    ]
+   }
+  },
+  "uae->south_korea": {
+   "received_mt": 0.2,
+   "spot_mt": 0.1,
+   "contract_mt": 0.1,
+   "cells": {
+    "UAE -> South Korea": [
+     0.2,
+     0.1
+    ]
+   }
+  },
+  "united_states->argentina": {
+   "received_mt": 0.5,
+   "spot_mt": 0.0,
+   "contract_mt": 0.5,
+   "cells": {
+    "USA -> Argentina": [
+     0.5,
+     0.0
+    ]
+   }
+  },
+  "united_states->turkey": {
+   "received_mt": 6.6,
+   "spot_mt": 5.7,
+   "contract_mt": 0.9,
+   "cells": {
+    "USA -> T\u00fcrkiye": [
+     6.6,
+     5.7
+    ]
+   }
+  },
+  "united_states->united_kingdom": {
+   "received_mt": 7.3,
+   "spot_mt": 5.3,
+   "contract_mt": 2.0,
+   "cells": {
+    "USA -> UK": [
+     7.3,
+     5.3
+    ]
+   }
+  },
+  "west_africa->europe_med": {
+   "received_mt": 5.2,
+   "spot_mt": 3.9,
+   "contract_mt": 1.3,
+   "cells": {
+    "Angola -> Spain": [
+     1.4,
+     1.2
+    ],
+    "Nigeria -> Spain": [
+     1.8,
+     0.8
+    ],
+    "Nigeria -> Italy": [
+     0.2,
+     0.2
+    ],
+    "Nigeria -> Portugal": [
+     1.6,
+     1.6
+    ],
+    "Nigeria -> Greece": [
+     0.1,
+     0.1
+    ],
+    "Nigeria -> Croatia": [
+     0.1,
+     0.0
+    ]
+   }
+  },
+  "west_africa->japan": {
+   "received_mt": 0.6,
+   "spot_mt": 0.4,
+   "contract_mt": 0.2,
+   "cells": {
+    "Nigeria -> Japan": [
+     0.6,
+     0.4
+    ]
+   }
+  },
+  "west_africa->south_korea": {
+   "received_mt": 0.6,
+   "spot_mt": 0.1,
+   "contract_mt": 0.5,
+   "cells": {
+    "Nigeria -> South Korea": [
+     0.6,
+     0.1
+    ]
+   }
+  },
+  "west_africa->southeast_asia": {
+   "received_mt": 1.3,
+   "spot_mt": 0.9,
+   "contract_mt": 0.4,
+   "cells": {
+    "Angola -> Thailand": [
+     0.2,
+     0.1
+    ],
+    "Nigeria -> Thailand": [
+     0.5,
+     0.3
+    ],
+    "Nigeria -> Philippines": [
+     0.6,
+     0.5
+    ]
+   }
+  },
+  "west_africa->turkey": {
+   "received_mt": 0.7,
+   "spot_mt": 0.6,
+   "contract_mt": 0.1,
+   "cells": {
+    "Angola -> T\u00fcrkiye": [
+     0.1,
+     0.1
+    ],
+    "Nigeria -> T\u00fcrkiye": [
+     0.6,
+     0.5
+    ]
+   }
+  },
+  "west_africa->united_kingdom": {
+   "received_mt": 0.5,
+   "spot_mt": 0.3,
+   "contract_mt": 0.2,
+   "cells": {
+    "Angola -> UK": [
+     0.2,
+     0.2
+    ],
+    "Nigeria -> UK": [
+     0.3,
+     0.1
+    ]
+   }
+  }
+ },
+ "internal_to_one_node": {
+  "southeast_asia->southeast_asia": {
+   "received_mt": 8.2,
+   "spot_mt": 1.5,
+   "contract_mt": 6.7,
+   "cells": {
+    "Brunei -> Thailand": [
+     0.2,
+     0.2
+    ],
+    "Indonesia -> Thailand": [
+     0.2,
+     0.1
+    ],
+    "Malaysia -> Thailand": [
+     1.6,
+     0.5
+    ],
+    "Indonesia -> Singapore": [
+     0.1,
+     0.0
+    ],
+    "Malaysia -> Singapore": [
+     0.3,
+     0.3
+    ],
+    "Indonesia -> Indonesia": [
+     5.2,
+     0.0
+    ],
+    "Indonesia -> Philippines": [
+     0.1,
+     0.1
+    ],
+    "Malaysia -> Philippines": [
+     0.2,
+     0.2
+    ],
+    "Brunei -> Vietnam": [
+     0.1,
+     0.1
+    ],
+    "Malaysia -> Vietnam": [
+     0.2,
+     0.0
+    ]
+   }
+  }
+ },
+ "totals_mt": {
+  "placed_received": 292.8,
+  "placed_contract": 168.2,
+  "unplaced_received": 47.7,
+  "unplaced_contract": 20.0,
+  "internal_received": 8.2
+ },
+ "japan": {
+  "placed_contract_mt": 42.6,
+  "unplaced_contract_mt": 1.8,
+  "received_through_hormuz_mt": 4.2,
+  "contract_through_hormuz_mt": 2.9,
+  "note": "GIIGNL's 'Middle East' subtotal for japan includes Oman, which the model (and the map) puts OUTSIDE the strait"
+ }
+}
