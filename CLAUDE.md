@@ -2125,3 +2125,16 @@ its own (about a quarter of the observed 4.803 Mt), not how much. Phase 20
 (grain for the rest of the world, M91 to M94) is scoped in
 `docs/kickoffs/chokepoint_phase20_kickoff.md`.
 
+## What M91 added (Phase 20 opens: the grain hunt — STOPPED for the human)
+
+`data/m91_staging/`, `tools/m91_table.py`; wired into nothing. Every
+recollected harvest calendar now has a source.
+
+**A stock series is a silo only if every holder is counted.** Eight growers
+have a calendar and a within-year stock reading; only canada, south_africa
+and caspian (Kazakhstan) count all holders, and only theirs matches the pile
+the harvest needs (89% to 115%; the US scores 128% on the same check).
+Russia, ukraine, argentina, india and brazil show 49% to 9% of it: the rest
+sits on farms nobody counted. **Before giving a node a season, compare the
+swing in its stock series with the pile its harvest needs**, inside one
+twelve-month stretch. EU, australia and china publish no within-year stock.

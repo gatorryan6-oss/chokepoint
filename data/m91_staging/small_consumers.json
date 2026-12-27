@@ -1,0 +1,437 @@
+{
+ "what": "The eight grain consumption figures carried as recollection, against USDA PSD. Thousand tonnes by crop inside; Mt in the node totals (market year 2026).",
+ "url": "https://apps.fas.usda.gov/psdonline/downloads/psd_grains_pulses_csv.zip",
+ "retrieved": "2026-12-27",
+ "vintage": "December 2026 release. The carried producers read the August 2026 circular, so mixing the two mixes vintages.",
+ "warning": "M86: moving one side of a ledger is not a data step. Iraq, Venezuela, Oman, the Caspian and Australia carry production here that moves too. PSD lists no wheat for Qatar.",
+ "nodes": {
+  "australia": {
+   "countries": {
+    "Australia": {
+     "corn": {
+      "2025": {
+       "Domestic Consumption": 285.0,
+       "Ending Stocks": 41.0,
+       "Exports": 80.0,
+       "Imports": 2.0,
+       "Production": 361.0
+      },
+      "2026": {
+       "Domestic Consumption": 345.0,
+       "Ending Stocks": 47.0,
+       "Exports": 80.0,
+       "Imports": 1.0,
+       "Production": 430.0
+      }
+     },
+     "wheat": {
+      "2025": {
+       "Domestic Consumption": 11100.0,
+       "Ending Stocks": 6568.0,
+       "Exports": 22542.0,
+       "Imports": 234.0,
+       "Production": 35985.0
+      },
+      "2026": {
+       "Domestic Consumption": 9650.0,
+       "Ending Stocks": 5153.0,
+       "Exports": 24500.0,
+       "Imports": 235.0,
+       "Production": 32500.0
+      }
+     }
+    }
+   },
+   "psd_mt": {
+    "consumption": 9.995,
+    "production": 32.93
+   },
+   "carried_mt": {
+    "consumption": 8.0,
+    "production": 28.0
+   },
+   "carried_src": "recollection"
+  },
+  "caspian": {
+   "countries": {
+    "Azerbaijan": {
+     "corn": {
+      "2025": {
+       "Domestic Consumption": 340.0,
+       "Ending Stocks": 29.0,
+       "Exports": 0.0,
+       "Imports": 45.0,
+       "Production": 290.0
+      },
+      "2026": {
+       "Domestic Consumption": 335.0,
+       "Ending Stocks": 34.0,
+       "Exports": 0.0,
+       "Imports": 50.0,
+       "Production": 290.0
+      }
+     },
+     "wheat": {
+      "2025": {
+       "Domestic Consumption": 3200.0,
+       "Ending Stocks": 289.0,
+       "Exports": 23.0,
+       "Imports": 1286.0,
+       "Production": 1900.0
+      },
+      "2026": {
+       "Domestic Consumption": 3250.0,
+       "Ending Stocks": 319.0,
+       "Exports": 20.0,
+       "Imports": 1450.0,
+       "Production": 1850.0
+      }
+     }
+    },
+    "Kazakhstan": {
+     "corn": {
+      "2025": {
+       "Domestic Consumption": 825.0,
+       "Ending Stocks": 124.0,
+       "Exports": 177.0,
+       "Imports": 27.0,
+       "Production": 1001.0
+      },
+      "2026": {
+       "Domestic Consumption": 1300.0,
+       "Ending Stocks": 259.0,
+       "Exports": 225.0,
+       "Imports": 10.0,
+       "Production": 1650.0
+      }
+     },
+     "wheat": {
+      "2025": {
+       "Domestic Consumption": 9550.0,
+       "Ending Stocks": 2759.0,
+       "Exports": 11886.0,
+       "Imports": 1541.0,
+       "Production": 19326.0
+      },
+      "2026": {
+       "Domestic Consumption": 8275.0,
+       "Ending Stocks": 2284.0,
+       "Exports": 9500.0,
+       "Imports": 1500.0,
+       "Production": 15800.0
+      }
+     }
+    },
+    "Turkmenistan": {
+     "corn": {
+      "2025": {
+       "Domestic Consumption": 13.0,
+       "Ending Stocks": 0.0,
+       "Exports": 0.0,
+       "Imports": 5.0,
+       "Production": 8.0
+      },
+      "2026": {
+       "Domestic Consumption": 13.0,
+       "Ending Stocks": 0.0,
+       "Exports": 0.0,
+       "Imports": 5.0,
+       "Production": 8.0
+      }
+     },
+     "wheat": {
+      "2025": {
+       "Domestic Consumption": 975.0,
+       "Ending Stocks": 60.0,
+       "Exports": 0.0,
+       "Imports": 257.0,
+       "Production": 600.0
+      },
+      "2026": {
+       "Domestic Consumption": 1025.0,
+       "Ending Stocks": 235.0,
+       "Exports": 0.0,
+       "Imports": 100.0,
+       "Production": 1100.0
+      }
+     }
+    }
+   },
+   "psd_mt": {
+    "consumption": 14.198,
+    "production": 20.698
+   },
+   "carried_mt": {
+    "consumption": 3.0,
+    "production": 16.0
+   },
+   "carried_src": "recollection"
+  },
+  "iraq": {
+   "countries": {
+    "Iraq": {
+     "corn": {
+      "2025": {
+       "Domestic Consumption": 1950.0,
+       "Ending Stocks": 119.0,
+       "Exports": 0.0,
+       "Imports": 1400.0,
+       "Production": 500.0
+      },
+      "2026": {
+       "Domestic Consumption": 1850.0,
+       "Ending Stocks": 69.0,
+       "Exports": 0.0,
+       "Imports": 1300.0,
+       "Production": 500.0
+      }
+     },
+     "wheat": {
+      "2025": {
+       "Domestic Consumption": 7700.0,
+       "Ending Stocks": 2339.0,
+       "Exports": 20.0,
+       "Imports": 2590.0,
+       "Production": 4400.0
+      },
+      "2026": {
+       "Domestic Consumption": 8000.0,
+       "Ending Stocks": 1839.0,
+       "Exports": 0.0,
+       "Imports": 1700.0,
+       "Production": 5800.0
+      }
+     }
+    }
+   },
+   "psd_mt": {
+    "consumption": 9.85,
+    "production": 6.3
+   },
+   "carried_mt": {
+    "consumption": 5.0,
+    "production": 0.0
+   },
+   "carried_src": "recollection"
+  },
+  "kuwait": {
+   "countries": {
+    "Kuwait": {
+     "corn": {
+      "2025": {
+       "Domestic Consumption": 152.0,
+       "Ending Stocks": 10.0,
+       "Exports": 0.0,
+       "Imports": 152.0,
+       "Production": 0.0
+      },
+      "2026": {
+       "Domestic Consumption": 125.0,
+       "Ending Stocks": 10.0,
+       "Exports": 0.0,
+       "Imports": 125.0,
+       "Production": 0.0
+      }
+     },
+     "wheat": {
+      "2025": {
+       "Domestic Consumption": 353.0,
+       "Ending Stocks": 0.0,
+       "Exports": 0.0,
+       "Imports": 353.0,
+       "Production": 0.0
+      },
+      "2026": {
+       "Domestic Consumption": 450.0,
+       "Ending Stocks": 0.0,
+       "Exports": 0.0,
+       "Imports": 450.0,
+       "Production": 0.0
+      }
+     }
+    }
+   },
+   "psd_mt": {
+    "consumption": 0.575,
+    "production": 0.0
+   },
+   "carried_mt": {
+    "consumption": 1.0,
+    "production": 0.0
+   },
+   "carried_src": "recollection"
+  },
+  "oman": {
+   "countries": {
+    "Oman": {
+     "corn": {
+      "2025": {
+       "Domestic Consumption": 324.0,
+       "Ending Stocks": 36.0,
+       "Exports": 0.0,
+       "Imports": 314.0,
+       "Production": 15.0
+      },
+      "2026": {
+       "Domestic Consumption": 380.0,
+       "Ending Stocks": 21.0,
+       "Exports": 0.0,
+       "Imports": 350.0,
+       "Production": 15.0
+      }
+     },
+     "wheat": {
+      "2025": {
+       "Domestic Consumption": 820.0,
+       "Ending Stocks": 403.0,
+       "Exports": 15.0,
+       "Imports": 924.0,
+       "Production": 0.0
+      },
+      "2026": {
+       "Domestic Consumption": 880.0,
+       "Ending Stocks": 343.0,
+       "Exports": 20.0,
+       "Imports": 840.0,
+       "Production": 0.0
+      }
+     }
+    }
+   },
+   "psd_mt": {
+    "consumption": 1.26,
+    "production": 0.015
+   },
+   "carried_mt": {
+    "consumption": 1.0,
+    "production": 0.0
+   },
+   "carried_src": "recollection"
+  },
+  "qatar": {
+   "countries": {
+    "Qatar": {
+     "corn": {
+      "2025": {
+       "Domestic Consumption": 50.0,
+       "Ending Stocks": 0.0,
+       "Exports": 0.0,
+       "Imports": 50.0,
+       "Production": 0.0
+      },
+      "2026": {
+       "Domestic Consumption": 50.0,
+       "Ending Stocks": 0.0,
+       "Exports": 0.0,
+       "Imports": 50.0,
+       "Production": 0.0
+      }
+     }
+    }
+   },
+   "psd_mt": {
+    "consumption": 0.05,
+    "production": 0.0
+   },
+   "carried_mt": {
+    "consumption": 0.8,
+    "production": 0.0
+   },
+   "carried_src": "recollection"
+  },
+  "uae": {
+   "countries": {
+    "United Arab Emirates": {
+     "corn": {
+      "2025": {
+       "Domestic Consumption": 657.0,
+       "Ending Stocks": 14.0,
+       "Exports": 4.0,
+       "Imports": 651.0,
+       "Production": 0.0
+      },
+      "2026": {
+       "Domestic Consumption": 600.0,
+       "Ending Stocks": 9.0,
+       "Exports": 5.0,
+       "Imports": 600.0,
+       "Production": 0.0
+      }
+     },
+     "wheat": {
+      "2025": {
+       "Domestic Consumption": 1700.0,
+       "Ending Stocks": 571.0,
+       "Exports": 250.0,
+       "Imports": 1950.0,
+       "Production": 0.0
+      },
+      "2026": {
+       "Domestic Consumption": 1700.0,
+       "Ending Stocks": 471.0,
+       "Exports": 250.0,
+       "Imports": 1850.0,
+       "Production": 0.0
+      }
+     }
+    }
+   },
+   "psd_mt": {
+    "consumption": 2.3,
+    "production": 0.0
+   },
+   "carried_mt": {
+    "consumption": 2.0,
+    "production": 0.0
+   },
+   "carried_src": "recollection"
+  },
+  "venezuela": {
+   "countries": {
+    "Venezuela": {
+     "corn": {
+      "2025": {
+       "Domestic Consumption": 3600.0,
+       "Ending Stocks": 138.0,
+       "Exports": 0.0,
+       "Imports": 1981.0,
+       "Production": 1630.0
+      },
+      "2026": {
+       "Domestic Consumption": 3200.0,
+       "Ending Stocks": 113.0,
+       "Exports": 0.0,
+       "Imports": 1600.0,
+       "Production": 1575.0
+      }
+     },
+     "wheat": {
+      "2025": {
+       "Domestic Consumption": 1650.0,
+       "Ending Stocks": 193.0,
+       "Exports": 0.0,
+       "Imports": 1760.0,
+       "Production": 0.0
+      },
+      "2026": {
+       "Domestic Consumption": 1600.0,
+       "Ending Stocks": 143.0,
+       "Exports": 0.0,
+       "Imports": 1550.0,
+       "Production": 0.0
+      }
+     }
+    }
+   },
+   "psd_mt": {
+    "consumption": 4.8,
+    "production": 1.575
+   },
+   "carried_mt": {
+    "consumption": 2.0,
+    "production": 0.0
+   },
+   "carried_src": "recollection"
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "what": "Growers compared at M91; see tools/m91_table.py for the two assumptions behind pile_needed.",
+ "russia_note": "Farm wheat and corn plus ALL grain at processors, so barley there inflates the level.",
+ "rows": {
+  "south_africa": {
+   "production_mt": 16.5,
+   "readings": 19,
+   "january_opening_mt": 6.1401,
+   "peak_mt": 12.5676,
+   "peak_month": "2026-08",
+   "trough_mt": 1.1724,
+   "trough_month": "2025-05",
+   "pile_needed_mt": 8.4,
+   "pile_seen_mt": 9.6,
+   "seen_over_needed": 1.15,
+   "all_holders_counted": true,
+   "scope": "All commercial stock (unutilised stock), white + yellow maize"
+  },
+  "canada": {
+   "production_mt": 51.5,
+   "readings": 6,
+   "january_opening_mt": 39.471,
+   "peak_mt": 39.471,
+   "peak_month": "2025-12",
+   "trough_mt": 5.824,
+   "trough_month": "2025-07",
+   "pile_needed_mt": 34.3,
+   "pile_seen_mt": 33.6,
+   "seen_over_needed": 0.98,
+   "all_holders_counted": true,
+   "scope": "Farm AND commercial, total"
+  },
+  "caspian": {
+   "production_mt": 16.0,
+   "readings": 6,
+   "january_opening_mt": 16.247,
+   "peak_mt": 16.247,
+   "peak_month": "2025-12",
+   "trough_mt": 5.616,
+   "trough_month": "2026-06",
+   "pile_needed_mt": 12.0,
+   "pile_seen_mt": 10.6,
+   "seen_over_needed": 0.89,
+   "all_holders_counted": true,
+   "scope": "Kazakhstan, all holders (farms, elevators, traders, millers)"
+  },
+  "russia": {
+   "production_mt": 105.7,
+   "readings": 12,
+   "january_opening_mt": 40.6,
+   "peak_mt": 49.455,
+   "peak_month": "2025-09",
+   "trough_mt": 16.552,
+   "trough_month": "2025-06",
+   "pile_needed_mt": 67.8,
+   "pile_seen_mt": 32.9,
+   "seen_over_needed": 0.49,
+   "all_holders_counted": false,
+   "scope": "Agricultural organisations only (monthly, by crop); processors and traders separately"
+  },
+  "ukraine": {
+   "production_mt": 57.2,
+   "readings": 8,
+   "january_opening_mt": null,
+   "peak_mt": 21.2,
+   "peak_month": "2026-10",
+   "trough_mt": 6.2,
+   "trough_month": "2026-06",
+   "pile_needed_mt": 33.4,
+   "pile_seen_mt": 15.0,
+   "seen_over_needed": 0.45,
+   "all_holders_counted": false,
+   "scope": "Agricultural enterprises plus storage and processing enterprises"
+  },
+  "argentina": {
+   "production_mt": 76.0,
+   "readings": 11,
+   "january_opening_mt": 26.5102,
+   "peak_mt": 31.6176,
+   "peak_month": "2026-08",
+   "trough_mt": 22.7464,
+   "trough_month": "2026-06",
+   "pile_needed_mt": 23.3,
+   "pile_seen_mt": 8.9,
+   "seen_over_needed": 0.38,
+   "all_holders_counted": false,
+   "scope": "Elevators, industry and port terminals. EXCLUDES stock held by farmers (\"No incluye existencias en poder de productores\")"
+  },
+  "india": {
+   "production_mt": 173.0,
+   "readings": 17,
+   "january_opening_mt": 27.463,
+   "peak_mt": 53.414,
+   "peak_month": "2026-05",
+   "trough_mt": 11.794,
+   "trough_month": "2025-03",
+   "pile_needed_mt": 90.8,
+   "pile_seen_mt": 31.6,
+   "seen_over_needed": 0.35,
+   "all_holders_counted": false,
+   "scope": "Government central pool WHEAT only; private and farm stock excluded; no corn"
+  },
+  "brazil": {
+   "production_mt": 139.0,
+   "readings": 3,
+   "january_opening_mt": 22.8419,
+   "peak_mt": 25.8,
+   "peak_month": "2026-06",
+   "trough_mt": 18.1,
+   "trough_month": "2025-06",
+   "pile_needed_mt": 51.9,
+   "pile_seen_mt": 4.7,
+   "seen_over_needed": 0.09,
+   "all_holders_counted": false,
+   "scope": "Establishments of 1,200 t capacity or more; corn"
+  }
+ },
+ "stay_flat": {
+  "europe_med": "No stock reading inside the year. Member States notify the Commission monthly under Implementing Regulation (EU) 2022/791 but its own FAQ says publication is still under consideration. The balance sheets give only the 30 June close.",
+  "australia": "Only marketing-year ends (30 September). The old ABS series that gave a December peak was seen for 2008 and 2009 only.",
+  "china": "State reserves are not published. Only outside estimates, which this project does not carry as readings."
+ }
+}

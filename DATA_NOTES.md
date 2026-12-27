@@ -9716,3 +9716,32 @@ years or less"). No new document was consulted.
 - The probe applies a contract as a twelfth a month. GIIGNL gives no
   monthly schedule; ratable delivery is an assumption.
 
+## M91 — The grain hunt: harvest months, silo readings, eight small figures
+
+Staged in `data/m91_staging/`, wired into nothing. Retrieved 2026-12-27.
+Every level is the CLOSE of the named month; a figure published "as of
+1 April" is the close of March.
+
+- **Official and read directly**: Statistics Canada 32-10-0007-01 (farm and
+  commercial, three readings a year), SAGIS (South African maize, monthly,
+  with deliveries from farms), USDA PSD December 2026, USDA World
+  Agricultural Production September to December 2026, the AMIS-GEOGLAM
+  calendar (months read off its coloured bars).
+- **Official, read through a page that reprints it**: Rosstat (zerno.ru,
+  finmarket.ru), Ukraine's State Statistics Service (trade press),
+  Kazakhstan's Bureau of National Statistics (trade press), IBGE's 30 June
+  readings (trade press; the December one is IBGE's own file), Argentina's
+  MAGyP and India's DFPD (through the search service's copy of the page).
+- **What the series leave out**: Russia, small private farms; Argentina,
+  all farmers; India, everyone but the government, and corn; Brazil,
+  stores under 1,200 t, and both readings miss the peak.
+- **`pile_needed` in `growers.json` is DERIVED on two assumptions**: the
+  crop arrives evenly across its sourced months (AMIS peak months count
+  double) and leaves at an even rate all year. It screens; it is not a
+  profile.
+- Russia's level adds ALL grain at processors to farm wheat and corn, so
+  barley inflates it.
+- Two sources disagree on Argentine corn: USDA says end of March to August,
+  AMIS paints February to April as the peak. USDA's is newer and is used.
+- PSD's December figures and the carried August circular are different
+  vintages.

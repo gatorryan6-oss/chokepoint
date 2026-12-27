@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .pytest_tmp/
+
+# M91: large downloads kept on disk only; URLs, dates and hashes are staged
+data/m91_staging/raw/fas/
+data/m91_staging/raw/eu/
+data/m91_staging/raw/psd/

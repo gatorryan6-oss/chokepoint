@@ -18,6 +18,15 @@ Entry format:
 
 ## Current state
 
+- **M91 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** The grain hunt
+  (`data/m91_staging/`, `tools/m91_table.py`), wired into nothing. **Eight
+  growers have both halves; only THREE have every holder counted**
+  (canada, south_africa, caspian: 84.0 Mt). Russia, ukraine, argentina,
+  india and brazil publish stock series that cover 49% to 9% of the pile
+  their harvest needs. EU, australia and china have no within-year stock
+  and stay flat. The human chooses which growers get a season, and how the
+  eight small consumption figures move. Phase 20's brief is pushed; M91's
+  commit is local, NOT pushed.
 - **M87.5 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** Why fear
   pins japan's tank and foresight does not (`tools/m87_why.py`,
   `snapshots/exposure_why.json`, 3 of 4 predictions): **NOT scarcity of
@@ -8824,3 +8833,50 @@ human's confirmation before the next phase is scoped.**
   of the US silo's too-deep summer.
 - Shipped: `docs/kickoffs/chokepoint_phase20_kickoff.md`.
 - Open bugs: none known.
+
+## 2026-12-27 — M91: the hunt (harvest calendars, silo readings, eight small figures)
+
+- Shipped: `data/m91_staging/` (`calendars.json`, `stocks.json`,
+  `small_consumers.json`, `growers.json`, `downloads.json`) and
+  `tools/m91_table.py`. Nothing is wired into the engine or the dataset.
+- **All four recollected calendars are replaced** (ukraine, canada,
+  australia, brazil's second crop), and china's June wheat with them.
+- **Eight growers have a calendar AND a within-year stock reading.** The
+  brief's rule alone would admit all eight. The size check says it should
+  not be read alone: a harvest that lands in three months and leaves over
+  twelve needs a pile, and the published series is that pile only where
+  every holder is counted.
+
+  | grower | crop, Mt | 1 Jan stock | pile needed | pile seen | share |
+  |---|---|---|---|---|---|
+  | south_africa | 16.5 | 6.1 | 8.4 | 9.6 | 115% |
+  | canada | 51.5 | 39.5 | 34.3 | 33.6 | 98% |
+  | caspian | 16.0 | 16.2 | 12.0 | 10.6 | 89% |
+  | russia | 105.7 | 40.6 | 67.8 | 32.9 | 49% |
+  | ukraine | 57.2 | not found | 33.4 | 15.0 | 45% |
+  | argentina | 76.0 | 26.5 | 23.3 | 8.9 | 38% |
+  | india | 173.0 | 27.5 (wheat) | 90.8 (wheat) | 31.6 | 35% |
+  | brazil | 139.0 | 22.8 | 51.9 | 4.7 | 9% |
+
+  The US put through the same check scores 128% (needed 224, seen 287 from
+  1 September to 1 December), so the check is not biased low.
+- Reading: a full season on a half-counted silo leaves the model nowhere to
+  put the crop, which is M31's starved-baseline trap from the other side.
+- **South_africa and caspian were not in the brief's candidate list**; the
+  hunt found them.
+- Not found: ukraine's 1 January 2026 reading (all grain sits between 20.6
+  and 20.8); any within-year stock for the EU, australia or china.
+- **The eight small figures** (USDA PSD, December 2026) against what is
+  carried: iraq 9.85 (5.0), caspian 14.2 (3.0), venezuela 4.8 (2.0),
+  australia 10.0 (8.0), uae 2.3 (2.0), oman 1.26 (1.0), kuwait 0.575 (1.0),
+  qatar corn 0.05 with no wheat row (0.8). **Four of the eight also grow
+  grain the model carries low or at zero** (iraq 6.3 against 0, venezuela
+  1.6 against 0, caspian 20.7 against 16.0, australia 32.9 against 28.0),
+  so consumption cannot move alone (the M86 rule).
+- Corrected on the way: the summary note that Canada had no July corn
+  reading was wrong; the full Statistics Canada table has it.
+- Deferred: M92 (the probe) waits on the human's choice. Study items for
+  Phases 17, 18 and 19 still owed.
+- Open bugs: none known.
+- Decisions: large downloads are not committed; their URLs and hashes are.
+- Verification: 374 passed, 0 failed, 5 skipped (379 tests, `tools/run_suite.py`, 209 s); `verify.py --restart` PASS.

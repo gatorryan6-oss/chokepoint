@@ -1,0 +1,77 @@
+{
+ "retrieved": "2026-12-27",
+ "files": [
+  {
+   "file": "data/m91_staging/raw/amis/AMIS_Crop_Calendar.pdf",
+   "sha256": "b7ce38fec75e97beb56a21ca4440fa7c2919538effc2ea42097b53f98bb95b8d",
+   "url": "https://legacy.amis-outlook.org/fileadmin/user_upload/amis/docs/Crop_Calendar/AMIS_Crop_Calendar.pdf",
+   "in_repository": true
+  },
+  {
+   "file": "data/m91_staging/raw/eu/cereals_2026-06.pdf",
+   "sha256": "e7c1d08464eaa5d7c901c3ae35b3a75f87001d994f93f43a0dc822dd5e7efd85",
+   "url": "European Commission cereals market deck; read for the stock pages, no figure carried from it",
+   "in_repository": false
+  },
+  {
+   "file": "data/m91_staging/raw/eu/cereals_2026-12.pdf",
+   "sha256": "56231a540d24851795727d3cc2d8f8c4ffd19760af31e8dd9c16b92c748fdc4d",
+   "url": "European Commission cereals market deck; read for the stock pages, no figure carried from it",
+   "in_repository": false
+  },
+  {
+   "file": "data/m91_staging/raw/eu/dashboard.pdf",
+   "sha256": "2396d624c9768b3f8cc0dffa916582b52d87bc8acf70bf84e856b8ab7d046413",
+   "url": "European Commission cereals market deck; read for the stock pages, no figure carried from it",
+   "in_repository": false
+  },
+  {
+   "file": "data/m91_staging/raw/fas/wap_2026-09.pdf",
+   "sha256": "2af469ffc6d7d973b63947e0ff80b30b6896c3b87b72c553450b6b97a956aa0e",
+   "url": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/09/production.pdf",
+   "in_repository": false
+  },
+  {
+   "file": "data/m91_staging/raw/fas/wap_2026-10.pdf",
+   "sha256": "1b1bea88267db8f1c7bfb1f92946ca53ebe48c357109581b27f4a6e7112eb922",
+   "url": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/10/production.pdf",
+   "in_repository": false
+  },
+  {
+   "file": "data/m91_staging/raw/fas/wap_2026-11.pdf",
+   "sha256": "6a38ed331521b3f1771951f276306c9d36cb6dd75a6ba7806844929b2555f141",
+   "url": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/11/production.pdf",
+   "in_repository": false
+  },
+  {
+   "file": "data/m91_staging/raw/fas/wap_2026-12.pdf",
+   "sha256": "45afb4b7134649eb763ebf6598cbf76095be1eae16025d50df68d280a50e5730",
+   "url": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/12/production.pdf",
+   "in_repository": false
+  },
+  {
+   "file": "data/m91_staging/raw/psd/psd_grains_pulses_csv.zip",
+   "sha256": "cf7d44ea59f618f3175456e4be22c4255c682095cd65ef380055b667a7dab500",
+   "url": "https://apps.fas.usda.gov/psdonline/downloads/psd_grains_pulses_csv.zip",
+   "in_repository": false
+  },
+  {
+   "file": "data/m91_staging/raw/sagis/maize_2025_26_final.xls",
+   "sha256": "6517ed6c6e9127e91e5b3379c1bd7d37a62f7f1ac639e3ac06ba80d9ae1d7a8e",
+   "url": "https://www.sagis.org.za/wp-content/uploads/2026/06/Mielies20252026_2026-06-26F.xls",
+   "in_repository": true
+  },
+  {
+   "file": "data/m91_staging/raw/sagis/maize_2026_27.xls",
+   "sha256": "757b55171d96fd934f17d872e4d8109bbe2ae345def322cffd6f030b97f0cf58",
+   "url": "https://www.sagis.org.za/wp-content/uploads/2026/12/Mielies20262027_2026-12-23.xls",
+   "in_repository": true
+  },
+  {
+   "file": "data/m91_staging/raw/statcan/32100007-eng.zip",
+   "sha256": "d8417d1caadc36c1a63fbb2388ac1817562e97de090898b5ffe0de77f68e540b",
+   "url": "https://www150.statcan.gc.ca/n1/tbl/csv/32100007-eng.zip",
+   "in_repository": true
+  }
+ ]
+}

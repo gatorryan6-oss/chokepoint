@@ -1,0 +1,336 @@
+{
+ "what": "Stock readings INSIDE the year for grain growers. Every level is Mt at the CLOSE of the named month (a figure published \"as of 1 April\" is the close of March).",
+ "retrieved": "2026-12-27",
+ "circularity_rule": "M28/M29: the LEVEL (opening, peak) may size a silo; the SHAPE of the series is the M94 scorecard and may anchor no harvest profile.",
+ "growers": {
+  "canada": {
+   "scope": "Farm AND commercial, total",
+   "publisher": "Statistics Canada table 32-10-0007-01",
+   "url": "https://www150.statcan.gc.ca/n1/tbl/csv/32100007-eng.zip",
+   "raw": "raw/statcan/32100007-eng.zip",
+   "complete": true,
+   "wheat": {
+    "2024-12": 25.998,
+    "2025-03": 17.413,
+    "2025-07": 4.24,
+    "2025-12": 28.525,
+    "2026-03": 20.562,
+    "2026-07": 6.646
+   },
+   "corn": {
+    "2024-12": 11.317,
+    "2025-03": 7.197,
+    "2025-07": 1.584,
+    "2025-12": 10.946,
+    "2026-03": 7.45,
+    "2026-07": 1.735
+   },
+   "note": "Three readings a year. The table carries revised figures; the first releases read lower (wheat December 2025 27.5, March 2026 19.473)."
+  },
+  "south_africa": {
+   "scope": "All commercial stock (unutilised stock), white + yellow maize",
+   "publisher": "SAGIS monthly bulletin SMD-062026 (2025/26 final) and SMD-122026",
+   "url": "https://www.sagis.org.za/sagis-monthly-data",
+   "raw": "raw/sagis/",
+   "complete": true,
+   "corn": {
+    "2025-05": 1.172405,
+    "2025-06": 4.678913,
+    "2025-07": 8.879084,
+    "2025-08": 9.879555,
+    "2025-09": 9.212696,
+    "2025-10": 8.149089,
+    "2025-11": 7.129572,
+    "2025-12": 6.140087,
+    "2026-01": 5.152424,
+    "2026-02": 4.444856,
+    "2026-03": 3.588122,
+    "2026-04": 2.925787,
+    "2026-05": 3.050947,
+    "2026-06": 6.355137,
+    "2026-07": 11.347289,
+    "2026-08": 12.567622,
+    "2026-09": 12.052121,
+    "2026-10": 11.243239,
+    "2026-11": 10.328276
+   },
+   "note": "Monthly and official. South African wheat (1.7 Mt) is not in the carried production figure, which is corn 16.5 alone."
+  },
+  "russia": {
+   "scope": "Agricultural organisations only (monthly, by crop); processors and traders separately",
+   "publisher": "Rosstat via zerno.ru",
+   "url": [
+    "https://www.zerno.ru/node/32264",
+    "https://www.zerno.ru/node/32295",
+    "https://www.zerno.ru/node/32881",
+    "https://www.zerno.ru/node/32932",
+    "https://www.zerno.ru/node/32262",
+    "https://www.zerno.ru/node/32408",
+    "https://www.zerno.ru/node/32410",
+    "https://www.zerno.ru/node/32429",
+    "http://www.finmarket.ru/news/6740383"
+   ],
+   "complete": false,
+   "wheat": {
+    "2025-01": 13.660085,
+    "2025-02": 11.645788,
+    "2025-03": 9.775977,
+    "2025-04": 7.821365,
+    "2025-05": 5.974779,
+    "2025-06": 4.950742,
+    "2025-07": 19.902884,
+    "2025-08": 27.18378,
+    "2025-09": 29.868594,
+    "2025-10": 26.474721,
+    "2025-11": 22.870817,
+    "2025-12": 18.644845,
+    "2026-01": 16.468534,
+    "2026-02": 14.151757,
+    "2026-03": 10.877739
+   },
+   "corn": {
+    "2025-01": 2.986302,
+    "2025-02": 2.642361,
+    "2025-03": 2.262261,
+    "2025-04": 1.910138,
+    "2025-05": 1.49463,
+    "2025-06": 1.041193,
+    "2025-07": 0.71546,
+    "2025-08": 0.584792,
+    "2025-09": 1.116598,
+    "2025-10": 2.989997,
+    "2025-11": 4.09528,
+    "2025-12": 3.775355,
+    "2026-01": 3.462149,
+    "2026-02": 3.004359,
+    "2026-03": 2.499699
+   },
+   "farm_all_grain_and_legumes": {
+    "2025-01": 23.248079,
+    "2025-02": 20.180655,
+    "2025-03": 17.094123,
+    "2025-04": 13.980934,
+    "2025-05": 10.752273,
+    "2025-06": 9.407857,
+    "2025-07": 27.09652,
+    "2025-08": 37.694943,
+    "2025-09": 42.657285,
+    "2025-10": 40.761342,
+    "2025-11": 37.425167,
+    "2025-12": 31.483828
+   },
+   "processors_all_grain": {
+    "2025-01": 16.33,
+    "2025-02": 15.15,
+    "2025-03": 13.97,
+    "2025-04": 12.83,
+    "2025-05": 11.7,
+    "2025-06": 10.56,
+    "2025-07": 13.2,
+    "2025-08": 15.83,
+    "2025-09": 18.47,
+    "2025-10": 18.37,
+    "2025-11": 18.28,
+    "2025-12": 18.18
+   },
+   "processors_wheat": {
+    "2025-12": 13.64,
+    "2026-09": 14.4
+   },
+   "processors_corn": {
+    "2025-12": 1.03
+   },
+   "one_october_2026": {
+    "farm_wheat": 29.9,
+    "farm_corn": 1.25,
+    "processors_wheat": 14.4,
+    "processors_all_grain": 18.3
+   },
+   "derived_total": {
+    "2025-12": {
+     "value": 37.09,
+     "how": "farm wheat 18.645 + farm corn 3.775 + processors wheat 13.64 + processors corn 1.03"
+    },
+    "2026-09": {
+     "value": 45.55,
+     "how": "farm wheat 29.9 + farm corn 1.25 + processors wheat 14.4; processors corn not published there, so a floor"
+    }
+   },
+   "note": "Small private farms are excluded from the farm series. The February 2025 corn figure is reprinted later as 2,642,341."
+  },
+  "ukraine": {
+   "scope": "Agricultural enterprises plus storage and processing enterprises",
+   "publisher": "State Statistics Service of Ukraine, via trade press",
+   "complete": false,
+   "url": [
+    "https://agroportal.ua/news/rastenievodstvo/zapasi-zernovih-v-ukrajini-perevishchili-20-mln-t",
+    "https://agroportal.ua/news/rastenievodstvo/zapasi-zerna-v-ukrajini-perevishchuyut-20-mln-t",
+    "https://elevatorist.com/novosti/22482-derjstat-oprilyudniv-dani-schodo-zapasiv-zerna-v-ukrayini-na-pochatok-bereznya",
+    "https://inkorr.com/zapasi-zerna-v-ukraini-zrosli-na-50-skilki-tonn-zberigaut-u-shovisah-321018",
+    "https://ukragroconsult.com/news/zapasy-zerna-v-ukrayini-na-tretynu-bilyshi-nizh-torik/",
+    "https://agroportal.ua/news/rastenievodstvo/zapasi-zerna-v-ukrajini-na-pochatku-lita-perevishchili-minulorichni-na-4-mln-tonn",
+    "https://elevatorist.com/novosti/23413-zapasi-zerna-v-ukrayini-na-3-mln-t-bilshi-nij-torik--derjstat",
+    "https://dia.dp.gov.ua/zapasi-zernovix-v-ukra%d1%97ni-za-rik-zrosli-bilsh-nizh-na-10-mln-tonn",
+    "https://graintrade.com.ua/novosti/zapasi-zerna-v-ukraini-stanom-na-1-listopada-na-89-mln-t-perevishuvali-minulorichni.html"
+   ],
+   "wheat": {
+    "2026-02": 6.2,
+    "2026-03": 5.4,
+    "2026-04": 4.4,
+    "2026-05": 3.3,
+    "2026-06": 2.3,
+    "2026-08": 14.6,
+    "2026-09": 13.96,
+    "2026-10": 13.2
+   },
+   "corn": {
+    "2026-02": 10.45,
+    "2026-03": 8.8,
+    "2026-04": 7.1,
+    "2026-05": 5.3,
+    "2026-06": 3.9,
+    "2026-08": 2.8,
+    "2026-09": 3.1,
+    "2026-10": 8.0
+   },
+   "all_grain": {
+    "2025-10": 16.4,
+    "2025-11": 20.6,
+    "2026-01": 20.8,
+    "2026-02": 18.4,
+    "2026-03": 15.68,
+    "2026-04": 12.7,
+    "2026-05": 9.5,
+    "2026-06": 7.7,
+    "2026-08": 24.6,
+    "2026-09": 20.7,
+    "2026-10": 25.4
+   },
+   "note": "The 1 January reading was NOT found; it sits between 20.6 (1 December 2025) and 20.8 (1 February 2026), all grain. October 2025 all-grain is derived: 20.6 less the stated 4.2 rise. The 1 February by-crop split was not found."
+  },
+  "argentina": {
+   "scope": "Elevators, industry and port terminals. EXCLUDES stock held by farmers (\"No incluye existencias en poder de productores\")",
+   "publisher": "MAGyP / ARCA",
+   "complete": false,
+   "url": [
+    "https://www.magyp.gob.ar/sitio/areas/ss_mercados_agropecuarios/areas/granos/_archivos/000058_Estad%C3%ADsticas/000030_Existencia%20f%C3%ADsica%20de%20granos%20en%20plantas%20de%20almacenaje,%20de%20servicios%20e%20industria.php",
+    "https://www.magyp.gob.ar/sitio/areas/ss_mercados_agropecuarios/areas/granos/_archivos/000058_Estad%C3%ADsticas/_existencias_historicas/2025.php"
+   ],
+   "corn": {
+    "2024-12": 13.031636,
+    "2025-01": 11.126559,
+    "2025-02": 10.813785,
+    "2025-03": 13.220488,
+    "2025-04": 12.301957,
+    "2025-05": 11.439896,
+    "2025-06": 13.476355,
+    "2025-07": 14.414482,
+    "2025-08": 15.887695,
+    "2025-09": 15.539169,
+    "2025-10": 14.327292,
+    "2025-11": 13.127191,
+    "2025-12": 12.14843,
+    "2026-01": 11.08289,
+    "2026-02": 13.018934,
+    "2026-03": 19.296929,
+    "2026-04": 16.831755,
+    "2026-05": 17.169391,
+    "2026-06": 16.717551,
+    "2026-07": 20.371633,
+    "2026-08": 26.570979,
+    "2026-09": 26.562613,
+    "2026-10": 24.403982
+   },
+   "wheat": {
+    "2025-12": 14.361766,
+    "2026-01": 12.439171,
+    "2026-02": 10.094414,
+    "2026-03": 8.452108,
+    "2026-04": 7.295806,
+    "2026-05": 6.345378,
+    "2026-06": 6.028804,
+    "2026-07": 5.520721,
+    "2026-08": 5.04659,
+    "2026-09": 4.227624,
+    "2026-10": 3.959789
+   },
+   "note": "Bread wheat and ordinary corn; durum, flint and popcorn are published beside them and are small. Read through the search service: the ministry site refuses scripts."
+  },
+  "caspian": {
+   "scope": "Kazakhstan, all holders (farms, elevators, traders, millers)",
+   "publisher": "Bureau of National Statistics of Kazakhstan, via trade press",
+   "complete": true,
+   "url": [
+    "https://apk-news.kz/news/item-6446",
+    "https://eldala.kz/novosti/ehlevatory/24529-zapasy-zerna-v-kazahstane-sostavlyayut-13-3-mln-tonn",
+    "https://apk-news.kz/news/item-7014",
+    "https://www.apk-inform.com/en/news/main/1556943"
+   ],
+   "wheat": {
+    "2024-12": 15.73,
+    "2025-09": 15.6,
+    "2025-12": 16.247,
+    "2026-03": 10.7987,
+    "2026-06": 5.616,
+    "2026-09": 15.07
+   },
+   "corn": {
+    "2025-12": 0.193,
+    "2026-06": 0.0714,
+    "2026-09": 0.322
+   },
+   "note": "Four readings a year. The node also stands for Azerbaijan and Turkmenistan; its carried production is Kazakh wheat alone."
+  },
+  "india": {
+   "scope": "Government central pool WHEAT only; private and farm stock excluded; no corn",
+   "publisher": "Department of Food and Public Distribution",
+   "complete": false,
+   "url": "https://dfpd.gov.in/WriteReadData/Other/c831509d-8807-4915-8b95-873f0677d8a2.pdf",
+   "wheat": {
+    "2024-12": 18.411,
+    "2025-03": 11.794,
+    "2025-04": 35.672,
+    "2025-05": 37.99,
+    "2025-06": 35.878,
+    "2025-09": 32.033,
+    "2025-11": 29.141,
+    "2025-12": 27.463,
+    "2026-01": 25.636,
+    "2026-02": 23.622,
+    "2026-03": 21.792,
+    "2026-04": 42.798,
+    "2026-05": 53.414,
+    "2026-06": 52.274,
+    "2026-07": 50.531,
+    "2026-08": 47.992,
+    "2026-09": 46.316
+   }
+  },
+  "brazil": {
+   "scope": "Establishments of 1,200 t capacity or more; corn",
+   "publisher": "IBGE Pesquisa de Estoques",
+   "complete": false,
+   "url": [
+    "https://ftp.ibge.gov.br/Estoque/Pesquisa_de_Estoques_[semestral]/2025_2_semestre/BR_2_semestre_2025.pdf",
+    "https://bpmoney.com.br/agro/safra-de-2025-bate-novo-recorde-a-3456-mi-de-toneladas",
+    "https://revistacultivar.com.br/noticias/capacidade-de-armazenagem-agricola-cresce-1-7-no-1o-semestre"
+   ],
+   "corn": {
+    "2025-06": 18.1,
+    "2025-12": 22.841851,
+    "2026-06": 25.8
+   },
+   "wheat_not_carried": {
+    "2025-06": 2.4,
+    "2025-12": 5.950958,
+    "2026-06": 3.0
+   },
+   "note": "Two readings a year, and neither falls at the peak: the main crop is still coming in on 30 June."
+  }
+ },
+ "not_found": {
+  "europe_med": "No stock reading inside the year. Member States notify the Commission monthly under Implementing Regulation (EU) 2022/791 but its own FAQ says publication is still under consideration. The balance sheets give only the 30 June close.",
+  "australia": "Only marketing-year ends (30 September). The old ABS series that gave a December peak was seen for 2008 and 2009 only.",
+  "china": "State reserves are not published. Only outside estimates, which this project does not carry as readings."
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "what": "Harvest months by grower, replacing the recollections in data/m28_staging/harvest_calendars.json",
+ "retrieved": "2026-12-27",
+ "amis": {
+  "source": "AMIS-GEOGLAM Crop Calendar",
+  "url": "https://legacy.amis-outlook.org/fileadmin/user_upload/amis/docs/Crop_Calendar/AMIS_Crop_Calendar.pdf",
+  "how": "read from the coloured bars of the chart: P = harvest (peak), h = harvest",
+  "bars": {
+   "china": {
+    "wheat_spring": "Jul-Aug P, Sep h",
+    "wheat_winter": "May-Jun P, Jul h",
+    "corn_north": "Aug h, Sep P",
+    "corn_south": "Jul-Aug P, Sep h"
+   },
+   "eu": {
+    "wheat_winter": "Jun-Aug P",
+    "corn": "Sep-Oct P"
+   },
+   "india": {
+    "wheat_winter": "Mar-May P"
+   },
+   "russia": {
+    "wheat_spring": "Aug-Sep P",
+    "wheat_winter": "May h, Jun-Jul P"
+   },
+   "brazil": {
+    "corn_first": "Mar-Apr P",
+    "corn_second": "Jun h, Jul-Aug P, Sep-Oct h"
+   },
+   "argentina": {
+    "corn": "Jan h, Feb-Apr P, May-Jun h"
+   }
+  }
+ },
+ "growers": {
+  "canada": {
+   "tier": "sourced",
+   "wheat": {
+    "months": "Aug-Oct",
+    "src": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/10/production.pdf",
+    "quote": "As of September 28, in Saskatchewan, the durum and spring wheat harvest are 79 and 65 percent complete, respectively.",
+    "also": "Same report: \"Spring wheat is predominantly grown in the Prairie provinces and accounts for approximately 96 percent of the total wheat crop.\" An August start is in USDA's September 2025 Canada report, seen as a search summary only."
+   },
+   "corn": {
+    "months": "Oct-Nov",
+    "src": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/09/production.pdf",
+    "quote": "In Ontario, corn is typically planted from the end of April to mid-May and harvested starting in October.",
+    "also": "fieldcropnews.com 2024 seasonal summary: by the first week of November many areas had most of the corn harvested."
+   }
+  },
+  "australia": {
+   "tier": "sourced",
+   "wheat": {
+    "months": "Oct-Dec",
+    "src": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/11/production.pdf",
+    "quote": "Wheat sowing in Australia began in April, and harvest began in October and will continue through December."
+   }
+  },
+  "ukraine": {
+   "tier": "sourced",
+   "wheat": {
+    "months": "end Jun to mid Aug",
+    "src": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/09/production.pdf",
+    "quote": "Harvest generally occurs from the end of June until mid-August."
+   },
+   "corn": {
+    "months": "Sep-Nov",
+    "src": "https://apps.fas.usda.gov/PSDOnline/Circulars/2024/08/production.pdf",
+    "quote": "Harvest begins in early September.",
+    "also": "wdc.org.ua overview (USDA text): \"Harvest begins in late September and is usually nearing completion by early November.\""
+   }
+  },
+  "argentina": {
+   "tier": "sourced",
+   "wheat": {
+    "months": "Nov-Jan",
+    "src": "m28 fao_giews_arg"
+   },
+   "corn": {
+    "months": "end Mar to Aug",
+    "src": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/10/production.pdf",
+    "quote": "Corn harvest usually begins at the end of March and continues through the end of August.",
+    "also": "DISAGREES with AMIS, which paints Feb-Apr as the peak and ends in June. USDA is the newer and names the late-planted crop."
+   }
+  },
+  "brazil": {
+   "tier": "sourced",
+   "corn": {
+    "months": "first crop Mar-Apr, second crop Jun-Oct with Jul-Aug peak",
+    "src": "https://legacy.amis-outlook.org/fileadmin/user_upload/amis/docs/Crop_Calendar/AMIS_Crop_Calendar.pdf",
+    "also": "GAIN BR2026-0031: the first crop is 21% of production and is harvested January to June."
+   }
+  },
+  "russia": {
+   "tier": "sourced",
+   "wheat": {
+    "months": "winter Jul-Aug, spring Aug-Sep",
+    "src": "m28 fao_giews_rus and AMIS",
+    "also": "AMIS paints the winter crop Jun-Jul; the Rosstat farm series only starts rising in July."
+   },
+   "corn": {
+    "months": "Sep-Nov",
+    "src": "m28 fao_giews_rus (\"spring cereals finalized last November\")"
+   }
+  },
+  "india": {
+   "tier": "sourced",
+   "wheat": {
+    "months": "Mar-May",
+    "src": "https://legacy.amis-outlook.org/fileadmin/user_upload/amis/docs/Crop_Calendar/AMIS_Crop_Calendar.pdf"
+   },
+   "corn": {
+    "months": "kharif to Nov, rabi to May",
+    "src": "m28 fao_giews_ind"
+   }
+  },
+  "caspian": {
+   "tier": "sourced",
+   "wheat": {
+    "months": "Aug-Oct",
+    "src": "https://cb.apps.fao.org/country/KAZ/pdf/KAZ.pdf",
+    "quote": "harvesting of the 2026 main spring wheat and barley crops, which started in early August, was completed in October."
+   }
+  },
+  "south_africa": {
+   "tier": "sourced",
+   "corn": {
+    "months": "May-Aug, measured",
+    "src": "SAGIS deliveries direct from farms, 2025/26 final",
+    "deliveries_mt": {
+     "05": 1.633282,
+     "06": 4.738159,
+     "07": 5.375826,
+     "08": 2.062751,
+     "09": 0.458453,
+     "10": 0.296669,
+     "11": 0.216467,
+     "12": 0.139669,
+     "01": 0.224155,
+     "02": 0.374633,
+     "03": 0.388303,
+     "04": 0.4946
+    },
+    "also": "FAO GIEWS 22 April 2026: harvesting started in April in eastern areas."
+   }
+  },
+  "china": {
+   "tier": "sourced",
+   "wheat": {
+    "months": "winter May-Jul",
+    "src": "https://legacy.amis-outlook.org/fileadmin/user_upload/amis/docs/Crop_Calendar/AMIS_Crop_Calendar.pdf"
+   },
+   "corn": {
+    "months": "Jul-Sep in AMIS, October in FAO",
+    "src": "https://legacy.amis-outlook.org/fileadmin/user_upload/amis/docs/Crop_Calendar/AMIS_Crop_Calendar.pdf"
+   },
+   "note": "The June recollection in M28 is now covered by a source. No silo, so it stays flat either way."
+  },
+  "europe_med": {
+   "tier": "sourced",
+   "wheat": {
+    "months": "Jun-Aug",
+    "src": "https://legacy.amis-outlook.org/fileadmin/user_upload/amis/docs/Crop_Calendar/AMIS_Crop_Calendar.pdf"
+   },
+   "corn": {
+    "months": "Sep-Oct",
+    "src": "https://legacy.amis-outlook.org/fileadmin/user_upload/amis/docs/Crop_Calendar/AMIS_Crop_Calendar.pdf"
+   }
+  }
+ }
+}
