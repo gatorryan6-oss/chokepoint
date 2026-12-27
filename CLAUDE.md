@@ -2078,3 +2078,38 @@ from M40's is the knife edge or real; the same-world unmandated hazard;
 month 5's mandate dual 1.16/t above the rent. A nation's LNG demand is now
 its purchases from MODELLED exporters, so days-of-cover figures scale with
 it while JODI's observed levels do not.
+
+## What M87 added (the probe: contracts as minimum flows — STOPPED for the human)
+
+`tools/m87_contracts.py` -> `data/m87_staging/contracts.json`;
+`tools/m87_probe.py` -> `snapshots/exposure_probe.json`; expectations and a
+hand-worked toy committed first (31b8727); 5 of 8 held.
+
+**WITH REAL EXPOSURE, JAPAN'S TANK IS CHOSEN UNDER THE HEDGE, AND ONLY
+JUST.** GIIGNL's long-term contracts (received minus spot) forced onto the
+lanes as minimum flows make japan take 2.9 Mt through Hormuz. Under the
+hedge at the implied fear its tank then holds 1.090 Mt, pinned from both
+sides (capping it costs 0.46 a year, flooring it at the observed 4.803
+costs 21.19). The first positive cap penalty in the project. **It is a
+freight difference of 0.001% of the bill, and 1.09 Mt is 23% of the
+observation.** Under foresight, contracts alone are still an exact tie.
+Contracts plus no buying above normal pin it under foresight too (30.83),
+at exactly the suspended contract cargo.
+
+**Three rules.** (1) **A subtotal named after a region is not an
+exposure.** GIIGNL's "Middle East 7.1 Mt" for japan includes 3.0 from Oman,
+outside the strait. Read the cells against the lanes' chokepoints. (2)
+**When a shock throttles a shared strait, "what the lane can still carry"
+has no single reading**: probe both suspend and pro rata. Neither changed a
+verdict here. (3) **A tie threshold committed before the run is binding
+after it**: at the contracted world's own implied fear (0.0985) the cap
+costs 0.026, under the committed 1e-6 of the bill and far above solver
+noise. It is reported as both.
+
+**The contracted world's implied fear is 0.0985, not 0.1636.** Any hedge
+figure on a contracted world must say which fear it was read at.
+
+**Not measured**: why the hedge pins the address and foresight does not.
+**Contracts are not in the engine or the dataset.** Whether they go in
+(M88) is the human's choice at this stop.
+

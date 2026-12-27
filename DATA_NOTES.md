@@ -9688,3 +9688,31 @@ mid and late 2025 are credited at full nameplate.
   and is untouched here.
 - The world-total disagreement M84 left open (GIIGNL 427.9, EIA about
   422) is CLOSED for LNG: both sides now read GIIGNL.
+
+## M87 — a contract table for a probe (nothing written into the dataset)
+
+`data/m87_staging/contracts.json`, built by `tools/m87_contracts.py` from
+the two GIIGNL 2026 tables staged at M86 (PDF p. 11, quantities received in
+2025; p. 12, spot and short-term quantities, "contracts of a duration of 4
+years or less"). No new document was consulted.
+
+- **Contract = received minus spot-and-short-term**, per country cell,
+  summed to model nodes. It is the long-term part by the report's own
+  four-year line; it is a DERIVED figure, not one GIIGNL prints.
+- **Seven importers have no row in the spot table** (Indonesia is the only
+  modelled one). They are read as zero spot, because the spot table's own
+  row and column totals close without them. That is an inference from the
+  totals, stated as one.
+- **Placed: 168.2 Mt of contract on 43 exporter-to-importer pairs** the
+  model has a direct LNG lane for (292.8 Mt received). **Unplaced: 20.0 Mt
+  on 27 pairs with no direct lane** (russia to china 3.2, russia to
+  europe_med 2.7, north_africa to turkey 2.3, united_states to
+  united_kingdom 2.0, oman to japan 1.6 lead the list). Unplaced tonnes are
+  reported and not used.
+- **Japan's exposure to the strait is 4.2 Mt received, 2.9 on contract**
+  (qatar 3.4 / 2.7, uae 0.8 / 0.2). The 7.1 Mt this project quoted at M85
+  is GIIGNL's "Middle East" subtotal and includes 3.0 Mt from Oman, whose
+  lanes in this model do not pass Hormuz.
+- The probe applies a contract as a twelfth a month. GIIGNL gives no
+  monthly schedule; ratable delivery is an assumption.
+

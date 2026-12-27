@@ -6390,3 +6390,55 @@ def test_the_holder_probe_record_still_describes_this_world():
     # hedge's floors) no longer holds. The count is a re-reading of old
     # predictions on a new world, not a new experiment.
     assert rec["held"] == 3 and rec["scored"] == 8
+
+
+def test_the_exposure_probe_record_still_describes_this_world():
+    """M87. With GIIGNL's contracts forced onto the lanes, japan's tank
+    stopped being an exact tie under the hedge: the first positive cap
+    penalty in the project, and a small one. This reads the record (no
+    solve) and holds its shape. If contracts alone ever make the address a
+    tie again under the hedge, or CHOSEN under foresight, the finding is on
+    trial: read it, do not re-pin it."""
+    import json
+    root = Path(__file__).resolve().parent.parent
+    rec = json.loads((root / "snapshots" / "exposure_probe.json").read_text(encoding="utf-8"))
+    fear = json.loads((root / "snapshots" / "fear_scorecard.json").read_text(encoding="utf-8"))
+    table = json.loads((root / "data" / "m87_staging" / "contracts.json").read_text(encoding="utf-8"))
+    assert rec["setup"]["implied_p_committed"] == fear["implied_p_midpoint"], (
+        "exposure_probe.json was taken at a different implied fear than the "
+        "fear scorecard now holds; re-run tools/m87_probe.py")
+    assert rec["setup"]["contracts"]["japan_through_the_strait_mt"] == \
+        table["japan"]["contract_through_hormuz_mt"]
+    assert rec["toy"]["worst_gap"] < 1e-6
+    assert all(rec["instrument_checks"].values()), rec["instrument_checks"]
+    # the contracted baseline is still a healthy reference
+    for row in rec["baseline"]["rows"]:
+        assert row["unmet_mt"] < 1e-6 and row["worst_utilization"] < 1.0
+    fore = {(r["world"], r["rule"]): r for r in rec["foresight"]["rows"]}
+    hedge = {(r["world"], r["rule"]): r for r in rec["hedge"]["rows"]}
+    assert len(fore) == 9 and len(hedge) == 9
+    assert hedge[("no contracts", "none")]["address"] == "tie"
+    for (world, rule), r in fore.items():
+        if rule == "none":
+            assert r["address"] == "tie", (
+                f"under foresight, contracts alone now pin japan's tank "
+                f"({world}): a finding, not a failure to fix")
+        assert r["unmet_mt"] < 1e-6
+    for world in ("world-wide, suspend", "world-wide, prorata"):
+        assert fore[(world, "lane s=0")]["address"] == "CHOSEN"
+        r = hedge[(world, "none")]
+        assert r["address"] == "CHOSEN", (
+            f"the hedge no longer pins japan's tank under {world}")
+        # chosen, and WEAKLY: a freight difference, never a shortage
+        assert 0 < r["japan_cap_penalty"] < 1e-4 * r["expected_bill"]
+        assert r["event_unmet_mt"] < 1e-6
+    # the level is pinned from both sides, and is far below the observation
+    pinned = rec["how_much_is_pinned"]
+    held = pinned["japan_holds_mt"]
+    caps = sorted((r["level_mt"], r["cost"]) for r in pinned["sweep"] if r["pin"] == "cap")
+    floors = sorted((r["level_mt"], r["cost"]) for r in pinned["sweep"] if r["pin"] == "floor")
+    assert all(a[1] >= b[1] - 1e-9 for a, b in zip(caps, caps[1:])), caps
+    assert all(a[1] <= b[1] + 1e-9 for a, b in zip(floors, floors[1:])), floors
+    assert caps[0][1] > 0.1 and abs(caps[-1][1]) < 1e-3 and floors[-1][1] > 1.0
+    assert 0.5 < held < 0.5 * rec["setup"]["seam_target_mt"]
+    assert rec["held"] == 5 and rec["scored"] == 8

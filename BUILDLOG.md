@@ -18,6 +18,19 @@ Entry format:
 
 ## Current state
 
+- **M87 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** The contracts
+  probe ran (`tools/m87_probe.py`, `snapshots/exposure_probe.json`, 3 min;
+  5 of 8 committed predictions held). **With GIIGNL's long-term contracts
+  forced onto the lanes, japan's tank is NOT A TIE under the hedge: the
+  first positive cap penalty in the project.** It holds 1.090 Mt, pinned
+  from both sides. **It is WEAK**: capping it costs 0.46 a year on a
+  37,070 bill, a freight difference, and 1.09 Mt is 23% of the observed
+  4.803. Under foresight it is still an exact tie. The brief's failure
+  clause (decision 8) does not fire and its success clause barely does, so
+  the choice is the human's: build the mechanism (M88), close here, or
+  measure why the hedge pins it and foresight does not. M86, M86.5 pushed
+  (6290a14); M87's two commits are local, NOT pushed. The human KEPT the
+  ceiling rule (2026-12-27). Study items for Phases 17 and 18 still owed.
 - **M86 AND M86.5 ARE DONE (2026-12-27) AND ARE A STOP FOR THE HUMAN.**
   Phase 19 is open. Both sides of the LNG ledger read GIIGNL's trade
   matrix, netted cell by cell; the slack is 26.2 Mt of SOURCED spare.
@@ -8670,3 +8683,60 @@ human's confirmation before the next phase is scoped.**
   trade matrix, 2024 and 2025 exports, liquefaction plant table. Nothing
   else.
 - Verification: 372 passed, 0 failed, 5 skipped (377 tests, `tools/run_suite.py`, 130 s); `verify.py --restart` PASS.
+
+## 2026-12-27 — M87: the probe — contracts as minimum flows; japan's tank is weakly CHOSEN under the hedge (STOPPED)
+- Shipped: `tools/m87_contracts.py` -> `data/m87_staging/contracts.json`
+  (contract = received minus spot-and-short-term, GIIGNL 2026 pp. 11-12,
+  per country cell, summed to nodes; 168.2 Mt on 43 lanes the model has,
+  20.0 Mt on 27 pairs with no direct lane, reported and not used).
+  `tools/m87_probe.py` -> `snapshots/exposure_probe.json`. Expectations
+  and a four-row hand-worked toy committed first (31b8727); the toy
+  solves to its hand figures exactly. Engine untouched; `VALID_OPS` 8.
+  Guard: `test_the_exposure_probe_record_still_describes_this_world`.
+- What it measured (event `hormuz_2026_timed`, hedge at the committed
+  implied fear 0.16362):
+  1. **The contracted baseline is healthy.** World-wide contracts cost
+     283.00 (0.78% of the bill), 266.52 of it freight; nothing unserved,
+     worst strait malacca at 0.576. Japan-only: 52.95.
+  2. **Japan takes exactly its contract through the strait**: 2.900 Mt
+     (0.000 without contracts). GIIGNL's "Middle East 7.1 Mt" for japan
+     includes 3.0 from Oman, which loads outside the strait; the real
+     exposure is 4.2 Mt received, 2.9 on contract.
+  3. **Foresight, contracts alone: an exact tie** in all four cells (worst
+     cap penalty 7e-12). Nobody short in any cell.
+  4. **Hedge, contracts alone: CHOSEN in all four cells.** Cap penalty
+     0.0565 (japan-only) and 0.4633 (world-wide), against -5e-11 with no
+     contracts. World-wide, japan holds 1.090 Mt and the level is pinned
+     from both sides: cap at 0 costs 0.4633, at half 0.1890, at the held
+     level 0.0000; a floor of 1.5 Mt costs 0.84, 3.0 costs 6.67, the
+     observed 4.803 costs 21.19. Capped, the event branch costs 2.06
+     more: freight, toy row D, not a shortage.
+  5. **Contracts plus no buying above normal (lane s=0): CHOSEN under
+     foresight too**, penalty 30.83 (suspend) and 39.34 (pro rata); japan
+     holds 0.967 Mt = the suspended contract cargo (2.9 x 4/12). At the
+     spot share (s=0.35) foresight is a tie again.
+  6. **The implied fear on the contracted world is 0.0985** (0.1636
+     without). At that fear japan holds 0.197 Mt and the cap costs 0.026:
+     under the committed tie threshold (1e-6 of the bill = 0.037), far
+     above solver noise. The preference scales with the fear.
+- Predictions: 5 of 8. Wrong: 2 (japan-only contracts cost 52.95, guessed
+  under 50); **4 (contracts alone leave a tie: false under the hedge)**;
+  8 (the implied fear moved 0.065, guessed under 0.05).
+- Deferred / open, unmeasured: WHY the hedge pins the address and
+  foresight does not; why the held level is 1.090 in four different
+  hedge rows; the 20 Mt of contracts with no direct lane (oman to japan,
+  1.6 Mt, is one). Contracts are ratable (a twelfth a month) and lower
+  bounds only. Carried: west_africa LNG scope, grain consumption for
+  iraq / uae / kuwait / qatar, study items for Phases 17 and 18, and
+  M86.5's three open items.
+- Open bugs: none known.
+- Decisions: a country with no row in GIIGNL's spot table is read as
+  zero spot (the table's own totals close without it). Two force-majeure
+  forms were probed (suspend, pro rata) because the event throttles a
+  shared strait rather than closing a lane, so "what the lane can carry"
+  has no single reading. The pinned-amount sweep was added after the
+  first run and is labelled a measurement, not a prediction.
+- Sources consulted: GIIGNL Annual Report 2026, through the tables
+  already staged at M86. Nothing else.
+
+- Verification: 373 passed, 0 failed, 5 skipped (378 tests, `tools/run_suite.py`, 287 s); `verify.py --restart` PASS.
