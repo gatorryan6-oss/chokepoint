@@ -1,0 +1,181 @@
+{
+ "what": "The closed grain ledger checked before it is saved",
+ "built_with": "tools/m93_check.py",
+ "rows": [
+  {
+   "case": "map as it stands",
+   "bill": 36338.40216714816,
+   "unmet_mt": 0,
+   "worst_strait": 0.5979761221652443,
+   "spare_mt": 124.5,
+   "lowest_monthly_price": -7.873625,
+   "negative_months": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "negative_nodes": [
+    "canada",
+    "mexico",
+    "united_states",
+    "venezuela"
+   ],
+   "negative_annual_prices": {},
+   "us_silo_error_pct": {
+    "Mar 1 2026": -3.0,
+    "Jun 1 2026": -10.7,
+    "Sep 1 2025": -28.3,
+    "Dec 1 2025": -1.7
+   }
+  },
+  {
+   "case": "closed ledger, no seasons",
+   "bill": 36687.749482248095,
+   "unmet_mt": 0,
+   "worst_strait": 0.5790071579071513,
+   "spare_mt": 59.66509999999996,
+   "lowest_monthly_price": -6.29855,
+   "negative_months": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "negative_nodes": [
+    "canada",
+    "mexico",
+    "united_states",
+    "venezuela"
+   ],
+   "negative_annual_prices": {},
+   "us_silo_error_pct": {
+    "Mar 1 2026": -4.3,
+    "Jun 1 2026": -15.5,
+    "Sep 1 2025": -34.5,
+    "Dec 1 2025": -1.7
+   }
+  },
+  {
+   "case": "closed ledger, seven growers",
+   "bill": 38788.95585899104,
+   "unmet_mt": 0,
+   "worst_strait": 0.5790071579071513,
+   "spare_mt": 59.66509999999996,
+   "lowest_monthly_price": -4.996574999999999,
+   "negative_months": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "negative_nodes": [
+    "argentina",
+    "brazil",
+    "canada",
+    "caspian",
+    "mexico",
+    "united_states",
+    "venezuela"
+   ],
+   "negative_annual_prices": {},
+   "us_silo_error_pct": {
+    "Mar 1 2026": 1.6,
+    "Jun 1 2026": 3.6,
+    "Sep 1 2025": -17.2,
+    "Dec 1 2025": -1.1
+   }
+  },
+  {
+   "case": "spare cut to 40",
+   "bill": 39065.13654370958,
+   "unmet_mt": 0,
+   "worst_strait": 0.5790071579071513,
+   "spare_mt": 40.01608147992957,
+   "lowest_monthly_price": -4.768224999999999,
+   "negative_months": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "negative_nodes": [
+    "argentina",
+    "brazil",
+    "canada",
+    "mexico",
+    "united_states"
+   ],
+   "negative_annual_prices": {},
+   "us_silo_error_pct": {
+    "Mar 1 2026": 3.0,
+    "Jun 1 2026": 5.9,
+    "Sep 1 2025": -13.8,
+    "Dec 1 2025": -1.1
+   }
+  },
+  {
+   "case": "spare cut to 20",
+   "bill": 39376.482489929855,
+   "unmet_mt": 0,
+   "worst_strait": 0.5790071579071513,
+   "spare_mt": 20.04759073996476,
+   "lowest_monthly_price": -3.1935,
+   "negative_months": [
+    1,
+    2,
+    3
+   ],
+   "negative_nodes": [
+    "argentina",
+    "united_states"
+   ],
+   "negative_annual_prices": {},
+   "us_silo_error_pct": {
+    "Mar 1 2026": 3.9,
+    "Jun 1 2026": 7.3,
+    "Sep 1 2025": -11.8,
+    "Dec 1 2025": -0.9
+   }
+  },
+  {
+   "case": "spare cut to 5",
+   "bill": 39645.581886562904,
+   "unmet_mt": 0,
+   "worst_strait": 0.6417744717395256,
+   "spare_mt": 5.071222684991143,
+   "lowest_monthly_price": -1.0,
+   "negative_months": [
+    1
+   ],
+   "negative_nodes": [
+    "argentina"
+   ],
+   "negative_annual_prices": {},
+   "us_silo_error_pct": {
+    "Mar 1 2026": 3.9,
+    "Jun 1 2026": 7.3,
+    "Sep 1 2025": -12.1,
+    "Dec 1 2025": -1.2
+   }
+  },
+  {
+   "case": "spare cut to 1",
+   "bill": 39728.07210597097,
+   "unmet_mt": 0,
+   "worst_strait": 0.6498781128837339,
+   "spare_mt": 1.0775245369982327,
+   "lowest_monthly_price": 0.0,
+   "negative_months": [],
+   "negative_nodes": [],
+   "negative_annual_prices": {},
+   "us_silo_error_pct": {
+    "Mar 1 2026": 3.9,
+    "Jun 1 2026": 7.3,
+    "Sep 1 2025": -12.2,
+    "Dec 1 2025": -1.2
+   }
+  }
+ ]
+}

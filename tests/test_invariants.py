@@ -6500,3 +6500,24 @@ def test_the_grain_probe_record_still_describes_this_world():
     assert worlds["base"]["months_with_a_negative_grain_price"]
     assert not worlds["base_tight"]["months_with_a_negative_grain_price"]
     assert rec["held"] == 4 and rec["scored"] == 9
+
+
+def test_the_staged_grain_ledger_closes_on_sourced_spare():
+    """M93 (staged). Spare crop in the netted ledger IS the grain that went
+    into stock in 2025/26, and nothing else; every season averages 1."""
+    import json
+    root = Path(__file__).resolve().parent.parent
+    net = json.loads((root / "data" / "m93_staging" / "psd_net.json").read_text(encoding="utf-8"))
+    nodes = net["nodes"].values()
+    spare = sum(r["production_mt"] - r["demand_mt"] for r in nodes)
+    built = sum(max(0.0, r["stock_build"]) for r in nodes)
+    assert abs(spare - built) < 0.05
+    assert all(r["production_mt"] >= 0 and r["demand_mt"] >= 0 for r in nodes)
+    for g, rec in net["seasons"].items():
+        assert abs(sum(rec["weights"]) / 12 - 1) < 1e-9 and min(rec["weights"]) >= 0, g
+        assert rec["capacity_mt"] >= rec["opening_mt"], g
+    # negative monthly prices fade with the spare crop and go only at ~zero
+    rows = json.loads((root / "snapshots" / "grain_ledger_check.json").read_text(encoding="utf-8"))["rows"]
+    lows = [r["lowest_monthly_price"] for r in rows if r["case"] != "map as it stands"]
+    assert lows == sorted(lows) and lows[-1] == 0.0 and lows[-2] < 0
+    assert all(r["unmet_mt"] < 1e-6 and not r["negative_annual_prices"] for r in rows)

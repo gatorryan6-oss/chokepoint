@@ -9759,3 +9759,12 @@ Assumptions in the probe, none sourced: the seasonal share of the four partly
 counted growers (counted pile over needed pile), ukraine's 1 January level
 (18.7, inferred between two readings), and silo room above the last reading
 for canada and kazakhstan. World D's silos are invented, for diagnosis only.
+
+## M93 — The grain ledger, netted (STAGED, not in the dataset)
+
+Consulted: the USDA PSD grains file, December 2026 release (address in the
+M92 section), marketing year 2025/26, wheat + corn. `tools/m93_net.py` builds
+`data/m93_staging/psd_net.json`. Supply 1,972.0, demand 1,912.4, spare 59.7
+Mt, which equals the stock built by the modelled countries that built stock.
+Derived, not read: the proportional split of sales to omitted countries, and
+the seasonal shares and two silo rooms described under M92.

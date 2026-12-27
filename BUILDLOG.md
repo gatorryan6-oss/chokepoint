@@ -18,6 +18,13 @@ Entry format:
 
 ## Current state
 
+- **M93 STEP 1 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** The human
+  chose to count the missing countries too. The closed grain ledger is
+  STAGED (`tools/m93_net.py`, `data/m93_staging/psd_net.json`), NOT in
+  `data/world.json`. The check before saving (`tools/m93_check.py`) still
+  finds negative grain prices, -5.00 at worst, so the brief's stop rule
+  fired. Everything else is healthy. M92 is pushed; this commit is local.
+
 - **M92 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** The grain probe
   (`tools/m92_probe.py`, `snapshots/grain_probe.json`; 4 of 9 predictions
   held). Seven growers with silos shrink the US summer gap from -28% to
@@ -8943,3 +8950,33 @@ human's confirmation before the next phase is scoped.**
 - Decisions: the brief's stop rule (a negative price is a STOP) fired and
   nothing was tuned. Study items for Phases 17, 18 and 19 still owed.
 - Verification: 375 passed, 0 failed, 5 skipped (380 tests, `tools/run_suite.py`, 262 s); `verify.py --restart` PASS.
+
+## 2026-12-27 — M93 step 1: the grain ledger closed, staged, and stopped (STOP for the human)
+- The human chose (a): seven growers, every grain figure from USDA, and the
+  missing countries counted.
+- Shipped: `tools/m93_net.py`, `data/m93_staging/psd_net.json`,
+  `tools/m93_check.py`, `snapshots/grain_ledger_check.json`, one test.
+  `data/world.json` is untouched and nothing was regenerated.
+- **How the missing countries are counted.** Those in a region the map
+  already has join it (southeast asia, north, west and east africa, central
+  asia with kazakhstan). The rest (colombia, bangladesh, peru, taiwan...) buy
+  75.6 Mt net; that and 19.7 Mt of exports USDA matches to no importer come
+  off net exporters' crops in proportion to net exports. The proportional
+  split is an ASSUMPTION: the table has no country-to-country trade.
+- **Year moved from 2026/27 to 2025/26.** The carried figures were next
+  year's forecast; the silo readings and baseline_year are 2025.
+- **Spare is now sourced**: 59.7 Mt, exactly the grain that went into stock.
+  China met 20.5 Mt of use from its own stock, so its demand is netted.
+- Check: nobody short, busiest strait 58%, no negative ANNUAL price. US silo
+  +1.6 / +3.6 / -17.2 / -1.1% (was -3.0 / -10.7 / -28.3 / -1.7%). These are
+  levels, not same-bill ranges.
+- **Open bug, narrowed: negative monthly prices remain** (January to April,
+  worst -5.00 in the US, was -7.87). Spare cut to 40, 20, 5, 1 Mt gives
+  -4.77, -3.19, -1.00, 0.00. They vanish only with no spare crop, so M92's
+  "with the spare cut they vanish" was read off too small a spare, and my
+  expectation that this step would remove them was WRONG. Cause: the model
+  charges nothing for the crop, so its zero is the farm price of spare grain,
+  and early-year stock with rent still to pay is worth a little less.
+- Bug caught in the first cut: importers that re-export (uae, south_korea)
+  got negative crops. The netting now uses net exports.
+- Verification: SUITE: 376 passed, 0 failed, 0 errors, 5 skipped (381 tests, 297s); verify.py --restart PASS.

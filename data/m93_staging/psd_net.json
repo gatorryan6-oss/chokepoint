@@ -1,0 +1,1141 @@
+{
+ "what": "Wheat + corn, marketing year 2025/26, netted to the modelled world; see tools/m93_net.py",
+ "source": "USDA PSD, December 2026 release, https://apps.fas.usda.gov/psdonline/downloads/psd_grains_pulses_csv.zip, fetched 2026-12-27",
+ "nodes": {
+  "united_states": {
+   "crop": 485.033,
+   "use": 361.824,
+   "imports": 4.195,
+   "exports": 111.812,
+   "opening": 62.666,
+   "closing": 78.258,
+   "wheat_crop": 54.137,
+   "corn_crop": 430.896,
+   "stock_build": 15.592,
+   "countries": {
+    "United States": {
+     "crop": 485.033,
+     "use": 361.824
+    }
+   },
+   "net_exports": 107.617,
+   "leaves_the_model": 28.8597,
+   "production_mt": 456.1733,
+   "from_own_stock": 0.0,
+   "demand_mt": 361.824
+  },
+  "canada": {
+   "crop": 55.429,
+   "use": 24.591,
+   "imports": 2.648,
+   "exports": 30.926,
+   "opening": 5.824,
+   "closing": 8.384,
+   "wheat_crop": 40.562,
+   "corn_crop": 14.867,
+   "stock_build": 2.56,
+   "countries": {
+    "Canada": {
+     "crop": 55.429,
+     "use": 24.591
+    }
+   },
+   "net_exports": 28.278,
+   "leaves_the_model": 7.5833,
+   "production_mt": 47.8457,
+   "from_own_stock": 0.0,
+   "demand_mt": 24.591
+  },
+  "mexico": {
+   "crop": 26.619,
+   "use": 58.6,
+   "imports": 31.852,
+   "exports": 0.149,
+   "opening": 6.136,
+   "closing": 5.858,
+   "wheat_crop": 1.719,
+   "corn_crop": 24.9,
+   "stock_build": -0.278,
+   "countries": {
+    "Mexico": {
+     "crop": 26.619,
+     "use": 58.6
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 26.619,
+   "from_own_stock": 0.278,
+   "demand_mt": 58.322
+  },
+  "brazil": {
+   "crop": 152.373,
+   "use": 115.91,
+   "imports": 8.106,
+   "exports": 39.841,
+   "opening": 13.302,
+   "closing": 18.03,
+   "wheat_crop": 7.873,
+   "corn_crop": 144.5,
+   "stock_build": 4.728,
+   "countries": {
+    "Brazil": {
+     "crop": 152.373,
+     "use": 115.91
+    }
+   },
+   "net_exports": 31.735,
+   "leaves_the_model": 8.5104,
+   "production_mt": 143.8626,
+   "from_own_stock": 0.0,
+   "demand_mt": 115.91
+  },
+  "argentina": {
+   "crop": 91.886,
+   "use": 25.5,
+   "imports": 0.021,
+   "exports": 65.1,
+   "opening": 7.905,
+   "closing": 9.212,
+   "wheat_crop": 27.886,
+   "corn_crop": 64.0,
+   "stock_build": 1.307,
+   "countries": {
+    "Argentina": {
+     "crop": 91.886,
+     "use": 25.5
+    }
+   },
+   "net_exports": 65.079,
+   "leaves_the_model": 17.4523,
+   "production_mt": 74.4337,
+   "from_own_stock": 0.0,
+   "demand_mt": 25.5
+  },
+  "venezuela": {
+   "crop": 1.63,
+   "use": 5.25,
+   "imports": 3.741,
+   "exports": 0.0,
+   "opening": 0.21,
+   "closing": 0.331,
+   "wheat_crop": 0.0,
+   "corn_crop": 1.63,
+   "stock_build": 0.121,
+   "countries": {
+    "Venezuela": {
+     "crop": 1.63,
+     "use": 5.25
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 1.63,
+   "from_own_stock": 0.0,
+   "demand_mt": 5.25
+  },
+  "europe_med": {
+   "crop": 202.035,
+   "use": 188.3,
+   "imports": 28.043,
+   "exports": 34.078,
+   "opening": 18.735,
+   "closing": 26.435,
+   "wheat_crop": 145.136,
+   "corn_crop": 56.899,
+   "stock_build": 7.7,
+   "countries": {
+    "European Union": {
+     "crop": 202.035,
+     "use": 188.3
+    }
+   },
+   "net_exports": 6.035,
+   "leaves_the_model": 1.6184,
+   "production_mt": 200.4166,
+   "from_own_stock": 0.0,
+   "demand_mt": 188.3
+  },
+  "norway": {
+   "crop": 0.42,
+   "use": 0.942,
+   "imports": 0.513,
+   "exports": 0.0,
+   "opening": 0.286,
+   "closing": 0.277,
+   "wheat_crop": 0.42,
+   "corn_crop": 0.0,
+   "stock_build": -0.009,
+   "countries": {
+    "Norway": {
+     "crop": 0.42,
+     "use": 0.942
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 0.42,
+   "from_own_stock": 0.009,
+   "demand_mt": 0.933
+  },
+  "united_kingdom": {
+   "crop": 11.988,
+   "use": 17.236,
+   "imports": 5.767,
+   "exports": 0.619,
+   "opening": 2.881,
+   "closing": 2.781,
+   "wheat_crop": 11.958,
+   "corn_crop": 0.03,
+   "stock_build": -0.1,
+   "countries": {
+    "United Kingdom": {
+     "crop": 11.988,
+     "use": 17.236
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 11.988,
+   "from_own_stock": 0.1,
+   "demand_mt": 17.136
+  },
+  "ukraine": {
+   "crop": 55.0,
+   "use": 15.4,
+   "imports": 0.093,
+   "exports": 36.341,
+   "opening": 1.564,
+   "closing": 4.916,
+   "wheat_crop": 24.1,
+   "corn_crop": 30.9,
+   "stock_build": 3.352,
+   "countries": {
+    "Ukraine": {
+     "crop": 55.0,
+     "use": 15.4
+    }
+   },
+   "net_exports": 36.248,
+   "leaves_the_model": 9.7206,
+   "production_mt": 45.2794,
+   "from_own_stock": 0.0,
+   "demand_mt": 15.4
+  },
+  "russia": {
+   "crop": 105.1,
+   "use": 52.3,
+   "imports": 0.35,
+   "exports": 52.0,
+   "opening": 11.496,
+   "closing": 12.646,
+   "wheat_crop": 90.3,
+   "corn_crop": 14.8,
+   "stock_build": 1.15,
+   "countries": {
+    "Russia": {
+     "crop": 105.1,
+     "use": 52.3
+    }
+   },
+   "net_exports": 51.65,
+   "leaves_the_model": 13.851,
+   "production_mt": 91.249,
+   "from_own_stock": 0.0,
+   "demand_mt": 52.3
+  },
+  "turkey": {
+   "crop": 24.7,
+   "use": 31.15,
+   "imports": 12.336,
+   "exports": 6.912,
+   "opening": 5.381,
+   "closing": 4.355,
+   "wheat_crop": 16.8,
+   "corn_crop": 7.9,
+   "stock_build": -1.026,
+   "countries": {
+    "Turkey": {
+     "crop": 24.7,
+     "use": 31.15
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 24.7,
+   "from_own_stock": 1.026,
+   "demand_mt": 30.124
+  },
+  "caspian": {
+   "crop": 32.485,
+   "use": 29.433,
+   "imports": 11.165,
+   "exports": 14.463,
+   "opening": 5.951,
+   "closing": 5.705,
+   "wheat_crop": 29.227,
+   "corn_crop": 3.258,
+   "stock_build": -0.246,
+   "countries": {
+    "Kazakhstan": {
+     "crop": 20.327,
+     "use": 10.375
+    },
+    "Azerbaijan": {
+     "crop": 2.19,
+     "use": 3.54
+    },
+    "Turkmenistan": {
+     "crop": 0.608,
+     "use": 0.988
+    },
+    "Uzbekistan": {
+     "crop": 6.825,
+     "use": 9.84
+    },
+    "Kyrgyzstan": {
+     "crop": 1.324,
+     "use": 1.88
+    },
+    "Tajikistan": {
+     "crop": 1.211,
+     "use": 2.81
+    }
+   },
+   "net_exports": 3.298,
+   "leaves_the_model": 0.8844,
+   "production_mt": 31.6006,
+   "from_own_stock": 0.246,
+   "demand_mt": 29.187
+  },
+  "saudi_arabia": {
+   "crop": 0.985,
+   "use": 10.85,
+   "imports": 10.553,
+   "exports": 0.177,
+   "opening": 3.963,
+   "closing": 4.474,
+   "wheat_crop": 0.85,
+   "corn_crop": 0.135,
+   "stock_build": 0.511,
+   "countries": {
+    "Saudi Arabia": {
+     "crop": 0.985,
+     "use": 10.85
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 0.985,
+   "from_own_stock": 0.0,
+   "demand_mt": 10.85
+  },
+  "iraq": {
+   "crop": 4.9,
+   "use": 9.65,
+   "imports": 3.99,
+   "exports": 0.02,
+   "opening": 3.238,
+   "closing": 2.458,
+   "wheat_crop": 4.4,
+   "corn_crop": 0.5,
+   "stock_build": -0.78,
+   "countries": {
+    "Iraq": {
+     "crop": 4.9,
+     "use": 9.65
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 4.9,
+   "from_own_stock": 0.78,
+   "demand_mt": 8.87
+  },
+  "iran": {
+   "crop": 14.9,
+   "use": 27.8,
+   "imports": 12.7,
+   "exports": 0.225,
+   "opening": 4.642,
+   "closing": 4.217,
+   "wheat_crop": 13.5,
+   "corn_crop": 1.4,
+   "stock_build": -0.425,
+   "countries": {
+    "Iran": {
+     "crop": 14.9,
+     "use": 27.8
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 14.9,
+   "from_own_stock": 0.425,
+   "demand_mt": 27.375
+  },
+  "kuwait": {
+   "crop": 0.0,
+   "use": 0.505,
+   "imports": 0.505,
+   "exports": 0.0,
+   "opening": 0.01,
+   "closing": 0.01,
+   "wheat_crop": 0.0,
+   "corn_crop": 0.0,
+   "stock_build": 0.0,
+   "countries": {
+    "Kuwait": {
+     "crop": 0.0,
+     "use": 0.505
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 0.0,
+   "from_own_stock": 0.0,
+   "demand_mt": 0.505
+  },
+  "uae": {
+   "crop": 0.0,
+   "use": 2.357,
+   "imports": 2.601,
+   "exports": 0.254,
+   "opening": 0.595,
+   "closing": 0.585,
+   "wheat_crop": 0.0,
+   "corn_crop": 0.0,
+   "stock_build": -0.01,
+   "countries": {
+    "United Arab Emirates": {
+     "crop": 0.0,
+     "use": 2.357
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 0.0,
+   "from_own_stock": 0.01,
+   "demand_mt": 2.347
+  },
+  "qatar": {
+   "crop": 0.0,
+   "use": 0.05,
+   "imports": 0.05,
+   "exports": 0.0,
+   "opening": 0.0,
+   "closing": 0.0,
+   "wheat_crop": 0.0,
+   "corn_crop": 0.0,
+   "stock_build": 0.0,
+   "countries": {
+    "Qatar": {
+     "crop": 0.0,
+     "use": 0.05
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 0.0,
+   "from_own_stock": 0.0,
+   "demand_mt": 0.05
+  },
+  "oman": {
+   "crop": 0.015,
+   "use": 1.144,
+   "imports": 1.238,
+   "exports": 0.015,
+   "opening": 0.345,
+   "closing": 0.439,
+   "wheat_crop": 0.0,
+   "corn_crop": 0.015,
+   "stock_build": 0.094,
+   "countries": {
+    "Oman": {
+     "crop": 0.015,
+     "use": 1.144
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 0.015,
+   "from_own_stock": 0.0,
+   "demand_mt": 1.144
+  },
+  "north_africa": {
+   "crop": 24.185,
+   "use": 78.765,
+   "imports": 59.316,
+   "exports": 1.708,
+   "opening": 12.446,
+   "closing": 15.474,
+   "wheat_crop": 17.418,
+   "corn_crop": 6.767,
+   "stock_build": 3.028,
+   "countries": {
+    "Egypt": {
+     "crop": 15.9,
+     "use": 39.3
+    },
+    "Algeria": {
+     "crop": 3.212,
+     "use": 17.95
+    },
+    "Libya": {
+     "crop": 0.2,
+     "use": 3.238
+    },
+    "Morocco": {
+     "crop": 3.555,
+     "use": 13.9
+    },
+    "Tunisia": {
+     "crop": 1.318,
+     "use": 4.377
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 24.185,
+   "from_own_stock": 0.0,
+   "demand_mt": 78.765
+  },
+  "west_africa": {
+   "crop": 36.055,
+   "use": 53.785,
+   "imports": 18.296,
+   "exports": 0.68,
+   "opening": 6.415,
+   "closing": 6.301,
+   "wheat_crop": 0.199,
+   "corn_crop": 35.856,
+   "stock_build": -0.114,
+   "countries": {
+    "Nigeria": {
+     "crop": 11.83,
+     "use": 17.5
+    },
+    "Angola": {
+     "crop": 3.195,
+     "use": 4.9
+    },
+    "Gabon": {
+     "crop": 0.0,
+     "use": 0.143
+    },
+    "Congo (Brazzaville)": {
+     "crop": 0.013,
+     "use": 0.427
+    },
+    "Congo (Kinshasa)": {
+     "crop": 2.259,
+     "use": 3.225
+    },
+    "Ghana": {
+     "crop": 3.5,
+     "use": 4.79
+    },
+    "Cameroon": {
+     "crop": 2.2,
+     "use": 3.425
+    },
+    "Cote d'Ivoire": {
+     "crop": 1.8,
+     "use": 2.655
+    },
+    "Benin": {
+     "crop": 2.13,
+     "use": 2.55
+    },
+    "Togo": {
+     "crop": 1.12,
+     "use": 1.415
+    },
+    "Senegal": {
+     "crop": 0.569,
+     "use": 2.175
+    },
+    "Mali": {
+     "crop": 4.021,
+     "use": 4.45
+    },
+    "Burkina Faso": {
+     "crop": 1.85,
+     "use": 2.345
+    },
+    "Guinea": {
+     "crop": 0.757,
+     "use": 1.35
+    },
+    "Guinea-Bissau": {
+     "crop": 0.03,
+     "use": 0.03
+    },
+    "Liberia": {
+     "crop": 0.0,
+     "use": 0.078
+    },
+    "Sierra Leone": {
+     "crop": 0.025,
+     "use": 0.206
+    },
+    "Gambia, The": {
+     "crop": 0.027,
+     "use": 0.027
+    },
+    "Niger": {
+     "crop": 0.0,
+     "use": 0.2
+    },
+    "Mauritania": {
+     "crop": 0.024,
+     "use": 0.924
+    },
+    "Cabo Verde": {
+     "crop": 0.001,
+     "use": 0.041
+    },
+    "Chad": {
+     "crop": 0.504,
+     "use": 0.729
+    },
+    "Central African Republic": {
+     "crop": 0.2,
+     "use": 0.2
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 36.055,
+   "from_own_stock": 0.114,
+   "demand_mt": 53.671
+  },
+  "east_africa": {
+   "crop": 34.253,
+   "use": 45.392,
+   "imports": 12.494,
+   "exports": 1.749,
+   "opening": 5.193,
+   "closing": 4.799,
+   "wheat_crop": 7.16,
+   "corn_crop": 27.093,
+   "stock_build": -0.394,
+   "countries": {
+    "Ethiopia": {
+     "crop": 16.8,
+     "use": 18.2
+    },
+    "Kenya": {
+     "crop": 3.62,
+     "use": 6.86
+    },
+    "Sudan": {
+     "crop": 0.3,
+     "use": 3.05
+    },
+    "South Sudan": {
+     "crop": 0.176,
+     "use": 0.185
+    },
+    "Tanzania": {
+     "crop": 7.575,
+     "use": 8.5
+    },
+    "Uganda": {
+     "crop": 4.525,
+     "use": 5.3
+    },
+    "Rwanda": {
+     "crop": 0.515,
+     "use": 0.95
+    },
+    "Burundi": {
+     "crop": 0.6,
+     "use": 0.61
+    },
+    "Somalia": {
+     "crop": 0.097,
+     "use": 1.337
+    },
+    "Eritrea": {
+     "crop": 0.045,
+     "use": 0.4
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 34.253,
+   "from_own_stock": 0.394,
+   "demand_mt": 44.998
+  },
+  "south_africa": {
+   "crop": 20.361,
+   "use": 18.175,
+   "imports": 2.35,
+   "exports": 3.2,
+   "opening": 3.528,
+   "closing": 4.864,
+   "wheat_crop": 1.906,
+   "corn_crop": 18.455,
+   "stock_build": 1.336,
+   "countries": {
+    "South Africa": {
+     "crop": 20.361,
+     "use": 18.175
+    }
+   },
+   "net_exports": 0.85,
+   "leaves_the_model": 0.2279,
+   "production_mt": 20.1331,
+   "from_own_stock": 0.0,
+   "demand_mt": 18.175
+  },
+  "india": {
+   "crop": 172.97,
+   "use": 156.036,
+   "imports": 0.128,
+   "exports": 2.237,
+   "opening": 14.707,
+   "closing": 29.532,
+   "wheat_crop": 117.945,
+   "corn_crop": 55.025,
+   "stock_build": 14.825,
+   "countries": {
+    "India": {
+     "crop": 172.97,
+     "use": 156.036
+    }
+   },
+   "net_exports": 2.109,
+   "leaves_the_model": 0.5656,
+   "production_mt": 172.4044,
+   "from_own_stock": 0.0,
+   "demand_mt": 156.036
+  },
+  "china": {
+   "crop": 441.31,
+   "use": 470.0,
+   "imports": 9.28,
+   "exports": 1.104,
+   "opening": 319.703,
+   "closing": 299.189,
+   "wheat_crop": 140.07,
+   "corn_crop": 301.24,
+   "stock_build": -20.514,
+   "countries": {
+    "China": {
+     "crop": 441.31,
+     "use": 470.0
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 441.31,
+   "from_own_stock": 20.514,
+   "demand_mt": 449.486
+  },
+  "japan": {
+   "crop": 1.047,
+   "use": 22.115,
+   "imports": 21.372,
+   "exports": 0.319,
+   "opening": 2.453,
+   "closing": 2.438,
+   "wheat_crop": 1.031,
+   "corn_crop": 0.016,
+   "stock_build": -0.015,
+   "countries": {
+    "Japan": {
+     "crop": 1.047,
+     "use": 22.115
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 1.047,
+   "from_own_stock": 0.015,
+   "demand_mt": 22.1
+  },
+  "south_korea": {
+   "crop": 0.132,
+   "use": 15.75,
+   "imports": 16.055,
+   "exports": 0.699,
+   "opening": 3.805,
+   "closing": 3.543,
+   "wheat_crop": 0.038,
+   "corn_crop": 0.094,
+   "stock_build": -0.262,
+   "countries": {
+    "Korea, South": {
+     "crop": 0.132,
+     "use": 15.75
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 0.132,
+   "from_own_stock": 0.262,
+   "demand_mt": 15.488
+  },
+  "southeast_asia": {
+   "crop": 35.138,
+   "use": 86.331,
+   "imports": 57.021,
+   "exports": 5.042,
+   "opening": 7.57,
+   "closing": 8.356,
+   "wheat_crop": 0.07,
+   "corn_crop": 35.068,
+   "stock_build": 0.786,
+   "countries": {
+    "Indonesia": {
+     "crop": 13.1,
+     "use": 26.2
+    },
+    "Vietnam": {
+     "crop": 4.2,
+     "use": 23.4
+    },
+    "Philippines": {
+     "crop": 8.198,
+     "use": 18.25
+    },
+    "Thailand": {
+     "crop": 5.4,
+     "use": 10.2
+    },
+    "Malaysia": {
+     "crop": 0.0,
+     "use": 6.13
+    },
+    "Singapore": {
+     "crop": 0.0,
+     "use": 0.261
+    },
+    "Burma": {
+     "crop": 2.77,
+     "use": 0.88
+    },
+    "Cambodia": {
+     "crop": 1.0,
+     "use": 0.8
+    },
+    "Laos": {
+     "crop": 0.47,
+     "use": 0.21
+    }
+   },
+   "net_exports": 0.0,
+   "leaves_the_model": 0.0,
+   "production_mt": 35.138,
+   "from_own_stock": 0.0,
+   "demand_mt": 86.331
+  },
+  "australia": {
+   "crop": 36.346,
+   "use": 11.385,
+   "imports": 0.236,
+   "exports": 22.622,
+   "opening": 4.034,
+   "closing": 6.609,
+   "wheat_crop": 35.985,
+   "corn_crop": 0.361,
+   "stock_build": 2.575,
+   "countries": {
+    "Australia": {
+     "crop": 36.346,
+     "use": 11.385
+    }
+   },
+   "net_exports": 22.386,
+   "leaves_the_model": 6.0033,
+   "production_mt": 30.3427,
+   "from_own_stock": 0.0,
+   "demand_mt": 11.385
+  }
+ },
+ "left_out_net_imports_mt": {
+  "Afghanistan": 5.076,
+  "Albania": 0.389,
+  "Bangladesh": 9.09,
+  "Belarus": 0.3,
+  "Bhutan": 0.043,
+  "Bolivia": 0.406,
+  "Bosnia and Herzegovina": 0.576,
+  "Botswana": 0.27,
+  "Chile": 4.03,
+  "Colombia": 10.632,
+  "Costa Rica": 1.378,
+  "Cuba": 0.483,
+  "Dominican Republic": 2.655,
+  "Ecuador": 2.133,
+  "El Salvador": 1.15,
+  "Eswatini": 0.169,
+  "Georgia": 0.587,
+  "Guatemala": 3.187,
+  "Guyana": 0.113,
+  "Haiti": 0.485,
+  "Honduras": 1.528,
+  "Hong Kong": 0.39,
+  "Israel": 4.284,
+  "Jamaica": 0.415,
+  "Jordan": 2.081,
+  "Korea, North": 0.085,
+  "Lebanon": 1.2,
+  "Lesotho": 0.19,
+  "Madagascar": 0.487,
+  "Malawi": 0.35,
+  "Moldova": -1.386,
+  "Mozambique": 1.127,
+  "Namibia": 0.348,
+  "Nepal": 0.359,
+  "New Zealand": 0.724,
+  "Nicaragua": 1.049,
+  "North Macedonia": 0.174,
+  "Pakistan": -0.513,
+  "Panama": 0.992,
+  "Paraguay": -3.994,
+  "Peru": 6.901,
+  "Serbia": -1.76,
+  "Sri Lanka": 1.401,
+  "Switzerland": 0.65,
+  "Syria": 2.2,
+  "Taiwan": 5.784,
+  "Trinidad and Tobago": 0.198,
+  "Uruguay": -0.784,
+  "Yemen": 4.737,
+  "Zambia": 0.199,
+  "Zimbabwe": 1.462,
+  "Armenia": 0.45,
+  "Bahrain": 0.15,
+  "Fiji": 0.221,
+  "Mauritius": 0.149,
+  "Mongolia": 0.217,
+  "Papua New Guinea": 0.37
+ },
+ "seasons": {
+  "caspian": {
+   "country": "Kazakhstan",
+   "seasonal_crops_mt": {
+    "wheat": 19.326
+   },
+   "pile_needed_mt": 14.5,
+   "pile_seen_mt": 10.6,
+   "seasonal_share": 1.0,
+   "all_holders_counted": true,
+   "opening_mt": 16.247,
+   "observed_peak_mt": 16.247,
+   "capacity_mt": 19.468,
+   "capacity_basis": "inferred",
+   "scope": "Kazakhstan, all holders (farms, elevators, traders, millers)",
+   "publisher": "Bureau of National Statistics of Kazakhstan, via trade press",
+   "weights": [
+    0.40507926735416344,
+    0.40507926735416344,
+    0.40507926735416344,
+    0.40507926735416344,
+    0.40507926735416344,
+    0.40507926735416344,
+    0.40507926735416344,
+    2.7847621979375097,
+    2.7847621979375097,
+    2.7847621979375097,
+    0.40507926735416344,
+    0.40507926735416344
+   ]
+  },
+  "canada": {
+   "country": "Canada",
+   "seasonal_crops_mt": {
+    "wheat": 40.562,
+    "corn": 14.867
+   },
+   "pile_needed_mt": 37.0,
+   "pile_seen_mt": 33.6,
+   "seasonal_share": 1.0,
+   "all_holders_counted": true,
+   "opening_mt": 39.471,
+   "observed_peak_mt": 39.471,
+   "capacity_mt": 44.0901,
+   "capacity_basis": "inferred",
+   "scope": "Farm AND commercial, total",
+   "publisher": "Statistics Canada table 32-10-0007-01",
+   "weights": [
+    1.2818970859299286e-16,
+    1.2818970859299286e-16,
+    1.2818970859299286e-16,
+    1.2818970859299286e-16,
+    1.2818970859299286e-16,
+    1.2818970859299286e-16,
+    1.2818970859299286e-16,
+    2.927132006711288,
+    2.927132006711288,
+    4.536433996644355,
+    1.6093019899330676,
+    1.2818970859299286e-16
+   ]
+  },
+  "south_africa": {
+   "country": "South Africa",
+   "seasonal_crops_mt": {
+    "corn": 18.455
+   },
+   "pile_needed_mt": 9.4,
+   "pile_seen_mt": 9.6,
+   "seasonal_share": 1.0,
+   "all_holders_counted": true,
+   "opening_mt": 6.1401,
+   "observed_peak_mt": 12.5676,
+   "capacity_mt": 12.5676,
+   "capacity_basis": "observed_peak",
+   "scope": "All commercial stock (unutilised stock), white + yellow maize",
+   "publisher": "SAGIS monthly bulletin SMD-062026 (2025/26 final) and SMD-122026",
+   "weights": [
+    0.24224571806589404,
+    0.3420264742462815,
+    0.3510909417231612,
+    0.4215756307787483,
+    1.1766265419351696,
+    3.235445604569528,
+    3.658277483324423,
+    1.4614039949584343,
+    0.3976068446860806,
+    0.2903291704886045,
+    0.23714786686163283,
+    0.1862237283620422
+   ]
+  },
+  "russia": {
+   "country": "Russia",
+   "seasonal_crops_mt": {
+    "wheat": 90.3,
+    "corn": 14.8
+   },
+   "pile_needed_mt": 69.0,
+   "pile_seen_mt": 32.9,
+   "seasonal_share": 0.477,
+   "all_holders_counted": false,
+   "opening_mt": 37.09,
+   "observed_peak_mt": 45.55,
+   "capacity_mt": 45.55,
+   "capacity_basis": "observed_peak",
+   "scope": "Agricultural organisations only (monthly, by crop); processors and traders separately",
+   "publisher": "Rosstat via zerno.ru",
+   "weights": [
+    0.523,
+    0.523,
+    0.523,
+    0.523,
+    0.523,
+    0.523,
+    2.1623187440532825,
+    2.1623187440532825,
+    2.431,
+    0.7916812559467176,
+    0.7916812559467176,
+    0.523
+   ]
+  },
+  "ukraine": {
+   "country": "Ukraine",
+   "seasonal_crops_mt": {
+    "wheat": 24.1,
+    "corn": 30.9
+   },
+   "pile_needed_mt": 32.1,
+   "pile_seen_mt": 15.0,
+   "seasonal_share": 0.468,
+   "all_holders_counted": false,
+   "opening_mt": 18.7,
+   "observed_peak_mt": 21.2,
+   "capacity_mt": 21.2,
+   "capacity_basis": "observed_peak",
+   "scope": "Agricultural enterprises plus storage and processing enterprises",
+   "publisher": "State Statistics Service of Ukraine, via trade press",
+   "weights": [
+    0.5319999999999999,
+    0.5319999999999999,
+    0.5319999999999999,
+    0.5319999999999999,
+    0.5319999999999999,
+    0.5319999999999999,
+    2.1725527272727274,
+    1.3522763636363637,
+    1.5837236363636367,
+    1.5837236363636367,
+    1.5837236363636367,
+    0.5319999999999999
+   ]
+  },
+  "argentina": {
+   "country": "Argentina",
+   "seasonal_crops_mt": {
+    "wheat": 27.886,
+    "corn": 64.0
+   },
+   "pile_needed_mt": 25.7,
+   "pile_seen_mt": 8.9,
+   "seasonal_share": 0.346,
+   "all_holders_counted": false,
+   "opening_mt": 26.5102,
+   "observed_peak_mt": 31.6176,
+   "capacity_mt": 31.6176,
+   "capacity_basis": "observed_peak",
+   "scope": "Elevators, industry and port terminals. EXCLUDES stock held by farmers (\"No incluye existencias en poder de productores\")",
+   "publisher": "MAGyP / ARCA",
+   "weights": [
+    1.0740228979387503,
+    0.654,
+    0.654,
+    1.23238626123675,
+    1.23238626123675,
+    1.23238626123675,
+    1.23238626123675,
+    1.23238626123675,
+    0.654,
+    0.654,
+    1.0740228979387503,
+    1.0740228979387503
+   ]
+  },
+  "india": {
+   "country": "India",
+   "seasonal_crops_mt": {
+    "wheat": 117.945
+   },
+   "pile_needed_mt": 88.5,
+   "pile_seen_mt": 31.6,
+   "seasonal_share": 0.357,
+   "all_holders_counted": false,
+   "opening_mt": 27.463,
+   "observed_peak_mt": 53.414,
+   "capacity_mt": 53.414,
+   "capacity_basis": "observed_peak",
+   "scope": "Government central pool WHEAT only; private and farm stock excluded; no corn",
+   "publisher": "Department of Food and Public Distribution",
+   "weights": [
+    0.7565683933630111,
+    0.7565683933630111,
+    1.7302948199109676,
+    1.7302948199109676,
+    1.7302948199109676,
+    0.7565683933630111,
+    0.7565683933630111,
+    0.7565683933630111,
+    0.7565683933630111,
+    0.7565683933630111,
+    0.7565683933630111,
+    0.7565683933630111
+   ]
+  }
+ },
+ "ledger": {
+  "supply_mt": 1972.018,
+  "demand_mt": 1912.353,
+  "spare_mt": 59.665,
+  "stock_the_modelled_countries_built_mt": 59.665,
+  "bought_by_countries_left_out_mt": 75.587,
+  "exports_with_no_recorded_importer_mt": 19.69
+ }
+}
