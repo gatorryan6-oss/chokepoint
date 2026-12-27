@@ -518,6 +518,25 @@ SOURCES = {
         "used_for": "wheat and corn production, consumption, exports and "
                     "imports by country, MY 2026/27 (August forecast)",
     },
+    "usda_psd_dec2026": {
+        "title": "USDA Foreign Agricultural Service — PSD Online, grains and "
+                 "pulses, all countries",
+        "url": "https://apps.fas.usda.gov/psdonline/downloads/"
+               "psd_grains_pulses_csv.zip",
+        "published": "December 2026",
+        "retrieved": "2026-12-27",
+        "used_for": "wheat and corn production, use, trade and stocks for "
+                    "every country, marketing year 2025/26 (M93)",
+    },
+    "m91_grain_stocks": {
+        "title": "Within-year grain stocks from national statistics offices: "
+                 "Statistics Canada, SAGIS, Kazakhstan, Rosstat, Ukraine, "
+                 "MAGyP (Argentina), India's central pool",
+        "url": "data/m91_staging/stocks.json (each publisher's address)",
+        "published": "2025 to 2026",
+        "retrieved": "2026-12-27",
+        "used_for": "opening level and size of the seven silos added at M93",
+    },
     "eia_ies": {
         "title": "EIA International Energy Statistics — crude oil including "
                  "lease condensate (production) and dry natural gas "
@@ -1447,6 +1466,77 @@ with open(os.path.join(ROOT, "data", "m86_staging", "giignl_net.json"),
           encoding="utf-8") as _fh:
     _GIIGNL_NET = json.load(_fh)
 
+# M93: the grain ledger, netted from one USDA table (tools/m93_net.py).
+with open(os.path.join(ROOT, "data", "m93_staging", "psd_net.json"),
+          encoding="utf-8") as _fh:
+    _PSD_NET = json.load(_fh)
+# what each figure read before M93: MY 2026/27, mixed scopes, eight recalled
+_GRAIN_WAS = {
+    "united_states": (448.404, 361.521),
+    "canada": (51.5, 15.4),
+    "mexico": (24.6, 59.3),
+    "brazil": (139.0, 112.3),
+    "argentina": (76.0, 17.7),
+    "venezuela": (0.0, 2.0),
+    "europe_nw": (0.0, 0.0),
+    "europe_med": (184.692, 183.7),
+    "norway": (0.0, 0.0),
+    "united_kingdom": (12.0, 17.8),
+    "ukraine": (57.2, 9.2),
+    "russia": (105.7, 53.9),
+    "caspian": (16.0, 3.0),
+    "turkey": (22.5, 23.7),
+    "saudi_arabia": (0.0, 8.8),
+    "iraq": (0.0, 5.0),
+    "iran": (16.0, 26.55),
+    "kuwait": (0.0, 1.0),
+    "uae": (0.0, 2.0),
+    "qatar": (0.0, 0.8),
+    "oman": (0.0, 1.0),
+    "north_africa": (10.0, 66.575),
+    "west_africa": (11.5, 18.2),
+    "east_africa": (10.5, 5.4),
+    "south_africa": (16.5, 14.7),
+    "india": (173.0, 163.4),
+    "china": (448.0, 472.0),
+    "japan": (0.0, 21.05),
+    "south_korea": (0.0, 16.2),
+    "southeast_asia": (13.5, 49.9),
+    "australia": (28.0, 8.0),
+}
+
+
+def psd_crop(node_id):
+    """This node's grain crop in the modelled world: 2025/26 wheat + corn,
+    less its share of what the left-out countries bought."""
+    rec = _PSD_NET["nodes"].get(node_id)
+    if rec is None:
+        return grain(0, "derived", "EU totals held at europe_med")
+    note = (f"wheat {rec['wheat_crop'] * 1000:,.0f} + corn "
+            f"{rec['corn_crop'] * 1000:,.0f} (2025/26, "
+            f"{', '.join(rec['countries'])})")
+    if rec["leaves_the_model"]:
+        note += (f", less {rec['leaves_the_model'] * 1000:,.0f} sold to "
+                 f"countries this model leaves out, split among net exporters "
+                 f"by their net exports (an assumption: tools/m93_net.py)")
+    return grain(rec["production_mt"] * 1000, "usda_psd_dec2026",
+                 note + f". Was {_GRAIN_WAS[node_id][0]:g} Mt before M93.")
+
+
+def psd_use(node_id):
+    """This node's grain use, 2025/26, less what it took from its own stock."""
+    rec = _PSD_NET["nodes"].get(node_id)
+    if rec is None:
+        return grain(0, "derived")
+    note = (f"domestic consumption {rec['use'] * 1000:,.0f} of wheat + corn "
+            f"(2025/26, {', '.join(rec['countries'])})")
+    if rec["from_own_stock"]:
+        note += (f", less {rec['from_own_stock'] * 1000:,.0f} it met by "
+                 f"drawing down its own stock")
+    return grain(rec["demand_mt"] * 1000, "usda_psd_dec2026",
+                 note + f". Was {_GRAIN_WAS[node_id][1]:g} Mt before M93.")
+
+
 _GIIGNL_IMPORT_WAS = {'europe_nw': '76.00 Mt (derived)',
  'europe_med': '38.00 Mt (derived)',
  'united_kingdom': '12.67 Mt (derived)',
@@ -1550,82 +1640,72 @@ _CRUDE_NOTE = ("2025 crude oil including lease condensate. Replaces the 2023 "
 # satellite view. Positions are eyeballed from a world map: `recollection`.
 #
 # Grain figures are wheat + corn combined (kickoff §2 aggregates them).
-# USDA MY 2026/27 August forecast, thousand tonnes, from usda_grain.
+# M93: every figure comes from the netted 2025/26 ledger (psd_crop, psd_use).
 
 NODES = [
     # ---- North America -----------------------------------------------
     dict(id="united_states", name="United States", xy=(22, 38),
          production=dict(crude_oil=oil(13.59, "eia_steo_3d"),
                          lng=giignl_production("united_states"),
-                         grain=grain(41656 + 406748, "usda_grain",
-                                     "wheat 41,656 + corn 406,748")),
+                         grain=psd_crop("united_states")),
          consumption=dict(crude_oil=oil(20.61, "eia_steo_3a"),
                           lng=lng(0.0, "derived", "net exporter; domestic gas "
                                   "is pipeline, not LNG"),
-                          grain=grain(29909 + 331612, "usda_grain",
-                                      "wheat 29,909 + corn 331,612"))),
+                          grain=psd_use("united_states"))),
     dict(id="canada", name="Canada", xy=(20, 26),
          production=dict(crude_oil=oil(4.964, "eia_ies",
                                        _CRUDE_NOTE.format(5.76)),
                          lng=giignl_production("canada"),
-                         grain=grain(35000 + 16500, "usda_grain",
-                                     "wheat 35,000 + corn 16,500")),
+                         grain=psd_crop("canada")),
          consumption=dict(crude_oil=oil(2.48, "eia_steo_3a"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(0 + 15400, "usda_grain",
-                                      "corn 15,400; wheat consumption in "
-                                      "USDA 'Others'"))),
+                          grain=psd_use("canada"))),
     dict(id="mexico", name="Mexico", xy=(19, 47),
          production=dict(crude_oil=oil(1.43, "eia_steo_3d"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(0 + 24600, "usda_grain", "corn 24,600")),
+                         grain=psd_crop("mexico")),
          consumption=dict(crude_oil=oil(1.9, "derived",
                                         "share of STEO 'Other OECD' 6.18"),
                           lng=giignl_import("mexico"),
-                          grain=grain(5900 + 53400, "usda_grain",
-                                      "wheat 5,900 + corn 53,400"))),
+                          grain=psd_use("mexico"))),
     # ---- South America -----------------------------------------------
     dict(id="brazil", name="Brazil", xy=(33, 66),
          production=dict(crude_oil=oil(3.769, "eia_ies",
                                        _CRUDE_NOTE.format(4.28)),
                          lng=lng(0.0, "derived"),
-                         grain=grain(0 + 139000, "usda_grain", "corn 139,000")),
+                         grain=psd_crop("brazil")),
          consumption=dict(crude_oil=oil(3.03, "eia_faq_709:total_liquids",
                                         "2022 figure"),
                           lng=giignl_import("brazil"),
-                          grain=grain(12300 + 100000, "usda_grain",
-                                      "wheat 12,300 + corn 100,000"))),
+                          grain=psd_use("brazil"))),
     dict(id="argentina", name="Argentina", xy=(30, 78),
          production=dict(crude_oil=oil(0.794, "eia_ies_2026",
                                        "794 kb/d: " + _IES_NOTE.format(iso="ARG") + ". Cross-check "
                                        "iapg_anual_2025: 46,983,347 m3 in 2025 (= 809.6 kb/d, incluye "
                                        "gasolina). Was 0.8 Mb/d recollection."),
                          lng=lng(0.0, "derived"),
-                         grain=grain(21000 + 55000, "usda_grain",
-                                     "wheat 21,000 + corn 55,000")),
+                         grain=psd_crop("argentina")),
          consumption=dict(crude_oil=oil(0.7, "recollection"),
                           lng=giignl_import("argentina"),
-                          grain=grain(0 + 17700, "usda_grain",
-                                      "corn 17,700"))),
+                          grain=psd_use("argentina"))),
     dict(id="venezuela", name="Venezuela", xy=(29, 56),
          production=dict(crude_oil=oil(0.94, "eia_steo_3d"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(0, "derived")),
+                         grain=psd_crop("venezuela")),
          consumption=dict(crude_oil=oil(0.4, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(2000, "recollection"))),
+                          grain=psd_use("venezuela"))),
     # ---- Europe -------------------------------------------------------
     dict(id="europe_nw", name="Europe (northwest)", xy=(46, 26),
          production=dict(crude_oil=oil(0.6, "derived",
                                        "UK/Netherlands residual within STEO "
                                        "non-OPEC+ aggregate"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(0, "derived",
-                                     "EU totals held at europe_med")),
+                         grain=psd_crop("europe_nw")),
          consumption=dict(crude_oil=oil(eu_crude_mbd("europe_nw"), "derived",
                                         eu_crude_note("europe_nw")),
                           lng=giignl_import("europe_nw"),
-                          grain=grain(0, "derived"))),
+                          grain=psd_use("europe_nw"))),
     dict(id="europe_med", name="Europe (Mediterranean)", xy=(47, 35),
          production=dict(crude_oil=oil(0.0945, "eia_ies_2026",
                                        "94.5 kb/d = Italy 84 + Croatia 9 + Greece 1.5 (Spain (s), Portugal, "
@@ -1633,24 +1713,21 @@ NODES = [
                                        "over the M28 tank map\'s europe_med members; France is europe_nw\'s. "
                                        "Was 0.2 Mb/d recollection."),
                          lng=lng(0.0, "derived"),
-                         grain=grain(134492 + 50200, "usda_grain",
-                                     "EU wheat 134,492 + EU corn 50,200; the "
-                                     "whole EU is held at this node")),
+                         grain=psd_crop("europe_med")),
          consumption=dict(crude_oil=oil(eu_crude_mbd("europe_med"), "derived",
                                         eu_crude_note("europe_med")),
                           lng=giignl_import("europe_med"),
-                          grain=grain(109000 + 74700, "usda_grain",
-                                      "EU wheat 109,000 + corn 74,700"))),
+                          grain=psd_use("europe_med"))),
     dict(id="norway", name="Norway", xy=(47, 17),
          production=dict(crude_oil=oil(1.858, "eia_ies_2026",
                                        "1,858 kb/d: " + _IES_NOTE.format(iso="NOR") + ". Cross-check "
                                        "sodir_shelf_2025: 2025 oil 106.8 MSm3 (= 1,840.6 kb/d) + ~19 kb/d "
                                        "condensate - 0.1% apart. Was 1.8 Mb/d recollection."),
                          lng=giignl_production("norway"),
-                         grain=grain(0, "derived")),
+                         grain=psd_crop("norway")),
          consumption=dict(crude_oil=oil(0.2, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(0, "derived"))),
+                          grain=psd_use("norway"))),
     dict(id="united_kingdom", name="United Kingdom", xy=(43, 24),
          production=dict(crude_oil=oil_annual_mt(28.8267, "desnz_et310_sep26",
                                                  "28,826.73 kt of CRUDE OIL in 2025 (NGLs 2,353.17 kt reported "
@@ -1660,83 +1737,75 @@ NODES = [
                                                  "0.7 Mb/d recollection - a figure that also stood on india and fit "
                                                  "neither (M69)."),
                          lng=lng(0.0, "derived"),
-                         grain=grain(12000, "usda_grain", "wheat 12,000")),
+                         grain=psd_crop("united_kingdom")),
          consumption=dict(crude_oil=oil(1.5, "recollection"),
                           lng=giignl_import("united_kingdom"),
-                          grain=grain(15200 + 2600, "usda_grain",
-                                      "wheat 15,200 + corn 2,600"))),
+                          grain=psd_use("united_kingdom"))),
     dict(id="ukraine", name="Ukraine", xy=(53, 27),
          production=dict(crude_oil=oil(0.031, "eia_ies_2026",
                                        "31 kb/d: " + _IES_NOTE.format(iso="UKR") + ". No national figure "
                                        "is published since 2017. Was 0.05 Mb/d recollection."),
                          lng=lng(0.0, "derived"),
-                         grain=grain(25400 + 31800, "usda_grain",
-                                     "wheat 25,400 + corn 31,800")),
+                         grain=psd_crop("ukraine")),
          consumption=dict(crude_oil=oil(0.2, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(9200, "usda_grain", "wheat 9,200"))),
+                          grain=psd_use("ukraine"))),
     dict(id="russia", name="Russia", xy=(63, 18),
          production=dict(crude_oil=oil(9.12, "eia_steo_3d"),
                          lng=giignl_production("russia"),
-                         grain=grain(88500 + 17200, "usda_grain",
-                                     "wheat 88,500 + corn 17,200")),
+                         grain=psd_crop("russia")),
          consumption=dict(crude_oil=oil(3.68, "eia_faq_709:total_liquids",
                                         "2022 figure"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(41200 + 12700, "usda_grain",
-                                      "wheat 41,200 + corn 12,700"))),
+                          grain=psd_use("russia"))),
     dict(id="caspian", name="Caspian (Kazakhstan, Azerbaijan)", xy=(64, 30),
          production=dict(crude_oil=oil(1.75 + 0.45, "eia_steo_3d",
                                        "Kazakhstan 1.75 + Azerbaijan 0.45"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(16000, "usda_grain",
-                                     "Kazakhstan wheat 16,000")),
+                         grain=psd_crop("caspian")),
          consumption=dict(crude_oil=oil(0.5, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(3000, "recollection"))),
+                          grain=psd_use("caspian"))),
     dict(id="turkey", name="Turkiye", xy=(54, 34),
          production=dict(crude_oil=oil(0.125, "eia_ies_2026",
                                        "125 kb/d: " + _IES_NOTE.format(iso="TUR") + ". Cross-check "
                                        "alomaliye_2026_01_07 (the Ministry via press): 47.9 million barrels "
                                        "in 2025 = 131 kb/d. Was 0.1 Mb/d recollection."),
                          lng=lng(0.0, "derived"),
-                         grain=grain(22500, "usda_grain", "wheat 22,500")),
+                         grain=psd_crop("turkey")),
          consumption=dict(crude_oil=oil(1.1, "recollection"),
                           lng=giignl_import("turkey"),
-                          grain=grain(19200 + 4500, "usda_grain",
-                                      "wheat 19,200 + corn 4,500"))),
+                          grain=psd_use("turkey"))),
     # ---- Middle East ---------------------------------------------------
     dict(id="saudi_arabia", name="Saudi Arabia", xy=(60, 45),
          production=dict(crude_oil=oil(9.33, "eia_steo_3d"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(0, "derived")),
+                         grain=psd_crop("saudi_arabia")),
          consumption=dict(crude_oil=oil(3.65, "eia_faq_709:total_liquids",
                                         "2022 figure"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(4100 + 4700, "usda_grain",
-                                      "wheat imports 4,100 + corn 4,700"))),
+                          grain=psd_use("saudi_arabia"))),
     dict(id="iraq", name="Iraq", xy=(59, 39),
          production=dict(crude_oil=oil(4.33, "eia_steo_3d"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(0, "derived")),
+                         grain=psd_crop("iraq")),
          consumption=dict(crude_oil=oil(0.8, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(5000, "recollection"))),
+                          grain=psd_use("iraq"))),
     dict(id="iran", name="Iran", xy=(63, 40),
          production=dict(crude_oil=oil(3.38, "eia_steo_3d"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(16000, "usda_grain", "wheat 16,000")),
+                         grain=psd_crop("iran")),
          consumption=dict(crude_oil=oil(1.9, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(17050 + 9500, "usda_grain",
-                                      "wheat 17,050 + corn imports 9,500"))),
+                          grain=psd_use("iran"))),
     dict(id="kuwait", name="Kuwait", xy=(60, 41),
          production=dict(crude_oil=oil(2.49, "eia_steo_3d"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(0, "derived")),
+                         grain=psd_crop("kuwait")),
          consumption=dict(crude_oil=oil(0.4, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(1000, "recollection"))),
+                          grain=psd_use("kuwait"))),
     dict(id="uae", name="United Arab Emirates", xy=(63, 44),
          production=dict(crude_oil=oil(3.771, "eia_ies",
                                        _CRUDE_NOTE.format(4.16)
@@ -1745,40 +1814,36 @@ NODES = [
                                        "sum to exactly the stated OPEC total, "
                                        "re-checked at M9."),
                          lng=giignl_production("uae"),
-                         grain=grain(0, "derived")),
+                         grain=psd_crop("uae")),
          consumption=dict(crude_oil=oil(1.0, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(2000, "recollection"))),
+                          grain=psd_use("uae"))),
     dict(id="qatar", name="Qatar", xy=(62, 44),
          production=dict(crude_oil=oil(1.297, "eia_ies_2026",
                                        "1,297 kb/d: " + _IES_NOTE.format(iso="QAT") + ". Was 1.3 Mb/d "
                                        "recollection - the same figure to the digit, now sourced."),
                          lng=giignl_production("qatar"),
-                         grain=grain(0, "derived")),
+                         grain=psd_crop("qatar")),
          consumption=dict(crude_oil=oil(0.3, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(800, "recollection"))),
+                          grain=psd_use("qatar"))),
     dict(id="oman", name="Oman", xy=(65, 46),
          production=dict(crude_oil=oil(0.77, "eia_steo_3d"),
                          lng=giignl_production("oman"),
-                         grain=grain(0, "derived")),
+                         grain=psd_crop("oman")),
          consumption=dict(crude_oil=oil(0.2, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(1000, "recollection"))),
+                          grain=psd_use("oman"))),
     # ---- Africa --------------------------------------------------------
     dict(id="north_africa", name="North Africa (Algeria, Libya, Egypt)",
          xy=(48, 43),
          production=dict(crude_oil=oil(0.93 + 1.29, "eia_steo_3d",
                                        "Algeria 0.93 + Libya 1.29"),
                          lng=giignl_production("north_africa"),
-                         grain=grain(10000, "usda_grain", "Egypt wheat 10,000")),
+                         grain=psd_crop("north_africa")),
          consumption=dict(crude_oil=oil(1.5, "recollection"),
                           lng=giignl_import("north_africa"),
-                          grain=grain(20700 + 20100 + 12575 + 13200,
-                                      "usda_grain",
-                                      "Egypt wheat 20,700 + Egypt corn "
-                                      "20,100 + Algeria wheat 12,575 + "
-                                      "Algeria corn imports 13,200"))),
+                          grain=psd_use("north_africa"))),
     dict(id="west_africa", name="West Africa (Nigeria, Angola, Gabon)",
          xy=(45, 55),
          production=dict(crude_oil=oil(1.41 + 0.24 + 0.05 + 0.24,
@@ -1786,32 +1851,26 @@ NODES = [
                                        "Nigeria 1.41 + Congo 0.24 + Eq "
                                        "Guinea 0.05 + Gabon 0.24"),
                          lng=giignl_production("west_africa"),
-                         grain=grain(11500, "usda_grain",
-                                     "Nigeria corn 11,500")),
+                         grain=psd_crop("west_africa")),
          consumption=dict(crude_oil=oil(1.0, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(6200 + 12000, "usda_grain",
-                                      "Nigeria wheat imports 6,200 + corn "
-                                      "12,000"))),
+                          grain=psd_use("west_africa"))),
     dict(id="east_africa", name="East Africa (Sudan, Ethiopia, Kenya)",
          xy=(55, 55),
          production=dict(crude_oil=oil(0.11 + 0.03, "eia_steo_3d",
                                        "South Sudan 0.11 + Sudan 0.03"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(10500, "usda_grain",
-                                     "Ethiopia corn 10,500")),
+                         grain=psd_crop("east_africa")),
          consumption=dict(crude_oil=oil(0.5, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(2800 + 2600, "usda_grain",
-                                      "Sudan wheat 2,800 + Kenya wheat "
-                                      "2,600"))),
+                          grain=psd_use("east_africa"))),
     dict(id="south_africa", name="South Africa", xy=(51, 76),
          production=dict(crude_oil=oil(0.0, "derived"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(16500, "usda_grain", "corn 16,500")),
+                         grain=psd_crop("south_africa")),
          consumption=dict(crude_oil=oil(0.7, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(14700, "usda_grain", "corn 14,700"))),
+                          grain=psd_use("south_africa"))),
     # ---- Asia ----------------------------------------------------------
     dict(id="india", name="India", xy=(69, 46),
          production=dict(crude_oil=oil(0.581, "eia_ies_2026",
@@ -1819,13 +1878,11 @@ NODES = [
                                        "ppac_monthly_2025_11: 2.3 MMT of crude and condensate a month. Was "
                                        "0.7 Mb/d recollection, the same stale figure as the UK\'s (M69)."),
                          lng=lng(0.0, "derived"),
-                         grain=grain(121000 + 52000, "usda_grain",
-                                     "wheat 121,000 + corn 52,000")),
+                         grain=psd_crop("india")),
          consumption=dict(crude_oil=oil(5.05, "eia_faq_709:total_liquids",
                                         "2022 figure"),
                           lng=giignl_import("india"),
-                          grain=grain(111400 + 52000, "usda_grain",
-                                      "wheat 111,400 + corn 52,000")),
+                          grain=psd_use("india")),
          # M18: the most spot-exposed of the four tranched buyers — the
          # smallest contracted core, the largest switchable slice.
          tranches=dict(lng=lng_core_switch(
@@ -1841,12 +1898,10 @@ NODES = [
                                        "for 2023, scaled to a crude-only "
                                        "estimate"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(141000 + 307000, "usda_grain",
-                                     "wheat 141,000 + corn 307,000")),
+                         grain=psd_crop("china")),
          consumption=dict(crude_oil=oil(16.58, "eia_steo_3a"),
                           lng=giignl_import("china"),
-                          grain=grain(148000 + 324000, "usda_grain",
-                                      "wheat 148,000 + corn 324,000")),
+                          grain=psd_use("china")),
          # M18: a contracted oil-indexed base with real alternatives at the
          # margin — pipeline gas from Central Asia and Russia, and a coal
          # fleet policy explicitly prioritises.
@@ -1859,12 +1914,10 @@ NODES = [
     dict(id="japan", name="Japan", xy=(88, 36),
          production=dict(crude_oil=oil(0.0, "derived"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(0, "derived")),
+                         grain=psd_crop("japan")),
          consumption=dict(crude_oil=oil(3.07, "eia_steo_3a"),
                           lng=giignl_import("japan"),
-                          grain=grain(5550 + 15500, "usda_grain",
-                                      "wheat imports 5,550 + corn imports "
-                                      "15,500")),
+                          grain=psd_use("japan")),
          # M18: the archetypal captive buyer — 98% of its gas arrives as
          # LNG, no import pipelines, and the demonstrated switch is
          # oil-fired generation. The largest core share of the four.
@@ -1877,13 +1930,11 @@ NODES = [
     dict(id="south_korea", name="South Korea", xy=(85, 37),
          production=dict(crude_oil=oil(0.0, "derived"),
                          lng=lng(0.0, "derived"),
-                         grain=grain(0, "derived")),
+                         grain=psd_crop("south_korea")),
          consumption=dict(crude_oil=oil(2.55, "eia_faq_709:total_liquids",
                                         "2022 figure"),
                           lng=giignl_import("south_korea"),
-                          grain=grain(4700 + 11500, "usda_grain",
-                                      "wheat imports 4,700 + corn imports "
-                                      "11,500")),
+                          grain=psd_use("south_korea")),
          # M18: captive city gas and industry, but a power sector that
          # demonstrably swings to coal and nuclear on price — so a smaller
          # core than Japan's.
@@ -1898,27 +1949,22 @@ NODES = [
          production=dict(crude_oil=oil(0.37 + 0.09, "eia_steo_3d",
                                        "Malaysia 0.37 + Brunei 0.09"),
                          lng=giignl_production("southeast_asia"),
-                         grain=grain(13500, "usda_grain",
-                                     "Indonesia corn 13,500")),
+                         grain=psd_crop("southeast_asia")),
          consumption=dict(crude_oil=oil(5.5, "derived",
                                         "share of STEO 'Other Asia' 14.95 "
                                         "after India is removed"),
                           lng=giignl_import("southeast_asia"),
-                          grain=grain(12500 + 15900 + 14400 + 7100,
-                                      "usda_grain",
-                                      "Indonesia wheat 12,500 + Vietnam corn "
-                                      "15,900 + Indonesia corn 14,400 + "
-                                      "Philippines wheat 7,100"))),
+                          grain=psd_use("southeast_asia"))),
     dict(id="australia", name="Australia", xy=(86, 72),
          production=dict(crude_oil=oil(0.246, "eia_ies_2026",
                                        "246 kb/d: " + _IES_NOTE.format(iso="AUS") + ". The Australian "
                                        "Petroleum Statistics workbook timed out at M69 (retry item). Was "
                                        "0.3 Mb/d recollection."),
                          lng=giignl_production("australia"),
-                         grain=grain(28000, "usda_grain", "wheat 28,000")),
+                         grain=psd_crop("australia")),
          consumption=dict(crude_oil=oil(1.1, "recollection"),
                           lng=lng(0.0, "derived"),
-                          grain=grain(8000, "recollection"))),
+                          grain=psd_use("australia"))),
 ]
 
 # --------------------------------------------------------------------------
@@ -2294,6 +2340,35 @@ def _crude_stores():
 # Grain carryover sits where the USDA circular puts it, which is the whole
 # point of hunting for it: half the world's ending stocks are Chinese, and
 # the deepest single store in this model is Chinese grain.
+def _counted_silos():
+    """M93: seven growers with a sourced harvest calendar and a sourced
+    within-year stock reading. CYCLE stores: they must end the year where
+    they began. Russia's and india's replace the frozen carryover stores."""
+    out = {}
+    for node, r in _PSD_NET["seasons"].items():
+        opening_note = (f"31 December 2025, wheat + corn: {r['publisher']}. "
+                        f"Counts: {r['scope']}.")
+        if node == "ukraine":
+            opening_note += (" INFERRED: no 1 January reading was found; it "
+                             "lies between the two either side of it.")
+        how = ("the highest reading in the series"
+               if r["capacity_basis"] == "observed_peak" else
+               "INFERRED: the highest reading is 31 December, after the "
+               "harvest ended, so the crop used since then is added back")
+        out[node] = [{
+            "label": "counted_silo", "src": "m91_grain_stocks",
+            "capacity": q(r["capacity_mt"], "m91_grain_stocks"
+                          if r["capacity_basis"] == "observed_peak"
+                          else "derived", how),
+            "initial": q(r["opening_mt"], "derived" if node == "ukraine"
+                         else "m91_grain_stocks", opening_note),
+            "carry_cost": q(GRAIN_CARRY_PER_T_YEAR, "derived",
+                            _CARRY_GRAIN_NOTE),
+            "loss_rate": q(NO_LOSS, "derived", _LOSS_NOTE),
+            "boundary": "cycle"}]
+    return out
+
+
 def _grain_stores():
     wc = "wheat {w:,.1f} + coarse grains {c:,.1f} Mt, 2025/26 ending stocks"
     return {
@@ -2351,19 +2426,10 @@ def _grain_stores():
             + ". The EU's entire grain balance sits on this node in the "
             "model (europe_nw carries none), so the EU total lands here "
             "whole rather than being split.")],
-        "india": [grain_store("carryover", 21.8, "usda_grain",
-                              "wheat 21.8 Mt, 2025/26 ending stocks. The "
-                              "circular publishes no Indian coarse-grain "
-                              "country figure, so this is wheat only and "
-                              "understates Indian carryover.")],
         "brazil": [grain_store("carryover", 14.2, "usda_grain",
                                "coarse grains 14.2 Mt, 2025/26 ending "
                                "stocks; no Brazilian wheat figure is "
                                "published in the circular's country table")],
-        "russia": [grain_store("carryover", 12.0, "usda_grain",
-                               "wheat 12.0 Mt, 2025/26 ending stocks; no "
-                               "Russian coarse-grain country figure is "
-                               "published")],
     }
 
 
@@ -2675,9 +2741,8 @@ def _lng_demand_profiles():
 def _us_grain_production_profile():
     """When the US harvest actually arrives, as monthly weights.
 
-    Crop shares are the circular's own 2024/25 figures — corn 406.7 and
-    wheat 41.7, which sum to EXACTLY this dataset's US grain production
-    of 448.4 (that identity is how we know what the figure contains).
+    Crop shares are the 2025/26 US crops in the netted ledger (M93; they
+    were corn 406.7 and wheat 41.7 of 448.4 before it).
     Harvest timing is nass_fcdate10's most-active windows: corn Sep-Nov
     (IL Sep 23-Nov 5, IA Oct 5-Nov 9 -> 25/50/25 across Sep/Oct/Nov),
     winter wheat Jun-Jul (KS Jun 20-Jul 5 -> 50/50), spring wheat
@@ -2685,8 +2750,9 @@ def _us_grain_production_profile():
     (72/28) is RECOLLECTION, flagged — it moves the blended weights by
     about one percent of the year, wheat being 9.3% of the blend.
     """
-    corn = 406.7 / 448.4
-    wheat = 41.7 / 448.4
+    us = _PSD_NET["nodes"]["united_states"]
+    corn = us["corn_crop"] / us["crop"]
+    wheat = us["wheat_crop"] / us["crop"]
     winter = 0.72          # recollection, flagged in the note
     cal = {m: 0.0 for m in range(1, 13)}       # calendar months
     cal[9] += corn * 0.25;  cal[10] += corn * 0.50;  cal[11] += corn * 0.25
@@ -2697,21 +2763,40 @@ def _us_grain_production_profile():
     return {"grain": {
         "weights": weights,
         "src": "derived",
-        "note": ("US harvest arrival by month: crop shares corn "
-                 "406.7/448.4 + wheat 41.7/448.4 (usda_grain Aug 2026, "
-                 "2024/25 — the exact decomposition of this dataset's US "
-                 "grain production figure); windows from nass_fcdate10 "
+        "note": (f"US harvest arrival by month: crop shares corn "
+                 f"{corn:.4f} + wheat {wheat:.4f} (usda_psd_dec2026, "
+                 "2025/26); windows from nass_fcdate10 "
                  "(corn Sep 25%/Oct 50%/Nov 25%; winter wheat Jun-Jul "
                  "50/50; spring wheat Aug-Sep 60/40); the 72/28 "
                  "winter/spring wheat split is RECOLLECTION, flagged — "
-                 "wheat is 9.3% of the blend, so it moves the weights by "
+                 "wheat is about a tenth of the blend, so it moves the weights by "
                  "about a percent of the year. Calendar order IS the "
                  "period order under the 2026-01 origin; mean exactly 1."),
     }}
 
 
 LNG_STORES = _lng_stores()
-PRODUCTION_PROFILES = {"united_states": _us_grain_production_profile()}
+
+
+def _counted_grower_profiles():
+    """M93: harvest weights for the seven growers with a counted silo."""
+    out = {}
+    for node, r in _PSD_NET["seasons"].items():
+        note = (f"{r['country']}'s {' and '.join(r['seasonal_crops_mt'])} "
+                f"arrive in their harvest months (data/m91_staging/"
+                f"calendars.json); everything else arrives evenly.")
+        if r["seasonal_share"] < 1:
+            note += (f" Only {r['seasonal_share']:.1%} of the crop is made "
+                     f"seasonal: the counted stock swings by that share of "
+                     f"the pile the harvest needs. That the rest leaves "
+                     f"evenly from farms nobody counts is an ASSUMPTION.")
+        out[node] = {"grain": {"weights": r["weights"], "src": "derived",
+                               "note": note}}
+    return out
+
+
+PRODUCTION_PROFILES = {"united_states": _us_grain_production_profile(),
+                       **_counted_grower_profiles()}
 CONSUMPTION_PROFILES = _lng_demand_profiles()
 
 # ---- M69/M70 (Phase 15, data hardening round 4) -------------------------
@@ -3149,7 +3234,7 @@ SOURCES.update({
 # it — and rebuilding the whole schedule inside the per-node loop would be
 # thirty-one identical computations for no reason.
 CRUDE_STORES = _crude_stores()
-GRAIN_STORES = _grain_stores()
+GRAIN_STORES = {**_grain_stores(), **_counted_silos()}
 
 
 def stores_for(node_id):

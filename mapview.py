@@ -32,6 +32,7 @@ import math
 import pathlib
 
 from engine.solve import (DUAL_EXPLAINER, FORESIGHT_EXPLAINER,
+                          GRAIN_PRICE_EXPLAINER, GRAIN_PRICE_LABEL,
                           PREMIUM_EXPLAINER, RENT_EXPLAINER, STORE_EXPLAINER,
                           TRANCHE_EXPLAINER)
 
@@ -364,6 +365,10 @@ def _node_panel(world, sol, node):
                 "determinate": bool(p["determinate"]),
                 "cut_off": bool(p.get("cut_off", False)),
             },
+            # M93: what a price is measured FROM. Grain only: its prices can
+            # dip below zero, and the panel has to say what zero is.
+            "price_label": GRAIN_PRICE_LABEL if c == "grain" else None,
+            "price_note": GRAIN_PRICE_EXPLAINER if c == "grain" else None,
             "imports": imports,
             "exports": exports,
             # M21: the demand's value structure, and who inside it went

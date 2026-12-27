@@ -30,7 +30,7 @@ CASES = {"map as it stands": None, "closed ledger, no seasons": (False, None),
 
 
 def build(case):
-    w = load(ROOT / "data" / "world.json")
+    w = load(ROOT / "snapshots" / "pre_m93" / "world.json")
     if case is None:
         return w
     seasons, spare = case

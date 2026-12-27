@@ -39,7 +39,7 @@ from m32_seasons import OBSERVED_US_GRAIN                         # noqa: E402
 import m91_table as m91                                           # noqa: E402
 
 OUT = ROOT / "snapshots" / "grain_probe.json"
-CARD = ROOT / "snapshots" / "seasons_scorecard.json"
+CARD = ROOT / "snapshots" / "pre_m93" / "seasons_scorecard.json"
 STAGE = ROOT / "data" / "m91_staging"
 BILL_SLACK = 1e-3
 TIGHT_SLACK_MT = 5.0
@@ -198,7 +198,7 @@ def pin_cost(lp, col, low, bill):
 
 
 def measure(name):
-    base = load(ROOT / "data" / "world.json")
+    base = load(ROOT / "snapshots" / "pre_m93" / "world.json")
     w = build(name, base)
     sol = solver.solve(w)
     path = sol.stock_curve("united_states", "grain", "all_positions")

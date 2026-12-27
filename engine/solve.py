@@ -120,6 +120,16 @@ TRANCHE_EXPLAINER = (
     "marginal unserved buyer, not at a flat penalty."
 )
 
+# M93. Farmers' costs are not in the model, so a grain price is a distance
+# from the farm price, and a small negative one is a real answer.
+GRAIN_PRICE_LABEL = "above or below the farm price"
+GRAIN_PRICE_EXPLAINER = (
+    "Grain prices are measured from the farm price: the model charges "
+    "nothing for growing the crop, so 0 means a tonne costs exactly what "
+    "the farmer was paid. A small minus early in the year is real. There "
+    "is grain to spare then, and whoever holds it still owes storage rent."
+)
+
 
 def _bar(fraction, width=28):
     filled = max(0, min(width, round(fraction * width)))
@@ -238,7 +248,11 @@ def report(world, sol, commodity=None, top=12):
         skipped = sum(1 for p in sol.prices
                       if p["commodity"] == c and not p["determinate"])
         print()
-        print(f"{c.upper()} PRICES — marginal delivered cost per tonne")
+        print(f"{c.upper()} PRICES — "
+              + (GRAIN_PRICE_LABEL + ", per tonne" if c == "grain"
+                 else "marginal delivered cost per tonne"))
+        if c == "grain":
+            print(f"  {GRAIN_PRICE_EXPLAINER}")
         if skipped:
             print(f"  ({skipped} region(s) omitted: they consume no {c}, so "
                   "'one more tonne here' has no determinate answer)")

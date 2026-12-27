@@ -1,0 +1,294 @@
+{
+ "what": "M76: every published headline that rests on the LNG `switchable` stop-price, re-measured at the sourced band's floor, the carried value and the ceiling. The band is read from the staging file (after M77, the leaf); the carried column is cross-checked against the committed scorecard that measured each headline.",
+ "built_with": {
+  "tool": "tools/m76_sweep.py",
+  "world": "data/world.json",
+  "generators": [
+   "tools/m70_tranche_sensitivity.py",
+   "tools/m40_fear.py",
+   "tools/m74_risk.py",
+   "tools/m62_ownership.py",
+   "tools/m56_leverage.py"
+  ],
+  "extraction_skipped": false,
+  "seconds": 779.4
+ },
+ "band": {
+  "floor": 262.61,
+  "ceiling": 315.13,
+  "floor_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+  "ceiling_src": "derived:iea_coal_2025+iea_gmr_q3_2026+units",
+  "note": "FLOOR 262.61 = $5.200/MMBtu: Newcastle FOB 6 000 kcal/kg 2025 average USD 104/t (iea_coal_2025 p.76) = $4.368/MMBtu of coal, x (50% gas / 42% coal) \u2014 the most efficient coal plant the IEA's range admits (and Japan's regulatory threshold, iea_gmr_q3_2026 p.50). CEILING 315.13 = $6.240/MMBtu: the same coal x (50% / 35%) \u2014 the least efficient coal plant (iea_gmr_q3_2026 p.48). Both DERIVED from fetched inputs and the definitions of the units; neither is an observation of a buyer stopping. The range is the IEA's switching convention applied to the Asian coal marker at zero carbon price; a USD 10/t carbon price (China's CEA 2025 average CNY 62.36, lseg_china_ets_2026; Korea's KAU25 KRW 8 580-12 750 = USD 5.9-9.6, ecobusiness_kets_2026) would lift the ends to 293.6-357.66. The carried 303.01 sits inside the band (coal at 36.4% efficiency).",
+  "carried": 303.01
+ },
+ "columns": {
+  "floor": 262.61,
+  "carried": 303.01,
+  "ceiling": 315.13
+ },
+ "robust_share": 0.01,
+ "headlines": [
+  {
+   "headline": "2026 contested: LNG through Hormuz (Mt)",
+   "values": {
+    "floor": 0,
+    "carried": 0,
+    "ceiling": 0
+   },
+   "spread_across_band": 0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/tranche_sensitivity.json",
+    "committed": 0,
+    "gap": 0,
+    "agrees": true
+   },
+   "monotone_in_value": true,
+   "reading": "ROBUST across the band: 0.0000 at the floor, 0.0000 at the ceiling, 0.0000 carried"
+  },
+  {
+   "headline": "2026 contested: unmet (Mt)",
+   "values": {
+    "floor": 152.7786,
+    "carried": 152.7786,
+    "ceiling": 152.7786
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/tranche_sensitivity.json",
+    "committed": 152.7786,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "monotone_in_value": true,
+   "reading": "ROBUST across the band: 152.7786 at the floor, 152.7786 at the ceiling, 152.7786 carried"
+  },
+  {
+   "headline": "2026 contested: captive cores fed",
+   "values": {
+    "floor": 1.0,
+    "carried": 1.0,
+    "ceiling": 1.0
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": null,
+    "committed": null,
+    "gap": null,
+    "agrees": null
+   },
+   "monotone_in_value": true,
+   "reading": "ROBUST across the band: 1.0000 at the floor, 1.0000 at the ceiling, 1.0000 carried"
+  },
+  {
+   "headline": "M19 peel severity",
+   "values": {
+    "floor": 2.502798095345497,
+    "carried": 2.890637919306755,
+    "ceiling": 3.006989911198616
+   },
+   "spread_across_band": 0.5041918158531189,
+   "robust": false,
+   "carried_cross_check": {
+    "generator_record": null,
+    "committed": null,
+    "gap": null,
+    "agrees": null
+   },
+   "monotone_in_value": true,
+   "reading": "BRACKETED by the band: 2.5028 at the floor and 3.0070 at the ceiling, against 2.8906 carried \u2014 the honest width of this figure, not a falsification"
+  },
+  {
+   "headline": "baseline bill",
+   "values": {
+    "floor": 36338.40216714816,
+    "carried": 36338.40216714816,
+    "ceiling": 36338.40216714816
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/leverage_census.json",
+    "committed": 36338.40216714816,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "monotone_in_value": true,
+   "reading": "ROBUST across the band: 36,338.4022 at the floor, 36,338.4022 at the ceiling, 36,338.4022 carried"
+  },
+  {
+   "headline": "hormuz_2026 bill",
+   "values": {
+    "floor": 134279.0686519647,
+    "carried": 135701.1486519647,
+    "ceiling": 136127.7726519647
+   },
+   "spread_across_band": 1848.703999999998,
+   "robust": false,
+   "carried_cross_check": {
+    "generator_record": "snapshots/leverage_census.json",
+    "committed": 135701.1486519647,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "monotone_in_value": true,
+   "reading": "BRACKETED by the band: 134,279.0687 at the floor and 136,127.7727 at the ceiling, against 135,701.1487 carried \u2014 the honest width of this figure, not a falsification"
+  },
+  {
+   "headline": "hormuz_2026 unmet (Mt)",
+   "values": {
+    "floor": 152.77856119999984,
+    "carried": 152.77856119999984,
+    "ceiling": 152.77856119999984
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/leverage_census.json",
+    "committed": 152.77856119999984,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "monotone_in_value": true,
+   "reading": "ROBUST across the band: 152.7786 at the floor, 152.7786 at the ceiling, 152.7786 carried"
+  },
+  {
+   "headline": "hormuz_closed bill",
+   "values": {
+    "floor": 361773.45041804365,
+    "carried": 363195.53041804367,
+    "ceiling": 363622.15441804356
+   },
+   "spread_across_band": 1848.7039999999106,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/leverage_census.json",
+    "committed": 363195.53041804367,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "monotone_in_value": true,
+   "reading": "ROBUST across the band: 361,773.4504 at the floor, 363,622.1544 at the ceiling, 363,195.5304 carried"
+  },
+  {
+   "headline": "hormuz_closed unmet (Mt)",
+   "values": {
+    "floor": 396.7603999999999,
+    "carried": 396.7603999999999,
+    "ceiling": 396.7603999999999
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/leverage_census.json",
+    "committed": 396.7603999999999,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "monotone_in_value": true,
+   "reading": "ROBUST across the band: 396.7604 at the floor, 396.7604 at the ceiling, 396.7604 carried"
+  },
+  {
+   "headline": "M62 pooling premium",
+   "values": {
+    "floor": 58.72563547054597,
+    "carried": 58.72563547054597,
+    "ceiling": 58.72563547054597
+   },
+   "spread_across_band": 0.0,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/national_ownership_scorecard.json",
+    "committed": 58.72563547054597,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "monotone_in_value": true,
+   "reading": "ROBUST across the band: 58.7256 at the floor, 58.7256 at the ceiling, 58.7256 carried"
+  },
+  {
+   "headline": "M62 induced shortage price (/t)",
+   "values": {
+    "floor": null,
+    "carried": null,
+    "ceiling": null
+   },
+   "reading": "not measured"
+  },
+  {
+   "headline": "M74 risk weight at p = 0.10",
+   "values": {
+    "floor": 0.09912109375,
+    "carried": 0.08154296875,
+    "ceiling": 0.07666015625
+   },
+   "spread_across_band": 0.0224609375,
+   "robust": false,
+   "carried_cross_check": {
+    "generator_record": "snapshots/risk_scorecard.json",
+    "committed": 0.08154296875,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "monotone_in_value": true,
+   "reading": "BRACKETED by the band: 0.0991 at the floor and 0.0767 at the ceiling, against 0.0815 carried \u2014 the honest width of this figure, not a falsification"
+  },
+  {
+   "headline": "M74 event mass at l = 0.5",
+   "values": {
+    "floor": 0.034429208984375,
+    "carried": 0.031570654296875,
+    "ceiling": 0.030776611328124995
+   },
+   "spread_across_band": 0.003652597656250006,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/risk_scorecard.json",
+    "committed": 0.031570654296875,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "monotone_in_value": true,
+   "reading": "ROBUST across the band: 0.0344 at the floor, 0.0308 at the ceiling, 0.0316 carried"
+  },
+  {
+   "headline": "M40 implied fear",
+   "values": {
+    "floor": 0.163623046875,
+    "carried": 0.16362,
+    "ceiling": 0.163623046875
+   },
+   "spread_across_band": 3.04687500002343e-06,
+   "robust": true,
+   "carried_cross_check": {
+    "generator_record": "snapshots/fear_scorecard.json",
+    "committed": 0.16362,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "monotone_in_value": false,
+   "reading": "ROBUST across the band: 0.1636 at the floor, 0.1636 at the ceiling, 0.1636 carried"
+  },
+  {
+   "headline": "M64 census top group leverage",
+   "values": {
+    "floor": 1848.7743999999948,
+    "carried": 2133.1904000001377,
+    "ceiling": 2218.515200000198
+   },
+   "spread_across_band": 369.7408000002033,
+   "robust": false,
+   "carried_cross_check": {
+    "generator_record": "snapshots/leverage_census.json",
+    "committed": 2133.1904000001377,
+    "gap": 0.0,
+    "agrees": true
+   },
+   "monotone_in_value": true,
+   "reading": "BRACKETED by the band: 1,848.7744 at the floor and 2,218.5152 at the ceiling, against 2,133.1904 carried \u2014 the honest width of this figure, not a falsification"
+  }
+ ],
+ "honesty_clause": "Neither end of the band is an observation of a buyer stopping; the range is the gas-to-coal switching range at the sourced coal price between the plant efficiencies the IEA's own convention uses. A headline bracketed by it is bracketed, not falsified, and nothing was tuned to land inside it."
+}

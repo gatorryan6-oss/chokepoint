@@ -6483,7 +6483,8 @@ def test_the_grain_probe_record_still_describes_this_world():
     import json
     root = Path(__file__).resolve().parent.parent
     rec = json.loads((root / "snapshots" / "grain_probe.json").read_text(encoding="utf-8"))
-    card = json.loads((root / "snapshots" / "seasons_scorecard.json").read_text(encoding="utf-8"))
+    # the probe asked its question of the world as it stood before M93
+    card = json.loads((root / "snapshots" / "pre_m93" / "seasons_scorecard.json").read_text(encoding="utf-8"))
     worlds = rec["worlds"]
     for a, b in zip(card["us_grain_cycle"]["monthly_closing_path_mt"],
                     worlds["base"]["us_path_mt"]):
@@ -6521,3 +6522,46 @@ def test_the_staged_grain_ledger_closes_on_sourced_spare():
     lows = [r["lowest_monthly_price"] for r in rows if r["case"] != "map as it stands"]
     assert lows == sorted(lows) and lows[-1] == 0.0 and lows[-2] < 0
     assert all(r["unmet_mt"] < 1e-6 and not r["negative_annual_prices"] for r in rows)
+
+
+def test_the_dataset_carries_the_netted_grain_ledger():
+    """M93. Every grain crop, grain use and counted silo in the dataset is
+    the staged ledger's own figure, so neither side can be moved alone."""
+    import json
+    root = Path(__file__).resolve().parent.parent
+    net = json.loads((root / "data" / "m93_staging" / "psd_net.json").read_text(encoding="utf-8"))
+    from engine.world import load
+    world = load(root / "data" / "world.json")
+    for node in world.nodes.values() if isinstance(world.nodes, dict) else world.nodes:
+        rec = net["nodes"].get(node.id, {"production_mt": 0, "demand_mt": 0})
+        assert abs(node.production.get("grain", 0) - rec["production_mt"]) < 2e-3, node.id
+        assert abs(node.consumption.get("grain", 0) - rec["demand_mt"]) < 2e-3, node.id
+        if node.id in net["seasons"]:
+            silos = node.stores["grain"]
+            assert len(silos) == 1, f"{node.id} holds the same grain twice"
+            assert silos[0].boundary == "cycle"
+            assert abs(silos[0].initial - net["seasons"][node.id]["opening_mt"]) < 2e-3
+
+
+def test_a_grain_price_never_falls_further_than_storage_rent_explains():
+    """M93 (the human's choice: label negative prices, and bound them). Zero
+    is the farm price. Grain can be worth less than that only by the rent
+    still owed on it, and the longest it can be owed is until December."""
+    from engine.solver import solve
+    from engine.world import load
+    world = load(Path(__file__).resolve().parent.parent / "data" / "world.json")
+    rent = max(s.carry_cost for n in (world.nodes.values() if isinstance(world.nodes, dict) else world.nodes)
+               for s in (n.stores or {}).get("grain", []))
+    sol = solve(world)
+    T = sol.periods
+    low = 0.0
+    for p in sol.period_prices:
+        if p["commodity"] == "grain" and p["determinate"]:
+            floor = -rent * (T - p["month"]) / T
+            assert p["price"] >= floor - 1e-6, (
+                f"{p['node']} month {p['month']}: {p['price']:.2f} is below "
+                f"{floor:.2f}, which storage rent cannot explain. STOP and read it.")
+            low = min(low, p["price"])
+    assert low < 0, "no negative month left: the label can be simplified"
+    assert all(p["price"] >= -1e-6 for p in sol.prices
+               if p["commodity"] == "grain" and p["determinate"])

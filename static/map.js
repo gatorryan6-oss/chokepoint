@@ -269,7 +269,8 @@ function priceHtml(c, label) {
      the condition and lets the price speak. */
   const cut = p.cut_off
     ? ` <span class="pill bad">cut off — nothing arrives</span>` : "";
-  return `<div class="kv price-line"><span class="k">price proxy</span>
+  return `<div class="kv price-line"><span class="k">${
+    c.price_label ? `price, ${esc(c.price_label)}` : "price proxy"}</span>
     <span class="v">${now}${cut}</span></div>` + breakdown;
 }
 
@@ -299,7 +300,7 @@ function priceStripHtml(c) {
     c.price_strip.map(p => ({
       month: p.month,
       text: p.determinate ? fmt(p.price, 0) : "—",
-    })), "price by month, / t");
+    })), "price by month, / t", c.price_note);
 }
 
 function storeHtml(c) {

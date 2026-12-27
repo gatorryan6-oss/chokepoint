@@ -92,7 +92,7 @@ def combined(record, crops):
 def main():
     stocks = json.loads((STAGE / "stocks.json").read_text("utf-8"))
     calendar = json.loads((STAGE / "calendars.json").read_text("utf-8"))
-    world = json.loads((ROOT / "data" / "world.json").read_text("utf-8"))
+    world = json.loads((ROOT / "snapshots" / "pre_m93" / "world.json").read_text("utf-8"))
     carried = {n["id"]: n["production"].get("grain", {}).get("value", 0.0)
                for n in world["nodes"]}
     rows = {}
