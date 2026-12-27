@@ -260,9 +260,14 @@ def sweep(show=False):
         check = {"generator_record": gen, "committed": target,
                  "gap": (None if target is None
                          else abs(vals["carried"] - target)),
+                 # M86.5: a committed figure stored ROUNDED (the fear
+                 # scorecard keeps its seam to three decimals) can sit up
+                 # to half its last digit from the full-precision solve,
+                 # so the tolerance is never tighter than that half digit.
                  "agrees": (None if target is None else
                             abs(vals["carried"] - target)
-                            <= 1e-4 * max(1.0, abs(target)))}
+                            <= max(1e-4 * max(1.0, abs(target)),
+                                   _half_last_digit(target)))}
         reading = (
             f"ROBUST across the band: {vals['floor']:,.4f} at the floor, "
             f"{vals['ceiling']:,.4f} at the ceiling, against "
@@ -326,6 +331,17 @@ def show(data):
               + f"   {'ROBUST' if h.get('robust') else 'BRACKETED'}"
               + ("" if h.get("carried_cross_check", {}).get("agrees") is not False
                  else "  [carried column DISAGREES with the scorecard]"))
+
+
+
+def _half_last_digit(x):
+    """Half a unit in the last decimal place x was written with, or 0.0
+    for a figure carried at full precision (more than six decimals)."""
+    text = repr(float(x))
+    if "e" in text or "." not in text:
+        return 0.0
+    places = len(text.split(".")[1])
+    return 0.5 * 10 ** -places if places <= 6 else 0.0
 
 
 def main(argv=None):

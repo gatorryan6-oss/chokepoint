@@ -703,19 +703,27 @@ def main(argv=None):
               f"{f['freight_component']:+.4f}  + relay "
               f"{f['relay_component']:+.4f}   (closes to "
               f"{f['closure_gap']:.1e})")
-        print(f"    A SUPPLY COST, NOT A LOCATION COST: moving the stock "
-              f"home SAVES "
-              f"{-(f['freight_component'] + f['relay_component']):.4f}, "
-              f"mostly RELAY "
-              f"({f['relay_tonnes_before']:,.0f} -> "
-              f"{f['relay_tonnes_after']:,.0f} Mt transshipped)")
         ind = f["induced"]
+        move = f["freight_component"] + f["relay_component"]
+        if ind["price_per_tonne"] is not None:
+            print(f"    A SUPPLY COST, NOT A LOCATION COST: freight and "
+                  f"relay change by {move:+.4f} "
+                  f"({f['relay_tonnes_before']:,.0f} -> "
+                  f"{f['relay_tonnes_after']:,.0f} Mt transshipped)")
+        else:
+            print(f"    NOTHING GOES SHORT (M86.5): the premium is rent "
+                  f"and freight only; freight and relay change by "
+                  f"{move:+.4f}")
         print(f"    floors are a LOWER bound, so the world holds "
               f"{ind['extra_seam_stock_mt']:+.4f} Mt more than it pooled "
               f"and goes {ind['unmet_mt']:.4f} Mt short")
-        print(f"    IDENTITY: extra stock == demand not served, gap "
-              f"{ind['identity_gap_mt']:.2e} Mt, priced at "
-              f"{ind['price_per_tonne']:.2f}/t")
+        if ind["price_per_tonne"] is not None:
+            print(f"    IDENTITY: extra stock == demand not served, gap "
+                  f"{ind['identity_gap_mt']:.2e} Mt, priced at "
+                  f"{ind['price_per_tonne']:.2f}/t")
+        else:
+            print(f"    IDENTITY: extra stock == demand not served holds "
+                  f"as 0 == 0 (gap {ind['identity_gap_mt']:.2e} Mt)")
         cap = f["caps"]
         print(f"    a FIXED-total twin is infeasible "
               f"({cap['blocked_by']}), so this premium is a LOWER BOUND:")
@@ -768,8 +776,8 @@ def main(argv=None):
                 rows["frontier"])
     jp = rows["flag_reread"]["nodes"]["japan"]
     ind = f["induced"]
-    rows["verdict"] = {
-        "headline": (
+    if ind["price_per_tonne"] is not None:
+        headline = (
             f"THE POOLING PREMIUM IS {f['premium']:,.2f} — "
             f"{f['premium_share_of_bill']:.2%} of the world's bill — AND "
             "IT IS A SUPPLY COST, NOT A LOCATION COST. Letting every "
@@ -788,7 +796,27 @@ def main(argv=None):
             "BACKWARDS on the ownership axis. Those tonnes price at "
             f"{ind['price_per_tonne']:,.2f}/t, which is exactly the "
             "`switchable` LNG tranche, so it is the cheapest-to-lose "
-            "buyers who go without — M17 choosing, not a flat penalty."),
+            "buyers who go without — M17 choosing, not a flat penalty.")
+    else:
+        headline = (
+            f"THE POOLING PREMIUM IS {f['premium']:,.2f} — "
+            f"{f['premium_share_of_bill']:.2%} of the world's bill — AND "
+            "ON THIS WORLD IT IS RENT AND FREIGHT, NOT SUPPLY. Nobody "
+            f"goes short (unmet {ind['unmet_mt']:.4f} Mt, extra stock "
+            f"held {ind['extra_seam_stock_mt']:.4f} Mt, so M62's "
+            "extra-stock-equals-demand-not-served identity holds only as "
+            "0 == 0). The premium splits into carry "
+            f"{f['carry_component']:+,.2f}, freight "
+            f"{f['freight_component']:+,.2f} and relay "
+            f"{f['relay_component']:+,.2f}. Until M86.5 this headline "
+            "read A SUPPLY COST (501.46 on the M84 world, 303.01/t on "
+            "2.04 Mt of induced shortage); that reading belonged to a "
+            "world whose LNG ledger was not closed. With every exporter "
+            "and importer netted for trade the model leaves out, and "
+            "spare supply sourced, equal national cover at foresight's "
+            "total strands no demand.")
+    rows["verdict"] = {
+        "headline": headline,
         "it_is_a_lower_bound": f["caps"]["theorem"],
         "the_frontier": (
             f"EQUAL NATIONAL COVER IS IMPOSSIBLE ABOVE "
@@ -807,7 +835,7 @@ def main(argv=None):
             f"{jp['carry_component']:,.4f} — so the move SAVES "
             f"{-jp['rest_component']:,.4f} in freight and relay. "
             "south_korea is the same shape. Put beside M60 (the location "
-            "is a TIE, penalty 0.0e+00) and M61 (ten of twelve LNG tanks "
+            "is a TIE inside a free region) and M61 (most LNG tanks "
             "indeterminate), M40's observation finally has a mechanism "
             "under it: the model leaves japan empty NOT because japan is "
             "a poor place to store — it is a good one — and not because "
@@ -818,8 +846,10 @@ def main(argv=None):
             "the M40/M48 'held where tanks are cheapest' explanation, "
             "WITHDRAWN at M61 with the measurement that killed it and a "
             "direction test armed so it cannot silently return",
-            "the location is a TIE, measured (M60): pinning japan to its "
-            "observed 4.803 Mt costs EXACTLY 0.0e+00",
+            "the location is a TIE inside a free region, measured "
+            "(M60; read snapshots/location_trial.json for the region's "
+            "edge and the cost of pinning japan to its observed 4.803 "
+            "Mt on the current world)",
             "stock locations now carry a determinacy basis the way prices "
             "carry `determinate` (M61)",
             "the home-discharge rule, retired INERT before it was built "
@@ -841,9 +871,6 @@ def main(argv=None):
             "the rolling-fear gap (M40/M48): the null branch dumps its "
             "stock the moment the branch resolves quiet; reality rolls "
             "its fear forward",
-            "argentina's LNG tank — 0.7495 Mt/yr of consumption and no "
-            "store (M61's count correction). A DATA item at the M50/M56 "
-            "standard, not a mechanism",
         ],
     }
     print()

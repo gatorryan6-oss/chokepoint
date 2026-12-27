@@ -1413,9 +1413,101 @@ _EU_LNG_NOTE = ("Share of Europe's sourced 2025 LNG imports of 16.9 Bcf/d "
 #   Mozambique 3.6, Peru 3.5, Equatorial Guinea 2.8, Cameroon 1.4,
 #   Mauritania 1.2, Mexico 1.1, Congo 0.7
 #
-# The IMPORT side is unchanged and is still checked against eia_lng_2025's
-# 56.3 Bcf/d. The two world totals differ (GIIGNL 427.9 Mt, EIA about 422),
-# which is logged as open in DATA_NOTES M84, not resolved here.
+# The IMPORT side moved to the same table at M86 (see giignl_import below),
+# which closes the disagreement between the two world totals that M84 logged.
+# M86 (2026-12-26): LNG IMPORTS FROM THE SAME TABLE AS LNG EXPORTS.
+# Nine nodes move from EIA figures of mixed years to the row totals of GIIGNL
+# 2026's 2025 trade matrix (PDF p.11), read by position and checked by the
+# table's own sums (tools/m86_matrix.py, data/m86_staging/giignl_matrix.json).
+# Four nodes (turkey, mexico, brazil, argentina) were already on that table.
+# Europe falls 12.4 Mt: the EIA "Europe" total the three nodes were split
+# from included Tuerkiye, which is its own node. The M57 double count again.
+# A node counts only the countries inside its own name; the importers left
+# out (Taiwan 23.5, Bangladesh 7.0, Kuwait 6.8, Pakistan 6.7 and fourteen
+# smaller) are listed in the staging file and held to the table's total by
+# test_lng_imports_reconcile_to_the_giignl_table.
+#
+# M86.5 (2026-12-26): THE LEDGER IS CLOSED, AND THE SPARE IS SOURCED.
+# M86's import figures left the modelled exporters 26 Mt of supply with no
+# buyer: an accident of who the model leaves out (omitted buyers took 55.8 Mt,
+# omitted sellers sold 29.7), and slack is what soaks up a shock. The human
+# chose to fix the supply side. So both sides are now NETTED, cell by cell,
+# from the same matrix (tools/m86_net.py -> data/m86_staging/giignl_net.json):
+#
+#   demand     = a node's imports - what it bought from exporters left out
+#   production = what a node sold to modelled importers + its spare capacity
+#
+# and spare = CEILING - 2025 exports, one rule for every exporter: the best
+# of 2024 and 2025 (observed_peak), or, where trains started in 2025, 2025
+# exports plus those trains capped at the nominal capacity in service at the
+# end of 2025 (nominal). Nominal capacity alone is NOT a ceiling: the plant
+# list has Algeria at 25.3 MTPA against 9.4 exported, and the report blames
+# feedgas. The figures are READ from the staged file, never typed here.
+with open(os.path.join(ROOT, "data", "m86_staging", "giignl_net.json"),
+          encoding="utf-8") as _fh:
+    _GIIGNL_NET = json.load(_fh)
+
+_GIIGNL_IMPORT_WAS = {'europe_nw': '76.00 Mt (derived)',
+ 'europe_med': '38.00 Mt (derived)',
+ 'united_kingdom': '12.67 Mt (derived)',
+ 'north_africa': '8.99 Mt (eia_lng_2025)',
+ 'india': '26.47 Mt (eia_ies)',
+ 'china': '63.71 Mt (derived)',
+ 'japan': '63.80 Mt (eia_ies)',
+ 'south_korea': '45.75 Mt (eia_ies)',
+ 'southeast_asia': '29.83 Mt (eia_ies)',
+ 'turkey': '12.0 Mt (giignl_2026, imports not netted)',
+ 'mexico': '0.4 Mt (giignl_2026, imports not netted)',
+ 'brazil': '1.9 Mt (giignl_2026, imports not netted)',
+ 'argentina': '1.0 Mt (giignl_2026, imports not netted)'}
+
+
+def giignl_import(node_id):
+    """That node's LNG demand in the modelled world: its countries' 2025
+    imports less what they bought from exporters the model leaves out."""
+    rec = _GIIGNL_NET["importers"][node_id]
+    listed = " + ".join(f"{c} {v['imports_mt']}"
+                        for c, v in rec["countries"].items())
+    left_out = {}
+    for v in rec["countries"].values():
+        for c, mt in v["from_omitted_exporters"].items():
+            left_out[c] = round(left_out.get(c, 0.0) + mt, 1)
+    named = ", ".join(f"{c} {mt}" for c, mt in
+                      sorted(left_out.items(), key=lambda kv: -kv[1]))
+    return lng_annual_mt(
+        rec["demand_mt"], "giignl_2026",
+        f"{listed} = {rec['imports_mt']} Mt received in 2025, net of reloads "
+        f"(giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source "
+        f"GIIGNL/Kpler; world 427.9), LESS {rec['from_omitted_mt']} Mt bought "
+        f"from exporters this model leaves out ({named}), netted at M86.5 so "
+        f"the modelled world trades only with itself. Before M86: "
+        f"{_GIIGNL_IMPORT_WAS[node_id]}.")
+
+
+def giignl_production(node_id):
+    """That node's LNG production CEILING in the modelled world: what it sold
+    to modelled importers in 2025 plus its spare capacity."""
+    rec = _GIIGNL_NET["exporters"][node_id]
+    parts = []
+    for c, v in rec["countries"].items():
+        why = ("best of 2024 and 2025" if v["basis"] == "observed_peak" else
+               f"2025 plus {v['trains_started_2025_mtpa']} MTPA of trains "
+               f"started in 2025, capped at {v['in_service_end_2025_mtpa']} "
+               f"MTPA in service")
+        parts.append(f"{c} exported {v['exports_2025_mt']} Mt in 2025 "
+                     f"({v['exports_2024_mt']} in 2024), ceiling "
+                     f"{v['ceiling_mt']} [{v['basis']}: {why}]")
+    return lng_annual_mt(
+        rec["production_mt"], "giignl_2026",
+        "; ".join(parts) + f". Sold to modelled importers "
+        f"{rec['to_modelled_mt']} Mt + spare {rec['spare_mt']} = "
+        f"{rec['production_mt']} Mt; the {rec['to_omitted_mt']} Mt sold to "
+        f"importers this model leaves out is netted away (giignl_2026: "
+        f"'Source of LNG imports in 2025' p.9, the trade matrix p.11, "
+        f"'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried "
+        f"{rec['exports_2025_mt']} Mt, its 2025 exports to everyone.")
+
+
 _GIIGNL_EXPORT_NOTE = ("{}: GIIGNL Annual Report 2026, 'Source of LNG imports "
                        "in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports "
                        "in MT, re-read from the PDF at M84. {}")
@@ -1464,10 +1556,7 @@ NODES = [
     # ---- North America -----------------------------------------------
     dict(id="united_states", name="United States", xy=(22, 38),
          production=dict(crude_oil=oil(13.59, "eia_steo_3d"),
-                         lng=lng_annual_mt(109.1, "giignl_2026",
-                                 _GIIGNL_EXPORT_NOTE.format(
-                                     "USA 109.1",
-                                     "Was 113.17 Mt (eia_lng_2025).")),
+                         lng=giignl_production("united_states"),
                          grain=grain(41656 + 406748, "usda_grain",
                                      "wheat 41,656 + corn 406,748")),
          consumption=dict(crude_oil=oil(20.61, "eia_steo_3a"),
@@ -1478,10 +1567,7 @@ NODES = [
     dict(id="canada", name="Canada", xy=(20, 26),
          production=dict(crude_oil=oil(4.964, "eia_ies",
                                        _CRUDE_NOTE.format(5.76)),
-                         lng=lng_annual_mt(2.0, "giignl_2026",
-                                 _GIIGNL_EXPORT_NOTE.format(
-                                     "Canada 2.0 (LNG Canada, first cargoes 2025)",
-                                     "Was 2.25 Mt (eia_lng_2025).")),
+                         lng=giignl_production("canada"),
                          grain=grain(35000 + 16500, "usda_grain",
                                      "wheat 35,000 + corn 16,500")),
          consumption=dict(crude_oil=oil(2.48, "eia_steo_3a"),
@@ -1495,8 +1581,7 @@ NODES = [
                          grain=grain(0 + 24600, "usda_grain", "corn 24,600")),
          consumption=dict(crude_oil=oil(1.9, "derived",
                                         "share of STEO 'Other OECD' 6.18"),
-                          lng=lng_annual_mt(0.4, "giignl_2026",
-                                             "0.4 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.2 Bcf/d recollection."),
+                          lng=giignl_import("mexico"),
                           grain=grain(5900 + 53400, "usda_grain",
                                       "wheat 5,900 + corn 53,400"))),
     # ---- South America -----------------------------------------------
@@ -1507,8 +1592,7 @@ NODES = [
                          grain=grain(0 + 139000, "usda_grain", "corn 139,000")),
          consumption=dict(crude_oil=oil(3.03, "eia_faq_709:total_liquids",
                                         "2022 figure"),
-                          lng=lng_annual_mt(1.9, "giignl_2026",
-                                             "1.9 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.2 Bcf/d recollection."),
+                          lng=giignl_import("brazil"),
                           grain=grain(12300 + 100000, "usda_grain",
                                       "wheat 12,300 + corn 100,000"))),
     dict(id="argentina", name="Argentina", xy=(30, 78),
@@ -1520,8 +1604,7 @@ NODES = [
                          grain=grain(21000 + 55000, "usda_grain",
                                      "wheat 21,000 + corn 55,000")),
          consumption=dict(crude_oil=oil(0.7, "recollection"),
-                          lng=lng_annual_mt(1.0, "giignl_2026",
-                                             "1.0 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.1 Bcf/d recollection."),
+                          lng=giignl_import("argentina"),
                           grain=grain(0 + 17700, "usda_grain",
                                       "corn 17,700"))),
     dict(id="venezuela", name="Venezuela", xy=(29, 56),
@@ -1541,10 +1624,7 @@ NODES = [
                                      "EU totals held at europe_med")),
          consumption=dict(crude_oil=oil(eu_crude_mbd("europe_nw"), "derived",
                                         eu_crude_note("europe_nw")),
-                          lng=lng(europe_lng("europe_nw"), "derived",
-                                  _EU_LNG_NOTE.format(60, 12.0)
-                                  + " Europe's LNG imports concentrate in "
-                                  "the north-west terminals."),
+                          lng=giignl_import("europe_nw"),
                           grain=grain(0, "derived"))),
     dict(id="europe_med", name="Europe (Mediterranean)", xy=(47, 35),
          production=dict(crude_oil=oil(0.0945, "eia_ies_2026",
@@ -1558,8 +1638,7 @@ NODES = [
                                      "whole EU is held at this node")),
          consumption=dict(crude_oil=oil(eu_crude_mbd("europe_med"), "derived",
                                         eu_crude_note("europe_med")),
-                          lng=lng(europe_lng("europe_med"), "derived",
-                                  _EU_LNG_NOTE.format(30, 6.0)),
+                          lng=giignl_import("europe_med"),
                           grain=grain(109000 + 74700, "usda_grain",
                                       "EU wheat 109,000 + corn 74,700"))),
     dict(id="norway", name="Norway", xy=(47, 17),
@@ -1567,10 +1646,7 @@ NODES = [
                                        "1,858 kb/d: " + _IES_NOTE.format(iso="NOR") + ". Cross-check "
                                        "sodir_shelf_2025: 2025 oil 106.8 MSm3 (= 1,840.6 kb/d) + ~19 kb/d "
                                        "condensate - 0.1% apart. Was 1.8 Mb/d recollection."),
-                         lng=lng_annual_mt(3.2, "giignl_2026",
-                                 _GIIGNL_EXPORT_NOTE.format(
-                                     "Norway 3.2 (down 40% on 2024)",
-                                     "Was 4.50 Mt (recollection).")),
+                         lng=giignl_production("norway"),
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(0.2, "recollection"),
                           lng=lng(0.0, "derived"),
@@ -1586,10 +1662,7 @@ NODES = [
                          lng=lng(0.0, "derived"),
                          grain=grain(12000, "usda_grain", "wheat 12,000")),
          consumption=dict(crude_oil=oil(1.5, "recollection"),
-                          lng=lng(europe_lng("united_kingdom"), "derived",
-                                  _EU_LNG_NOTE.format(10, 2.0)
-                                  + " Was recollection before M9.5; it is "
-                                  "now a share of a sourced total."),
+                          lng=giignl_import("united_kingdom"),
                           grain=grain(15200 + 2600, "usda_grain",
                                       "wheat 15,200 + corn 2,600"))),
     dict(id="ukraine", name="Ukraine", xy=(53, 27),
@@ -1604,10 +1677,7 @@ NODES = [
                           grain=grain(9200, "usda_grain", "wheat 9,200"))),
     dict(id="russia", name="Russia", xy=(63, 18),
          production=dict(crude_oil=oil(9.12, "eia_steo_3d"),
-                         lng=lng_annual_mt(30.7, "giignl_2026",
-                                 _GIIGNL_EXPORT_NOTE.format(
-                                     "Russia Europe 20.9 + Russia Asia 9.8",
-                                     "Was 29.98 Mt (eia_lng_2024).")),
+                         lng=giignl_production("russia"),
                          grain=grain(88500 + 17200, "usda_grain",
                                      "wheat 88,500 + corn 17,200")),
          consumption=dict(crude_oil=oil(3.68, "eia_faq_709:total_liquids",
@@ -1632,8 +1702,7 @@ NODES = [
                          lng=lng(0.0, "derived"),
                          grain=grain(22500, "usda_grain", "wheat 22,500")),
          consumption=dict(crude_oil=oil(1.1, "recollection"),
-                          lng=lng_annual_mt(12.0, "giignl_2026",
-                                             "12.0 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 1.5 Bcf/d recollection."),
+                          lng=giignl_import("turkey"),
                           grain=grain(19200 + 4500, "usda_grain",
                                       "wheat 19,200 + corn 4,500"))),
     # ---- Middle East ---------------------------------------------------
@@ -1675,10 +1744,7 @@ NODES = [
                                        "entirely: its itemised OPEC members "
                                        "sum to exactly the stated OPEC total, "
                                        "re-checked at M9."),
-                         lng=lng_annual_mt(5.1, "giignl_2026",
-                                 _GIIGNL_EXPORT_NOTE.format(
-                                     "UAE 5.1",
-                                     "Was 5.85 Mt (eia_ies).")),
+                         lng=giignl_production("uae"),
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(1.0, "recollection"),
                           lng=lng(0.0, "derived"),
@@ -1687,20 +1753,14 @@ NODES = [
          production=dict(crude_oil=oil(1.297, "eia_ies_2026",
                                        "1,297 kb/d: " + _IES_NOTE.format(iso="QAT") + ". Was 1.3 Mb/d "
                                        "recollection - the same figure to the digit, now sourced."),
-                         lng=lng_annual_mt(80.5, "giignl_2026",
-                                 _GIIGNL_EXPORT_NOTE.format(
-                                     "Qatar 80.5",
-                                     "Was 79.45 Mt (eia_lng_2025).")),
+                         lng=giignl_production("qatar"),
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(0.3, "recollection"),
                           lng=lng(0.0, "derived"),
                           grain=grain(800, "recollection"))),
     dict(id="oman", name="Oman", xy=(65, 46),
          production=dict(crude_oil=oil(0.77, "eia_steo_3d"),
-                         lng=lng_annual_mt(11.5, "giignl_2026",
-                                 _GIIGNL_EXPORT_NOTE.format(
-                                     "Oman 11.5",
-                                     "Was 11.62 Mt (eia_ies).")),
+                         lng=giignl_production("oman"),
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(0.2, "recollection"),
                           lng=lng(0.0, "derived"),
@@ -1710,14 +1770,10 @@ NODES = [
          xy=(48, 43),
          production=dict(crude_oil=oil(0.93 + 1.29, "eia_steo_3d",
                                        "Algeria 0.93 + Libya 1.29"),
-                         lng=lng_annual_mt(9.9, "giignl_2026",
-                                 _GIIGNL_EXPORT_NOTE.format(
-                                     "Algeria 9.4 + Egypt 0.5 (gross exports; Egypt is a net importer and its imports stay on the consumption side); Libya is not listed",
-                                     "Was 13.49 Mt (recollection).")),
+                         lng=giignl_production("north_africa"),
                          grain=grain(10000, "usda_grain", "Egypt wheat 10,000")),
          consumption=dict(crude_oil=oil(1.5, "recollection"),
-                          lng=lng(1.2, "eia_lng_2025",
-                                  "Egypt imported 1.2 Bcf/d in 2025"),
+                          lng=giignl_import("north_africa"),
                           grain=grain(20700 + 20100 + 12575 + 13200,
                                       "usda_grain",
                                       "Egypt wheat 20,700 + Egypt corn "
@@ -1729,10 +1785,7 @@ NODES = [
                                        "eia_steo_3d",
                                        "Nigeria 1.41 + Congo 0.24 + Eq "
                                        "Guinea 0.05 + Gabon 0.24"),
-                         lng=lng_annual_mt(19.1, "giignl_2026",
-                                 _GIIGNL_EXPORT_NOTE.format(
-                                     "Nigeria 14.2 + Angola 4.9; Equatorial Guinea 2.8, Cameroon 1.4, Mauritania 1.2 and Congo 0.7 are NOT in this node and are counted as omitted exporters",
-                                     "Was 16.79 Mt (eia_ies).")),
+                         lng=giignl_production("west_africa"),
                          grain=grain(11500, "usda_grain",
                                      "Nigeria corn 11,500")),
          consumption=dict(crude_oil=oil(1.0, "recollection"),
@@ -1770,8 +1823,7 @@ NODES = [
                                      "wheat 121,000 + corn 52,000")),
          consumption=dict(crude_oil=oil(5.05, "eia_faq_709:total_liquids",
                                         "2022 figure"),
-                          lng=lng(1289 / 365.0, "eia_ies",
-                                  _LNG_IMPORT_NOTE.format("1,289")),
+                          lng=giignl_import("india"),
                           grain=grain(111400 + 52000, "usda_grain",
                                       "wheat 111,400 + corn 52,000")),
          # M18: the most spot-exposed of the four tranched buyers — the
@@ -1792,9 +1844,7 @@ NODES = [
                          grain=grain(141000 + 307000, "usda_grain",
                                      "wheat 141,000 + corn 307,000")),
          consumption=dict(crude_oil=oil(16.58, "eia_steo_3a"),
-                          lng=lng(8.5, "derived",
-                                  "eia_lng_2025 reports a 1.5 Bcf/d fall "
-                                  "(-15%) in 2025, implying ~8.5"),
+                          lng=giignl_import("china"),
                           grain=grain(148000 + 324000, "usda_grain",
                                       "wheat 148,000 + corn 324,000")),
          # M18: a contracted oil-indexed base with real alternatives at the
@@ -1811,8 +1861,7 @@ NODES = [
                          lng=lng(0.0, "derived"),
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(3.07, "eia_steo_3a"),
-                          lng=lng(3107 / 365.0, "eia_ies",
-                                  _LNG_IMPORT_NOTE.format("3,107")),
+                          lng=giignl_import("japan"),
                           grain=grain(5550 + 15500, "usda_grain",
                                       "wheat imports 5,550 + corn imports "
                                       "15,500")),
@@ -1831,8 +1880,7 @@ NODES = [
                          grain=grain(0, "derived")),
          consumption=dict(crude_oil=oil(2.55, "eia_faq_709:total_liquids",
                                         "2022 figure"),
-                          lng=lng(2228 / 365.0, "eia_ies",
-                                  _LNG_IMPORT_NOTE.format("2,228")),
+                          lng=giignl_import("south_korea"),
                           grain=grain(4700 + 11500, "usda_grain",
                                       "wheat imports 4,700 + corn imports "
                                       "11,500")),
@@ -1849,31 +1897,13 @@ NODES = [
     dict(id="southeast_asia", name="Southeast Asia", xy=(80, 53),
          production=dict(crude_oil=oil(0.37 + 0.09, "eia_steo_3d",
                                        "Malaysia 0.37 + Brunei 0.09"),
-                         lng=lng_annual_mt(48.2, "giignl_2026",
-                                 _GIIGNL_EXPORT_NOTE.format(
-                                     "Malaysia 27.3 + Indonesia 15.9 + Brunei 5.0",
-                                     "Was 47.97 Mt (eia_ies).")),
+                         lng=giignl_production("southeast_asia"),
                          grain=grain(13500, "usda_grain",
                                      "Indonesia corn 13,500")),
          consumption=dict(crude_oil=oil(5.5, "derived",
                                         "share of STEO 'Other Asia' 14.95 "
                                         "after India is removed"),
-                          lng=lng(3.98, "eia_ies",
-                                  "EIA IES dry natural gas imports across "
-                                  "this node's countries, 2024: Thailand "
-                                  "1.82 + Singapore 1.36 + Malaysia 0.52 + "
-                                  "Philippines 0.16 + Indonesia 0.08 + "
-                                  "Vietnam 0.04. Was 1.0 by recollection, "
-                                  "which was far too low. TAKEN GROSS ON "
-                                  "PURPOSE: some of it is Myanmar pipeline "
-                                  "gas into Thailand and some is "
-                                  "intra-regional piping to Singapore, so "
-                                  "this slightly OVERSTATES LNG demand — the "
-                                  "conservative direction, and it is what "
-                                  "makes the global reconciliation tie out. "
-                                  "The node is a net LNG exporter either "
-                                  "way, and for a net exporter only the net "
-                                  "reaches the rest of the world."),
+                          lng=giignl_import("southeast_asia"),
                           grain=grain(12500 + 15900 + 14400 + 7100,
                                       "usda_grain",
                                       "Indonesia wheat 12,500 + Vietnam corn "
@@ -1884,10 +1914,7 @@ NODES = [
                                        "246 kb/d: " + _IES_NOTE.format(iso="AUS") + ". The Australian "
                                        "Petroleum Statistics workbook timed out at M69 (retry item). Was "
                                        "0.3 Mb/d recollection."),
-                         lng=lng_annual_mt(78.8, "giignl_2026",
-                                 _GIIGNL_EXPORT_NOTE.format(
-                                     "Australia 78.8",
-                                     "Was 73.45 Mt (derived).")),
+                         lng=giignl_production("australia"),
                          grain=grain(28000, "usda_grain", "wheat 28,000")),
          consumption=dict(crude_oil=oil(1.1, "recollection"),
                           lng=lng(0.0, "derived"),

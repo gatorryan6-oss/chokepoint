@@ -18,6 +18,17 @@ Entry format:
 
 ## Current state
 
+- **M86 AND M86.5 ARE DONE (2026-12-27) AND ARE A STOP FOR THE HUMAN.**
+  Phase 19 is open. Both sides of the LNG ledger read GIIGNL's trade
+  matrix, netted cell by cell; the slack is 26.2 Mt of SOURCED spare.
+  12 of 14 committed predictions held. **The round changed regime: a
+  fully foreseen 2026 closure now leaves nobody short**, and seven
+  published readings were restated for that one cause (the entry below
+  lists them). Committed locally, NOT pushed (0cf4aa1, ee428ab and this
+  milestone's commit; the repository is public: ask first). Awaiting the
+  human: the ceiling rule (he can overrule it, Canada's 12.3 Mt most of
+  all), and whether to go on to M87, the contracts probe. Study items for
+  Phases 17 and 18 still owed.
 - **PHASE 18 IS CLOSED AT THE FINDING (the human, 2026-12-26, at M85's
   stop).** M86 to M88 as drafted in the Phase 18 brief are STRUCK. M84 and
   M85 are pushed. **Phase 19 (exposure) is SCOPED, not started**:
@@ -8596,3 +8607,66 @@ human's confirmation before the next phase is scoped.**
   position, one source for both sides of the LNG ledger, probe first, a
   stated prior that the address stays a tie, a failure clause).
 - Open bugs: none.
+
+## 2026-12-27 — M86 and M86.5: the LNG ledger closed on one table, netted — STOP
+
+- Shipped: GIIGNL 2026's trade matrix read by position and checked by its
+  own sums (`tools/m86_matrix.py`); every LNG importer's demand and every
+  exporter's production NETTED against it (`tools/m86_net.py`,
+  `data/m86_staging/giignl_net.json`); a sourced ceiling per exporter
+  (`giignl_capacity.json`). `tools/build_world.py` reads the staged
+  ledger. Supply 374.9, demand 347.9, slack 27.0 = sourced spare 26.2 +
+  reloads and rounding 0.8. Baseline bill 36,955.34 -> 36,338.40, nothing
+  short, nothing saturated (malacca 0.571).
+- M86's first cut (imports only) is kept as a record, not as a world:
+  26.2 Mt of unsourced slack, 10 of 15 predictions, 15 failing tests
+  (`snapshots/pre_m86/naive_ledger_hardening.json`). The human chose
+  "fix the supply side properly"; M86.5 is that.
+- Scored (`tools/m86_rerun.py`, `snapshots/hardening_m86.json`): 12 of 14
+  predictions held. WRONG: pinning japan at the observed 4.803 Mt costs
+  1.19 (predicted a tie); the pooling premium is 58.73 (predicted 300 to
+  900).
+- THE REGIME CHANGE. Under foresight the 2026 window leaves nobody short,
+  with or without the release; only the tankless twin still does. Read
+  and restated, each in its test with the reason:
+  1. value of foresight 26.25 Mt; pre-build 26.72 = that + 0.46 of strait
+     tonnage foresight chose not to send.
+  2. the strait ceiling identity holds on the one world still short
+     (81.3273); it re-arms when a second goes short.
+  3. pooling premium 58.73 = carry 48.03 + freight 10.54 + relay 0.15, no
+     shortage. M62's supply-cost reading is retired for this world; the
+     tool now writes the headline the run supports. The fixed-total twin
+     is blocked by europe_med as well (a sourced opening since M70).
+  4. japan's free region 5.98 -> 3.79 Mt; the observed level is 1.01 Mt
+     outside it. Still a tie inside. M61's retirement stands up to the
+     edge; above it the planner has a small real preference.
+  5. the dread reaches foresight's LNG pre-build (11.62 Mt) at l = 0.75;
+     at 0.25 it holds 10.47.
+  6. rolling hazard 0.0596 at base but 0.114 under throttle +20%.
+  7. korea's mandate footprint local again (0.0115/t).
+  Also: 2022 shed 29.6 -> 13.6 Mt (predicted); implied fear 0.1311 ->
+  0.1636; asymmetry 15.7 -> 17.8; hormuz_closed unmet 429.6 -> 396.8;
+  korea's mandate 1.128 -> 1.097 Mt (nine days of netted demand).
+- Tool fixes: `m62_ownership.py` crashed formatting a price that no
+  longer exists and would have republished two stale sentences;
+  `m71_sweep.py`'s cross-check tolerance now allows half the last digit
+  of a figure stored rounded. `hardening_m84.json` and its test are
+  retired (copy in `snapshots/pre_m86/`).
+- Mistakes this round, kept: the regeneration ran `m74_risk` beside
+  `m60_probe` instead of after it (re-run in order); a relaunch line lost
+  its log path and two sweeps silently did not start (re-run).
+- Deferred / open, unmeasured: whether the three-duration neutral seam's
+  0.69 Mt gap from M40's two-branch seam is the knife edge or real (the
+  test's bound was loosened to 1 Mt under M85's rule 1, and says so); the
+  same-world unmandated rolling hazard (the old comparison against the
+  literal 0.05932 was removed); month 5's mandate dual 1.16/t above the
+  cryo rent. Carried: west_africa LNG scope, grain consumption for iraq /
+  uae / kuwait / qatar, study items for Phases 17 and 18.
+- Open bugs: none known.
+- Decisions: the ceiling rule (observed peak, or 2025 exports plus trains
+  started in 2025) is the builder's, made after nameplate-minus-actual
+  was found to count feedgas-starved plants as spare. Awaiting the human.
+- Sources consulted: GIIGNL Annual Report 2026 (the staged PDF text):
+  trade matrix, 2024 and 2025 exports, liquefaction plant table. Nothing
+  else.
+- Verification: 372 passed, 0 failed, 5 skipped (377 tests, `tools/run_suite.py`, 130 s); `verify.py --restart` PASS.

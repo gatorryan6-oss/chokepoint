@@ -9,7 +9,7 @@
    "tools/m40_fear.py",
    "tools/m56_leverage.py"
   ],
-  "seconds": 75.6
+  "seconds": 116.2
  },
  "band": {
   "floor": 815.5,
@@ -26,235 +26,235 @@
   "carried": 1096.6,
   "ceiling": 1548.8
  },
- "implied_p_used": 0.1311,
+ "implied_p_used": 0.16362,
  "robust_share": 0.01,
  "headlines": [
   {
    "headline": "baseline bill",
    "values": {
-    "floor": 36955.33612368865,
-    "recollection": 36955.33612368865,
-    "carried": 36955.33612368865,
-    "ceiling": 36955.33612368865
+    "floor": 36338.40216714816,
+    "recollection": 36338.40216714816,
+    "carried": 36338.40216714816,
+    "ceiling": 36338.40216714816
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/current.json",
-    "committed": 36955.33612368865,
+    "committed": 36338.40216714816,
     "gap": 0.0,
     "agrees": true
    },
-   "reading": "ROBUST across the band: 36,955.3361 at the floor, 36,955.3361 at the ceiling, against 36,955.3361 carried (spread 0.00e+00)",
+   "reading": "ROBUST across the band: 36,338.4022 at the floor, 36,338.4022 at the ceiling, against 36,338.4022 carried (spread 0.00e+00)",
    "monotone_in_value": true
   },
   {
    "headline": "hormuz_2026 bill",
    "values": {
-    "floor": 146524.25152995973,
-    "recollection": 146524.25152995973,
-    "carried": 146524.25152995973,
-    "ceiling": 146524.25152995973
+    "floor": 135701.1486519647,
+    "recollection": 135701.1486519647,
+    "carried": 135701.1486519647,
+    "ceiling": 135701.1486519647
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/leverage_census.json",
-    "committed": 146524.25152995973,
+    "committed": 135701.1486519647,
     "gap": 0.0,
     "agrees": true
    },
-   "reading": "ROBUST across the band: 146,524.2515 at the floor, 146,524.2515 at the ceiling, against 146,524.2515 carried (spread 0.00e+00)",
+   "reading": "ROBUST across the band: 135,701.1487 at the floor, 135,701.1487 at the ceiling, against 135,701.1487 carried (spread 0.00e+00)",
    "monotone_in_value": true
   },
   {
    "headline": "hormuz_2026 unmet_mt",
    "values": {
-    "floor": 185.58806119999983,
-    "recollection": 185.58806119999983,
-    "carried": 185.58806119999983,
-    "ceiling": 185.58806119999983
+    "floor": 152.77856119999984,
+    "recollection": 152.77856119999984,
+    "carried": 152.77856119999984,
+    "ceiling": 152.77856119999984
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/leverage_census.json",
-    "committed": 185.58806119999983,
+    "committed": 152.77856119999984,
     "gap": 0.0,
     "agrees": true
    },
-   "reading": "ROBUST across the band: 185.5881 at the floor, 185.5881 at the ceiling, against 185.5881 carried (spread 0.00e+00)",
+   "reading": "ROBUST across the band: 152.7786 at the floor, 152.7786 at the ceiling, against 152.7786 carried (spread 0.00e+00)",
    "monotone_in_value": true
   },
   {
    "headline": "hormuz_closed bill",
    "values": {
-    "floor": 343247.69909323734,
-    "recollection": 363444.20339923765,
-    "carried": 374018.63329603744,
-    "ceiling": 423519.22542163805
+    "floor": 332424.59621524264,
+    "recollection": 352621.10052124347,
+    "carried": 363195.53041804367,
+    "ceiling": 412696.12254364346
    },
-   "spread_across_band": 80271.52632840071,
+   "spread_across_band": 80271.52632840083,
    "robust": false,
    "carried_cross_check": {
     "generator_record": "snapshots/leverage_census.json",
-    "committed": 374018.63329603744,
+    "committed": 363195.53041804367,
     "gap": 0.0,
     "agrees": true
    },
-   "reading": "BRACKETED by the band: 343,247.6991 at the floor and 423,519.2254 at the ceiling, against 374,018.6333 carried \u2014 the band is the honest width of this figure, not a falsification of it",
+   "reading": "BRACKETED by the band: 332,424.5962 at the floor and 412,696.1225 at the ceiling, against 363,195.5304 carried \u2014 the band is the honest width of this figure, not a falsification of it",
    "monotone_in_value": true
   },
   {
    "headline": "hormuz_closed unmet_mt",
    "values": {
-    "floor": 429.56989999999985,
-    "recollection": 429.56989999999985,
-    "carried": 429.56989999999985,
-    "ceiling": 429.56989999999985
+    "floor": 396.7603999999999,
+    "recollection": 396.7603999999999,
+    "carried": 396.7603999999999,
+    "ceiling": 396.7603999999999
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/leverage_census.json",
-    "committed": 429.56989999999985,
+    "committed": 396.7603999999999,
     "gap": 0.0,
     "agrees": true
    },
-   "reading": "ROBUST across the band: 429.5699 at the floor, 429.5699 at the ceiling, against 429.5699 carried (spread 0.00e+00)",
+   "reading": "ROBUST across the band: 396.7604 at the floor, 396.7604 at the ceiling, against 396.7604 carried (spread 0.00e+00)",
    "monotone_in_value": true
   },
   {
    "headline": "M67 one_month_short regret",
    "values": {
-    "floor": 8103.480667089927,
-    "recollection": 8103.480667089927,
-    "carried": 8103.480667089927,
-    "ceiling": 8103.480667089927
+    "floor": 7450.938911347104,
+    "recollection": 7450.938911347104,
+    "carried": 7450.938911347104,
+    "ceiling": 7450.938911347104
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/duration_scorecard.json",
-    "committed": 8103.480667089927,
+    "committed": 7450.938911347104,
     "gap": 0.0,
     "agrees": true
    },
-   "reading": "ROBUST across the band: 8,103.4807 at the floor, 8,103.4807 at the ceiling, against 8,103.4807 carried (spread 0.00e+00)",
+   "reading": "ROBUST across the band: 7,450.9389 at the floor, 7,450.9389 at the ceiling, against 7,450.9389 carried (spread 0.00e+00)",
    "monotone_in_value": true
   },
   {
    "headline": "M67 one_month_long regret",
    "values": {
-    "floor": 517.2186325050861,
-    "recollection": 517.2186325050861,
-    "carried": 517.2186325050861,
-    "ceiling": 517.2186325050861
+    "floor": 418.53748271157383,
+    "recollection": 418.53748271157383,
+    "carried": 418.53748271157383,
+    "ceiling": 418.53748271157383
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/duration_scorecard.json",
-    "committed": 517.2186325050861,
+    "committed": 418.53748271157383,
     "gap": 0.0,
     "agrees": true
    },
-   "reading": "ROBUST across the band: 517.2186 at the floor, 517.2186 at the ceiling, against 517.2186 carried (spread 0.00e+00)",
+   "reading": "ROBUST across the band: 418.5375 at the floor, 418.5375 at the ceiling, against 418.5375 carried (spread 0.00e+00)",
    "monotone_in_value": true
   },
   {
    "headline": "M67 asymmetry",
    "values": {
-    "floor": 15.667418298218868,
-    "recollection": 15.667418298218868,
-    "carried": 15.667418298218868,
-    "ceiling": 15.667418298218868
+    "floor": 17.802321701451433,
+    "recollection": 17.802321701451433,
+    "carried": 17.802321701451433,
+    "ceiling": 17.802321701451433
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/duration_scorecard.json",
-    "committed": 15.667418298218868,
+    "committed": 17.802321701451433,
     "gap": 0.0,
     "agrees": true
    },
-   "reading": "ROBUST across the band: 15.6674 at the floor, 15.6674 at the ceiling, against 15.6674 carried (spread 0.00e+00)",
+   "reading": "ROBUST across the band: 17.8023 at the floor, 17.8023 at the ceiling, against 17.8023 carried (spread 0.00e+00)",
    "monotone_in_value": true
   },
   {
    "headline": "M62 pooling premium",
    "values": {
-    "floor": 501.45510572524654,
-    "recollection": 501.45510572524654,
-    "carried": 501.45510572524654,
-    "ceiling": 501.45510572524654
+    "floor": 58.72563547054597,
+    "recollection": 58.72563547054597,
+    "carried": 58.72563547054597,
+    "ceiling": 58.72563547054597
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/national_ownership_scorecard.json",
-    "committed": 501.45510572524654,
+    "committed": 58.72563547054597,
     "gap": 0.0,
     "agrees": true
    },
-   "reading": "ROBUST across the band: 501.4551 at the floor, 501.4551 at the ceiling, against 501.4551 carried (spread 0.00e+00)",
+   "reading": "ROBUST across the band: 58.7256 at the floor, 58.7256 at the ceiling, against 58.7256 carried (spread 0.00e+00)",
    "monotone_in_value": true
   },
   {
    "headline": "M40 world LNG seam at the implied p",
    "values": {
-    "floor": 4.827863853603329,
-    "recollection": 4.827863853603329,
-    "carried": 4.827863853603329,
-    "ceiling": 4.827863853603329
+    "floor": 4.568524169824808,
+    "recollection": 4.568524169824808,
+    "carried": 4.568524169824808,
+    "ceiling": 4.568524169824808
    },
    "spread_across_band": 0.0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/fear_scorecard.json",
-    "committed": 4.828,
-    "gap": 0.00013614639667114403,
+    "committed": 4.569,
+    "gap": 0.00047583017519237103,
     "agrees": true
    },
-   "reading": "ROBUST across the band: 4.8279 at the floor, 4.8279 at the ceiling, against 4.8279 carried (spread 0.00e+00)",
+   "reading": "ROBUST across the band: 4.5685 at the floor, 4.5685 at the ceiling, against 4.5685 carried (spread 0.00e+00)",
    "monotone_in_value": true
   },
   {
    "headline": "M40 event-branch unmet at the implied p",
    "values": {
-    "floor": 2.583871853283897,
-    "recollection": 2.583871853283897,
-    "carried": 2.583871853283897,
-    "ceiling": 2.583871853283897
+    "floor": 0,
+    "recollection": 0,
+    "carried": 0,
+    "ceiling": 0
    },
-   "spread_across_band": 0.0,
+   "spread_across_band": 0,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/fear_scorecard.json",
-    "committed": 2.584,
-    "gap": 0.00012814671610295036,
+    "committed": 0,
+    "gap": 0,
     "agrees": true
    },
-   "reading": "ROBUST across the band: 2.5839 at the floor, 2.5839 at the ceiling, against 2.5839 carried (spread 0.00e+00)",
+   "reading": "ROBUST across the band: 0.0000 at the floor, 0.0000 at the ceiling, against 0.0000 carried (spread 0.00e+00)",
    "monotone_in_value": true
   },
   {
    "headline": "M64 census top group leverage",
    "values": {
-    "floor": 4121.511719000351,
-    "recollection": 4121.511719000409,
-    "carried": 4121.511719000351,
-    "ceiling": 4121.511719000351
+    "floor": 2133.1904000000795,
+    "recollection": 2133.1904000001377,
+    "carried": 2133.1904000001377,
+    "ceiling": 2133.190400000254
    },
-   "spread_across_band": 0.0,
+   "spread_across_band": 1.7462298274040222e-10,
    "robust": true,
    "carried_cross_check": {
     "generator_record": "snapshots/leverage_census.json",
-    "committed": 4121.511719000351,
+    "committed": 2133.1904000001377,
     "gap": 0.0,
     "agrees": true
    },
-   "reading": "ROBUST across the band: 4,121.5117 at the floor, 4,121.5117 at the ceiling, against 4,121.5117 carried (spread 0.00e+00)",
+   "reading": "ROBUST across the band: 2,133.1904 at the floor, 2,133.1904 at the ceiling, against 2,133.1904 carried (spread 1.75e-10)",
    "monotone_in_value": true
   }
  ],

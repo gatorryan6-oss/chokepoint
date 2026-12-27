@@ -775,11 +775,11 @@
           }
         },
         "lng": {
-          "value": 109.1,
+          "value": 99.8,
           "src": "giignl_2026",
-          "note": "USA 109.1: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 113.17 Mt (eia_lng_2025).",
+          "note": "USA exported 109.1 Mt in 2025 (85.4 in 2024), ceiling 110.2 [nominal: 2025 plus 17.3 MTPA of trains started in 2025, capped at 110.2 MTPA in service]. Sold to modelled importers 98.7 Mt + spare 1.1 = 99.8 Mt; the 10.2 Mt sold to importers this model leaves out is netted away (giignl_2026: 'Source of LNG imports in 2025' p.9, the trade matrix p.11, 'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried 109.1 Mt, its 2025 exports to everyone.",
           "original": {
-            "value": 109.1,
+            "value": 99.8,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -1003,11 +1003,11 @@
           }
         },
         "lng": {
-          "value": 2.0,
+          "value": 14.0,
           "src": "giignl_2026",
-          "note": "Canada 2.0 (LNG Canada, first cargoes 2025): GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 2.25 Mt (eia_lng_2025).",
+          "note": "Canada exported 2.0 Mt in 2025 (0.0 in 2024), ceiling 14.3 [nominal: 2025 plus 14.0 MTPA of trains started in 2025, capped at 14.3 MTPA in service]. Sold to modelled importers 1.7 Mt + spare 12.3 = 14.0 Mt; the 0.3 Mt sold to importers this model leaves out is netted away (giignl_2026: 'Source of LNG imports in 2025' p.9, the trade matrix p.11, 'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried 2.0 Mt, its 2025 exports to everyone.",
           "original": {
-            "value": 2.0,
+            "value": 14.0,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -1146,11 +1146,11 @@
           }
         },
         "lng": {
-          "value": 0.4,
+          "value": 0.2,
           "src": "giignl_2026",
-          "note": "0.4 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.2 Bcf/d recollection.",
+          "note": "Mexico 0.4 = 0.4 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 0.2 Mt bought from exporters this model leaves out (Peru 0.2), netted at M86.5 so the modelled world trades only with itself. Before M86: 0.4 Mt (giignl_2026, imports not netted).",
           "original": {
-            "value": 0.4,
+            "value": 0.2,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -1290,11 +1290,11 @@
           }
         },
         "lng": {
-          "value": 1.9,
+          "value": 1.6,
           "src": "giignl_2026",
-          "note": "1.9 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.2 Bcf/d recollection.",
+          "note": "Brazil 1.9 = 1.9 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 0.3 Mt bought from exporters this model leaves out (Trinidad & Tobago 0.2, Cameroon 0.1), netted at M86.5 so the modelled world trades only with itself. Before M86: 1.9 Mt (giignl_2026, imports not netted).",
           "original": {
-            "value": 1.9,
+            "value": 1.6,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -1460,11 +1460,11 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 1.0,
+          "value": 0.6,
           "src": "giignl_2026",
-          "note": "1.0 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 0.1 Bcf/d recollection.",
+          "note": "Argentina 1.0 = 1.0 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 0.4 Mt bought from exporters this model leaves out (Trinidad & Tobago 0.4), netted at M86.5 so the modelled world trades only with itself. Before M86: 1.0 Mt (giignl_2026, imports not netted).",
           "original": {
-            "value": 1.0,
+            "value": 0.6,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -1716,12 +1716,12 @@
           }
         },
         "lng": {
-          "value": 75.9979,
-          "src": "derived",
-          "note": "Share of Europe's sourced 2025 LNG imports of 16.9 Bcf/d (eia_lng_2025: +29%, or +3.8 Bcf/d, so 13.1 in 2024). The TOTAL is sourced; this node's 60% share of it is M1's split and stays derived. Was 12.0 Bcf/d before M9.5, when the three European nodes summed to 20.0 and overshot the sourced total by 18%. Europe's LNG imports concentrate in the north-west terminals.",
+          "value": 64.3,
+          "src": "giignl_2026",
+          "note": "France 22.8 + Netherlands 16.9 + Belgium 10.2 + Germany 7.6 + Poland 6.1 + Lithuania 2.4 + Finland 0.9 = 66.9 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 2.6 Mt bought from exporters this model leaves out (Peru 0.7, Equatorial Guinea 0.6, Trinidad & Tobago 0.5, Mauritania 0.3, Congo 0.2, Mexico 0.2, Cameroon 0.1), netted at M86.5 so the modelled world trades only with itself. Before M86: 76.00 Mt (derived).",
           "original": {
-            "value": 10.14,
-            "unit": "bcf_per_day"
+            "value": 64.3,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -1937,12 +1937,12 @@
           }
         },
         "lng": {
-          "value": 37.999,
-          "src": "derived",
-          "note": "Share of Europe's sourced 2025 LNG imports of 16.9 Bcf/d (eia_lng_2025: +29%, or +3.8 Bcf/d, so 13.1 in 2024). The TOTAL is sourced; this node's 30% share of it is M1's split and stays derived. Was 6.0 Bcf/d before M9.5, when the three European nodes summed to 20.0 and overshot the sourced total by 18%.",
+          "value": 35.5,
+          "src": "giignl_2026",
+          "note": "Spain 16.1 + Italy 14.5 + Portugal 3.2 + Greece 2.2 + Croatia 1.6 + Malta 0.2 = 37.8 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 2.3 Mt bought from exporters this model leaves out (Trinidad & Tobago 1.0, Peru 0.4, Congo 0.3, Equatorial Guinea 0.3, Mauritania 0.2, Cameroon 0.1), netted at M86.5 so the modelled world trades only with itself. Before M86: 38.00 Mt (derived).",
           "original": {
-            "value": 5.07,
-            "unit": "bcf_per_day"
+            "value": 35.5,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -2157,11 +2157,11 @@
           }
         },
         "lng": {
-          "value": 3.2,
+          "value": 5.1,
           "src": "giignl_2026",
-          "note": "Norway 3.2 (down 40% on 2024): GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 4.50 Mt (recollection).",
+          "note": "Norway exported 3.2 Mt in 2025 (5.3 in 2024), ceiling 5.3 [observed_peak: best of 2024 and 2025]. Sold to modelled importers 3.0 Mt + spare 2.1 = 5.1 Mt; the 0.0 Mt sold to importers this model leaves out is netted away (giignl_2026: 'Source of LNG imports in 2025' p.9, the trade matrix p.11, 'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried 3.2 Mt, its 2025 exports to everyone.",
           "original": {
-            "value": 3.2,
+            "value": 5.1,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -2331,12 +2331,12 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 12.6663,
-          "src": "derived",
-          "note": "Share of Europe's sourced 2025 LNG imports of 16.9 Bcf/d (eia_lng_2025: +29%, or +3.8 Bcf/d, so 13.1 in 2024). The TOTAL is sourced; this node's 10% share of it is M1's split and stays derived. Was 2.0 Bcf/d before M9.5, when the three European nodes summed to 20.0 and overshot the sourced total by 18%. Was recollection before M9.5; it is now a share of a sourced total.",
+          "value": 9.0,
+          "src": "giignl_2026",
+          "note": "UK 9.6 = 9.6 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 0.6 Mt bought from exporters this model leaves out (Trinidad & Tobago 0.2, Peru 0.2, Equatorial Guinea 0.1, Mexico 0.1), netted at M86.5 so the modelled world trades only with itself. Before M86: 12.67 Mt (derived).",
           "original": {
-            "value": 1.69,
-            "unit": "bcf_per_day"
+            "value": 9.0,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -2591,11 +2591,11 @@
           }
         },
         "lng": {
-          "value": 30.7,
+          "value": 32.9,
           "src": "giignl_2026",
-          "note": "Russia Europe 20.9 + Russia Asia 9.8: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 29.98 Mt (eia_lng_2024).",
+          "note": "Russia Europe exported 20.9 Mt in 2025 (23.4 in 2024), ceiling 23.4 [observed_peak: best of 2024 and 2025]; Russia Asia exported 9.8 Mt in 2025 (9.9 in 2024), ceiling 9.9 [observed_peak: best of 2024 and 2025]. Sold to modelled importers 30.3 Mt + spare 2.6 = 32.9 Mt; the 0.4 Mt sold to importers this model leaves out is netted away (giignl_2026: 'Source of LNG imports in 2025' p.9, the trade matrix p.11, 'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried 30.7 Mt, its 2025 exports to everyone.",
           "original": {
-            "value": 30.7,
+            "value": 32.9,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -2863,11 +2863,11 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 12.0,
+          "value": 10.8,
           "src": "giignl_2026",
-          "note": "12.0 Mt of LNG imported in 2025 (giignl_2026, LNG imports in 2025, p.9, Source GIIGNL/Kpler; world 427.9). Was 1.5 Bcf/d recollection.",
+          "note": "Türkiye 12.0 = 12.0 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 1.2 Mt bought from exporters this model leaves out (Equatorial Guinea 0.4, Cameroon 0.3, Mauritania 0.2, Trinidad & Tobago 0.2, Mozambique 0.1), netted at M86.5 so the modelled world trades only with itself. Before M86: 12.0 Mt (giignl_2026, imports not netted).",
           "original": {
-            "value": 12.0,
+            "value": 10.8,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -3524,11 +3524,11 @@
           }
         },
         "lng": {
-          "value": 5.1,
+          "value": 5.6,
           "src": "giignl_2026",
-          "note": "UAE 5.1: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 5.85 Mt (eia_ies).",
+          "note": "UAE exported 5.1 Mt in 2025 (6.0 in 2024), ceiling 6.0 [observed_peak: best of 2024 and 2025]. Sold to modelled importers 4.7 Mt + spare 0.9 = 5.6 Mt; the 0.3 Mt sold to importers this model leaves out is netted away (giignl_2026: 'Source of LNG imports in 2025' p.9, the trade matrix p.11, 'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried 5.1 Mt, its 2025 exports to everyone.",
           "original": {
-            "value": 5.1,
+            "value": 5.6,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -3670,11 +3670,11 @@
           }
         },
         "lng": {
-          "value": 80.5,
+          "value": 56.6,
           "src": "giignl_2026",
-          "note": "Qatar 80.5: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 79.45 Mt (eia_lng_2025).",
+          "note": "Qatar exported 80.5 Mt in 2025 (78.2 in 2024), ceiling 80.5 [observed_peak: best of 2024 and 2025]. Sold to modelled importers 56.6 Mt + spare 0.0 = 56.6 Mt; the 24.1 Mt sold to importers this model leaves out is netted away (giignl_2026: 'Source of LNG imports in 2025' p.9, the trade matrix p.11, 'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried 80.5 Mt, its 2025 exports to everyone.",
           "original": {
-            "value": 80.5,
+            "value": 56.6,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -3783,11 +3783,11 @@
           }
         },
         "lng": {
-          "value": 11.5,
+          "value": 9.6,
           "src": "giignl_2026",
-          "note": "Oman 11.5: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 11.62 Mt (eia_ies).",
+          "note": "Oman exported 11.5 Mt in 2025 (11.5 in 2024), ceiling 11.5 [observed_peak: best of 2024 and 2025]. Sold to modelled importers 9.6 Mt + spare 0.0 = 9.6 Mt; the 2.1 Mt sold to importers this model leaves out is netted away (giignl_2026: 'Source of LNG imports in 2025' p.9, the trade matrix p.11, 'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried 11.5 Mt, its 2025 exports to everyone.",
           "original": {
-            "value": 11.5,
+            "value": 9.6,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -3897,11 +3897,11 @@
           }
         },
         "lng": {
-          "value": 9.9,
+          "value": 12.5,
           "src": "giignl_2026",
-          "note": "Algeria 9.4 + Egypt 0.5 (gross exports; Egypt is a net importer and its imports stay on the consumption side); Libya is not listed: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 13.49 Mt (recollection).",
+          "note": "Algeria exported 9.4 Mt in 2025 (11.6 in 2024), ceiling 11.6 [observed_peak: best of 2024 and 2025]; Egypt exported 0.5 Mt in 2025 (0.8 in 2024), ceiling 0.8 [observed_peak: best of 2024 and 2025]. Sold to modelled importers 10.0 Mt + spare 2.5 = 12.5 Mt; the 0.2 Mt sold to importers this model leaves out is netted away (giignl_2026: 'Source of LNG imports in 2025' p.9, the trade matrix p.11, 'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried 9.9 Mt, its 2025 exports to everyone.",
           "original": {
-            "value": 9.9,
+            "value": 12.5,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -3926,12 +3926,12 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 8.9938,
-          "src": "eia_lng_2025",
-          "note": "Egypt imported 1.2 Bcf/d in 2025",
+          "value": 8.7,
+          "src": "giignl_2026",
+          "note": "Egypt 9.2 = 9.2 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 0.5 Mt bought from exporters this model leaves out (Mauritania 0.2, Trinidad & Tobago 0.2, Equatorial Guinea 0.1), netted at M86.5 so the modelled world trades only with itself. Before M86: 8.99 Mt (eia_lng_2025).",
           "original": {
-            "value": 1.2,
-            "unit": "bcf_per_day"
+            "value": 8.7,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -4042,11 +4042,11 @@
           }
         },
         "lng": {
-          "value": 19.1,
+          "value": 16.6,
           "src": "giignl_2026",
-          "note": "Nigeria 14.2 + Angola 4.9; Equatorial Guinea 2.8, Cameroon 1.4, Mauritania 1.2 and Congo 0.7 are NOT in this node and are counted as omitted exporters: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 16.79 Mt (eia_ies).",
+          "note": "Nigeria exported 14.2 Mt in 2025 (13.8 in 2024), ceiling 14.2 [observed_peak: best of 2024 and 2025]; Angola exported 4.9 Mt in 2025 (3.7 in 2024), ceiling 4.9 [observed_peak: best of 2024 and 2025]. Sold to modelled importers 16.6 Mt + spare 0.0 = 16.6 Mt; the 2.7 Mt sold to importers this model leaves out is netted away (giignl_2026: 'Source of LNG imports in 2025' p.9, the trade matrix p.11, 'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried 19.1 Mt, its 2025 exports to everyone.",
           "original": {
-            "value": 19.1,
+            "value": 16.6,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -4415,12 +4415,12 @@
           }
         },
         "lng": {
-          "value": 26.4682,
-          "src": "eia_ies",
-          "note": "EIA International Energy Statistics dry natural gas imports, 1,289 Bcf in 2024 / 365. This country has no operating gas import pipeline, so its gas imports are its LNG imports.",
+          "value": 24.0,
+          "src": "giignl_2026",
+          "note": "India 25.3 = 25.3 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 1.3 Mt bought from exporters this model leaves out (Mozambique 0.6, Cameroon 0.4, Equatorial Guinea 0.1, Mauritania 0.1, Mexico 0.1), netted at M86.5 so the modelled world trades only with itself. Before M86: 26.47 Mt (eia_ies).",
           "original": {
-            "value": 3.5315,
-            "unit": "bcf_per_day"
+            "value": 24.0,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -4650,12 +4650,12 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 63.7064,
-          "src": "derived",
-          "note": "eia_lng_2025 reports a 1.5 Bcf/d fall (-15%) in 2025, implying ~8.5",
+          "value": 63.6,
+          "src": "giignl_2026",
+          "note": "China 67.0 = 67.0 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 3.4 Mt bought from exporters this model leaves out (Papua New Guinea 2.4, Trinidad & Tobago 0.3, Equatorial Guinea 0.2, Mozambique 0.2, Peru 0.2, Mauritania 0.1), netted at M86.5 so the modelled world trades only with itself. Before M86: 63.71 Mt (derived).",
           "original": {
-            "value": 8.5,
-            "unit": "bcf_per_day"
+            "value": 63.6,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -4931,12 +4931,12 @@
           "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
         },
         "lng": {
-          "value": 63.7988,
-          "src": "eia_ies",
-          "note": "EIA International Energy Statistics dry natural gas imports, 3,107 Bcf in 2024 / 365. This country has no operating gas import pipeline, so its gas imports are its LNG imports.",
+          "value": 61.4,
+          "src": "giignl_2026",
+          "note": "Japan 65.9 = 65.9 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 4.5 Mt bought from exporters this model leaves out (Papua New Guinea 3.5, Peru 0.6, Equatorial Guinea 0.2, Mozambique 0.2), netted at M86.5 so the modelled world trades only with itself. Before M86: 63.80 Mt (eia_ies).",
           "original": {
-            "value": 8.5123,
-            "unit": "bcf_per_day"
+            "value": 61.4,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -5166,12 +5166,12 @@
           }
         },
         "lng": {
-          "value": 45.7495,
-          "src": "eia_ies",
-          "note": "EIA International Energy Statistics dry natural gas imports, 2,228 Bcf in 2024 / 365. This country has no operating gas import pipeline, so its gas imports are its LNG imports.",
+          "value": 44.5,
+          "src": "giignl_2026",
+          "note": "South Korea 48.7 = 48.7 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 4.2 Mt bought from exporters this model leaves out (Peru 1.1, Trinidad & Tobago 0.9, Mozambique 0.9, Papua New Guinea 0.8, Equatorial Guinea 0.2, Cameroon 0.1, Congo 0.1, Mexico 0.1), netted at M86.5 so the modelled world trades only with itself. Before M86: 45.75 Mt (eia_ies).",
           "original": {
-            "value": 6.1041,
-            "unit": "bcf_per_day"
+            "value": 44.5,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -5382,11 +5382,11 @@
           }
         },
         "lng": {
-          "value": 48.2,
+          "value": 47.7,
           "src": "giignl_2026",
-          "note": "Malaysia 27.3 + Indonesia 15.9 + Brunei 5.0: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 47.97 Mt (eia_ies).",
+          "note": "Malaysia exported 27.3 Mt in 2025 (27.4 in 2024), ceiling 27.4 [observed_peak: best of 2024 and 2025]; Indonesia exported 15.9 Mt in 2025 (16.8 in 2024), ceiling 16.8 [observed_peak: best of 2024 and 2025]; Brunei exported 5.0 Mt in 2025 (4.8 in 2024), ceiling 5.0 [observed_peak: best of 2024 and 2025]. Sold to modelled importers 46.7 Mt + spare 1.0 = 47.7 Mt; the 1.4 Mt sold to importers this model leaves out is netted away (giignl_2026: 'Source of LNG imports in 2025' p.9, the trade matrix p.11, 'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried 48.2 Mt, its 2025 exports to everyone.",
           "original": {
-            "value": 48.2,
+            "value": 47.7,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -5411,12 +5411,12 @@
           }
         },
         "lng": {
-          "value": 29.8296,
-          "src": "eia_ies",
-          "note": "EIA IES dry natural gas imports across this node's countries, 2024: Thailand 1.82 + Singapore 1.36 + Malaysia 0.52 + Philippines 0.16 + Indonesia 0.08 + Vietnam 0.04. Was 1.0 by recollection, which was far too low. TAKEN GROSS ON PURPOSE: some of it is Myanmar pipeline gas into Thailand and some is intra-regional piping to Singapore, so this slightly OVERSTATES LNG demand — the conservative direction, and it is what makes the global reconciliation tie out. The node is a net LNG exporter either way, and for a net exporter only the net reaches the rest of the world.",
+          "value": 23.7,
+          "src": "giignl_2026",
+          "note": "Thailand 10.5 + Singapore 5.7 + Indonesia 5.3 + Malaysia 2.3 + Philippines 1.9 + Vietnam 0.5 = 26.2 Mt received in 2025, net of reloads (giignl_2026, 'LNG Quantities received in 2025', PDF p.11, Source GIIGNL/Kpler; world 427.9), LESS 2.5 Mt bought from exporters this model leaves out (Mozambique 1.2, Cameroon 0.4, Equatorial Guinea 0.4, Congo 0.2, Papua New Guinea 0.2, Trinidad & Tobago 0.1), netted at M86.5 so the modelled world trades only with itself. Before M86: 29.83 Mt (eia_ies).",
           "original": {
-            "value": 3.98,
-            "unit": "bcf_per_day"
+            "value": 23.7,
+            "unit": "million_tonnes_per_year"
           }
         },
         "grain": {
@@ -5527,11 +5527,11 @@
           }
         },
         "lng": {
-          "value": 78.8,
+          "value": 74.5,
           "src": "giignl_2026",
-          "note": "Australia 78.8: GIIGNL Annual Report 2026, 'Source of LNG imports in 2025' (PDF p.9, Source GIIGNL/Kpler), 2025 exports in MT, re-read from the PDF at M84. Was 73.45 Mt (derived).",
+          "note": "Australia exported 78.8 Mt in 2025 (79.2 in 2024), ceiling 82.5 [nominal: 2025 plus 3.7 MTPA of trains started in 2025, capped at 85.8 MTPA in service]. Sold to modelled importers 70.8 Mt + spare 3.7 = 74.5 Mt; the 8.1 Mt sold to importers this model leaves out is netted away (giignl_2026: 'Source of LNG imports in 2025' p.9, the trade matrix p.11, 'Liquefaction plants' pp.17-19; tools/m86_net.py). M84 carried 78.8 Mt, its 2025 exports to everyone.",
           "original": {
-            "value": 78.8,
+            "value": 74.5,
             "unit": "million_tonnes_per_year"
           }
         },

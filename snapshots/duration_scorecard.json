@@ -15,36 +15,36 @@
  "verdicts": {
   "e1_2022_scores_zero": {
    "held": true,
-   "largest_regret": 2.181734905047051,
+   "largest_regret": 2.181734905068879,
    "largest_unmet_mt": 0,
-   "share_of_2026_one_month_short": 0.00026923429507366773
+   "share_of_2026_one_month_short": 0.0002928134200303662
   },
   "e2_exchange_rate_shape": {
    "held": true,
    "ratios": {
-    "1": 2.2373208108659504,
-    "2": 0.9733458477123148
+    "1": 8.276444753358652,
+    "2": 1.0756322693720382
    },
-   "spread": 2.2985877179467047
+   "spread": 7.694492801141509
   },
   "e3_beyond_m65": {
    "held": false,
-   "regret_at_announced_3_belief_3": 8730.603556880917,
-   "regret_at_announced_1_belief_3": 25049.16805698917
+   "regret_at_announced_3_belief_3": 9387.99614265185,
+   "regret_at_announced_1_belief_3": 23261.825328080216
   },
   "e4_sensitivity_carry": {
    "held": false,
    "short_moves": {
-    "spr_carry_+20%": -0.0027613865924034364,
-    "spr_carry_-20%": 0.0028502296114898407
+    "spr_carry_+20%": -0.0012498460158368863,
+    "spr_carry_-20%": 0.0014264699133017533
    },
    "long_moves": {
-    "spr_carry_+20%": 0.06187695671264071,
-    "spr_carry_-20%": -0.06913766653333941
+    "spr_carry_+20%": 0.29093653111368245,
+    "spr_carry_-20%": -0.06224004456909038
    }
   },
   "e5_sensitivity_window": {
-   "held": false,
+   "held": true,
    "sign_flips": []
   }
  },
@@ -56,20 +56,20 @@
      3,
      6
     ],
-    "twin_cost": 39611.15629605552,
+    "twin_cost": 37766.64044322776,
     "twin_unmet_mt": 0,
     "rows": [
      {
       "believed_end": 3,
       "announced": 1,
       "learned_at": 4,
-      "cost": 64660.324353044685,
-      "regret": 25049.16805698917,
-      "unmet_mt": 46.88717195810062,
-      "extra_unmet_mt": 46.88717195810062,
+      "cost": 61028.46577130798,
+      "regret": 23261.825328080216,
+      "unmet_mt": 35.98297776313247,
+      "extra_unmet_mt": 35.98297776313247,
       "extra_unmet_by_commodity": {
        "crude_oil": 29.394640299999935,
-       "lng": 17.492531658100685
+       "lng": 6.5883374631325315
       },
       "bracket_holds": true
      },
@@ -77,13 +77,13 @@
       "believed_end": 4,
       "announced": 1,
       "learned_at": 5,
-      "cost": 56019.48547381435,
-      "regret": 16408.32917775883,
-      "unmet_mt": 31.474616738114953,
-      "extra_unmet_mt": 31.474616738114953,
+      "cost": 53061.357181153886,
+      "regret": 15294.716737926123,
+      "unmet_mt": 23.422597997102994,
+      "extra_unmet_mt": 23.422597997102994,
       "extra_unmet_by_commodity": {
        "crude_oil": 19.59642686666662,
-       "lng": 11.878189871448335
+       "lng": 3.8261711304363746
       },
       "bracket_holds": true
      },
@@ -91,13 +91,13 @@
       "believed_end": 5,
       "announced": 1,
       "learned_at": 6,
-      "cost": 47714.63696314544,
-      "regret": 8103.480667089927,
-      "unmet_mt": 16.208301152246456,
-      "extra_unmet_mt": 16.208301152246456,
+      "cost": 45217.57935457487,
+      "regret": 7450.938911347104,
+      "unmet_mt": 10.948326476631848,
+      "extra_unmet_mt": 10.948326476631848,
       "extra_unmet_by_commodity": {
        "crude_oil": 9.798213433333347,
-       "lng": 6.410087718913108
+       "lng": 1.150113043298501
       },
       "bracket_holds": true
      },
@@ -105,78 +105,66 @@
       "believed_end": 7,
       "announced": 1,
       "learned_at": 7,
-      "cost": 40128.3749285606,
-      "regret": 517.2186325050861,
-      "unmet_mt": 2.1488504999999183,
-      "extra_unmet_mt": 2.1488504999999183,
-      "extra_unmet_by_commodity": {
-       "lng": 2.1488504999999183
-      },
+      "cost": 38185.17792593934,
+      "regret": 418.53748271157383,
+      "unmet_mt": 0,
+      "extra_unmet_mt": 0,
+      "extra_unmet_by_commodity": {},
       "bracket_holds": true
      },
      {
       "believed_end": 8,
       "announced": 1,
       "learned_at": 7,
-      "cost": 41114.472539144925,
-      "regret": 1503.316243089408,
-      "unmet_mt": 7.308430599999905,
-      "extra_unmet_mt": 7.308430599999905,
-      "extra_unmet_by_commodity": {
-       "lng": 7.308430599999905
-      },
+      "cost": 38628.6802464559,
+      "regret": 862.0398032281373,
+      "unmet_mt": 0,
+      "extra_unmet_mt": 0,
+      "extra_unmet_by_commodity": {},
       "bracket_holds": true
      },
      {
       "believed_end": 9,
       "announced": 1,
       "learned_at": 7,
-      "cost": 41869.57971572252,
-      "regret": 2258.4234196670004,
-      "unmet_mt": 10.94283333333333,
-      "extra_unmet_mt": 10.94283333333333,
-      "extra_unmet_by_commodity": {
-       "lng": 10.94283333333333
-      },
+      "cost": 38758.136675661066,
+      "regret": 991.4962324333028,
+      "unmet_mt": 0,
+      "extra_unmet_mt": 0,
+      "extra_unmet_by_commodity": {},
       "bracket_holds": true
      },
      {
       "believed_end": 10,
       "announced": 1,
       "learned_at": 7,
-      "cost": 41869.57959006447,
-      "regret": 2258.423294008957,
-      "unmet_mt": 10.94283333333333,
-      "extra_unmet_mt": 10.94283333333333,
-      "extra_unmet_by_commodity": {
-       "lng": 10.94283333333333
-      },
+      "cost": 38758.13655000309,
+      "regret": 991.4961067753247,
+      "unmet_mt": 0,
+      "extra_unmet_mt": 0,
+      "extra_unmet_by_commodity": {},
       "bracket_holds": true
      },
      {
       "believed_end": 11,
       "announced": 1,
       "learned_at": 7,
-      "cost": 41869.57959006459,
-      "regret": 2258.4232940090733,
-      "unmet_mt": 10.94283333333333,
-      "extra_unmet_mt": 10.94283333333333,
-      "extra_unmet_by_commodity": {
-       "lng": 10.94283333333333
-      },
+      "cost": 38758.13655000314,
+      "regret": 991.4961067753757,
+      "unmet_mt": 0,
+      "extra_unmet_mt": 0,
+      "extra_unmet_by_commodity": {},
       "bracket_holds": true
      },
      {
       "believed_end": 12,
       "announced": 1,
       "learned_at": 7,
-      "cost": 43593.40416767352,
-      "regret": 3982.247871618005,
-      "unmet_mt": 15.185499137195011,
-      "extra_unmet_mt": 15.185499137195011,
-      "extra_unmet_by_commodity": {
-       "lng": 15.185499137195011
-      },
+      "cost": 38758.13655000317,
+      "regret": 991.4961067754048,
+      "unmet_mt": 0,
+      "extra_unmet_mt": 0,
+      "extra_unmet_by_commodity": {},
       "bracket_holds": true
      }
     ]
@@ -187,20 +175,20 @@
      3,
      6
     ],
-    "twin_cost": 43233.11371571258,
-    "twin_unmet_mt": 17.268803755180585,
+    "twin_cost": 38666.89881124587,
+    "twin_unmet_mt": 2.743723906066965,
     "rows": [
      {
       "believed_end": 3,
       "announced": 2,
       "learned_at": 4,
-      "cost": 65006.227870512485,
-      "regret": 21773.114154799907,
-      "unmet_mt": 46.88717195810062,
-      "extra_unmet_mt": 29.61836820292004,
+      "cost": 61114.319557172654,
+      "regret": 22447.420745926785,
+      "unmet_mt": 35.98297776313247,
+      "extra_unmet_mt": 33.2392538570655,
       "extra_unmet_by_commodity": {
        "crude_oil": 29.394640299999935,
-       "lng": 0.2237279029200998
+       "lng": 3.8446135570655664
       },
       "bracket_holds": true
      },
@@ -208,13 +196,13 @@
       "believed_end": 4,
       "announced": 2,
       "learned_at": 5,
-      "cost": 56656.775773268746,
-      "regret": 13423.662057556168,
-      "unmet_mt": 31.474616738114953,
-      "extra_unmet_mt": 14.205812982934368,
+      "cost": 53301.64350225202,
+      "regret": 14634.744691006155,
+      "unmet_mt": 23.422597997102994,
+      "extra_unmet_mt": 20.67887409103603,
       "extra_unmet_by_commodity": {
        "crude_oil": 19.59642686666662,
-       "lng": -5.39061388373225
+       "lng": 1.0824472243694094
       },
       "bracket_holds": true
      },
@@ -222,13 +210,13 @@
       "believed_end": 5,
       "announced": 2,
       "learned_at": 6,
-      "cost": 48630.06262614555,
-      "regret": 5396.94891043297,
-      "unmet_mt": 17.268803755180578,
-      "extra_unmet_mt": -7.105427357601002e-15,
+      "cost": 45568.585822073976,
+      "regret": 6901.687010828107,
+      "unmet_mt": 10.948326476631848,
+      "extra_unmet_mt": 8.204602570564884,
       "extra_unmet_by_commodity": {
        "crude_oil": 9.798213433333347,
-       "lng": -9.798213433333355
+       "lng": -1.5936108627684642
       },
       "bracket_holds": true
      },
@@ -236,13 +224,13 @@
       "believed_end": 7,
       "announced": 2,
       "learned_at": 7,
-      "cost": 44828.944233391405,
-      "regret": 1595.8305176788272,
-      "unmet_mt": 23.016379688513897,
-      "extra_unmet_mt": 5.747575933333312,
+      "cost": 40257.1181358817,
+      "regret": 1590.2193246358293,
+      "unmet_mt": 8.491299839400268,
+      "extra_unmet_mt": 5.747575933333303,
       "extra_unmet_by_commodity": {
        "crude_oil": 0.7486380000000022,
-       "lng": 4.998937933333309
+       "lng": 4.998937933333302
       },
       "bracket_holds": true
      },
@@ -250,13 +238,13 @@
       "believed_end": 8,
       "announced": 2,
       "learned_at": 7,
-      "cost": 46998.882289650195,
-      "regret": 3765.7685739376175,
-      "unmet_mt": 25.916167788513896,
-      "extra_unmet_mt": 8.64736403333331,
+      "cost": 42427.05619214053,
+      "regret": 3760.157380894663,
+      "unmet_mt": 11.391087939400267,
+      "extra_unmet_mt": 8.647364033333302,
       "extra_unmet_by_commodity": {
        "crude_oil": 3.6484261,
-       "lng": 4.998937933333309
+       "lng": 4.998937933333302
       },
       "bracket_holds": true
      },
@@ -264,13 +252,13 @@
       "believed_end": 9,
       "announced": 2,
       "learned_at": 7,
-      "cost": 47244.46353642555,
-      "regret": 4011.349820712974,
-      "unmet_mt": 26.243316805180562,
-      "extra_unmet_mt": 8.974513049999977,
+      "cost": 42672.6374389158,
+      "regret": 4005.7386276699326,
+      "unmet_mt": 11.718236956066933,
+      "extra_unmet_mt": 8.974513049999969,
       "extra_unmet_by_commodity": {
        "crude_oil": 3.9755751166666666,
-       "lng": 4.998937933333309
+       "lng": 4.998937933333302
       },
       "bracket_holds": true
      }
@@ -282,20 +270,20 @@
      3,
      6
     ],
-    "twin_cost": 56468.81199373867,
-    "twin_unmet_mt": 40.00123251209307,
+    "twin_cost": 51985.92070062495,
+    "twin_unmet_mt": 26.253921754680906,
     "rows": [
      {
       "believed_end": 3,
       "announced": 3,
       "learned_at": 4,
-      "cost": 65199.41555061959,
-      "regret": 8730.603556880917,
-      "unmet_mt": 46.88717195810062,
-      "extra_unmet_mt": 6.885939446007555,
+      "cost": 61373.9168432768,
+      "regret": 9387.99614265185,
+      "unmet_mt": 35.98297776313247,
+      "extra_unmet_mt": 9.729056008451561,
       "extra_unmet_by_commodity": {
        "crude_oil": 13.66698656666664,
-       "lng": -6.7810471206590925
+       "lng": -3.93793055821508
       },
       "bracket_holds": true
      },
@@ -303,13 +291,13 @@
       "believed_end": 4,
       "announced": 3,
       "learned_at": 5,
-      "cost": 58472.804464322864,
-      "regret": 2003.9924705841913,
-      "unmet_mt": 40.00123251209308,
-      "extra_unmet_mt": 1.4210854715202004e-14,
+      "cost": 54116.16777547304,
+      "regret": 2130.247074848092,
+      "unmet_mt": 26.25392175468091,
+      "extra_unmet_mt": 3.552713678800501e-15,
       "extra_unmet_by_commodity": {
        "crude_oil": 3.868773133333324,
-       "lng": -3.8687731333333097
+       "lng": -3.8687731333333204
       },
       "bracket_holds": true
      },
@@ -317,13 +305,13 @@
       "believed_end": 5,
       "announced": 3,
       "learned_at": 6,
-      "cost": 56474.680806686345,
-      "regret": 5.868812947672268,
-      "unmet_mt": 40.00123251209311,
-      "extra_unmet_mt": 4.263256414560601e-14,
+      "cost": 51991.78951357259,
+      "regret": 5.868812947643164,
+      "unmet_mt": 26.253921754680952,
+      "extra_unmet_mt": 4.618527782440651e-14,
       "extra_unmet_by_commodity": {
        "crude_oil": 4.618527782440651e-14,
-       "lng": -3.552713678800501e-15
+       "lng": 0.0
       },
       "bracket_holds": true
      },
@@ -331,13 +319,13 @@
       "believed_end": 7,
       "announced": 3,
       "learned_at": 7,
-      "cost": 56715.661662681465,
-      "regret": 246.84966894279205,
-      "unmet_mt": 40.328381528759735,
-      "extra_unmet_mt": 0.3271490166666666,
+      "cost": 52232.77036956772,
+      "regret": 246.84966894277022,
+      "unmet_mt": 26.58107077134756,
+      "extra_unmet_mt": 0.3271490166666524,
       "extra_unmet_by_commodity": {
        "crude_oil": 0.3271490166666524,
-       "lng": 7.105427357601002e-15
+       "lng": 0.0
       },
       "bracket_holds": true
      },
@@ -345,13 +333,13 @@
       "believed_end": 8,
       "announced": 3,
       "learned_at": 7,
-      "cost": 56715.661662681465,
-      "regret": 246.84966894279205,
-      "unmet_mt": 40.328381528759735,
-      "extra_unmet_mt": 0.3271490166666666,
+      "cost": 52232.77036956772,
+      "regret": 246.84966894277022,
+      "unmet_mt": 26.58107077134756,
+      "extra_unmet_mt": 0.3271490166666524,
       "extra_unmet_by_commodity": {
        "crude_oil": 0.3271490166666524,
-       "lng": 7.105427357601002e-15
+       "lng": 0.0
       },
       "bracket_holds": true
      },
@@ -359,13 +347,13 @@
       "believed_end": 9,
       "announced": 3,
       "learned_at": 7,
-      "cost": 56715.661662681465,
-      "regret": 246.84966894279205,
-      "unmet_mt": 40.328381528759735,
-      "extra_unmet_mt": 0.3271490166666666,
+      "cost": 52232.77036956772,
+      "regret": 246.84966894277022,
+      "unmet_mt": 26.58107077134756,
+      "extra_unmet_mt": 0.3271490166666524,
       "extra_unmet_by_commodity": {
        "crude_oil": 0.3271490166666524,
-       "lng": 7.105427357601002e-15
+       "lng": 0.0
       },
       "bracket_holds": true
      }
@@ -374,11 +362,11 @@
   },
   "headline": {
    "true_end": 6,
-   "one_month_short": 8103.480667089927,
-   "one_month_long": 517.2186325050861,
-   "asymmetry": 15.667418298218868,
-   "short_extra_unmet_mt": 16.208301152246456,
-   "long_extra_unmet_mt": 2.1488504999999183
+   "one_month_short": 7450.938911347104,
+   "one_month_long": 418.53748271157383,
+   "asymmetry": 17.802321701451433,
+   "short_extra_unmet_mt": 10.948326476631848,
+   "long_extra_unmet_mt": 0
   }
  },
  "spr_2022": {
@@ -391,15 +379,15 @@
      3,
      12
     ],
-    "twin_cost": 38204.279388316754,
+    "twin_cost": 37587.34543177627,
     "twin_unmet_mt": 0,
     "rows": [
      {
       "believed_end": 3,
       "announced": 1,
       "learned_at": 4,
-      "cost": 38206.053714821785,
-      "regret": 1.7743265050303307,
+      "cost": 37589.11975828133,
+      "regret": 1.7743265050594346,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -409,8 +397,8 @@
       "believed_end": 4,
       "announced": 1,
       "learned_at": 5,
-      "cost": 38206.4611232218,
-      "regret": 2.181734905047051,
+      "cost": 37589.52716668134,
+      "regret": 2.181734905068879,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -420,8 +408,8 @@
       "believed_end": 5,
       "announced": 1,
       "learned_at": 6,
-      "cost": 38204.279388316776,
-      "regret": 2.1827872842550278e-11,
+      "cost": 37587.3454317763,
+      "regret": 2.9103830456733704e-11,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -431,8 +419,8 @@
       "believed_end": 6,
       "announced": 1,
       "learned_at": 7,
-      "cost": 38204.30304769114,
-      "regret": 0.023659374382987153,
+      "cost": 37587.36909115067,
+      "regret": 0.023659374397539068,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -442,8 +430,8 @@
       "believed_end": 7,
       "announced": 1,
       "learned_at": 8,
-      "cost": 38204.30304769112,
-      "regret": 0.023659374368435238,
+      "cost": 37587.36909115066,
+      "regret": 0.023659374382987153,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -453,8 +441,8 @@
       "believed_end": 8,
       "announced": 1,
       "learned_at": 9,
-      "cost": 38204.303047691115,
-      "regret": 0.02365937436115928,
+      "cost": 37587.36909115062,
+      "regret": 0.023659374346607365,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -464,8 +452,8 @@
       "believed_end": 9,
       "announced": 1,
       "learned_at": 10,
-      "cost": 38204.303047691115,
-      "regret": 0.02365937436115928,
+      "cost": 37587.36909115061,
+      "regret": 0.023659374339331407,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -475,8 +463,8 @@
       "believed_end": 10,
       "announced": 1,
       "learned_at": 11,
-      "cost": 38204.30304769111,
-      "regret": 0.023659374353883322,
+      "cost": 37587.36909115061,
+      "regret": 0.023659374339331407,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -486,8 +474,8 @@
       "believed_end": 11,
       "announced": 1,
       "learned_at": 12,
-      "cost": 38204.2793883167,
-      "regret": -5.093170329928398e-11,
+      "cost": 37587.345431776244,
+      "regret": -2.9103830456733704e-11,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -501,15 +489,15 @@
      3,
      12
     ],
-    "twin_cost": 38204.279388316776,
+    "twin_cost": 37587.345431776346,
     "twin_unmet_mt": 0,
     "rows": [
      {
       "believed_end": 3,
       "announced": 3,
       "learned_at": 4,
-      "cost": 38206.053714821785,
-      "regret": 1.7743265050085029,
+      "cost": 37589.11975828135,
+      "regret": 1.774326505001227,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -519,8 +507,8 @@
       "believed_end": 4,
       "announced": 3,
       "learned_at": 5,
-      "cost": 38206.46112322179,
-      "regret": 2.1817349050106714,
+      "cost": 37589.52716668134,
+      "regret": 2.1817349049961194,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -530,8 +518,8 @@
       "believed_end": 5,
       "announced": 3,
       "learned_at": 6,
-      "cost": 38204.279388316776,
-      "regret": 0.0,
+      "cost": 37587.34543177631,
+      "regret": -3.637978807091713e-11,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -541,8 +529,8 @@
       "believed_end": 6,
       "announced": 3,
       "learned_at": 7,
-      "cost": 38204.30304769112,
-      "regret": 0.023659374346607365,
+      "cost": 37587.369091150664,
+      "regret": 0.023659374317503534,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -552,8 +540,8 @@
       "believed_end": 7,
       "announced": 3,
       "learned_at": 8,
-      "cost": 38204.30304769113,
-      "regret": 0.023659374353883322,
+      "cost": 37587.369091150664,
+      "regret": 0.023659374317503534,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -563,8 +551,8 @@
       "believed_end": 8,
       "announced": 3,
       "learned_at": 9,
-      "cost": 38204.30304769112,
-      "regret": 0.023659374346607365,
+      "cost": 37587.369091150664,
+      "regret": 0.023659374317503534,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -574,8 +562,8 @@
       "believed_end": 9,
       "announced": 3,
       "learned_at": 10,
-      "cost": 38204.30304769112,
-      "regret": 0.023659374346607365,
+      "cost": 37587.369091150664,
+      "regret": 0.023659374317503534,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -585,8 +573,8 @@
       "believed_end": 10,
       "announced": 3,
       "learned_at": 11,
-      "cost": 38204.30304769112,
-      "regret": 0.023659374346607365,
+      "cost": 37587.36909115064,
+      "regret": 0.02365937429567566,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -596,8 +584,8 @@
       "believed_end": 11,
       "announced": 3,
       "learned_at": 12,
-      "cost": 38204.279388316754,
-      "regret": -2.1827872842550278e-11,
+      "cost": 37587.34543177628,
+      "regret": -6.548361852765083e-11,
       "unmet_mt": 0,
       "extra_unmet_mt": 0,
       "extra_unmet_by_commodity": {},
@@ -606,13 +594,13 @@
     ]
    }
   },
-  "largest_regret": 2.181734905047051,
+  "largest_regret": 2.181734905068879,
   "largest_unmet_mt": 0
  },
  "like_with_like_pair": {
   "believed_end": 7,
-  "regret_against_the_same_true_window_twin": 517.2186325050861,
-  "difference_against_the_BELIEVED_window_foresight": -981.6811620338049,
+  "regret_against_the_same_true_window_twin": 418.53748271157383,
+  "difference_against_the_BELIEVED_window_foresight": -424.22363804282213,
   "note": "The second figure is NOT a worse estimate of the first; it compares two different events. It is NEGATIVE \u2014 it says being wrong is cheaper than knowing \u2014 which the theorem forbids of the honest twin. A test keeps the two apart."
  },
  "exchange_rate": {
@@ -621,89 +609,89 @@
   "onset_curve": {
    "1": {
     "months_of_onset_warning_lost": 1,
-    "regret": 3621.9573999999993,
-    "unmet_mt": 17.2688
+    "regret": 900.2584000000061,
+    "unmet_mt": 2.7437
    },
    "2": {
     "months_of_onset_warning_lost": 2,
-    "regret": 16857.655699999996,
-    "unmet_mt": 40.0012
+    "regret": 14219.280300000006,
+    "unmet_mt": 26.2539
    }
   },
   "continuation_curve": {
    "3": {
     "months_of_continuation_warning_lost": 3,
-    "regret": 25049.16805698917,
-    "unmet_mt": 46.88717195810062
+    "regret": 23261.825328080216,
+    "unmet_mt": 35.98297776313247
    },
    "2": {
     "months_of_continuation_warning_lost": 2,
-    "regret": 16408.32917775883,
-    "unmet_mt": 31.474616738114953
+    "regret": 15294.716737926123,
+    "unmet_mt": 23.422597997102994
    },
    "1": {
     "months_of_continuation_warning_lost": 1,
-    "regret": 8103.480667089927,
-    "unmet_mt": 16.208301152246456
+    "regret": 7450.938911347104,
+    "unmet_mt": 10.948326476631848
    }
   },
   "cost_ratio_continuation_over_onset_by_months_lost": {
-   "1": 2.2373208108659504,
-   "2": 0.9733458477123148
+   "1": 8.276444753358652,
+   "2": 1.0756322693720382
   },
   "months_of_continuation_warning_equal_to_onset_months": {
-   "1": 0.446963169136639,
-   "2": 2.052000335675879
+   "1": 0.12082482633550977,
+   "2": 1.8628930520849343
   },
-  "ratio_spread_across_read_points": 2.2985877179467047,
+  "ratio_spread_across_read_points": 7.694492801141509,
   "admits_one_number": false,
   "m36_source": "snapshots/foresight_scorecard.json, cross-checked against this run's solves to 1e-3"
  },
  "sensitivity": {
   "base": {
    "true_end": 6,
-   "one_month_short": 8103.480667089927,
-   "one_month_long": 517.2186325050861,
-   "asymmetry": 15.667418298218868,
-   "short_extra_unmet_mt": 16.208301152246456,
-   "long_extra_unmet_mt": 2.1488504999999183
+   "one_month_short": 7450.938911347104,
+   "one_month_long": 418.53748271157383,
+   "asymmetry": 17.802321701451433,
+   "short_extra_unmet_mt": 10.948326476631848,
+   "long_extra_unmet_mt": 0
   },
   "cases": {
    "spr_carry_+20%": {
     "true_end": 6,
-    "one_month_short": 8081.103824224025,
-    "one_month_long": 549.2225474395746,
-    "asymmetry": 14.713714616956995,
-    "short_extra_unmet_mt": 16.208301152246456,
-    "long_extra_unmet_mt": 2.1488504999999183
+    "one_month_short": 7441.626385034513,
+    "one_month_long": 540.305326072732,
+    "asymmetry": 13.773002089623628,
+    "short_extra_unmet_mt": 10.948326476631848,
+    "long_extra_unmet_mt": 0
    },
    "spr_carry_-20%": {
     "true_end": 6,
-    "one_month_short": 8126.577447643402,
-    "one_month_long": 481.45934316611965,
-    "asymmetry": 16.87905232911735,
-    "short_extra_unmet_mt": 16.208301152246456,
-    "long_extra_unmet_mt": 2.148850499999911
+    "one_month_short": 7461.567451529991,
+    "one_month_long": 392.48769113377057,
+    "asymmetry": 19.01095912072026,
+    "short_extra_unmet_mt": 10.948326476631848,
+    "long_extra_unmet_mt": 0
    },
    "window_-1_month": {
     "true_end": 5,
-    "one_month_short": 8304.848510668919,
-    "one_month_long": 246.7098487435942,
-    "asymmetry": 33.66241174789968,
-    "short_extra_unmet_mt": 15.266315585868515,
+    "one_month_short": 7843.777826579055,
+    "one_month_long": 228.26716621941887,
+    "asymmetry": 34.36226925005642,
+    "short_extra_unmet_mt": 12.474271520471179,
     "long_extra_unmet_mt": 0
    },
    "window_+1_month": {
     "true_end": 7,
-    "one_month_short": 7760.742503643043,
-    "one_month_long": 1888.3508001869122,
-    "asymmetry": 4.109799144774833,
-    "short_extra_unmet_mt": 14.78269626666671,
-    "long_extra_unmet_mt": 11.045563433333315
+    "one_month_short": 7646.902140494683,
+    "one_month_long": 352.0440392051969,
+    "asymmetry": 21.72143620939854,
+    "short_extra_unmet_mt": 13.202113607375686,
+    "long_extra_unmet_mt": 0
    }
   },
   "sign_flips": []
  },
  "bracket_holds_everywhere": true,
- "seconds": 104.2
+ "seconds": 113.4
 }

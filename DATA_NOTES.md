@@ -9614,3 +9614,77 @@ Staged in `data/m85_staging/sources.json`; neither figure is in
   extraction, so only subtotals that add up are used.
 - **Not retrieved**: METI's weekly LNG inventory survey of the main power
   utilities. The Argus page refused the fetch. Nothing from it is used.
+
+
+## M86 / M86.5 — Sourcing pass 10: one table for both sides of the LNG ledger, netted (2026-12-27)
+
+**What was consulted.** GIIGNL, *The LNG Industry: GIIGNL Annual Report
+2026*, the PDF fetched at M84 and staged as text. Three things were read
+from it this round, all by position and all checked against the report's
+own row and column sums: the trade matrix "Quantities (in MT) received in
+2025 by the importing countries from the exporting countries"
+(`data/m86_staging/giignl_matrix.json`, built by `tools/m86_matrix.py`
+from the per-glyph positions in `giignl_tokens.json`); the 2024 export
+figures printed beside the 2025 ones; and the liquefaction plant list
+with each train's nominal capacity and start year
+(`data/m86_staging/giignl_capacity.json`). Nothing here is recollection.
+
+**Why a second cut (M86.5).** M86's first cut moved the thirteen import
+figures onto the matrix and left the M84 production figures alone. That
+left 26.2 Mt of supply slack that no source described: each exporter's
+figure still included what it sells to countries the model leaves out,
+while each importer's figure included what it buys from exporters the
+model leaves out. The two omissions did not cancel. Ten of fifteen
+committed predictions held and fifteen tests failed; that cut's record is
+kept at `snapshots/pre_m86/naive_ledger_hardening.json`. The human chose
+to fix the supply side properly.
+
+**The netting (`tools/m86_net.py` -> `data/m86_staging/giignl_net.json`).**
+The modelled LNG world is CLOSED, cell by cell from the one table:
+
+    demand(importer)     = its 2025 imports - what it bought from omitted exporters
+    production(exporter) = what it sold to modelled importers + its spare
+    slack                = the sourced spare, and nothing else
+
+Supply 374.9 Mt, demand 347.9 Mt, slack 27.0, of which sourced spare 26.2
+and 0.8 is reloads plus 0.1 of cell rounding. Two tests hold the ledger to
+the staged table and a third requires the slack to BE the spare.
+
+**The ceiling rule, one rule for every exporter.**
+
+    ceiling = max( best of 2024 and 2025 exports               [observed_peak]
+                 , 2025 exports + nominal capacity of trains
+                   that started in 2025, capped at the nominal
+                   capacity in service at end 2025              [nominal] )
+    spare   = ceiling - 2025 exports
+
+Nameplate alone was REJECTED as a measure of spare: Algeria's plants are
+rated 25.3 MTPA and exported 9.4, Egypt's 12.2 and exported 0.5, and the
+report itself blames feedgas. Qatar exported 80.5 against a 77.0
+nameplate. So nameplate enters only for trains that started during 2025
+(United States: Corpus Christi Stage III T1-T4 and Plaquemines; Canada:
+LNG Canada T1 and T2; Australia: Darwin), where 2025 exports understate
+what the plant can now do. Spare by exporter: canada 12.3, australia 3.7,
+russia 2.6, north_africa 2.5, norway 2.1, united_states 1.1,
+southeast_asia 1.0, uae 0.9, qatar / oman / west_africa 0.0.
+**This rule is the builder's and the human can overrule it.** Canada's
+12.3 Mt is the largest single judgement in it: two trains that started in
+mid and late 2025 are credited at full nameplate.
+
+**That the sourced spare (26.2) equals the first cut's accidental slack
+(26.2) is a coincidence.** The two are sums of different things.
+
+**Stated limits.**
+- A nation's modelled LNG demand is now its purchases from MODELLED
+  exporters, not its whole use. Every days-of-cover figure scales with
+  it: south_korea's nine-day mandate is 1.097 Mt (was 1.128). JODI's
+  observed stock levels are NOT rescaled.
+- Qatar's modelled production is 56.6 Mt against 80.5 exported, because
+  24.1 Mt went to importers the model omits. A Hormuz event therefore
+  threatens less LNG than the real one did, and the model's LNG falls
+  100.0% through the strait against an observed 93.2%.
+- The model's japan still buys no Gulf LNG (australia, canada, russia);
+  the matrix has the real one taking 7.1 Mt. That is Phase 19's subject
+  and is untouched here.
+- The world-total disagreement M84 left open (GIIGNL 427.9, EIA about
+  422) is CLOSED for LNG: both sides now read GIIGNL.

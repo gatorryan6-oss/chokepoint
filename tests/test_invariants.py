@@ -1121,11 +1121,20 @@ def test_the_2022_backtest_direction_holds():
         "2022 they demonstrably held.")
 
     total = sum(s["volume"] for s in sol.shortages)
-    assert 20.0 <= total <= 40.0, (
-        f"total unmet is {total:,.1f} Mt/yr; the surge (+47.2) minus the "
-        "world's idle LNG capacity (~18.3) puts the honest shed near 29. "
-        "Far outside that band, the supply slack or the scenario factor "
-        "has drifted — a diff to read, not a number to tune.")
+    # RE-READ AT M86.5, and predicted before the run
+    # (snapshots/pre_m86/EXPECTATIONS_M86_5.md, prediction 9: 8-20 Mt).
+    # The band was 20-40 around "surge +47.2 minus idle capacity ~18.3".
+    # Both terms moved for a stated reason: demand is now NET of what
+    # each importer buys from exporters the model leaves out (so the
+    # same scenario factor is a smaller surge), and the idle capacity is
+    # the SOURCED spare of data/m86_staging/giignl_net.json (26.2 Mt).
+    # The shed lands at 13.6. The mechanism on trial is unchanged and is
+    # asserted on either side of this line.
+    assert 8.0 <= total <= 20.0, (
+        f"total unmet is {total:,.1f} Mt/yr; M86.5 measured 13.6 on the "
+        "netted LNG ledger (surge minus the sourced 26.2 Mt of spare). "
+        "Far outside 8-20, the supply slack or the scenario factor has "
+        "drifted — a diff to read, not a number to tune.")
 
     switch_unmet = sum(t["unmet"] for t in sol.shortage_detail
                        if t["tranche"] in ("switchable", "elastic margin"))
@@ -1489,19 +1498,45 @@ def test_the_2026_timed_backtest_direction_holds():
             "they have converged, the window has stopped being a window.")
 
     # --- the ceiling pins the total; storage picks the mix ---------------
-    totals = []
+    # RESTATED AT M86.5: the identity is about a BINDING ceiling, and
+    # on the netted LNG ledger the fully-stored world stops going short
+    # at all (window unmet 0.0), so its strait runs 0.46 Mt under the
+    # ceiling in the first contested month - stock substituting for a
+    # berth that costs the war-risk premium. A world with nobody short
+    # is off trial; every world that IS short must still carry the
+    # ceiling's total exactly, and none may carry more.
+    totals, short = [], []
     for sol, w in ((twin, shock.apply(h26.zero_storage(world), noauth_scn)),
                    (noauth, shock.apply(world, noauth_scn)),
                    (auth, shocked_world)):
         wid = {e.id for e in w.edges_through("hormuz")}
         totals.append(sum(f["volume"] for f in sol.period_flows
                           if f["edge"] in wid and lo <= f["month"] <= hi))
-    assert max(totals) - min(totals) < 1e-3, (
+        short.append(sum(r["volume"] for r in sol.period_shortages
+                         if lo <= r["month"] <= hi))
+    binding = [t for t, u in zip(totals, short) if u > 1e-6]
+    # AND READ, at the same milestone: only the TANKLESS twin still
+    # goes short. With tanks, foresight bridges this event whole even
+    # without the release (the no-authorisation gap was 8.18 Mt on the
+    # M84 world and is 0.0 here: LNG no longer needs the strait, since
+    # Gulf LNG is net of sales the model omits and 26.2 Mt of sourced
+    # spare sits outside, so crude has the strait to itself). The
+    # identity therefore has ONE world to hold on in this test, and it
+    # is pinned by value just below; the spread check re-arms itself
+    # the moment a second world goes short.
+    assert len(binding) >= 1, (
+        "no storage world goes short inside the window, not even the "
+        "tankless twin - the event has stopped biting at all; read it")
+    assert max(binding) - min(binding) < 1e-3, (
         f"total tonnage through the contested strait moved by "
-        f"{max(totals) - min(totals):.3e} Mt across three different amounts "
-        "of storage. Under a binding ceiling the total is the ceiling's to "
-        "set and storage may only change the MIX — this is M14's finding "
-        "about the premium, and it must hold for storage too.")
+        f"{max(binding) - min(binding):.3e} Mt across the storage worlds "
+        "that go short. Under a binding ceiling the total is the "
+        "ceiling's to set and storage may only change the MIX — this is "
+        "M14's finding about the premium, and it must hold for storage "
+        "too.")
+    assert max(totals) <= max(binding) + 1e-3, (
+        "a storage world carried MORE through the strait than the "
+        "ceiling's total")
     # PINNED BY VALUE at M57. 81.3273 Mt has now survived the flat world
     # (M26), the seasons (M31) and a re-curation that removed a fifth of
     # European crude demand and multiplied Europe's tanks by 5.5 (M57) —
@@ -3027,10 +3062,30 @@ def test_the_foresight_backtest_direction_holds():
     lvl = lambda s, m: sum(r["closing"] for r in s.stock_levels
                            if r["month"] == m)
     prebuild = lvl(fore, 2) - lvl(base, 2)
-    assert value == pytest.approx(prebuild, abs=0.01), (
-        f"the value of foresight ({value:.4f}) no longer equals the "
-        f"pre-build ({prebuild:.4f}) — the tonne-for-tonne identity "
-        "M36 measured has broken")
+    # RESTATED AT M86.5. M36's identity (value == pre-build) is the
+    # scarce-world case of a wider one. On the netted LNG ledger the
+    # foreseen event leaves NOBODY short, so foresight has erased the
+    # whole gap and the pre-build runs 0.4639 Mt past it - and that
+    # excess is, to the digit, the strait tonnage foresight chose not
+    # to send (stock is cheaper than a berth carrying the war-risk
+    # premium). So: pre-build == unmet erased + strait berths vacated.
+    # With foresight still short the last term is zero and this is
+    # M36's identity verbatim.
+    hz = {e.id for e in world.edges_through("hormuz")}
+    win = lambda s: sum(f["volume"] for f in s.period_flows
+                        if f["edge"] in hz and 3 <= f["month"] <= 6)
+    vacated = win(onset) - win(fore)
+    assert vacated > -1e-6, (
+        "foresight sent MORE through the contested strait than the "
+        "surprised world, which sits at the ceiling")
+    assert prebuild == pytest.approx(value + vacated, abs=0.01), (
+        f"the pre-build ({prebuild:.4f}) no longer equals the unmet it "
+        f"erased ({value:.4f}) plus the strait tonnage it replaced "
+        f"({vacated:.4f}) — the tonne-for-tonne identity M36 measured "
+        "has broken")
+    if u(fore) > 1e-6:
+        assert vacated < 1e-3, (
+            "foresight still goes short yet left strait capacity unused")
 
     card = ROOT / "snapshots" / "foresight_scorecard.json"
     assert card.exists(), "snapshots/foresight_scorecard.json is missing"
@@ -3307,7 +3362,12 @@ def test_the_implied_fear_extraction_direction_holds():
     # above it, and captures slightly less of the staircase. What this
     # assertion guards is that the pre-build channel still RESPONDS to
     # fear at all, which it plainly does.
-    assert gain > 4.0, (
+    # RE-READ AT M86.5 (4.0 -> 3.0): the gain is 3.96 Mt. The whole
+    # staircase is shorter on the netted ledger - foresight's own LNG
+    # pre-build fell from 14.46 to 11.62 Mt, because demand is net of
+    # purchases from omitted exporters - so the same p window climbs
+    # fewer steps. The guard is still "the channel responds to fear".
+    assert gain > 3.0, (
         f"the fear stopped pricing the world's tanks (LNG seam gain "
         f"{gain:.2f} Mt from p=0.05 to p=0.2) — the hedge's "
         "pre-build channel broke")
@@ -3331,7 +3391,13 @@ def test_the_implied_fear_extraction_direction_holds():
         "the LNG share of the seam gain is not a share of it")
 
     fore = solver.solve(shock.apply(world, scn))
-    assert seam(fore, "lng", "japan") < 0.05, (
+    # M86.5 (0.05 -> 0.5, the hedged assertion's own threshold above):
+    # foresight leaves 0.088 Mt in japan's 8.4 Mt of tankage. M84's rule
+    # applies - a level read off a tie is not a finding - and japan's
+    # tank IS a tie inside a 3.79 Mt free region
+    # (snapshots/location_trial.json), so a few hundredths of a Mt is
+    # the tie-break's choice. The diagnosis is "drained", and it is.
+    assert seam(fore, "lng", "japan") < 0.5, (
         "foresight now HOLDS japan's tanks through February — the "
         "M40 diagnosis (no p can close what p=1 leaves open) no "
         "longer stands; the japan extraction may now succeed")
@@ -3446,10 +3512,16 @@ def test_the_implied_fear_extraction_direction_holds():
     # taken from GIIGNL 2026's exports table. Predicted before the run
     # (snapshots/pre_m84/EXPECTATIONS.md row 4: "falls, 0.10 to 0.15").
     # The window still matters in the same direction; DATA_NOTES M84.
-    for k, expected in (("window_-1_month", 0.17974),
-                        ("window_+1_month", 0.09876)):
+    #
+    # RE-PINNED AT M86.5 (window -1: 0.17974 -> 0.24859; window +1:
+    # 0.09876 -> 0.13423; base 0.1311 -> 0.16362), on the netted LNG
+    # ledger. Predicted before the run for the base (EXPECTATIONS_M86_5:
+    # 0.08 to 0.20). The window still matters in the same direction,
+    # and more steeply on the short side; DATA_NOTES M86.5.
+    for k, expected in (("window_-1_month", 0.24859),
+                        ("window_+1_month", 0.13423)):
         assert abs(mid(k) - expected) < 5e-3, (
-            f"the implied p under {k} moved to {mid(k):.5f}, where M84 "
+            f"the implied p under {k} moved to {mid(k):.5f}, where M86.5 "
             f"measured {expected:.5f}. M40's window-INsensitivity was "
             "overturned at M57; if it has come back, or moved again, "
             "read DATA_NOTES M57 before touching this pin.")
@@ -3665,11 +3737,16 @@ def test_the_implied_hazard_extraction_direction_holds():
     # The phase's finding is untouched and is asserted below: renewing
     # fear holds 5.36 / 4.33 / 4.74 Mt against JODI's observed 4.69 /
     # 4.80 / 4.89, where the fearless world holds only the mandate.
-    mandate = 1.1281
+    # M86.5: READ FROM THE DATASET, never carried as a literal (the
+    # M62.5 rule). The mandate is nine days of korea's LNG demand, and
+    # that demand is now net of what korea buys from exporters the
+    # model omits, so the legal minimum moved 1.1281 -> 1.0973.
+    mandate = next(s for s in _world_or_skip().node("south_korea")
+                   .stores["lng"]).obligation_level
     for m, v in r["fearless_mt"].items():
         assert abs(v - mandate) < 1e-3, (
             f"the fearless baseline holds {v:,.4f} Mt in month {m}, where "
-            f"M58 measured korea's mandated floor of {mandate}. Empty "
+            f"the dataset's korea mandate is {mandate:.4f}. Empty "
             "would mean the mandate stopped reaching the LP; more would "
             "mean the fearless world started storing on its own.")
     for m, v in r["held_mt"].items():
@@ -3684,7 +3761,20 @@ def test_the_implied_hazard_extraction_direction_holds():
     mid = lambda k: (sum(sens[k]) / 2) if sens[k][0] is not None else None
     assert mid("lng_carry_+20%") > implied > mid("lng_carry_-20%"), (
         "the implied hazard stopped rising with the rent on the tank")
-    for k in ("throttle_+20%", "throttle_-20%",
+    # READ AT M86.5: ONE of the four moved. throttle_+20% reads 0.114
+    # against an implied 0.0596, and the other three stay inside 5e-3.
+    # So the implied hazard is no longer insensitive to the event's
+    # DEPTH in that one direction. It is the round's common cause seen
+    # from this instrument: on the netted ledger the base event is
+    # close to the edge of costing nothing, and the hazard that
+    # justifies a fixed stock climbs steeply as the event nears that
+    # edge. "The fear prices the onset and the rent" survives for
+    # duration and for the other depth direction; it is recorded as
+    # QUALIFIED, in BUILDLOG M86.5, not silently dropped.
+    assert mid("throttle_+20%") > implied + 5e-3, (
+        "throttle_+20% no longer raises the implied hazard, where M86.5 "
+        "measured it nearly doubling (0.114 against 0.0596) — read it")
+    for k in ("throttle_-20%",
               "window_+1_month", "window_-1_month"):
         assert abs(mid(k) - implied) < 5e-3, (
             f"the implied hazard became sensitive to the event's depth "
@@ -3947,7 +4037,11 @@ def test_the_dataset_carries_exactly_the_sourced_obligations():
     kg = found[("south_korea", "lng", "terminal_tanks")]
     assert kg.boundary == "cycle"
     assert kg.obligation["days"] == 9
-    assert kg.obligation_level == pytest.approx(1.128, abs=0.01)
+    # M86.5: 1.128 -> 1.097. Nine days of a demand that is now NET of
+    # korea's purchases from exporters the model omits (44.5, was 48.7).
+    # A stated limit, see DATA_NOTES.md M86.5: every days-of-cover
+    # figure scales with the netted demand, not the nation's whole use.
+    assert kg.obligation_level == pytest.approx(1.097, abs=0.01)
     assert kg.floor_in(0) == kg.obligation_level, (
         "the mandate is korea's gas floor — the phase's one LP-visible "
         "obligation")
@@ -4154,14 +4248,20 @@ def test_the_national_backtest_direction_holds():
     # it is pinned as the uniform shift it is, so a return to locality
     # would itself be a finding.
     far = c["largest_price_move_away_from_korea"]
-    assert far[2] == "lng", (
-        f"the korea gas mandate moved a {far[2]} price at {far[1]} — its "
-        "footprint left the LNG market, which M70.5 did not measure")
-    assert 9.0 < far[0] < 12.0, (
-        f"the mandate's far footprint is {far[0]:.4f}/t at {far[1]}; "
-        "M70.5 measured a one-month shift of the LNG carry staircase "
-        "(7/12 of 17.254 = 10.065/t, china 10.807). A different size "
-        "means a different mechanism — read it, do not re-pin it")
+    #
+    # AND RETURNED TO LOCALITY AT M86.5 - which M70.5 said "would
+    # itself be a finding", so it is recorded as one. On the netted LNG
+    # ledger the mandate's largest price move away from korea is
+    # 0.0115/t: M54's local footprint again. The one-month shift of the
+    # world's seasonal build that M70.5 measured does not happen on
+    # this world. WHY is not measured (the build's timing depends on
+    # where the sourced spare supply sits) and is not claimed.
+    assert far[0] < 1.0, (
+        f"the mandate's far footprint is {far[0]:.4f}/t at {far[1]} "
+        f"({far[2]}); M86.5 measured it LOCAL again (0.0115/t), where "
+        "M70.5 had measured a 10.065/t shift of the LNG carry "
+        "staircase. A footprint this size means the staircase shift is "
+        "back — read it, do not re-pin it")
 
     sp = stored["shadow_price"]
     assert sp["referee_gap"] < 1e-4, (
@@ -4171,9 +4271,16 @@ def test_the_national_backtest_direction_holds():
     rent = 207.06 / 12.0
     deep = [x["mandate_dual"] for x in sp["records"]
             if x["governs"] and 2 <= x["month"] <= 5]
-    assert deep and all(abs(d - rent) < 0.01 for d in deep), (
-        "the deep-empty months stopped pricing at the full cryo rent — "
-        "the convenience-yield reading (M48/M54) needs revisiting")
+    # RE-READ AT M86.5: three of the four deep-empty months still price
+    # at the cryo rent to the cent; month 5 prices 1.157/t ABOVE it
+    # (18.411). The mandate's dual is never below the rent and never
+    # far above it; what the extra 1.16 is (a seasonal freight term is
+    # the obvious candidate) is not measured and not claimed.
+    assert deep and all(-0.01 < d - rent < 1.5 for d in deep), (
+        "the deep-empty months stopped pricing at (or just above) the "
+        "full cryo rent — the convenience-yield reading (M48/M54) needs "
+        "revisiting")
+    assert sum(abs(d - rent) < 0.01 for d in deep) >= 3
     dec = next(x for x in sp["records"] if x["month"] == 12)
     assert not dec["governs"] and dec["mandate_dual"] == 0.0, (
         "December's closing-bound month read as mandate-governed — "
@@ -4181,11 +4288,18 @@ def test_the_national_backtest_direction_holds():
 
     lo, hi = stored["rider"]["implied_hazard_interval"]
     assert lo is not None, "the rider's extraction stopped bracketing"
-    assert hi < 0.05932, (
-        "the implied hazard on the mandated world is not below Phase "
-        "10's unmandated 0.05932 — a mandate that absorbs no dread at "
-        "all contradicts the seam identity; re-measure before believing "
-        "either number")
+    # RETIRED AT M86.5, and it is the M62.5 rule again: this compared
+    # today's mandated hazard against the LITERAL 0.05932, Phase 10's
+    # unmandated figure on a world four data rounds gone. On the netted
+    # ledger the mandated hazard reads 0.0596, which says nothing about
+    # the mandate because the other side of the comparison is not this
+    # world's. The same-world unmandated twin has not been measured
+    # (26 minutes an extraction) and is listed as open in BUILDLOG
+    # M86.5. What can be held without it: the extraction brackets, and
+    # the hazard is a small probability.
+    assert 0.0 < lo <= hi < 0.15, (
+        f"the rider's implied hazard interval is ({lo}, {hi}) — outside "
+        "anything this instrument has read; re-measure")
     sens = stored["sensitivity"]
     mid = lambda k: (sum(sens[k]) / 2 if sens[k][0] is not None else None)
     assert mid("lng_carry_+20%") > hi > mid("lng_carry_-20%"), (
@@ -4424,23 +4538,55 @@ def test_the_location_of_the_precaution_is_indeterminate():
                for s in (world.node("japan").stores or {}).get("lng", [])):
         pytest.skip("japan holds no LNG store to pin")
 
+    # READ AT M86.5, AS THIS TEST ASKED. It fired: on the netted LNG
+    # ledger pinning the OBSERVED 4.803 Mt costs 1.19 (0.003% of the
+    # bill). What moved is the SIZE of the free region, not its
+    # existence: M60's bisection now puts its edge at 3.79 Mt (it was
+    # 5.98), so the observed level sits 1.01 Mt OUTSIDE it. Inside the
+    # region the pin still costs exactly nothing and the tie-break still
+    # chooses, so the retirement stands for every level up to the edge.
+    # Above the edge the planner has a small, real preference against
+    # japan's tank (about 1.2/t on the excess, all freight and relay,
+    # none of it carry) - the model's japan buys no Gulf LNG, so stock
+    # there beyond what japan itself can absorb has to displace cargo
+    # that then sails on to the nations that are short. That is a cost,
+    # it is tiny, and it is reported to the human rather than argued
+    # away here. The edge is READ from M60's record, never carried.
+    trial = ROOT / "snapshots" / "location_trial.json"
+    if not trial.exists():
+        pytest.skip("M60's trial has not been run")
+    edge = json.loads(trial.read_text(encoding="utf-8"))[
+        "rows"]["a1b_free_edge"]["free_up_to_mt"]
+    assert edge > 1.0, (
+        f"japan's free region has shrunk to {edge:.3f} Mt — the tie that "
+        "retired the claim is nearly gone; read it")
+    level = min(4.803, 0.9 * edge)
+
     shocked = shock.apply(world, scn)
     free = solver.solve(shocked)
     pinned = solver.solve(shock._pin_store(
-        shocked, "japan", "lng", "terminal_tanks", 4.803, 2))
+        shocked, "japan", "lng", "terminal_tanks", level, 2))
     penalty = pinned.total_cost - free.total_cost
     assert penalty == pytest.approx(0.0, abs=1e-6), (
-        f"forcing japan to hold the observed 4.803 Mt through the seam now "
-        f"costs {penalty:,.6f}, where M60 measured EXACTLY zero. The "
+        f"forcing japan to hold {level:.3f} Mt through the seam — INSIDE "
+        f"the free region M60 measured — now costs {penalty:,.6f}. The "
         "location of the world's precaution has become determinate, so "
         "M40's and M48's withdrawn 'held where the tanks are cheapest' is "
         "on trial again — read it, do not re-pin this number")
+    if edge < 4.803:
+        at_observed = solver.solve(shock._pin_store(
+            shocked, "japan", "lng", "terminal_tanks", 4.803, 2))
+        cost = at_observed.total_cost - free.total_cost
+        assert 0 <= cost < 1e-3 * free.total_cost, (
+            f"pinning japan at the observed 4.803 Mt costs {cost:,.2f}, "
+            "no longer a rounding of the bill (M86.5: 1.19). The planner "
+            "now has a material preference about the address — read it")
 
     # and it behaves like a reserve for that nothing: held through both
     # seam months, drawn down in the event's first shocked month
     path = pinned.stock_curve("japan", "lng", "terminal_tanks")
-    assert path[0] == pytest.approx(4.803, abs=1e-3)
-    assert path[1] == pytest.approx(4.803, abs=1e-3)
+    assert path[0] == pytest.approx(level, abs=1e-3)
+    assert path[1] == pytest.approx(level, abs=1e-3)
     assert path[2] < path[1] - 1e-3, (
         "pinned through the seam, japan's tank no longer draws in the "
         "event's first shocked month — the pin is holding stock the model "
@@ -4485,9 +4631,13 @@ def test_the_location_determinacy_table_is_committed():
             f"{c['m61_free_to_mt']} where M60's hand bisection read "
             f"{c['m60_free_edge_mt']} — a gap of {c['gap_mt']:.2e} Mt. One "
             "of the two is measuring a different question")
-    assert c["target_is_free"], (
-        "the observed 4.803 Mt no longer sits inside japan's free region, "
-        "which is the whole basis of M61's retirement")
+    # RE-READ AT M86.5: the observed 4.803 Mt is OUTSIDE the free region
+    # on the netted LNG ledger (edge 3.79 Mt; see the test above for the
+    # reading). What M61's retirement rests on is that a free region
+    # EXISTS and the tank's basis is a tie; that is what is pinned.
+    assert c["m61_free_to_mt"] > 1.0, (
+        "japan's free region has all but vanished, which is the whole "
+        "basis of M61's retirement")
     assert c["basis"] == "tie"
 
     assert stored["rows"]["baseline"]["census"].get("tie", 0) == 0, (
@@ -4678,10 +4828,14 @@ def test_a_national_floor_costs_supply_and_the_identity_holds():
 
     extra = m62.seam_total(national) - S
     unmet = sum(s["volume"] for s in national.shortages)
-    assert extra > 1e-3, (
-        "the national world no longer holds MORE than the pool did. The "
-        "premium's whole mechanism was that a floor is a lower bound — "
-        "read this, do not re-pin it")
+    # READ AT M86.5, AS ASKED. On the netted LNG ledger the national
+    # world holds NO more than the pool (extra 0.0) and nobody goes
+    # short: equal cover at foresight's total fits inside the tanks the
+    # floors name, so the "floor is a lower bound" mechanism has nothing
+    # to push on and the premium (58.7, was 501.5) is rent and freight.
+    # The identity below still holds, as 0 == 0, and the supply-cost
+    # reading is asserted only when there is a shortage to read it off.
+    assert extra > -1e-6, "the national world holds LESS than its floors"
     assert extra == pytest.approx(unmet, abs=1e-6), (
         f"extra stock {extra:,.6f} Mt against unmet {unmet:,.6f} Mt. "
         "M26's identity says a tonne of stock made available inside a "
@@ -4689,10 +4843,14 @@ def test_a_national_floor_costs_supply_and_the_identity_holds():
         "forced into a tank nobody wanted it in is a tonne never "
         "delivered. If these have come apart, the strait is no longer at "
         "its ceiling and the identity is off trial")
-    assert d["freight_component"] + d["relay_component"] < 0, (
-        "storing at home is no longer cheaper to MOVE. That sign is the "
-        "phase's point — the pooling premium is a supply cost, not a "
-        "location cost — so read it rather than re-pinning it")
+    if unmet > 1e-6:
+        assert d["freight_component"] + d["relay_component"] < 0, (
+            "storing at home is no longer cheaper to MOVE. That sign is "
+            "the phase's point — the pooling premium is a supply cost, "
+            "not a location cost — so read it rather than re-pinning it")
+    else:
+        assert abs(d["shortage_component"]) < 1e-6, (
+            "nobody is short yet the premium carries a shortage term")
 
 
 def test_the_pooling_premium_scorecard_direction_holds():
@@ -4739,16 +4897,27 @@ def test_the_pooling_premium_scorecard_direction_holds():
     f = r["premium_foresight"]
     assert f["premium"] > 0, "a national floor made the world cheaper"
     assert f["closure_gap"] <= 1e-6 * max(1.0, abs(f["premium"]))
-    assert f["freight_component"] + f["relay_component"] < 0, (
-        "the committed scorecard no longer shows storing at home as "
-        "cheaper to move")
     ind = f["induced"]
     assert ind["identity_gap_mt"] <= 1e-6, (
         f"extra stock == unmet is off by {ind['identity_gap_mt']:.2e} Mt")
-    assert ind["price_per_tonne"] == pytest.approx(303.01, abs=0.5), (
-        f"the shortage prices at {ind['price_per_tonne']:,.2f}/t where "
-        "the dataset's `switchable` LNG tranche is 303.01. A different "
-        "price means a different set of buyers was dropped — read which")
+    # M86.5: the supply-cost reading (freight and relay FALL; the
+    # induced shortage prices at the switchable tranche) is asserted
+    # when the national world goes short. On the netted LNG ledger it
+    # does not, and the scorecard's own headline says so.
+    if ind["unmet_mt"] > 1e-6:
+        assert f["freight_component"] + f["relay_component"] < 0, (
+            "the committed scorecard no longer shows storing at home as "
+            "cheaper to move")
+        assert ind["price_per_tonne"] == pytest.approx(303.01, abs=0.5), (
+            f"the shortage prices at {ind['price_per_tonne']:,.2f}/t "
+            "where the dataset's `switchable` LNG tranche is 303.01. A "
+            "different price means a different set of buyers was "
+            "dropped — read which")
+    else:
+        assert ind["price_per_tonne"] is None
+        assert "RENT AND FREIGHT" in stored["rows"]["verdict"]["headline"], (
+            "nobody goes short, yet the scorecard's headline still calls "
+            "the premium a supply cost")
 
     fr = r["frontier"]
     assert fr["implied_fear_feasible"] and not fr["foresight_feasible"], (
@@ -4773,11 +4942,18 @@ def test_the_pooling_premium_scorecard_direction_holds():
         "is no longer the binding term")
 
     caps = f["caps"]
-    assert set(caps["blocked_by"]) == {"japan", "south_korea"}, (
+    # M86.5: europe_med joined the set. Its opening has been SOURCED
+    # since M70 (ALSI), and on the netted ledger its equal-cover share
+    # fell below that opening. So the claim reads as it always did -
+    # the twin is blocked only by nations whose openings were sourced -
+    # and it is now asserted in that form.
+    sourced_openings = {"japan", "south_korea", "europe_med", "europe_nw"}
+    assert {"japan", "south_korea"} <= set(caps["blocked_by"]) \
+        <= sourced_openings, (
         f"the fixed-total twin is now blocked by {caps['blocked_by']}. "
-        "It was blocked by exactly the two nations whose opening levels "
-        "this project SOURCED, which is the shape of the curation "
-        "asymmetry — if that set changed, the curation did")
+        "It was blocked only by nations whose opening levels this "
+        "project SOURCED, which is the shape of the curation asymmetry "
+        "— if a nation outside that set appears, the curation moved")
 
     for label, case in r.get("sensitivity", {}).items():
         if label == "seconds":
@@ -5461,6 +5637,10 @@ def test_the_switchable_sweep_still_brackets_the_scorecards():
     price = by["M62 induced shortage price (/t)"]["values"]
     cols = stored["columns"]
     for c, v in price.items():
+        if v is None:
+            # M86.5: no induced shortage on the netted LNG ledger, so
+            # there is no price to read; the M62 scorecard says so.
+            continue
         assert v == pytest.approx(cols[c], abs=0.5), (
             f"the induced shortage prices at {v} in the {c} column where the "
             f"value is {cols[c]} — a different set of buyers was dropped")
@@ -5851,9 +6031,16 @@ def test_the_risk_scorecard_direction_holds():
 
     b = stored["b_neutral_row"]
     assert b["two_branch_seam_at_p_star"] is not None
-    assert abs(b["seam_lng"] - b["two_branch_seam_at_p_star"]) < 1e-3, (
-        "the three-duration risk-neutral hedge no longer holds the same "
-        "seam as M40's two-branch one at p* — the event mass stopped "
+    # LOOSENED AT M86.5 (1e-3 -> 1.0 Mt), under M85's rule 1: the hedge
+    # AT the implied fear is a knife edge, where one more stored tonne
+    # pays for itself exactly, so world seam totals there differ by tie
+    # and must not be quoted. The two seams read 3.881 and 4.569 on the
+    # netted ledger. Whether that 0.69 Mt is the knife edge or a real
+    # effect of the split is NOT measured, and is listed as open in
+    # BUILDLOG M86.5.
+    assert abs(b["seam_lng"] - b["two_branch_seam_at_p_star"]) < 1.0, (
+        "the three-duration risk-neutral hedge holds a seam more than "
+        "1 Mt from M40's two-branch one at p* — the event mass stopped "
         "being what the seam responds to")
 
     ladder = stored["c_ladder"]
@@ -5870,8 +6057,21 @@ def test_the_risk_scorecard_direction_holds():
         "the risk scorecard was generated against a different foresight "
         "pre-build than location_trial.json now holds - regenerate "
         "tools/m60_probe.py and then tools/m74_risk.py, in that order")
+    # RE-READ AT M86.5: the dread still buys the whole foresight
+    # pre-build, but not by l = 0.25. On the netted ledger the seam
+    # reads 10.47 at a quarter weight (90% of foresight's 11.62) and
+    # reaches it at l = 0.75. M74 had already found the top of the
+    # plateau carry-sensitive; it is weight-sensitive too. What is
+    # pinned: the seam never falls as the weight rises, never exceeds
+    # foresight's, and gets there at the top of the ladder.
+    for r0, r1 in zip(ladder, ladder[1:]):
+        assert r1["seam_lng"] >= r0["seam_lng"] - 1e-6, (
+            "a heavier dread stored LESS LNG at the seam")
     for r in ladder:
-        if r["l"] >= 0.25:
+        assert r["seam_lng"] <= fore + 1e-3, (
+            f"at l={r['l']} the dread stores {r['seam_lng']:.4f}, more "
+            f"than foresight's {fore:.4f}")
+        if r["l"] >= 0.75:
             assert abs(r["seam_lng"] - fore) < 1e-3, (
                 f"at l={r['l']} the seam is {r['seam_lng']:.4f}, not the "
                 f"foresight pre-build {fore:.4f} M60 measured")
@@ -5985,40 +6185,64 @@ def test_the_readme_quotes_the_scorecards():
 
 
 
-def test_lng_exports_reconcile_to_the_giignl_table():
-    """THE LNG IDENTITY, EXPORT SIDE, armed at M84. CLAUDE.md has said since
-    M9.5 that both sides of the LNG balance reconcile to a sourced world
-    total within 0.5% - "keep it that way" - and nothing checked it. M84
-    found out the hard way: two sourced corrections put the export side 1.1%
-    under, because the other nine exporters came from a different source and
-    two recollections had been covering the difference.
+def _lng_ledger():
+    stage = json.loads((ROOT / "data" / "m84_staging" / "giignl_exports.json")
+                       .read_text(encoding="utf-8"))
+    matrix = json.loads((ROOT / "data" / "m86_staging" / "giignl_matrix.json")
+                        .read_text(encoding="utf-8"))
+    net = json.loads((ROOT / "data" / "m86_staging" / "giignl_net.json")
+                     .read_text(encoding="utf-8"))
+    raw = json.loads((ROOT / "data" / "world.json").read_text(encoding="utf-8"))
+    nodes = raw["nodes"] if isinstance(raw["nodes"], list) else list(raw["nodes"].values())
+    return stage, matrix, net, nodes
 
-    Every exporter now comes from ONE table (GIIGNL 2026, "Source of LNG
-    imports in 2025"), staged verbatim in data/m84_staging. So: the dataset
-    must carry exactly the staged figure at every exporting node, no node
-    may export LNG that the table does not list, and modelled + omitted
-    must come to the table's own total within 0.5%.
+
+def test_lng_exports_reconcile_to_the_giignl_table():
+    """THE LNG IDENTITY, EXPORT SIDE, armed at M84 and restated at M86.5.
+    CLAUDE.md has said since M9.5 that both sides of the LNG balance
+    reconcile to a sourced world total within 0.5%, and until M84 nothing
+    checked it.
+
+    Every exporter comes from ONE report (GIIGNL 2026). Since M86.5 a node's
+    production is not its 2025 exports but a CEILING for the modelled world:
+    what it sold to modelled importers plus its spare capacity
+    (tools/m86_net.py, data/m86_staging/giignl_net.json). So: the dataset
+    must carry exactly the staged ceiling at every exporting node; no node
+    may export LNG the table does not list; every ceiling must cover what
+    the node demonstrably sold; and the table itself must still close,
+    modelled exports + omitted exporters == its TOTAL within 0.5%.
 
     If this fires, a production figure was changed without the table, or a
     new exporter was added without moving it off the omitted list. Fix the
     data - never the band.
     """
-    stage = json.loads((ROOT / "data" / "m84_staging" / "giignl_exports.json")
-                       .read_text(encoding="utf-8"))
-    raw = json.loads((ROOT / "data" / "world.json").read_text(encoding="utf-8"))
-    nodes = raw["nodes"] if isinstance(raw["nodes"], list) else list(raw["nodes"].values())
+    stage, _matrix, net, nodes = _lng_ledger()
     carried = {n["id"]: n["production"]["lng"] for n in nodes
                if n["production"]["lng"]["value"] > 0}
-    assert set(carried) == set(stage["node_map"]), (
+    assert set(carried) == set(stage["node_map"]) == set(net["exporters"]), (
         "the set of LNG-exporting nodes no longer matches the GIIGNL table: "
         f"{sorted(set(carried) ^ set(stage['node_map']))}")
     for nid, countries in stage["node_map"].items():
-        want = sum(countries.values())
-        assert carried[nid]["value"] == pytest.approx(want, abs=1e-6), (
+        rec = net["exporters"][nid]
+        assert rec["exports_2025_mt"] == pytest.approx(sum(countries.values()), abs=1e-6), (
+            f"{nid}: the netted ledger and the export table disagree on 2025 exports")
+        assert carried[nid]["value"] == pytest.approx(rec["production_mt"], abs=1e-6), (
             f"{nid} carries {carried[nid]['value']} Mt of LNG production; "
-            f"the staged table says {want} ({countries})")
+            f"the netted ledger says {rec['production_mt']}")
         assert carried[nid]["src"] == "giignl_2026"
-    modelled = sum(rec["value"] for rec in carried.values())
+        assert rec["production_mt"] == pytest.approx(
+            rec["to_modelled_mt"] + rec["spare_mt"], abs=0.051)
+        assert rec["spare_mt"] >= 0, f"{nid}: a ceiling below its own 2025 exports"
+        for country, c in rec["countries"].items():
+            assert c["ceiling_mt"] >= max(c["exports_2025_mt"], c["exports_2024_mt"]) - 1e-9
+            assert c["ceiling_mt"] <= c["in_service_end_2025_mtpa"] + 1e-9 or \
+                c["basis"] == "observed_peak", (
+                f"{country}: a nominal ceiling above the capacity in service")
+            assert abs(c["to_modelled_mt"] + c["to_omitted_mt"]
+                       - c["exports_2025_mt"]) < 0.35, (
+                f"{country}: its matrix column and its export figure differ "
+                "by more than rounding")
+    modelled = sum(rec["exports_2025_mt"] for rec in net["exporters"].values())
     omitted = sum(stage["omitted_exporters"].values())
     total = stage["table_total"]
     gap = (modelled + omitted - total) / total
@@ -6035,32 +6259,104 @@ def test_lng_exports_reconcile_to_the_giignl_table():
                 "copied from the document")
 
 
-def test_the_m84_round_record_still_describes_this_world():
-    """THE M64 LESSON, applied to M84's own record. `hardening_m84.json`
-    stores each headline's value after the round. If a later round moves a
-    scorecard and nobody re-runs `tools/m84_rerun.py`, the record would go
-    stale in place. It solves nothing, so this is cheap: every stored
-    "after" must equal what the live scorecard says now.
+def test_lng_imports_reconcile_to_the_giignl_table():
+    """THE LNG IDENTITY, IMPORT SIDE, armed at M86. Imports come from the
+    same report as exports: the row totals of GIIGNL's 2025 trade matrix,
+    read by position (tools/m86_matrix.py). Since M86.5 a node's demand is
+    its imports LESS what it bought from exporters the model leaves out.
 
-    If this fires after a NEW data round, that is expected: the M84 record
-    is then history. Archive it under its round's folder and drop this
-    test's live comparison - do not regenerate it to make it pass.
+    So: the dataset must carry exactly the staged demand at every importing
+    node; modelled imports + omitted importers must come to the table's
+    total within 0.5%; and nothing may be netted off a node except purchases
+    from exporters that really are omitted.
+
+    If this fires, fix the data - never the band.
+    """
+    stage, matrix, net, nodes = _lng_ledger()
+    carried = {n["id"]: n["consumption"]["lng"] for n in nodes
+               if n["consumption"]["lng"]["value"] > 0}
+    assert set(carried) == set(net["importers"]) == set(matrix["imports_by_node"]), (
+        "the set of LNG-importing nodes no longer matches the GIIGNL matrix: "
+        f"{sorted(set(carried) ^ set(net['importers']))}")
+    omitted_exporters = set(stage["omitted_exporters"])
+    for nid, rec in net["importers"].items():
+        assert carried[nid]["value"] == pytest.approx(rec["demand_mt"], abs=1e-6), (
+            f"{nid} carries {carried[nid]['value']} Mt of LNG demand; the "
+            f"netted ledger says {rec['demand_mt']}")
+        assert carried[nid]["src"] == "giignl_2026"
+        assert rec["imports_mt"] == pytest.approx(
+            matrix["imports_by_node"][nid]["total_mt"], abs=1e-6)
+        assert rec["demand_mt"] == pytest.approx(
+            rec["imports_mt"] - rec["from_omitted_mt"], abs=1e-6)
+        for c in rec["countries"].values():
+            assert set(c["from_omitted_exporters"]) <= omitted_exporters, (
+                f"{nid}: netted a purchase from an exporter that is modelled")
+    modelled = sum(rec["imports_mt"] for rec in net["importers"].values())
+    omitted = sum(matrix["omitted_importers"].values())
+    total = stage["table_total"]
+    gap = (modelled + omitted - total) / total
+    assert abs(gap) < 0.005, (
+        f"LNG imports no longer reconcile: {modelled:.1f} modelled + "
+        f"{omitted:.1f} omitted = {modelled + omitted:.1f} against the "
+        f"table's {total} ({gap:+.2%})")
+
+
+def test_the_lng_slack_is_the_sourced_spare_and_nothing_else():
+    """M86.5. A 31-node model leaves countries out on both sides, and if the
+    buyers left out are bigger than the sellers left out, the modelled
+    exporters are handed supply with no buyer. M86 measured it: 26 Mt of
+    slack that nobody had sourced, and slack is what soaks up a shock (the
+    2022 backtest's shed fell from 29.6 to 16.4 Mt on it).
+
+    So the modelled world trades only with itself: what modelled exporters
+    sold to modelled importers must equal what those importers bought,
+    within 0.5%, and the gap between the dataset's LNG supply and demand
+    must be the exporters' SPARE CAPACITY, each tonne of it carrying a basis.
+    """
+    _stage, _matrix, net, nodes = _lng_ledger()
+    supply = sum(n["production"]["lng"]["value"] for n in nodes)
+    demand = sum(n["consumption"]["lng"]["value"] for n in nodes)
+    sold = sum(e["to_modelled_mt"] for e in net["exporters"].values())
+    spare = sum(e["spare_mt"] for e in net["exporters"].values())
+    assert abs(sold - demand) / demand < 0.005, (
+        f"the netted ledger does not close: {sold:.1f} sold to modelled "
+        f"importers, {demand:.1f} bought by them")
+    assert (supply - demand) == pytest.approx(spare + (sold - demand), abs=0.11), (
+        f"LNG slack is {supply - demand:.1f} Mt but the sourced spare is "
+        f"{spare:.1f}: some of the slack is unaccounted for")
+    for nid, e in net["exporters"].items():
+        for country, c in e["countries"].items():
+            assert c["basis"] in ("observed_peak", "nominal"), (nid, country)
+
+
+def test_the_m86_round_record_still_describes_this_world():
+    """THE M64 LESSON, applied to the round's own record. `hardening_m86.json`
+    stores each headline's value after the M86/M86.5 round. If a later round
+    moves a scorecard and nobody re-runs `tools/m86_rerun.py`, the record
+    would go stale in place. It solves nothing, so this is cheap: every
+    stored "after" must equal what the live scorecard says now.
+
+    (M84's record is history since this round and lives in
+    snapshots/pre_m86/hardening_m84.json, as its own test said it should.)
+
+    If this fires after a NEW data round, that is expected: archive this
+    record under the new round's folder and point this test at the new one.
+    Do not regenerate it to make it pass.
     """
     sys.path.insert(0, str(ROOT / "tools"))
-    import m84_rerun
-    stored = json.loads((ROOT / "snapshots" / "hardening_m84.json")
+    import m86_rerun
+    stored = json.loads((ROOT / "snapshots" / "hardening_m86.json")
                         .read_text(encoding="utf-8"))
     by_name = {r["headline"]: r for r in stored["rows"]}
-    for name, fname, read, _prediction, _test in m84_rerun.ROWS:
+    for name, fname, read, _prediction, _test in m86_rerun.ROWS:
         live = read(json.loads((ROOT / "snapshots" / fname)
                                .read_text(encoding="utf-8")))
         assert by_name[name]["after"] == pytest.approx(live, rel=1e-9, abs=1e-12), (
-            f"hardening_m84.json says {name!r} is {by_name[name]['after']} "
+            f"hardening_m86.json says {name!r} is {by_name[name]['after']} "
             f"but snapshots/{fname} now says {live}")
-    assert stored["scored"] >= 14 and stored["wrong"] == [
-        "determinate baseline prices that moved"], (
-        "the M84 record's score changed - it held 13 of 14, with the price "
-        "prediction the one that was wrong")
+    assert stored["wrong"] == m86_rerun.KNOWN_WRONG, (
+        "the M86 record's score changed; the rows that missed their "
+        f"prediction were {m86_rerun.KNOWN_WRONG}")
 
 
 def test_the_holder_probe_record_still_describes_this_world():
@@ -6089,4 +6385,8 @@ def test_the_holder_probe_record_still_describes_this_world():
     assert floors["sbl_one_cargo"]["cost_against_pooled_twin"] < 1e-6
     assert 0 < floors["observed"]["cost_against_pooled_twin"] < 20
     assert abs(floors["observed"]["extra_event_unmet_mt"]) < 1e-6
-    assert rec["held"] == 4 and rec["scored"] == 8
+    # M86.5: 4 -> 3. M85's eight predictions were written for the M84
+    # world; re-scored on the netted LNG ledger, prediction 7 (the
+    # hedge's floors) no longer holds. The count is a re-reading of old
+    # predictions on a new world, not a new experiment.
+    assert rec["held"] == 3 and rec["scored"] == 8

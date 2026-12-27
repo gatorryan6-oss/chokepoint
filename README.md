@@ -19,7 +19,7 @@ merely *fear* a closure at some probability. It re-solves and reports
 the difference: what reroutes, whose costs rise, who goes short, which
 chokepoint fills up next.
 
-![The same world with the Suez Canal closed: Suez marked SHUT in red, emptied lanes dotted, the bill up 1.0%](docs/img/atlas-suez-closed.png)
+![The same world with the Suez Canal closed: Suez marked SHUT in red, emptied lanes dotted, the bill up 1.1%](docs/img/atlas-suez-closed.png)
 
 Think of it as fault injection at planetary scale.
 
@@ -122,46 +122,49 @@ event it was measured against. None of it is a forecast. The numbers are
 read from the committed scorecards in [`snapshots/`](snapshots/), and a
 test fails if this page and those files ever disagree.
 
-- **It reproduces the 2026 Hormuz disruption in direction and, for
-  crude, in size.** Crude through the strait falls 76.8% in the contested
+- **It reproduces the 2026 Hormuz disruption in direction, and roughly
+  in size.** Crude through the strait falls 72.8% in the contested
   months against an observed 77.3%. That match is partly by construction,
   because the strait's ceiling is taken from the same event. LNG falls
-  61.6% against an observed 93.2%, a miss the notes discuss rather than
-  tune away.
+  100.0% against an observed 93.2%: the model squeezes it out entirely
+  where reality kept a little moving.
 - **A chokepoint's ceiling pins the total; storage only picks the mix.**
-  With the strait at its limit, drawing a reserve does not change how
-  much crosses. It changes which cargo crosses.
-- **The value of foresight is the stock built in advance, tonne for
-  tonne.** Losing all warning of that event leaves an extra 40.0 Mt of
-  demand unserved, which is exactly what a forewarned world would have
-  stored ahead of it.
-- **Being wrong about duration is lopsided, about 16 to 1.** Believing a
-  shock will end a month too early costs sixteen times what believing
+  While the strait is at its limit and someone is short, drawing a
+  reserve does not change how much crosses. It changes which cargo
+  crosses.
+- **The value of foresight is the stock built in advance.** Losing all
+  warning of that event leaves an extra 26.3 Mt of demand unserved. A
+  forewarned world serves every tonne of it out of stock built ahead.
+- **Being wrong about duration is lopsided, about 18 to 1.** Believing a
+  shock will end a month too early costs eighteen times what believing
   it will end a month too late does. Too short strands demand; too long
   mostly pays rent on a tank.
-- **The observed winter stock implies a fear of about 13.1%.** That is
+- **The observed winter stock implies a fear of about 16.4%.** That is
   the probability of disruption at which a hedging planner holds, across
   the world, the winter LNG stock Japan was observed to hold. It is an
   implied volatility, not a hazard
   rate, and with only two futures it cannot be told apart from risk
   aversion: the two are provably the same number relabelled.
-- **A planner who dreads the tail buys the whole foresight stockpile.**
-  Give the same planner three possible durations and a modest aversion
-  to the worst one, and it stores 14.5 Mt of LNG, the amount perfect
-  foresight would have stored.
-- **Letting each nation hold its own reserve costs about 1.3% of the
-  bill, and the cost is supply, not location.** National stocks are
-  cheaper to move than a pooled one. What they cost is the extra stock
-  held, which is demand not served.
+- **A planner who dreads the tail buys most of the foresight
+  stockpile.** Give the same planner three possible durations and a
+  quarter weight on the worst one, and it stores 10.5 Mt of LNG. A
+  heavier weight takes it the rest of the way to what perfect foresight
+  would have stored.
+- **Letting each nation hold its own reserve costs about 0.2% of the
+  bill.** On the current data the cost is tank rent and freight, and
+  nobody goes short. An earlier dataset, whose LNG supply and demand
+  were not netted against each other, put this at 1.3% and called it a
+  supply cost. That reading did not survive the correction.
 
 ### A retraction worth reading
 
 Twice this project published an explanation for why the model leaves
 Japan's tanks empty before a feared disruption: a cost-minimising world
 planner pools its precaution in whichever tank is cheapest. That
-explanation was **withdrawn**. Forcing the stock into Japan's tanks
-costs exactly nothing, so the location was never a choice. It was the
-solver's tie-break. The quantity of precaution is a real result; its
+explanation was **withdrawn**. Forcing stock into Japan's tanks costs
+exactly nothing up to a few million tonnes, and about three thousandths
+of one percent of the bill at the level Japan was observed to hold, so
+the location was never a real choice. It was the solver's tie-break. The quantity of precaution is a real result; its
 address is not, under any fear, any risk weight, or any rule about
 tanks tried so far.
 

@@ -2013,3 +2013,68 @@ unmet, which was zero everywhere; it could not pass and is recorded void.
 M86 to M88 were struck. Phase 19 (exposure: contracts as lane minimums from
 GIIGNL's trade matrix) is scoped in
 `docs/kickoffs/chokepoint_phase19_kickoff.md` and reuses M86 onward.**
+
+
+## What M86 and M86.5 added (Phase 19 opens: the LNG ledger closed, and a change of regime — STOPPED for the human)
+
+**Both sides of the LNG ledger now read GIIGNL 2026's trade matrix, NETTED
+cell by cell** (`tools/m86_matrix.py`, `tools/m86_net.py`,
+`data/m86_staging/`). demand = a node's imports minus what it bought from
+exporters the model omits; production = what an exporter sold to modelled
+importers plus its spare; **the slack is the sourced spare (26.2 Mt) and
+nothing else**, and three tests hold that. M86's first cut moved only the
+imports and left 26.2 Mt of accidental slack; its record is kept in
+`snapshots/pre_m86/`. **Moving one side of a ledger onto a new source is
+not a data step. Move both, netted against the same table.**
+
+**The ceiling rule** (one rule, every exporter): the better of 2024 and
+2025 exports, or 2025 exports plus the nameplate of trains that STARTED in
+2025. **Nameplate alone is not spare capacity** (Algeria 25.3 rated, 9.4
+exported; the report blames feedgas). It is the builder's rule; the human
+can overrule it. Canada's 12.3 Mt is its largest judgement.
+
+**A REGIME CHANGE, and it is the round's one cause.** With spare supply
+sourced and Gulf LNG net of sales the model omits, **a fully foreseen 2026
+closure leaves nobody short** (unmet 0.0, with or without the release;
+only the tankless twin still goes short). Every identity that was really a
+statement about SCARCITY went off trial and was restated, each with its
+reason in the test:
+
+- **pre-build == unmet erased + strait berths vacated** (26.72 = 26.25 +
+  0.46). M36's "value == pre-build" is the case where the last term is
+  zero. Stock now also substitutes for a berth that costs the war-risk
+  premium.
+- **The ceiling pins the total only in worlds that go short.** One world
+  does here; the spread check re-arms when a second does.
+- **The pooling premium is 58.7 (0.16% of the bill), rent and freight,
+  nobody short.** M62's "a supply cost, 501" belonged to a ledger that was
+  not closed. `m62_ownership.py` writes whichever headline the run
+  supports.
+- **Japan's free region shrank from 5.98 to 3.79 Mt**, so the observed
+  4.803 sits outside it and pinning it costs 1.19 (0.003% of the bill, all
+  freight and relay). Inside the region it is still exactly a tie. The
+  guard now reads the edge from `location_trial.json`.
+- **The dread reaches the foresight pre-build at l = 0.75, not 0.25**
+  (10.47 of 11.62 Mt at a quarter weight).
+- **The rolling hazard is depth-sensitive in one direction** (throttle
+  +20%: 0.114 against 0.0596). The base event sits near the edge of
+  costing nothing.
+- **Korea's mandate footprint is LOCAL again** (0.0115/t); M70.5's
+  staircase shift does not occur on this world. Why is not measured.
+
+**What held**: 12 of 14 committed predictions (`snapshots/hardening_m86.json`);
+japan's address a tie in all twelve cells; the 2022 shed (13.6 Mt,
+predicted 8 to 20); duration asymmetry 17.8; implied fear 0.1636.
+
+**Three rules.** (1) **Before trusting an identity on a new world, check
+that the scarcity it describes still exists.** (2) **A test that compares
+today's figure with a literal from an old world is the M62.5 rule again**
+(korea's mandate 1.1281, Phase 10's hazard 0.05932: both retired to reads
+or removed). (3) **`m60_probe` must finish BEFORE `m74_risk` starts**, not
+run beside it; the wave list in M84's section above is wrong on that.
+
+**Open, unmeasured**: whether the three-duration neutral seam's 0.69 Mt gap
+from M40's is the knife edge or real; the same-world unmandated hazard;
+month 5's mandate dual 1.16/t above the rent. A nation's LNG demand is now
+its purchases from MODELLED exporters, so days-of-cover figures scale with
+it while JODI's observed levels do not.

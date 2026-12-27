@@ -638,8 +638,8 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # undisturbed world (the frozen stock no longer held all year);
     # freight +1.93 (1.3 Mt of US LNG displaces Qatari in the annual
     # mix). Prices did not move at all.
-    assert bill["freight_before"] == pytest.approx(12656.3, abs=0.1)  # M84: was 12655.5 before the GIIGNL exports round
-    assert bill["freight_after"] == pytest.approx(13039.7, abs=0.1)  # M84: was 13032.1
+    assert bill["freight_before"] == pytest.approx(12290.1, abs=0.1)  # M86.5: was 12656.3 before the netted LNG ledger
+    assert bill["freight_after"] == pytest.approx(12670.3, abs=0.1)  # M86.5: was 13039.7
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
         "the freight percentage must be larger than the rent-diluted one; "
@@ -661,7 +661,9 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # RE-PINNED at M70.5 (3.02 -> 2.98): the same detour (376.6 of
     # freight) on a freight half that barely moved; the record, not the
     # invariant.
-    assert bill["freight_pct"] == pytest.approx(2.98, abs=0.05)
+    # RE-PINNED at M86.5 (2.98 -> 3.09): the same detour on a smaller
+    # freight half (12,290 against 12,656) after the netted LNG ledger.
+    assert bill["freight_pct"] == pytest.approx(3.09, abs=0.05)
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -716,12 +718,12 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # -174.1 on the undisturbed world plus the squeeze costing 7.8 less
     # on a world whose European tanks may now swing. The 29.2 Mt Asian
     # LNG shortage stands: cycling Europe's 2.04 Mt does not feed Asia.
-    assert vm["report"]["bill"]["after"] == pytest.approx(45709.9, abs=0.1)  # M84: was 45594.6 before the GIIGNL exports round
+    assert vm["report"]["bill"]["after"] == pytest.approx(41082.0, abs=0.1)  # M86.5: was 45709.9 before the netted LNG ledger
     b = vm["report"]["bill"]
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (
         "the bill no longer decomposes into freight + rent")
-    assert vm["report"]["shortage"]["after"] == pytest.approx(29.6, abs=0.1)  # M84: was 29.2; less LNG outside the Gulf (301.6 -> 301.0 Mt)
+    assert vm["report"]["shortage"]["after"] == pytest.approx(13.6, abs=0.1)  # M86.5: was 29.6; netted demand and 26.2 Mt of sourced spare
 
 
 def test_the_node_panel_carries_the_tranche_composition(client):
@@ -747,7 +749,11 @@ def test_the_node_panel_carries_the_tranche_composition(client):
     # floors had kept out of reach; the 29.2 total is unchanged to the
     # tenth, the 0.16 landing elsewhere in the same four switchable
     # slices (japan 8.61, china 8.06, korea 7.93, india 4.63).
-    assert switch["unmet"] == pytest.approx(8.61, abs=0.2)
+    # RE-PINNED at M86.5 (8.61 -> 2.35): the whole 2022 shed fell from
+    # 29.6 to 13.6 Mt on the netted LNG ledger (predicted before the
+    # run), and japan's slice of it fell with it. Core fed, switchable
+    # dropped - the composition story is unchanged.
+    assert switch["unmet"] == pytest.approx(2.35, abs=0.2)
     assert switch["value"] < core["value"], (
         "the panel's tranche rows must arrive in canonical descending-"
         "value order — the captive core first")
@@ -762,7 +768,8 @@ def test_the_report_names_the_unserved_tranches(client):
     jp = {t["tranche"]: t for t in rows["japan"]["tranches"]}
     # RE-PINNED at M31 (was > 12.0 on the tankless flat dataset; the
     # sourced LNG tanks bridge a third of japan's squeeze)
-    assert jp["switchable"]["unmet"] > 8.0
+    # M86.5: > 8.0 -> > 1.5 (japan's slice is 2.35 of a 13.6 Mt shed)
+    assert jp["switchable"]["unmet"] > 1.5
     assert jp["captive core"]["unmet"] < 0.05
 
 
@@ -1329,7 +1336,7 @@ def test_the_mandate_reaches_the_store_panel(client):
     assert ob["days"] == 9
     assert ob["basis"] == "consumption"
     assert ob["src"] == "argus_kogas_2021"
-    assert ob["level"] == pytest.approx(1.128, abs=0.01)
+    assert ob["level"] == pytest.approx(1.097, abs=0.01)  # M86.5: nine days of korea's NETTED demand
     by_month = {r["month"]: r for r in ob["binds_by_month"]}
     assert len(by_month) == 12
     assert by_month[2]["binds"], "month 2 must bind (the tank sits at " \
