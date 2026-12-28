@@ -1061,12 +1061,45 @@ REROUTE_EXPLAINER = (
 )
 
 
+def _cargo(commodity):
+    """A commodity inside a sentence: "crude oil", "grain", "LNG"."""
+    label = COMMODITY_LABELS.get(commodity, commodity)
+    return label if label.isupper() else label.lower()
+
+
+def _lane_name(world, edge_id):
+    e = world.edge(edge_id)
+    return (f"{world.node(e.frm).name} – {world.node(e.to).name}"
+            + (" (pipeline)" if e.mode == "pipeline"
+               else " (overland)" if e.mode == "overland" else ""))
+
+
 def _action_text(world, a):
-    """One scenario action as a plain-English line for the console."""
+    """One scenario action as a plain-English line for the console, with
+    the months it covers when it does not cover the whole year (M98: a
+    four-month closure used to read like a permanent one here)."""
+    names = (_month_labels(world, world.periods)
+             or [f"month {m + 1}" for m in range(world.periods)])
+    if a["kind"] == "store_authorization":
+        what = _cargo(a["commodity"])
+        return (f"{world.node(a['target']).name}: may release up to "
+                f"{a['value']:,.1f} Mt of stored {what} from "
+                f"{names[a['from'] - 1]} on; whether it does is the "
+                "solver's choice")
+    text = _change_text(world, a)
+    span = a.get("periods")
+    if not span:
+        return text
+    start, end = (names[m - 1] for m in span)
+    return f"{text}, {start} to {end}" if end != start else f"{text}, {start} only"
+
+
+def _change_text(world, a):
+    """What changed, without its months."""
     if a["kind"] == "chokepoint_contest":
         name = world.chokepoint(a["target"]).name
         prem = ", ".join(
-            f"{COMMODITY_LABELS.get(c, c).lower()} +{v:,.1f}/t"
+            f"{_cargo(c)} +{v:,.1f}/t"
             for c, v in a["premiums_per_tonne"].items())
         return (f"{name}: CONTESTED — war-risk severity {a['value']:.2f} "
                 f"({prem})")
@@ -1075,20 +1108,13 @@ def _action_text(world, a):
         tail = "CLOSED" if a["value"] <= EPS else f"{a['value']:,.1f} Mt/yr"
         return f"{name}: capacity {a['was']:,.1f} → {tail}"
     if a["kind"] == "edge_commodity":
-        e = world.edge(a["target"])
-        what = COMMODITY_LABELS.get(a["commodity"], a["commodity"])
-        return (f"{world.node(e.frm).name} – {world.node(e.to).name}: "
-                f"CLOSED to {what.lower()}, open to the rest")
+        return (f"{_lane_name(world, a['target'])}: "
+                f"CLOSED to {_cargo(a['commodity'])}, open to the rest")
     if a["kind"] == "edge_capacity":
-        e = world.edge(a["target"])
-        lane = (f"{world.node(e.frm).name} – {world.node(e.to).name}"
-                + (" (pipeline)" if e.mode == "pipeline"
-                   else " (overland)" if e.mode == "overland" else ""))
         head = "uncapped" if a["was"] is None else f"{a['was']:,.1f}"
         tail = "CLOSED" if a["value"] <= EPS else f"{a['value']:,.1f} Mt/yr"
-        return f"{lane}: capacity {head} → {tail}"
-    what = COMMODITY_LABELS.get(a["commodity"], a["commodity"]).lower()
-    return (f"{world.node(a['target']).name}: {what} {a['kind']} "
+        return f"{_lane_name(world, a['target'])}: capacity {head} → {tail}"
+    return (f"{world.node(a['target']).name}: {_cargo(a['commodity'])} {a['kind']} "
             f"{a['was']:,.1f} → {a['value']:,.1f} Mt/yr")
 
 
@@ -1155,7 +1181,7 @@ def _ghost_arcs(world, d, base_sol, vmax):
 
 
 def _report(world, d, actions, scenario, restriction, shocked_sol=None,
-            carrying_charge=0.0):
+            carrying_charge=0.0, carrying_charge_before=0.0):
     """The impact report as data — the same content as the M3 CLI report,
     for the right-hand panel to format. `shocked_sol` supplies the
     per-tranche shortage composition (M21); None keeps the report usable
@@ -1193,7 +1219,12 @@ def _report(world, d, actions, scenario, restriction, shocked_sol=None,
         (r for r in d.flow_changes if abs(r["delta"]) > 1e-6),
         key=lambda r: -abs(r["delta"]))[:10]
 
+    # Each bill loses its OWN world's rent. A shock moves the stock, so the
+    # two rents differ (M31), and until M98 the baseline was charged the
+    # shocked one: one undisturbed world read as many different freights.
     _carry = float(carrying_charge or 0.0)
+    _freight_before = d.total_cost_before - float(carrying_charge_before or 0.0)
+    _freight_after = d.total_cost_after - _carry
     return {
         "scenario_name": scenario.get("name") or "(unnamed)",
         "actions": [_action_text(world, a) for a in actions],
@@ -1201,9 +1232,9 @@ def _report(world, d, actions, scenario, restriction, shocked_sol=None,
         "monotonic_ok": (d.total_cost_delta >= -1e-6) if restriction else None,
         # M24: the bill is no longer all freight. With the world's tanks in
         # the dataset, most of it is RENT on stock nobody has authorised
-        # anyone to touch — 57% of the baseline — and that part is a
-        # constant, so it inflates the denominator of `pct` without ever
-        # being what a shock moved. The decomposition therefore lives here,
+        # anyone to touch — 57% of the baseline at M24 — and that part
+        # hardly moves with a shock, so it inflates the denominator of
+        # `pct`. The decomposition therefore lives here,
         # in the view model, where a test can read it: `carrying_charge` is
         # the rent, `freight_*` is the bill with the rent taken out, and
         # `freight_pct` is the percentage a reader actually wants. The
@@ -1214,13 +1245,15 @@ def _report(world, d, actions, scenario, restriction, shocked_sol=None,
             "before": round(d.total_cost_before, 1),
             "after": round(d.total_cost_after, 1),
             "delta": round(d.total_cost_delta, 1),
-            "pct": round(d.total_cost_pct * 100, 2),
+            # Not rounded to the shown digit: 7.549 went to 7.55 here and then
+            # to 7.6 on the page, where the terminal prints 7.5 (M98).
+            "pct": round(d.total_cost_pct * 100, 6),
             "carrying_charge": round(_carry, 1),
-            "freight_before": round(d.total_cost_before - _carry, 1),
-            "freight_after": round(d.total_cost_after - _carry, 1),
+            "freight_before": round(_freight_before, 1),
+            "freight_after": round(_freight_after, 1),
             "freight_pct": round(
-                100.0 * d.total_cost_delta / (d.total_cost_before - _carry), 2)
-            if abs(d.total_cost_before - _carry) > 1e-9 else 0.0,
+                100.0 * (_freight_after - _freight_before) / _freight_before, 2)
+            if abs(_freight_before) > 1e-9 else 0.0,
         },
         "shortage": {
             "before": round(d.shortage_before, 1),
@@ -1493,7 +1526,8 @@ def shock_view_model(world, base_sol, shocked_world, shocked_sol, d,
     vm["report"] = _report(world, d, actions, scenario, restriction,
                            shocked_sol=shocked_sol,
                            carrying_charge=getattr(shocked_sol,
-                                                   "carrying_charge", 0.0))
+                                                   "carrying_charge", 0.0),
+                           carrying_charge_before=base_sol.carrying_charge)
     # Built here rather than inside view_model because the per-month delta
     # layer needs the diff, and building it twice would double the cost of
     # every shock for nothing.

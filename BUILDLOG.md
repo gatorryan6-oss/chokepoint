@@ -18,6 +18,11 @@ Entry format:
 
 ## Current state
 
+- **M98 IS DONE (2026-12-28); PHASE 21 IS COMPLETE AND IS A STOP FOR THE
+  HUMAN.** The oil findings are restated and driven live. `freight_before` is
+  fixed. No open bugs, no phase scoped; the next milestone is M99. Study items
+  for Phases 17 to 21 are owed (the queue is full).
+
 - **M97 IS DONE (2026-12-28): the oil ledger is in the dataset and every
   scorecard is regenerated. STOPPED for the human** before M98. 13 of 16
   predictions held. Open bug: `freight_before` in `mapview.py` (see the entry).
@@ -9293,3 +9298,43 @@ human's confirmation before the next phase is scoped.**
   `verify.py` PASS; `python -m engine check` shows crude 4,246.8 against
   3,952.5, the 294.2 Mt of named spare.
 - STOP. M98 is next.
+
+## 2026-12-28 — M98: What oil now says (PHASE 21 COMPLETE)
+
+**Held.**
+- The strait's ceiling pins the total (81.327 Mt); storage only picks the mix.
+- The US release is worth exactly its own volume (23.4652 Mt).
+- 2022 strands nobody, and nobody's ignorance costs anything in it.
+- Restriction never lowers the bill; the ledger balances to 294.2 Mt of named
+  spare.
+
+**Changed, and why.** One cause: the world outside the Gulf needs 754 Mt a year
+from it, where the old figures said 672.
+- The foreseen 2026 event leaves 1.5 Mt unmet (was none). A surprise leaves
+  53.9 Mt more (was 26.6).
+- Hormuz closed all year leaves 484.4 Mt unmet (was 397.8).
+- Expecting too long a shock is no longer cheap (1.7 to 1, was 17.8), because
+  the US reserve is already full for the true event.
+- The implied fear is 9.8 per cent (was 16.4), and moves with the gas
+  stop-price.
+- 2022's released barrels displace West African crude, not Iraqi.
+
+**Driven live**, page against terminal and scorecard, no console errors: 2026
+43,758.9 and 1.5 Mt; closed 455,363.1 and 484.4 Mt; 2022 41,439.8 and none;
+2026 expected to end in July 50,719.8 and 10.4 Mt, in May 55,424.4 and 18.3 Mt;
+learned in March 78,384.4 and 55.5 Mt.
+
+- **`freight_before` fixed.** Each bill now loses its own world's rent, so the
+  undisturbed freight reads 14,498.3 beside every scenario. The test had
+  subtracted the same wrong rent and so agreed with the bug.
+- **Three faults found by driving it, fixed.** The impact report printed a
+  four-month closure with no months and a release as "store_authorization 0.0";
+  a 7.549 per cent change showed as 7.6 (rounded twice) where the terminal says
+  7.5; a sea lane and a pipeline between the same two regions read the same.
+- The README's Suez caption said 1.1 per cent; it is 0.9, and a test reads it.
+- Deferred, unchanged: the overland rail ceilings, argentina's silo, japan's
+  unexplained stock, Duqm, why a longer feared event no longer lowers the
+  implied fear.
+- Open bugs: none known.
+- Verification: full suite 395 passed, 0 failed, 5 skipped (400 tests); `verify.py` PASS.
+- STOP. No phase is scoped.

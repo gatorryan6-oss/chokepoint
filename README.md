@@ -19,7 +19,7 @@ merely *fear* a closure at some probability. It re-solves and reports
 the difference: what reroutes, whose costs rise, who goes short, which
 chokepoint fills up next.
 
-![The same world with the Suez Canal closed: Suez marked SHUT in red, emptied lanes dotted, the bill up 1.1%](docs/img/atlas-suez-closed.png)
+![The same world with the Suez Canal closed: Suez marked SHUT in red, emptied lanes dotted, the bill up 0.9%](docs/img/atlas-suez-closed.png)
 
 Think of it as fault injection at planetary scale.
 

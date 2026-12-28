@@ -2268,12 +2268,28 @@ fills for the true 2026 event, so the 18 to 1 is 1.7 to 1 and both mistakes
 strand people. The implied fear is 0.098, and no longer the same across the gas
 stop-price band (0.094 to 0.114). `snapshots/hardening_m97.json`: 13 of 16 predictions held.
 
-**Four rules.** (1) **A tool that has only run on worlds where nobody is short
+**Three rules.** (1) **A tool that has only run on worlds where nobody is short
 is untested on shortage.** Three were broken there, one with a wrong headline.
 A shortage record's column is `volume`; only `shortage_detail` has `unmet`.
 (2) **Charge a change only with what it adds.** Subtract the shortage the
 comparison world already has before testing any identity. (3) **The CVaR
 relabelling has two forms**, and the implied fear (0.0983) now sits below
 1 - alpha: use `p(1 + l a/(1 - a))` there. At full weight the dread stores what
-foresight of the LONGEST duration would (15.03 Mt). (4) **Known and not
-fixed**: `freight_before` in `mapview.py` subtracts the wrong world's rent.
+foresight of the LONGEST duration would (15.03 Mt).
+
+## What M98 added (what oil now says; PHASE 21 COMPLETE)
+
+**Held**: the strait's ceiling pins the total and storage picks the mix; a
+release is worth its own volume; 2022 strands nobody. **Changed**: a foreseen
+2026 event leaves 1.5 Mt unmet, a surprise 53.9 Mt more, a closed Hormuz 484;
+both duration mistakes strand people (1.7 to 1). The list with reasons is in
+`BUILDLOG.md` M98.
+
+**Two rules.** (1) **Every bill loses its OWN world's rent.** `freight_before`
+charged the baseline the shocked world's rent from M31 to M98, and its test
+made the same mistake, so it passed. (2) **Round once, on the page.** And a
+line in the impact report must say WHICH MONTHS a shock covers: `_action_text`
+in `mapview.py` needs a case for a new op, as `modLabel` does.
+
+`verify.py` starts and STOPS its own server when none is running. To drive the
+page, start one first.

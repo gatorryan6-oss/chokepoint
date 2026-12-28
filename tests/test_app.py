@@ -584,8 +584,13 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # 0.15 rather than 0.05: the view model rounds each figure to a tenth,
     # so a difference of two rounded numbers can sit a tenth off a rounded
     # difference. The exact pins below are what actually hold this down.
-    assert bill["freight_before"] == pytest.approx(bill["before"] - rent,
-                                                   abs=0.15)
+    # M98: `freight_before` is the baseline less the BASELINE's rent. This
+    # test used to subtract the shocked rent from both, which agreed with
+    # the bug it should have caught.
+    import app as flask_app
+    base = flask_app._solution
+    assert bill["freight_before"] == pytest.approx(
+        base.total_cost - base.carrying_charge, abs=0.06)
     assert bill["freight_after"] == pytest.approx(bill["after"] - rent,
                                                   abs=0.15)
     # RE-PINNED at M31: the seasonal dataset moved the freight half
@@ -642,8 +647,13 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # undisturbed world (the frozen stock no longer held all year);
     # freight +1.93 (1.3 Mt of US LNG displaces Qatari in the annual
     # mix). Prices did not move at all.
-    assert bill["freight_before"] == pytest.approx(14535.2, abs=0.1)  # M97: was 12676.0 before the netted oil ledger
+    assert bill["freight_before"] == pytest.approx(14498.3, abs=0.1)  # M98: was 14535.2, charged Suez's rent
     assert bill["freight_after"] == pytest.approx(14917.3, abs=0.1)  # M97: was 13088.4
+    # M98: the README's picture caption quotes this change, and had said
+    # 1.1% for two data rounds after it stopped being true.
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"the bill up {bill['pct']:.1f}%" in readme, (
+        "re-run tools/make_screenshots.py and update the Suez caption")
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
         "the freight percentage must be larger than the rent-diluted one; "
@@ -667,7 +677,7 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # invariant.
     # RE-PINNED at M86.5 (2.98 -> 3.09): the same detour on a smaller
     # freight half (12,290 against 12,656) after the netted LNG ledger.
-    assert bill["freight_pct"] == pytest.approx(2.63, abs=0.05)  # M97: was 3.25
+    assert bill["freight_pct"] == pytest.approx(2.89, abs=0.05)  # M98: was 2.63, over the wrong rent
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -724,6 +734,9 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # LNG shortage stands: cycling Europe's 2.04 Mt does not feed Asia.
     assert vm["report"]["bill"]["after"] == pytest.approx(45431.0, abs=0.1)  # M97: was 43572.3 before the netted oil ledger
     b = vm["report"]["bill"]
+    # M98: the undisturbed world has ONE freight figure, whichever shock it
+    # is compared with (the Suez test pins the same number).
+    assert b["freight_before"] == pytest.approx(14498.3, abs=0.1)
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (
         "the bill no longer decomposes into freight + rent")
@@ -1759,3 +1772,21 @@ def test_a_lane_shut_to_one_cargo_says_which_on_its_chip():
           ).read_text(encoding="utf-8")
     case = js.split('case "close_edge":')[1].split('case "close_node"')[0]
     assert "m.commodity" in case and "nodeNames" in case
+
+
+def test_the_report_says_when_a_shock_applies_and_rounds_once(client):
+    """M98, both found by driving the page. The impact report printed a
+    four-month closure as if it lasted all year, an authorised release as
+    'store_authorization 0.0', and a bill change of +7.5% as +7.6%
+    because the server rounded before the page did."""
+    mods = client.get("/api/scenarios/hormuz_2026_timed").get_json()["modifications"]
+    report = client.post("/api/shock", json={"modifications": mods}).get_json()["vm"]["report"]
+    closure, contest, release = report["actions"]
+    assert closure.endswith("Mar to Jun") and contest.endswith("Mar to Jun")
+    assert "may release up to 23.5 Mt" in release and "from Mar on" in release
+    assert not any("_" in a for a in report["actions"]), "raw engine word on screen"
+    bill = report["bill"]
+    import app as flask_app
+    before = flask_app._solution.total_cost
+    exact = 100 * (bill["after"] - before) / before
+    assert f"{bill['pct']:.1f}" == f"{exact:.1f}"
