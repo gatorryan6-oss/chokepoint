@@ -18,6 +18,12 @@ Entry format:
 
 ## Current state
 
+- **PHASE 21 IS SCOPED (2026-12-27), NOT STARTED.** The human chose "close
+  the oil ledger". The brief is `docs/kickoffs/chokepoint_phase21_kickoff.md`
+  (M95 to M98) and awaits the human's go. Measured at scoping: every oil
+  consumption figure is `derived`, and capacity exceeds demand by 249 Mt
+  that no source accounts for.
+
 - **M94.5 IS DONE (2026-12-27): THE TWO KNOWN BUGS ARE FIXED.** `apply()`
   keeps `Store.year_opening`; a price that is really a range is measured
   (`engine/ranges.py`) and shown as two figures on the map and in the
@@ -9116,3 +9122,13 @@ human's confirmation before the next phase is scoped.**
 - Verification: 391 passed, 0 failed, 5 skipped (396 tests,
   `tools/run_suite.py`, 330 s); `verify.py` PASS; the surprise view driven
   live on the map with no console errors.
+
+## 2026-12-27 — Phase 21 scoped: the oil ledger
+
+- Shipped: `docs/kickoffs/chokepoint_phase21_kickoff.md` and its index line.
+  No code, no data.
+- Decisions: the human chose option (a) of four. Left out on purpose and
+  waiting: the overland rail ceilings (the model sends 20.6 Mt of crude
+  through Georgia where the whole railway carried 13.3 Mt), why argentina's
+  silo empties, and japan's unexplained stock.
+- Open bugs: none known.
