@@ -559,7 +559,14 @@ function modLabelBare(m) {
   const pc = m.factor === undefined ? "" : ` ×${m.factor}`;
   switch (m.op) {
     case "close_chokepoint": return `close ${cpNames[m.chokepoint] || m.chokepoint}`;
-    case "close_edge": return `close lane ${m.edge}`;
+    case "close_edge": {
+      /* M94: a lane shut to ONE cargo must say which, or the chip claims
+         the oil stopped too. */
+      const [from, to] = String(m.edge).split("__");
+      const what = !m.commodity || m.commodity === "all" || m.commodity === "*"
+        ? "" : ` to ${m.commodity.replace("_", " ")}`;
+      return `close ${nodeNames[from] || from} – ${nodeNames[to] || to}${what}`;
+    }
     case "close_node": return `blockade ${nodeNames[m.node] || m.node}`;
     case "scale_capacity":
       return `${cpNames[m.chokepoint] || m.chokepoint || m.edge} capacity${pc}`;

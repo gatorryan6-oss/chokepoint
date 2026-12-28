@@ -24,6 +24,7 @@ JOBS = {
     "m48_rolling": ([], []),          # the longest, so it starts first
     "m56_leverage": (["--quiet"], []),
     "m32_seasons": ([], []),
+    "m94_window": ([], []),
     "m40_fear": ([], ["m32_seasons"]),
     "m54_national": ([], []),
     "m36_foresight": ([], []),

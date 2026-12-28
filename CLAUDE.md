@@ -2181,3 +2181,26 @@ so (open bug). (2) **"Binding" means 100%.** A 99% threshold let a strait with
 room in it onto trial. (3) **Regenerate with `tools/regenerate.py`** (about 80
 minutes on a shared machine; `m74_risk` and `m48_rolling` are 45 each), then
 the round's own `mNN_rerun.py`, which archives the last round's record.
+
+## What M94 added (the silos scored, and the Black Sea closed in each month; PHASE 20 COMPLETE)
+
+`tools/m94_silos.py` -> `silo_cycles` in `seasons_scorecard.json`;
+`tools/m94_window.py` -> `snapshots/grain_window_sweep.json`; expectations
+first (cb7c88a), 3 of 8 held.
+
+**Six of the seven silos beat one that never moves; argentina's does not**
+(empty by April, the counted one hardly moves; why is not measured).
+
+**A four-month Black Sea grain closure leaves nobody short and costs 0.2% of
+the bill at most. Working silos make it cheap, not harvests** (183 with the
+silos frozen, 63 with silos and flat crops, 71 with both). **The worst month
+is NOT a finding**: June or January, depending on whether silos must hold
+their sourced New Year level. Never quote one without the other.
+
+**Three rules.** (1) **To ask what season does, turn the calendar, not the
+shock.** Sliding a closure along one year (M32's sweep) also changes its
+warning and its recovery time. (2) **Any tool that builds its own world must
+check that a scenario which changes nothing costs nothing.** `apply()` drops
+`Store.year_opening` (open bug), and that once read as a 1,886 winter closure.
+(3) **Before crediting a harvest, freeze it and keep the silo** (M92's control
+again).

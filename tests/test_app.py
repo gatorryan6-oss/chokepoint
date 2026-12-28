@@ -1750,3 +1750,12 @@ def test_no_cargo_hides_another_down_a_shared_strait(world):
             f"{cp.id} has no sideways direction in mapview.STRAIT_SIDE")
         assert math.hypot(*mapview.STRAIT_SIDE[cp.id]) == pytest.approx(
             1.0, abs=0.01)
+
+
+def test_a_lane_shut_to_one_cargo_says_which_on_its_chip():
+    """M94: "close lane russia__turkey" on a grain-only closure claimed the
+    oil had stopped too."""
+    js = (Path(__file__).resolve().parent.parent / "static" / "map.js"
+          ).read_text(encoding="utf-8")
+    case = js.split('case "close_edge":')[1].split('case "close_node"')[0]
+    assert "m.commodity" in case and "nodeNames" in case

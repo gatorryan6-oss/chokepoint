@@ -199,7 +199,7 @@ The model is stylised on purpose, and the notes say where.
 |---|---|
 | `engine/` | The headless solver: `load`, `solve`, `apply`, `diff` and the knowledge modes. Never imports Flask. |
 | `data/world.json` | The dataset: regions, lanes, chokepoints, stores, tranches and a registry of 95 sources. |
-| `scenarios/` | Fourteen saved shocks, from a closed canal to the 2022 and 2026 backtests. |
+| `scenarios/` | Fifteen saved shocks, from a closed canal to the 2022 and 2026 backtests. |
 | `app.py`, `mapview.py`, `templates/`, `static/` | The map page. Server-rendered SVG; the browser computes nothing. |
 | `tools/` | Probes, backtests and sweeps. Each one regenerates a scorecard. |
 | `snapshots/` | The committed scorecards the findings are read from. |

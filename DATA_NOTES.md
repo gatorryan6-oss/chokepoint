@@ -9776,3 +9776,17 @@ Russia's and india's frozen `carryover` stores are replaced by their counted
 silos, not added to. A grain price of zero in this model is the farm price of
 spare grain, because growing the crop is not charged for; a price below zero
 is storage rent still owed on stock held before the harvest.
+
+## M94 — The silos against their own readings
+
+Nothing new was consulted. The readings are M91's (`data/m91_staging/
+stocks.json`). Months are matched to the 2026 reading, or 2025's where there
+is none. Two series are not read whole: Russia's processors publish all grain
+together, so their wheat and corn is DERIVED at its 31 December share (14.67
+of 18.18); Kazakhstan's March reading has no corn (0.1 to 0.3 Mt in other
+months). For russia, ukraine, argentina and india the seasonal share was set
+from the size of the same series' swing, so a matching swing there proves
+nothing; the timing and the levels in between do count.
+
+`black_sea_grain_closed.json` is a stylized closure. Its four months are the
+length M32 used, not a sourced event.

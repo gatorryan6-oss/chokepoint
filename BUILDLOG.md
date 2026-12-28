@@ -18,6 +18,17 @@ Entry format:
 
 ## Current state
 
+- **M94 IS DONE (2026-12-27); PHASE 20 IS COMPLETE AND IS A STOP FOR THE
+  HUMAN.** Each new silo is scored against its own readings (`silo_cycles` in
+  `snapshots/seasons_scorecard.json`): six of seven beat a silo that never
+  moves, argentina's fails badly. A four-month Black Sea grain closure is
+  landed in each month (`tools/m94_window.py`,
+  `snapshots/grain_window_sweep.json`): nobody goes short, working silos cut
+  its cost by more than half, and WHICH MONTH IS WORST IS NOT A FINDING.
+  3 of 8 predictions held. No phase is scoped; the next milestone is M95.
+  **OPEN BUGS: `apply()` drops `Store.year_opening`; surprise-view prices can
+  be one end of a range.** Study items for Phases 17 to 20 are owed.
+
 - **M93 IS DONE (2026-12-27) AND IS A STOP FOR THE HUMAN.** The netted USDA
   grain ledger and seven counted silos are in the dataset, every scorecard is
   regenerated and scored (`tools/m93_rerun.py`, `snapshots/hardening_m93.json`,
@@ -9023,3 +9034,46 @@ human's confirmation before the next phase is scoped.**
   not catch it; `verify_prices` does.
 - Deferred: M94. Study items for Phases 17, 18, 19 still owed.
 - Verification: 378 passed, 0 failed, 5 skipped (383 tests, `tools/run_suite.py`, 301 s); `verify.py` PASS; grain panel driven live.
+
+## 2026-12-27 — M94: the silos scored, and the Black Sea closed in every month
+
+- Shipped: `tools/m94_silos.py` (called by `m32_seasons.py`; the older parts
+  of that scorecard are unchanged), `tools/m94_window.py`,
+  `scenarios/black_sea_grain_closed.json` (the April row, for the map), two
+  invariant tests and one chip test. Both tools run in under two minutes and
+  the sweep is in `tools/regenerate.py`. No dataset or engine change.
+- The silos (skill = how much closer to the readings than a silo that never
+  moves): caspian 0.91, russia 0.78, india 0.66, canada 0.57, south_africa
+  0.46, ukraine 0.45, **argentina -5.63**. The six stay above zero whichever
+  equally cheap plan is read. Argentina's is empty by April while the counted
+  stock hardly moves; WHY is not measured (the reading leaves out farm stock).
+  Ukraine's swing is a third of the counted one.
+- The closure, four months, grain only: the bill rises 51 to 89 (0.1 to 0.2%)
+  and nobody goes short in any month, warned or not. No warning costs 23 to
+  68% more. **Working silos do it, not harvests**: 183 with the seven silos
+  frozen, 63 with silos working and flat crops, 71 with both.
+- **Which month is worst is not a finding.** June if the silos are free at New
+  Year, January if they must hold their sourced New Year level. The test
+  fires if the two ever agree.
+- Predictions: 3 of 8 held (committed at cb7c88a). Wrong: the size of the
+  bill, the month, the ratio (1.75 against at most 1.6), what warning is
+  worth, and what shutting oil too costs (1.4 times, predicted 5).
+- A false result caught: the first run said a winter closure costs up to
+  1,886. It was rent on gas frozen in china's spare tanks. `apply()` drops
+  `Store.year_opening`, so turning the year froze stock in the shut world
+  only. The tool now turns the year another way and checks that a scenario
+  which changes nothing costs nothing.
+- Fixed on screen: a lane shut to one cargo now says which cargo and names
+  its ends; a long list of shocks scrolls the page and no longer squeezes the
+  map under the buttons.
+- Open bugs: `apply()` drops `Store.year_opening`. No published figure is
+  affected, because every engine path applies the scenario first and cuts the
+  year second; but applying one to an already-cut year is silently wrong. The
+  fix is one line in the engine and is the human's call. Also: a price strip
+  can print "-0".
+- Deferred: why argentina's silo empties; ukraine's small swing.
+- Verification: 383 passed, 0 failed, 5 skipped (388 tests,
+  `tools/run_suite.py`, 236 s; its first run had 1 failure, the snapshot
+  test, because the shell forced single-threaded maths, and that test passes
+  on an ordinary run); `verify.py` PASS; the closure driven live to the table's
+  +80.1, scrubbed through all twelve months, no console errors.

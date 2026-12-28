@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Black Sea grain closed, April to July",
+  "description": "No grain passes the Bosphorus for four months. Oil still sails.",
+  "notes": "M94. The April row of snapshots/grain_window_sweep.json, on the map's own January-start calendar. The four months are the length M32 used, not a sourced event. Eight lanes are named one by one because a strait cannot be shut to a single cargo with one instruction. Nobody goes short: north Africa buys from elsewhere, and working silos hold the Russian and Ukrainian crop until the strait reopens.",
+  "modifications": [
+    {"op": "close_edge", "edge": "russia__india", "commodity": "grain", "periods": [4, 7]},
+    {"op": "close_edge", "edge": "russia__turkey", "commodity": "grain", "periods": [4, 7]},
+    {"op": "close_edge", "edge": "russia__north_africa", "commodity": "grain", "periods": [4, 7]},
+    {"op": "close_edge", "edge": "caspian__europe_med", "commodity": "grain", "periods": [4, 7]},
+    {"op": "close_edge", "edge": "ukraine__north_africa", "commodity": "grain", "periods": [4, 7]},
+    {"op": "close_edge", "edge": "ukraine__europe_med", "commodity": "grain", "periods": [4, 7]},
+    {"op": "close_edge", "edge": "ukraine__southeast_asia", "commodity": "grain", "periods": [4, 7]},
+    {"op": "close_edge", "edge": "ukraine__china", "commodity": "grain", "periods": [4, 7]}
+  ]
+}

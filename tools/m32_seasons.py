@@ -41,6 +41,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
 
 from engine import shock                                  # noqa: E402
 from engine.solver import solve, periods_of               # noqa: E402
@@ -221,18 +222,23 @@ def main():
         "spread_mt": round(totals[worst] - totals[best], 3),
     }
 
+    from m94_silos import score_silos, show   # late: it imports m92, which
+    silo_cycles = score_silos()               # imports this file
+
     out = {
         "what": "M32 — the seasons backtest: the baseline's own cycle "
                 "scored like-with-like, the sensitivities, and the "
                 "window sweep",
         "built_with": "tools/m32_seasons.py",
         "us_grain_cycle": grain,
+        "silo_cycles": silo_cycles,
         "lng_cycles": lng_cycles,
         "sensitivity": sensitivity,
         "window_sweep": windows,
     }
     OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"wrote {OUT}")
+    show(silo_cycles)
     print(f"grain: trough month {grain['trough_month']}, amplitude ratio "
           f"{grain['amplitude_ratio']}, point errors "
           f"{[p['error_pct'] for p in grain['points'].values()]}%")

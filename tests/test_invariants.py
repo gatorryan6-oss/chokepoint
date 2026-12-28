@@ -6647,3 +6647,69 @@ def test_a_grain_price_never_falls_further_than_storage_rent_explains():
     assert low < 0, "no negative month left: the label can be simplified"
     assert all(p["price"] >= -1e-6 for p in sol.prices
                if p["commodity"] == "grain" and p["determinate"])
+
+
+# ===================================================================== #
+#  M94 - each new silo against its own readings, and a Black Sea closure
+#  landed in each month of the year.
+# ===================================================================== #
+
+def test_the_silo_scores_still_describe_this_world():
+    """M94: six of the seven silos track their readings better than a silo
+    that never moves, whichever equally cheap plan is read. Argentina's does
+    not, and is a recorded finding: the model empties it by April while the
+    counted stock hardly moves. If argentina starts to pass, or another
+    starts to fail, write it up; do not move the line."""
+    world, sol = _solved_or_skip()
+    root = Path(__file__).resolve().parent.parent
+    rows = json.loads((root / "snapshots" / "seasons_scorecard.json")
+                      .read_text(encoding="utf-8"))["silo_cycles"]
+    counted = {n.id for n in world.nodes for s in n.stores_of("grain")
+               if s.label == "counted_silo"}
+    assert set(rows) == counted, "a counted silo has no score, or the reverse"
+    for node, row in rows.items():
+        live = sol.stock_curve(node, "grain", "counted_silo")
+        assert live == pytest.approx(row["monthly_closing_path_mt"],
+                                     abs=0.011), (
+            f"{node}: the scorecard was built on another world; re-run "
+            "tools/m32_seasons.py")
+        used = [p for p in row["points"].values() if p["anchor"] is None]
+        assert len(used) == row["scored_readings"] >= 2
+        mean = sum(abs(p["model_mt"] - p["observed_mt"])
+                   for p in used) / len(used)
+        assert mean == pytest.approx(row["mean_error_mt"], abs=0.002)
+    fails = {n for n, r in rows.items() if r["skill_same_bill"][0] <= 0}
+    assert fails == {"argentina"}, f"silos with no skill: {fails}"
+
+
+def test_the_black_sea_sweep_still_describes_this_world():
+    """M94: nobody goes short in any month, and working silos are what make
+    the closure cheap. Which month is dearest is NOT a finding: it changes
+    with how the New Year stocks are treated, and the record must keep
+    showing both. The April row is re-solved live."""
+    world, sol = _solved_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    root = Path(__file__).resolve().parent.parent
+    card = json.loads((root / "snapshots" / "grain_window_sweep.json")
+                      .read_text(encoding="utf-8"))
+    assert all(card["instrument_checks"].values()), card["instrument_checks"]
+    rows = card["sweeps"]["today"]
+    assert [r["month"] for r in rows] == list(range(1, 13))
+    scn = json.loads((root / "scenarios" / "black_sea_grain_closed.json")
+                     .read_text(encoding="utf-8"))
+    shut = solver.solve(shock.apply(world, scn))
+    assert shut.total_cost - sol.total_cost == pytest.approx(
+        rows[3]["rise"], abs=1e-3), (
+        "the April row no longer matches; re-run tools/m94_window.py")
+    assert not shut.shortages
+    for r in rows:
+        assert max(r["unmet_grain_mt"], r["unmet_grain_no_warning_mt"]) < 1e-3
+    mean = {k: v["mean_rise"] for k, v in card["summary"].items()}
+    assert max(mean["today"], mean["silos_only"]) < 0.5 * mean["us_only"], (
+        "working silos no longer halve the cost of the closure")
+    free = max(rows, key=lambda r: r["rise"])["starts"]
+    pinned = max(rows, key=lambda r: r["rise_holding_new_year"])["starts"]
+    assert free != pinned, (
+        "both ways of turning the year now agree on the dearest month, so "
+        "the ranking may have become a finding; read it before changing this")
