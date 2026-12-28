@@ -2254,3 +2254,26 @@ capacity. To ask whether capacity is in the right place, add up what one side
 of the strait needs from the other. (2) **A stock law counts fuel used at
 home; crude demand here is refinery intake.** Never compute days of cover from
 the second (it would overfill south_korea's and europe_nw's tanks).
+
+## What M97 added (the oil ledger in the dataset — STOPPED for the human)
+
+**Every crude figure comes from one netted ledger** (`data/m96_staging/
+oil_net.json`, read by the builder; never retype one). Demand is refinery
+intake; spare is 294.2 Mt, all named. **A legal stock requirement counts fuel
+used at home**: give a crude obligation a `home_use`, never derive it from
+crude demand.
+
+**Overestimating a shock is cheap only while the US reserve has room.** It now
+fills for the true 2026 event, so the 18 to 1 is 1.7 to 1 and both mistakes
+strand people. The implied fear is 0.098, and no longer the same across the gas
+stop-price band (0.094 to 0.114). `snapshots/hardening_m97.json`: 13 of 16 predictions held.
+
+**Four rules.** (1) **A tool that has only run on worlds where nobody is short
+is untested on shortage.** Three were broken there, one with a wrong headline.
+A shortage record's column is `volume`; only `shortage_detail` has `unmet`.
+(2) **Charge a change only with what it adds.** Subtract the shortage the
+comparison world already has before testing any identity. (3) **The CVaR
+relabelling has two forms**, and the implied fear (0.0983) now sits below
+1 - alpha: use `p(1 + l a/(1 - a))` there. At full weight the dread stores what
+foresight of the LONGEST duration would (15.03 Mt). (4) **Known and not
+fixed**: `freight_before` in `mapview.py` subtracts the wrong world's rent.

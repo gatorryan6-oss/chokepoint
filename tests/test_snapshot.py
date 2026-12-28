@@ -545,10 +545,24 @@ def test_the_2022_reserve_scorecard_exists_and_replays_live():
         "information again and M58.6's retirement of the month-6 claim "
         "needs revisiting")
     assert bis["zero_carry_worst_price_step"] == pytest.approx(0.0, abs=1e-9)
-    assert not bis["bracketed"], (
-        "the bisection now brackets a flip against a DEGENERATE "
-        "endpoint; a flip measured against a tie is the tie-break "
-        "speaking, not the carry")
+    # RESTATED AT M97 (it read `not bracketed`). The zero-carry endpoint is
+    # still a tie and the month-6 claim stays retired. But a flip now sits
+    # at 36% of the sourced carry, and it is not that tie: at every positive
+    # carry the US price climbs by exactly the carry each month and holding
+    # the whole release back to month 6 costs money (0.29 at 2% of the
+    # carry, 32.6 at 30%). So what is pinned is the real effect: cheaper
+    # storage spreads the draw over more months.
+    if bis["bracketed"]:
+        assert bis["flip_factor"] > 0.05, (
+            "the flip has moved to the zero-carry endpoint, which is a tie; "
+            "it is the tie-break speaking, not the carry")
+        from tools import spr_2022
+        cheap = solver.solve(shock.apply(
+            spr_2022._scaled_carry(world, 0.2), scn))
+        months = lambda s: sum(
+            r["draw"] > 1e-6 for r in s.stock_levels
+            if r["node"] == "united_states" and r["store"] == "spr")
+        assert months(cheap) > months(after)
 
 
 def test_the_2026_timed_scorecard_exists_and_replays_live():

@@ -571,7 +571,7 @@ def test_a_cut_off_node_is_priced_at_exactly_the_penalty():
 
 
 def test_the_real_world_case_the_m3_5_price_fix_was_built_for():
-    """south_africa with Hormuz shut — the one price in the shipped
+    """south_africa cut off from crude — the one price in the shipped
     scenarios that M2 got wrong. Pinned so it cannot come back.
 
     AMENDED AT M19.5, deliberately: south_africa's crude demand now
@@ -580,12 +580,30 @@ def test_the_real_world_case_the_m3_5_price_fix_was_built_for():
     identity), not at the flat penalty. The relationship M3.5 actually
     proved — price = dual + shortage_bound_dual, both the solver's own
     numbers — is unchanged and asserted first, as always."""
-    w = shock.apply(load(WORLD_FILE), shock.load_scenario(
-        ROOT / "scenarios" / "hormuz_closed.json"))
-    sol = solver.solve(w)
-    rec = next(p for p in sol.prices
-               if p["node"] == "south_africa" and p["commodity"] == "crude_oil")
-    assert rec["cut_off"] is True
+    # M97: closing Hormuz alone no longer cuts south_africa off. Its crude
+    # demand is refinery intake now, 12.4 Mt where 26.4 stood, and 7.0 of it
+    # still arrives. So its sea lanes and its own wells (0.02) go too. Hormuz alone is kept as
+    # the partly served case: same price, because the first buyers to go
+    # without are all without already.
+    base = load(WORLD_FILE)
+    hormuz = shock.load_scenario(ROOT / "scenarios" / "hormuz_closed.json")
+
+    def crude_there(world):
+        return next(p for p in solver.solve(world).prices
+                    if p["node"] == "south_africa"
+                    and p["commodity"] == "crude_oil")
+
+    partly = crude_there(shock.apply(base, hormuz))
+    lanes = [e.id for e in base.edges
+             if "south_africa" in e.id.split("__")]
+    assert lanes, "south_africa has no lanes to close"
+    w = shock.apply(base, dict(hormuz, modifications=hormuz["modifications"] + [
+        {"op": "close_edge", "edge": e} for e in lanes] + [
+        {"op": "scale_production", "node": "south_africa",
+         "commodity": "crude_oil", "factor": 0.0}]))
+    rec = crude_there(w)
+    assert rec["cut_off"] is True and partly["cut_off"] is False
+    assert partly["price"] == pytest.approx(rec["price"], abs=1e-6)
     # THE CLAIM M3.5 PROVED, generalised at M17: at a cut-off node the two
     # duals sum to what the node's buyers would have paid — the
     # share-weighted tranche values (the flat penalty is the one-tranche

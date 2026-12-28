@@ -99,7 +99,9 @@ ROWS = [(name, *_READ[name], prediction, test)
 ]
 
 # rows that missed when the round was scored; the record's test compares
-KNOWN_WRONG = []
+KNOWN_WRONG = ["implied fear (p)",
+               "duration asymmetry (too short over too long)",
+               "largest move in an undisturbed gas or grain price"]
 
 
 def main():

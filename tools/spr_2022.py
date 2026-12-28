@@ -347,8 +347,10 @@ def carry_bisection(world, scn, lo=0.0, hi=1.0, rounds=22):
                 "at zero carry the price path is FLAT, so holding costs "
                 "nothing and gains nothing: every drawdown schedule is "
                 "equally cheap and the peak month is the tie-break's "
-                "choice, not a timing signal. A flip found by bisecting "
-                "against this endpoint would be bisecting a tie."
+                "choice, not a timing signal. A flip at a POSITIVE carry "
+                "is not that tie: there the price climbs by the carry each "
+                "month and waiting costs money (M97). Quote how the draw "
+                "spreads, never the peak at zero carry."
                 if zero_flat else
                 "the zero-carry price path is not flat, so its peak "
                 "month carries information"),

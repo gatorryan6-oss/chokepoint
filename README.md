@@ -123,7 +123,7 @@ read from the committed scorecards in [`snapshots/`](snapshots/), and a
 test fails if this page and those files ever disagree.
 
 - **It reproduces the 2026 Hormuz disruption in direction, and roughly
-  in size.** Crude through the strait falls 72.8% in the contested
+  in size.** Crude through the strait falls 76.2% in the contested
   months against an observed 77.3%. That match is partly by construction,
   because the strait's ceiling is taken from the same event. LNG falls
   100.0% against an observed 93.2%: the model squeezes it out entirely
@@ -133,26 +133,27 @@ test fails if this page and those files ever disagree.
   reserve does not change how much crosses. It changes which cargo
   crosses.
 - **The value of foresight is the stock built in advance.** Losing all
-  warning of that event leaves an extra 26.6 Mt of demand unserved. A
-  forewarned world serves every tonne of it out of stock built ahead.
-- **Being wrong about duration is lopsided, about 18 to 1.** Believing a
-  shock will end a month too early costs eighteen times what believing
-  it will end a month too late does. Too short strands demand; too long
-  mostly pays rent on a tank.
-- **The observed winter stock implies a fear of about 16.4%.** That is
+  warning of that event leaves an extra 53.9 Mt of demand unserved. A
+  forewarned world serves all but 1.5 Mt, out of stock built ahead.
+- **Being wrong about duration costs either way, about 2 to 1.** Believing
+  a shock will end a month too early costs nearly twice what believing it
+  will end a month too late does, and both leave people short. Too long is
+  cheap only while the reserve has room to store more. Earlier data left
+  it room, and put this at 18 to 1.
+- **The observed winter stock implies a fear of about 9.8%.** That is
   the probability of disruption at which a hedging planner holds, across
   the world, the winter LNG stock Japan was observed to hold. It is an
   implied volatility, not a hazard
   rate, and with only two futures it cannot be told apart from risk
   aversion: the two are provably the same number relabelled.
-- **A planner who dreads the tail buys most of the foresight
-  stockpile.** Give the same planner three possible durations and a
-  quarter weight on the worst one, and it stores 10.5 Mt of LNG. A
-  heavier weight takes it the rest of the way to what perfect foresight
-  would have stored.
+- **A planner who dreads the tail stocks up for the worst case it can
+  see.** Give the same planner three possible durations and a quarter
+  weight on the worst outcomes, and it stores 11.6 Mt of LNG, as much as
+  perfect foresight of the event itself. At full weight it stores 15.0,
+  which is what foresight of the longest duration would have stored.
 - **Letting each nation hold its own reserve costs about 0.1% of the
   bill.** On the current data the cost is tank rent and freight, and
-  nobody goes short. An earlier dataset, whose LNG supply and demand
+  nobody extra goes short. An earlier dataset, whose LNG supply and demand
   were not netted against each other, put this at 1.3% and called it a
   supply cost. That reading did not survive the correction.
 
@@ -198,12 +199,12 @@ The model is stylised on purpose, and the notes say where.
 | Path | What it is |
 |---|---|
 | `engine/` | The headless solver: `load`, `solve`, `apply`, `diff` and the knowledge modes. Never imports Flask. |
-| `data/world.json` | The dataset: regions, lanes, chokepoints, stores, tranches and a registry of 95 sources. |
+| `data/world.json` | The dataset: regions, lanes, chokepoints, stores, tranches and a registry of 100 sources. |
 | `scenarios/` | Fifteen saved shocks, from a closed canal to the 2022 and 2026 backtests. |
 | `app.py`, `mapview.py`, `templates/`, `static/` | The map page. Server-rendered SVG; the browser computes nothing. |
 | `tools/` | Probes, backtests and sweeps. Each one regenerates a scorecard. |
 | `snapshots/` | The committed scorecards the findings are read from. |
-| `tests/` | About 380 tests, including the architecture invariants. |
+| `tests/` | About 400 tests, including the architecture invariants. |
 | [`DATA_NOTES.md`](DATA_NOTES.md) | Every data decision, with its source or its admission. |
 | [`BUILDLOG.md`](BUILDLOG.md) | The full history, milestone by milestone, including what went wrong. |
 | [`CLAUDE.md`](CLAUDE.md) | The project's working memory: invariants, traps and the reasoning behind them. |

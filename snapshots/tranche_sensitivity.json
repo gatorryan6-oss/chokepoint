@@ -8,13 +8,13 @@
    "scenarios/europe_2022_gas.json"
   ],
   "flip_tolerance_mt": 0.5,
-  "seconds": 12.2
+  "seconds": 11.8
  },
  "reference_conclusions": {
   "lng_through_hormuz": 0,
   "crude_through_hormuz": 214.7698,
   "grain_through_hormuz": 29.212,
-  "unmet_total": 153.8406,
+  "unmet_total": 240.4545,
   "all_captive_cores_fed": true
  },
  "reference_conclusions_2022": {
@@ -34,7 +34,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -57,7 +57,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -80,7 +80,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -102,7 +102,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -125,7 +125,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -148,7 +148,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -171,7 +171,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -193,7 +193,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -216,7 +216,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -239,7 +239,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -262,7 +262,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -285,7 +285,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -307,7 +307,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -330,7 +330,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -353,7 +353,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -375,7 +375,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -398,7 +398,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -421,7 +421,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -444,7 +444,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -467,7 +467,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -490,7 +490,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -513,7 +513,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -536,7 +536,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -559,7 +559,7 @@
     "lng_through_hormuz": 0,
     "crude_through_hormuz": 214.7698,
     "grain_through_hormuz": 29.212,
-    "unmet_total": 153.8406,
+    "unmet_total": 240.4545,
     "all_captive_cores_fed": true
    },
    "conclusions_2022": {
@@ -584,7 +584,7 @@
    "qatar_lng_sold": 56.6,
    "lng_through_hormuz": 62.2,
    "lng_unmet_by_tranche": {},
-   "total_cost": 12467.8264
+   "total_cost": 14333.9987
   },
   {
    "severity": 1.0,
@@ -592,7 +592,7 @@
    "qatar_lng_sold": 29.6,
    "lng_through_hormuz": 35.2,
    "lng_unmet_by_tranche": {},
-   "total_cost": 20961.5118
+   "total_cost": 23924.8518
   },
   {
    "severity": 2.0,
@@ -600,7 +600,7 @@
    "qatar_lng_sold": 29.6,
    "lng_through_hormuz": 35.2,
    "lng_unmet_by_tranche": {},
-   "total_cost": 28765.9118
+   "total_cost": 32681.5716
   },
   {
    "severity": 2.5,
@@ -608,7 +608,7 @@
    "qatar_lng_sold": 29.6,
    "lng_through_hormuz": 35.2,
    "lng_unmet_by_tranche": {},
-   "total_cost": 32668.1118
+   "total_cost": 37059.9315
   },
   {
    "severity": 3.0,
@@ -618,7 +618,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 35964.4173
+   "total_cost": 40832.3968
   },
   {
    "severity": 3.5,
@@ -628,7 +628,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 38033.2833
+   "total_cost": 43377.4228
   },
   {
    "severity": 4.0,
@@ -638,7 +638,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 40102.1494
+   "total_cost": 45922.4488
   },
   {
    "severity": 4.5,
@@ -648,7 +648,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 42171.0155
+   "total_cost": 48467.4748
   },
   {
    "severity": 5.0,
@@ -658,7 +658,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 44239.8816
+   "total_cost": 51012.5008
   },
   {
    "severity": 5.5,
@@ -668,7 +668,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 46308.7476
+   "total_cost": 53557.5268
   },
   {
    "severity": 6.0,
@@ -678,7 +678,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 48377.6137
+   "total_cost": 56102.5528
   },
   {
    "severity": 7.0,
@@ -688,7 +688,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 52515.3459
+   "total_cost": 61192.6048
   }
  ]
 }

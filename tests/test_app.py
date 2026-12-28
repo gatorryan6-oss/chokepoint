@@ -642,8 +642,8 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # undisturbed world (the frozen stock no longer held all year);
     # freight +1.93 (1.3 Mt of US LNG displaces Qatari in the annual
     # mix). Prices did not move at all.
-    assert bill["freight_before"] == pytest.approx(12676.0, abs=0.1)  # M93: was 12290.1 before the netted grain ledger
-    assert bill["freight_after"] == pytest.approx(13088.4, abs=0.1)  # M93: was 12670.3
+    assert bill["freight_before"] == pytest.approx(14535.2, abs=0.1)  # M97: was 12676.0 before the netted oil ledger
+    assert bill["freight_after"] == pytest.approx(14917.3, abs=0.1)  # M97: was 13088.4
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
         "the freight percentage must be larger than the rent-diluted one; "
@@ -667,7 +667,7 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # invariant.
     # RE-PINNED at M86.5 (2.98 -> 3.09): the same detour on a smaller
     # freight half (12,290 against 12,656) after the netted LNG ledger.
-    assert bill["freight_pct"] == pytest.approx(3.25, abs=0.05)  # M93: was 3.09
+    assert bill["freight_pct"] == pytest.approx(2.63, abs=0.05)  # M97: was 3.25
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -722,7 +722,7 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # -174.1 on the undisturbed world plus the squeeze costing 7.8 less
     # on a world whose European tanks may now swing. The 29.2 Mt Asian
     # LNG shortage stands: cycling Europe's 2.04 Mt does not feed Asia.
-    assert vm["report"]["bill"]["after"] == pytest.approx(43572.3, abs=0.1)  # M93: was 41082.0 before the netted grain ledger
+    assert vm["report"]["bill"]["after"] == pytest.approx(45431.0, abs=0.1)  # M97: was 43572.3 before the netted oil ledger
     b = vm["report"]["bill"]
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (

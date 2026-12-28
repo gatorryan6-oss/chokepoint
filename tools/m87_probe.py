@@ -257,7 +257,7 @@ def japan_intake(sol, edges):
 
 
 def unmet(sol):
-    return sum(r["unmet"] for r in sol.shortages)
+    return sum(r["volume"] for r in sol.shortages)
 
 
 def four_way(world, after, before):

@@ -496,7 +496,10 @@ def premium_foresight(world, scn, free=None):
                 "infeasible": True, "pooled_total_mt": S}
     _, got = m40.world_seam(nat)
     extra = seam_total(nat) - S
-    unmet = sum(s["volume"] for s in nat.shortages)
+    # INDUCED unmet: what ownership adds. The pooled world may be short
+    # already (1.54 Mt since M97), and that is not ownership's doing.
+    already = sum(s["volume"] for s in free.shortages)
+    unmet = sum(s["volume"] for s in nat.shortages) - already
     d = decompose(shocked, nat, free)
     return {
         "what": ("THE HEADLINE. The foresight world's own seam total, "
@@ -518,6 +521,7 @@ def premium_foresight(world, scn, free=None):
                      "straight out of consumption"),
             "extra_seam_stock_mt": extra,
             "unmet_mt": unmet,
+            "unmet_already_in_the_pooled_world_mt": already,
             "identity_gap_mt": abs(extra - unmet),
             "statement": (
                 "EXTRA STOCK HELD == DEMAND NOT SERVED, tonne for tonne. "
@@ -711,12 +715,12 @@ def main(argv=None):
                   f"({f['relay_tonnes_before']:,.0f} -> "
                   f"{f['relay_tonnes_after']:,.0f} Mt transshipped)")
         else:
-            print(f"    NOTHING GOES SHORT (M86.5): the premium is rent "
+            print(f"    NOTHING MORE GOES SHORT (M86.5): the premium is rent "
                   f"and freight only; freight and relay change by "
                   f"{move:+.4f}")
         print(f"    floors are a LOWER bound, so the world holds "
               f"{ind['extra_seam_stock_mt']:+.4f} Mt more than it pooled "
-              f"and goes {ind['unmet_mt']:.4f} Mt short")
+              f"and goes {ind['unmet_mt']:.4f} Mt shorter")
         if ind["price_per_tonne"] is not None:
             print(f"    IDENTITY: extra stock == demand not served, gap "
                   f"{ind['identity_gap_mt']:.2e} Mt, priced at "
@@ -801,8 +805,10 @@ def main(argv=None):
         headline = (
             f"THE POOLING PREMIUM IS {f['premium']:,.2f} — "
             f"{f['premium_share_of_bill']:.2%} of the world's bill — AND "
-            "ON THIS WORLD IT IS RENT AND FREIGHT, NOT SUPPLY. Nobody "
-            f"goes short (unmet {ind['unmet_mt']:.4f} Mt, extra stock "
+            "ON THIS WORLD IT IS RENT AND FREIGHT, NOT SUPPLY. No more "
+            f"demand goes unmet (extra unmet {ind['unmet_mt']:.4f} Mt on "
+            f"the {ind['unmet_already_in_the_pooled_world_mt']:.4f} the "
+            "pooled world already leaves, extra stock "
             f"held {ind['extra_seam_stock_mt']:.4f} Mt, so M62's "
             "extra-stock-equals-demand-not-served identity holds only as "
             "0 == 0). The premium splits into carry "

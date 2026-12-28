@@ -1270,11 +1270,15 @@ def test_the_2022_reserve_release_direction_holds():
     # just above — displaced equals drawn, exactly — is unmoved for the
     # seventh dataset. Which producer sits at the margin is the
     # documentary half, and it moves whenever Europe's supply mix does.
-    assert worst["node"] == "iraq", (
-        f"the release displaced {worst['node']} hardest, not iraq. M59 "
-        "measured the barrels standing in for the dearest-to-deliver "
-        "producer once the overland lanes were capped — a different "
-        "answer means the routing economics moved again.")
+    # RE-PINNED AT M97 (iraq -> west_africa, -18.203 Mt) on the netted oil
+    # ledger. The path is in the scorecard: the release keeps Canadian
+    # crude out of the US (-53.9 on that pipeline), 17.1 of it goes to
+    # north-west Europe instead, and West Africa sells Europe 18.2 less.
+    # Displaced still equals drawn to 3e-14.
+    assert worst["node"] == "west_africa", (
+        f"the release displaced {worst['node']} hardest, not west_africa. "
+        "M97 measured Canadian crude reaching Europe in its place - a "
+        "different answer means the routing economics moved again.")
 
 
 def test_the_2026_timed_backtest_direction_holds():
@@ -3166,10 +3170,14 @@ def test_the_foresight_backtest_direction_holds():
     # and caspian grain sit differently. It is grain logistics, 0.004% of
     # the bill; the reserve and the unmet demand are still identical under
     # both calendars, which the loop below asserts.
-    assert abs(s22["value_of_foresight_cost"] - 1.5318) < 5e-3, (
+    # RE-PINNED at M97 (1.5318 -> 0.3876), traced the same way: the two
+    # plans still differ only in when grain moves and in under half a
+    # million tonnes a month of Caspian, West African and Venezuelan crude
+    # beside it. 0.001% of the bill.
+    assert abs(s22["value_of_foresight_cost"] - 0.3876) < 5e-3, (
         f"2022's value of foresight is {s22['value_of_foresight_cost']:.4f} "
-        "where M93 measured 1.5318, all of it grain timing (0.0000 at M70, "
-        "0.0578 at M59, 0.0000 at M36). Read which flows and silos differ "
+        "where M97 measured 0.3876, nearly all of it grain timing (1.5318 "
+        "at M93, 0.0000 at M70, 0.0578 at M59, 0.0000 at M36). Read which flows and silos differ "
         "between the two calendars before touching this pin.")
     for key in ("unmet_mt", "spr_drawn_mt", "peak_draw_month"):
         assert s22["foresight"][key] == pytest.approx(
@@ -3573,14 +3581,23 @@ def test_the_implied_fear_extraction_direction_holds():
     # ledger. Predicted before the run for the base (EXPECTATIONS_M86_5:
     # 0.08 to 0.20). The window still matters in the same direction,
     # and more steeply on the short side; DATA_NOTES M86.5.
-    for k, expected in (("window_-1_month", 0.24859),
-                        ("window_+1_month", 0.13423)):
+    #
+    # RE-PINNED AT M97 (window -1: 0.24859 -> 0.15903; window +1: 0.13423
+    # -> 0.09827; base 0.16362 -> 0.09827), on the netted oil ledger. The
+    # base fell just under its predicted range (0.10 to 0.20), so row 3 of
+    # snapshots/pre_m97/EXPECTATIONS.md is scored wrong. AND ONE SIDE HAS
+    # GONE FLAT: a month longer now leaves the implied fear where it was,
+    # to the digit, while a month shorter still raises it. So the last
+    # assertion below is "never harder", no longer "strictly easier".
+    for k, expected in (("window_-1_month", 0.15903),
+                        ("window_+1_month", 0.09827)):
         assert abs(mid(k) - expected) < 5e-3, (
-            f"the implied p under {k} moved to {mid(k):.5f}, where M86.5 "
+            f"the implied p under {k} moved to {mid(k):.5f}, where M97 "
             f"measured {expected:.5f}. M40's window-INsensitivity was "
             "overturned at M57; if it has come back, or moved again, "
             "read DATA_NOTES M57 before touching this pin.")
-    assert mid("window_-1_month") > base_mid > mid("window_+1_month"), (
+    assert mid("window_-1_month") > base_mid \
+        and mid("window_+1_month") <= base_mid + 5e-5, (
         "the implied fear no longer falls as the feared event lengthens "
         "— a longer disruption must make the same stock easier to "
         "justify, not harder")
@@ -3826,10 +3843,12 @@ def test_the_implied_hazard_extraction_direction_holds():
     # edge. "The fear prices the onset and the rent" survives for
     # duration and for the other depth direction; it is recorded as
     # QUALIFIED, in BUILDLOG M86.5, not silently dropped.
-    assert mid("throttle_+20%") > implied + 5e-3, (
-        "throttle_+20% no longer raises the implied hazard, where M86.5 "
-        "measured it nearly doubling (0.114 against 0.0596) — read it")
-    for k in ("throttle_-20%",
+    #
+    # READ AT M97: gone again, as that explanation says it should be. On
+    # the netted oil ledger the base event strands 55 Mt unforeseen, well
+    # clear of the edge, and throttle_+20% reads 0.0626 against 0.0607. So
+    # M48's finding holds without the qualification on this world.
+    for k in ("throttle_+20%", "throttle_-20%",
               "window_+1_month", "window_-1_month"):
         assert abs(mid(k) - implied) < 5e-3, (
             f"the implied hazard became sensitive to the event's depth "
@@ -4902,7 +4921,10 @@ def test_a_national_floor_costs_supply_and_the_identity_holds():
         "objective's four terms is not what M62 thinks it is")
 
     extra = m62.seam_total(national) - S
-    unmet = sum(s["volume"] for s in national.shortages)
+    # M97: INDUCED unmet. The pooled world is itself 1.54 Mt short now, and
+    # only what ownership adds belongs in the identity.
+    unmet = (sum(s["volume"] for s in national.shortages)
+             - sum(s["volume"] for s in pooled.shortages))
     # READ AT M86.5, AS ASKED. On the netted LNG ledger the national
     # world holds NO more than the pool (extra 0.0) and nobody goes
     # short: equal cover at foresight's total fits inside the tanks the
@@ -4925,7 +4947,7 @@ def test_a_national_floor_costs_supply_and_the_identity_holds():
             "not a location cost — so read it rather than re-pinning it")
     else:
         assert abs(d["shortage_component"]) < 1e-6, (
-            "nobody is short yet the premium carries a shortage term")
+            "nobody more is short yet the premium carries a shortage term")
 
 
 def test_the_pooling_premium_scorecard_direction_holds():
@@ -5533,11 +5555,12 @@ def test_a_wrong_duration_is_never_cheaper_than_its_same_window_twin():
                 "no tranche bound priced anywhere in a year that went "
                 "short — the bound identity above was checked on zeros")
 
-    # M65's measured DIRECTION, pinned loosely: too short costs a
-    # shortage, too long costs rent. The figures themselves belong to
-    # M67's scorecard; this only keeps the two from quietly trading
-    # places.
-    assert regrets[5] > 10 * regrets[7] > 0
+    # M65's measured DIRECTION: at the true event, too short still costs
+    # more than too long. The factor of ten went at M97, when the US
+    # reserve began filling for the true event and too long started to
+    # strand demand as well; test_the_duration_backtest_direction_holds
+    # carries the mechanism, and M67's scorecard the figures.
+    assert regrets[5] > regrets[7] > 0
 
 
 def test_the_duration_belief_composes_with_the_announcement():
@@ -5574,8 +5597,14 @@ def test_the_duration_backtest_direction_holds():
 
     (1) THE RECORD STILL DESCRIBES THIS WORLD: the recorded twin bill and
         the two headline regrets are re-solved and must match.
-    (2) THE DIRECTION: one month too short costs a SHORTAGE, one month
-        too long costs RENT — more than 10 to 1, and both positive.
+    (2) THE MECHANISM (restated at M97; it read "more than 10 to 1").
+        Too short strands demand. Too long costs only RENT while the US
+        reserve still has room to store more, and strands demand too once
+        it is full, because then expecting another month means holding oil
+        back. The netted oil ledger fills the tank for the TRUE event, so
+        18 to 1 became 1.7 to 1. The record keeps both sides of the line: a
+        month shorter and too long is rent again, a month longer and it is
+        the dearer mistake.
     (3) THE LIKE-WITH-LIKE TRIPWIRE, this phase's easiest arithmetic
         error. Against its SAME-TRUE-WINDOW twin a too-long belief has a
         positive regret (the theorem). Against the foresight solve of the
@@ -5586,10 +5615,13 @@ def test_the_duration_backtest_direction_holds():
         figures from quietly merging. A tripwire firing is a
         STOP-and-report, never a band to widen.
     (4) WHAT THE RECORD SAYS ABOUT ITSELF: 2022 strands nothing (the
-        no-scarcity caveat, a third instrument), every bracket held, and
-        the exchange rate does NOT admit one number — if a later world
-        makes the two curves the same shape, that is a finding to read,
-        not a flag to flip."""
+        no-scarcity caveat, a third instrument), and every bracket held.
+        The exchange rate now DOES admit one number, which this docstring
+        said would be a finding to read. Read at M97: the first month of
+        onset warning lost used to cost little (966 of 14,480 for two),
+        because the other month could build nearly all the stock needed.
+        Now each month of warning is used to its limit, about 27 Mt built,
+        so both kinds of warning cost about the same per month lost."""
     world = _world_or_skip()
     solver = _module_or_skip("engine.solver", "M2")
     shock = _module_or_skip("engine.shock", "M3")
@@ -5606,14 +5638,29 @@ def test_the_duration_backtest_direction_holds():
         f"the scorecard's foresight twin is {curve['twin_cost']:,.3f} "
         f"where this world solves to {twin.total_cost:,.3f}. It is stale "
         "— regenerate it with python tools/m67_duration.py")
-    live = {}
+    live, short = {}, {}
     for believed in (5, 7):
         sol = shock.solve_duration_surprise(world, scn, believed)
         live[believed] = sol.total_cost - twin.total_cost
+        short[believed] = sum(s["volume"] for s in sol.period_shortages)
         assert rows[believed]["regret"] == pytest.approx(
             live[believed], rel=1e-6, abs=1e-6)
 
-    assert live[5] > 10 * live[7] > 0
+    assert live[5] > live[7] > 0
+    spr = next(s for s in world.node("united_states").stores_of("crude_oil")
+               if s.label == "spr")
+    eve = next(r["closing"] for r in twin.stock_levels
+               if r["node"] == "united_states" and r["store"] == "spr"
+               and r["month"] == 2)
+    assert eve == pytest.approx(spr.capacity, abs=1e-3), (
+        "the US reserve is no longer full on the eve of the true event, so "
+        "a too-long belief may cost only rent again. Read the ratio.")
+    already = sum(s["volume"] for s in twin.period_shortages)
+    assert short[5] > short[7] > already + 1.0
+    cases = rec["sensitivity"]["cases"]
+    shorter, longer = cases["window_-1_month"], cases["window_+1_month"]
+    assert shorter["long_extra_unmet_mt"] < 1e-6 and shorter["asymmetry"] > 10
+    assert longer["long_extra_unmet_mt"] > 1.0 and longer["asymmetry"] < 1
     head = rec["hormuz_2026"]["headline"]
     assert head["one_month_short"] == pytest.approx(live[5], rel=1e-6)
     assert head["one_month_long"] == pytest.approx(live[7], rel=1e-6)
@@ -5637,10 +5684,10 @@ def test_the_duration_backtest_direction_holds():
     assert rec["spr_2022"]["largest_regret"] < 0.01 * live[5]
     ex = rec["exchange_rate"]
     ratios = ex["cost_ratio_continuation_over_onset_by_months_lost"]
-    assert ex["admits_one_number"] is False
+    assert ex["admits_one_number"] is True
     assert max(ratios.values()) / min(ratios.values()) == pytest.approx(
         ex["ratio_spread_across_read_points"])
-    assert rec["sensitivity"]["sign_flips"] == []
+    assert rec["sensitivity"]["sign_flips"] == ["window_+1_month"]
 
 
 # ---------------------------------------------------------------------------
@@ -5664,7 +5711,8 @@ def test_the_switchable_sweep_still_brackets_the_scorecards():
       * the shocked bills are MONOTONE in the value.
 
     NOT pinned: which headlines are robust (the implied fear's
-    robustness is M76's finding, recorded in DATA_NOTES, not a law).
+    robustness was M76's finding, recorded in DATA_NOTES, not a law; at
+    M97 it moves, 0.114 to 0.094 across the band).
     A firing is a STOP-and-report; "band" is the sourced interval on a
     value, never a tolerance on a test."""
     card = ROOT / "snapshots" / "switchable_sweep.json"
@@ -5850,9 +5898,14 @@ def test_a_banded_value_sits_inside_its_band():
                         f"{n['id']} {comm} {t['label']!r} carries a band this "
                         "test does not know — add its rule here")
     cores = [b for b in banded if b[2] == "inelastic core" and b[1] == "crude_oil"]
-    assert len(cores) == 31, (
-        f"{len(cores)} crude inelastic-core tranches carry a band; all 31 "
-        "did at M70 — one global block, one band")
+    # M97: ukraine and east_africa refine nothing, so they have no crude
+    # demand to split into tranches. Every node that does must carry it.
+    buyers = [n.id for n in world.nodes
+              if n.consumption.get("crude_oil", 0.0) > 0]
+    assert len(buyers) == 29
+    assert sorted(b[0] for b in cores) == sorted(buyers), (
+        f"{len(cores)} crude inelastic-core tranches carry a band where "
+        f"{len(buyers)} nodes buy crude — one global block, one band")
     switch = [b for b in banded if b[2] == "switchable" and b[1] == "lng"]
     assert len(switch) == 4, (
         f"{len(switch)} LNG switchable tranches carry a band; all 4 did at "
@@ -6103,8 +6156,8 @@ def test_the_risk_scorecard_direction_holds():
         three-duration risk-neutral row, and that row holds the same
         seam as M40's two-branch hedge at p*,
       * the two monotone theorems on the ladder, and the seam at the
-        FORESIGHT pre-build from l = 0.25 on (read from the probe's
-        record, never a literal),
+        FORESIGHT pre-build from l = 0.25 on, and at foresight of the
+        LONGEST duration at l = 1 (M97),
       * the identification curve is downward-sloping and its p* end
         reads l = 0 by construction,
       * the insurance table's break-even sits below its row's p,
@@ -6161,20 +6214,36 @@ def test_the_risk_scorecard_direction_holds():
     # pre-build, but not by l = 0.25. On the netted ledger the seam
     # reads 10.47 at a quarter weight (90% of foresight's 11.62) and
     # reaches it at l = 0.75. M74 had already found the top of the
-    # plateau carry-sensitive; it is weight-sensitive too. What is
-    # pinned: the seam never falls as the weight rises, never exceeds
-    # foresight's, and gets there at the top of the ladder.
+    # plateau carry-sensitive; it is weight-sensitive too.
+    #
+    # RE-READ AT M97: the ceiling was the wrong foresight. The ladder
+    # dreads three durations, and at full weight the seam is 15.0274 Mt,
+    # which is foresight of the LONGEST one (ends month 7) to the fourth
+    # decimal; foresight of the event itself (11.6235) is reached at a
+    # quarter weight. Until now the ladder stopped at the event's figure
+    # and the two could not be told apart by this test. So: dread buys the
+    # stock for the worst future it can see, solved live here.
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    shock = _module_or_skip("engine.shock", "M3")
+    longest = solver.solve(shock.apply(world, shock._believed(
+        _hormuz_scn(), max(stored["event"]["durations_end_at"]),
+        solver.periods_of(world))))
+    worst = sum(r["closing"] for r in longest.stock_levels
+                if r["month"] == 2 and r["commodity"] == "lng")
     for r0, r1 in zip(ladder, ladder[1:]):
         assert r1["seam_lng"] >= r0["seam_lng"] - 1e-6, (
             "a heavier dread stored LESS LNG at the seam")
     for r in ladder:
-        assert r["seam_lng"] <= fore + 1e-3, (
+        assert r["seam_lng"] <= worst + 1e-3, (
             f"at l={r['l']} the dread stores {r['seam_lng']:.4f}, more "
-            f"than foresight's {fore:.4f}")
-        if r["l"] >= 0.75:
-            assert abs(r["seam_lng"] - fore) < 1e-3, (
-                f"at l={r['l']} the seam is {r['seam_lng']:.4f}, not the "
+            f"than foresight of the longest duration, {worst:.4f}")
+        if r["l"] >= 0.25:
+            assert r["seam_lng"] >= fore - 1e-3, (
+                f"at l={r['l']} the seam is {r['seam_lng']:.4f}, under the "
                 f"foresight pre-build {fore:.4f} M60 measured")
+        if r["l"] == 1.0:
+            assert abs(r["seam_lng"] - worst) < 1e-3
         assert r["tail_identity_residual"] < 1e-6
 
     d = stored["d_curve"]
@@ -6429,34 +6498,34 @@ def test_the_lng_slack_is_the_sourced_spare_and_nothing_else():
             assert c["basis"] in ("observed_peak", "nominal"), (nid, country)
 
 
-def test_the_m93_round_record_still_describes_this_world():
-    """THE M64 LESSON, applied to the round's own record. `hardening_m93.json`
-    stores each headline's value after the M93 round. If a later round
-    moves a scorecard and nobody re-runs `tools/m93_rerun.py`, the record
+def test_the_m97_round_record_still_describes_this_world():
+    """THE M64 LESSON, applied to the round's own record. `hardening_m97.json`
+    stores each headline's value after the M97 round. If a later round
+    moves a scorecard and nobody re-runs `tools/m97_rerun.py`, the record
     would go stale in place. It solves nothing, so this is cheap: every
     stored "after" must equal what the live scorecard says now.
 
-    (M84's and M86's records are history and live in snapshots/pre_m86/ and
-    snapshots/pre_m93/, as their own tests said they should.)
+    (M84's, M86's and M93's records are history and live in snapshots/pre_m86/,
+    pre_m93/ and pre_m97/, as their own tests said they should.)
 
     If this fires after a NEW data round, that is expected: archive this
     record under the new round's folder and point this test at the new one.
     Do not regenerate it to make it pass.
     """
     sys.path.insert(0, str(ROOT / "tools"))
-    import m93_rerun
-    stored = json.loads((ROOT / "snapshots" / "hardening_m93.json")
+    import m97_rerun
+    stored = json.loads((ROOT / "snapshots" / "hardening_m97.json")
                         .read_text(encoding="utf-8"))
     by_name = {r["headline"]: r for r in stored["rows"]}
-    for name, fname, read, _prediction, _test in m93_rerun.ROWS:
+    for name, fname, read, _prediction, _test in m97_rerun.ROWS:
         live = read(json.loads((ROOT / "snapshots" / fname)
                                .read_text(encoding="utf-8")))
         assert by_name[name]["after"] == pytest.approx(live, rel=1e-9, abs=1e-12), (
-            f"hardening_m93.json says {name!r} is {by_name[name]['after']} "
+            f"hardening_m97.json says {name!r} is {by_name[name]['after']} "
             f"but snapshots/{fname} now says {live}")
-    assert stored["wrong"] == m93_rerun.KNOWN_WRONG, (
-        "the M93 record's score changed; the rows that missed their "
-        f"prediction were {m93_rerun.KNOWN_WRONG}")
+    assert stored["wrong"] == m97_rerun.KNOWN_WRONG, (
+        "the M97 record's score changed; the rows that missed their "
+        f"prediction were {m97_rerun.KNOWN_WRONG}")
 
 
 def test_the_holder_probe_record_still_describes_this_world():
@@ -6482,14 +6551,21 @@ def test_the_holder_probe_record_still_describes_this_world():
             f"has become determinate. That is a finding, not a failure to fix.")
         assert c["japan_seam_mt"] < 0.5
     floors = {r["floor"]: r for r in rec["hedge"]["floors"]}
-    assert floors["sbl_one_cargo"]["cost_against_pooled_twin"] < 1e-6
+    # M97: one cargo costs 0.003 where it was free, and the feared event now
+    # leaves people short (8.33 Mt), so the stock a floor adds or displaces
+    # shows up there, tonne for tonne. It used to be 0 on both sides.
+    assert floors["sbl_one_cargo"]["cost_against_pooled_twin"] < 0.01
     assert 0 < floors["observed"]["cost_against_pooled_twin"] < 20
-    assert abs(floors["observed"]["extra_event_unmet_mt"]) < 1e-6
+    for r in floors.values():
+        assert r["extra_event_unmet_mt"] == pytest.approx(
+            -r["extra_world_seam_mt"], abs=1e-6), r
     # M86.5: 4 -> 3. M85's eight predictions were written for the M84
     # world; re-scored on the netted LNG ledger, prediction 7 (the
     # hedge's floors) no longer holds. The count is a re-reading of old
     # predictions on a new world, not a new experiment.
-    assert rec["held"] == 3 and rec["scored"] == 8
+    # M97: 3 -> 5. Predictions 4 and 5 hold again: the strict lane rule
+    # strands 11.4 Mt under foresight, where M86.5's world had none to strand.
+    assert rec["held"] == 5 and rec["scored"] == 8
 
 
 def test_the_exposure_probe_record_still_describes_this_world():
@@ -6523,15 +6599,19 @@ def test_the_exposure_probe_record_still_describes_this_world():
             assert r["address"] == "tie", (
                 f"under foresight, contracts alone now pin japan's tank "
                 f"({world}): a finding, not a failure to fix")
-        assert r["unmet_mt"] < 1e-6
+        # M97: foresight is 1.54 Mt short with no contracts at all, so what
+        # is claimed is that contracts never leave LESS unmet than that.
+        assert r["unmet_mt"] >= fore[("no contracts", "none")]["unmet_mt"] - 1e-6
     for world in ("world-wide, suspend", "world-wide, prorata"):
         assert fore[(world, "lane s=0")]["address"] == "CHOSEN"
         r = hedge[(world, "none")]
         assert r["address"] == "CHOSEN", (
             f"the hedge no longer pins japan's tank under {world}")
-        # chosen, and WEAKLY: a freight difference, never a shortage
+        # chosen, and WEAKLY. M97: the feared event leaves people short now
+        # (8.33 Mt without contracts), and contracts leave fewer short.
         assert 0 < r["japan_cap_penalty"] < 1e-4 * r["expected_bill"]
-        assert r["event_unmet_mt"] < 1e-6
+        assert r["event_unmet_mt"] < \
+            hedge[("no contracts", "none")]["event_unmet_mt"]
     # the level is pinned from both sides, and is far below the observation
     pinned = rec["how_much_is_pinned"]
     held = pinned["japan_holds_mt"]
@@ -6561,7 +6641,14 @@ def test_the_exposure_why_record_still_says_two_futures():
         "re-run tools/m87_why.py after tools/m87_probe.py")
     for r in rec["B_foresight_on_a_budget"]:
         assert abs(r["japan_cap_penalty"]) < 1e-6, r
-        assert r["unmet_mt"] < 1e-6
+    # M97: a stock budget now has something to strand. Every tonne of LNG
+    # the budget forbids is a tonne unserved (M26's identity), and even so
+    # the tank is still a tie.
+    rows = rec["B_foresight_on_a_budget"]
+    full = max(rows, key=lambda r: r["world_lng_seam_mt"])
+    for r in rows:
+        assert r["unmet_mt"] - full["unmet_mt"] == pytest.approx(
+            full["world_lng_seam_mt"] - r["world_lng_seam_mt"], abs=1e-6)
     sweep = rec["A_fear_sweep"]
     pinned = [r for r in sweep if r["japan_cap_penalty"] > 1e-3]
     assert len(pinned) >= 6
@@ -6796,21 +6883,3 @@ def test_the_dataset_carries_the_netted_oil_ledger():
         assert abs(n.consumption["crude_oil"] - rec["demand"]) < 1e-3, n.id
     out, use = world.balance("crude_oil")
     assert abs(out - use - net["spare_capacity_mt"] - net["stored_mt"]) < 0.01
-
-
-def test_the_m97_record_still_reads_the_way_it_was_scored():
-    """The round's own record: its misses are the ones it was scored with,
-    and every 'after' is still what the committed scorecard says."""
-    import sys
-    path = ROOT / "snapshots" / "hardening_m97.json"
-    if not path.exists():
-        pytest.skip("the M97 round has not been scored yet")
-    sys.path.insert(0, str(ROOT / "tools"))
-    import m97_rerun
-    rec = json.loads(path.read_text(encoding="utf-8"))
-    assert rec["wrong"] == m97_rerun.KNOWN_WRONG
-    rows = {r["headline"]: r for r in rec["rows"]}
-    for name, fname, read, _p, _t in m97_rerun.ROWS:
-        live = read(json.loads((ROOT / "snapshots" / fname)
-                               .read_text(encoding="utf-8")))
-        assert abs(live - rows[name]["after"]) < 1e-9, name

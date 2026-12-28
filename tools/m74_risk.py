@@ -208,7 +208,10 @@ def main():
         ra = shock.solve_hedged(world, [
             {"probability": 1 - p_star, "scenario": None},
             {"probability": p_star, "scenario": scn}], BRANCH_MONTH, risk=risk(lam))
-        pp = p_star + lam * (1 - p_star)
+        # M72's two cases. The implied fear crossed 1 - ALPHA at M97, so the
+        # worst (1 - ALPHA) of outcomes now holds some quiet years as well.
+        pp = (p_star + lam * (1 - p_star) if p_star >= 1 - ALPHA
+              else p_star * (1 + lam * ALPHA / (1 - ALPHA)))
         pl = m40.hedge(world, scn, pp)
         gap = abs(ra.total_cost - pl.total_cost) / abs(pl.total_cost)
         sg = abs(m40.world_seam(ra)[0] - m40.world_seam(pl)[0])

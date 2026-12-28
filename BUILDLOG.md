@@ -18,6 +18,10 @@ Entry format:
 
 ## Current state
 
+- **M97 IS DONE (2026-12-28): the oil ledger is in the dataset and every
+  scorecard is regenerated. STOPPED for the human** before M98. 13 of 16
+  predictions held. Open bug: `freight_before` in `mapview.py` (see the entry).
+
 - **M96 IS DONE (2026-12-27): the oil probe. STOPPED for the human** before
   the data round (M97). `snapshots/oil_probe.json`; nothing in the dataset.
   M97 must settle how a legal stock obligation is computed once crude demand
@@ -9212,3 +9216,80 @@ human's confirmation before the next phase is scoped.**
 - Noted: with other projects' test runs loading the machine, the app took 22 s
   to import, past `verify.py --restart`'s 20 s wait, and the check passed once
   the server was started on its own. The wait was not changed.
+
+## 2026-12-28 — M97: the oil ledger in the dataset, everything re-measured
+
+- Shipped: the netted oil ledger in `data/world.json`; obligations that count
+  fuel used at home (`home_use`, shown on the map's panel); a test that the
+  ledger closes; every scorecard regenerated; `tools/m97_rerun.py` and
+  `snapshots/hardening_m97.json`. The old scorecards are in
+  `snapshots/pre_m97/`.
+- Undisturbed year: bill 38,828.65 to 40,687.34, nobody short, fullest strait
+  month 68 per cent.
+- **13 of 16 predictions held** (20 of 23 checks). Wrong: the implied fear
+  (0.098, not 0.10 to 0.20); the duration ratio (1.7, not above 10); and one
+  grain price moved. Caspian grain is 2.00 a tonne cheaper at home, because
+  Caspian crude now takes 0.8 of the 1.12 Mt rail line to China that they
+  share. No gas price moved.
+- What moved:
+
+| | before | after |
+|---|---|---|
+| Hormuz closed all year, unmet Mt | 397.8 | 484.4 |
+| 2026 event, foreseen, with the US release | 0 | 1.5 |
+| the same without the release | 0 | 25.0 |
+| what advance warning is worth, Mt | 26.6 | 53.9 |
+| too short against too long | 17.8 to 1 | 1.7 to 1 |
+| implied fear | 0.1636 | 0.0983 |
+| four-month closure, January to April | 41.6 | 70.5 |
+
+- **Overestimating a shock is no longer cheap.** The US reserve now fills to
+  the brim (97.4 Mt) for the true event. Expecting a month more makes the
+  world hold oil back, and 8.8 Mt more goes unserved. This is M65's rule (too
+  long is only rent while the reserve has room), met at the true window
+  instead of two months past it. A month shorter and the ratio is 35.5; a
+  month longer and too long is the dearer mistake.
+- **Onset and duration ignorance now trade at one rate** (spread 1.02, was
+  7.3). Each month of warning is used to its limit, about 27 Mt built.
+- Did not move: the foresight gas pre-build (11.62), the cost of pinning japan
+  (1.19), the pooling premium (58.7), the 2022 gas shed (13.6), south_korea's
+  gas mandate, the strait identity, the clock.
+- japan's address is a tie in all twelve M85 cells; with contracts forced it is
+  still chosen under the hedge, and only just (0.35 a year).
+- **Three tool faults, all hidden until now by worlds in which nobody was
+  short.** `m85_probe.py` and `m87_probe.py` read a column that does not exist
+  (`unmet` for `volume`), which an empty list never reached. `m62_ownership.py`
+  charged ownership with shortage the pooled world already had, and its
+  headline flipped back to "a supply cost". It counts induced shortage now.
+- **A fourth fault, in `m74_risk.py`.** The risk relabelling has two forms,
+  either side of a fear of 1 - alpha (0.10). The implied fear crossed it and
+  the tool knew only one. With the right one the match is 6e-15; the engine
+  was always right.
+- **Dread buys the stock for the worst future it can see.** At full weight the
+  planner holds 15.0274 Mt of gas, foresight of a shock ending in month 7, to
+  the fourth decimal; foresight of the event itself (11.62) comes at a quarter
+  weight. The old test held it to the second figure and could not tell.
+- The 2022 carry search finds a switch again, at 36 per cent of the sourced
+  storage cost. It is not the zero-cost tie M58.6 retired: waiting costs money
+  there. The month-6 claim stays retired.
+- Tests restated, each with its reason in the test: the duration pair, the
+  2022 release (West Africa displaced, not Iraq), the 2022 foresight pin, the
+  south_africa cut-off case (it has to be cut off now), the fear windows, the
+  ownership pair, the M85 and M87 records, the banded tranches, the 2022 carry
+  search, three page figures.
+- **OPEN BUG, found and not fixed.** `mapview.py`'s `freight_before` subtracts
+  the shocked world's storage rent from the undisturbed bill, so one baseline
+  reads 14,535.2 beside Suez and 14,084.0 beside 2022 (really 14,498.3). Since
+  M31, when rent stopped being constant. Not shown on the page; `freight_pct`
+  inherits it.
+- **The implied fear now depends on the gas stop-price.** Across the sourced
+  band it reads 0.114, 0.098 (carried) and 0.094; at M76 and M86 it was the
+  same at every value. Quote it as 9.4 to 11.4 per cent when the band matters.
+- The renewing fear lost M86.5's one sensitivity to the event's depth (0.0626
+  against 0.0607), which fits the reason given then: that event sat on the edge
+  of costing nothing, and this one does not.
+- Not measured: why a longer feared event no longer lowers the implied fear.
+- Verification: full suite 394 passed, 0 failed, 5 skipped (399 tests);
+  `verify.py` PASS; `python -m engine check` shows crude 4,246.8 against
+  3,952.5, the 294.2 Mt of named spare.
+- STOP. M98 is next.

@@ -321,7 +321,7 @@ def section_real(out):
     lp = solver._build(shocked)
     t0 = time.perf_counter()
     free, _ = solve_foresight(shocked, lp)
-    unmet = lambda s: sum(r["unmet"] for r in s.shortages)
+    unmet = lambda s: sum(r["volume"] for r in s.shortages)
     fore = []
     for name, rule in RULES:
         sol, binding = solve_foresight(shocked, lp, rule, tables=tables, window=window)

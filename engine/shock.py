@@ -2273,7 +2273,8 @@ def solve_hedged(world, branches, branch_month, risk=None):
     `w_s = (1 - l) p_s + mu_s`, mu_s the LP's own multiplier on branch
     s's CVaR row (the multipliers sum to l; mu_s / l is the tail's
     normalised composition) — so with TWO branches it is a relabelling
-    of the fear, `p' = p + l (1 - p)`, exact to the digit, and only with
+    of the fear, `p' = p + l (1 - p)` (or `p (1 + l a / (1 - a))` where
+    p < 1 - a), exact to the digit, and only with
     three or more does the weight do anything a single p cannot: tilt
     weight from the quiet and short branches onto the dear tail. The
     branch duals are therefore divided by w_s, never by p_s, so each

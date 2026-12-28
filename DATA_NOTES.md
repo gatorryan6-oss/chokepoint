@@ -9835,3 +9835,24 @@ Mt the left-out countries are taken to buy (what is left after the EIA's
 stock growth of 83.7), and its split over net exporters in proportion to their
 net exports. The EIA's stock figure covers products as well as crude. Legal
 stock obligations were held at today's tonnes.
+
+## M97 — The oil ledger in the dataset
+
+Nothing new was consulted; the inputs are M95's tables and M96's netting, read
+by `tools/build_world.py` from the staged files and never retyped. Every crude
+output and demand figure now comes from that one ledger: supply 4,246.8 Mt,
+demand 3,952.5, spare 294.2, all of it named (210.5 spare capacity as the EIA
+reports it, 83.7 stored in 2025). A test holds it closed.
+
+Two things are DERIVED or missing, not read. east_africa's refinery intake was
+not found and is counted as 0. The split of the left-out countries' purchases
+is M96's.
+
+**Legal stock requirements count fuel used at home** (the human's choice). Each
+crude obligation carries its own `home_use` figure and source. Crude demand
+now means refinery intake, and days of cover on that would have asked
+south_korea to hold 15.3 Mt in 10.8 Mt of tank.
+
+M76's finding that the implied fear is the same at every value in the gas
+stop-price band no longer holds: 0.114 at the floor, 0.098 carried, 0.094 at
+the ceiling.

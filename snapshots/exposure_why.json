@@ -5,63 +5,63 @@
  "B_foresight_on_a_budget": [
   {
    "budget_mt": null,
-   "bill": 40503.63921361846,
+   "bill": 43998.98202233984,
    "cost_of_the_budget": 0.0,
-   "world_lng_seam_mt": 11.623528295320213,
-   "japan_seam_mt": 3.6484723742579925,
-   "unmet_mt": 0.0,
-   "japan_cap_penalty": -2.9103830456733704e-11,
-   "capped_unmet_mt": 0.0
+   "world_lng_seam_mt": 11.623528295320217,
+   "japan_seam_mt": 3.2140260089539385,
+   "unmet_mt": 1.5416537333333267,
+   "japan_cap_penalty": 8.731149137020111e-11,
+   "capped_unmet_mt": 1.5416537333333338
   },
   {
    "budget_mt": 9.0,
-   "bill": 40578.20973170907,
-   "cost_of_the_budget": 74.57051809060795,
+   "bill": 44566.371112356996,
+   "cost_of_the_budget": 567.3890900171536,
    "world_lng_seam_mt": 9.0,
-   "japan_seam_mt": 2.4491333116668477,
-   "unmet_mt": 0.0,
-   "japan_cap_penalty": 2.9103830456733704e-11,
-   "capped_unmet_mt": 0.0
+   "japan_seam_mt": 0.0,
+   "unmet_mt": 4.165182028653533,
+   "japan_cap_penalty": -1.4551915228366852e-11,
+   "capped_unmet_mt": 4.165182028653543
   },
   {
    "budget_mt": 7.0,
-   "bill": 40677.29071039405,
-   "cost_of_the_budget": 173.65149677559384,
-   "world_lng_seam_mt": 7.0,
-   "japan_seam_mt": 1.9120543803003898,
-   "unmet_mt": 0.0,
-   "japan_cap_penalty": 1.4551915228366852e-11,
-   "capped_unmet_mt": 0.0
+   "bill": 45037.497739682556,
+   "cost_of_the_budget": 1038.5157173427142,
+   "world_lng_seam_mt": 7.000000000000001,
+   "japan_seam_mt": 0.0,
+   "unmet_mt": 6.165182028653533,
+   "japan_cap_penalty": 2.1827872842550278e-11,
+   "capped_unmet_mt": 6.165182028653545
   },
   {
-   "budget_mt": 5.851857498854349,
-   "bill": 40748.86301419083,
-   "cost_of_the_budget": 245.22380057237024,
-   "world_lng_seam_mt": 5.851857498854349,
-   "japan_seam_mt": 1.521361316233381,
-   "unmet_mt": 0.0,
-   "japan_cap_penalty": -7.275957614183426e-12,
-   "capped_unmet_mt": 0.0
+   "budget_mt": 7.226742606785804,
+   "bill": 44981.572287923875,
+   "cost_of_the_budget": 982.5902655840327,
+   "world_lng_seam_mt": 7.2267426067858045,
+   "japan_seam_mt": 0.0,
+   "unmet_mt": 5.938439421867729,
+   "japan_cap_penalty": 1.4551915228366852e-11,
+   "capped_unmet_mt": 5.938439421867741
   },
   {
    "budget_mt": 4.0,
-   "bill": 40888.8404250901,
-   "cost_of_the_budget": 385.2012114716417,
+   "bill": 45806.04027942999,
+   "cost_of_the_budget": 1807.058257090146,
    "world_lng_seam_mt": 4.0,
-   "japan_seam_mt": 0.5834141659930612,
-   "unmet_mt": 0.0,
-   "japan_cap_penalty": -2.1827872842550278e-11,
-   "capped_unmet_mt": 0.0
+   "japan_seam_mt": 0.0,
+   "unmet_mt": 9.165182028653534,
+   "japan_cap_penalty": 2.1827872842550278e-11,
+   "capped_unmet_mt": 9.165182028653543
   },
   {
    "budget_mt": 2.0,
-   "bill": 41060.73466437739,
-   "cost_of_the_budget": 557.095450758934,
+   "bill": 46347.79989641521,
+   "cost_of_the_budget": 2348.8178740753647,
    "world_lng_seam_mt": 2.0,
    "japan_seam_mt": 0.0,
-   "unmet_mt": 0.0,
-   "japan_cap_penalty": 0.0,
-   "capped_unmet_mt": 0.0
+   "unmet_mt": 11.165182028653534,
+   "japan_cap_penalty": 7.275957614183426e-12,
+   "capped_unmet_mt": 11.165182028653545
   }
  ],
  "A_fear_sweep": [
@@ -69,129 +69,129 @@
    "fear": 0.05,
    "japan_seam_mt": 0.0,
    "world_lng_seam_mt": 1.0972602739726027,
-   "japan_cap_penalty": 1.4551915228366852e-11,
-   "penalty_if_the_event_comes": 2.9103830456733704e-10,
-   "event_unmet_mt": 10.416405088014217,
+   "japan_cap_penalty": 1.0186340659856796e-10,
+   "penalty_if_the_event_comes": 2.0372681319713593e-09,
+   "event_unmet_mt": 12.067921754680974,
    "cap_penalty_by_block_unweighted": {
     "shared_months_1_2": 0.0,
     "quiet_branch": 0.0,
-    "event_branch": 2.9103830456733704e-10
+    "event_branch": 0.0
    },
    "capped_world_lng_seam_mt": 1.0972602739726027,
-   "cap_costs_the_event_future": 2.9103830456733704e-10,
+   "cap_costs_the_event_future": 0.0,
    "cap_costs_the_quiet_future": 0.0
   },
   {
    "fear": 0.0985,
-   "japan_seam_mt": 0.197,
-   "world_lng_seam_mt": 4.810190832187683,
-   "japan_cap_penalty": 0.026109655147593003,
-   "penalty_if_the_event_comes": 0.26507264109231476,
-   "event_unmet_mt": 0.0,
+   "japan_seam_mt": 1.09,
+   "world_lng_seam_mt": 7.226742606785804,
+   "japan_cap_penalty": 0.366610199722345,
+   "penalty_if_the_event_comes": 3.721930961648172,
+   "event_unmet_mt": 5.938439421867772,
    "cap_penalty_by_block_unweighted": {
-    "shared_months_1_2": -0.5435772154132792,
-    "quiet_branch": 0.029068595613352954,
-    "event_branch": 5.517578964347194
+    "shared_months_1_2": -7.892552978765707,
+    "quiet_branch": 2.8129021830754937,
+    "event_branch": 58.1048919842724
    },
-   "capped_world_lng_seam_mt": 4.752428469362612,
-   "cap_costs_the_event_future": 4.974001748933915,
-   "cap_costs_the_quiet_future": -0.5145086197999262
+   "capped_world_lng_seam_mt": 7.031929515954305,
+   "cap_costs_the_event_future": 50.21233900550669,
+   "cap_costs_the_quiet_future": -5.079650795690213
   },
   {
    "fear": 0.16362,
-   "japan_seam_mt": 1.09,
-   "world_lng_seam_mt": 5.851857498854349,
-   "japan_cap_penalty": 0.46325655476539396,
-   "penalty_if_the_event_comes": 2.8312954086627182,
-   "event_unmet_mt": 0.0,
+   "japan_seam_mt": 0.739,
+   "world_lng_seam_mt": 11.232898270222059,
+   "japan_cap_penalty": 1.5380900686141104,
+   "penalty_if_the_event_comes": 9.400379346131954,
+   "event_unmet_mt": 1.9322837584315196,
    "cap_penalty_by_block_unweighted": {
-    "shared_months_1_2": -1.544202883485923,
-    "quiet_branch": 1.544202883487742,
-    "event_branch": 4.375498292371049
+    "shared_months_1_2": 5.676621675076603,
+    "quiet_branch": -0.2269789123965893,
+    "event_branch": -24.133302675341838
    },
-   "capped_world_lng_seam_mt": 5.851857498854349,
-   "cap_costs_the_event_future": 2.8312954088851257,
-   "cap_costs_the_quiet_future": 1.8189894035458565e-12
+   "capped_world_lng_seam_mt": 11.324679828957269,
+   "cap_costs_the_event_future": -18.456681000265235,
+   "cap_costs_the_quiet_future": 5.449642762680014
   },
   {
    "fear": 0.3,
-   "japan_seam_mt": 1.091,
-   "world_lng_seam_mt": 7.79735716488384,
-   "japan_cap_penalty": 1.4224819379014662,
-   "penalty_if_the_event_comes": 4.741606459671554,
-   "event_unmet_mt": 0.0,
+   "japan_seam_mt": 1.123,
+   "world_lng_seam_mt": 11.62352829532021,
+   "japan_cap_penalty": 1.7981369253757293,
+   "penalty_if_the_event_comes": 5.993789751252431,
+   "event_unmet_mt": 1.5416537333333689,
    "cap_penalty_by_block_unweighted": {
-    "shared_months_1_2": 1.751928341290295,
-    "quiet_branch": -0.08027946720903856,
-    "event_branch": -0.9108359212477808
+    "shared_months_1_2": 4.656661290471675,
+    "quiet_branch": -3.941104910976719,
+    "event_branch": -0.3325030914711533
    },
-   "capped_world_lng_seam_mt": 7.797357164883839,
-   "cap_costs_the_event_future": 0.8410924200425143,
-   "cap_costs_the_quiet_future": 1.6716488740812565
+   "capped_world_lng_seam_mt": 11.623528295320208,
+   "cap_costs_the_event_future": 4.324158199000522,
+   "cap_costs_the_quiet_future": 0.7155563794949558
   },
   {
    "fear": 0.5,
-   "japan_seam_mt": 1.098,
-   "world_lng_seam_mt": 10.473415252021711,
-   "japan_cap_penalty": 1.156791130953934,
-   "penalty_if_the_event_comes": 2.313582261907868,
-   "event_unmet_mt": 0.0,
+   "japan_seam_mt": 1.123,
+   "world_lng_seam_mt": 11.62352829532021,
+   "japan_cap_penalty": 1.2849292462851736,
+   "penalty_if_the_event_comes": 2.569858492570347,
+   "event_unmet_mt": 1.5416537333333689,
    "cap_penalty_by_block_unweighted": {
-    "shared_months_1_2": 0.9968411576346625,
-    "quiet_branch": 0.784570653209812,
-    "event_branch": -0.46467070648941444
+    "shared_months_1_2": 2.0913987539261143,
+    "quiet_branch": 0.4784597386897076,
+    "event_branch": -2.0913987539170193
    },
-   "capped_world_lng_seam_mt": 10.47341525202171,
-   "cap_costs_the_event_future": 0.5321704511452481,
-   "cap_costs_the_quiet_future": 1.7814118108444745
+   "capped_world_lng_seam_mt": 11.62352829532021,
+   "cap_costs_the_event_future": 9.094947017729282e-12,
+   "cap_costs_the_quiet_future": 2.569858492615822
   },
   {
    "fear": 0.7,
-   "japan_seam_mt": 1.123,
-   "world_lng_seam_mt": 11.513665361986815,
-   "japan_cap_penalty": 0.9726282182964496,
-   "penalty_if_the_event_comes": 1.3894688832806423,
-   "event_unmet_mt": 0.0,
+   "japan_seam_mt": 1.54,
+   "world_lng_seam_mt": 11.623528295320206,
+   "japan_cap_penalty": 0.9827441990419175,
+   "penalty_if_the_event_comes": 1.4039202843455965,
+   "event_unmet_mt": 1.5416537333333693,
    "cap_penalty_by_block_unweighted": {
-    "shared_months_1_2": 2.140388558997074,
-    "quiet_branch": 1.1017055022384739,
-    "event_branch": -2.140388558997074
+    "shared_months_1_2": 1.4025765179148948,
+    "quiet_branch": 1.8732374788596644,
+    "event_branch": -1.4025765179248992
    },
-   "capped_world_lng_seam_mt": 11.513665361986817,
-   "cap_costs_the_event_future": 0.0,
-   "cap_costs_the_quiet_future": 3.242094061235548
+   "capped_world_lng_seam_mt": 11.623528295320208,
+   "cap_costs_the_event_future": -1.000444171950221e-11,
+   "cap_costs_the_quiet_future": 3.275813996774559
   },
   {
    "fear": 0.9,
    "japan_seam_mt": 1.565,
    "world_lng_seam_mt": 11.623528295320208,
-   "japan_cap_penalty": 0.5046814287416055,
-   "penalty_if_the_event_comes": 0.5607571430462283,
-   "event_unmet_mt": 0.0,
+   "japan_cap_penalty": 0.5046814286761219,
+   "penalty_if_the_event_comes": 0.5607571429734687,
+   "event_unmet_mt": 1.5416537333333689,
    "cap_penalty_by_block_unweighted": {
     "shared_months_1_2": 0.743796278931768,
-    "quiet_branch": 4.2478343281763955,
+    "quiet_branch": 4.247834328285535,
     "event_branch": -0.7376647589262575
    },
    "capped_world_lng_seam_mt": 11.623528295320211,
    "cap_costs_the_event_future": 0.006131520005510538,
-   "cap_costs_the_quiet_future": 4.9916306071081635
+   "cap_costs_the_quiet_future": 4.991630607217303
   },
   {
    "fear": 0.99,
    "japan_seam_mt": 1.565,
    "world_lng_seam_mt": 11.623528295320208,
-   "japan_cap_penalty": 0.05391879069793504,
-   "penalty_if_the_event_comes": 0.05446342494740913,
-   "event_unmet_mt": 0.0,
+   "japan_cap_penalty": 0.05391879066155525,
+   "penalty_if_the_event_comes": 0.05446342491066187,
+   "event_unmet_mt": 1.5416537333333689,
    "cap_penalty_by_block_unweighted": {
-    "shared_months_1_2": 1.9435566589318114,
-    "quiet_branch": 3.172112408610701,
+    "shared_months_1_2": 1.943556658932721,
+    "quiet_branch": 3.1721124066971242,
     "event_branch": -1.9407666589322616
    },
    "capped_world_lng_seam_mt": 11.62352829532021,
-   "cap_costs_the_event_future": 0.0027899999995497637,
-   "cap_costs_the_quiet_future": 5.1156690675425125
+   "cap_costs_the_event_future": 0.0027900000004592584,
+   "cap_costs_the_quiet_future": 5.115669065629845
   }
  ],
  "verdicts": {
@@ -203,12 +203,12 @@
  "held": 3,
  "scored": 4,
  "readings": {
-  "scarcity": "NOT THE REASON. Foresight held to the hedge's stock (5.852 Mt), or to 2 Mt, still caps japan's tank for nothing (worst 2.9e-11).",
-  "what_it_is": "THE TWO FUTURES. The cap's cost always falls on one future or the other, never on neither. At fear 0.0985 it costs the event future 4.97 and the quiet future -0.51; at fear 0.90 it costs the event future 0.01 and the quiet future 4.99. With one future (foresight) there is always another tank that does as well. With two, no other tank is as good in both.",
-  "size": "Largest at fear 0.3 (1.42 a year), 0.0539 at 0.99. Japan holds 1.09 to 1.57 Mt from fear 0.164 up.",
+  "scarcity": "NOT THE REASON. Foresight held to the hedge's stock (7.227 Mt), or to 2 Mt, still caps japan's tank for nothing (worst 8.7e-11).",
+  "what_it_is": "THE TWO FUTURES. The cap's cost always falls on one future or the other, never on neither. At fear 0.0985 it costs the event future 50.21 and the quiet future -5.08; at fear 0.90 it costs the event future 0.01 and the quiet future 4.99. With one future (foresight) there is always another tank that does as well. With two, no other tank is as good in both.",
+  "size": "Largest at fear 0.3 (1.80 a year), 0.0539 at 0.99. Japan holds 1.09 to 1.57 Mt from fear 0.164 up.",
   "not_measured": "WHY japan's tank is the one that serves both futures (a guess, unmeasured: japan can burn unneeded stock itself in place of spot cargo, and it is where the suspended contract cargo is missed)."
  },
- "foresight_free_seam_mt": 11.623528295320213,
- "hedge_held_mt": 5.851857498854349,
- "seconds": 105.78649970004335
+ "foresight_free_seam_mt": 11.623528295320217,
+ "hedge_held_mt": 7.226742606785804,
+ "seconds": 49.542044499889016
 }
