@@ -1,0 +1,453 @@
+{
+ "what": "crude oil supply and demand, 2025, netted to the modelled countries",
+ "chosen": {
+  "stored_mt": 83.73668083908595,
+  "sold_to_omitted_mt": 42.26468389810836,
+  "spare_capacity_mt": 210.48390177543655,
+  "slack_mt": 294.22058261452264,
+  "nodes": {
+   "united_states": {
+    "demand": 807.491,
+    "pumped": 680.3009263301501,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 680.3009263301501
+   },
+   "canada": {
+    "demand": 60.129,
+    "pumped": 247.18093328785815,
+    "sold_to_omitted": 4.086624792577863,
+    "spare_capacity": 0.0,
+    "capacity": 243.0943084952803
+   },
+   "mexico": {
+    "demand": 52.439,
+    "pumped": 96.5505472197817,
+    "sold_to_omitted": 0.9637288390380432,
+    "spare_capacity": 0.0,
+    "capacity": 95.58681838074367
+   },
+   "brazil": {
+    "demand": 99.39154160982264,
+    "pumped": 187.69898481721762,
+    "sold_to_omitted": 1.9293004912445204,
+    "spare_capacity": 0.0,
+    "capacity": 185.7696843259731
+   },
+   "argentina": {
+    "demand": 26.88949522510232,
+    "pumped": 39.53773848895917,
+    "sold_to_omitted": 0.2763330140249802,
+    "spare_capacity": 0.0,
+    "capacity": 39.26140547493419
+   },
+   "venezuela": {
+    "demand": 24.69849931787176,
+    "pumped": 48.431787175989086,
+    "sold_to_omitted": 0.5185139809333644,
+    "spare_capacity": 0.0,
+    "capacity": 47.91327319505572
+   },
+   "europe_nw": {
+    "demand": 302.07,
+    "pumped": 8.819123593651714,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 8.819123593651714
+   },
+   "europe_med": {
+    "demand": 186.237,
+    "pumped": 8.921556616643928,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 8.921556616643928
+   },
+   "norway": {
+    "demand": 10.453,
+    "pumped": 92.54289844611186,
+    "sold_to_omitted": 1.7934624267893395,
+    "spare_capacity": 0.0,
+    "capacity": 90.74943601932253
+   },
+   "united_kingdom": {
+    "demand": 44.947,
+    "pumped": 30.662923601637107,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 30.662923601637107
+   },
+   "ukraine": {
+    "demand": 0.0,
+    "pumped": 1.5551458390177353,
+    "sold_to_omitted": 0.03397611256989191,
+    "spare_capacity": 0.0,
+    "capacity": 1.5211697264478434
+   },
+   "russia": {
+    "demand": 259.2844474761255,
+    "pumped": 492.23257803974593,
+    "sold_to_omitted": 5.089343846988992,
+    "spare_capacity": 0.0,
+    "capacity": 487.14323419275695
+   },
+   "caspian": {
+    "demand": 24.29726057298772,
+    "pumped": 130.35799517514857,
+    "sold_to_omitted": 2.3171662539151425,
+    "spare_capacity": 0.0,
+    "capacity": 128.04082892123344
+   },
+   "turkey": {
+    "demand": 37.643,
+    "pumped": 6.205283219645293,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 6.205283219645293
+   },
+   "saudi_arabia": {
+    "demand": 158.3235013,
+    "pumped": 475.4834897680764,
+    "sold_to_omitted": 6.9291658701689745,
+    "spare_capacity": 112.80354706916779,
+    "capacity": 581.3578709670753
+   },
+   "iraq": {
+    "demand": 39.3881309686221,
+    "pumped": 218.50545702592086,
+    "sold_to_omitted": 3.9132731353251637,
+    "spare_capacity": 28.53983628905184,
+    "capacity": 243.13202017964753
+   },
+   "iran": {
+    "demand": 93.11732605729877,
+    "pumped": 201.74215552523876,
+    "sold_to_omitted": 2.3731854217731354,
+    "spare_capacity": 0.0,
+    "capacity": 199.3689701034656
+   },
+   "kuwait": {
+    "demand": 57.4055173,
+    "pumped": 128.6487039563438,
+    "sold_to_omitted": 1.5564884456126904,
+    "spare_capacity": 25.965893587769443,
+    "capacity": 153.05810909850055
+   },
+   "uae": {
+    "demand": 51.886766712141885,
+    "pumped": 187.78922237380627,
+    "sold_to_omitted": 2.9691344800188832,
+    "spare_capacity": 39.83628922237381,
+    "capacity": 224.6563771161612
+   },
+   "qatar": {
+    "demand": 16.33287858117326,
+    "pumped": 64.60372706030014,
+    "sold_to_omitted": 1.0545993440762484,
+    "spare_capacity": 0.0,
+    "capacity": 63.54912771622389
+   },
+   "oman": {
+    "demand": 12.687585266030014,
+    "pumped": 49.89839686221009,
+    "sold_to_omitted": 0.8129647341675685,
+    "spare_capacity": 0.0,
+    "capacity": 49.08543212804253
+   },
+   "north_africa": {
+    "demand": 64.3396174159618,
+    "pumped": 151.18472032742156,
+    "sold_to_omitted": 1.8973519515875799,
+    "spare_capacity": 3.3383356070736694,
+    "capacity": 152.62570398290765
+   },
+   "west_africa": {
+    "demand": 25.975166760709413,
+    "pumped": 190.1378379662679,
+    "sold_to_omitted": 3.586550699436106,
+    "spare_capacity": 0.0,
+    "capacity": 186.5512872668318
+   },
+   "east_africa": {
+    "demand": 0.0,
+    "pumped": 7.1036834924965895,
+    "sold_to_omitted": 0.15519801676889194,
+    "spare_capacity": 0.0,
+    "capacity": 6.948485475727698
+   },
+   "south_africa": {
+    "demand": 12.448840381991815,
+    "pumped": 0.018469849931787175,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 0.018469849931787175
+   },
+   "india": {
+    "demand": 271.39300000000003,
+    "pumped": 28.911204334311346,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 28.911204334311346
+   },
+   "china": {
+    "demand": 737.59,
+    "pumped": 215.3492496589359,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 215.3492496589359
+   },
+   "japan": {
+    "demand": 117.48,
+    "pumped": 0.15469577080491131,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 0.15469577080491131
+   },
+   "south_korea": {
+    "demand": 139.246,
+    "pumped": 0.0,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 0.0
+   },
+   "southeast_asia": {
+    "demand": 207.11126739427013,
+    "pumped": 75.78685694077328,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 75.78685694077328
+   },
+   "australia": {
+    "demand": 11.847999999999999,
+    "pumped": 12.228914312905783,
+    "sold_to_omitted": 0.008322041090978569,
+    "spare_capacity": 0.0,
+    "capacity": 12.220592271814803
+   }
+  }
+ },
+ "spare_capacity_only": {
+  "stored_mt": 0.0,
+  "sold_to_omitted_mt": 126.00136473719431,
+  "spare_capacity_mt": 210.48390177543655,
+  "slack_mt": 210.4839017754367,
+  "nodes": {
+   "united_states": {
+    "demand": 807.491,
+    "pumped": 680.3009263301501,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 680.3009263301501
+   },
+   "canada": {
+    "demand": 60.129,
+    "pumped": 247.18093328785815,
+    "sold_to_omitted": 12.18322849107386,
+    "spare_capacity": 0.0,
+    "capacity": 234.9977047967843
+   },
+   "mexico": {
+    "demand": 52.439,
+    "pumped": 96.5505472197817,
+    "sold_to_omitted": 2.873111490627289,
+    "spare_capacity": 0.0,
+    "capacity": 93.67743572915441
+   },
+   "brazil": {
+    "demand": 99.39154160982264,
+    "pumped": 187.69898481721762,
+    "sold_to_omitted": 5.751716858240341,
+    "spare_capacity": 0.0,
+    "capacity": 181.94726795897728
+   },
+   "argentina": {
+    "demand": 26.88949522510232,
+    "pumped": 39.53773848895917,
+    "sold_to_omitted": 0.8238163326390836,
+    "spare_capacity": 0.0,
+    "capacity": 38.71392215632009
+   },
+   "venezuela": {
+    "demand": 24.69849931787176,
+    "pumped": 48.431787175989086,
+    "sold_to_omitted": 1.5458170559236952,
+    "spare_capacity": 0.0,
+    "capacity": 46.885970120065394
+   },
+   "europe_nw": {
+    "demand": 302.07,
+    "pumped": 8.819123593651714,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 8.819123593651714
+   },
+   "europe_med": {
+    "demand": 186.237,
+    "pumped": 8.921556616643928,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 8.921556616643928
+   },
+   "norway": {
+    "demand": 10.453,
+    "pumped": 92.54289844611186,
+    "sold_to_omitted": 5.346750348946804,
+    "spare_capacity": 0.0,
+    "capacity": 87.19614809716506
+   },
+   "united_kingdom": {
+    "demand": 44.947,
+    "pumped": 30.662923601637107,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 30.662923601637107
+   },
+   "ukraine": {
+    "demand": 0.0,
+    "pumped": 1.5551458390177353,
+    "sold_to_omitted": 0.10129110542011008,
+    "spare_capacity": 0.0,
+    "capacity": 1.4538547335976253
+   },
+   "russia": {
+    "demand": 259.2844474761255,
+    "pumped": 492.23257803974593,
+    "sold_to_omitted": 15.17257935451297,
+    "spare_capacity": 0.0,
+    "capacity": 477.059998685233
+   },
+   "caspian": {
+    "demand": 24.29726057298772,
+    "pumped": 130.35799517514857,
+    "sold_to_omitted": 6.9080396063094085,
+    "spare_capacity": 0.0,
+    "capacity": 123.44995556883916
+   },
+   "turkey": {
+    "demand": 37.643,
+    "pumped": 6.205283219645293,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 6.205283219645293
+   },
+   "saudi_arabia": {
+    "demand": 158.3235013,
+    "pumped": 475.4834897680764,
+    "sold_to_omitted": 20.657539004349584,
+    "spare_capacity": 112.80354706916779,
+    "capacity": 567.6294978328947
+   },
+   "iraq": {
+    "demand": 39.3881309686221,
+    "pumped": 218.50545702592086,
+    "sold_to_omitted": 11.666424782191228,
+    "spare_capacity": 28.53983628905184,
+    "capacity": 235.37886853278147
+   },
+   "iran": {
+    "demand": 93.11732605729877,
+    "pumped": 201.74215552523876,
+    "sold_to_omitted": 7.0750464534105415,
+    "spare_capacity": 0.0,
+    "capacity": 194.6671090718282
+   },
+   "kuwait": {
+    "demand": 57.4055173,
+    "pumped": 128.6487039563438,
+    "sold_to_omitted": 4.640272924261737,
+    "spare_capacity": 25.965893587769443,
+    "capacity": 149.97432461985153
+   },
+   "uae": {
+    "demand": 51.886766712141885,
+    "pumped": 187.78922237380627,
+    "sold_to_omitted": 8.851716422925461,
+    "spare_capacity": 39.83628922237381,
+    "capacity": 218.77379517325463
+   },
+   "qatar": {
+    "demand": 16.33287858117326,
+    "pumped": 64.60372706030014,
+    "sold_to_omitted": 3.1440187018766417,
+    "spare_capacity": 0.0,
+    "capacity": 61.459708358423505
+   },
+   "oman": {
+    "demand": 12.687585266030014,
+    "pumped": 49.89839686221009,
+    "sold_to_omitted": 2.4236468025000106,
+    "spare_capacity": 0.0,
+    "capacity": 47.47475005971008
+   },
+   "north_africa": {
+    "demand": 64.3396174159618,
+    "pumped": 151.18472032742156,
+    "sold_to_omitted": 5.656470443814536,
+    "spare_capacity": 3.3383356070736694,
+    "capacity": 148.8665854906807
+   },
+   "west_africa": {
+    "demand": 25.975166760709413,
+    "pumped": 190.1378379662679,
+    "sold_to_omitted": 10.69238525284024,
+    "spare_capacity": 0.0,
+    "capacity": 179.44545271342767
+   },
+   "east_africa": {
+    "demand": 0.0,
+    "pumped": 7.1036834924965895,
+    "sold_to_omitted": 0.46268326446093644,
+    "spare_capacity": 0.0,
+    "capacity": 6.641000228035653
+   },
+   "south_africa": {
+    "demand": 12.448840381991815,
+    "pumped": 0.018469849931787175,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 0.018469849931787175
+   },
+   "india": {
+    "demand": 271.39300000000003,
+    "pumped": 28.911204334311346,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 28.911204334311346
+   },
+   "china": {
+    "demand": 737.59,
+    "pumped": 215.3492496589359,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 215.3492496589359
+   },
+   "japan": {
+    "demand": 117.48,
+    "pumped": 0.15469577080491131,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 0.15469577080491131
+   },
+   "south_korea": {
+    "demand": 139.246,
+    "pumped": 0.0,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 0.0
+   },
+   "southeast_asia": {
+    "demand": 207.11126739427013,
+    "pumped": 75.78685694077328,
+    "sold_to_omitted": 0.0,
+    "spare_capacity": 0.0,
+    "capacity": 75.78685694077328
+   },
+   "australia": {
+    "demand": 11.847999999999999,
+    "pumped": 12.228914312905783,
+    "sold_to_omitted": 0.024810040869825148,
+    "spare_capacity": 0.0,
+    "capacity": 12.204104272035957
+   }
+  }
+ }
+}
