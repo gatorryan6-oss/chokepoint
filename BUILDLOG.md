@@ -18,6 +18,14 @@ Entry format:
 
 ## Current state
 
+- **PHASE 22 IS SCOPED (2026-12-28) and awaits the human's go.** The human
+  chose "source the pipes and rails". The brief is
+  `docs/kickoffs/chokepoint_phase22_kickoff.md` (M99 to M102). Measured at
+  scoping: all 8 pipelines already carry a source, but the two Hormuz
+  bypasses (338.6 Mt, nameplate, both drawn ending at `oman`) run completely
+  full when the strait shuts, and all four Caspian lanes run full in the
+  undisturbed world.
+
 - **M98 IS DONE (2026-12-28); PHASE 21 IS COMPLETE AND IS A STOP FOR THE
   HUMAN.** The oil findings are restated and driven live. `freight_before` is
   fixed. No open bugs, no phase scoped; the next milestone is M99. Study items

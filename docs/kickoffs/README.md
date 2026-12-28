@@ -33,3 +33,4 @@ build followed the revision.
 | 19 | [phase 19](chokepoint_phase19_kickoff.md) | Exposure: who actually buys from whom (closed after its probes, M88 to M90 struck; see the build log) |
 | 20 | [phase 20](chokepoint_phase20_kickoff.md) | Grain for the rest of the world: harvests and silos outside the US |
 | 21 | [phase 21](chokepoint_phase21_kickoff.md) | The oil ledger: crude supply, demand and spare capacity from tables that agree |
+| 22 | [phase 22](chokepoint_phase22_kickoff.md) | The pipes and the rails: every pipeline and overland ceiling sourced under one rule, every pipe ending where it really ends |
