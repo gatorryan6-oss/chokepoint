@@ -31,8 +31,10 @@ import json
 import math
 import pathlib
 
+from engine.ranges import price_range
 from engine.solve import (DUAL_EXPLAINER, FORESIGHT_EXPLAINER,
                           GRAIN_PRICE_EXPLAINER, GRAIN_PRICE_LABEL,
+                          RANGE_EXPLAINER,
                           PREMIUM_EXPLAINER, RENT_EXPLAINER, STORE_EXPLAINER,
                           TRANCHE_EXPLAINER)
 
@@ -364,6 +366,7 @@ def _node_panel(world, sol, node):
                 "shortage_bound_dual": round(p["shortage_bound_dual"], 4),
                 "determinate": bool(p["determinate"]),
                 "cut_off": bool(p.get("cut_off", False)),
+                "range": _range(price_range(p)),
             },
             # M93: what a price is measured FROM. Grain only: its prices can
             # dip below zero, and the panel has to say what zero is.
@@ -631,6 +634,7 @@ def view_model(world, sol, solve_ms=None, vmax=None, with_months=True):
             for cp in world.chokepoints},
         "explainers": {
             "dual": DUAL_EXPLAINER,
+            "range": RANGE_EXPLAINER,
             "rent": RENT_EXPLAINER,
             "premium": PREMIUM_EXPLAINER,
             "tranche": TRANCHE_EXPLAINER,
@@ -935,6 +939,15 @@ def _tranche_band(node, commodity, label):
     return None
 
 
+def _range(ends, places=2):
+    """A price range for the screen, or None (M94.5). Ends that round to the
+    same figure are shown as that one figure."""
+    if not ends:
+        return None
+    low, high = (round(v + 0.0, places) + 0.0 for v in ends)
+    return [low, high] if high > low else None
+
+
 def _price_strip(sol, node_id, commodity):
     """Twelve figures, numbers only. The Phase 5 spec is explicit that no
     new chart machinery arrives while the visual redesign stays deferred —
@@ -950,7 +963,8 @@ def _price_strip(sol, node_id, commodity):
     return [{"month": p["month"],
              "price": round(p["price"], 2) if p["determinate"] else None,
              "demand": round(p["demand"], 4),
-             "determinate": bool(p["determinate"])}
+             "determinate": bool(p["determinate"]),
+             "range": _range(price_range(p))}
             for p in rows]
 
 
@@ -1155,6 +1169,8 @@ def _report(world, d, actions, scenario, restriction, shocked_sol=None,
         return {
             "node": e["node"], "name": names.get(e["node"], e["node"]),
             "extra_cost": round(e["extra_cost"], 1),
+            "extra_cost_range": _range(e["extra_cost_range"], 1),
+            "price_after_range": _range(e["worst_price_after_range"]),
             "worst_commodity": e["worst_commodity"],
             "worst_label": COMMODITY_LABELS.get(e["worst_commodity"]),
             "price_before": None if e["worst_price_before"] is None
@@ -1253,6 +1269,7 @@ def _report(world, d, actions, scenario, restriction, shocked_sol=None,
             "impact": IMPACT_EXPLAINER,
             "reroute": REROUTE_EXPLAINER,
             "dual": DUAL_EXPLAINER,
+            "range": RANGE_EXPLAINER,
             "rent": RENT_EXPLAINER,
             "premium": PREMIUM_EXPLAINER,
             "tranche": TRANCHE_EXPLAINER,

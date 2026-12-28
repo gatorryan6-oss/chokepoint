@@ -18,6 +18,12 @@ Entry format:
 
 ## Current state
 
+- **M94.5 IS DONE (2026-12-27): THE TWO KNOWN BUGS ARE FIXED.** `apply()`
+  keeps `Store.year_opening`; a price that is really a range is measured
+  (`engine/ranges.py`) and shown as two figures on the map and in the
+  terminal. No open bugs. No phase is scoped; the next milestone is M95.
+  Study items for Phases 17 to 20 are owed.
+
 - **M94 IS DONE (2026-12-27); PHASE 20 IS COMPLETE AND IS A STOP FOR THE
   HUMAN.** Each new silo is scored against its own readings (`silo_cycles` in
   `snapshots/seasons_scorecard.json`): six of seven beat a silo that never
@@ -9077,3 +9083,36 @@ human's confirmation before the next phase is scoped.**
   test, because the shell forced single-threaded maths, and that test passes
   on an ordinary run); `verify.py` PASS; the closure driven live to the table's
   +80.1, scrubbed through all twelve months, no console errors.
+
+## 2026-12-27 — M94.5: the two known bugs
+
+- Shipped: (1) `apply()` copies `Store.year_opening`. (2) `engine/ranges.py`
+  measures, for every price, what one tonne fewer saves and one more costs.
+  The region panel, the monthly strip, "who got hurt" and the CLI show both
+  figures where they differ. `--verify-prices` on a view with locked-in months
+  now lists the ranges instead of re-solving the wrong question.
+- How often: never in an ordinary year or a foreseen shock. After the 2026
+  surprise, all 30 grain prices and no oil or gas price; Iraq's grain is
+  272.32 to 274.62. Under the rolling fear 30 grain and 13 gas prices, some
+  very wide (South Africa's December grain is 15 to 997), because each month
+  is settled with almost nothing left to move.
+- Checked against adding and removing a real tonne in all four views
+  (`tests/test_ranges.py`). The first check disagreed for the risk view by
+  0.015: the check was wrong, nudging one future at a time.
+- Costs about half a second on an ordinary solve, 2 seconds on a surprise.
+- Caught on the way: solving in threads crashed Python with an access
+  violation. The threads are gone, and the time did not change.
+- Also fixed: the page no longer prints "-0"; long figures wrap in the side
+  panel.
+- Limits: a range is read at an infinitesimal tonne, as a price is. With a
+  risk preference it is read at the weights the solver settled on.
+- No dataset change, and no scorecard was regenerated: no total cost or flow
+  moves.
+- Open bugs: none known.
+- Not a bug, noted: `tools/m73_reduction.py` compares against a record made
+  before the later data rounds, so it reports MOVED. Its output is identical
+  before and after this milestone, which is the proof that the hedge did not
+  change. `tools/m66_reduction.py` is bit-exact.
+- Verification: 391 passed, 0 failed, 5 skipped (396 tests,
+  `tools/run_suite.py`, 330 s); `verify.py` PASS; the surprise view driven
+  live on the map with no console errors.

@@ -135,7 +135,7 @@ def rows_for(job):
     w = turned(kind, shift)
     calm = solve(w)
     # A scenario that changes nothing must cost nothing. It once cost 1,800:
-    # apply() drops Store.year_opening, so an earlier way of turning the
+    # apply() dropped Store.year_opening until M94.5, so an earlier way of turning the
     # year froze gas in place in the shut world only.
     nothing = solve(shock.apply(w, {"name": "nothing", "modifications": [
         {"op": "scale_demand", "node": "china", "commodity": "grain",

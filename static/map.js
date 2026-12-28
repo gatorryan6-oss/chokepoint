@@ -77,10 +77,16 @@ function esc(s) {
 
 function fmt(x, dp) {
   if (x === null || x === undefined) return "—";
-  return Number(x).toLocaleString("en-US", {
+  const s = Number(x).toLocaleString("en-US", {
     minimumFractionDigits: dp === undefined ? 0 : dp,
     maximumFractionDigits: dp === undefined ? 1 : dp
   });
+  return /^-0(\.0+)?$/.test(s) ? s.slice(1) : s;   /* no "minus nothing" */
+}
+
+/* M94.5: a price that is a range, both ends as the server sent them */
+function fmtRange(r, dp) {
+  return `${fmt(r[0], dp)} to ${fmt(r[1], dp)}`;
 }
 
 function signed(x, dp) {
@@ -253,14 +259,19 @@ function priceHtml(c, label) {
   }
   const ch = c.change;
   let now = `${fmt(p.price, 2)} / t`;
-  if (ch && ch.comparable && Math.abs(ch.price_delta) > 0.005) {
+  if (p.range) {
+    now = `${fmtRange(p.range, 2)} / t`;
+    if (ch && ch.comparable) {
+      now = `<span class="before-after">${fmt(ch.price_before, 2)} →<br>${now}</span>`;
+    }
+  } else if (ch && ch.comparable && Math.abs(ch.price_delta) > 0.005) {
     const cls = ch.price_delta > 0 ? "delta-up" : "delta-down";
     now = `<span class="before-after">${fmt(ch.price_before, 2)} →
       ${fmt(p.price, 2)} / t
       <span class="${cls}">(${signed(ch.price_delta, 2)})</span></span>`;
   }
   let breakdown = "";
-  if (Math.abs(p.shortage_bound_dual) > 1e-9) {
+  if (!p.range && Math.abs(p.shortage_bound_dual) > 1e-9) {
     breakdown = `<div class="kv"><span class="k">…the sum of two duals</span>
       <span class="v">${fmt(p.dual, 2)} + ${fmt(p.shortage_bound_dual, 2)}</span></div>`;
   }
@@ -299,8 +310,11 @@ function priceStripHtml(c) {
   return monthStripHtml(
     c.price_strip.map(p => ({
       month: p.month,
-      text: p.determinate ? fmt(p.price, 0) : "—",
-    })), "price by month, / t", c.price_note);
+      text: !p.determinate ? "—" : !p.range ? fmt(p.price, 0)
+        : `${fmt(p.range[0], 0)}<br>${fmt(p.range[1], 0)}`,
+    })), c.price_strip.some(p => p.range)
+      ? "price by month, / t (two figures: lowest, highest)"
+      : "price by month, / t", c.price_note);
 }
 
 function storeHtml(c) {
@@ -371,7 +385,7 @@ function selectNode(id) {
   highlightArcs(a => a.from === id || a.to === id);
 
   let html = `<h2>${esc(d.name)}</h2>`;
-  let showedDualNote = false;
+  let showedDualNote = false, showedRangeNote = false;
   let showedTrancheNote = false;
   let showedStoreNote = false;
 
@@ -411,6 +425,9 @@ function selectNode(id) {
       }
     }
     if (c.consumption > 0 && c.price && c.price.determinate) showedDualNote = true;
+    if ((c.price && c.price.range) || (c.price_strip || []).some(p => p.range)) {
+      showedRangeNote = true;
+    }
     html += priceHtml(c, c.label);
     html += priceStripHtml(c);
     html += storeHtml(c);
@@ -421,6 +438,9 @@ function selectNode(id) {
 
   if (showedTrancheNote) {
     html += `<p class="explainer">${esc(cur().explainers.tranche)}</p>`;
+  }
+  if (showedRangeNote) {
+    html += `<p class="explainer">${esc(cur().explainers.range)}</p>`;
   }
   if (showedDualNote) {
     html += `<p class="explainer">${esc(cur().explainers.dual)}</p>`;
@@ -1013,13 +1033,16 @@ function renderReport(r) {
     const tr = r.impact.map((e, i) => {
       const px = e.price_before === null ? "" :
         `<span class="before-after">${fmt(e.price_before, 2)} →
-         ${fmt(e.price_after, 2)}
-         ${e.price_pct === null ? "" : `(${signed(e.price_pct, 0)}%)`}</span>`;
+         ${e.price_after_range ? fmtRange(e.price_after_range, 2)
+           : fmt(e.price_after, 2)}
+         ${e.price_after_range || e.price_pct === null ? "" : `(${signed(e.price_pct, 0)}%)`}</span>`;
       const short = e.shortage_after > 0
         ? ` <span class="pill bad">${fmt(e.shortage_after)} Mt short</span>` : "";
       return `<tr><td><span class="rank">${i + 1}</span> ${esc(e.name)}${short}</td>
         <td class="via">${esc(e.worst_label || "")}<br>${px}</td>
-        <td class="num">${fmt(e.extra_cost)}</td></tr>`;
+        <td class="num">${e.extra_cost_range
+          ? fmtRange(e.extra_cost_range).replace(" to ", " to<br>")
+          : fmt(e.extra_cost)}</td></tr>`;
     }).join("");
     html += `<table><tr><th>region</th><th class="via">worst commodity,
       price before → after</th><th class="num">extra cost</th></tr>${tr}</table>`;
@@ -1029,7 +1052,11 @@ function renderReport(r) {
   }
   if (r.helped.length) {
     html += `<p class="explainer">Came out ahead: ` + r.helped.map(e =>
-      `${esc(e.name)} (${fmt(e.extra_cost)})`).join(", ") + `.</p>`;
+      `${esc(e.name)} (${e.extra_cost_range ? fmtRange(e.extra_cost_range)
+        : fmt(e.extra_cost)})`).join(", ") + `.</p>`;
+  }
+  if (r.impact.concat(r.helped).some(e => e.extra_cost_range)) {
+    html += `<p class="explainer">${esc(r.explainers.range)}</p>`;
   }
   html += `<p class="explainer">${esc(r.explainers.impact)}</p>`;
 

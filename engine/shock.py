@@ -66,8 +66,9 @@ from heapq import heappop, heappush
 from pathlib import Path
 
 from engine import solver
+from engine.ranges import Stage, mark_price_ranges, price_range
 from engine.solve import (DUAL_EXPLAINER, FORESIGHT_EXPLAINER,
-                          RENT_EXPLAINER, STORE_EXPLAINER,
+                          RANGE_EXPLAINER, RENT_EXPLAINER, STORE_EXPLAINER,
                           TRANCHE_EXPLAINER)
 from engine.world import (Chokepoint, Edge, Node, Store, World,
                           WorldIntegrityError, _value, load)
@@ -754,6 +755,10 @@ def apply(world, scenario):
                       boundary=getattr(st, "boundary", "floor"),
                       authorizations=tuple(state["store_auth"].get(
                           (n.id, comm, st.label), st.authorizations)),
+                      # M94.5: and so does the YEAR's opening, on a world
+                      # cut or turned mid-year. Dropped, a floor store froze
+                      # whatever it held at the cut (a false 1,800 at M94).
+                      year_opening=st.year_opening,
                       # M52: the mandate survives apply() — the Phase 11
                       # review named the four construction sites as the
                       # phase's likeliest silent bug, and this is one
@@ -1087,6 +1092,8 @@ def diff(before, after):
             "demand_after": a["demand"] if a else 0.0,
             "comparable": comparable,
             "delta": None, "pct": None,
+            # M94.5: (low, high) where that side's price is a range
+            "before_range": price_range(b), "after_range": price_range(a),
         }
         if comparable:
             rec["delta"] = a["price"] - b["price"]
@@ -1151,11 +1158,25 @@ def diff(before, after):
         entry = by_node.setdefault(nid, {
             "node": nid, "extra_cost": 0.0, "by_commodity": [],
             "shortage_before": 0.0, "shortage_after": 0.0,
+            "extra_cost_range": None,
         })
         extra = (rec["demand_after"] * rec["delta"]
                  if rec["comparable"] and rec["delta"] is not None else 0.0)
         sbv = short_b.get((nid, comm), 0.0)
         sav = short_a.get((nid, comm), 0.0)
+        # M94.5: where a price is a range, so is what it costs this region.
+        was, now = rec["before_range"], rec["after_range"]
+        extra_range = None
+        if rec["comparable"] and (was or now):
+            was = was or (rec["before"], rec["before"])
+            now = now or (rec["after"], rec["after"])
+            extra_range = (rec["demand_after"] * (now[0] - was[1]),
+                           rec["demand_after"] * (now[1] - was[0]))
+        so_far = entry["extra_cost_range"]
+        if extra_range or so_far:
+            a = so_far or (entry["extra_cost"],) * 2
+            b = extra_range or (extra, extra)
+            entry["extra_cost_range"] = (a[0] + b[0], a[1] + b[1])
         entry["extra_cost"] += extra
         entry["shortage_before"] += sbv
         entry["shortage_after"] += sav
@@ -1166,6 +1187,7 @@ def diff(before, after):
             "price_before": rec["before"], "price_after": rec["after"],
             "price_delta": rec["delta"], "price_pct": rec["pct"],
             "comparable": rec["comparable"], "extra_cost": extra,
+            "price_after_range": rec["after_range"],
             "shortage_before": sbv, "shortage_after": sav,
         })
 
@@ -1178,6 +1200,8 @@ def diff(before, after):
         entry["worst_commodity"] = worst["commodity"] if worst else None
         entry["worst_price_before"] = worst["price_before"] if worst else None
         entry["worst_price_after"] = worst["price_after"] if worst else None
+        entry["worst_price_after_range"] = (worst["price_after_range"]
+                                            if worst else None)
         entry["worst_price_pct"] = worst["price_pct"] if worst else None
     d.impact = sorted(by_node.values(),
                       key=lambda e: (-e["extra_cost"], e["node"]))
@@ -1238,7 +1262,9 @@ def diff(before, after):
             rec = {"node": key[0], "commodity": key[1], "month": key[2],
                    "before": b["price"] if b else None,
                    "after": a["price"] if a else None,
-                   "comparable": comparable, "delta": None, "pct": None}
+                   "comparable": comparable, "delta": None, "pct": None,
+                   "before_range": price_range(b),
+                   "after_range": price_range(a)}
             if comparable:
                 rec["delta"] = a["price"] - b["price"]
                 rec["pct"] = (rec["delta"] / b["price"]
@@ -2112,6 +2138,8 @@ def solve_surprise(world, scenario, announced):
                f"[{tail.status}]",
         tie_broken=base.tie_broken and tail.tie_broken,
         announced=a,
+        pricing_stages=[Stage.of(world, range(1, a)),
+                        Stage.of(tail_world, range(a, T + 1), a - 1)],
     )
 
 
@@ -2381,6 +2409,8 @@ def solve_hedged(world, branches, branch_month, risk=None):
     S = len(scenarios)
     sol = _merge_hedge(world, b, probs, names, head_sol, tail_sols,
                        realized, tie_broken, objective, message, S)
+    sol.pricing_stages = [Stage(*blk["face"], range(
+        1, solver.periods_of(world) + 1))]
     sol.risk = risk_
     sol.expected_cost = blk["expected_cost"]
     sol.cvar = blk["cvar"]
@@ -2631,7 +2661,20 @@ def _hedge_blocks(world, scenarios, probs, b, risk=None):
                                     for p, r in zip(probs, realized))
     cvar = (_cvar_of(realized, probs, risk["alpha"]) if risk is not None
             else None)
-    return {"head_sol": head_sol, "tail_sols": tail_sols,
+    # M94.5: what the prices were read from. With a risk preference the
+    # hedge IS the plain hedge at its effective weights (M72's theorem), so
+    # the ranges are read from that programme, at those weights.
+    n_ub = 0 if not ub_blocks else sum(m for _, m in ub_row_meta)
+    face = ((np.concatenate([head.cost] + [w * lp.cost for w, lp in
+                                           zip(weights, tails)]),
+             A_eq[:, :n_cols].tocsr(),
+             A_ub[:n_ub, :n_cols].tocsr() if n_ub else None,
+             b_ub[:n_ub] if n_ub else None, bounds[:n_cols],
+             np.asarray(res.x[:n_cols])),
+            [(lp, row_off[k], col_off[k], 1.0 if k == 0 else weights[k - 1],
+              1.0 if k == 0 else probs[k - 1], 0 if k == 0 else b - 1)
+             for k, lp in enumerate(blocks)])
+    return {"face": face, "head_sol": head_sol, "tail_sols": tail_sols,
             "head_cost": head_cost, "realized": realized,
             "tie_broken": tie_broken, "objective": float(res.fun),
             "expected_cost": (float(res.fun) if risk is None
@@ -2985,7 +3028,7 @@ def solve_rolling(world, feared, hazard, truth=None, announced=None):
                 "inherited).")
 
     # ---- the roll ----------------------------------------------------
-    seam, rolls = {}, []
+    seam, rolls, priced = {}, [], []
     months = {"flows": [], "prices": [], "shortages": [], "utils": [],
               "production": [], "stock": []}
     costs, carrying, tie_ok, learned = [], 0.0, True, None
@@ -3019,6 +3062,9 @@ def solve_rolling(world, feared, hazard, truth=None, announced=None):
             tail = solver.solve_block(_remaining_world(
                 apply(world, truth), t, seam))
             absorb(tail, t, Tp)
+            priced.append(Stage.of(_remaining_world(
+                apply(world, truth), t, seam), range(t, T + 1), t - 1,
+                as_block=True))
             carrying += tail.carrying_charge
             tie_ok = tie_ok and tail.tie_broken
             learned = t
@@ -3037,6 +3083,10 @@ def solve_rolling(world, feared, hazard, truth=None, announced=None):
             believed = committed.total_cost
             tie_ok = tie_ok and committed.tie_broken
         absorb(committed, t, 1)
+        # A hedge's own month 1 is calendar month t.
+        priced.append(
+            Stage(blk["face"][0], [(*blk["face"][1][0][:5], t - 1)], [t])
+            if Tp >= 2 else Stage.of(rw, [t], t - 1, as_block=True))
         carrying += committed.carrying_charge
         seam = {(r["node"], r["commodity"], r["store"]): r["closing"]
                 for r in committed.stock_levels if r["month"] == 1}
@@ -3049,6 +3099,7 @@ def solve_rolling(world, feared, hazard, truth=None, announced=None):
                                   and r["month"] >= learned)
 
     sol = _assemble_path(world, months, costs, carrying, tie_ok, T)
+    sol.pricing_stages = priced
     sol.hazard = h
     sol.feared_name = feared.get("name")
     sol.rolls = rolls
@@ -3340,7 +3391,7 @@ def solve_duration_surprise(world, scenario, believed_end=None,
 
     months = {"flows": [], "prices": [], "shortages": [], "utils": [],
               "production": [], "stock": [], "tranches": []}
-    costs, tie_ok, seam, statuses = [], True, {}, []
+    costs, tie_ok, seam, statuses, priced = [], True, {}, [], []
     tail_total = None
     for k, (m, scn) in enumerate(stages):
         last = k == len(stages) - 1
@@ -3354,6 +3405,8 @@ def solve_duration_surprise(world, scenario, believed_end=None,
             sol = (solver.solve_block(rw) if T - m + 1 == 1
                    else solver.solve(rw))
         _absorb(months, costs, sol, m, count)
+        priced.append(Stage.of(w if m == 1 else rw, range(m, m + count),
+                               m - 1, as_block=m > 1 and T - m + 1 == 1))
         tie_ok = tie_ok and sol.tie_broken
         statuses.append(sol.status)
         seam = {(r["node"], r["commodity"], r["store"]): r["closing"]
@@ -3418,6 +3471,7 @@ def solve_duration_surprise(world, scenario, believed_end=None,
     out.period_shortage_detail = months["tranches"]
 
     out.announced = a
+    out.pricing_stages = priced
     out.believed_end = B
     out.true_end = E
     out.learned_at = L
@@ -3715,6 +3769,14 @@ def report(world, shocked, before, after, scenario, actions, top=10):
                  if e["shortage_after"] > EPS else "-")
         print(f"  {i:<3} {e['node']:<16} {e['extra_cost']:>12,.1f}  "
               f"{e['worst_commodity'] or '-':<11} {px:<26} {short:>12}")
+        if e["extra_cost_range"]:
+            lo, hi = e["extra_cost_range"]
+            at = e["worst_price_after_range"]
+            print(f"      a range: extra cost {lo:,.1f} to {hi:,.1f}"
+                  + (f", price now {at[0]:,.2f} to {at[1]:,.2f}"
+                     if at else ""))
+    if any(e["extra_cost_range"] for e in hurt[:top]):
+        print(f"  {RANGE_EXPLAINER}")
     if not hurt:
         print("  nobody. No region's marginal delivered cost rose.")
     if len(hurt) > top:
@@ -3998,6 +4060,8 @@ def main(argv=None):
             shocked = apply(world, combined)
         else:
             shot = solver.solve(shocked)
+        mark_price_ranges(base, world)
+        mark_price_ranges(shot, shocked)
     except (solver.SolverError, ScenarioError) as e:
         print(f"FAIL: {e}", file=sys.stderr)
         return 2
@@ -4088,7 +4152,21 @@ def main(argv=None):
 
     report(world, shocked, base, shot, combined, actions, top=args.top)
 
-    if args.verify_prices:
+    if args.verify_prices and shot.pricing_stages:
+        # verify_prices re-solves the whole year as ONE plan, which is not
+        # the question a world with locked-in months answers.
+        loose = [p for p in shot.prices if price_range(p)]
+        firm = sum(1 for p in shot.prices
+                   if p["determinate"] and not price_range(p))
+        print()
+        print("PRICE VERIFICATION — measured on the plans these prices came "
+              "from (engine/ranges.py)")
+        print(f"  {firm} annual prices are one number; {len(loose)} are a "
+              "range:")
+        for p in loose:
+            print(f"  ~~ {p['node']:<16} {p['commodity']:<10} one fewer tonne "
+                  f"saves {p['low']:,.2f}, one more costs {p['high']:,.2f}")
+    elif args.verify_prices:
         print()
         print("PRICE VERIFICATION — every price measured, not trusted")
         months = args.verify_months

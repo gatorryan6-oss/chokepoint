@@ -2176,8 +2176,8 @@ is the one wording.
 
 **Three rules.** (1) **A price that moves while the bill does not is a range
 until measured**: cost one tonne more and one tonne less. Locking in months
-(surprise, hedge) turns firm prices into ranges, and the screen does not say
-so (open bug). (2) **"Binding" means 100%.** A 99% threshold let a strait with
+(surprise, hedge) turns firm prices into ranges (the screen says so since
+M94.5). (2) **"Binding" means 100%.** A 99% threshold let a strait with
 room in it onto trial. (3) **Regenerate with `tools/regenerate.py`** (about 80
 minutes on a shared machine; `m74_risk` and `m48_rolling` are 45 each), then
 the round's own `mNN_rerun.py`, which archives the last round's record.
@@ -2200,7 +2200,23 @@ their sourced New Year level. Never quote one without the other.
 **Three rules.** (1) **To ask what season does, turn the calendar, not the
 shock.** Sliding a closure along one year (M32's sweep) also changes its
 warning and its recovery time. (2) **Any tool that builds its own world must
-check that a scenario which changes nothing costs nothing.** `apply()` drops
-`Store.year_opening` (open bug), and that once read as a 1,886 winter closure.
+check that a scenario which changes nothing costs nothing.** `apply()` dropped
+`Store.year_opening` until M94.5, and that once read as a 1,886 winter closure.
 (3) **Before crediting a harvest, freeze it and keep the silo** (M92's control
 again).
+
+## What M94.5 added (the two known bugs, fixed)
+
+**`engine/ranges.py` says whether each price is one number or a range.**
+`mark_price_ranges(solution, world)` adds `low`, `high`, `firm` to every
+determinate price; `price_range(record)` reads them. An ordinary year has no
+ranges at all (a test). After a surprise, all 30 grain prices are ranges and no
+oil or gas price is; the rolling fear's are far wider. The map, the "who got
+hurt" list and the CLI show both ends.
+
+**Rules.** (1) **A new view that locks in months must set `pricing_stages`**
+(the plans its prices came from), or its ranges cannot be measured. (2) **Never
+solve in threads here**: HiGHS under a thread pool crashed Python once, and
+was no faster. (3) **An expected price moves in every future at once.** Nudging
+one future at a time overstates the range. (4) `apply()` rebuilds each Store
+field by field, so **a new Store field must be copied there**.

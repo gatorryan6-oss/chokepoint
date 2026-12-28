@@ -250,6 +250,12 @@ class Solution:
     # (perfect-foresight) solve. 1 means full warning, which IS perfect
     # foresight, bit-exact (test-pinned).
     announced: int | None = None
+    # M94.5: the solved programmes this view's prices came from, for a view
+    # that locks in months (surprise, duration, hedge, roll). None for an
+    # ordinary solve. Read only by engine/ranges.py, which needs them to say
+    # whether a price is a number or one end of a range.
+    pricing_stages: list | None = field(default=None, repr=False,
+                                        compare=False)
     # M39: the hedge's futures, for a Solution built by
     # shock.solve_hedged — None for every ordinary solve. Each entry:
     # {name, probability, branch_month, realized_cost, unmet_mt}. The

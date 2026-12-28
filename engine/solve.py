@@ -122,6 +122,13 @@ TRANCHE_EXPLAINER = (
 
 # M93. Farmers' costs are not in the model, so a grain price is a distance
 # from the farm price, and a small negative one is a real answer.
+RANGE_EXPLAINER = (
+    "Two figures mean the price is a range: one tonne fewer would save the "
+    "first, one tonne more would cost the second. It happens where some "
+    "months were settled before the news came, so there is no slack left to "
+    "make the two agree."
+)
+
 GRAIN_PRICE_LABEL = "above or below the farm price"
 GRAIN_PRICE_EXPLAINER = (
     "Grain prices are measured from the farm price: the model charges "

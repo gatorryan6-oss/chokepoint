@@ -32,6 +32,7 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request
 
 from engine import shock, solver
+from engine.ranges import mark_price_ranges
 from engine.world import load
 
 import mapview
@@ -50,7 +51,7 @@ app = Flask(__name__)
 # ---- solve the baseline once, at startup --------------------------------
 _world = load(ROOT / "data" / "world.json")
 _t0 = time.perf_counter()
-_solution = solver.solve(_world)
+_solution = mark_price_ranges(solver.solve(_world), _world)
 _solve_ms = (time.perf_counter() - _t0) * 1000.0
 _vm = mapview.view_model(_world, _solution, solve_ms=_solve_ms)
 
@@ -294,6 +295,8 @@ def api_shock():
             shot = shock.solve_surprise(_world, scenario, int(announced))
         else:
             shot = solver.solve(shocked)
+        # M94.5: before anything is shown, say which prices are ranges
+        mark_price_ranges(shot, shocked)
     except (solver.SolverError, shock.ScenarioError,
             ValueError, TypeError) as e:
         return jsonify({"error": str(e)}), 400

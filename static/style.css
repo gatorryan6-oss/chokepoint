@@ -411,6 +411,9 @@ main { flex: 1 0 auto; display: flex; height: 0; min-height: max(440px, 58vh); }
 .tranche-row em { font-style: normal; color: var(--ink-soft); }
 .rank { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .before-after { white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* M94.5: in the side panel the longer range figures may wrap, never spill */
+#panel .via .before-after { white-space: normal; }
+#panel .price-line .k { flex: 0 1 auto; }
 
 /* ---- M27: the clock on screen ---- */
 #month-scrub {
