@@ -518,6 +518,53 @@ SOURCES = {
         "used_for": "wheat and corn production, consumption, exports and "
                     "imports by country, MY 2026/27 (August forecast)",
     },
+    "eia_bulk_dec2026": {
+        "title": "US EIA bulk data files: International Energy Statistics "
+                 "(crude oil including lease condensate, by country) and the "
+                 "Short-Term Energy Outlook (spare capacity)",
+        "url": "https://www.eia.gov/opendata/bulk/INTL.zip and "
+               "https://www.eia.gov/opendata/bulk/STEO.zip",
+        "published": "December 2026",
+        "retrieved": "2026-12-27",
+        "used_for": "2025 crude production and OPEC members' spare capacity. "
+                    "The UAE's spare is from the EIA article at "
+                    "https://www.eia.gov/todayinenergy/detail.php?id=67804 "
+                    "(M97)",
+    },
+    "jodi_oil_2025": {
+        "title": "JODI Oil World Database, primary products, 2025",
+        "url": "https://www.jodidata.org/_resources/files/downloads/oil-data/"
+               "annual-csv/primary/2025.csv",
+        "published": "2026",
+        "retrieved": "2026-12-27",
+        "used_for": "crude taken in by refineries, by country, 2025 (M97)",
+    },
+    "opec_asb_2026": {
+        "title": "OPEC Annual Statistical Bulletin 2026",
+        "url": "https://publications.opec.org/ASSETS/assetdb/asb-2026.pdf",
+        "published": "2026",
+        "retrieved": "2026-12-27",
+        "used_for": "refinery throughput where JODI has none, 2025 (M97)",
+    },
+    "nbs_china_2025": {
+        "title": "National Bureau of Statistics of China, energy production "
+                 "in December 2025",
+        "url": "https://www.stats.gov.cn/english/PressRelease/202601/"
+               "t20260120_1962355.html",
+        "published": "2026-01-20",
+        "retrieved": "2026-12-27",
+        "used_for": "crude processed in China in 2025, 737.59 Mt (M97)",
+    },
+    "oq_2025": {
+        "title": "OQ Refineries and Petroleum Industries, 2025 performance",
+        "url": "https://oq.com/en/news-and-media/newsroom/20260120-oq-"
+               "refineries-and-petroleum-industries-delivers-record-"
+               "performance-in-2025",
+        "published": "2026-01-20",
+        "retrieved": "2026-12-27",
+        "used_for": "crude refined in Oman in 2025, 93 million barrels; the "
+                    "Duqm refinery is not in it and was not found (M97)",
+    },
     "usda_psd_dec2026": {
         "title": "USDA Foreign Agricultural Service — PSD Online, grains and "
                  "pulses, all countries",
@@ -1229,6 +1276,10 @@ WAR_RISK = {
 # scaling it by the ratio of the two SOURCED world totals. The number is
 # derived, the inputs are sourced, and the reasoning is here rather than
 # hidden in a fudge factor.
+#
+# M97: crude demand is no longer built this way. It is refinery intake, read
+# in crude (oil_intake). The ratio survives for one job: putting the fuel use
+# that a legal stock requirement counts on the crude measure (home_fuel_use).
 WORLD_CRUDE_PRODUCTION_MBD = 78.89      # eia_steo_3d, 2025 annual
 WORLD_LIQUIDS_CONSUMPTION_MBD = 103.98  # eia_steo_3a, 2025 annual
 CRUDE_DEMAND_BASIS = WORLD_CRUDE_PRODUCTION_MBD / WORLD_LIQUIDS_CONSUMPTION_MBD
@@ -1470,6 +1521,18 @@ with open(os.path.join(ROOT, "data", "m86_staging", "giignl_net.json"),
 with open(os.path.join(ROOT, "data", "m93_staging", "psd_net.json"),
           encoding="utf-8") as _fh:
     _PSD_NET = json.load(_fh)
+# M97: the crude ledger, netted from the tables M95 staged (tools/m96_net.py).
+# Demand is what refineries took in plus crude burned directly; capacity is
+# what was pumped, less a share of what the left-out countries bought, plus
+# the EIA's spare capacity.
+with open(os.path.join(ROOT, "data", "m96_staging", "oil_net.json"),
+          encoding="utf-8") as _fh:
+    _OIL_NET = json.load(_fh)["chosen"]["nodes"]
+with open(os.path.join(ROOT, "data", "m95_staging", "oil_tables.json"),
+          encoding="utf-8") as _fh:
+    _OIL_TABLES = json.load(_fh)["nodes"]
+_OIL_READ_SRC = {"CHN": "nbs_china_2025", "OMN": "oq_2025"}
+
 # what each figure read before M93: MY 2026/27, mixed scopes, eight recalled
 _GRAIN_WAS = {
     "united_states": (448.404, 361.521),
@@ -1535,6 +1598,59 @@ def psd_use(node_id):
                  f"drawing down its own stock")
     return grain(rec["demand_mt"] * 1000, "usda_psd_dec2026",
                  note + f". Was {_GRAIN_WAS[node_id][1]:g} Mt before M93.")
+
+
+def oil_capacity(node_id):
+    """What this node could pump for the modelled world in a year."""
+    rec, table = _OIL_NET[node_id], _OIL_TABLES[node_id]
+    note = (f"{rec['pumped']:.1f} Mt pumped in 2025, condensate included ("
+            f"{', '.join(table['countries'])}; EIA barrels at "
+            f"{BBL_PER_TONNE_CRUDE} to the tonne)")
+    if rec["sold_to_omitted"]:
+        note += (f", less {rec['sold_to_omitted']:.1f} sold to countries this "
+                 f"model leaves out, split among net exporters by their net "
+                 f"exports (an assumption: tools/m96_net.py)")
+    if rec["spare_capacity"]:
+        note += (f", plus {rec['spare_capacity']:.1f} of spare capacity "
+                 f"(EIA, 2025 average)")
+    return oil_annual_mt(rec["capacity"], "eia_bulk_dec2026",
+                         note + f". Was {table['dataset']['capacity']:.1f} Mt "
+                                f"before M97.")
+
+
+def oil_intake(node_id):
+    """What this node's refineries took in during 2025, plus crude burned
+    directly. NOT the fuel it used: some of what it refines is exported."""
+    table = _OIL_TABLES[node_id]
+    names = {"jodi": "jodi_oil_2025", "opec": "opec_asb_2026"}
+    parts, used = [], []
+    for code, c in table["countries"].items():
+        src = names.get(c["intake_src"]) or _OIL_READ_SRC.get(code)
+        parts.append(f"{code} {c['intake']:.1f}" if src
+                     else f"{code} not found, counted as 0")
+        if src and src not in used:
+            used.append(src)
+    burned = table["burned_directly"]
+    if not used and _OIL_NET[node_id]["demand"]:
+        raise SystemExit(f"{node_id}: refinery intake with no source")
+    return oil_annual_mt(
+        _OIL_NET[node_id]["demand"],
+        "derived" if not used else        # nothing found: a stated zero
+        used[0] if len(used) == 1 else "derived:" + "+".join(sorted(used)),
+        f"refinery intake 2025, Mt: {', '.join(parts)}"
+        + (f"; plus {burned:.1f} burned directly" if burned else "")
+        + f". Was {table['dataset']['demand']:.1f} Mt, fuel use scaled to "
+          f"crude, before M97.")
+
+
+def home_fuel_use(mbd, src, note=""):
+    """M97: the annual fuel use a legal stock requirement counts, put on the
+    crude measure by CRUDE_DEMAND_BASIS. Until M97 this WAS the node's crude
+    demand; it is now only the base of the law."""
+    return q(mbd * MBD_TO_MTYR * CRUDE_DEMAND_BASIS, "derived",
+             (note + " | " if note else "")
+             + f"{mbd:.4g} Mb/d of fuel used at home ({src}), scaled by "
+               f"{CRUDE_DEMAND_BASIS:.4f} to the crude measure")
 
 
 _GIIGNL_IMPORT_WAS = {'europe_nw': '76.00 Mt (derived)',
@@ -1645,242 +1761,194 @@ _CRUDE_NOTE = ("2025 crude oil including lease condensate. Replaces the 2023 "
 NODES = [
     # ---- North America -----------------------------------------------
     dict(id="united_states", name="United States", xy=(22, 38),
-         production=dict(crude_oil=oil(13.59, "eia_steo_3d"),
+         production=dict(crude_oil=oil_capacity("united_states"),
                          lng=giignl_production("united_states"),
                          grain=psd_crop("united_states")),
-         consumption=dict(crude_oil=oil(20.61, "eia_steo_3a"),
+         consumption=dict(crude_oil=oil_intake("united_states"),
                           lng=lng(0.0, "derived", "net exporter; domestic gas "
                                   "is pipeline, not LNG"),
                           grain=psd_use("united_states"))),
     dict(id="canada", name="Canada", xy=(20, 26),
-         production=dict(crude_oil=oil(4.964, "eia_ies",
-                                       _CRUDE_NOTE.format(5.76)),
+         production=dict(crude_oil=oil_capacity("canada"),
                          lng=giignl_production("canada"),
                          grain=psd_crop("canada")),
-         consumption=dict(crude_oil=oil(2.48, "eia_steo_3a"),
+         consumption=dict(crude_oil=oil_intake("canada"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("canada"))),
     dict(id="mexico", name="Mexico", xy=(19, 47),
-         production=dict(crude_oil=oil(1.43, "eia_steo_3d"),
+         production=dict(crude_oil=oil_capacity("mexico"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("mexico")),
-         consumption=dict(crude_oil=oil(1.9, "derived",
-                                        "share of STEO 'Other OECD' 6.18"),
+         consumption=dict(crude_oil=oil_intake("mexico"),
                           lng=giignl_import("mexico"),
                           grain=psd_use("mexico"))),
     # ---- South America -----------------------------------------------
     dict(id="brazil", name="Brazil", xy=(33, 66),
-         production=dict(crude_oil=oil(3.769, "eia_ies",
-                                       _CRUDE_NOTE.format(4.28)),
+         production=dict(crude_oil=oil_capacity("brazil"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("brazil")),
-         consumption=dict(crude_oil=oil(3.03, "eia_faq_709:total_liquids",
-                                        "2022 figure"),
+         consumption=dict(crude_oil=oil_intake("brazil"),
                           lng=giignl_import("brazil"),
                           grain=psd_use("brazil"))),
     dict(id="argentina", name="Argentina", xy=(30, 78),
-         production=dict(crude_oil=oil(0.794, "eia_ies_2026",
-                                       "794 kb/d: " + _IES_NOTE.format(iso="ARG") + ". Cross-check "
-                                       "iapg_anual_2025: 46,983,347 m3 in 2025 (= 809.6 kb/d, incluye "
-                                       "gasolina). Was 0.8 Mb/d recollection."),
+         production=dict(crude_oil=oil_capacity("argentina"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("argentina")),
-         consumption=dict(crude_oil=oil(0.7, "recollection"),
+         consumption=dict(crude_oil=oil_intake("argentina"),
                           lng=giignl_import("argentina"),
                           grain=psd_use("argentina"))),
     dict(id="venezuela", name="Venezuela", xy=(29, 56),
-         production=dict(crude_oil=oil(0.94, "eia_steo_3d"),
+         production=dict(crude_oil=oil_capacity("venezuela"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("venezuela")),
-         consumption=dict(crude_oil=oil(0.4, "recollection"),
+         consumption=dict(crude_oil=oil_intake("venezuela"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("venezuela"))),
     # ---- Europe -------------------------------------------------------
     dict(id="europe_nw", name="Europe (northwest)", xy=(46, 26),
-         production=dict(crude_oil=oil(0.6, "derived",
-                                       "UK/Netherlands residual within STEO "
-                                       "non-OPEC+ aggregate"),
+         production=dict(crude_oil=oil_capacity("europe_nw"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("europe_nw")),
-         consumption=dict(crude_oil=oil(eu_crude_mbd("europe_nw"), "derived",
-                                        eu_crude_note("europe_nw")),
+         consumption=dict(crude_oil=oil_intake("europe_nw"),
                           lng=giignl_import("europe_nw"),
                           grain=psd_use("europe_nw"))),
     dict(id="europe_med", name="Europe (Mediterranean)", xy=(47, 35),
-         production=dict(crude_oil=oil(0.0945, "eia_ies_2026",
-                                       "94.5 kb/d = Italy 84 + Croatia 9 + Greece 1.5 (Spain (s), Portugal, "
-                                       "Malta, Cyprus 0): " + _IES_NOTE.format(iso="ITA/HRV/GRC") + ", summed "
-                                       "over the M28 tank map\'s europe_med members; France is europe_nw\'s. "
-                                       "Was 0.2 Mb/d recollection."),
+         production=dict(crude_oil=oil_capacity("europe_med"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("europe_med")),
-         consumption=dict(crude_oil=oil(eu_crude_mbd("europe_med"), "derived",
-                                        eu_crude_note("europe_med")),
+         consumption=dict(crude_oil=oil_intake("europe_med"),
                           lng=giignl_import("europe_med"),
                           grain=psd_use("europe_med"))),
     dict(id="norway", name="Norway", xy=(47, 17),
-         production=dict(crude_oil=oil(1.858, "eia_ies_2026",
-                                       "1,858 kb/d: " + _IES_NOTE.format(iso="NOR") + ". Cross-check "
-                                       "sodir_shelf_2025: 2025 oil 106.8 MSm3 (= 1,840.6 kb/d) + ~19 kb/d "
-                                       "condensate - 0.1% apart. Was 1.8 Mb/d recollection."),
+         production=dict(crude_oil=oil_capacity("norway"),
                          lng=giignl_production("norway"),
                          grain=psd_crop("norway")),
-         consumption=dict(crude_oil=oil(0.2, "recollection"),
+         consumption=dict(crude_oil=oil_intake("norway"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("norway"))),
     dict(id="united_kingdom", name="United Kingdom", xy=(43, 24),
-         production=dict(crude_oil=oil_annual_mt(28.8267, "desnz_et310_sep26",
-                                                 "28,826.73 kt of CRUDE OIL in 2025 (NGLs 2,353.17 kt reported "
-                                                 "separately), the UK\'s own accredited statistics, carried in "
-                                                 "its native tonnes. Cross-check eia_ies_2026 616 kb/d (30.67 Mt "
-                                                 "at 7.33 bbl/t; the 6% gap is a light North Sea barrel count). Was "
-                                                 "0.7 Mb/d recollection - a figure that also stood on india and fit "
-                                                 "neither (M69)."),
+         production=dict(crude_oil=oil_capacity("united_kingdom"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("united_kingdom")),
-         consumption=dict(crude_oil=oil(1.5, "recollection"),
+         consumption=dict(crude_oil=oil_intake("united_kingdom"),
                           lng=giignl_import("united_kingdom"),
                           grain=psd_use("united_kingdom"))),
     dict(id="ukraine", name="Ukraine", xy=(53, 27),
-         production=dict(crude_oil=oil(0.031, "eia_ies_2026",
-                                       "31 kb/d: " + _IES_NOTE.format(iso="UKR") + ". No national figure "
-                                       "is published since 2017. Was 0.05 Mb/d recollection."),
+         production=dict(crude_oil=oil_capacity("ukraine"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("ukraine")),
-         consumption=dict(crude_oil=oil(0.2, "recollection"),
+         consumption=dict(crude_oil=oil_intake("ukraine"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("ukraine"))),
     dict(id="russia", name="Russia", xy=(63, 18),
-         production=dict(crude_oil=oil(9.12, "eia_steo_3d"),
+         production=dict(crude_oil=oil_capacity("russia"),
                          lng=giignl_production("russia"),
                          grain=psd_crop("russia")),
-         consumption=dict(crude_oil=oil(3.68, "eia_faq_709:total_liquids",
-                                        "2022 figure"),
+         consumption=dict(crude_oil=oil_intake("russia"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("russia"))),
     dict(id="caspian", name="Caspian (Kazakhstan, Azerbaijan)", xy=(64, 30),
-         production=dict(crude_oil=oil(1.75 + 0.45, "eia_steo_3d",
-                                       "Kazakhstan 1.75 + Azerbaijan 0.45"),
+         production=dict(crude_oil=oil_capacity("caspian"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("caspian")),
-         consumption=dict(crude_oil=oil(0.5, "recollection"),
+         consumption=dict(crude_oil=oil_intake("caspian"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("caspian"))),
     dict(id="turkey", name="Turkiye", xy=(54, 34),
-         production=dict(crude_oil=oil(0.125, "eia_ies_2026",
-                                       "125 kb/d: " + _IES_NOTE.format(iso="TUR") + ". Cross-check "
-                                       "alomaliye_2026_01_07 (the Ministry via press): 47.9 million barrels "
-                                       "in 2025 = 131 kb/d. Was 0.1 Mb/d recollection."),
+         production=dict(crude_oil=oil_capacity("turkey"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("turkey")),
-         consumption=dict(crude_oil=oil(1.1, "recollection"),
+         consumption=dict(crude_oil=oil_intake("turkey"),
                           lng=giignl_import("turkey"),
                           grain=psd_use("turkey"))),
     # ---- Middle East ---------------------------------------------------
     dict(id="saudi_arabia", name="Saudi Arabia", xy=(60, 45),
-         production=dict(crude_oil=oil(9.33, "eia_steo_3d"),
+         production=dict(crude_oil=oil_capacity("saudi_arabia"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("saudi_arabia")),
-         consumption=dict(crude_oil=oil(3.65, "eia_faq_709:total_liquids",
-                                        "2022 figure"),
+         consumption=dict(crude_oil=oil_intake("saudi_arabia"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("saudi_arabia"))),
     dict(id="iraq", name="Iraq", xy=(59, 39),
-         production=dict(crude_oil=oil(4.33, "eia_steo_3d"),
+         production=dict(crude_oil=oil_capacity("iraq"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("iraq")),
-         consumption=dict(crude_oil=oil(0.8, "recollection"),
+         consumption=dict(crude_oil=oil_intake("iraq"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("iraq"))),
     dict(id="iran", name="Iran", xy=(63, 40),
-         production=dict(crude_oil=oil(3.38, "eia_steo_3d"),
+         production=dict(crude_oil=oil_capacity("iran"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("iran")),
-         consumption=dict(crude_oil=oil(1.9, "recollection"),
+         consumption=dict(crude_oil=oil_intake("iran"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("iran"))),
     dict(id="kuwait", name="Kuwait", xy=(60, 41),
-         production=dict(crude_oil=oil(2.49, "eia_steo_3d"),
+         production=dict(crude_oil=oil_capacity("kuwait"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("kuwait")),
-         consumption=dict(crude_oil=oil(0.4, "recollection"),
+         consumption=dict(crude_oil=oil_intake("kuwait"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("kuwait"))),
     dict(id="uae", name="United Arab Emirates", xy=(63, 44),
-         production=dict(crude_oil=oil(3.771, "eia_ies",
-                                       _CRUDE_NOTE.format(4.16)
-                                       + " The UAE is absent from STEO 3d "
-                                       "entirely: its itemised OPEC members "
-                                       "sum to exactly the stated OPEC total, "
-                                       "re-checked at M9."),
+         production=dict(crude_oil=oil_capacity("uae"),
                          lng=giignl_production("uae"),
                          grain=psd_crop("uae")),
-         consumption=dict(crude_oil=oil(1.0, "recollection"),
+         consumption=dict(crude_oil=oil_intake("uae"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("uae"))),
     dict(id="qatar", name="Qatar", xy=(62, 44),
-         production=dict(crude_oil=oil(1.297, "eia_ies_2026",
-                                       "1,297 kb/d: " + _IES_NOTE.format(iso="QAT") + ". Was 1.3 Mb/d "
-                                       "recollection - the same figure to the digit, now sourced."),
+         production=dict(crude_oil=oil_capacity("qatar"),
                          lng=giignl_production("qatar"),
                          grain=psd_crop("qatar")),
-         consumption=dict(crude_oil=oil(0.3, "recollection"),
+         consumption=dict(crude_oil=oil_intake("qatar"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("qatar"))),
     dict(id="oman", name="Oman", xy=(65, 46),
-         production=dict(crude_oil=oil(0.77, "eia_steo_3d"),
+         production=dict(crude_oil=oil_capacity("oman"),
                          lng=giignl_production("oman"),
                          grain=psd_crop("oman")),
-         consumption=dict(crude_oil=oil(0.2, "recollection"),
+         consumption=dict(crude_oil=oil_intake("oman"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("oman"))),
     # ---- Africa --------------------------------------------------------
     dict(id="north_africa", name="North Africa (Algeria, Libya, Egypt)",
          xy=(48, 43),
-         production=dict(crude_oil=oil(0.93 + 1.29, "eia_steo_3d",
-                                       "Algeria 0.93 + Libya 1.29"),
+         production=dict(crude_oil=oil_capacity("north_africa"),
                          lng=giignl_production("north_africa"),
                          grain=psd_crop("north_africa")),
-         consumption=dict(crude_oil=oil(1.5, "recollection"),
+         consumption=dict(crude_oil=oil_intake("north_africa"),
                           lng=giignl_import("north_africa"),
                           grain=psd_use("north_africa"))),
     dict(id="west_africa", name="West Africa (Nigeria, Angola, Gabon)",
          xy=(45, 55),
-         production=dict(crude_oil=oil(1.41 + 0.24 + 0.05 + 0.24,
-                                       "eia_steo_3d",
-                                       "Nigeria 1.41 + Congo 0.24 + Eq "
-                                       "Guinea 0.05 + Gabon 0.24"),
+         production=dict(crude_oil=oil_capacity("west_africa"),
                          lng=giignl_production("west_africa"),
                          grain=psd_crop("west_africa")),
-         consumption=dict(crude_oil=oil(1.0, "recollection"),
+         consumption=dict(crude_oil=oil_intake("west_africa"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("west_africa"))),
     dict(id="east_africa", name="East Africa (Sudan, Ethiopia, Kenya)",
          xy=(55, 55),
-         production=dict(crude_oil=oil(0.11 + 0.03, "eia_steo_3d",
-                                       "South Sudan 0.11 + Sudan 0.03"),
+         production=dict(crude_oil=oil_capacity("east_africa"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("east_africa")),
-         consumption=dict(crude_oil=oil(0.5, "recollection"),
+         consumption=dict(crude_oil=oil_intake("east_africa"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("east_africa"))),
     dict(id="south_africa", name="South Africa", xy=(51, 76),
-         production=dict(crude_oil=oil(0.0, "derived"),
+         production=dict(crude_oil=oil_capacity("south_africa"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("south_africa")),
-         consumption=dict(crude_oil=oil(0.7, "recollection"),
+         consumption=dict(crude_oil=oil_intake("south_africa"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("south_africa"))),
     # ---- Asia ----------------------------------------------------------
     dict(id="india", name="India", xy=(69, 46),
-         production=dict(crude_oil=oil(0.581, "eia_ies_2026",
-                                       "581 kb/d: " + _IES_NOTE.format(iso="IND") + ". Cross-check "
-                                       "ppac_monthly_2025_11: 2.3 MMT of crude and condensate a month. Was "
-                                       "0.7 Mb/d recollection, the same stale figure as the UK\'s (M69)."),
+         production=dict(crude_oil=oil_capacity("india"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("india")),
-         consumption=dict(crude_oil=oil(5.05, "eia_faq_709:total_liquids",
-                                        "2022 figure"),
+         consumption=dict(crude_oil=oil_intake("india"),
                           lng=giignl_import("india"),
                           grain=psd_use("india")),
          # M18: the most spot-exposed of the four tranched buyers — the
@@ -1892,14 +1960,10 @@ NODES = [
              "scorecard, never anchor). The 0.3 contracted core is "
              "recalled, and says so."))),
     dict(id="china", name="China", xy=(78, 38),
-         production=dict(crude_oil=oil(4.3, "derived",
-                                       "STEO 3d does not break China out; "
-                                       "eia_faq_709 gives 5.26 total liquids "
-                                       "for 2023, scaled to a crude-only "
-                                       "estimate"),
+         production=dict(crude_oil=oil_capacity("china"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("china")),
-         consumption=dict(crude_oil=oil(16.58, "eia_steo_3a"),
+         consumption=dict(crude_oil=oil_intake("china"),
                           lng=giignl_import("china"),
                           grain=psd_use("china")),
          # M18: a contracted oil-indexed base with real alternatives at the
@@ -1912,10 +1976,10 @@ NODES = [
              "is spot-exposed and backed by pipeline imports and coal. The "
              "0.6 split is recalled, and says so."))),
     dict(id="japan", name="Japan", xy=(88, 36),
-         production=dict(crude_oil=oil(0.0, "derived"),
+         production=dict(crude_oil=oil_capacity("japan"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("japan")),
-         consumption=dict(crude_oil=oil(3.07, "eia_steo_3a"),
+         consumption=dict(crude_oil=oil_intake("japan"),
                           lng=giignl_import("japan"),
                           grain=psd_use("japan")),
          # M18: the archetypal captive buyer — 98% of its gas arrives as
@@ -1928,11 +1992,10 @@ NODES = [
              "commercial, the other ~18%) is if anything MORE captive, so "
              "0.8 understates the core rather than inflating it"))),
     dict(id="south_korea", name="South Korea", xy=(85, 37),
-         production=dict(crude_oil=oil(0.0, "derived"),
+         production=dict(crude_oil=oil_capacity("south_korea"),
                          lng=lng(0.0, "derived"),
                          grain=psd_crop("south_korea")),
-         consumption=dict(crude_oil=oil(2.55, "eia_faq_709:total_liquids",
-                                        "2022 figure"),
+         consumption=dict(crude_oil=oil_intake("south_korea"),
                           lng=giignl_import("south_korea"),
                           grain=psd_use("south_korea")),
          # M18: captive city gas and industry, but a power sector that
@@ -1946,23 +2009,17 @@ NODES = [
              "-20% in early 2015 while coal rose 8% and nuclear 3% "
              "(eia_tie_27652). The 0.6 itself is recalled, and says so."))),
     dict(id="southeast_asia", name="Southeast Asia", xy=(80, 53),
-         production=dict(crude_oil=oil(0.37 + 0.09, "eia_steo_3d",
-                                       "Malaysia 0.37 + Brunei 0.09"),
+         production=dict(crude_oil=oil_capacity("southeast_asia"),
                          lng=giignl_production("southeast_asia"),
                          grain=psd_crop("southeast_asia")),
-         consumption=dict(crude_oil=oil(5.5, "derived",
-                                        "share of STEO 'Other Asia' 14.95 "
-                                        "after India is removed"),
+         consumption=dict(crude_oil=oil_intake("southeast_asia"),
                           lng=giignl_import("southeast_asia"),
                           grain=psd_use("southeast_asia"))),
     dict(id="australia", name="Australia", xy=(86, 72),
-         production=dict(crude_oil=oil(0.246, "eia_ies_2026",
-                                       "246 kb/d: " + _IES_NOTE.format(iso="AUS") + ". The Australian "
-                                       "Petroleum Statistics workbook timed out at M69 (retry item). Was "
-                                       "0.3 Mb/d recollection."),
+         production=dict(crude_oil=oil_capacity("australia"),
                          lng=giignl_production("australia"),
                          grain=psd_crop("australia")),
-         consumption=dict(crude_oil=oil(1.1, "recollection"),
+         consumption=dict(crude_oil=oil_intake("australia"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("australia"))),
 ]
@@ -2222,6 +2279,7 @@ def _crude_stores():
                 "obligation is also statutory but this model carries "
                 "one japan crude store — the government layer — so "
                 "only the government target lands here.",
+        "home_use": home_fuel_use(3.07, "eia_steo_3a"),
     }
     out["south_korea"] = [crude_store(
         "strategic", 79.0, _EIA_67504[0],
@@ -2240,6 +2298,8 @@ def _crude_stores():
                 "sales (2025 baseline year; CUT to 20 days effective "
                 "2026-05-29 as part of the IEA collective action for "
                 "the 2026 event this model backtests).",
+        "home_use": home_fuel_use(2.55, "eia_faq_709:total_liquids",
+                                  "2022 figure"),
     }
     out["india"] = [crude_store(
         "strategic", 21.4, _EIA_67504[0],
@@ -2298,11 +2358,13 @@ def _crude_stores():
                     "61 days of average daily inland consumption, "
                     "whichever of the two quantities is greater'. NET "
                     "IMPORTS is the greater leg for both EU nodes on this "
-                    "dataset's figures (52.06 vs 40.27 at europe_nw, "
-                    "37.14 vs 26.83 at europe_med) and a curation test "
+                    "dataset's figures (57.24 vs 40.27 at europe_nw, "
+                    "37.40 vs 26.85 at europe_med) and a curation test "
                     "pins that it stays so. The subject is the EMERGENCY "
                     "layer, which is what this store holds; the "
                     "commercial layer beside it carries no obligation.",
+            "home_use": home_fuel_use(eu_crude_mbd(nid), "eia_steo_3a",
+                                      eu_crude_note(nid)),
         }
         out.setdefault(nid, []).append(emergency)
         out[nid].append(eu_store(
@@ -4204,24 +4266,10 @@ def build():
             "note": why,
         })
 
-    # Put crude demand on the same measure as crude supply. See
-    # CRUDE_DEMAND_BASIS above for why this is a reconciliation and not a
-    # fudge. Applied here, in one place, so it is impossible to miss.
     crude_block = crude_tranches()          # M19.5: one global structure
     nodes_out = []
     for n in NODES:
         cons = dict(n["consumption"])
-        crude = dict(cons["crude_oil"])
-        crude["value"] = round(crude["value"] * CRUDE_DEMAND_BASIS, 4)
-        crude["src"] = "derived"
-        crude["note"] = (
-            (crude.get("note", "") + " | " if crude.get("note") else "")
-            + f"scaled by {CRUDE_DEMAND_BASIS:.4f} to put crude demand on the "
-              f"same measure as crude supply: world crude production "
-              f"{WORLD_CRUDE_PRODUCTION_MBD} (eia_steo_3d) / world liquids "
-              f"consumption {WORLD_LIQUIDS_CONSUMPTION_MBD} (eia_steo_3a)"
-        )
-        cons["crude_oil"] = crude
         rec = {
             "id": n["id"],
             "name": n["name"],
@@ -4299,8 +4347,10 @@ def build():
         "crude_demand_basis": {
             "value": round(CRUDE_DEMAND_BASIS, 4),
             "src": "derived",
-            "note": "crude demand scaling; see build_world.py for the full "
-                    "reasoning. Inputs are sourced world totals.",
+            "note": "fuel use to crude, from two sourced world totals. Since "
+                    "M97 it scales only the fuel use that legal stock "
+                    "requirements count; crude demand is refinery intake, "
+                    "already in crude.",
         },
         "commodities": commodities,
         "nodes": nodes_out,

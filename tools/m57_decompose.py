@@ -91,8 +91,10 @@ def main():
     # ---- W0: undo all three M57 changes ----------------------------- #
     w0 = copy.deepcopy(cur)
     nw, med = _node(w0, "europe_nw"), _node(w0, "europe_med")
-    nw["consumption"]["crude_oil"]["value"] = 304.5061
-    med["consumption"]["crude_oil"]["value"] = 202.8782
+    # M97: the double count is ADDED to today's demand (it was typed as the
+    # old totals, which would have folded M97's own change into this step)
+    nw["consumption"]["crude_oil"]["value"] += 304.5061 - 240.9603
+    med["consumption"]["crude_oil"]["value"] += 202.8782 - 160.6402
     nw["stores"]["crude_oil"] = [copy.deepcopy(nw["stores"]["crude_oil"][0])]
     med["stores"]["crude_oil"] = [copy.deepcopy(med["stores"]["crude_oil"][0])]
     for node, level in ((nw, 12.1273), (med, 8.0799)):
@@ -105,8 +107,9 @@ def main():
 
     # ---- W1: + the demand correction -------------------------------- #
     w1 = copy.deepcopy(w0)
-    _node(w1, "europe_nw")["consumption"]["crude_oil"]["value"] = 240.9603
-    _node(w1, "europe_med")["consumption"]["crude_oil"]["value"] = 160.6402
+    for nid in ("europe_nw", "europe_med"):
+        _node(w1, nid)["consumption"]["crude_oil"]["value"] = \
+            _node(cur, nid)["consumption"]["crude_oil"]["value"]
 
     # ---- W2: + Europe's two sourced layers -------------------------- #
     w2 = copy.deepcopy(w1)

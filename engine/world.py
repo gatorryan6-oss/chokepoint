@@ -96,6 +96,10 @@ class Store:
     # (the M17/M23/M30 absent-means-identical pattern). The level is a
     # LEVEL in Mt, not a rate: remaining-horizon and head worlds carry
     # it UNSCALED, exactly as they carry `initial` and `capacity`.
+    # M97: a stock law counts fuel used AT HOME, and since M97 crude demand
+    # is refinery intake, which includes fuel refined for export. So the
+    # record may carry `home_use` ({"value": Mt/yr, "src": ...}) and the
+    # days then count against that instead of the node's demand.
     obligation: dict | None = None
     obligation_level: float = 0.0
 
@@ -842,8 +846,26 @@ def load(path):
                                 "figure this project refuses to print."
                             )
                             ob = None
+                        elif "home_use" in ob and not (
+                                isinstance(ob["home_use"], dict)
+                                and isinstance(ob["home_use"].get("value"),
+                                               (int, float))
+                                and ob["home_use"]["value"] > 0
+                                and ob["home_use"].get("src")):
+                            problems.append(
+                                f"{owhere}: 'home_use' must be a positive "
+                                "Mt-a-year figure with its own 'src'. It "
+                                "replaces the node's demand in a legal "
+                                "requirement, so it needs a source as much "
+                                "as that demand does."
+                            )
+                            ob = None
                         else:
-                            annual = cons.get(c, 0.0)
+                            # M97: the law's own base where the record names
+                            # one; the node's demand otherwise, as before
+                            annual = (float(ob["home_use"]["value"])
+                                      if "home_use" in ob
+                                      else cons.get(c, 0.0))
                             if basis == "net_imports":
                                 annual = max(0.0,
                                              annual - prod.get(c, 0.0))

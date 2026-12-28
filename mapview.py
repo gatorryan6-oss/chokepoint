@@ -1008,6 +1008,10 @@ def _stock_lines(world, sol, node, commodity):
                 "basis": ob.get("basis"),
                 "src": ob.get("src"),
                 "level": round(level, 3),
+                # M97: the fuel use the days count against, where the law's
+                # base is not this node's demand (refineries also export)
+                "home_use": (round(ob["home_use"]["value"], 1)
+                             if ob.get("home_use") else None),
                 "binds_by_month": [
                     {"month": r["month"],
                      "binds": abs(r["closing"] - level) < 1e-6

@@ -65,7 +65,8 @@ def gulf_dependence(world):
 
 
 def build(name):
-    world = load(ROOT / "data" / "world.json")
+    # the world the probe was run on: M97 has since written `net` into the data
+    world = load(ROOT / "snapshots" / "pre_m97" / "world.json")
     if name == "base":
         return world
     book = json.loads(NET.read_text(encoding="utf-8"))

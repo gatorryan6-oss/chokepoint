@@ -226,7 +226,7 @@ def main():
         ("exports", 49, "5.2"), ("imports", 55, "5.6"))}
     eia, cap, jd = eia_production(), steo(), jodi()
     dataset = {n["id"]: n for n in json.load(
-        open(ROOT / "data/world.json", encoding="utf-8"))["nodes"]}
+        open(ROOT / "snapshots/pre_m97/world.json", encoding="utf-8"))["nodes"]}
     spare = collections.defaultdict(float, uae=UAE_SPARE["spare_mbd"])
     for code, node in STEO_CODES.items():
         spare[node] += cap[f"COPS_{code}"]

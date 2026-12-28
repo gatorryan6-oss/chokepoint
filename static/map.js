@@ -352,7 +352,9 @@ function storeHtml(c) {
       mandate = `<div class="kv"><span class="k">&nbsp;&nbsp;mandate</span>
         <span class="v">${fmt(st.obligation.days, 0)} days of
         ${esc(st.obligation.basis.replace("_", " "))} =
-        ${fmt(st.obligation.level, 2)} Mt · ${esc(st.obligation.src)} · data
+        ${fmt(st.obligation.level, 2)} Mt${st.obligation.home_use === null ? ""
+          : `, counted on ${fmt(st.obligation.home_use, 1)} Mt a year of fuel used at home`}
+        · ${esc(st.obligation.src)} · data
         ${om ? (bindsNow ? `· <strong>BINDS this month</strong>${sp}`
                          : "· slack this month") : ""}</span></div>`;
     }

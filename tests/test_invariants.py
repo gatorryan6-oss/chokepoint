@@ -4035,7 +4035,18 @@ def test_the_loader_holds_obligations_to_the_same_standard():
     world = world_mod.load(write(exporter))
     assert world.node("C").stores["crude_oil"][0].obligation_level == 0.0
 
+    # M97: a law may count fuel used at home instead of the node's demand;
+    # 90 days of (60 - 20), not of (93 - 20)
+    world = world_mod.load(write(lambda r: ob(r).update(
+        home_use={"value": 60.0, "src": "toy"})))
+    assert world.node("C").stores["crude_oil"][0].obligation_level == \
+        pytest.approx(40.0 * 90 / 365.0)
+
     cases = [
+        (lambda r: ob(r).update(home_use={"value": 60.0}), "home_use"),
+        (lambda r: ob(r).update(home_use={"value": 0, "src": "toy"}),
+         "home_use"),
+        (lambda r: ob(r).update(home_use=60.0), "home_use"),
         (lambda r: ob(r).update(kind="fill_fraction"), "shape"),
         (lambda r: ob(r).update(basis="sales"), "basis"),
         (lambda r: ob(r).update(days=0), "days"),
@@ -4106,7 +4117,10 @@ def test_the_dataset_carries_exactly_the_sourced_obligations():
     # production (9.96 Mt) with the sourced 4.71 (EIA IES: Italy, Croatia,
     # Greece), so net imports rose by 5.25 Mt and 90/365 of that is
     # +1.296 — the arithmetic, not a drift. Still met by the 44.76 opening.
-    for nid, level in (("europe_nw", 52.048), ("europe_med", 38.450)):
+    # M97: 52.048 -> 57.240 and 38.450 -> 37.408. The base is still fuel used
+    # at home; what moved is home OUTPUT, now read from the EIA: 8.8 Mt at
+    # europe_nw where a residual of 29.9 stood, 8.9 at europe_med.
+    for nid, level in (("europe_nw", 57.240), ("europe_med", 37.408)):
         eu = found[(nid, "crude_oil", "emergency")]
         assert eu.obligation["days"] == 90
         assert eu.obligation["basis"] == "net_imports", (
@@ -4125,6 +4139,10 @@ def test_the_dataset_carries_exactly_the_sourced_obligations():
         assert comm[0].obligation is None, (
             f"{nid}'s COMMERCIAL store grew an obligation; the Directive "
             "governs the emergency layer only")
+
+    # M97: a crude stock law counts fuel used at home, never refinery intake
+    for key, st in found.items():
+        assert ("home_use" in st.obligation) == (key[1] == "crude_oil"), key
 
     # the sourced capacity that rode along: ISPRL's built size
     ind = [s for n in world.nodes if n.id == "india"
@@ -4181,8 +4199,8 @@ def test_the_carried_leg_is_the_greater():
     the greater leg is chosen at curation time, and this is what stops
     that choice going stale.
 
-    Measured on this dataset, net imports win at both EU nodes (52.05 vs
-    40.27 at europe_nw, 37.15 vs 26.83 at europe_med). The margin is not
+    Measured on this dataset, net imports win at both EU nodes (57.24 vs
+    40.27 at europe_nw, 37.41 vs 26.85 at europe_med). The margin is not
     large, and European crude demand has now moved twice — at M1 and
     again at M57 — so a third move could flip a leg while the note still
     claimed the first. The model would then be enforcing the wrong half
@@ -4200,7 +4218,9 @@ def test_the_carried_leg_is_the_greater():
                 if not ob or ob.get("src") != "eurlex_2009_119":
                     continue
                 checked += 1
-                cons = n.consumption.get(comm, 0.0)
+                # M97: the Directive counts fuel used at home, which since
+                # M97 is not the node's demand (refineries also export)
+                cons = ob["home_use"]["value"]
                 prod = n.production.get(comm, 0.0)
                 by_imports = max(0.0, cons - prod) * 90 / 365
                 by_consumption = cons * 61 / 365
@@ -6759,3 +6779,38 @@ def test_the_oil_ledger_closes_and_the_probe_read_it():
         short = world["hormuz_closed"]["unmet"]["crude_oil"]
         assert 330 < need - short < 339, name   # the two bypass pipelines
     assert sum(probe["worlds"]["net"]["undisturbed"]["unmet"].values()) < 1e-6
+
+
+def test_the_dataset_carries_the_netted_oil_ledger():
+    """M97. Every crude output and crude demand in the dataset is the netted
+    ledger's own figure, and the only spare oil is oil a source names: the
+    EIA's spare capacity plus what went into storage in 2025. Moving one side
+    alone is how the gas and grain ledgers went wrong (M84, M92)."""
+    net = json.loads((ROOT / "data" / "m96_staging" / "oil_net.json")
+                     .read_text(encoding="utf-8"))["chosen"]
+    world = _world_or_skip()
+    assert {n.id for n in world.nodes} == set(net["nodes"])
+    for n in world.nodes:
+        rec = net["nodes"][n.id]
+        assert abs(n.production["crude_oil"] - rec["capacity"]) < 1e-3, n.id
+        assert abs(n.consumption["crude_oil"] - rec["demand"]) < 1e-3, n.id
+    out, use = world.balance("crude_oil")
+    assert abs(out - use - net["spare_capacity_mt"] - net["stored_mt"]) < 0.01
+
+
+def test_the_m97_record_still_reads_the_way_it_was_scored():
+    """The round's own record: its misses are the ones it was scored with,
+    and every 'after' is still what the committed scorecard says."""
+    import sys
+    path = ROOT / "snapshots" / "hardening_m97.json"
+    if not path.exists():
+        pytest.skip("the M97 round has not been scored yet")
+    sys.path.insert(0, str(ROOT / "tools"))
+    import m97_rerun
+    rec = json.loads(path.read_text(encoding="utf-8"))
+    assert rec["wrong"] == m97_rerun.KNOWN_WRONG
+    rows = {r["headline"]: r for r in rec["rows"]}
+    for name, fname, read, _p, _t in m97_rerun.ROWS:
+        live = read(json.loads((ROOT / "snapshots" / fname)
+                               .read_text(encoding="utf-8")))
+        assert abs(live - rows[name]["after"]) < 1e-9, name

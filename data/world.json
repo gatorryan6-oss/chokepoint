@@ -243,6 +243,41 @@
       "retrieved": "2026-08-24",
       "used_for": "wheat and corn production, consumption, exports and imports by country, MY 2026/27 (August forecast)"
     },
+    "eia_bulk_dec2026": {
+      "title": "US EIA bulk data files: International Energy Statistics (crude oil including lease condensate, by country) and the Short-Term Energy Outlook (spare capacity)",
+      "url": "https://www.eia.gov/opendata/bulk/INTL.zip and https://www.eia.gov/opendata/bulk/STEO.zip",
+      "published": "December 2026",
+      "retrieved": "2026-12-27",
+      "used_for": "2025 crude production and OPEC members' spare capacity. The UAE's spare is from the EIA article at https://www.eia.gov/todayinenergy/detail.php?id=67804 (M97)"
+    },
+    "jodi_oil_2025": {
+      "title": "JODI Oil World Database, primary products, 2025",
+      "url": "https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/2025.csv",
+      "published": "2026",
+      "retrieved": "2026-12-27",
+      "used_for": "crude taken in by refineries, by country, 2025 (M97)"
+    },
+    "opec_asb_2026": {
+      "title": "OPEC Annual Statistical Bulletin 2026",
+      "url": "https://publications.opec.org/ASSETS/assetdb/asb-2026.pdf",
+      "published": "2026",
+      "retrieved": "2026-12-27",
+      "used_for": "refinery throughput where JODI has none, 2025 (M97)"
+    },
+    "nbs_china_2025": {
+      "title": "National Bureau of Statistics of China, energy production in December 2025",
+      "url": "https://www.stats.gov.cn/english/PressRelease/202601/t20260120_1962355.html",
+      "published": "2026-01-20",
+      "retrieved": "2026-12-27",
+      "used_for": "crude processed in China in 2025, 737.59 Mt (M97)"
+    },
+    "oq_2025": {
+      "title": "OQ Refineries and Petroleum Industries, 2025 performance",
+      "url": "https://oq.com/en/news-and-media/newsroom/20260120-oq-refineries-and-petroleum-industries-delivers-record-performance-in-2025",
+      "published": "2026-01-20",
+      "retrieved": "2026-12-27",
+      "used_for": "crude refined in Oman in 2025, 93 million barrels; the Duqm refinery is not in it and was not found (M97)"
+    },
     "usda_psd_dec2026": {
       "title": "USDA Foreign Agricultural Service — PSD Online, grains and pulses, all countries",
       "url": "https://apps.fas.usda.gov/psdonline/downloads/psd_grains_pulses_csv.zip",
@@ -752,7 +787,7 @@
   "crude_demand_basis": {
     "value": 0.7587,
     "src": "derived",
-    "note": "crude demand scaling; see build_world.py for the full reasoning. Inputs are sourced world totals."
+    "note": "fuel use to crude, from two sourced world totals. Since M97 it scales only the fuel use that legal stock requirements count; crude demand is refinery intake, already in crude."
   },
   "commodities": [
     {
@@ -781,11 +816,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 676.719,
-          "src": "eia_steo_3d",
+          "value": 680.3009,
+          "src": "eia_bulk_dec2026",
+          "note": "680.3 Mt pumped in 2025, condensate included (USA; EIA barrels at 7.33 to the tonne). Was 676.7 Mt before M97.",
           "original": {
-            "value": 13.59,
-            "unit": "million_bbl_per_day"
+            "value": 680.3009,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -809,13 +845,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 778.6441,
-          "src": "derived",
+          "value": 807.491,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: USA 807.5. Was 778.6 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 20.61,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 807.491,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -1008,12 +1044,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 247.1842,
-          "src": "eia_ies",
-          "note": "2025 crude oil including lease condensate. Replaces the 2023 TOTAL LIQUIDS figure of 5.76 million b/d that M1 had to use because STEO 3d does not break this country out — the measure mismatch the loader used to warn about.",
+          "value": 243.0943,
+          "src": "eia_bulk_dec2026",
+          "note": "247.2 Mt pumped in 2025, condensate included (CAN; EIA barrels at 7.33 to the tonne), less 4.1 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 247.2 Mt before M97.",
           "original": {
-            "value": 4.964,
-            "unit": "million_bbl_per_day"
+            "value": 243.0943,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -1037,13 +1073,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 93.6942,
-          "src": "derived",
+          "value": 60.129,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: CAN 60.1. Was 93.7 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 2.48,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 60.129,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -1173,11 +1209,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 71.2074,
-          "src": "eia_steo_3d",
+          "value": 95.5868,
+          "src": "eia_bulk_dec2026",
+          "note": "96.6 Mt pumped in 2025, condensate included (MEX; EIA barrels at 7.33 to the tonne), less 1.0 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 71.2 Mt before M97.",
           "original": {
-            "value": 1.43,
-            "unit": "million_bbl_per_day"
+            "value": 95.5868,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -1200,12 +1237,12 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 71.7819,
-          "src": "derived",
-          "note": "share of STEO 'Other OECD' 6.18 | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "value": 52.439,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: MEX 52.4. Was 71.8 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 1.9,
-            "unit": "million_bbl_per_day"
+            "value": 52.439,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -1316,12 +1353,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 187.6787,
-          "src": "eia_ies",
-          "note": "2025 crude oil including lease condensate. Replaces the 2023 TOTAL LIQUIDS figure of 4.28 million b/d that M1 had to use because STEO 3d does not break this country out — the measure mismatch the loader used to warn about.",
+          "value": 185.7697,
+          "src": "eia_bulk_dec2026",
+          "note": "187.7 Mt pumped in 2025, condensate included (BRA; EIA barrels at 7.33 to the tonne), less 1.9 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 187.7 Mt before M97.",
           "original": {
-            "value": 3.769,
-            "unit": "million_bbl_per_day"
+            "value": 185.7697,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -1344,12 +1381,12 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 114.4731,
-          "src": "derived",
-          "note": "2022 figure | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "value": 99.3915,
+          "src": "opec_asb_2026",
+          "note": "refinery intake 2025, Mt: BRA 99.4. Was 114.5 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 3.03,
-            "unit": "million_bbl_per_day"
+            "value": 99.3915,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -1486,12 +1523,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 39.5375,
-          "src": "eia_ies_2026",
-          "note": "794 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-ARG-TBPD.A, read at M69 through the page's own JSON API in a real browser. Cross-check iapg_anual_2025: 46,983,347 m3 in 2025 (= 809.6 kb/d, incluye gasolina). Was 0.8 Mb/d recollection.",
+          "value": 39.2614,
+          "src": "eia_bulk_dec2026",
+          "note": "39.5 Mt pumped in 2025, condensate included (ARG; EIA barrels at 7.33 to the tonne), less 0.3 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 39.5 Mt before M97.",
           "original": {
-            "value": 0.794,
-            "unit": "million_bbl_per_day"
+            "value": 39.2614,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -1514,13 +1551,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 26.446,
-          "src": "derived",
+          "value": 26.8895,
+          "src": "opec_asb_2026",
+          "note": "refinery intake 2025, Mt: ARG 26.9. Was 26.4 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 0.7,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 26.8895,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.6,
@@ -1677,11 +1714,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 46.8076,
-          "src": "eia_steo_3d",
+          "value": 47.9133,
+          "src": "eia_bulk_dec2026",
+          "note": "48.4 Mt pumped in 2025, condensate included (VEN; EIA barrels at 7.33 to the tonne), less 0.5 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 46.8 Mt before M97.",
           "original": {
-            "value": 0.94,
-            "unit": "million_bbl_per_day"
+            "value": 47.9133,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -1704,13 +1742,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 15.1119,
-          "src": "derived",
+          "value": 24.6985,
+          "src": "opec_asb_2026",
+          "note": "refinery intake 2025, Mt: VEN 24.7. Was 15.1 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 0.4,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 24.6985,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -1791,12 +1829,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 29.8772,
-          "src": "derived",
-          "note": "UK/Netherlands residual within STEO non-OPEC+ aggregate",
+          "value": 8.8191,
+          "src": "eia_bulk_dec2026",
+          "note": "8.8 Mt pumped in 2025, condensate included (DEU, NLD, BEL, FRA, POL, SWE, FIN, LTU, DNK, IRL, CZE, SVK, HUN; EIA barrels at 7.33 to the tonne). Was 29.9 Mt before M97.",
           "original": {
-            "value": 0.6,
-            "unit": "million_bbl_per_day"
+            "value": 8.8191,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -1819,12 +1857,12 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 240.9603,
-          "src": "derived",
-          "note": "60% of STEO OECD Europe's 13.43 Mb/d MINUS the 2.8000000000000003 Mb/d consumed by united_kingdom, turkey and norway, which are inside that aggregate (eia_ieo_appm and eia_steo_3a footnote d, both verbatim in DATA_NOTES M56) and are separate nodes here. M1 assigned the whole aggregate to the two EU nodes and counted those three twice; M57 corrects it. Switzerland, Iceland and Israel remain inside this figure — OECD Europe covers them and this model has no node for them. | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "value": 302.07,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: DEU 82.3, NLD 50.8, BEL 29.5, FRA 46.9, POL 26.0, SWE 16.3, FIN 9.7, LTU 9.4, DNK 7.4, IRL 3.0, CZE 7.0, SVK 5.9, HUN 5.7; plus 2.1 burned directly. Was 241.0 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 6.378,
-            "unit": "million_bbl_per_day"
+            "value": 302.07,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -1912,7 +1950,12 @@
               "days": 90,
               "basis": "net_imports",
               "src": "eurlex_2009_119",
-              "note": "Directive 2009/119/EC Art. 3(1), verbatim: 'at the very least, 90 days of average daily net imports or 61 days of average daily inland consumption, whichever of the two quantities is greater'. NET IMPORTS is the greater leg for both EU nodes on this dataset's figures (52.06 vs 40.27 at europe_nw, 37.14 vs 26.83 at europe_med) and a curation test pins that it stays so. The subject is the EMERGENCY layer, which is what this store holds; the commercial layer beside it carries no obligation."
+              "note": "Directive 2009/119/EC Art. 3(1), verbatim: 'at the very least, 90 days of average daily net imports or 61 days of average daily inland consumption, whichever of the two quantities is greater'. NET IMPORTS is the greater leg for both EU nodes on this dataset's figures (57.24 vs 40.27 at europe_nw, 37.40 vs 26.85 at europe_med) and a curation test pins that it stays so. The subject is the EMERGENCY layer, which is what this store holds; the commercial layer beside it carries no obligation.",
+              "home_use": {
+                "value": 240.9603,
+                "src": "derived",
+                "note": "60% of STEO OECD Europe's 13.43 Mb/d MINUS the 2.8000000000000003 Mb/d consumed by united_kingdom, turkey and norway, which are inside that aggregate (eia_ieo_appm and eia_steo_3a footnote d, both verbatim in DATA_NOTES M56) and are separate nodes here. M1 assigned the whole aggregate to the two EU nodes and counted those three twice; M57 corrects it. Switzerland, Iceland and Israel remain inside this figure — OECD Europe covers them and this model has no node for them. | 6.378 Mb/d of fuel used at home (eia_steo_3a), scaled by 0.7587 to the crude measure"
+              }
             }
           },
           {
@@ -2012,12 +2055,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 4.7057,
-          "src": "eia_ies_2026",
-          "note": "94.5 kb/d = Italy 84 + Croatia 9 + Greece 1.5 (Spain (s), Portugal, Malta, Cyprus 0): EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-ITA/HRV/GRC-TBPD.A, read at M69 through the page's own JSON API in a real browser, summed over the M28 tank map's europe_med members; France is europe_nw's. Was 0.2 Mb/d recollection.",
+          "value": 8.9216,
+          "src": "eia_bulk_dec2026",
+          "note": "8.9 Mt pumped in 2025, condensate included (ITA, ESP, GRC, PRT, HRV, AUT, ROU, BGR, CHE, SRB, ALB; EIA barrels at 7.33 to the tonne). Was 4.7 Mt before M97.",
           "original": {
-            "value": 0.0945,
-            "unit": "million_bbl_per_day"
+            "value": 8.9216,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -2040,12 +2083,12 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 160.6402,
-          "src": "derived",
-          "note": "40% of STEO OECD Europe's 13.43 Mb/d MINUS the 2.8000000000000003 Mb/d consumed by united_kingdom, turkey and norway, which are inside that aggregate (eia_ieo_appm and eia_steo_3a footnote d, both verbatim in DATA_NOTES M56) and are separate nodes here. M1 assigned the whole aggregate to the two EU nodes and counted those three twice; M57 corrects it. Switzerland, Iceland and Israel remain inside this figure — OECD Europe covers them and this model has no node for them. | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "value": 186.237,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: ITA 60.6, ESP 61.4, GRC 21.1, PRT 8.7, HRV 3.0, AUT 8.7, ROU 11.5, BGR 5.0, CHE 3.0, SRB 3.0, ALB 0.1. Was 160.6 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 4.252,
-            "unit": "million_bbl_per_day"
+            "value": 186.237,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -2134,7 +2177,12 @@
               "days": 90,
               "basis": "net_imports",
               "src": "eurlex_2009_119",
-              "note": "Directive 2009/119/EC Art. 3(1), verbatim: 'at the very least, 90 days of average daily net imports or 61 days of average daily inland consumption, whichever of the two quantities is greater'. NET IMPORTS is the greater leg for both EU nodes on this dataset's figures (52.06 vs 40.27 at europe_nw, 37.14 vs 26.83 at europe_med) and a curation test pins that it stays so. The subject is the EMERGENCY layer, which is what this store holds; the commercial layer beside it carries no obligation."
+              "note": "Directive 2009/119/EC Art. 3(1), verbatim: 'at the very least, 90 days of average daily net imports or 61 days of average daily inland consumption, whichever of the two quantities is greater'. NET IMPORTS is the greater leg for both EU nodes on this dataset's figures (57.24 vs 40.27 at europe_nw, 37.40 vs 26.85 at europe_med) and a curation test pins that it stays so. The subject is the EMERGENCY layer, which is what this store holds; the commercial layer beside it carries no obligation.",
+              "home_use": {
+                "value": 160.6402,
+                "src": "derived",
+                "note": "40% of STEO OECD Europe's 13.43 Mb/d MINUS the 2.8000000000000003 Mb/d consumed by united_kingdom, turkey and norway, which are inside that aggregate (eia_ieo_appm and eia_steo_3a footnote d, both verbatim in DATA_NOTES M56) and are separate nodes here. M1 assigned the whole aggregate to the two EU nodes and counted those three twice; M57 corrects it. Switzerland, Iceland and Israel remain inside this figure — OECD Europe covers them and this model has no node for them. | 4.252 Mb/d of fuel used at home (eia_steo_3a), scaled by 0.7587 to the crude measure"
+              }
             }
           },
           {
@@ -2260,12 +2308,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 92.5198,
-          "src": "eia_ies_2026",
-          "note": "1,858 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-NOR-TBPD.A, read at M69 through the page's own JSON API in a real browser. Cross-check sodir_shelf_2025: 2025 oil 106.8 MSm3 (= 1,840.6 kb/d) + ~19 kb/d condensate - 0.1% apart. Was 1.8 Mb/d recollection.",
+          "value": 90.7494,
+          "src": "eia_bulk_dec2026",
+          "note": "92.5 Mt pumped in 2025, condensate included (NOR; EIA barrels at 7.33 to the tonne), less 1.8 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 92.5 Mt before M97.",
           "original": {
-            "value": 1.858,
-            "unit": "million_bbl_per_day"
+            "value": 90.7494,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -2289,13 +2337,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 7.556,
-          "src": "derived",
+          "value": 10.453,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: NOR 10.5. Was 7.6 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 0.2,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 10.453,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -2408,11 +2456,11 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 28.8267,
-          "src": "desnz_et310_sep26",
-          "note": "28,826.73 kt of CRUDE OIL in 2025 (NGLs 2,353.17 kt reported separately), the UK's own accredited statistics, carried in its native tonnes. Cross-check eia_ies_2026 616 kb/d (30.67 Mt at 7.33 bbl/t; the 6% gap is a light North Sea barrel count). Was 0.7 Mb/d recollection - a figure that also stood on india and fit neither (M69).",
+          "value": 30.6629,
+          "src": "eia_bulk_dec2026",
+          "note": "30.7 Mt pumped in 2025, condensate included (GBR; EIA barrels at 7.33 to the tonne). Was 28.8 Mt before M97.",
           "original": {
-            "value": 28.8267,
+            "value": 30.6629,
             "unit": "million_tonnes_per_year"
           }
         },
@@ -2436,13 +2484,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 56.6698,
-          "src": "derived",
+          "value": 44.947,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: GBR 44.9. Was 56.7 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 1.5,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 44.947,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 9.0,
@@ -2582,12 +2630,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 1.5437,
-          "src": "eia_ies_2026",
-          "note": "31 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-UKR-TBPD.A, read at M69 through the page's own JSON API in a real browser. No national figure is published since 2017. Was 0.05 Mb/d recollection.",
+          "value": 1.5212,
+          "src": "eia_bulk_dec2026",
+          "note": "1.6 Mt pumped in 2025, condensate included (UKR; EIA barrels at 7.33 to the tonne), less 0.0 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 1.5 Mt before M97.",
           "original": {
-            "value": 0.031,
-            "unit": "million_bbl_per_day"
+            "value": 1.5212,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -2610,13 +2658,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 7.556,
-          "src": "derived",
+          "value": 0.0,
+          "src": "opec_asb_2026",
+          "note": "refinery intake 2025, Mt: UKR 0.0. Was 7.6 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 0.2,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 0.0,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -2635,43 +2683,6 @@
             "unit": "thousand_tonnes"
           }
         }
-      },
-      "tranches": {
-        "crude_oil": [
-          {
-            "label": "inelastic core",
-            "share": {
-              "value": 0.93,
-              "src": "derived",
-              "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
-            },
-            "value": {
-              "value": 1096.6,
-              "src": "derived",
-              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
-            },
-            "band": {
-              "floor": 815.5,
-              "floor_src": "eia_tie_4550",
-              "ceiling": 1548.8,
-              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
-              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
-            }
-          },
-          {
-            "label": "elastic margin",
-            "share": {
-              "value": 0.07,
-              "src": "derived",
-              "note": "the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
-            },
-            "value": {
-              "value": 760.19,
-              "src": "derived",
-              "note": "1.5 x the 2025 delivered value of a tonne of crude ($69.14/bbl x 7.33 bbl/t = ~$507/t): the mean stop-price of the slice that leaves between 1x and 2x under the sourced short-run elasticity of -0.07 (eia_wp_elasticities)."
-            }
-          }
-        ]
       },
       "stores": {
         "grain": [
@@ -2746,11 +2757,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 454.1337,
-          "src": "eia_steo_3d",
+          "value": 487.1432,
+          "src": "eia_bulk_dec2026",
+          "note": "492.2 Mt pumped in 2025, condensate included (RUS; EIA barrels at 7.33 to the tonne), less 5.1 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 454.1 Mt before M97.",
           "original": {
-            "value": 9.12,
-            "unit": "million_bbl_per_day"
+            "value": 487.1432,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -2774,12 +2786,12 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 139.0301,
-          "src": "derived",
-          "note": "2022 figure | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "value": 259.2844,
+          "src": "opec_asb_2026",
+          "note": "refinery intake 2025, Mt: RUS 259.3. Was 139.0 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 3.68,
-            "unit": "million_bbl_per_day"
+            "value": 259.2844,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -2910,12 +2922,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 109.5498,
-          "src": "eia_steo_3d",
-          "note": "Kazakhstan 1.75 + Azerbaijan 0.45",
+          "value": 128.0408,
+          "src": "eia_bulk_dec2026",
+          "note": "130.4 Mt pumped in 2025, condensate included (KAZ, AZE; EIA barrels at 7.33 to the tonne), less 2.3 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 109.5 Mt before M97.",
           "original": {
-            "value": 2.2,
-            "unit": "million_bbl_per_day"
+            "value": 128.0408,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -2938,13 +2950,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 18.89,
-          "src": "derived",
+          "value": 24.2973,
+          "src": "derived:jodi_oil_2025+opec_asb_2026",
+          "note": "refinery intake 2025, Mt: KAZ 18.7, AZE 5.6. Was 18.9 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 0.5,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 24.2973,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -3060,12 +3072,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 6.2244,
-          "src": "eia_ies_2026",
-          "note": "125 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-TUR-TBPD.A, read at M69 through the page's own JSON API in a real browser. Cross-check alomaliye_2026_01_07 (the Ministry via press): 47.9 million barrels in 2025 = 131 kb/d. Was 0.1 Mb/d recollection.",
+          "value": 6.2053,
+          "src": "eia_bulk_dec2026",
+          "note": "6.2 Mt pumped in 2025, condensate included (TUR; EIA barrels at 7.33 to the tonne). Was 6.2 Mt before M97.",
           "original": {
-            "value": 0.125,
-            "unit": "million_bbl_per_day"
+            "value": 6.2053,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -3088,13 +3100,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 41.5579,
-          "src": "derived",
+          "value": 37.643,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: TUR 37.6. Was 41.6 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 1.1,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 37.643,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 10.8,
@@ -3234,11 +3246,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 464.5907,
-          "src": "eia_steo_3d",
+          "value": 581.3579,
+          "src": "eia_bulk_dec2026",
+          "note": "475.5 Mt pumped in 2025, condensate included (SAU; EIA barrels at 7.33 to the tonne), less 6.9 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py), plus 112.8 of spare capacity (EIA, 2025 average). Was 464.6 Mt before M97.",
           "original": {
-            "value": 9.33,
-            "unit": "million_bbl_per_day"
+            "value": 581.3579,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -3261,12 +3274,12 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 137.8967,
-          "src": "derived",
-          "note": "2022 figure | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "value": 158.3235,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: SAU 137.1; plus 21.2 burned directly. Was 137.9 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 3.65,
-            "unit": "million_bbl_per_day"
+            "value": 158.3235,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -3380,11 +3393,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 215.6139,
-          "src": "eia_steo_3d",
+          "value": 243.132,
+          "src": "eia_bulk_dec2026",
+          "note": "218.5 Mt pumped in 2025, condensate included (IRQ; EIA barrels at 7.33 to the tonne), less 3.9 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py), plus 28.5 of spare capacity (EIA, 2025 average). Was 215.6 Mt before M97.",
           "original": {
-            "value": 4.33,
-            "unit": "million_bbl_per_day"
+            "value": 243.132,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -3407,13 +3421,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 30.2239,
-          "src": "derived",
+          "value": 39.3881,
+          "src": "opec_asb_2026",
+          "note": "refinery intake 2025, Mt: IRQ 39.4. Was 30.2 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 0.8,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 39.3881,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -3494,11 +3508,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 168.3083,
-          "src": "eia_steo_3d",
+          "value": 199.369,
+          "src": "eia_bulk_dec2026",
+          "note": "201.7 Mt pumped in 2025, condensate included (IRN; EIA barrels at 7.33 to the tonne), less 2.4 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 168.3 Mt before M97.",
           "original": {
-            "value": 3.38,
-            "unit": "million_bbl_per_day"
+            "value": 199.369,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -3521,13 +3536,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 71.7819,
-          "src": "derived",
+          "value": 93.1173,
+          "src": "opec_asb_2026",
+          "note": "refinery intake 2025, Mt: IRN 93.1. Was 71.8 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 1.9,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 93.1173,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -3640,11 +3655,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 123.9905,
-          "src": "eia_steo_3d",
+          "value": 153.0581,
+          "src": "eia_bulk_dec2026",
+          "note": "128.6 Mt pumped in 2025, condensate included (KWT; EIA barrels at 7.33 to the tonne), less 1.6 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py), plus 26.0 of spare capacity (EIA, 2025 average). Was 124.0 Mt before M97.",
           "original": {
-            "value": 2.49,
-            "unit": "million_bbl_per_day"
+            "value": 153.0581,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -3667,13 +3683,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 15.1119,
-          "src": "derived",
+          "value": 57.4055,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: KWT 57.2; plus 0.2 burned directly. Was 15.1 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 0.4,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 57.4055,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -3754,12 +3770,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 187.7783,
-          "src": "eia_ies",
-          "note": "2025 crude oil including lease condensate. Replaces the 2023 TOTAL LIQUIDS figure of 4.16 million b/d that M1 had to use because STEO 3d does not break this country out — the measure mismatch the loader used to warn about. The UAE is absent from STEO 3d entirely: its itemised OPEC members sum to exactly the stated OPEC total, re-checked at M9.",
+          "value": 224.6564,
+          "src": "eia_bulk_dec2026",
+          "note": "187.8 Mt pumped in 2025, condensate included (ARE; EIA barrels at 7.33 to the tonne), less 3.0 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py), plus 39.8 of spare capacity (EIA, 2025 average). Was 187.8 Mt before M97.",
           "original": {
-            "value": 3.771,
-            "unit": "million_bbl_per_day"
+            "value": 224.6564,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -3783,13 +3799,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 37.7799,
-          "src": "derived",
+          "value": 51.8868,
+          "src": "opec_asb_2026",
+          "note": "refinery intake 2025, Mt: ARE 51.9. Was 37.8 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 1.0,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 51.8868,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -3902,12 +3918,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 64.5846,
-          "src": "eia_ies_2026",
-          "note": "1,297 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-QAT-TBPD.A, read at M69 through the page's own JSON API in a real browser. Was 1.3 Mb/d recollection - the same figure to the digit, now sourced.",
+          "value": 63.5491,
+          "src": "eia_bulk_dec2026",
+          "note": "64.6 Mt pumped in 2025, condensate included (QAT; EIA barrels at 7.33 to the tonne), less 1.1 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 64.6 Mt before M97.",
           "original": {
-            "value": 1.297,
-            "unit": "million_bbl_per_day"
+            "value": 63.5491,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -3931,13 +3947,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 11.334,
-          "src": "derived",
+          "value": 16.3329,
+          "src": "opec_asb_2026",
+          "note": "refinery intake 2025, Mt: QAT 16.3. Was 11.3 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 0.3,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 16.3329,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -4018,11 +4034,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 38.3424,
-          "src": "eia_steo_3d",
+          "value": 49.0854,
+          "src": "eia_bulk_dec2026",
+          "note": "49.9 Mt pumped in 2025, condensate included (OMN; EIA barrels at 7.33 to the tonne), less 0.8 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 38.3 Mt before M97.",
           "original": {
-            "value": 0.77,
-            "unit": "million_bbl_per_day"
+            "value": 49.0854,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -4046,13 +4063,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 7.556,
-          "src": "derived",
+          "value": 12.6876,
+          "src": "oq_2025",
+          "note": "refinery intake 2025, Mt: OMN 12.7. Was 7.6 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 0.2,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 12.6876,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -4133,12 +4150,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 110.5457,
-          "src": "eia_steo_3d",
-          "note": "Algeria 0.93 + Libya 1.29",
+          "value": 152.6257,
+          "src": "eia_bulk_dec2026",
+          "note": "151.2 Mt pumped in 2025, condensate included (DZA, LBY, EGY, TUN; EIA barrels at 7.33 to the tonne), less 1.9 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py), plus 3.3 of spare capacity (EIA, 2025 average). Was 110.5 Mt before M97.",
           "original": {
-            "value": 2.22,
-            "unit": "million_bbl_per_day"
+            "value": 152.6257,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -4162,13 +4179,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 56.6698,
-          "src": "derived",
+          "value": 64.3396,
+          "src": "derived:jodi_oil_2025+opec_asb_2026",
+          "note": "refinery intake 2025, Mt: DZA 28.8, LBY 7.6, EGY 26.1, TUN 0.9; plus 0.9 burned directly. Was 56.7 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 1.5,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 64.3396,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 8.7,
@@ -4278,12 +4295,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 96.603,
-          "src": "eia_steo_3d",
-          "note": "Nigeria 1.41 + Congo 0.24 + Eq Guinea 0.05 + Gabon 0.24",
+          "value": 186.5513,
+          "src": "eia_bulk_dec2026",
+          "note": "190.1 Mt pumped in 2025, condensate included (NGA, AGO, GAB, COG, GNQ, GHA, TCD, CMR, CIV, NER, SEN; EIA barrels at 7.33 to the tonne), less 3.6 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 96.6 Mt before M97.",
           "original": {
-            "value": 1.94,
-            "unit": "million_bbl_per_day"
+            "value": 186.5513,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -4307,13 +4324,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 37.7799,
-          "src": "derived",
+          "value": 25.9752,
+          "src": "derived:jodi_oil_2025+opec_asb_2026",
+          "note": "refinery intake 2025, Mt: NGA 22.0, AGO 2.3, GAB 0.8, COG 0.8, GNQ not found, counted as 0, GHA not found, counted as 0, TCD not found, counted as 0, CMR not found, counted as 0, CIV not found, counted as 0, NER not found, counted as 0, SEN not found, counted as 0. Was 37.8 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 1.0,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 25.9752,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -4394,12 +4411,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 6.9714,
-          "src": "eia_steo_3d",
-          "note": "South Sudan 0.11 + Sudan 0.03",
+          "value": 6.9485,
+          "src": "eia_bulk_dec2026",
+          "note": "7.1 Mt pumped in 2025, condensate included (SDN, SSD; EIA barrels at 7.33 to the tonne), less 0.2 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 7.0 Mt before M97.",
           "original": {
-            "value": 0.14,
-            "unit": "million_bbl_per_day"
+            "value": 6.9485,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -4422,13 +4439,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 18.89,
+          "value": 0.0,
           "src": "derived",
+          "note": "refinery intake 2025, Mt: SDN not found, counted as 0, SSD not found, counted as 0. Was 18.9 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 0.5,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 0.0,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -4447,43 +4464,6 @@
             "unit": "thousand_tonnes"
           }
         }
-      },
-      "tranches": {
-        "crude_oil": [
-          {
-            "label": "inelastic core",
-            "share": {
-              "value": 0.93,
-              "src": "derived",
-              "note": "the residual of the elastic margin. the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
-            },
-            "value": {
-              "value": 1096.6,
-              "src": "derived",
-              "note": "where the crude core's willingness to pay actually ends has never been observed, so the value is the EQUAL-BURDEN ANCHOR, derived at M69 and chosen by the human at its stop (2026-10-21) over keeping the 1,000 placeholder and over the 815.5 floor: the 2011-13 regime's mean oil burden - 4.82% of world GDP, from EIA IES world consumption x Brent (eia_brent_annual) / World Bank GDP (worldbank_gdp_2026) - applied to 2025 consumption (eia_steo_3a, 104.40 Mb/d) and 2025 GDP ($118.35T): 149.6 $/bbl x 7.33 bbl/t = 1,096.6 $/t, the price at which today's world would spend what it demonstrably sustained for three years with demand still growing. Was 1,000 (recollection, the old uniform penalty) from M19.5 to M70. The band it sits inside rides on this leaf."
-            },
-            "band": {
-              "floor": 815.5,
-              "floor_src": "eia_tie_4550",
-              "ceiling": 1548.8,
-              "ceiling_src": "derived:worldbank_gdp_2026+eia_ies_2026+eia_rac_imported+eia_steo_3a+eia_brent_annual",
-              "note": "FLOOR 815.5 = 2011 Brent $111.26 x 7.33 (eia_tie_4550, re-read at M69): the first $100+ year, during which world demand ROSE 1.2% and stayed above $108 through 2013 - the core did not stop here (OBSERVED). CEILING 1,548.8 = the 1980 world oil burden, 6.80% of GDP (EIA IES consumption 63.14 Mb/d x $33.89 imported RAC / World Bank GDP $11.48T), the most the world has ever spent on oil as a share of income, applied to 2025 consumption (STEO 3a, 104.40 Mb/d) and GDP ($118.35T): 211.3 $/bbl x 7.33 (DERIVED by precedent; 1980 was followed by the only demand fall before 2008). Neither end is an observation of the core stopping; the band is the honest width, and M71 sweeps every published headline across it."
-            }
-          },
-          {
-            "label": "elastic margin",
-            "share": {
-              "value": 0.07,
-              "src": "derived",
-              "note": "the short-run price elasticity of crude demand averages -0.07 (eia_wp_elasticities, crude-price level, Table 5): a doubling of delivered cost removes ~7% of demand. World-level evidence, so one global structure — no per-node split is claimed."
-            },
-            "value": {
-              "value": 760.19,
-              "src": "derived",
-              "note": "1.5 x the 2025 delivered value of a tonne of crude ($69.14/bbl x 7.33 bbl/t = ~$507/t): the mean stop-price of the slice that leaves between 1x and 2x under the sourced short-run elasticity of -0.07 (eia_wp_elasticities)."
-            }
-          }
-        ]
       },
       "port": {
         "locode": "KEMBA",
@@ -4509,11 +4489,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 0.0,
-          "src": "derived",
+          "value": 0.0185,
+          "src": "eia_bulk_dec2026",
+          "note": "0.0 Mt pumped in 2025, condensate included (ZAF; EIA barrels at 7.33 to the tonne). Was 0.0 Mt before M97.",
           "original": {
-            "value": 0.0,
-            "unit": "million_bbl_per_day"
+            "value": 0.0185,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -4536,13 +4517,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 26.446,
-          "src": "derived",
+          "value": 12.4488,
+          "src": "opec_asb_2026",
+          "note": "refinery intake 2025, Mt: ZAF 12.4. Was 26.4 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 0.7,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 12.4488,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
@@ -4672,12 +4653,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 28.9311,
-          "src": "eia_ies_2026",
-          "note": "581 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-IND-TBPD.A, read at M69 through the page's own JSON API in a real browser. Cross-check ppac_monthly_2025_11: 2.3 MMT of crude and condensate a month. Was 0.7 Mb/d recollection, the same stale figure as the UK's (M69).",
+          "value": 28.9112,
+          "src": "eia_bulk_dec2026",
+          "note": "28.9 Mt pumped in 2025, condensate included (IND; EIA barrels at 7.33 to the tonne). Was 28.9 Mt before M97.",
           "original": {
-            "value": 0.581,
-            "unit": "million_bbl_per_day"
+            "value": 28.9112,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -4700,12 +4681,12 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 190.7886,
-          "src": "derived",
-          "note": "2022 figure | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "value": 271.393,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: IND 271.4. Was 190.8 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 5.05,
-            "unit": "million_bbl_per_day"
+            "value": 271.393,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -4928,12 +4909,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 214.1201,
-          "src": "derived",
-          "note": "STEO 3d does not break China out; eia_faq_709 gives 5.26 total liquids for 2023, scaled to a crude-only estimate",
+          "value": 215.3492,
+          "src": "eia_bulk_dec2026",
+          "note": "215.3 Mt pumped in 2025, condensate included (CHN; EIA barrels at 7.33 to the tonne). Was 214.1 Mt before M97.",
           "original": {
-            "value": 4.3,
-            "unit": "million_bbl_per_day"
+            "value": 215.3492,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -4956,13 +4937,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 626.3911,
-          "src": "derived",
+          "value": 737.59,
+          "src": "nbs_china_2025",
+          "note": "refinery intake 2025, Mt: CHN 737.6. Was 626.4 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 16.58,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 737.59,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 63.6,
@@ -5211,11 +5192,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 0.0,
-          "src": "derived",
+          "value": 0.1547,
+          "src": "eia_bulk_dec2026",
+          "note": "0.2 Mt pumped in 2025, condensate included (JPN; EIA barrels at 7.33 to the tonne). Was 0.0 Mt before M97.",
           "original": {
-            "value": 0.0,
-            "unit": "million_bbl_per_day"
+            "value": 0.1547,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -5238,13 +5220,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 115.9844,
-          "src": "derived",
+          "value": 117.48,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: JPN 117.4; plus 0.0 burned directly. Was 116.0 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 3.07,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 117.48,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 61.4,
@@ -5371,7 +5353,12 @@
               "days": 90,
               "basis": "net_imports",
               "src": "meti_aperc_2025",
-              "note": "FY2024-FY2028 target, quoted verbatim: government stocks 'about a 90-day equivalent to import volume, including one-half of joint storage' (Oil Stockpiling Act 1975; days by IEA methodology; japan produces ~no crude so imports == net imports). The PRIVATE 70-day obligation is also statutory but this model carries one japan crude store — the government layer — so only the government target lands here."
+              "note": "FY2024-FY2028 target, quoted verbatim: government stocks 'about a 90-day equivalent to import volume, including one-half of joint storage' (Oil Stockpiling Act 1975; days by IEA methodology; japan produces ~no crude so imports == net imports). The PRIVATE 70-day obligation is also statutory but this model carries one japan crude store — the government layer — so only the government target lands here.",
+              "home_use": {
+                "value": 115.9844,
+                "src": "derived",
+                "note": "3.07 Mb/d of fuel used at home (eia_steo_3a), scaled by 0.7587 to the crude measure"
+              }
             }
           }
         ],
@@ -5448,10 +5435,11 @@
       "production": {
         "crude_oil": {
           "value": 0.0,
-          "src": "derived",
+          "src": "eia_bulk_dec2026",
+          "note": "0.0 Mt pumped in 2025, condensate included (KOR; EIA barrels at 7.33 to the tonne). Was 0.0 Mt before M97.",
           "original": {
             "value": 0.0,
-            "unit": "million_bbl_per_day"
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -5474,12 +5462,12 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 96.3388,
-          "src": "derived",
-          "note": "2022 figure | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "value": 139.246,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: KOR 139.2. Was 96.3 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 2.55,
-            "unit": "million_bbl_per_day"
+            "value": 139.246,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -5607,7 +5595,12 @@
               "days": 40,
               "basis": "consumption",
               "src": "korea_papsa_40d",
-              "note": "refiners obliged to hold 40 days of average domestic sales (2025 baseline year; CUT to 20 days effective 2026-05-29 as part of the IEA collective action for the 2026 event this model backtests)."
+              "note": "refiners obliged to hold 40 days of average domestic sales (2025 baseline year; CUT to 20 days effective 2026-05-29 as part of the IEA collective action for the 2026 event this model backtests).",
+              "home_use": {
+                "value": 96.3388,
+                "src": "derived",
+                "note": "2022 figure | 2.55 Mb/d of fuel used at home (eia_faq_709:total_liquids), scaled by 0.7587 to the crude measure"
+              }
             }
           }
         ],
@@ -5690,12 +5683,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 22.9059,
-          "src": "eia_steo_3d",
-          "note": "Malaysia 0.37 + Brunei 0.09",
+          "value": 75.7869,
+          "src": "eia_bulk_dec2026",
+          "note": "75.8 Mt pumped in 2025, condensate included (IDN, MYS, THA, SGP, VNM, PHL, BRN; EIA barrels at 7.33 to the tonne). Was 22.9 Mt before M97.",
           "original": {
-            "value": 0.46,
-            "unit": "million_bbl_per_day"
+            "value": 75.7869,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -5719,12 +5712,12 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 207.7896,
-          "src": "derived",
-          "note": "share of STEO 'Other Asia' 14.95 after India is removed | scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)",
+          "value": 207.1113,
+          "src": "derived:jodi_oil_2025+opec_asb_2026",
+          "note": "refinery intake 2025, Mt: IDN 43.7, MYS 27.1, THA 53.6, SGP 45.7, VNM 18.0, PHL 7.9, BRN 8.8; plus 2.2 burned directly. Was 207.8 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 5.5,
-            "unit": "million_bbl_per_day"
+            "value": 207.1113,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -5835,12 +5828,12 @@
       ],
       "production": {
         "crude_oil": {
-          "value": 12.2497,
-          "src": "eia_ies_2026",
-          "note": "246 kb/d: EIA International Energy Statistics 2025, crude oil INCLUDING lease condensate, series INTL.57-1-AUS-TBPD.A, read at M69 through the page's own JSON API in a real browser. The Australian Petroleum Statistics workbook timed out at M69 (retry item). Was 0.3 Mb/d recollection.",
+          "value": 12.2206,
+          "src": "eia_bulk_dec2026",
+          "note": "12.2 Mt pumped in 2025, condensate included (AUS; EIA barrels at 7.33 to the tonne), less 0.0 sold to countries this model leaves out, split among net exporters by their net exports (an assumption: tools/m96_net.py). Was 12.2 Mt before M97.",
           "original": {
-            "value": 0.246,
-            "unit": "million_bbl_per_day"
+            "value": 12.2206,
+            "unit": "million_tonnes_per_year"
           }
         },
         "lng": {
@@ -5864,13 +5857,13 @@
       },
       "consumption": {
         "crude_oil": {
-          "value": 41.5579,
-          "src": "derived",
+          "value": 11.848,
+          "src": "jodi_oil_2025",
+          "note": "refinery intake 2025, Mt: AUS 11.8. Was 41.6 Mt, fuel use scaled to crude, before M97.",
           "original": {
-            "value": 1.1,
-            "unit": "million_bbl_per_day"
-          },
-          "note": "scaled by 0.7587 to put crude demand on the same measure as crude supply: world crude production 78.89 (eia_steo_3d) / world liquids consumption 103.98 (eia_steo_3a)"
+            "value": 11.848,
+            "unit": "million_tonnes_per_year"
+          }
         },
         "lng": {
           "value": 0.0,
