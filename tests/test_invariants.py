@@ -6713,3 +6713,26 @@ def test_the_black_sea_sweep_still_describes_this_world():
     assert free != pinned, (
         "both ways of turning the year now agree on the dearest month, so "
         "the ranking may have become a finding; read it before changing this")
+
+
+def test_the_oil_hunt_record_adds_up():
+    """M95: the staged oil tables agree with their own totals, and every
+    figure this project had to choose or read by hand is named in the file."""
+    rec = json.loads((ROOT / "data" / "m95_staging" / "oil_tables.json")
+                     .read_text(encoding="utf-8"))
+    world = json.loads((ROOT / "data" / "world.json")
+                       .read_text(encoding="utf-8"))
+    assert set(rec["nodes"]) == {n["id"] for n in world["nodes"]}
+    for name, node in rec["nodes"].items():
+        for field in ("production", "intake", "imports", "exports"):
+            total = sum(c[field] or 0.0 for c in node["countries"].values())
+            assert abs(total - node[field]) < 1e-9, (name, field)
+        for code, c in node["countries"].items():
+            for field in ("intake", "imports", "exports"):
+                # a blank is recorded as missing, never as a quiet zero
+                assert (c[field] is None) == (c[field + "_src"] == "missing")
+                if c[field + "_src"] == "read":
+                    assert code in rec["intake_read"], (code, field)
+    spare = sum(n["spare"] for n in rec["nodes"].values())
+    uae = rec["uae_spare"]["spare_mbd"] * 1000 * 365 / 7.33 / 1000
+    assert abs(spare - uae - rec["world_mt"]["spare_eia_opec_members"]) < 1e-6

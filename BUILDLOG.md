@@ -18,7 +18,11 @@ Entry format:
 
 ## Current state
 
-- **PHASE 21 IS SCOPED (2026-12-27), NOT STARTED.** The human chose "close
+- **M95 IS DONE (2026-12-27): the oil hunt. STOPPED for the human** to
+  choose the year, the sources and the spare-oil rule. Staged in
+  `data/m95_staging/oil_tables.json`, wired into nothing.
+
+- **PHASE 21 IS SCOPED (2026-12-27); the human said go.** The human chose "close
   the oil ledger". The brief is `docs/kickoffs/chokepoint_phase21_kickoff.md`
   (M95 to M98) and awaits the human's go. Measured at scoping: every oil
   consumption figure is `derived`, and capacity exceeds demand by 249 Mt
@@ -9132,3 +9136,32 @@ human's confirmation before the next phase is scoped.**
   through Georgia where the whole railway carried 13.3 Mt), why argentina's
   silo empties, and japan's unexplained stock.
 - Open bugs: none known.
+
+## 2026-12-27 — M95: the oil hunt
+
+- Shipped: `tools/m95_oil_tables.py`, `data/m95_staging/oil_tables.json`, a
+  test that the record adds up, a DATA_NOTES section. No dataset change.
+- **The tables fit.** The modelled countries pumped 4,078.5 Mt and used
+  3,952.5 (refineries 3,925.8, burned 26.7). The 126.0 over compares with 83.7
+  the EIA says the world put into storage.
+- **The dataset's spare oil is in the wrong places.** Of its 248.7 Mt idle in
+  the solved baseline, iraq holds 125.1, brazil 73.2, west_africa 37.3 and
+  argentina 13.1. The EIA's 2025 spare capacity is 210.5: saudi_arabia 112.8,
+  uae 39.8, iraq 28.5, kuwait 26.0, algeria 3.3. So 124 Mt that the model can
+  call on outside the Gulf does not exist, and nearly all that does exist is
+  behind Hormuz.
+- **Demand moves a lot**, because crude goes to refineries, not drivers:
+  russia 139 to 259, china 626 to 738, india 191 to 271, south_korea 96 to
+  139, europe_nw 241 to 300; australia 42 to 12, canada 94 to 60.
+- **Production was missing countries**: west_africa 97 to 190, southeast_asia
+  23 to 76, north_africa 111 to 151, russia 454 to 492.
+- Decision 7's prior is already in doubt: it said spare oil falls to well under
+  half of 249. Sourced spare capacity alone is 210.
+- Open for the human: the year (2025 proposed), the sources (EIA for output
+  and spare, JODI then OPEC for intake), and whether oil put into storage
+  counts as spare beside spare capacity.
+- Known gaps: Duqm's runs (oman is low), Sudan's intake, UAE spare rounded.
+- Verification: the parallel suite gave 391 passed, 1 failed, 5 skipped (397
+  tests, 438 s). The failure was the solve-speed test, at 3.001 s against its
+  3.0 s bar with eight parts running at once; run alone it passed 3 times of
+  3. No engine or data file changed. The bar was not moved. `verify.py` PASS.

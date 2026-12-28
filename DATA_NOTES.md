@@ -9790,3 +9790,40 @@ nothing; the timing and the levels in between do count.
 
 `black_sea_grain_closed.json` is a stylized closure. Its four months are the
 length M32 used, not a sourced event.
+
+## M95 — The oil hunt (staged only; nothing in the dataset)
+
+`tools/m95_oil_tables.py` reads the files and writes
+`data/m95_staging/oil_tables.json`, with addresses and file hashes. All
+figures are 2025. Fetched 2026-12-27:
+
+- **EIA international bulk file** (dated 2026-12-18): crude including lease
+  condensate, by country. World 84,675 thousand barrels a day, 4,216 Mt.
+- **EIA Short-Term Energy Outlook bulk file** (2026-12-08): spare capacity.
+  Saudi Arabia 2.265, Iraq 0.573, Kuwait 0.521, Algeria 0.067 million barrels
+  a day. World stocks grew 1.68 (crude AND products together).
+- **JODI Oil, 2025 file** (2026-12-21): refinery intake, imports, exports and
+  crude burned directly, in tonnes, where all twelve months are reported.
+- **OPEC Annual Statistical Bulletin 2026**, tables 3.5, 4.3, 5.2, 5.6, for
+  countries that do not report to JODI. Each table is checked against its own
+  regional and world totals. Its throughput includes some gas liquids.
+- **China's statistics bureau**: 737.59 Mt refined in 2025, plants above its
+  size threshold (read in the search service's copy). JODI's 790.1 for China
+  is production plus net imports, so it counts oil put into tanks; not used.
+- **OQ**, Oman: 93 million barrels refined (search service's copy).
+- **EIA Today in Energy, 23 June 2026**: UAE capacity 4.2 and output 3.4
+  million barrels a day (search service's copy). The UAE left OPEC and is not
+  in the capacity series. Both are rounded, so the 0.8 spare is too.
+- **IEA Oil Market Report, January 2026**: spare capacity as a cross-check
+  only (search service's copy): UAE 0.64, Saudi Arabia 2.41 in December 2025.
+
+Definitions: OPEC's production leaves out condensate and Canada's oil sands,
+so it is NOT used. Barrels become tonnes at 7.33 for every country.
+
+Not found or refused is listed in the file itself (`not_found`): Duqm's
+refinery runs, Sudan's intake, the Energy Institute workbook, and a free
+table of who buys whose crude. The world's reported crude imports exceed its
+reported exports by 92 Mt, and no source says where that oil came from.
+
+Sorting European countries into the northwest and Mediterranean nodes is this
+project's judgement.

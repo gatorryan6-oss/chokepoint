@@ -1,0 +1,1635 @@
+{
+ "year": 2025,
+ "read": "2026-12-27",
+ "sources": {
+  "eia_intl": [
+   "https://www.eia.gov/opendata/bulk/INTL.zip",
+   "cad34382f994e332b1d9ee49c0a64c014ddf794ed43b9ff78260e7267095595a"
+  ],
+  "eia_steo": [
+   "https://www.eia.gov/opendata/bulk/STEO.zip",
+   "9b21f3be294e08ad78980880b26230f40315261208f8aee21efa819a64cf65ed"
+  ],
+  "jodi": [
+   "https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/2025.csv",
+   "a7d835484e4a45245a0c6071a0e4fc7643440e584bdd8314f8e750cfaef56b57"
+  ],
+  "opec_asb": [
+   "https://publications.opec.org/ASSETS/assetdb/asb-2026.pdf",
+   "e5f3fa6b959cc56371c8655573f4f0da3a24aa6b3cf396b2f471d94c08292b87"
+  ]
+ },
+ "barrels_per_tonne": 7.33,
+ "uae_spare": {
+  "capacity_mbd": 4.2,
+  "production_mbd": 3.4,
+  "spare_mbd": 0.8,
+  "url": "https://www.eia.gov/todayinenergy/detail.php?id=67804"
+ },
+ "intake_read": {
+  "CHN": [
+   737.59,
+   "https://www.stats.gov.cn/english/PressRelease/202601/t20260120_1962355.html"
+  ],
+  "OMN": [
+   12.687585266030014,
+   "https://oq.com/en/news-and-media/newsroom/20260120-oq-refineries-and-petroleum-industries-delivers-record-performance-in-2025"
+  ]
+ },
+ "not_found": [
+  "Energy Institute Statistical Review 2026: the site refuses automated downloads; not fetched another way.",
+  "IEA Oil Market Report PDFs: same; one table read from a search copy.",
+  "EIA STEO spreadsheet: refused; the same outlook's bulk file was used.",
+  "Duqm refinery's 2025 crude runs.",
+  "Refinery intake for sudan and south sudan; for ukraine OPEC prints 0.",
+  "Who bought from whom, for crude: no free table covers every exporter. OPEC table 5.1 gives its members' sales by region only."
+ ],
+ "iea_spare_cross_check": {
+  "date": "December 2025",
+  "saudi_arabia": 2.41,
+  "uae": 0.64,
+  "iraq": 0.53,
+  "kuwait": 0.34,
+  "algeria": 0.08,
+  "kazakhstan": 0.3,
+  "total_opec_plus": 4.56,
+  "url": "https://www.iea.org/reports/oil-market-report-january-2026"
+ },
+ "eia_steo_mbd": {
+  "COPS_AG": 0.06704109589,
+  "COPS_IR": 0,
+  "COPS_CF": 0,
+  "COPS_EK": 0,
+  "COPS_GB": 0,
+  "COPS_IZ": 0.57314246575,
+  "COPS_KU": 0.52145205479,
+  "COPS_LY": 0,
+  "COPS_NI": 0,
+  "COPS_OPEC": 3.4269780822,
+  "COPS_OPEC_R05": 3.3599369863,
+  "COPS_OPEC_ROT": 0.06704109589,
+  "COPS_SA": 2.2653424658,
+  "COPS_VE": 0,
+  "T3_STCHANGE_WORLD": -1.6816160837,
+  "COPC_IR": 3.377260274,
+  "COPC_CF": 0.23915068493,
+  "COPC_EK": 0.04997260274,
+  "COPC_GB": 0.23931506849,
+  "COPC_IZ": 4.9002109589,
+  "COPC_KU": 3.01,
+  "COPC_LY": 1.2850410959,
+  "COPC_NI": 1.4143561644,
+  "COPC_OPEC": 28.057923288,
+  "COPC_OPEC_R05": 22.887471233,
+  "COPC_OPEC_ROT": 5.1704520548,
+  "COPC_SA": 11.6,
+  "COPC_AG": 1,
+  "COPC_VE": 0.94261643836
+ },
+ "opec_kbd": {
+  "production": {
+   "OECD Americas": 16344.0,
+   "Canada": 1292.0,
+   "Chile": 2.0,
+   "Mexico": 1465.0,
+   "United States": 13586.0,
+   "OECD Europe": 2813.0,
+   "Denmark": 72.0,
+   "Norway": 1840.0,
+   "United Kingdom": 597.0,
+   "OECD Europe / Others": 303.0,
+   "OECD Asia Pacific": 79.0,
+   "Australia": 61.0,
+   "OECD Asia Pacific / Others": 17.0,
+   "China": 4321.0,
+   "India": 527.0,
+   "Other Asia": 1333.0,
+   "Brunei": 83.0,
+   "Indonesia": 522.0,
+   "Malaysia": 355.0,
+   "Thailand": 85.0,
+   "Vietnam": 164.0,
+   "Other Asia / Others": 124.0,
+   "Latin America": 7569.0,
+   "Argentina": 799.0,
+   "Brazil": 3660.0,
+   "Colombia": 747.0,
+   "Ecuador": 416.0,
+   "Venezuela": 1081.0,
+   "Latin America / Others": 866.0,
+   "Middle East": 23772.0,
+   "Bahrain": 176.0,
+   "IR Iran": 3263.0,
+   "Iraq": 3775.0,
+   "Kuwait": 2470.0,
+   "Oman": 775.0,
+   "Qatar": 619.0,
+   "Saudi Arabia": 9480.0,
+   "United Arab Emirates": 3119.0,
+   "Middle East / Others": 96.0,
+   "Africa": 6410.0,
+   "Algeria": 936.0,
+   "Angola": 1034.0,
+   "Chad": 103.0,
+   "Congo": 271.0,
+   "Egypt": 422.0,
+   "Equatorial Guinea": 46.0,
+   "Gabon": 227.0,
+   "Ghana": 102.0,
+   "Libya": 1372.0,
+   "Nigeria": 1432.0,
+   "Sudan": 23.0,
+   "South Sudan": 101.0,
+   "Africa / Others": 339.0,
+   "Russia": 9129.0,
+   "Other Eurasia": 2467.0,
+   "Azerbaijan": 460.0,
+   "Kazakhstan": 1778.0,
+   "Other Eurasia / Others": 229.0,
+   "Other Europe": 90.0,
+   "Total world": 74853.0
+  },
+  "throughput": {
+   "OECD Americas": 20376.0,
+   "Canada": 2338.0,
+   "Chile": 260.0,
+   "Mexico": 1076.0,
+   "United States": 16702.0,
+   "OECD Europe": 12304.0,
+   "Belgium": 604.0,
+   "France": 989.0,
+   "Germany": 1827.0,
+   "Italy": 1337.0,
+   "Netherlands": 1179.0,
+   "Poland": 557.0,
+   "Spain": 1238.0,
+   "Turkey": 804.0,
+   "United Kingdom": 1004.0,
+   "OECD Europe / Others": 2766.0,
+   "OECD Asia Pacific": 6413.0,
+   "Australia": 253.0,
+   "Japan": 2521.0,
+   "New Zealand": 0.0,
+   "South Korea": 3376.0,
+   "OECD Asia Pacific / Others": 262.0,
+   "China": 14802.0,
+   "India": 5439.0,
+   "Other Asia": 5509.0,
+   "Indonesia": 954.0,
+   "Thailand": 1074.0,
+   "Singapore": 917.0,
+   "Malaysia": 739.0,
+   "Philippines": 157.0,
+   "Pakistan": 260.0,
+   "Vietnam": 362.0,
+   "Other Asia / Others": 1044.0,
+   "Latin America": 4064.0,
+   "Argentina": 540.0,
+   "Brazil": 1996.0,
+   "Colombia": 451.0,
+   "Ecuador": 160.0,
+   "Venezuela": 496.0,
+   "Latin America / Others": 421.0,
+   "Middle East": 8855.0,
+   "IR Iran": 1870.0,
+   "Iraq": 791.0,
+   "Kuwait": 1136.0,
+   "Qatar": 328.0,
+   "Saudi Arabia": 2750.0,
+   "United Arab Emirates": 1042.0,
+   "Middle East / Others": 938.0,
+   "Africa": 2327.0,
+   "Algeria": 688.0,
+   "Angola": 47.0,
+   "Congo": 16.0,
+   "Egypt": 525.0,
+   "Gabon": 16.0,
+   "Libya": 153.0,
+   "Nigeria": 451.0,
+   "South Africa": 250.0,
+   "Africa / Others": 180.0,
+   "Russia": 5207.0,
+   "Other Eurasia": 1089.0,
+   "Azerbaijan": 127.0,
+   "Belarus": 329.0,
+   "Kazakhstan": 375.0,
+   "Turkmenistan": 154.0,
+   "Ukraine": 0.0,
+   "Other Eurasia / Others": 104.0,
+   "Other Europe": 504.0,
+   "Bulgaria": 110.0,
+   "Croatia": 76.0,
+   "Romania": 237.0,
+   "Other Europe / Others": 82.0,
+   "Total world": 86890.0
+  },
+  "exports": {
+   "OECD Americas": 8269.0,
+   "Canada": 3668.0,
+   "Mexico": 614.0,
+   "United States": 3987.0,
+   "OECD Americas / Others": 0.0,
+   "OECD Europe": 2258.0,
+   "Norway": 1721.0,
+   "United Kingdom": 490.0,
+   "OECD Europe / Others": 46.0,
+   "OECD Asia Pacific": 246.0,
+   "Australia": 233.0,
+   "OECD Asia Pacific / Others": 13.0,
+   "China": 87.0,
+   "India": 0.0,
+   "Other Asia": 449.0,
+   "Brunei": 55.0,
+   "Indonesia": 62.0,
+   "Malaysia": 198.0,
+   "Vietnam": 56.0,
+   "Other Asia / Others": 78.0,
+   "Latin America": 4578.0,
+   "Brazil": 2061.0,
+   "Colombia": 440.0,
+   "Ecuador": 337.0,
+   "Trinidad & Tobago": 50.0,
+   "Venezuela": 699.0,
+   "Latin America / Others": 991.0,
+   "Middle East": 17147.0,
+   "Bahrain": 139.0,
+   "IR Iran": 1666.0,
+   "Iraq": 3258.0,
+   "Kuwait": 1329.0,
+   "Oman": 897.0,
+   "Qatar": 548.0,
+   "Saudi Arabia": 6432.0,
+   "United Arab Emirates": 2878.0,
+   "Middle East / Others": 0.0,
+   "Africa": 5042.0,
+   "Algeria": 475.0,
+   "Angola": 963.0,
+   "Congo": 255.0,
+   "Egypt": 49.0,
+   "Equatorial Guinea": 49.0,
+   "Gabon": 206.0,
+   "Libya": 1212.0,
+   "Nigeria": 1396.0,
+   "Sudans": 142.0,
+   "Africa / Others": 295.0,
+   "Russia": 4538.0,
+   "Other Eurasia": 1919.0,
+   "Azerbaijan": 383.0,
+   "Kazakhstan": 1522.0,
+   "Other Eurasia / Others": 15.0,
+   "Other Europe": 14.0,
+   "Total world": 44547.0
+  },
+  "imports": {
+   "OECD Americas": 7021.0,
+   "Canada": 671.0,
+   "Chile": 181.0,
+   "United States": 6169.0,
+   "OECD Americas / Others": 0.0,
+   "OECD Europe": 10571.0,
+   "Belgium": 596.0,
+   "France": 919.0,
+   "Germany": 1608.0,
+   "Greece": 424.0,
+   "Italy": 1105.0,
+   "Netherlands": 1059.0,
+   "Spain": 1240.0,
+   "Sweden": 319.0,
+   "Turkey": 645.0,
+   "United Kingdom": 808.0,
+   "OECD Europe / Others": 1846.0,
+   "OECD Asia Pacific": 5612.0,
+   "Australia": 168.0,
+   "Japan": 2407.0,
+   "South Korea": 2784.0,
+   "OECD Asia Pacific / Others": 253.0,
+   "China": 11612.0,
+   "India": 4986.0,
+   "Other Asia": 3926.0,
+   "Indonesia": 362.0,
+   "Malaysia": 478.0,
+   "Philippines": 153.0,
+   "Singapore": 881.0,
+   "Thailand": 965.0,
+   "Other Asia / Others": 1087.0,
+   "Latin America": 699.0,
+   "Brazil": 246.0,
+   "Ecuador": 16.0,
+   "Trinidad & Tobago": 0.0,
+   "Venezuela": 32.0,
+   "Latin America / Others": 405.0,
+   "Middle East": 858.0,
+   "Bahrain": 264.0,
+   "Saudi Arabia": 139.0,
+   "United Arab Emirates": 275.0,
+   "Middle East / Others": 180.0,
+   "Africa": 458.0,
+   "Algeria": 2.0,
+   "Egypt": 42.0,
+   "Nigeria": 152.0,
+   "South Africa": 162.0,
+   "Africa / Others": 100.0,
+   "Russia": 0.0,
+   "Other Eurasia": 242.0,
+   "Belarus": 220.0,
+   "Ukraine": 1.0,
+   "Other Eurasia / Others": 21.0,
+   "Other Europe": 404.0,
+   "Bulgaria": 97.0,
+   "Croatia": 56.0,
+   "Romania": 186.0,
+   "Other Europe / Others": 66.0,
+   "Total world": 46388.0
+  }
+ },
+ "world_mt": {
+  "production_eia": 4216.445202568266,
+  "production_opec": 3727.332196452933,
+  "throughput_opec": 4326.718963165075,
+  "exports_opec": 2218.2339699863574,
+  "imports_opec": 2309.907230559345,
+  "stock_build_eia_all_liquids": 83.73668083908595,
+  "spare_eia_opec_members": 170.6476125515689
+ },
+ "nodes": {
+  "united_states": {
+   "countries": {
+    "USA": {
+     "production": 680.3009263301501,
+     "intake": 807.491,
+     "intake_src": "jodi",
+     "imports": 304.286,
+     "imports_src": "jodi",
+     "exports": 193.699,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 831.6821282401091
+    }
+   },
+   "production": 680.3009263301501,
+   "intake": 807.491,
+   "imports": 304.286,
+   "exports": 193.699,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": -16.60307366984989,
+   "dataset": {
+    "capacity": 676.719,
+    "demand": 778.6441
+   }
+  },
+  "canada": {
+   "countries": {
+    "CAN": {
+     "production": 247.18093328785815,
+     "intake": 60.129,
+     "intake_src": "jodi",
+     "imports": 33.607,
+     "imports_src": "jodi",
+     "exports": 185.517,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 116.42155525238745
+    }
+   },
+   "production": 247.18093328785815,
+   "intake": 60.129,
+   "imports": 33.607,
+   "exports": 185.517,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 35.14193328785816,
+   "dataset": {
+    "capacity": 247.1842,
+    "demand": 93.6942
+   }
+  },
+  "mexico": {
+   "countries": {
+    "MEX": {
+     "production": 96.5505472197817,
+     "intake": 52.439,
+     "intake_src": "jodi",
+     "imports": 0.0,
+     "imports_src": "jodi",
+     "exports": 30.39,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 53.579809004092766
+    }
+   },
+   "production": 96.5505472197817,
+   "intake": 52.439,
+   "imports": 0.0,
+   "exports": 30.39,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 13.721547219781705,
+   "dataset": {
+    "capacity": 71.2074,
+    "demand": 71.7819
+   }
+  },
+  "brazil": {
+   "countries": {
+    "BRA": {
+     "production": 187.69898481721762,
+     "intake": 99.39154160982264,
+     "intake_src": "opec",
+     "imports": 12.519219900000001,
+     "imports_src": "jodi",
+     "exports": 97.7710304,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 99.39154160982264
+    }
+   },
+   "production": 187.69898481721762,
+   "intake": 99.39154160982264,
+   "imports": 12.519219900000001,
+   "exports": 97.7710304,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 3.0556327073949774,
+   "dataset": {
+    "capacity": 187.6787,
+    "demand": 114.4731
+   }
+  },
+  "argentina": {
+   "countries": {
+    "ARG": {
+     "production": 39.53773848895917,
+     "intake": 26.88949522510232,
+     "intake_src": "opec",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 10.8375001,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 26.88949522510232
+    }
+   },
+   "production": 39.53773848895917,
+   "intake": 26.88949522510232,
+   "imports": 0.0,
+   "exports": 10.8375001,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 1.810743163856852,
+   "dataset": {
+    "capacity": 39.5375,
+    "demand": 26.446
+   }
+  },
+  "venezuela": {
+   "countries": {
+    "VEN": {
+     "production": 48.431787175989086,
+     "intake": 24.69849931787176,
+     "intake_src": "opec",
+     "imports": 1.5934515688949522,
+     "imports_src": "opec",
+     "exports": 34.80695770804911,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 24.69849931787176
+    }
+   },
+   "production": 48.431787175989086,
+   "intake": 24.69849931787176,
+   "imports": 1.5934515688949522,
+   "exports": 34.80695770804911,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": -9.480218281036837,
+   "dataset": {
+    "capacity": 46.8076,
+    "demand": 15.1119
+   }
+  },
+  "europe_nw": {
+   "countries": {
+    "DEU": {
+     "production": 1.5725357435197818,
+     "intake": 82.343,
+     "intake_src": "jodi",
+     "imports": 79.661,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 90.97612551159618
+    },
+    "NLD": {
+     "production": 1.0690948904308224,
+     "intake": 50.793,
+     "intake_src": "jodi",
+     "imports": 52.452,
+     "imports_src": "jodi",
+     "exports": 0.023,
+     "exports_src": "jodi",
+     "burned_directly": 1.867,
+     "opec_throughput": 58.708731241473394
+    },
+    "BEL": {
+     "production": 0.0,
+     "intake": 29.478,
+     "intake_src": "jodi",
+     "imports": 29.487,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 30.076398362892224
+    },
+    "FRA": {
+     "production": 0.508999727148704,
+     "intake": 46.923,
+     "intake_src": "jodi",
+     "imports": 45.502,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 49.24761255115962
+    },
+    "POL": {
+     "production": 0.8236747612551161,
+     "intake": 26.031,
+     "intake_src": "jodi",
+     "imports": 25.194,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 27.736016371077763
+    },
+    "SWE": {
+     "production": 0.0,
+     "intake": 16.266,
+     "intake_src": "jodi",
+     "imports": 15.819,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "FIN": {
+     "production": 0.0,
+     "intake": 9.743,
+     "intake_src": "jodi",
+     "imports": 9.63,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "LTU": {
+     "production": 0.03485675306957708,
+     "intake": 9.399000000000001,
+     "intake_src": "jodi",
+     "imports": 9.389,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.01,
+     "opec_throughput": null
+    },
+    "DNK": {
+     "production": 3.5758368887597727,
+     "intake": 7.368,
+     "intake_src": "jodi",
+     "imports": 5.251,
+     "imports_src": "jodi",
+     "exports": 1.035,
+     "exports_src": "jodi",
+     "burned_directly": 0.219,
+     "opec_throughput": null
+    },
+    "IRL": {
+     "production": 0.0,
+     "intake": 2.97,
+     "intake_src": "jodi",
+     "imports": 2.958,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "CZE": {
+     "production": 0.06700218281036835,
+     "intake": 7.029,
+     "intake_src": "jodi",
+     "imports": 6.857,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "SVK": {
+     "production": 0.0009240109140518418,
+     "intake": 5.946,
+     "intake_src": "jodi",
+     "imports": 5.96,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "HUN": {
+     "production": 1.1661986357435197,
+     "intake": 5.685,
+     "intake_src": "jodi",
+     "imports": 4.727,
+     "imports_src": "jodi",
+     "exports": 0.185,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    }
+   },
+   "production": 8.819123593651714,
+   "intake": 299.974,
+   "imports": 292.887,
+   "exports": 1.2429999999999999,
+   "burned_directly": 2.096,
+   "spare": 0.0,
+   "supply_minus_intake": -1.6068764063482455,
+   "dataset": {
+    "capacity": 29.8772,
+    "demand": 240.9603
+   }
+  },
+  "europe_med": {
+   "countries": {
+    "ITA": {
+     "production": 4.168055252387449,
+     "intake": 60.62,
+     "intake_src": "jodi",
+     "imports": 54.747,
+     "imports_src": "jodi",
+     "exports": 1.0330000000000001,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 66.57639836289222
+    },
+    "ESP": {
+     "production": 0.001319781718963165,
+     "intake": 61.436,
+     "intake_src": "jodi",
+     "imports": 61.423,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 61.646657571623464
+    },
+    "GRC": {
+     "production": 0.07454365620736698,
+     "intake": 21.122,
+     "intake_src": "jodi",
+     "imports": 21.019,
+     "imports_src": "jodi",
+     "exports": 0.018,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "PRT": {
+     "production": 0.0,
+     "intake": 8.667,
+     "intake_src": "jodi",
+     "imports": 8.725,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "HRV": {
+     "production": 0.4480027285129604,
+     "intake": 3.003,
+     "intake_src": "jodi",
+     "imports": 2.5909999999999997,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 3.7844474761255116
+    },
+    "AUT": {
+     "production": 0.43595743519781716,
+     "intake": 8.734,
+     "intake_src": "jodi",
+     "imports": 8.269,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "ROU": {
+     "production": 2.5668538881309684,
+     "intake": 11.522,
+     "intake_src": "jodi",
+     "imports": 8.885,
+     "imports_src": "jodi",
+     "exports": 0.052000000000000005,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 11.801500682128239
+    },
+    "BGR": {
+     "production": 0.049795361527967257,
+     "intake": 4.999,
+     "intake_src": "jodi",
+     "imports": 4.836,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 5.477489768076398
+    },
+    "CHE": {
+     "production": 0.0,
+     "intake": 3.048,
+     "intake_src": "jodi",
+     "imports": 3.041,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "SRB": {
+     "production": 0.5716964529331514,
+     "intake": 3.002,
+     "intake_src": "jodi",
+     "imports": 2.17,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "ALB": {
+     "production": 0.6053320600272851,
+     "intake": 0.084,
+     "intake_src": "jodi",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 0.426,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    }
+   },
+   "production": 8.921556616643928,
+   "intake": 186.237,
+   "imports": 175.706,
+   "exports": 1.5290000000000001,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": -3.1384433833560763,
+   "dataset": {
+    "capacity": 4.7057,
+    "demand": 160.6402
+   }
+  },
+  "norway": {
+   "countries": {
+    "NOR": {
+     "production": 92.54289844611186,
+     "intake": 10.453,
+     "intake_src": "jodi",
+     "imports": 1.373,
+     "imports_src": "jodi",
+     "exports": 85.249,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    }
+   },
+   "production": 92.54289844611186,
+   "intake": 10.453,
+   "imports": 1.373,
+   "exports": 85.249,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": -1.7861015538881269,
+   "dataset": {
+    "capacity": 92.5198,
+    "demand": 7.556
+   }
+  },
+  "united_kingdom": {
+   "countries": {
+    "GBR": {
+     "production": 30.662923601637107,
+     "intake": 44.947,
+     "intake_src": "jodi",
+     "imports": 40.04,
+     "imports_src": "jodi",
+     "exports": 24.276,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 49.994542974079124
+    }
+   },
+   "production": 30.662923601637107,
+   "intake": 44.947,
+   "imports": 40.04,
+   "exports": 24.276,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 1.4799236016371111,
+   "dataset": {
+    "capacity": 28.8267,
+    "demand": 56.6698
+   }
+  },
+  "ukraine": {
+   "countries": {
+    "UKR": {
+     "production": 1.5551458390177353,
+     "intake": 0.0,
+     "intake_src": "opec",
+     "imports": 0.049795361527967257,
+     "imports_src": "opec",
+     "exports": null,
+     "exports_src": "missing",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    }
+   },
+   "production": 1.5551458390177353,
+   "intake": 0.0,
+   "imports": 0.049795361527967257,
+   "exports": 0.0,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 1.6049412005457024,
+   "dataset": {
+    "capacity": 1.5437,
+    "demand": 7.556
+   }
+  },
+  "russia": {
+   "countries": {
+    "RUS": {
+     "production": 492.23257803974593,
+     "intake": 259.2844474761255,
+     "intake_src": "opec",
+     "imports": 0.0,
+     "imports_src": "opec",
+     "exports": 225.9713506139154,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 259.2844474761255
+    }
+   },
+   "production": 492.23257803974593,
+   "intake": 259.2844474761255,
+   "imports": 0.0,
+   "exports": 225.9713506139154,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 6.976779949705019,
+   "dataset": {
+    "capacity": 454.1337,
+    "demand": 139.0301
+   }
+  },
+  "caspian": {
+   "countries": {
+    "KAZ": {
+     "production": 101.91169277497612,
+     "intake": 18.673260572987722,
+     "intake_src": "opec",
+     "imports": 0.0,
+     "imports_src": "jodi",
+     "exports": 75.815,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 18.673260572987722
+    },
+    "AZE": {
+     "production": 28.446302400172456,
+     "intake": 5.624,
+     "intake_src": "jodi",
+     "imports": 1.703,
+     "imports_src": "jodi",
+     "exports": 18.838,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 6.324010914051842
+    }
+   },
+   "production": 130.35799517514857,
+   "intake": 24.29726057298772,
+   "imports": 1.703,
+   "exports": 94.65299999999999,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 13.110734602160864,
+   "dataset": {
+    "capacity": 109.5498,
+    "demand": 18.89
+   }
+  },
+  "turkey": {
+   "countries": {
+    "TUR": {
+     "production": 6.205283219645293,
+     "intake": 37.643,
+     "intake_src": "jodi",
+     "imports": 31.938000000000002,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 40.03547066848567
+    }
+   },
+   "production": 6.205283219645293,
+   "intake": 37.643,
+   "imports": 31.938000000000002,
+   "exports": 0.0,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 0.5002832196452971,
+   "dataset": {
+    "capacity": 6.2244,
+    "demand": 41.5579
+   }
+  },
+  "saudi_arabia": {
+   "countries": {
+    "SAU": {
+     "production": 475.4834897680764,
+     "intake": 137.0772907,
+     "intake_src": "jodi",
+     "imports": 6.9258501,
+     "imports_src": "jodi",
+     "exports": 320.5673904,
+     "exports_src": "jodi",
+     "burned_directly": 21.2462106,
+     "opec_throughput": 136.93724420190995
+    }
+   },
+   "production": 475.4834897680764,
+   "intake": 137.0772907,
+   "imports": 6.9258501,
+   "exports": 320.5673904,
+   "burned_directly": 21.2462106,
+   "spare": 112.80354706916779,
+   "supply_minus_intake": 3.5184481680764,
+   "dataset": {
+    "capacity": 464.5907,
+    "demand": 137.8967
+   }
+  },
+  "iraq": {
+   "countries": {
+    "IRQ": {
+     "production": 218.50545702592086,
+     "intake": 39.3881309686221,
+     "intake_src": "opec",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 162.2332878581173,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 39.3881309686221
+    }
+   },
+   "production": 218.50545702592086,
+   "intake": 39.3881309686221,
+   "imports": 0.0,
+   "exports": 162.2332878581173,
+   "burned_directly": 0.0,
+   "spare": 28.53983628905184,
+   "supply_minus_intake": 16.884038199181454,
+   "dataset": {
+    "capacity": 215.6139,
+    "demand": 30.2239
+   }
+  },
+  "iran": {
+   "countries": {
+    "IRN": {
+     "production": 201.74215552523876,
+     "intake": 93.11732605729877,
+     "intake_src": "opec",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 82.95907230559345,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 93.11732605729877
+    }
+   },
+   "production": 201.74215552523876,
+   "intake": 93.11732605729877,
+   "imports": 0.0,
+   "exports": 82.95907230559345,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 25.665757162346537,
+   "dataset": {
+    "capacity": 168.3083,
+    "demand": 71.7819
+   }
+  },
+  "kuwait": {
+   "countries": {
+    "KWT": {
+     "production": 128.6487039563438,
+     "intake": 57.1717241,
+     "intake_src": "jodi",
+     "imports": 0.0,
+     "imports_src": "jodi",
+     "exports": 66.9959999,
+     "exports_src": "jodi",
+     "burned_directly": 0.2337932,
+     "opec_throughput": 56.567530695770806
+    }
+   },
+   "production": 128.6487039563438,
+   "intake": 57.1717241,
+   "imports": 0.0,
+   "exports": 66.9959999,
+   "burned_directly": 0.2337932,
+   "spare": 25.965893587769443,
+   "supply_minus_intake": 4.247186756343809,
+   "dataset": {
+    "capacity": 123.9905,
+    "demand": 15.1119
+   }
+  },
+  "uae": {
+   "countries": {
+    "ARE": {
+     "production": 187.78922237380627,
+     "intake": 51.886766712141885,
+     "intake_src": "opec",
+     "imports": 13.693724420190996,
+     "imports_src": "opec",
+     "exports": 143.31105047748977,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 51.886766712141885
+    }
+   },
+   "production": 187.78922237380627,
+   "intake": 51.886766712141885,
+   "imports": 13.693724420190996,
+   "exports": 143.31105047748977,
+   "burned_directly": 0.0,
+   "spare": 39.83628922237381,
+   "supply_minus_intake": 6.285129604365601,
+   "dataset": {
+    "capacity": 187.7783,
+    "demand": 37.7799
+   }
+  },
+  "qatar": {
+   "countries": {
+    "QAT": {
+     "production": 64.60372706030014,
+     "intake": 16.33287858117326,
+     "intake_src": "opec",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 27.287858117326056,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 16.33287858117326
+    }
+   },
+   "production": 64.60372706030014,
+   "intake": 16.33287858117326,
+   "imports": 0.0,
+   "exports": 27.287858117326056,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 20.98299036180083,
+   "dataset": {
+    "capacity": 64.5846,
+    "demand": 11.334
+   }
+  },
+  "oman": {
+   "countries": {
+    "OMN": {
+     "production": 49.89839686221009,
+     "intake": 12.687585266030014,
+     "intake_src": "read",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 44.66643929058663,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    }
+   },
+   "production": 49.89839686221009,
+   "intake": 12.687585266030014,
+   "imports": 0.0,
+   "exports": 44.66643929058663,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": -7.455627694406553,
+   "dataset": {
+    "capacity": 38.3424,
+    "demand": 7.556
+   }
+  },
+  "north_africa": {
+   "countries": {
+    "DZA": {
+     "production": 56.91405184174624,
+     "intake": 28.7961644,
+     "intake_src": "jodi",
+     "imports": 0.06825,
+     "imports_src": "jodi",
+     "exports": 18.638875,
+     "exports_src": "jodi",
+     "burned_directly": 0.9031979,
+     "opec_throughput": 34.25920873124147
+    },
+    "LBY": {
+     "production": 67.87312414733971,
+     "intake": 7.61869031377899,
+     "intake_src": "opec",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 60.35197817189631,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 7.61869031377899
+    },
+    "EGY": {
+     "production": 25.136425648021827,
+     "intake": 26.14256480218281,
+     "intake_src": "opec",
+     "imports": 2.091405184174625,
+     "imports_src": "opec",
+     "exports": 2.4399727148703954,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 26.14256480218281
+    },
+    "TUN": {
+     "production": 1.261118690313779,
+     "intake": 0.879,
+     "intake_src": "jodi",
+     "imports": 0.806,
+     "imports_src": "jodi",
+     "exports": 1.0010000000000001,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    }
+   },
+   "production": 151.18472032742156,
+   "intake": 63.4364195159618,
+   "imports": 2.965655184174625,
+   "exports": 82.4318258867667,
+   "burned_directly": 0.9031979,
+   "spare": 3.3383356070736694,
+   "supply_minus_intake": 7.37893220886769,
+   "dataset": {
+    "capacity": 110.5457,
+    "demand": 56.6698
+   }
+  },
+  "west_africa": {
+   "countries": {
+    "NGA": {
+     "production": 79.94218438381986,
+     "intake": 22.0413332,
+     "intake_src": "jodi",
+     "imports": 5.8358666999999995,
+     "imports_src": "jodi",
+     "exports": 54.9302666,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 22.457708049113233
+    },
+    "AGO": {
+     "production": 51.329791843036304,
+     "intake": 2.340381991814461,
+     "intake_src": "opec",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 47.95293315143247,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 2.340381991814461
+    },
+    "GAB": {
+     "production": 11.916780354706685,
+     "intake": 0.7967257844474761,
+     "intake_src": "opec",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 10.257844474761255,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 0.7967257844474761
+    },
+    "COG": {
+     "production": 12.012414733969987,
+     "intake": 0.7967257844474761,
+     "intake_src": "opec",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 12.69781718963165,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 0.7967257844474761
+    },
+    "GNQ": {
+     "production": 3.803693593120512,
+     "intake": null,
+     "intake_src": "missing",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 2.4399727148703954,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "GHA": {
+     "production": 9.111596180081856,
+     "intake": null,
+     "intake_src": "missing",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": null,
+     "exports_src": "missing",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "TCD": {
+     "production": 6.298635743519782,
+     "intake": null,
+     "intake_src": "missing",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": null,
+     "exports_src": "missing",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "CMR": {
+     "production": 2.9500682128240108,
+     "intake": null,
+     "intake_src": "missing",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": null,
+     "exports_src": "missing",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "CIV": {
+     "production": 2.7433414068642237,
+     "intake": null,
+     "intake_src": "missing",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": null,
+     "exports_src": "missing",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "NER": {
+     "production": 5.049795361527967,
+     "intake": null,
+     "intake_src": "missing",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": null,
+     "exports_src": "missing",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "SEN": {
+     "production": 4.979536152796726,
+     "intake": null,
+     "intake_src": "missing",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": null,
+     "exports_src": "missing",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    }
+   },
+   "production": 190.1378379662679,
+   "intake": 25.975166760709413,
+   "imports": 5.8358666999999995,
+   "exports": 128.27883413069577,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 41.71970377486272,
+   "dataset": {
+    "capacity": 96.603,
+    "demand": 37.7799
+   }
+  },
+  "east_africa": {
+   "countries": {
+    "SDN": {
+     "production": 1.4938608458390177,
+     "intake": null,
+     "intake_src": "missing",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": null,
+     "exports_src": "missing",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    },
+    "SSD": {
+     "production": 5.609822646657571,
+     "intake": null,
+     "intake_src": "missing",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": null,
+     "exports_src": "missing",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    }
+   },
+   "production": 7.1036834924965895,
+   "intake": 0.0,
+   "imports": 0.0,
+   "exports": 0.0,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 7.1036834924965895,
+   "dataset": {
+    "capacity": 6.9714,
+    "demand": 18.89
+   }
+  },
+  "south_africa": {
+   "countries": {
+    "ZAF": {
+     "production": 0.018469849931787175,
+     "intake": 12.448840381991815,
+     "intake_src": "opec",
+     "imports": 8.066848567530695,
+     "imports_src": "opec",
+     "exports": null,
+     "exports_src": "missing",
+     "burned_directly": 0.0,
+     "opec_throughput": 12.448840381991815
+    }
+   },
+   "production": 0.018469849931787175,
+   "intake": 12.448840381991815,
+   "imports": 8.066848567530695,
+   "exports": 0.0,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": -4.363521964529333,
+   "dataset": {
+    "capacity": 0.0,
+    "demand": 26.446
+   }
+  },
+  "india": {
+   "countries": {
+    "IND": {
+     "production": 28.911204334311346,
+     "intake": 271.39300000000003,
+     "intake_src": "jodi",
+     "imports": 247.637,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 270.8369713506139
+    }
+   },
+   "production": 28.911204334311346,
+   "intake": 271.39300000000003,
+   "imports": 247.637,
+   "exports": 0.0,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 5.155204334311293,
+   "dataset": {
+    "capacity": 28.9311,
+    "demand": 190.7886
+   }
+  },
+  "china": {
+   "countries": {
+    "CHN": {
+     "production": 215.3492496589359,
+     "intake": 737.59,
+     "intake_src": "read",
+     "imports": 578.34,
+     "imports_src": "jodi",
+     "exports": 4.277,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 737.0709413369714
+    }
+   },
+   "production": 215.3492496589359,
+   "intake": 737.59,
+   "imports": 578.34,
+   "exports": 4.277,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": 51.8222496589359,
+   "dataset": {
+    "capacity": 214.1201,
+    "demand": 626.3911
+   }
+  },
+  "japan": {
+   "countries": {
+    "JPN": {
+     "production": 0.15469577080491131,
+     "intake": 117.447,
+     "intake_src": "jodi",
+     "imports": 118.536,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.033,
+     "opec_throughput": 125.53410641200546
+    }
+   },
+   "production": 0.15469577080491131,
+   "intake": 117.447,
+   "imports": 118.536,
+   "exports": 0.0,
+   "burned_directly": 0.033,
+   "spare": 0.0,
+   "supply_minus_intake": 1.210695770804905,
+   "dataset": {
+    "capacity": 0.0,
+    "demand": 115.9844
+   }
+  },
+  "south_korea": {
+   "countries": {
+    "KOR": {
+     "production": 0.0,
+     "intake": 139.246,
+     "intake_src": "jodi",
+     "imports": 137.892,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 168.10914051841746
+    }
+   },
+   "production": 0.0,
+   "intake": 139.246,
+   "imports": 137.892,
+   "exports": 0.0,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": -1.3540000000000134,
+   "dataset": {
+    "capacity": 0.0,
+    "demand": 96.3388
+   }
+  },
+  "southeast_asia": {
+   "countries": {
+    "IDN": {
+     "production": 28.964392905866305,
+     "intake": 43.733,
+     "intake_src": "jodi",
+     "imports": 17.95,
+     "imports_src": "jodi",
+     "exports": 3.067,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 47.50477489768076
+    },
+    "MYS": {
+     "production": 25.528594815825375,
+     "intake": 27.139,
+     "intake_src": "jodi",
+     "imports": 22.894,
+     "imports_src": "jodi",
+     "exports": 9.621,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 36.798772169167805
+    },
+    "THA": {
+     "production": 8.045879945429741,
+     "intake": 53.588,
+     "intake_src": "jodi",
+     "imports": 48.138999999999996,
+     "imports_src": "jodi",
+     "exports": 0.672,
+     "exports_src": "jodi",
+     "burned_directly": 2.19,
+     "opec_throughput": 53.480218281036834
+    },
+    "SGP": {
+     "production": 0.0,
+     "intake": 45.66234652114598,
+     "intake_src": "opec",
+     "imports": 43.586999999999996,
+     "imports_src": "jodi",
+     "exports": 0.0,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 45.66234652114598
+    },
+    "VNM": {
+     "production": 8.1998,
+     "intake": 18.025920873124146,
+     "intake_src": "opec",
+     "imports": null,
+     "imports_src": "missing",
+     "exports": 2.7885402455661663,
+     "exports_src": "opec",
+     "burned_directly": 0.0,
+     "opec_throughput": 18.025920873124146
+    },
+    "PHL": {
+     "production": 0.02504570259208731,
+     "intake": 7.933,
+     "intake_src": "jodi",
+     "imports": 7.629,
+     "imports_src": "jodi",
+     "exports": 0.056999999999999995,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 7.817871759890859
+    },
+    "BRN": {
+     "production": 5.023143571059762,
+     "intake": 8.84,
+     "intake_src": "jodi",
+     "imports": 7.192,
+     "imports_src": "jodi",
+     "exports": 2.763,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": null
+    }
+   },
+   "production": 75.78685694077328,
+   "intake": 204.92126739427013,
+   "imports": 147.391,
+   "exports": 18.968540245566167,
+   "burned_directly": 2.19,
+   "spare": 0.0,
+   "supply_minus_intake": -2.9019506990630384,
+   "dataset": {
+    "capacity": 22.9059,
+    "demand": 207.7896
+   }
+  },
+  "australia": {
+   "countries": {
+    "AUS": {
+     "production": 12.228914312905783,
+     "intake": 11.847999999999999,
+     "intake_src": "jodi",
+     "imports": 8.316,
+     "imports_src": "jodi",
+     "exports": 11.923,
+     "exports_src": "jodi",
+     "burned_directly": 0.0,
+     "opec_throughput": 12.598226466575715
+    }
+   },
+   "production": 12.228914312905783,
+   "intake": 11.847999999999999,
+   "imports": 8.316,
+   "exports": 11.923,
+   "burned_directly": 0.0,
+   "spare": 0.0,
+   "supply_minus_intake": -3.2260856870942174,
+   "dataset": {
+    "capacity": 12.2497,
+    "demand": 41.5579
+   }
+  }
+ }
+}

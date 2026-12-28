@@ -8,3 +8,6 @@ __pycache__/
 data/m91_staging/raw/fas/
 data/m91_staging/raw/eu/
 data/m91_staging/raw/psd/
+
+# M95: large downloads kept on disk only; URLs, dates and hashes are staged
+data/m95_staging/raw/

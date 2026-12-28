@@ -2220,3 +2220,17 @@ solve in threads here**: HiGHS under a thread pool crashed Python once, and
 was no faster. (3) **An expected price moves in every future at once.** Nudging
 one future at a time overstates the range. (4) `apply()` rebuilds each Store
 field by field, so **a new Store field must be copied there**.
+
+## What M95 added (Phase 21 opens: the oil hunt — STOPPED for the human)
+
+`data/m95_staging/oil_tables.json`, `tools/m95_oil_tables.py`; wired into
+nothing. **The dataset's spare oil is in the wrong places**: 124 of its 249 Mt
+sits in Brazil, West Africa and Argentina, where no source finds any; the
+EIA's 210.5 Mt of real 2025 spare capacity is all but 3 Mt in the Gulf.
+
+**Two rules.** (1) **"Crude" has three definitions.** The EIA's includes
+condensate and oil sands; OPEC's production does not (Canada 1.3 against 5.0
+million barrels a day); OPEC's refinery throughput adds gas liquids. Never mix
+them without saying so. (2) **A reported figure that closes its own identity
+exactly was probably computed from it.** JODI's China intake is production
+plus net imports, 52 Mt above what refineries ran.
