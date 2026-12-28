@@ -9827,3 +9827,11 @@ reported exports by 92 Mt, and no source says where that oil came from.
 
 Sorting European countries into the northwest and Mediterranean nodes is this
 project's judgement.
+
+## M96 — The oil ledger, netted (a probe input; nothing in the dataset)
+
+Nothing new was consulted; the inputs are M95's. DERIVED, not read: the 42.3
+Mt the left-out countries are taken to buy (what is left after the EIA's
+stock growth of 83.7), and its split over net exporters in proportion to their
+net exports. The EIA's stock figure covers products as well as crude. Legal
+stock obligations were held at today's tonnes.

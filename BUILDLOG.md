@@ -18,9 +18,13 @@ Entry format:
 
 ## Current state
 
-- **M95 IS DONE (2026-12-27): the oil hunt. STOPPED for the human** to
-  choose the year, the sources and the spare-oil rule. Staged in
-  `data/m95_staging/oil_tables.json`, wired into nothing.
+- **M96 IS DONE (2026-12-27): the oil probe. STOPPED for the human** before
+  the data round (M97). `snapshots/oil_probe.json`; nothing in the dataset.
+  M97 must settle how a legal stock obligation is computed once crude demand
+  means refinery intake.
+
+- **M95 IS DONE (2026-12-27): the oil hunt.** The human chose: count the
+  stored oil as spare.
 
 - **PHASE 21 IS SCOPED (2026-12-27); the human said go.** The human chose "close
   the oil ledger". The brief is `docs/kickoffs/chokepoint_phase21_kickoff.md`
@@ -9144,7 +9148,8 @@ human's confirmation before the next phase is scoped.**
 - **The tables fit.** The modelled countries pumped 4,078.5 Mt and used
   3,952.5 (refineries 3,925.8, burned 26.7). The 126.0 over compares with 83.7
   the EIA says the world put into storage.
-- **The dataset's spare oil is in the wrong places.** Of its 248.7 Mt idle in
+- *(WITHDRAWN at M96, see that entry; the figures stand, the reading does
+  not.)* **The dataset's spare oil is in the wrong places.** Of its 248.7 Mt idle in
   the solved baseline, iraq holds 125.1, brazil 73.2, west_africa 37.3 and
   argentina 13.1. The EIA's 2025 spare capacity is 210.5: saudi_arabia 112.8,
   uae 39.8, iraq 28.5, kuwait 26.0, algeria 3.3. So 124 Mt that the model can
@@ -9165,3 +9170,45 @@ human's confirmation before the next phase is scoped.**
   tests, 438 s). The failure was the solve-speed test, at 3.001 s against its
   3.0 s bar with eight parts running at once; run alone it passed 3 times of
   3. No engine or data file changed. The bar was not moved. `verify.py` PASS.
+
+## 2026-12-27 — M96: the oil ledger, netted and probed
+
+- Shipped: `tools/m96_net.py`, `data/m96_staging/oil_net.json`, ten
+  predictions (2b5974c), `tools/m96_probe.py`, `snapshots/oil_probe.json`, a
+  test. No dataset or engine change.
+- The human's choice: spare oil is spare capacity (210.5) plus the oil stored
+  in 2025 (83.7). The 42.3 Mt left over is taken as the left-out countries' net
+  purchase, a remainder; OPEC's trade rows for them give about 20 to 33.
+- Healthy: nobody short, fullest strait month 68 per cent, no negative oil or
+  gas price.
+
+| Mt of crude unmet | today | netted | capacity only | control |
+|---|---|---|---|---|
+| Hormuz closed all year | 333.4 | 420.0 | 462.3 | 332.1 |
+| 2026 throttle all year | 118.6 | 205.3 | 246 | 117 |
+| 2026, four months, foreseen | 0 | 1.5 | 24.0 | 0 |
+| the same without the US release | 0 | 25.0 | 47.4 | 0 |
+| learned in month 3 | 16.1 | 45.0 | 59.1 | 15.6 |
+| 2022 embargo, 2022 release | 0 | 0 | 0 | 0 |
+
+- **Why**: outside the Gulf, demand less capacity is 754.4 Mt a year against
+  672.0 today. The closure strands that less what the bypass pipelines carry
+  (334 to 339 in every world). Added after the run; no prediction covered it.
+- **CORRECTION TO M95.** "The spare oil is in the wrong places" compared idle
+  wells with spare capacity. The netted world, with its spare capacity in the
+  Gulf, idles brazil, west_africa and iraq too: they are the far wells. Outside
+  the Gulf the dataset has LESS capacity (2,527) than was really pumped
+  (2,802); it understates refinery demand there by more (3,199 against 3,536).
+- Scored 6 of 10. Wrong: the bill rose 4.8 per cent, not 5 to 25; the foreseen
+  event strands 1.5, not 5 to 40; the surprise 44.95, not 45 or more; the
+  control is 88 below the netted world, not 100. The direction held in all four.
+- The foreseen 2026 event is on an edge, and the stored-oil choice decides
+  which side by itself: 1.5 or 24.0.
+- Open for M97: legal obligations are days of cover on crude demand. On
+  refinery intake south_korea's would be 15.3 Mt in 10.8 of tank. The probe
+  held them at today's Mt.
+- Verification: 393 passed, 0 failed, 5 skipped (398 tests, 568 s, six
+  parts); `verify.py` PASS.
+- Noted: with other projects' test runs loading the machine, the app took 22 s
+  to import, past `verify.py --restart`'s 20 s wait, and the check passed once
+  the server was started on its own. The wait was not changed.

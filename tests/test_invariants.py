@@ -6736,3 +6736,26 @@ def test_the_oil_hunt_record_adds_up():
     spare = sum(n["spare"] for n in rec["nodes"].values())
     uae = rec["uae_spare"]["spare_mbd"] * 1000 * 365 / 7.33 / 1000
     assert abs(spare - uae - rec["world_mt"]["spare_eia_opec_members"]) < 1e-6
+
+
+def test_the_oil_ledger_closes_and_the_probe_read_it():
+    """M96: demand plus named spare IS capacity, and the shortage from a
+    closed Hormuz is what the outside needs from the Gulf less the bypass
+    pipelines. If the first fails, spare oil exists that no source names."""
+    net = json.loads((ROOT / "data" / "m96_staging" / "oil_net.json")
+                     .read_text(encoding="utf-8"))
+    hunt = json.loads((ROOT / "data" / "m95_staging" / "oil_tables.json")
+                      .read_text(encoding="utf-8"))
+    book = net["chosen"]
+    rows = book["nodes"].values()
+    slack = sum(r["capacity"] - r["demand"] for r in rows)
+    named = sum(n["spare"] for n in hunt["nodes"].values()) + \
+        hunt["world_mt"]["stock_build_eia_all_liquids"]
+    assert abs(slack - named) < 1e-6
+    probe = json.loads((ROOT / "snapshots" / "oil_probe.json")
+                       .read_text(encoding="utf-8"))
+    for name, world in probe["worlds"].items():
+        need = world["undisturbed"]["gulf_dependence"]["needed_from_the_gulf"]
+        short = world["hormuz_closed"]["unmet"]["crude_oil"]
+        assert 330 < need - short < 339, name   # the two bypass pipelines
+    assert sum(probe["worlds"]["net"]["undisturbed"]["unmet"].values()) < 1e-6

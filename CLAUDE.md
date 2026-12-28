@@ -2224,9 +2224,9 @@ field by field, so **a new Store field must be copied there**.
 ## What M95 added (Phase 21 opens: the oil hunt — STOPPED for the human)
 
 `data/m95_staging/oil_tables.json`, `tools/m95_oil_tables.py`; wired into
-nothing. **The dataset's spare oil is in the wrong places**: 124 of its 249 Mt
-sits in Brazil, West Africa and Argentina, where no source finds any; the
-EIA's 210.5 Mt of real 2025 spare capacity is all but 3 Mt in the Gulf.
+nothing. **M95's headline, "the spare oil is in the wrong
+places", was WITHDRAWN at M96**: it compared the wells the solver leaves idle
+with the EIA's spare capacity, and those are different things.
 
 **Two rules.** (1) **"Crude" has three definitions.** The EIA's includes
 condensate and oil sands; OPEC's production does not (Canada 1.3 against 5.0
@@ -2234,3 +2234,23 @@ million barrels a day); OPEC's refinery throughput adds gas liquids. Never mix
 them without saying so. (2) **A reported figure that closes its own identity
 exactly was probably computed from it.** JODI's China intake is production
 plus net imports, 52 Mt above what refineries ran.
+
+## What M96 added (the oil ledger netted and probed — STOPPED for the human)
+
+`tools/m96_net.py` -> `data/m96_staging/oil_net.json`; `tools/m96_probe.py`
+-> `snapshots/oil_probe.json`; expectations first (2b5974c); 6 of 10 held.
+Nothing is in the dataset. Spare oil is the EIA's spare capacity plus the oil
+stored in 2025: 294.2 Mt.
+
+**The world outside the Gulf needs 754 Mt a year from it, not 672.** A closed
+Hormuz strands exactly that need less the 334 to 339 Mt the two bypass
+pipelines carry: 420 Mt of crude, not 333. The foreseen 2026 event sits on the
+edge of going short (1.5 Mt; 24 if stored oil does not count). 2022 still
+strands nobody.
+
+**Two rules.** (1) **Where wells sit idle is the solver's freight choice, not
+a fact about the data.** The far wells idle whichever producer holds the spare
+capacity. To ask whether capacity is in the right place, add up what one side
+of the strait needs from the other. (2) **A stock law counts fuel used at
+home; crude demand here is refinery intake.** Never compute days of cover from
+the second (it would overfill south_korea's and europe_nw's tanks).
