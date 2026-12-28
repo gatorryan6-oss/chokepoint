@@ -9856,3 +9856,20 @@ south_korea to hold 15.3 Mt in 10.8 Mt of tank.
 M76's finding that the implied fear is the same at every value in the gas
 stop-price band no longer holds: 0.114 at the floor, 0.098 carried, 0.094 at
 the ceiling.
+
+## M99 — the pipes and rails hunt (staged, in the dataset nowhere)
+
+Read on 2026-12-28 and staged in `data/m99_staging/pipes.json` with each
+address. Pages fetched whole: EIA "Strait of Hormuz remains critical oil
+chokepoint" (2025-06-16), the IEA's Strait of Hormuz facts page, BOTAS's
+crude oil page, Argus "Yanbu gives Aramco limited option" (2026-03-10),
+Reuters on Yanbu exports (2026-03-30). Eleven more were read only as the
+excerpt a search returned (TASS and KazTransOil on CPC, SOCAR on Baku-Supsa,
+Georgian Railway's 2025 report, Trans Mountain, three Canada Energy Regulator
+pages, EIA and Egypt Oil & Gas on SUMED, Forbes Middle East on Kirkuk); the
+record marks them `search_excerpt` and they must be fetched whole before any
+figure is used. Barrels a day are converted at the dataset's 49.7954.
+Not found: a capacity for the Kurdistan-region feeder line, any year-long
+tested export rate for Yanbu, the Puget Sound spur's capacity. Not hunted
+again: Druzhba, Skovorodino-Mohe, the Canada-US pipes, three rail lanes.
+

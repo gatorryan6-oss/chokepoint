@@ -18,6 +18,11 @@ Entry format:
 
 ## Current state
 
+- **M99 IS DONE (2026-12-28): the pipes hunt. STOPPED for the human.**
+  `data/m99_staging/pipes.json`, `tools/m99_pipes.py`; wired into nothing.
+  Four choices wait: the ceiling rule, which missing routes go in, where the
+  Saudi line ends, and whether Canada's tanker exports get a ceiling.
+
 - **PHASE 22 IS SCOPED (2026-12-28) and awaits the human's go.** The human
   chose "source the pipes and rails". The brief is
   `docs/kickoffs/chokepoint_phase22_kickoff.md` (M99 to M102). Measured at
@@ -9346,3 +9351,31 @@ learned in March 78,384.4 and 55.5 Mt.
 - Open bugs: none known.
 - Verification: full suite 395 passed, 0 failed, 5 skipped (400 tests); `verify.py` PASS.
 - STOP. No phase is scoped.
+
+## 2026-12-28 — M99: the pipes and rails hunt (Phase 22 opens)
+- Shipped: `tools/m99_pipes.py` stages every figure read this session in
+  `data/m99_staging/pipes.json` (16 sources, each marked `fetched` or
+  `search_excerpt`) beside today's ceilings and flows, and prints the table.
+  `--check` and `test_the_pipes_hunt_still_describes_this_world` hold the
+  record to the dataset. Nothing is wired into the dataset.
+- Found: (1) the Saudi bypass's real limit is what Yanbu can LOAD (4.5 mb/d
+  nominal, 224.1 Mt; 4.0 to 5.0 across sources, never tested for a year), not
+  what the pipe pumps; the dataset's 249.0 is the top of that range by
+  coincidence. (2) It ends on the Red Sea, behind Bab-el-Mandeb for Asia;
+  the model ends it at oman. (3) The UAE line's 89.6 holds. (4) CPC, the
+  Caspian's main export pipe (72.5 Mt, carried 64.8 in 2025), is missing, so
+  the model runs Baku-Tbilisi-Ceyhan full at 59.8 where it really carried
+  28.2, and runs 19.3 Mt of crude through a Georgian corridor whose railway
+  reports carrying none. (5) Canada's sea lanes have no ceiling: the model
+  ships 122.1 Mt of Canadian crude by sea normally and 188.3 with Hormuz
+  shut; the two real tanker outlets total 43.3 and carried 27.4 in 2025.
+  (6) Iraq-Turkey and Goreh-Jask are real Hormuz bypasses with usable
+  figures (26.5 and 14.9 Mt); Atyrau-Samara (17.5) was found on the way.
+- Deferred: fetch the `search_excerpt` sources whole before any figure enters
+  the dataset (M101). Druzhba, Skovorodino-Mohe, Canada-US pipes and three
+  rail lanes were not hunted again. SUMED needs a Red Sea node or a rule.
+- Open bugs: none.
+- Decisions: none taken; four are the human's (see Current state). The
+  brief's decision 2 said the 20.6 against 13.3 Georgia disagreement was
+  open; M70 had already cut that lane to 19.3. The remaining fault is that
+  19.3 is still more crude than the railway carries of everything.

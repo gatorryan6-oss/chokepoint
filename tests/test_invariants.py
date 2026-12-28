@@ -6883,3 +6883,25 @@ def test_the_dataset_carries_the_netted_oil_ledger():
         assert abs(n.consumption["crude_oil"] - rec["demand"]) < 1e-3, n.id
     out, use = world.balance("crude_oil")
     assert abs(out - use - net["spare_capacity_mt"] - net["stored_mt"]) < 0.01
+
+
+def test_the_pipes_hunt_still_describes_this_world():
+    """M99 staged what the sources say about every pipeline beside the
+    ceiling the dataset carried THAT DAY. If a ceiling has moved since, the
+    staged table compares against a world that no longer exists: re-run
+    `tools/m99_pipes.py`, do not edit the record. Every figure must also name
+    a source the record holds, and say how it was read."""
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    rec = json.loads((root / "data" / "m99_staging" / "pipes.json").read_text(encoding="utf-8"))
+    world = json.loads((root / "data" / "world.json").read_text(encoding="utf-8"))
+    now = {e["id"]: (e["capacity"] or {}).get("value") for e in world["edges"] if e["mode"] != "sea"}
+    assert rec["measured_today"]["ceiling"] == now, "a pipeline or rail ceiling moved since M99 staged its table"
+    for row in rec["existing"] + rec["missing"]:
+        for label, value, unit, src in row["figures"]:
+            assert src.startswith("dataset") or src in rec["sources"], (row["name"], label, src)
+    assert {v["tier"] for v in rec["sources"].values()} <= {"fetched", "search_excerpt"}
+    covered = {r["edge"] for r in rec["existing"]} | set(rec["not_rehunted"])
+    assert covered == set(now), "every pipeline and overland lane is either hunted or listed as not hunted"
+

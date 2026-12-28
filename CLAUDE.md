@@ -2293,3 +2293,18 @@ in `mapview.py` needs a case for a new op, as `modLabel` does.
 
 `verify.py` starts and STOPS its own server when none is running. To drive the
 page, start one first.
+
+## What M99 added (Phase 22 opens: the pipes hunt — STOPPED for the human)
+
+Phase 22's brief is `docs/kickoffs/chokepoint_phase22_kickoff.md`.
+`tools/m99_pipes.py` -> `data/m99_staging/pipes.json`; wired into nothing.
+
+**Three rules.** (1) **A pipe's ceiling is the smallest link on the way to a
+ship.** The Saudi line pumps 7 mb/d; Yanbu loads about 4.5. (2) **A sea lane
+with no ceiling out of a landlocked oilfield is a missing pipe.** Canada
+shipped 122 Mt by sea in the model against 43 Mt of real tanker outlets, and
+no test looked, because only straits are checked for being full. (3) **A pipe
+running full in the undisturbed world usually means the real route is
+missing** (Baku-Tbilisi-Ceyhan stood in for CPC). A staged source is marked
+`fetched` or `search_excerpt`; only `fetched` may enter the dataset.
+
