@@ -1,0 +1,60 @@
+{
+  "milestone": "M100.5 (the Yanbu hunt, and the M99 snippets read whole)",
+  "retrieved": "2026-12-30",
+  "wired_into": "nothing",
+  "human_choices_2026_12_30": {
+    "sumed_closes_with_suez": true,
+    "canada_pacific_outlet": "a seventh ceiling named Westridge",
+    "yanbu_ordinary_year": "hunt the real figure first"
+  },
+  "yanbu_normal_year": {
+    "crude_exports_2025_mbd": 0.76,
+    "of_which_north_to_europe_via_egypt_mbd": 0.63,
+    "crude_exports_2025_mt": 37.84,
+    "source": "argus_yanbu_2026 (fetched at M99; Kpler data quoted by Argus)",
+    "corroboration_search_excerpt_only": [
+      "Kpler factbox, 2026-10-20: pre-war 2025 baseline 0.75 mb/d",
+      "MEES via ent.news, 2025-01-10: 2024 Red Sea terminals 839,000 b/d, a record"
+    ],
+    "model_all_changes_undisturbed_mt": 159.4,
+    "model_today_saudi_to_europe_mt": 0.0
+  },
+  "measured_in_memory_not_a_finding": {
+    "what": "tools/m100_probe.py world all_sumed, a flat charge added to every lane through Suez and to SUMED; undisturbed year",
+    "charge_per_tonne_to_yanbu_mt": {"0": 159.4, "1": 120.4, "2": 96.8, "2.5": 35.4, "3": 25.2, "4": 25.2, "5": 23.7},
+    "charge_4_shortages": "unchanged in hormuz_closed (399.3 / 35.2 / 29.2), hormuz_2026_timed (0) and suez_closed (0)",
+    "charge_on_the_saudi_pipe_alone": {"0": 159.4, "1": 120.4, "2": 96.8, "3": 25.2, "4": 0.0}
+  },
+  "suez_toll": {
+    "status": "search_excerpt: the SCA table as copied by canalagent.com and senashipping.com; NOT yet fetched from suezcanal.gov.eg",
+    "unit": "SDR per Suez Canal net ton, banded",
+    "crude_laden": [11.04, 7.82, 5.91, 2.93, 2.53, 2.17, 2.13],
+    "dry_bulk": [10.13, 7.74, 6.12, 2.24, 1.97, 1.85, 1.77],
+    "lng": [10.42, 8.11, 7.02, 5.43, 5.03, 4.80, 4.67],
+    "bands_tons": [5000, 5000, 10000, 20000, 30000, 50000, "rest"],
+    "crude_surcharge": "25% laden before 15 July 2026, 37% after",
+    "not_found": ["a sourced Suez Canal net tonnage for a typical tanker, bulker and LNG carrier", "SUMED's tariff (reported as not public)", "Panama Canal tolls (not hunted)"]
+  },
+  "m99_snippets_now_fetched_whole": {
+    "forbesme_kirkuk_2026": "confirmed: 300,000 b/d, 500,000 target",
+    "eia_chokepoints": "confirmed: SUMED 2.5 million b/d; also crude through Suez+SUMED 2.8 mb/d in 1H25",
+    "egyptoilgas_sumed_2026": "confirmed: 365 million bbl in 2025; twin lines 320 km; East-West 1,200 km",
+    "tass_cpc_2025": "confirmed: 70.52 Mt, 72.5 / 83 Mt; pipeline 1,511 km",
+    "kaztransoil_ar_2025": "confirmed: 72.5 / 17.5 / 20; CPC 64.8 Mt; Atyrau-Samara 11.134 Mt; 11.086 Mt to Atasu-Alashankou",
+    "socar_wrep": "confirmed: 90,000 b/d (maximum 106,000)",
+    "caliber_supsa_2026": "confirmed: 90,000 tonnes in 2024; 5.2 Mt/yr current",
+    "georgianrailway_ar_2025": "confirmed: crude share 0% in 2025 against 32% in 2010",
+    "transmountain_2025": "confirmed: 890,000 nominal, Westridge 630,000 b/d; Westridge loaded 459,000 b/d in 2025 (the M99 note's 761,000 was not seen in this read)",
+    "cer_pipeline_system_2026": "confirmed: tanker exports 550 Mb/d, non-US 403 Mb/d",
+    "cer_nl_offshore_2026": "confirmed: about 240 thousand b/d"
+  },
+  "pipe_lengths_km": {
+    "CPC": [1511, "tass_cpc_2025", "fetched"],
+    "SUMED": [320, "egyptoilgas_sumed_2026", "fetched"],
+    "Iraq-Turkey": [986, "https://www.enerji.gov.tr/bilgi-merkezi-maps-en", "fetched"],
+    "Saudi East-West": [1200, "egyptoilgas_sumed_2026", "fetched"],
+    "Goreh-Jask": ["more than 1,000", "https://www.oilandgasmiddleeast.com/news/hormuz-bypass-pipelines", "fetched"],
+    "Atyrau-Samara": ["535 or 678; two snippets disagree", "edgepedia / gem.wiki", "search_excerpt"]
+  },
+  "yanbu_position": ["23.933 N, 38.25 E", "riyadhcargo.com / wikipedia", "search_excerpt"]
+}
