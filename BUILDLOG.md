@@ -18,6 +18,13 @@ Entry format:
 
 ## Current state
 
+- **M100 IS DONE (2026-12-29): the pipes probe. STOPPED for the human.**
+  The human chose (a a a a): usable beats rated; the Saudi line ends at a
+  Red Sea place; CPC, Iraq-Turkey, Jask, Atyrau-Samara and SUMED go in;
+  Canada's seaborne crude is capped at 43.3 Mt. `tools/m100_probe.py` built
+  each change alone and all together IN MEMORY; `snapshots/pipes_probe.json`;
+  10 of 12 predictions held. Nothing is in the dataset. Three things are the
+  human's before M101: see the M100 entry's Decisions.
 - **M99 IS DONE (2026-12-28): the pipes hunt. STOPPED for the human.**
   `data/m99_staging/pipes.json`, `tools/m99_pipes.py`; wired into nothing.
   Four choices wait: the ceiling rule, which missing routes go in, where the
@@ -9379,3 +9386,43 @@ learned in March 78,384.4 and 55.5 Mt.
   brief's decision 2 said the 20.6 against 13.3 Georgia disagreement was
   open; M70 had already cut that lane to 19.3. The remaining fault is that
   19.3 is still more crude than the railway carries of everything.
+
+## 2026-12-29 — M100: the pipes probe
+- Shipped: `data/m100_staging/expectations.md` (the four choices and twelve
+  predictions, committed at 127397b before the tool existed);
+  `tools/m100_probe.py` (seven worlds by nine runs, every ceiling read from
+  M99's staged table); `snapshots/pipes_probe.json`;
+  `test_the_pipes_probe_used_the_staged_ceilings`.
+- Measured, crude nobody gets (Mt), today / all changes: Hormuz closed
+  420.0 / 399.3; 2026 event all year 205.3 / 184.6; four months foreseen
+  1.5 / 0.0; no release 25.0 / 18.1; learned in month 3 45.0 / 38.1; 2022
+  and Suez closed 0 / 0. By cause, Hormuz closed: ceilings +34.7 (Yanbu
+  24.9, Baku-Ceyhan 9.8 of stranded Caspian oil), new pipes -45.6 (Iraq-
+  Turkey 26.5, Jask 14.9, Caspian oil released 4.2), Canada 0.0, endings
+  0.0. Ways round Hormuz: 338.6 today, 355.1 after. Undisturbed bill 40,687
+  to 40,388.
+- The brief's prior (decision 7) is WRONG on three of four clauses, as
+  predicted before the run: more bypass, both closures strand less, the
+  foreseen 2026 event strands nobody; 2022 still strands nobody.
+- Wrong predictions: (6) with the new pipes Baku-Ceyhan falls from full to
+  11.2 Mt undisturbed (Iraq-Turkey feeds Turkey, Atyrau-Samara is cheaper),
+  the Georgian corridor still carries 19.0 of crude. (12) SUMED changes one
+  bill: Suez closed, by 0.8%, because the scenario's own text says SUMED
+  stops with the canal and the probe's pipe stays open.
+- Found, not predicted: (a) with the line ending on the Red Sea the model
+  sends 158 Mt a year through Yanbu to Europe in an ORDINARY year (it
+  carries nothing today): Suez use goes 22% to 57%, the Bosphorus 27% to
+  59%, and two Russian pipes run full. Nothing is full, but that is more
+  than Yanbu is known to ship in normal times; no source for its normal-year
+  exports has been read. (b) Canada's two outlets both run full undisturbed
+  (43.3 against 27.4 carried in 2025).
+- Deferred: Yanbu's coordinates and the four new pipe lengths are map
+  estimates; the eleven `search_excerpt` sources are not yet fetched whole.
+- Open bugs: none.
+- Decisions (the human's, before M101): (1) whether `suez_closed` shuts
+  SUMED too, as its text says; (2) how the dataset holds Canada's Pacific
+  outlet, shared by two lanes (the probe used a seventh "strait"; the other
+  way is one lane); (3) whether to accept 158 Mt through Yanbu in an
+  ordinary year or first hunt its real normal-year exports.
+- Verification: full suite 397 passed, 0 failed, 5 skipped (402 tests); `verify.py` PASS.
+

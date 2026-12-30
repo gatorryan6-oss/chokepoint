@@ -2308,3 +2308,22 @@ running full in the undisturbed world usually means the real route is
 missing** (Baku-Tbilisi-Ceyhan stood in for CPC). A staged source is marked
 `fetched` or `search_excerpt`; only `fetched` may enter the dataset.
 
+## What M100 added (the pipes probe — STOPPED for the human)
+
+`tools/m100_probe.py`, `snapshots/pipes_probe.json`, expectations first
+(127397b); 10 of 12 held. Nothing is in the dataset. The human's choices:
+usable beats rated; the Saudi line ends on the Red Sea; CPC, Iraq-Turkey,
+Jask, Atyrau-Samara and SUMED go in; Canada's seaborne crude capped at 43.3.
+
+**With all of it, a closed Hormuz strands 399 Mt of crude, not 420, and the
+foreseen 2026 event strands nobody.** The lower Yanbu ceiling costs 24.9;
+the two extra bypasses give back 41.4. Where the Saudi line ends and
+Canada's cap move no shortage at all, only bills.
+
+**Two rules.** (1) **Check a brief's prior against the choices made at the
+stop before it.** The brief expected less bypass; the human's choice of
+routes made it more, and that was arithmetic before any solve. (2) **Moving
+where a lane ends changes the ORDINARY year too.** The Red Sea ending made
+an idle pipe carry 158 Mt a year to Europe. After any change to a lane's
+ends, read which lanes run in the undisturbed world, not only the shocks.
+

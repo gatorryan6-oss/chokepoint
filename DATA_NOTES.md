@@ -9873,3 +9873,13 @@ Not found: a capacity for the Kurdistan-region feeder line, any year-long
 tested export rate for Yanbu, the Puget Sound spur's capacity. Not hunted
 again: Druzhba, Skovorodino-Mohe, the Canada-US pipes, three rail lanes.
 
+## M100 — the pipes probe (in memory, in the dataset nowhere)
+
+No new source was read. Every ceiling the probe used is read from
+`data/m99_staging/pipes.json`. Three kinds of number in it are NOT sourced
+and must be before M101 writes anything: Yanbu's position (38.06 E, 24.09 N,
+a map coordinate; the port is not in searoute's list), the lengths of the
+four new pipes (1,500, 700, 970 and 1,000 km, map estimates, as the eight
+existing pipes' lengths are), and SUMED's cost (set equal to the canal lane
+beside it). Sea distances from Yanbu are searoute 1.6.0's.
+

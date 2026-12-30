@@ -6905,3 +6905,30 @@ def test_the_pipes_hunt_still_describes_this_world():
     covered = {r["edge"] for r in rec["existing"]} | set(rec["not_rehunted"])
     assert covered == set(now), "every pipeline and overland lane is either hunted or listed as not hunted"
 
+
+def test_the_pipes_probe_used_the_staged_ceilings():
+    """M100 solved worlds whose new ceilings were READ from M99's staged
+    table. If the table is re-staged, the probe's record describes lanes that
+    are no longer the proposal: re-run `tools/m100_probe.py`, do not edit the
+    record. Nothing here solves."""
+    import json
+    from pathlib import Path
+    import sys
+    root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(root / "tools"))
+    import m100_probe
+    rec = json.loads((root / "snapshots" / "pipes_probe.json").read_text(encoding="utf-8"))
+    built = rec["worlds"]["all_sumed"]["undisturbed"]["built"]
+    staged = m100_probe.staged()
+    for edge in ("saudi_arabia__oman__pipe", "caspian__turkey__pipe"):
+        assert abs(built[edge][1] - staged["existing"][edge]) < 1e-9, edge
+    for name, (edge, *_rest) in m100_probe.NEW_PIPES.items():
+        assert abs(built[edge]["capacity"] - staged["missing"][name]) < 1e-9, edge
+    assert abs(built["sumed"]["capacity"] - staged["missing"]["SUMED"]) < 1e-9
+    pac, atl = m100_probe.canada_outlets()
+    assert abs(built["canada"]["pacific"] - pac) < 1e-9 and abs(built["canada"]["atlantic"] - atl) < 1e-9
+    assert len(rec["scored"]) == 12 and sum(r["held"] for r in rec["scored"]) == 10
+    world = json.loads((root / "data" / "world.json").read_text(encoding="utf-8"))
+    assert "saudi_red_sea" not in {n["id"] for n in world["nodes"]}, \
+        "the Red Sea place is in the dataset: M101 has run, retire this probe's guard with its reason"
+

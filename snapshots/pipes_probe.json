@@ -1,0 +1,4379 @@
+{
+ "what": "M100: the corrected pipes and rails in memory, by cause",
+ "expectations": "data/m100_staging/expectations.md (127397b)",
+ "ceilings_read_from": "data/m99_staging/pipes.json",
+ "bypass_with_hormuz_closed": {
+  "base": {
+   "saudi_arabia__oman__pipe": 248.97679999999994,
+   "uae__oman__pipe": 89.63169999999998
+  },
+  "ceilings": {
+   "saudi_arabia__oman__pipe": 224.07929999999996,
+   "uae__oman__pipe": 89.63169999999998
+  },
+  "canada": {
+   "saudi_arabia__oman__pipe": 248.97679999999994,
+   "uae__oman__pipe": 89.63169999999998
+  },
+  "endings": {
+   "saudi_arabia__oman__pipe": 248.97679999999994,
+   "uae__oman__pipe": 89.63169999999998
+  },
+  "pipes": {
+   "saudi_arabia__oman__pipe": 248.97679999999994,
+   "uae__oman__pipe": 89.63169999999998,
+   "iraq__turkey__pipe": 26.477999999999994,
+   "iran__oman__pipe": 14.93862
+  },
+  "all": {
+   "saudi_arabia__oman__pipe": 224.07929999999996,
+   "uae__oman__pipe": 89.63169999999998,
+   "iraq__turkey__pipe": 26.477999999999994,
+   "iran__oman__pipe": 14.93862
+  },
+  "all_sumed": {
+   "saudi_arabia__oman__pipe": 224.07929999999996,
+   "uae__oman__pipe": 89.63169999999998,
+   "iraq__turkey__pipe": 26.477999999999994,
+   "iran__oman__pipe": 14.93862
+  }
+ },
+ "worlds": {
+  "base": {
+   "undisturbed": {
+    "bill": 40687.336670902645,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.15993238266504659,
+     "bosphorus": 0.2658990839393498,
+     "hormuz": 0.6398356088504701,
+     "malacca": 0.6571289549396111,
+     "panama": 0.0,
+     "suez": 0.21993574242280123
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.8398579826586675,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 0.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": 4.46514201734135,
+    "built": {},
+    "lowest_oil_or_gas_price": 0.0,
+    "fullest_strait_month": 0.680398935386053,
+    "lanes_full": [
+     "caspian__china",
+     "caspian__china__pipe",
+     "caspian__europe_med",
+     "caspian__turkey",
+     "caspian__turkey__pipe"
+    ]
+   },
+   "hormuz_closed": {
+    "bill": 455363.0871454838,
+    "unmet": {
+     "crude_oil": 420.02430000000015,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "oil_unmet_by_node": {
+     "argentina": 1.8822650000000003,
+     "australia": 0.8293600000000002,
+     "brazil": 6.957404999999999,
+     "canada": 4.20903,
+     "china": 221.2197480000001,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "mexico": 3.6707299999999994,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "oman": 0.8881320000000003,
+     "russia": 18.149908000000007,
+     "south_africa": 5.481800000000001,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 56.52436999999998,
+     "venezuela": 1.7288950000000005,
+     "west_africa": 1.8182639999999999
+    },
+    "straits": {
+     "bab_el_mandeb": 0.01894366163781859,
+     "bosphorus": 0.23074937083663016,
+     "hormuz": 0.0,
+     "malacca": 0.16105696427966518,
+     "panama": 0.0,
+     "suez": 0.026050936133714835
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 248.97679999999994,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 1.0964949999999973,
+     "russia__europe_nw__pipe": 48.41530599999995,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 188.27082499999997,
+    "caspian_idle": 4.185000000000002
+   },
+   "hormuz_2026": {
+    "bill": 206523.84976709826,
+    "unmet": {
+     "crude_oil": 205.2544612000002,
+     "lng": 35.2,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.8293600000000002,
+     "china": 51.63129999999999,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "russia": 18.149908000000007,
+     "south_africa": 0.8714160000000004,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 37.1080842000002
+    },
+    "straits": {
+     "bab_el_mandeb": 0.047978435844135324,
+     "bosphorus": 0.25814556710491204,
+     "hormuz": 1.0,
+     "malacca": 0.3448969028764945,
+     "panama": 0.0,
+     "suez": 0.06597896393355508
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 248.97679999999994,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 23.719415799999755,
+     "russia__europe_nw__pipe": 37.757371999999926,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 159.24588420000023,
+    "caspian_idle": 4.185000000000002
+   },
+   "hormuz_2026_timed": {
+    "bill": 43758.922546472604,
+    "unmet": {
+     "crude_oil": 1.5416537333333475,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "china": 0.6567674000000139,
+     "south_africa": 0.07261800000000002,
+     "south_korea": 0.8122683333333335
+    },
+    "straits": {
+     "bab_el_mandeb": 0.13357104434442743,
+     "bosphorus": 0.2605884065992989,
+     "hormuz": 0.6835614667710472,
+     "malacca": 0.5609568210584426,
+     "panama": 0.0,
+     "suez": 0.18368416898787904
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.0266666666666668,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 82.99226666666667,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 8.152174999999986,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 97.35986666666665,
+     "russia__europe_nw__pipe": 24.703673333333334,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 158.50923333333338,
+    "caspian_idle": 4.278333333333336
+   },
+   "hormuz_2026_no_release": {
+    "bill": 61699.23933194943,
+    "unmet": {
+     "crude_oil": 25.00685373333335,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "china": 14.827987483638202,
+     "europe_med": 2.172765,
+     "japan": 1.3706000000000003,
+     "north_africa": 0.3753143333333334,
+     "russia": 1.5124923330284787,
+     "south_africa": 0.29047200000000006,
+     "south_korea": 3.249073333333334,
+     "southeast_asia": 1.20814925
+    },
+    "straits": {
+     "bab_el_mandeb": 0.12518606072134858,
+     "bosphorus": 0.2605884065992989,
+     "hormuz": 0.6835614667710472,
+     "malacca": 0.5648381567727049,
+     "panama": 0.0,
+     "suez": 0.17215331096141434
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.0266666666666668,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 82.99226666666667,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 10.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 76.0254956663618,
+     "russia__europe_nw__pipe": 21.231601000304877,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 137.17486233302856,
+    "caspian_idle": 4.278333333333336
+   },
+   "hormuz_2026_surprise_3": {
+    "bill": 78384.35405282018,
+    "unmet": {
+     "crude_oil": 44.952953733333416,
+     "lng": 10.526268021347612,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.20734000000000002,
+     "china": 17.210433333333338,
+     "europe_med": 4.34553,
+     "europe_nw": 3.9184765666667447,
+     "japan": 2.7412000000000005,
+     "north_africa": 1.1259430000000004,
+     "norway": 0.06097583333333334,
+     "russia": 6.049969333333334,
+     "south_africa": 0.29047200000000006,
+     "south_korea": 3.249073333333334,
+     "southeast_asia": 4.832597,
+     "turkey": 0.6587525000000002,
+     "united_kingdom": 0.2621908333333334
+    },
+    "straits": {
+     "bab_el_mandeb": 0.11548523352332697,
+     "bosphorus": 0.262117534010451,
+     "hormuz": 0.6653160747115144,
+     "malacca": 0.5484605262390728,
+     "panama": 0.0,
+     "suez": 0.15881293175640615
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.026666666666667,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 82.99226666666667,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 10.0,
+     "caspian__china__pipe": 17.500000000000004,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 44.41511163333333,
+     "russia__europe_nw__pipe": 9.411165183333344,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 145.49009399999989,
+    "caspian_idle": 4.278333333333336
+   },
+   "russia_oil_embargo": {
+    "bill": 42318.88491084634,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.07471296181690759,
+     "bosphorus": 0.5407043834796174,
+     "hormuz": 0.6637518871208656,
+     "malacca": 0.7294286537286513,
+     "panama": 0.0,
+     "suez": 0.10274373739696191
+    },
+    "capped_lane_oil": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.003957982658665,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": 4.465142017341321
+   },
+   "spr_2022": {
+    "bill": 41439.81987485899,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.08891619862493076,
+     "bosphorus": 0.4815553514229644,
+     "hormuz": 0.6597356428593275,
+     "malacca": 0.7173345809515551,
+     "panama": 0.0,
+     "suez": 0.1222757382346018
+    },
+    "capped_lane_oil": {
+     "russia__china": 4.39,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 18.559749999999987,
+     "caspian__turkey": 1.4249999999999998,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 25.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 57.91178333333335,
+     "canada__united_states__pipe": 57.643483333333315,
+     "russia__europe_nw__pipe": 12.45,
+     "russia__ukraine__pipe": 4.428533333333333
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 139.22961666666671,
+    "caspian_idle": 7.226966666666698
+   },
+   "suez_closed": {
+    "bill": 41069.37952749084,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.292628036314175,
+     "hormuz": 0.6308190019233118,
+     "malacca": 0.7021155345419801,
+     "panama": 0.0,
+     "suez": 0.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.8398579826586675,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 0.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 16.699999999999996
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": 4.46514201734135
+   }
+  },
+  "ceilings": {
+   "undisturbed": {
+    "bill": 40727.952041622644,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.18096187578320405,
+     "bosphorus": 0.2658990839393498,
+     "hormuz": 0.6461444567859174,
+     "malacca": 0.6571289549396111,
+     "panama": 0.0,
+     "suez": 0.24885507135822876
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.8398579826586675,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 0.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": 14.219542017341354,
+    "built": {
+     "saudi_arabia__oman__pipe": [
+      248.9768,
+      224.0793
+     ],
+     "caspian__turkey__pipe": [
+      59.7544,
+      50.0
+     ]
+    },
+    "lowest_oil_or_gas_price": 0.0,
+    "fullest_strait_month": 0.680398935386053,
+    "lanes_full": [
+     "caspian__china",
+     "caspian__china__pipe",
+     "caspian__europe_med",
+     "caspian__turkey",
+     "caspian__turkey__pipe"
+    ]
+   },
+   "hormuz_closed": {
+    "bill": 492993.36866157356,
+    "unmet": {
+     "crude_oil": 454.6762000000002,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "oil_unmet_by_node": {
+     "argentina": 1.8822650000000003,
+     "australia": 0.8293600000000002,
+     "brazil": 6.957404999999999,
+     "canada": 4.20903,
+     "china": 255.87164800000016,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "mexico": 3.6707299999999994,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "oman": 0.8881320000000003,
+     "russia": 18.149908000000007,
+     "south_africa": 5.481800000000001,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 56.52436999999998,
+     "venezuela": 1.7288950000000005,
+     "west_africa": 1.8182639999999999
+    },
+    "straits": {
+     "bab_el_mandeb": 0.01894366163781859,
+     "bosphorus": 0.23074937083663016,
+     "hormuz": 0.0,
+     "malacca": 0.13752850086338994,
+     "panama": 0.0,
+     "suez": 0.026050936133714835
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 224.07929999999996,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 1.0964949999999973,
+     "russia__europe_nw__pipe": 38.660905999999926,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 188.27082499999997,
+    "caspian_idle": 13.93940000000002
+   },
+   "hormuz_2026": {
+    "bill": 232854.5301947989,
+    "unmet": {
+     "crude_oil": 239.90636120000016,
+     "lng": 35.2,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.8293600000000002,
+     "brazil": 2.920563200000167,
+     "canada": 4.20903,
+     "china": 51.63129999999999,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "mexico": 3.6707299999999994,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "oman": 0.8881320000000003,
+     "russia": 18.149908000000007,
+     "south_africa": 0.8714160000000004,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 56.52436999999998,
+     "venezuela": 1.7288950000000005,
+     "west_africa": 1.8182639999999999
+    },
+    "straits": {
+     "bab_el_mandeb": 0.047978435844135324,
+     "bosphorus": 0.25814556710491204,
+     "hormuz": 1.0,
+     "malacca": 0.32220773582615264,
+     "panama": 0.0,
+     "suez": 0.06597896393355508
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 224.07929999999996,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 1.0964949999999973,
+     "russia__europe_nw__pipe": 32.74179920000011,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 188.27082499999997,
+    "caspian_idle": 13.93940000000002
+   },
+   "hormuz_2026_timed": {
+    "bill": 52431.573725097594,
+    "unmet": {
+     "crude_oil": 13.092287066666696,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "china": 8.665945566666696,
+     "europe_med": 1.0863825,
+     "japan": 0.6853000000000001,
+     "south_africa": 0.21785400000000005,
+     "south_korea": 2.4368050000000006
+    },
+    "straits": {
+     "bab_el_mandeb": 0.14993444979830367,
+     "bosphorus": 0.2605884065992989,
+     "hormuz": 0.6894089484055334,
+     "malacca": 0.5522238969724782,
+     "panama": 0.0,
+     "suez": 0.20618678957723718
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.0266666666666668,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 74.6931,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 9.384058333333329,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 97.35986666666666,
+     "russia__europe_nw__pipe": 23.625720000000015,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 158.50923333333338,
+    "caspian_idle": 14.032733333333354
+   },
+   "hormuz_2026_no_release": {
+    "bill": 70426.03077537955,
+    "unmet": {
+     "crude_oil": 36.55748706666671,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.06911333333333335,
+     "china": 17.210433333333334,
+     "europe_med": 4.34553,
+     "europe_nw": 1.762075,
+     "japan": 2.4320316666666737,
+     "north_africa": 0.7506286666666668,
+     "russia": 3.3047303666666807,
+     "south_africa": 0.29047200000000006,
+     "south_korea": 3.249073333333334,
+     "southeast_asia": 2.6616243666666826,
+     "turkey": 0.2195841666666667,
+     "united_kingdom": 0.2621908333333334
+    },
+    "straits": {
+     "bab_el_mandeb": 0.1356202575350173,
+     "bosphorus": 0.2605884065992989,
+     "hormuz": 0.6894089484055334,
+     "malacca": 0.5585669829669053,
+     "panama": 0.0,
+     "suez": 0.18650220506628154
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.0266666666666668,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 74.6931,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 10.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 78.23980803333333,
+     "russia__europe_nw__pipe": 18.894655466666656,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 139.38917470000007,
+    "caspian_idle": 14.032733333333354
+   },
+   "hormuz_2026_surprise_3": {
+    "bill": 87155.55778369676,
+    "unmet": {
+     "crude_oil": 56.50358706666676,
+     "lng": 10.526268021347612,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.2764533333333334,
+     "canada": 0.701505,
+     "china": 17.210433333333338,
+     "europe_med": 4.34553,
+     "europe_nw": 5.506632900000087,
+     "india": 3.1662516666666667,
+     "japan": 2.7412000000000005,
+     "north_africa": 1.5012573333333337,
+     "norway": 0.18292750000000002,
+     "oman": 0.07401100000000002,
+     "russia": 6.049969333333334,
+     "south_africa": 0.29047200000000006,
+     "south_korea": 3.249073333333334,
+     "southeast_asia": 4.832597,
+     "turkey": 0.8783366666666669,
+     "united_kingdom": 0.7865725000000001,
+     "united_states": 4.710364166666667
+    },
+    "straits": {
+     "bab_el_mandeb": 0.1292471435671822,
+     "bosphorus": 0.262117534010451,
+     "hormuz": 0.6711635563460007,
+     "malacca": 0.5437927783671793,
+     "panama": 0.0,
+     "suez": 0.17773802905199343
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.026666666666667,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 74.6931,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 10.0,
+     "caspian__china__pipe": 17.500000000000004,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 48.45139750000002,
+     "russia__europe_nw__pipe": 8.756623999999999,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 151.01486916666659,
+    "caspian_idle": 14.032733333333326
+   },
+   "russia_oil_embargo": {
+    "bill": 42327.08055772633,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.07471296181690759,
+     "bosphorus": 0.5670726366909706,
+     "hormuz": 0.6637518871208656,
+     "malacca": 0.7294286537286513,
+     "panama": 0.0,
+     "suez": 0.10274373739696191
+    },
+    "capped_lane_oil": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.003957982658665,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": 14.219542017341354
+   },
+   "spr_2022": {
+    "bill": 41451.41167867232,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.09242111414462366,
+     "bosphorus": 0.4969368324629206,
+     "hormuz": 0.6607871175152354,
+     "malacca": 0.7173345809515551,
+     "panama": 0.0,
+     "suez": 0.1270956263905064
+    },
+    "capped_lane_oil": {
+     "russia__china": 4.39,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 18.559749999999987,
+     "caspian__turkey": 1.4249999999999998,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 25.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 48.97024999999999,
+     "canada__united_states__pipe": 57.643483333333315,
+     "russia__europe_nw__pipe": 12.45,
+     "russia__ukraine__pipe": 4.428533333333333
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 139.22961666666671,
+    "caspian_idle": 16.168500000000023
+   },
+   "suez_closed": {
+    "bill": 41148.11509341081,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.3189962895255284,
+     "hormuz": 0.6371278498587589,
+     "malacca": 0.7113335702302106,
+     "panama": 0.0,
+     "suez": 0.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.8398579826586675,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 0.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 16.699999999999996
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": 14.219542017341354
+   }
+  },
+  "canada": {
+   "undisturbed": {
+    "bill": 40928.78777826446,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.15993238266504659,
+     "bosphorus": 0.2658990839393498,
+     "hormuz": 0.6399169090640333,
+     "malacca": 0.6572477449750908,
+     "panama": 0.0,
+     "suez": 0.21993574242280123,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.8398579826586675,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 0.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 127.1901,
+     "russia__europe_nw__pipe": 31.496804000000015,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": 4.46514201734135,
+    "built": {
+     "canada": {
+      "pacific": 31.371102,
+      "atlantic": 11.950896
+     }
+    },
+    "lowest_oil_or_gas_price": 0.0,
+    "fullest_strait_month": 0.6805177254215325,
+    "lanes_full": [
+     "canada__europe_nw__crude",
+     "caspian__china",
+     "caspian__china__pipe",
+     "caspian__europe_med",
+     "caspian__turkey",
+     "caspian__turkey__pipe"
+    ]
+   },
+   "hormuz_closed": {
+    "bill": 456139.9850474736,
+    "unmet": {
+     "crude_oil": 420.0243000000001,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "oil_unmet_by_node": {
+     "argentina": 1.8822650000000003,
+     "australia": 0.8293600000000002,
+     "brazil": 6.957404999999999,
+     "canada": 4.20903,
+     "china": 221.21974800000004,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "mexico": 3.6707299999999994,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "oman": 0.8881320000000003,
+     "russia": 18.149908000000007,
+     "south_africa": 5.481800000000001,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 56.52436999999998,
+     "venezuela": 1.7288950000000005,
+     "west_africa": 1.8182639999999999
+    },
+    "straits": {
+     "bab_el_mandeb": 0.01894366163781859,
+     "bosphorus": 0.5413656014339574,
+     "hormuz": 0.0,
+     "malacca": 0.16105696427966518,
+     "panama": 0.0,
+     "suez": 0.026050936133714835,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 248.97679999999994,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 143.85233200000002,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": 4.185000000000002
+   },
+   "hormuz_2026": {
+    "bill": 207132.3303004103,
+    "unmet": {
+     "crude_oil": 205.25446120000004,
+     "lng": 35.2,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.8293600000000002,
+     "china": 51.63129999999999,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "oman": 0.8881320000000003,
+     "russia": 18.149908000000007,
+     "south_africa": 0.8714160000000004,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 36.21995220000005
+    },
+    "straits": {
+     "bab_el_mandeb": 0.047978435844135324,
+     "bosphorus": 0.487485699027275,
+     "hormuz": 1.0,
+     "malacca": 0.34573619924242793,
+     "panama": 0.0,
+     "suez": 0.06597896393355508,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 248.97679999999994,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 139.64330200000003,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": 4.185000000000002
+   },
+   "hormuz_2026_timed": {
+    "bill": 44333.15443181475,
+    "unmet": {
+     "crude_oil": 1.5416537333333038,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "china": 1.4690357333333037,
+     "south_africa": 0.07261800000000002
+    },
+    "straits": {
+     "bab_el_mandeb": 0.10954203572845224,
+     "bosphorus": 0.36738029291355434,
+     "hormuz": 0.6836179828153259,
+     "malacca": 0.571549054777064,
+     "panama": 0.0,
+     "suez": 0.15063996767246027,
+     "westridge": 0.8333333333333334
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.0266666666666668,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 82.99226666666667,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 10.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 140.63703400000003,
+     "russia__europe_nw__pipe": 40.648402000000004,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 9.95908
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 36.101665,
+    "caspian_idle": 4.278333333333336
+   },
+   "hormuz_2026_no_release": {
+    "bill": 62138.57901938439,
+    "unmet": {
+     "crude_oil": 25.006853733333323,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "china": 17.210433333333334,
+     "japan": 1.3706000000000003,
+     "russia": 1.4877363500000111,
+     "south_africa": 0.29047200000000006,
+     "south_korea": 2.4368050000000006,
+     "southeast_asia": 2.21080704999998
+    },
+    "straits": {
+     "bab_el_mandeb": 0.10954203572845224,
+     "bosphorus": 0.378515947967294,
+     "hormuz": 0.6836179828153259,
+     "malacca": 0.571754929658843,
+     "panama": 0.0,
+     "suez": 0.15063996767246027,
+     "westridge": 0.8333333333333334
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.0266666666666668,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 82.99226666666667,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 10.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 140.63703400000003,
+     "russia__europe_nw__pipe": 40.648402000000004,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 9.95908
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 36.101665,
+    "caspian_idle": 4.278333333333336
+   },
+   "hormuz_2026_surprise_3": {
+    "bill": 78793.36615725586,
+    "unmet": {
+     "crude_oil": 44.952953733333445,
+     "lng": 10.526268021347612,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.20734000000000002,
+     "china": 17.210433333333338,
+     "europe_med": 4.34553,
+     "europe_nw": 2.955005216666753,
+     "india": 1.5831258333333333,
+     "japan": 2.7412000000000005,
+     "north_africa": 0.7506286666666668,
+     "norway": 0.06097583333333334,
+     "russia": 6.0252133500000165,
+     "south_africa": 0.29047200000000006,
+     "south_korea": 3.249073333333334,
+     "southeast_asia": 4.832597,
+     "turkey": 0.43916833333333344,
+     "united_kingdom": 0.2621908333333334
+    },
+    "straits": {
+     "bab_el_mandeb": 0.11245255215515966,
+     "bosphorus": 0.3661426888799662,
+     "hormuz": 0.6653914294372195,
+     "malacca": 0.5513651351214649,
+     "panama": 0.0,
+     "suez": 0.15464245034966945,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.026666666666667,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 82.99226666666667,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 10.0,
+     "caspian__china__pipe": 17.500000000000004,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 131.34116733333335,
+     "russia__europe_nw__pipe": 37.597869333333335,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 43.321998,
+    "caspian_idle": 4.278333333333336
+   },
+   "russia_oil_embargo": {
+    "bill": 42596.80431978215,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.07471296181690759,
+     "bosphorus": 0.458653128876378,
+     "hormuz": 0.7193444373128561,
+     "malacca": 0.8106564960067225,
+     "panama": 0.0,
+     "suez": 0.10274373739696191,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.003957982658665,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 127.1901,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 0.0,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": 4.465142017341321
+   },
+   "spr_2022": {
+    "bill": 41768.16277416043,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.08891619862493076,
+     "bosphorus": 0.4336921195710748,
+     "hormuz": 0.7060763174571123,
+     "malacca": 0.785044247855861,
+     "panama": 0.0,
+     "suez": 0.1222757382346018,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 4.39,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 18.559749999999987,
+     "caspian__turkey": 1.4249999999999998,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 25.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 116.590925,
+     "russia__europe_nw__pipe": 17.699467333333335,
+     "russia__ukraine__pipe": 4.428533333333333,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": 5.384350000000012
+   },
+   "suez_closed": {
+    "bill": 41254.46040145446,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.21372601790364992,
+     "hormuz": 0.6120222660393783,
+     "malacca": 0.6746510934945429,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.8398579826586675,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 0.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 139.64330200000003,
+     "russia__europe_nw__pipe": 31.496804000000015,
+     "russia__ukraine__pipe": 0.0,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": 4.46514201734135
+   }
+  },
+  "endings": {
+   "undisturbed": {
+    "bill": 40329.70070902865,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.07471296181690759,
+     "bosphorus": 0.586237786130604,
+     "hormuz": 0.5696537234273183,
+     "malacca": 0.5919391717243465,
+     "panama": 0.0,
+     "suez": 0.5720971231450711
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.003957982658665,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 158.31144201734136,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 158.31144201734136
+    },
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": 4.465142017341321,
+    "built": {
+     "red_sea_lanes_km": {
+      "india": 4764.808284994557,
+      "china": 12377.081456897113,
+      "japan": 13935.113904096428,
+      "south_korea": 13265.53836085762,
+      "southeast_asia": 8499.352752632038,
+      "europe_med": 3962.647585519134,
+      "europe_nw": 7235.743782569221,
+      "united_states": 13504.029103327051
+     }
+    },
+    "lowest_oil_or_gas_price": 0.0,
+    "fullest_strait_month": 0.6411090484178428,
+    "lanes_full": [
+     "caspian__china",
+     "caspian__china__pipe",
+     "caspian__europe_med",
+     "caspian__turkey",
+     "caspian__turkey__pipe",
+     "russia__china__pipe",
+     "russia__europe_nw__pipe"
+    ]
+   },
+   "hormuz_closed": {
+    "bill": 455761.6351297059,
+    "unmet": {
+     "crude_oil": 420.02430000000027,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "oil_unmet_by_node": {
+     "argentina": 1.8822650000000003,
+     "australia": 0.8293600000000002,
+     "brazil": 6.957404999999999,
+     "canada": 4.20903,
+     "china": 171.95986500000015,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "mexico": 3.6707299999999994,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "oman": 0.8881320000000003,
+     "russia": 18.149908000000007,
+     "south_africa": 5.481800000000001,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 63.757674000000065,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 56.52436999999998,
+     "venezuela": 1.7288950000000005,
+     "west_africa": 1.8182639999999999
+    },
+    "straits": {
+     "bab_el_mandeb": 0.24311845927443682,
+     "bosphorus": 0.5703857449909628,
+     "hormuz": 0.0,
+     "malacca": 0.024035065302320472,
+     "panama": 0.0,
+     "suez": 0.45592357949331896
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 248.97679999999994,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 1.0964949999999973,
+     "russia__europe_nw__pipe": 8.819100000000002,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 144.99471000000003,
+     "saudi_red_sea__india": 96.56665800000002,
+     "saudi_red_sea__southeast_asia": 7.415431999999987
+    },
+    "canada_sea_oil": 188.27082499999997,
+    "caspian_idle": 4.185000000000002
+   },
+   "hormuz_2026": {
+    "bill": 206435.92189929736,
+    "unmet": {
+     "crude_oil": 205.25446120000015,
+     "lng": 35.2,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.8293600000000002,
+     "china": 51.63129999999999,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "north_africa": 4.5037720000000006,
+     "russia": 18.149908000000007,
+     "south_africa": 0.8714160000000004,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 37.839794200000156
+    },
+    "straits": {
+     "bab_el_mandeb": 0.27215323348075354,
+     "bosphorus": 0.6155658337123241,
+     "hormuz": 0.9999999999999999,
+     "malacca": 0.20787500389914984,
+     "panama": 0.0,
+     "suez": 0.4958516072931592
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 248.97679999999994,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 22.9877057999998,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 144.99471000000003,
+     "saudi_red_sea__southeast_asia": 103.98208999999996
+    },
+    "canada_sea_oil": 159.97759420000023,
+    "caspian_idle": 4.185000000000002
+   },
+   "hormuz_2026_timed": {
+    "bill": 43430.94350938649,
+    "unmet": {
+     "crude_oil": 1.541653733333314,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "china": 1.469035733333314,
+     "south_africa": 0.07261800000000002
+    },
+    "straits": {
+     "bab_el_mandeb": 0.11808550086333888,
+     "bosphorus": 0.5809271087905531,
+     "hormuz": 0.6065664230156258,
+     "malacca": 0.4656951765441427,
+     "panama": 0.0,
+     "suez": 0.5569202863393125
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.003957982658665,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 193.7045920173413,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 99.19400000000002,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 158.31144201734136,
+     "saudi_red_sea__europe_nw": 5.077983333333299,
+     "saudi_red_sea__southeast_asia": 30.315166666666663
+    },
+    "canada_sea_oil": 160.34336666666675,
+    "caspian_idle": 4.465142017341321
+   },
+   "hormuz_2026_no_release": {
+    "bill": 61377.45695892544,
+    "unmet": {
+     "crude_oil": 25.00685373333335,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "china": 17.210433333333334,
+     "japan": 1.3706000000000003,
+     "russia": 1.5124923333333335,
+     "south_africa": 0.29047200000000006,
+     "south_korea": 2.4368050000000006,
+     "southeast_asia": 2.1860510666666837
+    },
+    "straits": {
+     "bab_el_mandeb": 0.11808550086333888,
+     "bosphorus": 0.5809271087905531,
+     "hormuz": 0.6065664236320027,
+     "malacca": 0.46590105142592153,
+     "panama": 0.0,
+     "suez": 0.5569202863393125
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.003957982658665,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 193.7045920173413,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 79.38236051666665,
+     "russia__europe_nw__pipe": 46.14643948333335,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 158.31144201734136,
+     "saudi_red_sea__europe_nw": 5.077983333333299,
+     "saudi_red_sea__southeast_asia": 30.315166666666663
+    },
+    "canada_sea_oil": 140.53172718333337,
+    "caspian_idle": 4.465142017341321
+   },
+   "hormuz_2026_surprise_3": {
+    "bill": 78107.0680526846,
+    "unmet": {
+     "crude_oil": 44.95295373333343,
+     "lng": 10.526268021347612,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.20734000000000002,
+     "china": 17.210433333333338,
+     "europe_med": 1.8402486833333418,
+     "europe_nw": 5.000183332123214,
+     "india": 1.4419437178768661,
+     "japan": 2.7412000000000005,
+     "north_africa": 1.1259430000000004,
+     "russia": 6.049969333333334,
+     "south_africa": 0.29047200000000006,
+     "south_korea": 3.249073333333334,
+     "southeast_asia": 4.832597,
+     "turkey": 0.43916833333333344,
+     "united_kingdom": 0.5243816666666667
+    },
+    "straits": {
+     "bab_el_mandeb": 0.12496340606043269,
+     "bosphorus": 0.5896510527664022,
+     "hormuz": 0.6003506041079507,
+     "malacca": 0.45973946806936855,
+     "panama": 0.0,
+     "suez": 0.5404119608333847
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.1200000000000003,
+     "caspian__europe_med": 19.003957982658665,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 188.626608684008,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.500000000000004,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 47.2899534024204,
+     "russia__europe_nw__pipe": 48.32396666545655,
+     "russia__ukraine__pipe": 1.5212
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 156.471193334008,
+     "saudi_red_sea__southeast_asia": 32.155415350000006
+    },
+    "canada_sea_oil": 145.6029999999999,
+    "caspian_idle": 4.465142017341321
+   },
+   "russia_oil_embargo": {
+    "bill": 42318.88491084634,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.07471296181690759,
+     "bosphorus": 0.5407043834796174,
+     "hormuz": 0.6637518871208656,
+     "malacca": 0.7294286537286513,
+     "panama": 0.0,
+     "suez": 0.10274373739696191
+    },
+    "capped_lane_oil": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.003957982658665,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": 4.465142017341321
+   },
+   "spr_2022": {
+    "bill": 41380.25929001255,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.07471296181690759,
+     "bosphorus": 0.5349451351215068,
+     "hormuz": 0.6480688597741596,
+     "malacca": 0.7065137400612671,
+     "panama": 0.0,
+     "suez": 0.18083087665024294
+    },
+    "capped_lane_oil": {
+     "russia__china": 4.39,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 18.559749999999987,
+     "caspian__turkey": 1.4249999999999998,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 26.338550000000005,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 57.91178333333335,
+     "canada__united_states__pipe": 57.643483333333315,
+     "russia__europe_nw__pipe": 20.749999999999996,
+     "russia__ukraine__pipe": 4.428533333333333
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 26.338550000000005
+    },
+    "canada_sea_oil": 139.22961666666671,
+    "caspian_idle": 7.226966666666698
+   },
+   "suez_closed": {
+    "bill": 41069.379527490855,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.292628036314175,
+     "hormuz": 0.6308190019233118,
+     "malacca": 0.7021155345419801,
+     "panama": 0.0,
+     "suez": 0.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.8398579826586675,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 0.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.75440000000001,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 16.699999999999996
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": 4.46514201734135
+   }
+  },
+  "pipes": {
+   "undisturbed": {
+    "bill": 40449.53637081113,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.1291396890901837,
+     "bosphorus": 0.37028271234767707,
+     "hormuz": 0.6198225298674107,
+     "malacca": 0.6413849026466112,
+     "panama": 0.0,
+     "suez": 0.17759025985240112
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.0,
+     "caspian__europe_med": 18.963895657996,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 0.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 11.164999999999994,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 1.5212,
+     "caspian__europe_med__pipe": 38.61460434200398,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": -2.842170943040401e-14,
+    "built": {
+     "caspian__europe_med__pipe": {
+      "capacity": 72.5,
+      "cost": 4.243538483278133
+     },
+     "caspian__russia__pipe": {
+      "capacity": 17.5,
+      "cost": 0.42
+     },
+     "iraq__turkey__pipe": {
+      "capacity": 26.478,
+      "cost": 0.582
+     },
+     "iran__oman__pipe": {
+      "capacity": 14.93862,
+      "cost": 0.6
+     }
+    },
+    "lowest_oil_or_gas_price": 0.0,
+    "fullest_strait_month": 0.6638612063054298,
+    "lanes_full": [
+     "caspian__china",
+     "caspian__china__pipe",
+     "caspian__europe_med",
+     "caspian__russia__pipe",
+     "iraq__turkey__pipe"
+    ]
+   },
+   "hormuz_closed": {
+    "bill": 405130.6353485957,
+    "unmet": {
+     "crude_oil": 374.42268000000035,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "oil_unmet_by_node": {
+     "argentina": 1.8822650000000003,
+     "australia": 0.8293600000000002,
+     "brazil": 6.957404999999999,
+     "canada": 4.20903,
+     "caspian": 1.7008110000000005,
+     "china": 173.91731700000025,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "mexico": 3.6707299999999994,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "oman": 0.8881320000000003,
+     "russia": 18.149908000000007,
+     "south_africa": 5.481800000000001,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 56.52436999999998,
+     "venezuela": 1.7288950000000005,
+     "west_africa": 1.8182639999999999
+    },
+    "straits": {
+     "bab_el_mandeb": 0.01894366163781859,
+     "bosphorus": 0.36986157422734633,
+     "hormuz": 0.0,
+     "malacca": 0.17517415573100115,
+     "panama": 0.0,
+     "suez": 0.026050936133714835
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.0266666666666668,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 248.97679999999994,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 8.529989999999994,
+     "canada__united_states__pipe": 1.0964949999999973,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212,
+     "caspian__europe_med__pipe": 41.603554333333314,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 14.93862
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 188.27082499999997,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026": {
+    "bill": 171782.61343485877,
+    "unmet": {
+     "crude_oil": 159.65284120000015,
+     "lng": 35.2,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.8293600000000002,
+     "caspian": 1.7008110000000005,
+     "china": 51.63129999999999,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 9.534873200000167,
+     "japan": 8.2236,
+     "north_africa": 4.5037720000000006,
+     "russia": 18.149908000000007,
+     "south_africa": 0.8714160000000004,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005
+    },
+    "straits": {
+     "bab_el_mandeb": 0.04797843584413535,
+     "bosphorus": 0.3814119563134475,
+     "hormuz": 1.0,
+     "malacca": 0.3500717786828745,
+     "panama": 0.0,
+     "suez": 0.06597896393355512
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.5599999810035996,
+     "caspian__europe_med": 18.403895657996,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 248.97679999999994,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 8.529989999999994,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212,
+     "caspian__europe_med__pipe": 42.95042536100038,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 14.93862
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026_timed": {
+    "bill": 42132.591554718696,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.09593716845776053,
+     "bosphorus": 0.3649720350076262,
+     "hormuz": 0.659877024900286,
+     "malacca": 0.5571993552030254,
+     "panama": 0.0,
+     "suez": 0.13193083238739456
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.0,
+     "caspian__europe_med": 18.963895657996,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 82.99226666666667,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 10.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 11.164999999999994,
+     "canada__united_states__pipe": 83.7009804,
+     "russia__europe_nw__pipe": 21.53043333333335,
+     "russia__ukraine__pipe": 1.5212,
+     "caspian__europe_med__pipe": 38.614604342003986,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 4.97954
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 144.85034706666673,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026_no_release": {
+    "bill": 50068.74163876552,
+    "unmet": {
+     "crude_oil": 9.806313733333338,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "china": 8.03654106666667,
+     "south_africa": 0.14523600000000003,
+     "south_korea": 1.624536666666667
+    },
+    "straits": {
+     "bab_el_mandeb": 0.09710106601695316,
+     "bosphorus": 0.3649720350076262,
+     "hormuz": 0.6650959561515236,
+     "malacca": 0.5623112119294649,
+     "panama": 0.0,
+     "suez": 0.1335314005119953
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.0,
+     "caspian__europe_med": 18.963895657996,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 82.99226666666667,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 10.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 11.164999999999994,
+     "canada__united_states__pipe": 76.05906999999999,
+     "russia__europe_nw__pipe": 19.905896666666685,
+     "russia__ukraine__pipe": 1.5212,
+     "caspian__europe_med__pipe": 38.61460434200398,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 4.97954
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 137.20843666666673,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026_surprise_3": {
+    "bill": 66699.9264015649,
+    "unmet": {
+     "crude_oil": 29.752413733333434,
+     "lng": 10.526268021347612,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "china": 17.210433333333338,
+     "europe_med": 3.2591475,
+     "japan": 2.0559000000000003,
+     "russia": 1.3564528833334184,
+     "south_africa": 0.29047200000000006,
+     "south_korea": 3.249073333333334,
+     "southeast_asia": 2.3309346833333384
+    },
+    "straits": {
+     "bab_el_mandeb": 0.09423693732965162,
+     "bosphorus": 0.36650116241877834,
+     "hormuz": 0.6468505640919908,
+     "malacca": 0.5430740434007624,
+     "panama": 0.0,
+     "suez": 0.12959270930550337
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.0,
+     "caspian__europe_med": 18.963895657996,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 82.99226666666667,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 10.0,
+     "caspian__china__pipe": 17.500000000000004,
+     "caspian__turkey__pipe": 11.165,
+     "canada__united_states__pipe": 45.004889233333486,
+     "russia__europe_nw__pipe": 7.618495000000014,
+     "russia__ukraine__pipe": 1.5212,
+     "caspian__europe_med__pipe": 38.614604342003986,
+     "caspian__russia__pipe": 17.500000000000004,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 4.97954
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 144.5971524999999,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "russia_oil_embargo": {
+    "bill": 42225.54281073496,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.07471296181690759,
+     "bosphorus": 0.6398449084207762,
+     "hormuz": 0.6637518871208656,
+     "malacca": 0.7294286537286513,
+     "panama": 0.0,
+     "suez": 0.10274373739696191
+    },
+    "capped_lane_oil": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.970600000000008,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 11.164999999999994,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 0.0,
+     "caspian__europe_med__pipe": 72.47286666666666,
+     "caspian__russia__pipe": 16.4849666666667,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "spr_2022": {
+    "bill": 41331.290544340016,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.08378408302912028,
+     "bosphorus": 0.5931960676635548,
+     "hormuz": 0.6564303275786231,
+     "malacca": 0.7147546952149779,
+     "panama": 0.0,
+     "suez": 0.11521815780620179
+    },
+    "capped_lane_oil": {
+     "russia__china": 4.39,
+     "caspian__china": 0.9333333333333336,
+     "caspian__europe_med": 18.030562324662668,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 25.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 11.164999999999994,
+     "canada__united_states__pipe": 57.643483333333315,
+     "russia__europe_nw__pipe": 12.45,
+     "russia__ukraine__pipe": 4.428533333333333,
+     "caspian__europe_med__pipe": 67.04051666666666,
+     "caspian__russia__pipe": 16.759245657996033,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 139.22961666666671,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "suez_closed": {
+    "bill": 40761.331696143134,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.3645503502024624,
+     "hormuz": 0.6124841603124023,
+     "malacca": 0.6753259802466866,
+     "panama": 0.0,
+     "suez": 0.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.0,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 0.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 11.164999999999994,
+     "canada__united_states__pipe": 60.82749999999995,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 0.0,
+     "caspian__europe_med__pipe": 55.794399999999975,
+     "caspian__russia__pipe": 0.0,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 248.9768,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 59.7544,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 122.13780000000003,
+    "caspian_idle": -2.842170943040401e-14
+   }
+  },
+  "all": {
+   "undisturbed": {
+    "bill": 40388.21039035719,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.0747129618169076,
+     "bosphorus": 0.6253708970973633,
+     "hormuz": 0.528660846128263,
+     "malacca": 0.53204332287716,
+     "panama": 0.0,
+     "suez": 0.5752597048092647,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.937228991329327,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 159.37817100867068,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.68627100867064,
+     "canada__united_states__pipe": 127.1901,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 159.37817100867068
+    },
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14,
+    "built": {
+     "saudi_arabia__oman__pipe": [
+      248.9768,
+      224.0793
+     ],
+     "caspian__turkey__pipe": [
+      59.7544,
+      50.0
+     ],
+     "canada": {
+      "pacific": 31.371102,
+      "atlantic": 11.950896
+     },
+     "red_sea_lanes_km": {
+      "india": 4764.808284994557,
+      "china": 12377.081456897113,
+      "japan": 13935.113904096428,
+      "south_korea": 13265.53836085762,
+      "southeast_asia": 8499.352752632038,
+      "europe_med": 3962.647585519134,
+      "europe_nw": 7235.743782569221,
+      "united_states": 13504.029103327051
+     },
+     "caspian__europe_med__pipe": {
+      "capacity": 72.5,
+      "cost": 4.243538483278133
+     },
+     "caspian__russia__pipe": {
+      "capacity": 17.5,
+      "cost": 0.42
+     },
+     "iraq__turkey__pipe": {
+      "capacity": 26.478,
+      "cost": 0.582
+     },
+     "iran__oman__pipe": {
+      "capacity": 14.93862,
+      "cost": 0.6
+     }
+    },
+    "lowest_oil_or_gas_price": 0.0,
+    "fullest_strait_month": 0.6509555664261613,
+    "lanes_full": [
+     "canada__europe_nw__crude",
+     "caspian__china",
+     "caspian__china__pipe",
+     "caspian__europe_med",
+     "caspian__russia__pipe",
+     "iraq__turkey__pipe",
+     "russia__china__pipe",
+     "russia__europe_nw__pipe"
+    ]
+   },
+   "hormuz_closed": {
+    "bill": 433453.80292865366,
+    "unmet": {
+     "crude_oil": 399.3201800000001,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "oil_unmet_by_node": {
+     "argentina": 1.8822650000000003,
+     "australia": 0.8293600000000002,
+     "brazil": 6.957404999999999,
+     "canada": 4.20903,
+     "caspian": 1.7008110000000005,
+     "china": 198.81481700000006,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "mexico": 3.6707299999999994,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "oman": 0.8881320000000003,
+     "russia": 18.149908000000007,
+     "south_africa": 5.481800000000001,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 56.52436999999998,
+     "venezuela": 1.7288950000000005,
+     "west_africa": 1.8182639999999999
+    },
+    "straits": {
+     "bab_el_mandeb": 0.44415131343784275,
+     "bosphorus": 0.6105658413714373,
+     "hormuz": 0.0,
+     "malacca": 0.1262726890328845,
+     "panama": 0.0,
+     "suez": 0.10565251859711716,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.424310999999978,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 224.07929999999996,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 143.85233200000002,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 14.93862
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 26.84936699999996,
+     "saudi_red_sea__india": 81.62803799999996,
+     "saudi_red_sea__southeast_asia": 115.60189500000006
+    },
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026": {
+    "bill": 191322.9514142139,
+    "unmet": {
+     "crude_oil": 184.5503412000002,
+     "lng": 35.2,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.8293600000000002,
+     "caspian": 1.7008110000000005,
+     "china": 51.63129999999999,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "oman": 0.8881320000000003,
+     "russia": 18.149908000000007,
+     "south_africa": 0.8714160000000004,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 10.267862200000181,
+     "venezuela": 1.7288950000000005,
+     "west_africa": 1.8182639999999999
+    },
+    "straits": {
+     "bab_el_mandeb": 0.21446724306760154,
+     "bosphorus": 0.6415127122678985,
+     "hormuz": 1.0,
+     "malacca": 0.19754550334990825,
+     "panama": 0.0,
+     "suez": 0.50136541130381,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.424310999999978,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 224.07929999999996,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 139.64330200000003,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 14.93862
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 146.85449900000003,
+     "saudi_red_sea__southeast_asia": 77.22480099999999
+    },
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026_timed": {
+    "bill": 42782.44196224908,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.0976345789509767,
+     "bosphorus": 0.6200602197573123,
+     "hormuz": 0.5753384336426455,
+     "malacca": 0.42854908766922983,
+     "panama": 0.0,
+     "suez": 0.5456833384891029,
+     "westridge": 0.8333333333333334
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.71616232466267,
+     "caspian__turkey": 0.6333333333333333,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 180.42837100867067,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.27400434200397,
+     "canada__united_states__pipe": 140.63703400000003,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 9.95908,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 4.97954
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 159.59923767533732,
+     "saudi_red_sea__southeast_asia": 20.829133333333324
+    },
+    "canada_sea_oil": 36.101665,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026_no_release": {
+    "bill": 56665.69502399612,
+    "unmet": {
+     "crude_oil": 18.105480399999998,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "china": 12.907825,
+     "japan": 1.3348471499999968,
+     "south_africa": 0.21785400000000005,
+     "south_korea": 2.4368050000000006,
+     "southeast_asia": 1.20814925
+    },
+    "straits": {
+     "bab_el_mandeb": 0.0976345789509767,
+     "bosphorus": 0.6200602197573124,
+     "hormuz": 0.5779244499996055,
+     "malacca": 0.43147271269359044,
+     "panama": 0.0,
+     "suez": 0.5499906465807773,
+     "westridge": 0.8333333333333334
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.71616232466267,
+     "caspian__turkey": 0.6333333333333333,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 181.88121267533734,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.27400434200398,
+     "canada__united_states__pipe": 140.63703400000003,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 9.95908,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 4.97954
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 159.59923767533735,
+     "saudi_red_sea__europe_nw": 1.4528416666666573,
+     "saudi_red_sea__southeast_asia": 20.829133333333324
+    },
+    "canada_sea_oil": 36.101665,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026_surprise_3": {
+    "bill": 73275.07452515831,
+    "unmet": {
+     "crude_oil": 38.05158040000011,
+     "lng": 10.526268021347612,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.1382266666666667,
+     "china": 17.210433333333338,
+     "europe_med": 1.0863825,
+     "europe_nw": 1.762075,
+     "india": 1.5831258333333333,
+     "japan": 2.7412000000000005,
+     "north_africa": 0.3753143333333334,
+     "russia": 4.537477000000001,
+     "south_africa": 0.29047200000000006,
+     "south_korea": 3.249073333333334,
+     "southeast_asia": 4.596025400000111,
+     "turkey": 0.21958416666666672,
+     "united_kingdom": 0.2621908333333334
+    },
+    "straits": {
+     "bab_el_mandeb": 0.10288722542232416,
+     "bosphorus": 0.6231974864987211,
+     "hormuz": 0.5628202857948621,
+     "malacca": 0.4154596350287924,
+     "panama": 0.0,
+     "suez": 0.5464649718196384,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.1199999999999781,
+     "caspian__europe_med": 17.716162324662697,
+     "caspian__turkey": 0.6333333333333333,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 180.42837100867064,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.500000000000004,
+     "caspian__turkey__pipe": 49.27400434200398,
+     "canada__united_states__pipe": 131.34116733333335,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.500000000000004,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 4.97954
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 158.5128551753373,
+     "saudi_red_sea__southeast_asia": 21.915515833333327
+    },
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "russia_oil_embargo": {
+    "bill": 42545.11251353826,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.08653116441010816,
+     "bosphorus": 0.6198860766030905,
+     "hormuz": 0.7157989761293713,
+     "malacca": 0.8106564964623559,
+     "panama": 0.0,
+     "suez": 0.11899588795037645,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.970600000000005,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 19.56339800000013,
+     "canada__united_states__pipe": 127.1901,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 0.0,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 65.08950199999984,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 18.079601999999866,
+     "iran__oman__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "spr_2022": {
+    "bill": 41636.91109282043,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.08456146397790808,
+     "bosphorus": 0.6320861414622607,
+     "hormuz": 0.6846649715301475,
+     "malacca": 0.76430232860648,
+     "panama": 0.0,
+     "suez": 0.19478460702843509,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 4.39,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.93722899132933,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 26.47693333333334,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 24.497781666666782,
+     "canada__united_states__pipe": 116.590925,
+     "russia__europe_nw__pipe": 20.749999999999996,
+     "russia__ukraine__pipe": 4.428533333333333,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 54.355156008670534,
+     "caspian__russia__pipe": 17.500000000000004,
+     "iraq__turkey__pipe": 19.47933499999989,
+     "iran__oman__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 26.47693333333334
+    },
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "suez_closed": {
+    "bill": 40983.08779828933,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.3172440647109217,
+     "hormuz": 0.6012469951287777,
+     "malacca": 0.6589070412015429,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.0,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 0.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 11.164999999999994,
+     "canada__united_states__pipe": 139.64330200000003,
+     "russia__europe_nw__pipe": 31.496804000000015,
+     "russia__ukraine__pipe": 0.0,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 38.29439999999999,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   }
+  },
+  "all_sumed": {
+   "undisturbed": {
+    "bill": 40388.2103903572,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.0747129618169076,
+     "bosphorus": 0.6253708970973633,
+     "hormuz": 0.528660846128263,
+     "malacca": 0.53204332287716,
+     "panama": 0.0,
+     "suez": 0.5752597048092647,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.937228991329327,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 159.37817100867068,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.68627100867064,
+     "canada__united_states__pipe": 127.1901,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 0.0,
+     "saudi_red_sea__europe_med__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862,
+     "saudi_red_sea__europe_med__pipe": 124.4885
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 159.37817100867068
+    },
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14,
+    "built": {
+     "saudi_arabia__oman__pipe": [
+      248.9768,
+      224.0793
+     ],
+     "caspian__turkey__pipe": [
+      59.7544,
+      50.0
+     ],
+     "canada": {
+      "pacific": 31.371102,
+      "atlantic": 11.950896
+     },
+     "red_sea_lanes_km": {
+      "india": 4764.808284994557,
+      "china": 12377.081456897113,
+      "japan": 13935.113904096428,
+      "south_korea": 13265.53836085762,
+      "southeast_asia": 8499.352752632038,
+      "europe_med": 3962.647585519134,
+      "europe_nw": 7235.743782569221,
+      "united_states": 13504.029103327051
+     },
+     "caspian__europe_med__pipe": {
+      "capacity": 72.5,
+      "cost": 4.243538483278133
+     },
+     "caspian__russia__pipe": {
+      "capacity": 17.5,
+      "cost": 0.42
+     },
+     "iraq__turkey__pipe": {
+      "capacity": 26.478,
+      "cost": 0.582
+     },
+     "iran__oman__pipe": {
+      "capacity": 14.93862,
+      "cost": 0.6
+     },
+     "sumed": {
+      "capacity": 124.4885,
+      "cost": 3.9626475855191337,
+      "note": "priced as the canal lane beside it"
+     }
+    },
+    "lowest_oil_or_gas_price": 0.0,
+    "fullest_strait_month": 0.6509555664261613,
+    "lanes_full": [
+     "canada__europe_nw__crude",
+     "caspian__china",
+     "caspian__china__pipe",
+     "caspian__europe_med",
+     "caspian__russia__pipe",
+     "iraq__turkey__pipe",
+     "russia__china__pipe",
+     "russia__europe_nw__pipe"
+    ]
+   },
+   "hormuz_closed": {
+    "bill": 433453.8029286535,
+    "unmet": {
+     "crude_oil": 399.3201800000001,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "oil_unmet_by_node": {
+     "argentina": 1.8822650000000003,
+     "australia": 0.8293600000000002,
+     "brazil": 6.957404999999999,
+     "canada": 4.20903,
+     "caspian": 1.7008110000000005,
+     "china": 198.81481700000006,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "mexico": 3.6707299999999994,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "oman": 0.8881320000000003,
+     "russia": 18.149908000000007,
+     "south_africa": 5.481800000000001,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 56.52436999999998,
+     "venezuela": 1.7288950000000005,
+     "west_africa": 1.8182639999999999
+    },
+    "straits": {
+     "bab_el_mandeb": 0.44415131343784275,
+     "bosphorus": 0.6105658413714373,
+     "hormuz": 0.0,
+     "malacca": 0.1262726890328845,
+     "panama": 0.0,
+     "suez": 0.10565251859711716,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.424310999999978,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 224.07929999999996,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 143.85233200000002,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 14.93862,
+     "saudi_red_sea__europe_med__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862,
+     "saudi_red_sea__europe_med__pipe": 124.4885
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 26.84936699999996,
+     "saudi_red_sea__india": 81.62803799999996,
+     "saudi_red_sea__southeast_asia": 115.60189500000006
+    },
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026": {
+    "bill": 191322.95141421378,
+    "unmet": {
+     "crude_oil": 184.55034120000016,
+     "lng": 35.199999999999996,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.8293600000000002,
+     "caspian": 1.7008110000000005,
+     "china": 51.63129999999999,
+     "europe_med": 13.036589999999997,
+     "europe_nw": 21.144899999999996,
+     "india": 18.997510000000002,
+     "japan": 8.2236,
+     "north_africa": 4.5037720000000006,
+     "norway": 0.7317100000000001,
+     "oman": 0.8881320000000003,
+     "russia": 18.149908000000007,
+     "south_africa": 0.8714160000000004,
+     "south_korea": 9.747220000000004,
+     "southeast_asia": 14.497791,
+     "turkey": 2.6350100000000003,
+     "united_kingdom": 3.1462900000000005,
+     "united_states": 10.26786220000016,
+     "venezuela": 1.7288950000000005,
+     "west_africa": 1.8182639999999999
+    },
+    "straits": {
+     "bab_el_mandeb": 0.21446724306760143,
+     "bosphorus": 0.6415127122678985,
+     "hormuz": 1.0,
+     "malacca": 0.19754550334990828,
+     "panama": 0.0,
+     "suez": 0.2860705429944163,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.424310999999978,
+     "caspian__turkey": 1.8999999999999995,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 224.07929999999996,
+     "uae__oman__pipe": 89.63169999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.99999999999999,
+     "canada__united_states__pipe": 139.64330200000003,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 14.93862,
+     "saudi_red_sea__europe_med__pipe": 72.61829166666668
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862,
+     "saudi_red_sea__europe_med__pipe": 124.4885
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 74.23620733333337,
+     "saudi_red_sea__europe_med__pipe": 72.61829166666668,
+     "saudi_red_sea__southeast_asia": 77.22480099999997
+    },
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026_timed": {
+    "bill": 42782.44196224907,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.0976345789509767,
+     "bosphorus": 0.6200602197573123,
+     "hormuz": 0.5753384336426455,
+     "malacca": 0.42854908766922983,
+     "panama": 0.0,
+     "suez": 0.5456833384891029,
+     "westridge": 0.8333333333333334
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.71616232466267,
+     "caspian__turkey": 0.6333333333333333,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 180.42837100867067,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.27400434200397,
+     "canada__united_states__pipe": 140.63703400000003,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 9.95908,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 4.97954,
+     "saudi_red_sea__europe_med__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862,
+     "saudi_red_sea__europe_med__pipe": 124.4885
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 159.59923767533732,
+     "saudi_red_sea__southeast_asia": 20.829133333333324
+    },
+    "canada_sea_oil": 36.101665,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026_no_release": {
+    "bill": 56665.6950239961,
+    "unmet": {
+     "crude_oil": 18.105480399999998,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "china": 12.907825,
+     "japan": 1.3348471499999968,
+     "south_africa": 0.21785400000000005,
+     "south_korea": 2.4368050000000006,
+     "southeast_asia": 1.20814925
+    },
+    "straits": {
+     "bab_el_mandeb": 0.0976345789509767,
+     "bosphorus": 0.6200602197573124,
+     "hormuz": 0.5779244499996055,
+     "malacca": 0.43147271269359044,
+     "panama": 0.0,
+     "suez": 0.5499906465807773,
+     "westridge": 0.8333333333333334
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.71616232466267,
+     "caspian__turkey": 0.6333333333333333,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 181.88121267533734,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 49.27400434200398,
+     "canada__united_states__pipe": 140.63703400000003,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 9.95908,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 4.97954,
+     "saudi_red_sea__europe_med__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862,
+     "saudi_red_sea__europe_med__pipe": 124.4885
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 159.59923767533735,
+     "saudi_red_sea__europe_nw": 1.4528416666666573,
+     "saudi_red_sea__southeast_asia": 20.829133333333324
+    },
+    "canada_sea_oil": 36.101665,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "hormuz_2026_surprise_3": {
+    "bill": 73275.07452515837,
+    "unmet": {
+     "crude_oil": 38.05158040000011,
+     "lng": 10.526268021347612,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {
+     "australia": 0.1382266666666667,
+     "china": 17.210433333333338,
+     "europe_med": 1.0863825,
+     "europe_nw": 1.762075,
+     "india": 1.5831258333333333,
+     "japan": 2.7412000000000005,
+     "north_africa": 0.3753143333333334,
+     "russia": 4.537477000000001,
+     "south_africa": 0.29047200000000006,
+     "south_korea": 3.249073333333334,
+     "southeast_asia": 4.596025400000111,
+     "turkey": 0.21958416666666672,
+     "united_kingdom": 0.2621908333333334
+    },
+    "straits": {
+     "bab_el_mandeb": 0.10288722542232416,
+     "bosphorus": 0.6231974864987211,
+     "hormuz": 0.5628202857948621,
+     "malacca": 0.4154596350287924,
+     "panama": 0.0,
+     "suez": 0.5464649718196384,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 1.1199999999999781,
+     "caspian__europe_med": 17.716162324662697,
+     "caspian__turkey": 0.6333333333333333,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 180.42837100867064,
+     "uae__oman__pipe": 38.33563333333333,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.500000000000004,
+     "caspian__turkey__pipe": 49.27400434200398,
+     "canada__united_states__pipe": 131.34116733333335,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 0.0,
+     "caspian__russia__pipe": 17.500000000000004,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 4.97954,
+     "saudi_red_sea__europe_med__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862,
+     "saudi_red_sea__europe_med__pipe": 124.4885
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 158.5128551753373,
+     "saudi_red_sea__southeast_asia": 21.915515833333327
+    },
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "russia_oil_embargo": {
+    "bill": 42545.112513538304,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.08653116441010816,
+     "bosphorus": 0.6198860766030905,
+     "hormuz": 0.7157989761293713,
+     "malacca": 0.8106564964623559,
+     "panama": 0.0,
+     "suez": 0.11899588795037645,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.970600000000005,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 0.0,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 19.56339800000013,
+     "canada__united_states__pipe": 127.1901,
+     "russia__europe_nw__pipe": 0.0,
+     "russia__ukraine__pipe": 0.0,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 65.08950199999984,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 18.079601999999866,
+     "iran__oman__pipe": 0.0,
+     "saudi_red_sea__europe_med__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862,
+     "saudi_red_sea__europe_med__pipe": 124.4885
+    },
+    "red_sea_lane_oil": {},
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "spr_2022": {
+    "bill": 41636.911092820446,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.08456146397790808,
+     "bosphorus": 0.6320861414622607,
+     "hormuz": 0.6846649715301475,
+     "malacca": 0.76430232860648,
+     "panama": 0.0,
+     "suez": 0.19478460702843509,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 4.39,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 17.93722899132933,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 26.47693333333334,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 24.497781666666782,
+     "canada__united_states__pipe": 116.590925,
+     "russia__europe_nw__pipe": 20.749999999999996,
+     "russia__ukraine__pipe": 4.428533333333333,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 54.355156008670534,
+     "caspian__russia__pipe": 17.500000000000004,
+     "iraq__turkey__pipe": 19.47933499999989,
+     "iran__oman__pipe": 0.0,
+     "saudi_red_sea__europe_med__pipe": 0.0
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862,
+     "saudi_red_sea__europe_med__pipe": 124.4885
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med": 26.47693333333334
+    },
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   },
+   "suez_closed": {
+    "bill": 40647.7393829239,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "oil_unmet_by_node": {},
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.5685626260483866,
+     "hormuz": 0.5479137371488952,
+     "malacca": 0.5809803134600375,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "capped_lane_oil": {
+     "russia__china": 0.0,
+     "caspian__china": 0.0,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 0.0,
+     "canada__united_states": 0.0,
+     "saudi_arabia__oman__pipe": 124.48850000000003,
+     "uae__oman__pipe": 12.687599999999998,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 15.916599999999981,
+     "canada__united_states__pipe": 127.1901,
+     "russia__europe_nw__pipe": 49.79999999999999,
+     "russia__ukraine__pipe": 1.5212,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 33.54280000000002,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.477999999999994,
+     "iran__oman__pipe": 0.0,
+     "saudi_red_sea__europe_med__pipe": 124.48850000000003
+    },
+    "capped_lane_ceiling": {
+     "russia__china": 5.268,
+     "caspian__china": 1.12,
+     "caspian__europe_med": 19.2841,
+     "caspian__turkey": 1.9,
+     "canada__united_states": 98.6544,
+     "saudi_arabia__oman__pipe": 224.0793,
+     "uae__oman__pipe": 89.6317,
+     "russia__china__pipe": 30.0,
+     "caspian__china__pipe": 17.5,
+     "caspian__turkey__pipe": 50.0,
+     "canada__united_states__pipe": 205.2067,
+     "russia__europe_nw__pipe": 49.8,
+     "russia__ukraine__pipe": 16.7,
+     "canada__europe_nw__crude": 11.950896,
+     "caspian__europe_med__pipe": 72.5,
+     "caspian__russia__pipe": 17.5,
+     "iraq__turkey__pipe": 26.478,
+     "iran__oman__pipe": 14.93862,
+     "saudi_red_sea__europe_med__pipe": 124.4885
+    },
+    "red_sea_lane_oil": {
+     "saudi_red_sea__europe_med__pipe": 124.48850000000003
+    },
+    "canada_sea_oil": 43.321997999999994,
+    "caspian_idle": -2.842170943040401e-14
+   }
+  }
+ },
+ "scored": [
+  {
+   "row": 1,
+   "prediction": "every world healthy undisturbed",
+   "measured": {
+    "base": [
+     0.0,
+     0.680398935386053,
+     0.0
+    ],
+    "ceilings": [
+     0.0,
+     0.680398935386053,
+     0.0
+    ],
+    "canada": [
+     0.0,
+     0.6805177254215325,
+     0.0
+    ],
+    "endings": [
+     0.0,
+     0.6411090484178428,
+     0.0
+    ],
+    "pipes": [
+     0.0,
+     0.6638612063054298,
+     0.0
+    ],
+    "all": [
+     0.0,
+     0.6509555664261613,
+     0.0
+    ],
+    "all_sumed": [
+     0.0,
+     0.6509555664261613,
+     0.0
+    ]
+   },
+   "held": true
+  },
+  {
+   "row": 2,
+   "prediction": "ceilings, Hormuz closed: 444 to 456",
+   "measured": 454.6762000000002,
+   "held": true
+  },
+  {
+   "row": 3,
+   "prediction": "canada: no shortage moves 1 Mt; undisturbed bill up 0.3 to 2.5%",
+   "measured": [
+    1.7053025658242404e-13,
+    0.00593430603027123
+   ],
+   "held": true
+  },
+  {
+   "row": 4,
+   "prediction": "endings: no shortage moves 1 Mt; bill not up; Saudi line carries over 20 Mt undisturbed",
+   "measured": [
+    1.1368683772161603e-13,
+    -0.008789859232289254,
+    158.31144201734136
+   ],
+   "held": true
+  },
+  {
+   "row": 5,
+   "prediction": "pipes, Hormuz closed: 370 to 380",
+   "measured": 374.42268000000035,
+   "held": true
+  },
+  {
+   "row": 6,
+   "prediction": "pipes undisturbed: Baku-Ceyhan and the Georgian corridor both still full",
+   "measured": {
+    "caspian__turkey__pipe": [
+     11.164999999999994,
+     59.7544
+    ],
+    "caspian__europe_med": [
+     18.963895657996,
+     19.2841
+    ]
+   },
+   "held": false
+  },
+  {
+   "row": 7,
+   "prediction": "all, Hormuz closed: 395 to 404",
+   "measured": 399.3201800000001,
+   "held": true
+  },
+  {
+   "row": 8,
+   "prediction": "all, 2026 all year: 180 to 190",
+   "measured": 184.5503412000002,
+   "held": true
+  },
+  {
+   "row": 9,
+   "prediction": "2026 four months foreseen: all under 0.5; ceilings 5 to 15",
+   "measured": [
+    0.0,
+    13.092287066666696
+   ],
+   "held": true
+  },
+  {
+   "row": 10,
+   "prediction": "all, learned in month 3: 3 to 12 Mt less than base",
+   "measured": 6.901373333333304,
+   "held": true
+  },
+  {
+   "row": 11,
+   "prediction": "2022 and Suez closed: nobody short of crude in any world",
+   "measured": 0.0,
+   "held": true
+  },
+  {
+   "row": 12,
+   "prediction": "SUMED: no shortage moves 0.1 Mt, no bill 0.2%",
+   "measured": [
+    2.842170943040401e-14,
+    0.008182604908052449
+   ],
+   "held": false
+  }
+ ]
+}
