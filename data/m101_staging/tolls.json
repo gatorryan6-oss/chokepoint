@@ -1,0 +1,143 @@
+{
+  "milestone": "M101 (the canal tolls, staged)",
+  "retrieved": "2026-12-31",
+  "wired_into": "nothing",
+  "unit": "US dollars per tonne of cargo, one model cost unit read as one dollar per tonne (the war_risk block's reading)",
+  "tariff_year": "2025, the dataset's baseline year",
+  "sdr_usd": 1.35491,
+  "sources": {
+    "sca_circular_7_2023": {
+      "url": "https://www.suezcanal.gov.eg/Arabic/Navigation/NavigationCirculars/Documents/english72023.pdf",
+      "what": "Suez Canal Authority, transit dues schedules applicable from 15 January 2024 (SDR per Suez Canal net ton, banded)",
+      "status": "fetched"
+    },
+    "leth_suez_calculator": {
+      "url": "http://lethagencies.com/suez-calculator",
+      "what": "Leth Agencies: Suez Canal net tonnage for standard ship sizes",
+      "status": "fetched"
+    },
+    "canalagent_surcharges_2026": {
+      "url": "https://canalagent.com/suez-canal-tolls-and-surcharges-2026",
+      "what": "surcharges before 15 July 2026: crude laden 25% / ballast 15%, dry bulk 10%, LNG 7% (citing SCA periodicals 16-26/2026)",
+      "status": "fetched"
+    },
+    "gcaptain_suez_2023": {
+      "url": "https://gcaptain.com/suez-canal-authority-raises-toll-surcharges-for-tankers",
+      "what": "the 25% laden / 15% ballast crude surcharge took effect on 1 April 2023",
+      "status": "search_excerpt"
+    },
+    "imf_quarterly_2025_07": {
+      "url": "https://www.imf.org/-/media/files/data/imf-finance/quarterly-financial-statements/2025/q1-fy2026-quarterly-report-for-posting-revised.pdf",
+      "what": "SDR 1 = US$1.35491 at 31 July 2025",
+      "status": "fetched"
+    },
+    "acp_tariff_1010": {
+      "url": "https://pancanal.com/en/maritime-services/maritime-tariff",
+      "what": "Panama Canal Authority, tolls item 1010: fixed tariff per transit plus a capacity tariff, effective 1 January 2025",
+      "status": "fetched"
+    },
+    "acp_notes_2025": {
+      "url": "https://pancanal.com/wp-content/uploads/2021/08/Notes-on-tolls-maritime-tariffs-jan-2025-final.pdf",
+      "what": "size categories (regular / super / neopanamax); a ship in ballast pays 85% of the laden toll",
+      "status": "fetched"
+    },
+    "waypoint_panama_charts": {
+      "url": "https://waypointports.com/panama-canal/transit-estimation-charts",
+      "what": "a Suezmax tanker: 71,727 PC/UMS, 159,031 dwt, 130,000 t of cargo; a Panamax bulker: 75,000 dwt",
+      "status": "fetched"
+    }
+  },
+  "suez": {
+    "crude_oil": {
+      "ship": "Suezmax tanker",
+      "scnt": 78500,
+      "scnt_note": "centre of Leth's 74,000-83,000",
+      "cargo_t": 130000.0,
+      "cargo_note": "waypoint_panama_charts",
+      "surcharge_laden": 0.25,
+      "surcharge_ballast": 0.15,
+      "laden_usd": 518837,
+      "ballast_usd": 405936,
+      "laden_per_tonne": 3.9911,
+      "round_trip_per_tonne": 7.1136
+    },
+    "grain": {
+      "ship": "Panamax bulk carrier",
+      "scnt": 40500,
+      "scnt_note": "centre of Leth's 39,000-42,000",
+      "cargo_t": 65000.0,
+      "cargo_note": "the dataset's own usgc_vessels figure",
+      "surcharge_laden": 0.1,
+      "surcharge_ballast": 0.1,
+      "laden_usd": 292618,
+      "ballast_usd": 248509,
+      "laden_per_tonne": 4.5018,
+      "round_trip_per_tonne": 8.325
+    },
+    "lng": {
+      "ship": "membrane LNG carrier",
+      "scnt": 85000,
+      "scnt_note": "Leth: about 85,000 for a 145,000 m3 membrane ship",
+      "cargo_t": 61411.8,
+      "cargo_note": "145,000 m3 x the dataset's 72,000 t per 170,000 m3",
+      "surcharge_laden": 0.07,
+      "surcharge_ballast": 0.07,
+      "laden_usd": 716686,
+      "ballast_usd": 608897,
+      "laden_per_tonne": 11.6702,
+      "round_trip_per_tonne": 21.5851
+    }
+  },
+  "panama": {
+    "crude_oil": {
+      "ship": "Suezmax tanker",
+      "category": "neopanamax",
+      "fixed_usd": 300000.0,
+      "rate_usd": 3.25,
+      "units": 71727,
+      "unit_note": "PC/UMS tons (waypoint_panama_charts)",
+      "cargo_t": 130000.0,
+      "laden_usd": 533113,
+      "ballast_usd": 453146,
+      "laden_per_tonne": 4.1009,
+      "round_trip_per_tonne": 7.5866
+    },
+    "grain": {
+      "ship": "Panamax bulk carrier",
+      "category": "super",
+      "fixed_usd": 100000.0,
+      "rate_usd": 1.5,
+      "units": 75000,
+      "unit_note": "deadweight tons (waypoint_panama_charts)",
+      "cargo_t": 65000.0,
+      "laden_usd": 212500,
+      "ballast_usd": 180625,
+      "laden_per_tonne": 3.2692,
+      "round_trip_per_tonne": 6.0481
+    },
+    "lng": {
+      "ship": "membrane LNG carrier",
+      "category": "neopanamax",
+      "fixed_usd": 300000.0,
+      "rate_usd": 2.05,
+      "units": 170000,
+      "unit_note": "m3 of cargo capacity; carries the dataset's 72,000 t",
+      "cargo_t": 72000.0,
+      "laden_usd": 648500,
+      "ballast_usd": 551225,
+      "laden_per_tonne": 9.0069,
+      "round_trip_per_tonne": 16.6628
+    }
+  },
+  "not_modelled": [
+    "pilotage, tugs, mooring and agency fees",
+    "the SCA's rebates for long-haul routes between the Americas and Asia (canalagent_surcharges_2026)",
+    "Panama's reservation, auction and fresh-water charges",
+    "the 2026 surcharge rises (37% / 22% / 19% from 15 July 2026)"
+  ],
+  "open": [
+    "SUMED's tariff is not public; the probe tries it at the canal's crude toll and at nothing",
+    "whether the cargo also pays for the empty ship's return: both are staged, the human chooses",
+    "the dry bulk and LNG surcharges are sourced as 'before 15 July 2026'; their start dates were not found"
+  ]
+}
