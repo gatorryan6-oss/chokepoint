@@ -18,6 +18,15 @@ Entry format:
 
 ## Current state
 
+- **M101 IS DONE (2026-12-31): the pipes, their real endings and the canal
+  tolls are in the dataset. STOPPED for the human.** After "1. a 2. a 3. a"
+  (SUMED pays the canal's crude toll as an assumption; the LNG toll held
+  out; loaded ship only). Yanbu ships 25.2 Mt in the ordinary year (real
+  37.8; it was 159 with no toll). A closed Hormuz strands 399.3 Mt of crude
+  (463.7 in all, from 484.4); the foreseen 2026 event strands nobody and
+  the value of foresight is 48.6 Mt, equal to the pre-build again.
+  22 of 23 predictions held. Next is M102 (restate, drive the page live).
+  Nothing since b786a65 is pushed.
 - **M100.5 AND THE M101 TOLL PROBE ARE DONE (2026-12-31). STOPPED for the
   human.** After "a a, a" (SUMED shuts with Suez; Westridge a seventh
   ceiling; hunt Yanbu first) the hunt found Yanbu shipped 37.8 Mt in 2025
@@ -9472,3 +9481,66 @@ learned in March 78,384.4 and 55.5 Mt.
   LNG freight is sourced; (3) laden only, or the empty return too.
 - Verification: no engine, dataset or served file changed; the suite and
   `verify.py` stand from M100 (397 passed, 0 failed, 5 skipped; PASS).
+
+## 2026-12-31 — M101: the pipes, the Red Sea ending and the canal tolls in the dataset
+
+- Shipped (engine): `World.canal_tolls` (canal -> cargo -> $/t, dataset
+  state), added to the solver's cost vector by `solver.lane_toll` and
+  carried through `apply`, `collapsed` and the stitched worlds; used by
+  `cheapest_route`, the hand check and `tools/m62_ownership.py`.
+  `Chokepoint.kind` ("strait" or "terminal"). Proved bit-exact on the old
+  dataset before any data moved (snapshot compare: zero differences).
+- Shipped (dataset, every figure read from `data/m99_staging/pipes.json` or
+  `data/m101_staging/tolls.json` by the builder): new place `saudi_red_sea`
+  (Yanbu); the Saudi line ends there at 224.1 Mt (Yanbu's loading capacity);
+  eight crude-only sea lanes out of it; SUMED 124.5 Mt, priced as the canal
+  lane plus the canal's crude toll (an assumption, labelled);
+  Baku-Ceyhan 50.0; CPC 72.5; Atyrau-Samara 17.5; Iraq-Turkey 26.5;
+  Goreh-Jask 14.9; Westridge 31.4 as a seventh shared ceiling (kind
+  terminal) on two new Canadian Pacific crude lanes, Atlantic crude capped
+  at 12.0. Tolls: Suez crude 3.99, grain 4.50; Panama crude 4.10, grain
+  3.27; LNG 0 at both, held out. `suez_closed` shuts SUMED by name. 32
+  nodes, 125 lanes, 7 ceilings, 114 sources.
+- Shipped (tools, tests): `tools/m101_rerun.py` ->
+  `snapshots/hardening_m101.json`; `python -m engine check` lists every
+  pipe with its ending, ceiling and source, and the tolls. New tests: the
+  pipes are the staged pipes; the tolls are the staged tolls; a toll rides
+  through every world the engine builds. Retired with its reason:
+  `test_the_pipes_probe_used_the_staged_ceilings`.
+- Measured, ordinary year: bill 40,812.63 (from 40,687.34), nobody short.
+  Suez 18% used, Bosphorus 37, Hormuz 60, Malacca 64, Panama 0.
+- Measured, shocks: `hormuz_closed` unmet 463.7 (crude 399.3). Foreseen
+  2026 event: unmet 0 (was 1.5); surprise at month 3: 48.6 Mt, and the
+  pre-build is 48.6 (M36's identity in its plain form again). Duration:
+  one month short 11,464, one month long 4,075, ratio 2.8 (was 1.7); too
+  long still strands 4.8 Mt though the US reserve is no longer full on the
+  eve (92.0 of 97.4). Implied fear 0.0994. 2022: the reserve empties in one
+  month and stands in for US (-14.0) and Canadian (-10.6) output only.
+  Closing Suez now raises freight 1.2% (was 2.9%).
+- Predictions: 22 of 23 held (`snapshots/pre_m101/EXPECTATIONS.md`, commit
+  f828c7a, before the regeneration). Wrong: duration asymmetry above 3.
+- Tests re-read, each with its reason in the test: the dread reaches the
+  foresight pre-build by weight 0.5, not 0.25 (M86.5's reading again); the
+  exchange rate between the two kinds of warning does not admit one number
+  again (0.98 at one month, 0.77 at two); the stock-budget identity holds
+  only among rows that are short; holder probe 4 of 8, exposure probe 6 of
+  8; a level left by a tie is no longer asserted in the holder probe.
+- Found, not predicted, and NOT fixed (the human's call):
+  (a) WESTRIDGE RUNS FULL in the ordinary year (31.4 of 31.4; real 2025:
+  22.9). The no-strait-saturates checks now look at straits only, with the
+  reason in `_straits`. (b) TWO NEW PIPES RUN FULL in the ordinary year:
+  Iraq-Turkey 26.5 (real 2025: 2.7) and Atyrau-Samara 17.5 (real 11.1).
+  M99's rule says a pipe full in the undisturbed world usually means a real
+  route or a real cost is missing. (c) CPC carries 38.6 (real 64.8),
+  Baku-Ceyhan 11.2 (real 28.2), the Georgian corridor 19.0 (real about 0).
+  (d) Yanbu's oil goes by the canal or by SUMED at exactly the same cost: a
+  tie; read nothing off which. (e) After a surprise only one grain price is
+  a range, where thirty were. (f) The page's header counts 32 regions and 7
+  chokepoints; one is a pipe's end and one a terminal.
+- Deferred: Atyrau-Samara's length is still a map estimate (the source page
+  did not load; labelled recollection); LNG freight and so the LNG toll;
+  SUMED's real tariff; Panama idle; the Georgian corridor's unused room;
+  Druzhba, Skovorodino-Mohe, Canada-US pipes and three rail lanes not
+  re-hunted.
+- Open bugs: none known.
+- Verification: suite 399 passed, 0 failed, 5 skipped (404 tests, by `tools/run_suite.py`); `verify.py --restart` PASS; all 24 scorecard tools regenerated.

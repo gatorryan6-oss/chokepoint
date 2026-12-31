@@ -652,8 +652,8 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # undisturbed world (the frozen stock no longer held all year);
     # freight +1.93 (1.3 Mt of US LNG displaces Qatari in the annual
     # mix). Prices did not move at all.
-    assert bill["freight_before"] == pytest.approx(14498.3, abs=0.1)  # M98: was 14535.2, charged Suez's rent
-    assert bill["freight_after"] == pytest.approx(14917.3, abs=0.1)  # M97: was 13088.4
+    assert bill["freight_before"] == pytest.approx(14619.8, abs=0.1)  # M101: was 14498.3 before the pipes and the canal tolls
+    assert bill["freight_after"] == pytest.approx(14800.4, abs=0.1)  # M101: was 14917.3
     # M98: the README's picture caption quotes this change, and had said
     # 1.1% for two data rounds after it stopped being true.
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -682,7 +682,7 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # invariant.
     # RE-PINNED at M86.5 (2.98 -> 3.09): the same detour on a smaller
     # freight half (12,290 against 12,656) after the netted LNG ledger.
-    assert bill["freight_pct"] == pytest.approx(2.89, abs=0.05)  # M98: was 2.63, over the wrong rent
+    assert bill["freight_pct"] == pytest.approx(1.24, abs=0.05)  # M101: was 2.89; with the toll charged, little crude used the canal to begin with
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -737,11 +737,11 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # -174.1 on the undisturbed world plus the squeeze costing 7.8 less
     # on a world whose European tanks may now swing. The 29.2 Mt Asian
     # LNG shortage stands: cycling Europe's 2.04 Mt does not feed Asia.
-    assert vm["report"]["bill"]["after"] == pytest.approx(45431.0, abs=0.1)  # M97: was 43572.3 before the netted oil ledger
+    assert vm["report"]["bill"]["after"] == pytest.approx(45556.3, abs=0.1)  # M101: was 45431.0 before the pipes and the canal tolls
     b = vm["report"]["bill"]
     # M98: the undisturbed world has ONE freight figure, whichever shock it
     # is compared with (the Suez test pins the same number).
-    assert b["freight_before"] == pytest.approx(14498.3, abs=0.1)
+    assert b["freight_before"] == pytest.approx(14619.8, abs=0.1)
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (
         "the bill no longer decomposes into freight + rent")

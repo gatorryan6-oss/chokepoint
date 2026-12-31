@@ -60,6 +60,27 @@ def cmd_check(args):
     print(f"  provenance: {total} quantities — {sourced} from consulted "
           f"sources, {census.get('derived', 0)} derived, "
           f"{census.get('recollection', 0)} unverified recollection")
+    # M101: every pipe, where it really ends, its ceiling and whose figure
+    # that is. A pipe's ending decides which strait its oil still has to
+    # pass, so it is printed, not left in the file.
+    pipes = [e for e in world.raw.get("edges", []) if e.get("mode") == "pipeline"]
+    if pipes:
+        print()
+        print("  pipelines (crude only), Mt/yr:")
+        for e in pipes:
+            cap = e.get("capacity") or {}
+            via = (" via " + ", ".join(e["chokepoints"])
+                   if e.get("chokepoints") else "")
+            print(f"    {e['from']:<14} -> {e['to'] + via:<24} "
+                  f"{cap.get('value', 0):>7.1f}  [{cap.get('src', '?')}]")
+    tolls = world.raw.get("canal_tolls") or {}
+    for canal, by_c in tolls.items():
+        if canal == "note":
+            continue
+        print(f"  {canal} toll, per tonne: " + ", ".join(
+            f"{c} {rec['value']:.2f}" + (" (held out)" if "HELD OUT" in
+                                         (rec.get("note") or "") else "")
+            for c, rec in by_c.items()))
     if world.warnings:
         print()
         print(f"  {len(world.warnings)} warning(s):")

@@ -3,9 +3,9 @@
  "stages": [
   {
    "step": "W0  as M56 left it",
-   "bill": 38549.972432502575,
-   "carry": 23150.103069843317,
-   "freight": 15399.869362659258,
+   "bill": 38823.36751985223,
+   "carry": 23153.903602465067,
+   "freight": 15669.463917387166,
    "unmet": 0,
    "bill_delta": 0.0,
    "carry_delta": 0.0,
@@ -16,74 +16,74 @@
   },
   {
    "step": "W1  + demand correction",
-   "bill": 37627.94467670255,
-   "bill_delta": -922.0277558000234,
-   "carry": 23150.103069843317,
+   "bill": 37767.179360772265,
+   "bill_delta": -1056.1881590799676,
+   "carry": 23153.903602465067,
    "carry_delta": 0.0,
-   "freight": 14477.841606859234,
-   "freight_delta": -922.0277558000234,
+   "freight": 14613.275758307198,
+   "freight_delta": -1056.1881590799676,
    "unmet": 0,
-   "lanes_moved": 8,
-   "tonnes_moved": 146.13630020072821,
+   "lanes_moved": 9,
+   "tonnes_moved": 324.0137995738518,
    "top_moves": [
     {
-     "edge": "west_africa__europe_nw",
+     "edge": "iraq__china",
      "commodity": "crude_oil",
-     "from": 160.5761,
-     "to": 105.10079999999995
-    },
-    {
-     "edge": "iraq__europe_med",
-     "commodity": "crude_oil",
-     "from": 81.76650000000001,
-     "to": 39.52850000000001
-    },
-    {
-     "edge": "saudi_arabia__south_korea",
-     "commodity": "crude_oil",
-     "from": 35.26180040312157,
-     "to": 27.19130030275745
+     "from": 97.93760000000022,
+     "to": 37.39640000000031
     },
     {
      "edge": "saudi_arabia__china",
      "commodity": "crude_oil",
-     "from": 210.38889959687847,
-     "to": 218.45939969724253
+     "from": 147.6289001837511,
+     "to": 208.17009997067711
     },
     {
-     "edge": "russia__japan",
+     "edge": "brazil__europe_nw",
      "commodity": "crude_oil",
-     "from": 221.30949999999996,
-     "to": 229.38000000000002
-    },
-    {
-     "edge": "iraq__china",
-     "commodity": "crude_oil",
-     "from": 34.33774201734154,
-     "to": 26.26724201734156
-    },
-    {
-     "edge": "russia__europe_nw__pipe",
-     "commodity": "crude_oil",
-     "from": 8.070499999999981,
+     "from": 45.242600000000095,
      "to": 0.0
+    },
+    {
+     "edge": "saudi_arabia__saudi_red_sea__pipe",
+     "commodity": "crude_oil",
+     "from": 69.90160000000002,
+     "to": 27.663600000000027
+    },
+    {
+     "edge": "saudi_red_sea__europe_med",
+     "commodity": "crude_oil",
+     "from": 69.90160000000002,
+     "to": 27.663600000000027
     },
     {
      "edge": "japan__south_korea",
      "commodity": "crude_oil",
-     "from": 103.98420000000002,
-     "to": 112.05469999999997
+     "from": 111.12579999999996,
+     "to": 129.42899999999995
+    },
+    {
+     "edge": "russia__europe_nw__pipe",
+     "commodity": "crude_oil",
+     "from": 49.79999999999999,
+     "to": 31.496800000000025
+    },
+    {
+     "edge": "russia__japan",
+     "commodity": "crude_oil",
+     "from": 197.08000000000004,
+     "to": 215.38319999999996
     }
    ]
   },
   {
    "step": "W2  + Europe's stores",
-   "bill": 40666.85052770264,
-   "bill_delta": 3038.9058510000905,
-   "carry": 26189.00892084333,
-   "carry_delta": 3038.905851000014,
-   "freight": 14477.84160685931,
-   "freight_delta": 7.639755494892597e-11,
+   "bill": 40806.08521177236,
+   "bill_delta": 3038.9058510000978,
+   "carry": 26192.809453465074,
+   "carry_delta": 3038.905851000007,
+   "freight": 14613.275758307289,
+   "freight_delta": 9.094947017729282e-11,
    "unmet": 0,
    "lanes_moved": 0,
    "tonnes_moved": 0,
@@ -91,15 +91,15 @@
   },
   {
    "step": "W3  + pipeline ceiling",
-   "bill": 40687.336670902645,
-   "bill_delta": 20.486143200003426,
-   "carry": 26189.00892084333,
+   "bill": 40812.63415200238,
+   "bill_delta": 6.5489402300154325,
+   "carry": 26192.809453465074,
    "carry_delta": 0.0,
-   "freight": 14498.327750059314,
-   "freight_delta": 20.486143200003426,
+   "freight": 14619.824698537304,
+   "freight_delta": 6.5489402300154325,
    "unmet": 0,
-   "lanes_moved": 2,
-   "tonnes_moved": 4.836199999999863,
+   "lanes_moved": 5,
+   "tonnes_moved": 12.090499927826492,
    "top_moves": [
     {
      "edge": "caspian__china__pipe",
@@ -108,10 +108,28 @@
      "to": 17.5
     },
     {
-     "edge": "iraq__china",
+     "edge": "saudi_arabia__saudi_red_sea__pipe",
      "commodity": "crude_oil",
-     "from": 26.26724201734156,
-     "to": 28.685342017341426
+     "from": 27.66360000000003,
+     "to": 25.245500000000035
+    },
+    {
+     "edge": "saudi_red_sea__europe_med",
+     "commodity": "crude_oil",
+     "from": 27.66360000000003,
+     "to": 25.245500000000035
+    },
+    {
+     "edge": "caspian__europe_med__pipe",
+     "commodity": "crude_oil",
+     "from": 36.19650434200399,
+     "to": 38.61460434200398
+    },
+    {
+     "edge": "saudi_arabia__china",
+     "commodity": "crude_oil",
+     "from": 208.17009971601863,
+     "to": 210.58819964384514
     }
    ]
   }
@@ -120,9 +138,9 @@
   "stock_added_mt": 138.1949,
   "carry_per_t_year": 21.99,
   "predicted_bill_rise": 3038.9058509999995,
-  "measured_carry_rise": 3038.905851000014,
-  "residual": 1.4551915228366852e-11,
-  "freight_delta": 7.639755494892597e-11,
+  "measured_carry_rise": 3038.905851000007,
+  "residual": 7.275957614183426e-12,
+  "freight_delta": 9.094947017729282e-11,
   "lanes_moved": 0,
   "verdict": "HOLDS"
  }

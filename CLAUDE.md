@@ -2327,3 +2327,36 @@ where a lane ends changes the ORDINARY year too.** The Red Sea ending made
 an idle pipe carry 158 Mt a year to Europe. After any change to a lane's
 ends, read which lanes run in the undisturbed world, not only the shocks.
 
+## What M101 added (the pipes, their endings and the canal tolls in the dataset — STOPPED for the human)
+
+**The Saudi line ends at `saudi_red_sea` (Yanbu), a place that produces and
+uses nothing; five pipes were added; Canada's crude reaches a tanker only at
+Westridge or from Newfoundland; Suez and Panama charge their published toll
+on crude and grain.** Every figure is read by the builder from
+`data/m99_staging/pipes.json` and `data/m101_staging/tolls.json`. The dataset
+holds 32 nodes, 125 lanes and 7 shared ceilings; `PLACES` in the tests names the node
+that is not an economy.
+
+**A canal toll is `World.canal_tolls`, added to a lane's cost by
+`solver.lane_toll`.** Anything that prices a lane must add it (`e.cost` alone
+is no longer what a tonne pays). LNG's toll is HELD OUT until LNG freight is
+sourced; SUMED's charge is an assumption. Both are the human's choices.
+
+**`Chokepoint.kind` is "strait" or "terminal".** The solver treats them
+alike. The no-saturation checks and the map's red level look at straits only:
+Westridge runs full in the ordinary year (real: 73%), and that is reported in
+DATA_NOTES M101 as a gap.
+
+**What moved** (`snapshots/hardening_m101.json`, 22 of 23): a closed Hormuz
+strands 399 Mt of crude; the foreseen 2026 event strands nobody and the value
+of foresight (48.6 Mt) equals the pre-build again; duration asymmetry 2.8;
+Yanbu ships 25 Mt against a real 38. No gas figure moved.
+
+**Three rules.** (1) **A new World field must be copied in every place a
+World is built, including the test suite's own `_flattened`.** It dropped the
+tolls on the first run and 133 Mt went back through Suez. (2) **A health
+check written for straits will fire on any new shared ceiling.** Decide what
+kind of thing it is before adding it, and fix tools that take "the fullest
+chokepoint" (`m87_probe` did). (3) **Two pipes run full with no shock
+applied** (Iraq-Turkey, Atyrau-Samara). No test looks at pipes; M99's rule
+says that usually means a real cost or route is missing. Open, for the human.

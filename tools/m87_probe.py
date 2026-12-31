@@ -324,7 +324,12 @@ def section_real(out):
     for name, cons in (("no contracts", []), ("japan-only", jpc), ("world-wide", allc)):
         sol, _ = m85.solve_foresight(world, contracted_lp(lp0, cons, {}, "suspend"))
         thru, tot = japan_intake(sol, hz)
-        worst = max(sol.utilizations, key=lambda u: u["utilization"])
+        # M101: straits only. Westridge is one terminal and runs full in an
+        # ordinary year; counting it would make every baseline look unwell.
+        water = {c.id for c in world.chokepoints
+                 if getattr(c, "kind", "strait") == "strait"}
+        worst = max((u for u in sol.utilizations if u["chokepoint"] in water),
+                    key=lambda u: u["utilization"])
         row = {"world": name, "bill": sol.total_cost,
                "cost_of_contracts": sol.total_cost - base_free.total_cost,
                "share_of_bill": (sol.total_cost - base_free.total_cost) / base_free.total_cost,

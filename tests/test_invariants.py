@@ -1290,10 +1290,17 @@ def test_the_2022_reserve_release_direction_holds():
     # crude out of the US (-53.9 on that pipeline), 17.1 of it goes to
     # north-west Europe instead, and West Africa sells Europe 18.2 less.
     # Displaced still equals drawn to 3e-14.
-    assert worst["node"] == "west_africa", (
-        f"the release displaced {worst['node']} hardest, not west_africa. "
-        "M97 measured Canadian crude reaching Europe in its place - a "
-        "different answer means the routing economics moved again.")
+    # RE-PINNED AT M101 (west_africa -> united_states, -13.957 Mt), and
+    # the path is the shortest it has ever been. Canada's crude can no
+    # longer leave by sea beyond its two real outlets, so the Canadian oil
+    # the release keeps out of the US has nowhere else to go: the released
+    # barrels stand in for US wells (-13.96) and for Canadian wells behind
+    # the pipeline (-10.60), and nothing else in the world moves. Displaced
+    # still equals drawn.
+    assert worst["node"] == "united_states", (
+        f"the release displaced {worst['node']} hardest, not united_states. "
+        "M101 measured the release standing in for US and Canadian output "
+        "only - a different answer means the routing economics moved again.")
 
 
 def test_the_2026_timed_backtest_direction_holds():
@@ -3195,9 +3202,13 @@ def test_the_foresight_backtest_direction_holds():
     # plans still differ only in when grain moves and in under half a
     # million tonnes a month of Caspian, West African and Venezuelan crude
     # beside it. 0.001% of the bill.
-    assert abs(s22["value_of_foresight_cost"] - 0.3876) < 5e-3, (
+    # RE-PINNED at M101 (0.3876 -> 0.0065). The reserve now empties in one
+    # month under both calendars (it took two), and the two plans differ
+    # by under a hundredth of a unit. Still zero to every digit that
+    # matters; the reserve and unmet demand are identical, asserted below.
+    assert abs(s22["value_of_foresight_cost"] - 0.0065) < 5e-3, (
         f"2022's value of foresight is {s22['value_of_foresight_cost']:.4f} "
-        "where M97 measured 0.3876, nearly all of it grain timing (1.5318 "
+        "where M101 measured 0.0065 (0.3876 at M97, 1.5318 "
         "at M93, 0.0000 at M70, 0.0578 at M59, 0.0000 at M36). Read which flows and silos differ "
         "between the two calendars before touching this pin.")
     for key in ("unmet_mt", "spr_drawn_mt", "peak_draw_month"):
@@ -3610,10 +3621,14 @@ def test_the_implied_fear_extraction_direction_holds():
     # GONE FLAT: a month longer now leaves the implied fear where it was,
     # to the digit, while a month shorter still raises it. So the last
     # assertion below is "never harder", no longer "strictly easier".
-    for k, expected in (("window_-1_month", 0.15903),
+    #
+    # RE-PINNED AT M101 (window -1: 0.15903 -> 0.16470; base 0.09827 ->
+    # 0.09944, inside its predicted 0.06 to 0.16). The longer window did
+    # not move at all (0.09827), so it sits a hair BELOW the base again.
+    for k, expected in (("window_-1_month", 0.16470),
                         ("window_+1_month", 0.09827)):
         assert abs(mid(k) - expected) < 5e-3, (
-            f"the implied p under {k} moved to {mid(k):.5f}, where M97 "
+            f"the implied p under {k} moved to {mid(k):.5f}, where M101 "
             f"measured {expected:.5f}. M40's window-INsensitivity was "
             "overturned at M57; if it has come back, or moved again, "
             "read DATA_NOTES M57 before touching this pin.")
@@ -5674,9 +5689,16 @@ def test_the_duration_backtest_direction_holds():
     eve = next(r["closing"] for r in twin.stock_levels
                if r["node"] == "united_states" and r["store"] == "spr"
                and r["month"] == 2)
-    assert eve == pytest.approx(spr.capacity, abs=1e-3), (
-        "the US reserve is no longer full on the eve of the true event, so "
-        "a too-long belief may cost only rent again. Read the ratio.")
+    # READ AT M101, as the message this assertion carried asked. It said
+    # the reserve was FULL on the eve of the true event (97.41 Mt), which
+    # was M97's reason a too-long belief strands people. With 41 Mt a year
+    # more oil able to leave the Gulf without the strait, the foreseen plan
+    # fills it to 92.05 and leaves room. A too-long belief still strands
+    # people (4.83 Mt, from 8.83) and the ratio is 2.8 to 1 (from 1.7), so
+    # "both mistakes strand people" stands and is asserted just below; the
+    # full reserve is no longer the reason. Why it still strands is not
+    # measured.
+    assert eve <= spr.capacity + 1e-6
     already = sum(s["volume"] for s in twin.period_shortages)
     assert short[5] > short[7] > already + 1.0
     cases = rec["sensitivity"]["cases"]
@@ -5706,7 +5728,13 @@ def test_the_duration_backtest_direction_holds():
     assert rec["spr_2022"]["largest_regret"] < 0.01 * live[5]
     ex = rec["exchange_rate"]
     ratios = ex["cost_ratio_continuation_over_onset_by_months_lost"]
-    assert ex["admits_one_number"] is True
+    # READ AT M101: False again (it was True at M97, False before). A
+    # month of continuation warning is worth 0.98 of a month of onset
+    # warning read at one month and 0.77 read at two: spread 1.28. So
+    # "about the same per month" holds at one month only, and the shape is
+    # the finding once more, as M67 first said.
+    assert ex["admits_one_number"] is False
+    assert 0.5 < min(ratios.values()) and max(ratios.values()) < 1.05
     assert max(ratios.values()) / min(ratios.values()) == pytest.approx(
         ex["ratio_spread_across_read_points"])
     assert rec["sensitivity"]["sign_flips"] == ["window_+1_month"]
@@ -6260,7 +6288,11 @@ def test_the_risk_scorecard_direction_holds():
         assert r["seam_lng"] <= worst + 1e-3, (
             f"at l={r['l']} the dread stores {r['seam_lng']:.4f}, more "
             f"than foresight of the longest duration, {worst:.4f}")
-        if r["l"] >= 0.25:
+        # RE-READ AT M101: by l = 0.5, not 0.25. With the missing pipes in,
+        # the six-month future strands nobody (it was 1.54 Mt short), so a
+        # quarter weight buys 10.47 Mt, which is M86.5's reading again; a
+        # half weight buys 13.09, past foresight of the event itself.
+        if r["l"] >= 0.5:
             assert r["seam_lng"] >= fore - 1e-3, (
                 f"at l={r['l']} the seam is {r['seam_lng']:.4f}, under the "
                 f"foresight pre-build {fore:.4f} M60 measured")
@@ -6520,34 +6552,34 @@ def test_the_lng_slack_is_the_sourced_spare_and_nothing_else():
             assert c["basis"] in ("observed_peak", "nominal"), (nid, country)
 
 
-def test_the_m97_round_record_still_describes_this_world():
-    """THE M64 LESSON, applied to the round's own record. `hardening_m97.json`
-    stores each headline's value after the M97 round. If a later round
-    moves a scorecard and nobody re-runs `tools/m97_rerun.py`, the record
+def test_the_m101_round_record_still_describes_this_world():
+    """THE M64 LESSON, applied to the round's own record. `hardening_m101.json`
+    stores each headline's value after the M101 round. If a later round
+    moves a scorecard and nobody re-runs `tools/m101_rerun.py`, the record
     would go stale in place. It solves nothing, so this is cheap: every
     stored "after" must equal what the live scorecard says now.
 
     (M84's, M86's and M93's records are history and live in snapshots/pre_m86/,
-    pre_m93/ and pre_m97/, as their own tests said they should.)
+    pre_m93/ and pre_m101/, as their own tests said they should.)
 
     If this fires after a NEW data round, that is expected: archive this
     record under the new round's folder and point this test at the new one.
     Do not regenerate it to make it pass.
     """
     sys.path.insert(0, str(ROOT / "tools"))
-    import m97_rerun
-    stored = json.loads((ROOT / "snapshots" / "hardening_m97.json")
+    import m101_rerun
+    stored = json.loads((ROOT / "snapshots" / "hardening_m101.json")
                         .read_text(encoding="utf-8"))
     by_name = {r["headline"]: r for r in stored["rows"]}
-    for name, fname, read, _prediction, _test in m97_rerun.ROWS:
+    for name, fname, read, _prediction, _test in m101_rerun.ROWS:
         live = read(json.loads((ROOT / "snapshots" / fname)
                                .read_text(encoding="utf-8")))
         assert by_name[name]["after"] == pytest.approx(live, rel=1e-9, abs=1e-12), (
-            f"hardening_m97.json says {name!r} is {by_name[name]['after']} "
+            f"hardening_m101.json says {name!r} is {by_name[name]['after']} "
             f"but snapshots/{fname} now says {live}")
-    assert stored["wrong"] == m97_rerun.KNOWN_WRONG, (
-        "the M97 record's score changed; the rows that missed their "
-        f"prediction were {m97_rerun.KNOWN_WRONG}")
+    assert stored["wrong"] == m101_rerun.KNOWN_WRONG, (
+        "the M101 record's score changed; the rows that missed their "
+        f"prediction were {m101_rerun.KNOWN_WRONG}")
 
 
 def test_the_holder_probe_record_still_describes_this_world():
@@ -6571,7 +6603,11 @@ def test_the_holder_probe_record_still_describes_this_world():
         assert c["address"] == "tie", (
             f"japan's tank is no longer a tie under {c['rule']}: the address "
             f"has become determinate. That is a finding, not a failure to fix.")
-        assert c["japan_seam_mt"] < 0.5
+        # M101: the level is NOT asserted any more (it was "< 0.5"). One
+        # cell left 0.697 Mt in the tank and capping it costs -1e-11: a
+        # tie-break outcome. M84's rule: score what the restriction costs,
+        # never the level the solver happened to leave.
+        assert abs(c["japan_cap_penalty"]) < 1e-6
     floors = {r["floor"]: r for r in rec["hedge"]["floors"]}
     # M97: one cargo costs 0.003 where it was free, and the feared event now
     # leaves people short (8.33 Mt), so the stock a floor adds or displaces
@@ -6587,7 +6623,9 @@ def test_the_holder_probe_record_still_describes_this_world():
     # predictions on a new world, not a new experiment.
     # M97: 3 -> 5. Predictions 4 and 5 hold again: the strict lane rule
     # strands 11.4 Mt under foresight, where M86.5's world had none to strand.
-    assert rec["held"] == 5 and rec["scored"] == 8
+    # M101: 5 -> 4. Prediction 4 asked for more than 5 Mt stranded by the
+    # strict lane rule; with the missing pipes in it strands 4.50.
+    assert rec["held"] == 4 and rec["scored"] == 8
 
 
 def test_the_exposure_probe_record_still_describes_this_world():
@@ -6643,7 +6681,10 @@ def test_the_exposure_probe_record_still_describes_this_world():
     assert all(a[1] <= b[1] + 1e-9 for a, b in zip(floors, floors[1:])), floors
     assert caps[0][1] > 0.1 and abs(caps[-1][1]) < 1e-3 and floors[-1][1] > 1.0
     assert 0.5 < held < 0.5 * rec["setup"]["seam_target_mt"]
-    assert rec["held"] == 5 and rec["scored"] == 8
+    # M101: 5 -> 6. Prediction 7 (a foreseen closure leaves under 1 Mt
+    # unserved on the contracted world) holds again; it missed at M97 by
+    # the 1.54 Mt of crude that foresight no longer strands.
+    assert rec["held"] == 6 and rec["scored"] == 8
 
 
 def test_the_exposure_why_record_still_says_two_futures():
@@ -6666,11 +6707,21 @@ def test_the_exposure_why_record_still_says_two_futures():
     # M97: a stock budget now has something to strand. Every tonne of LNG
     # the budget forbids is a tonne unserved (M26's identity), and even so
     # the tank is still a tie.
+    #
+    # RESTATED AT M101: foresight strands nobody again, so the first
+    # tonnes a budget takes away cost no supply (11.62 down to 6.26 Mt is
+    # free of shortage). Below that the identity is back, tonne for tonne,
+    # so it is asserted between the rows that ARE short.
     rows = rec["B_foresight_on_a_budget"]
-    full = max(rows, key=lambda r: r["world_lng_seam_mt"])
+    short = sorted((r for r in rows if r["unmet_mt"] > 1e-6),
+                   key=lambda r: r["world_lng_seam_mt"])
+    assert len(short) >= 2, "no two budget rows go short; nothing to check"
+    for r in short[:-1]:
+        assert r["unmet_mt"] - short[-1]["unmet_mt"] == pytest.approx(
+            short[-1]["world_lng_seam_mt"] - r["world_lng_seam_mt"], abs=1e-6)
     for r in rows:
-        assert r["unmet_mt"] - full["unmet_mt"] == pytest.approx(
-            full["world_lng_seam_mt"] - r["world_lng_seam_mt"], abs=1e-6)
+        if r["unmet_mt"] <= 1e-6:
+            assert r["world_lng_seam_mt"] > short[-1]["world_lng_seam_mt"]
     sweep = rec["A_fear_sweep"]
     pinned = [r for r in sweep if r["japan_cap_penalty"] > 1e-3]
     assert len(pinned) >= 6

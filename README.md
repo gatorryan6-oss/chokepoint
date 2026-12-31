@@ -7,10 +7,13 @@ and read the damage.**
 ![The baseline world: flows of crude oil, LNG and grain between 31 regions, on a navy map with a report and a console](docs/img/atlas-baseline.png)
 
 The world is a graph. Thirty-one regions produce and consume three
-commodities. One hundred and nine shipping lanes and pipelines connect
-them, each with a real capacity and a cost. Six maritime chokepoints
-(Hormuz, Suez, Malacca, Panama, Bab el-Mandeb, the Bosphorus) sit on top
-as shared ceilings. The engine finds the minimum-cost way to meet world
+commodities. One hundred and twenty-five shipping lanes and pipelines
+connect them, each with a real capacity and a cost. Six maritime
+chokepoints (Hormuz, Suez, Malacca, Panama, Bab el-Mandeb, the Bosphorus)
+sit on top as shared ceilings, and the two canals charge their published
+toll. Pipelines end where they really end: the Saudi bypass of Hormuz
+comes out on the Red Sea, so its oil still has a strait or a canal to
+pass. The engine finds the minimum-cost way to meet world
 demand, which gives a baseline: who ships what to whom, through where,
 at what delivered cost.
 
@@ -19,7 +22,7 @@ merely *fear* a closure at some probability. It re-solves and reports
 the difference: what reroutes, whose costs rise, who goes short, which
 chokepoint fills up next.
 
-![The same world with the Suez Canal closed: Suez marked SHUT in red, emptied lanes dotted, the bill up 0.9%](docs/img/atlas-suez-closed.png)
+![The same world with the Suez Canal closed: Suez marked SHUT in red, emptied lanes dotted, the bill up 0.3%](docs/img/atlas-suez-closed.png)
 
 Think of it as fault injection at planetary scale.
 
@@ -123,7 +126,7 @@ read from the committed scorecards in [`snapshots/`](snapshots/), and a
 test fails if this page and those files ever disagree.
 
 - **It reproduces the 2026 Hormuz disruption in direction, and roughly
-  in size.** Crude through the strait falls 76.2% in the contested
+  in size.** Crude through the strait falls 74.6% in the contested
   months against an observed 77.3%. That match is partly by construction,
   because the strait's ceiling is taken from the same event. LNG falls
   100.0% against an observed 93.2%: the model squeezes it out entirely
@@ -133,14 +136,14 @@ test fails if this page and those files ever disagree.
   reserve does not change how much crosses. It changes which cargo
   crosses.
 - **The value of foresight is the stock built in advance.** Losing all
-  warning of that event leaves an extra 53.9 Mt of demand unserved. A
-  forewarned world serves all but 1.5 Mt, out of stock built ahead.
-- **Being wrong about duration costs either way, about 2 to 1.** Believing
-  a shock will end a month too early costs nearly twice what believing it
-  will end a month too late does, and both leave people short. Too long is
-  cheap only while the reserve has room to store more. Earlier data left
-  it room, and put this at 18 to 1.
-- **The observed winter stock implies a fear of about 9.8%.** That is
+  warning of that event leaves 48.6 Mt of demand unserved. A forewarned
+  world serves everyone, out of exactly that much stock built ahead.
+- **Being wrong about duration costs either way, about 3 to 1.** Believing
+  a shock will end a month too early costs nearly three times what
+  believing it will end a month too late does, and both leave people
+  short. The ratio has moved with every correction to the oil data (18 to
+  1, then 2 to 1), so read it as a direction, not a constant.
+- **The observed winter stock implies a fear of about 9.9%.** That is
   the probability of disruption at which a hedging planner holds, across
   the world, the winter LNG stock Japan was observed to hold. It is an
   implied volatility, not a hazard
@@ -148,8 +151,9 @@ test fails if this page and those files ever disagree.
   aversion: the two are provably the same number relabelled.
 - **A planner who dreads the tail stocks up for the worst case it can
   see.** Give the same planner three possible durations and a quarter
-  weight on the worst outcomes, and it stores 11.6 Mt of LNG, as much as
-  perfect foresight of the event itself. At full weight it stores 15.0,
+  weight on the worst outcomes, and it stores 10.5 Mt of LNG, most of the
+  11.6 that perfect foresight of the event itself stores; at a half weight
+  it stores more than that. At full weight it stores 15.0,
   which is what foresight of the longest duration would have stored.
 - **Letting each nation hold its own reserve costs about 0.1% of the
   bill.** On the current data the cost is tank rent and freight, and
@@ -186,6 +190,11 @@ The model is stylised on purpose, and the notes say where.
   "above or below the farm price", and it can dip below zero before a
   harvest, by no more than the rent still owed on stored grain. A test
   holds it to that.
+- **One freight rate for every cargo.** A tonne of gas pays what a tonne
+  of oil pays per kilometre, which is too cheap for gas. That is why the
+  canal toll is charged on oil and grain only: at the real toll, gas left
+  Suez entirely. Canada's one Pacific oil terminal also runs full in the
+  model's ordinary year, where the real one ran at about three quarters.
 - **Three commodities, thirty-one regions.** Refined products,
   containers and most countries are not here.
 - **The map is a schematic.** Regions sit where they read clearly, and
@@ -199,7 +208,7 @@ The model is stylised on purpose, and the notes say where.
 | Path | What it is |
 |---|---|
 | `engine/` | The headless solver: `load`, `solve`, `apply`, `diff` and the knowledge modes. Never imports Flask. |
-| `data/world.json` | The dataset: regions, lanes, chokepoints, stores, tranches and a registry of 100 sources. |
+| `data/world.json` | The dataset: regions, lanes, chokepoints, stores, tranches and a registry of 114 sources. |
 | `scenarios/` | Fifteen saved shocks, from a closed canal to the 2022 and 2026 backtests. |
 | `app.py`, `mapview.py`, `templates/`, `static/` | The map page. Server-rendered SVG; the browser computes nothing. |
 | `tools/` | Probes, backtests and sweeps. Each one regenerates a scorecard. |

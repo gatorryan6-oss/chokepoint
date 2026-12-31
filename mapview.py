@@ -767,7 +767,8 @@ def month_chokepoints(world, sol, base_cps, util_rows, closed_ids=()):
             congestion_rent=round(u["congestion_rent"], 4),
             closed=closed,
             level=("closed" if closed else
-                   "high" if u["utilization"] >= 0.8 else
+                   "high" if u["utilization"] >= 0.8
+                   and cp.get("kind", "strait") == "strait" else
                    "mid" if u["utilization"] >= 0.5 else "low"),
         ))
     return out

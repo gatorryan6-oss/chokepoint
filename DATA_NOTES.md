@@ -9883,3 +9883,52 @@ four new pipes (1,500, 700, 970 and 1,000 km, map estimates, as the eight
 existing pipes' lengths are), and SUMED's cost (set equal to the canal lane
 beside it). Sea distances from Yanbu are searoute 1.6.0's.
 
+## M101 — the pipes, the Red Sea ending and the canal tolls (in the dataset)
+
+**Sources.** Every ceiling is read by `tools/build_world.py` from
+`data/m99_staging/pipes.json`; every toll from `data/m101_staging/tolls.json`
+(worked out by `tools/m101_tolls.py` from the Suez Canal Authority's Circular
+7/2023 and the Panama Canal Authority's 2025 tariff, both fetched). The
+eleven M99 sources first read as search excerpts were fetched whole at M100.5
+(`data/m101_staging/hunt.json`). Yanbu's position (24.0894 N, 38.0619 E) was
+fetched from Wikipedia's Yanbu article on 2026-12-31. Pipe lengths: Saudi
+East-West 1,200 km, SUMED 320, CPC 1,511, Iraq-Turkey 986, Goreh-Jask "more
+than 1,000" (carried as 1,000), all fetched. **Atyrau-Samara's 700 km is NOT
+sourced**: the page did not load, and the figure stays labelled recollection.
+
+**The rule for a ceiling** (the human's, M99): the usable figure where a
+source gives one below the rated figure, else the rated one. So the Saudi
+line is Yanbu's loading capacity (4.5 million b/d), not the pipe's 5 to 7;
+Iraq-Turkey is the best year it ever carried; Goreh-Jask is the EIA's
+effective capacity.
+
+**Three things here are assumptions, and say so in the file.**
+1. SUMED is charged the canal's crude toll. Its real tariff is not public.
+   With no charge it carried 124 Mt in the probe, as the free way round a
+   tolled canal.
+2. LNG pays no canal toll. The published toll works out at 11.67 a tonne at
+   Suez and 9.01 at Panama and is staged, not charged, because the model
+   charges every cargo one freight rate per kilometre and that rate is too
+   cheap for LNG. Charged, it took all 12.4 Mt of Qatari gas out of the canal.
+3. The toll is for a loaded ship of one stated size per cargo. Pilotage,
+   tugs, the empty return and the 2026 surcharge rises are not charged.
+
+**The model against 2025, ordinary year (Mt).** These are gaps, reported and
+not tuned.
+
+| route | model | real 2025 | ceiling |
+|---|---|---|---|
+| Yanbu exports | 25.2 | 37.8 | 224.1 |
+| CPC | 38.6 | 64.8 | 72.5 |
+| Baku-Ceyhan | 11.2 | 28.2 | 50.0 |
+| Iraq-Turkey | 26.5 | 2.7 | 26.5 |
+| Atyrau-Samara | 17.5 | 11.1 | 17.5 |
+| Georgian corridor | 19.0 | about 0 | 19.3 |
+| Westridge | 31.4 | 22.9 | 31.4 |
+
+Iraq-Turkey, Atyrau-Samara and Westridge run full with no shock applied.
+Westridge is held as a shared ceiling of kind `terminal`, and the tests that
+forbid a full strait in the ordinary year look at straits only.
+
+**Not found or not done**: an LNG freight rate; SUMED's tariff; why Panama
+carries nothing in the ordinary year; a source for Atyrau-Samara's length.

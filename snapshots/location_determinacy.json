@@ -11,8 +11,8 @@
    "what": "THE UNDISTURBED BASELINE, month 1 \u2014 the reference every diff is measured against",
    "through": 1,
    "bisect": 12,
-   "seconds": 62.6,
-   "reference_cost": 40687.336670902645,
+   "seconds": 158.9,
+   "reference_cost": 40812.63415200238,
    "census": {
     "cost": 23,
     "physics": 18
@@ -34,10 +34,10 @@
       56.4071
      ],
      "step": 2.0500400000000027,
-     "penalty": 3.756698299999698,
+     "penalty": 4.191064787330106,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 2.0500 Mt more costs 3.756698"
+     "why": "holding 2.0500 Mt more costs 4.191065"
     },
     {
      "node": "united_states",
@@ -67,15 +67,15 @@
      "capacity": 383.542,
      "natural_floor": 0.0,
      "headroom": 383.542,
-     "held_floor": 306.4102180236949,
+     "held_floor": 305.5300136816909,
      "held_path": [
-      306.410218
+      305.530014
      ],
      "step": 19.177099999999996,
-     "penalty": 157.87414816804085,
+     "penalty": 145.35571227865876,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 19.1771 Mt more costs 157.874148"
+     "why": "holding 19.1771 Mt more costs 145.355712"
     },
     {
      "node": "canada",
@@ -86,15 +86,15 @@
      "capacity": 44.0901,
      "natural_floor": 0.0,
      "headroom": 44.0901,
-     "held_floor": 31.03574030963847,
+     "held_floor": 32.009277984975796,
      "held_path": [
-      31.03574
+      32.009278
      ],
      "step": 2.2045049999999975,
-     "penalty": 2.139192937509506,
+     "penalty": 2.0086971361743053,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 2.2045 Mt more costs 2.139193"
+     "why": "holding 2.2045 Mt more costs 2.008697"
     },
     {
      "node": "mexico",
@@ -110,7 +110,7 @@
       0.0
      ],
      "step": 0.02312,
-     "penalty": 0.42897725067450665,
+     "penalty": 0.42897725065995473,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0231 Mt more costs 0.428977"
@@ -148,7 +148,7 @@
       0.0
      ],
      "step": 0.037145000000000004,
-     "penalty": 0.6409060208388837,
+     "penalty": 0.6409060208243318,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0371 Mt more costs 0.640906"
@@ -186,7 +186,7 @@
       0.0
      ],
      "step": 0.002625,
-     "penalty": 0.04529218751122244,
+     "penalty": 0.04529218749667052,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0026 Mt more costs 0.045292"
@@ -395,7 +395,7 @@
       17.416667
      ],
      "step": 1.0599999999999987,
-     "penalty": 0.5649979111476569,
+     "penalty": 0.564997911118553,
      "determinate": true,
      "basis": "cost",
      "why": "holding 1.0600 Mt more costs 0.564998"
@@ -409,15 +409,15 @@
      "capacity": 45.55,
      "natural_floor": 0.0,
      "headroom": 45.55,
-     "held_floor": 32.73166666666667,
+     "held_floor": 33.22666875553271,
      "held_path": [
-      32.731667
+      33.226669
      ],
-     "step": 2.2775000000000034,
-     "penalty": 1.7824979111319408,
+     "step": 2.2774999999999963,
+     "penalty": 2.2774999999965075,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 2.2775 Mt more costs 1.782498"
+     "why": "holding 2.2775 Mt more costs 2.277500"
     },
     {
      "node": "caspian",
@@ -433,10 +433,10 @@
       13.81475
      ],
      "step": 0.9733999999999998,
-     "penalty": 3.0522014954913175,
+     "penalty": 0.8745283514435869,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 0.9734 Mt more costs 3.052201"
+     "why": "holding 0.9734 Mt more costs 0.874528"
     },
     {
      "node": "turkey",
@@ -471,7 +471,7 @@
       0.0
      ],
      "step": 0.022155,
-     "penalty": 0.2768193400115706,
+     "penalty": 0.2768193399970187,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0222 Mt more costs 0.276819"
@@ -599,15 +599,15 @@
      "capacity": 53.414,
      "natural_floor": 0.0,
      "headroom": 53.414,
-     "held_floor": 24.348028748592192,
+     "held_floor": 23.853026659726154,
      "held_path": [
-      24.348029
+      23.853027
      ],
      "step": 2.6707,
-     "penalty": 5.8691124316246714,
+     "penalty": 5.090073440274864,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 2.6707 Mt more costs 5.869112"
+     "why": "holding 2.6707 Mt more costs 5.090073"
     },
     {
      "node": "india",
@@ -699,7 +699,7 @@
       0.0
      ],
      "step": 0.59174,
-     "penalty": 6.5168128953373525,
+     "penalty": 6.516812895322801,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.5917 Mt more costs 6.516813"
@@ -737,7 +737,7 @@
       0.0
      ],
      "step": 0.41954,
-     "penalty": 4.620380035339622,
+     "penalty": 4.62038003532507,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.4195 Mt more costs 4.620380"
@@ -775,7 +775,7 @@
       1.09726
      ],
      "step": 0.25845698630136993,
-     "penalty": 2.8463781749014743,
+     "penalty": 2.8463781748869224,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.2585 Mt more costs 2.846378"
@@ -794,7 +794,7 @@
       0.0
      ],
      "step": 0.08422,
-     "penalty": 0.9275120526726823,
+     "penalty": 0.9275120526581304,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0842 Mt more costs 0.927512"
@@ -805,8 +805,8 @@
    "what": "THE 2026 TIMED SHOCK at the SEAM (months 1-2) \u2014 the world M40's and M48's retired claim was made about",
    "through": 2,
    "bisect": 12,
-   "seconds": 298.4,
-   "reference_cost": 43758.922546472604,
+   "seconds": 287.5,
+   "reference_cost": 43124.73338514224,
    "census": {
     "cost": 15,
     "physics": 18,
@@ -824,16 +824,16 @@
      "capacity": 97.4079,
      "natural_floor": 56.4071,
      "headroom": 41.0008,
-     "held_floor": 75.23078333333332,
+     "held_floor": 73.64092873333325,
      "held_path": [
-      75.230783,
-      97.4079
+      73.640929,
+      92.048254
      ],
      "step": 2.0500399999999956,
-     "penalty": 2.990743841670337,
+     "penalty": 6.586882706178585,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 2.0500 Mt more costs 2.990744"
+     "why": "holding 2.0500 Mt more costs 6.586883"
     },
     {
      "node": "united_states",
@@ -864,16 +864,16 @@
      "capacity": 383.542,
      "natural_floor": 0.0,
      "headroom": 383.542,
-     "held_floor": 269.62838469036154,
+     "held_floor": 268.4681803483576,
      "held_path": [
-      306.410218,
-      269.628385
+      305.250014,
+      268.46818
      ],
      "step": 19.177099999999996,
-     "penalty": 79.95692835278169,
+     "penalty": 74.95283291713713,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 19.1771 Mt more costs 79.956928"
+     "why": "holding 19.1771 Mt more costs 74.952833"
     },
     {
      "node": "canada",
@@ -884,16 +884,16 @@
      "capacity": 44.0901,
      "natural_floor": 0.0,
      "headroom": 44.0901,
-     "held_floor": 22.070965309638467,
+     "held_floor": 23.4178363183091,
      "held_path": [
-      31.03574,
-      22.070965
+      32.289278,
+      23.417836
      ],
      "step": 2.204505000000001,
-     "penalty": 2.112205604178598,
+     "penalty": 1.804473166434036,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 2.2045 Mt more costs 2.112206"
+     "why": "holding 2.2045 Mt more costs 1.804473"
     },
     {
      "node": "mexico",
@@ -910,7 +910,7 @@
       0.0
      ],
      "step": 0.02312,
-     "penalty": 0.027233047992922366,
+     "penalty": 0.027233048000198323,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0231 Mt more costs 0.027233"
@@ -950,7 +950,7 @@
       0.4975
      ],
      "step": 0.037145000000000004,
-     "penalty": 0.04375309549504891,
+     "penalty": 0.04375309550232487,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0371 Mt more costs 0.043753"
@@ -970,7 +970,7 @@
       4.25
      ],
      "step": 1.5808800000000005,
-     "penalty": 2.4198134940088494,
+     "penalty": 2.4198134940015734,
      "determinate": true,
      "basis": "cost",
      "why": "holding 1.5809 Mt more costs 2.419813"
@@ -990,7 +990,7 @@
       0.0525
      ],
      "step": 0.002625,
-     "penalty": 0.0030919874989194795,
+     "penalty": 0.003091987506195437,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0026 Mt more costs 0.003092"
@@ -1130,7 +1130,7 @@
       0.566915
      ],
      "step": 0.109065,
-     "penalty": 0.0023012715100776404,
+     "penalty": 0.002301271495525725,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.1091 Mt more costs 0.002301"
@@ -1190,7 +1190,7 @@
       0.0
      ],
      "step": 0.043995000000000006,
-     "penalty": 0.05182171051274054,
+     "penalty": 0.05182171050546458,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.0440 Mt more costs 0.051822"
@@ -1210,7 +1210,7 @@
       16.133333
      ],
      "step": 1.0599999999999987,
-     "penalty": 4.3655745685100555e-11,
+     "penalty": 7.275957614183426e-12,
      "determinate": false,
      "basis": "tie",
      "why": "holding 1.0600 Mt more is FREE, so this level is the tie-break's, not a result",
@@ -1228,16 +1228,16 @@
      "capacity": 45.55,
      "natural_floor": 0.0,
      "headroom": 45.55,
-     "held_floor": 28.373333333333335,
+     "held_floor": 29.530745506253357,
      "held_path": [
-      32.731667,
-      28.373333
+      33.226669,
+      29.530746
      ],
      "step": 2.2775,
-     "penalty": 1.120087827090174,
+     "penalty": 2.2774999999892316,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 2.2775 Mt more costs 1.120088"
+     "why": "holding 2.2775 Mt more costs 2.277500"
     },
     {
      "node": "caspian",
@@ -1248,16 +1248,16 @@
      "capacity": 19.468,
      "natural_floor": 0.0,
      "headroom": 19.468,
-     "held_floor": 11.3825,
+     "held_floor": 12.355895657995998,
      "held_path": [
       13.81475,
-      11.3825
+      12.355896
      ],
      "step": 0.9733999999999998,
-     "penalty": 1.6129074573836988,
+     "penalty": 1.0071075227460824,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 0.9734 Mt more costs 1.612907"
+     "why": "holding 0.9734 Mt more costs 1.007108"
     },
     {
      "node": "turkey",
@@ -1294,7 +1294,7 @@
       0.0
      ],
      "step": 0.022155,
-     "penalty": 1.4551915228366852e-11,
+     "penalty": 0.0,
      "determinate": false,
      "basis": "tie",
      "why": "holding 0.0222 Mt more is FREE, so this level is the tie-break's, not a result",
@@ -1378,7 +1378,7 @@
       0.0
      ],
      "step": 0.057265,
-     "penalty": -1.4551915228366852e-11,
+     "penalty": -7.275957614183426e-12,
      "determinate": false,
      "basis": "tie",
      "why": "holding 0.0573 Mt more is FREE, so this level is the tie-break's, not a result",
@@ -1420,16 +1420,16 @@
      "capacity": 5.33,
      "natural_floor": 2.9195,
      "headroom": 2.4105,
-     "held_floor": 3.3374833333333394,
+     "held_floor": 2.9195,
      "held_path": [
-      3.337483,
+      2.9195,
       5.33
      ],
      "step": 0.12052499999999977,
-     "penalty": 0.031372657511383295,
+     "penalty": 0.22086206250241958,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 0.1205 Mt more costs 0.031373"
+     "why": "holding 0.1205 Mt more costs 0.220862"
     },
     {
      "node": "india",
@@ -1440,16 +1440,16 @@
      "capacity": 53.414,
      "natural_floor": 0.0,
      "headroom": 53.414,
-     "held_floor": 21.400465492372334,
+     "held_floor": 20.24305331945231,
      "held_path": [
-      24.348029,
-      21.400465
+      23.853027,
+      20.243053
      ],
      "step": 2.6707,
-     "penalty": 7.036615607328713,
+     "penalty": 4.609852385692648,
      "determinate": true,
      "basis": "cost",
-     "why": "holding 2.6707 Mt more costs 7.036616"
+     "why": "holding 2.6707 Mt more costs 4.609852"
     },
     {
      "node": "india",
@@ -1550,7 +1550,7 @@
       7.716153
      ],
      "step": 0.5917399999999997,
-     "penalty": 0.6806614986708155,
+     "penalty": 0.6806614986635395,
      "determinate": true,
      "basis": "cost",
      "why": "holding 0.5917 Mt more costs 0.680661"
@@ -1634,7 +1634,7 @@
       1.09726
      ],
      "step": 0.25845698630136993,
-     "penalty": -1.4551915228366852e-11,
+     "penalty": -7.275957614183426e-12,
      "determinate": false,
      "basis": "tie",
      "why": "holding 0.2585 Mt more is FREE, so this level is the tie-break's, not a result",
@@ -1658,7 +1658,7 @@
       0.0
      ],
      "step": 0.08422,
-     "penalty": 1.4551915228366852e-11,
+     "penalty": 0.0,
      "determinate": false,
      "basis": "tie",
      "why": "holding 0.0842 Mt more is FREE, so this level is the tie-break's, not a result",

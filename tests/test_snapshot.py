@@ -65,8 +65,10 @@ def test_snapshot_is_json_serialisable(base):
 def test_meta_records_which_dataset_was_solved(base):
     assert base["meta"]["world_sha256"]
     assert len(base["meta"]["world_sha256"]) == 64
-    assert base["meta"]["edges"] == 109
-    assert base["meta"]["chokepoints"] == 6
+    # M101: 125 lanes (16 added: eight out of Yanbu, five pipes, three
+    # Canadian crude lanes) and a seventh shared ceiling, Westridge.
+    assert base["meta"]["edges"] == 125
+    assert base["meta"]["chokepoints"] == 7
 
 
 def test_price_records_keep_the_determinate_flag(base):
