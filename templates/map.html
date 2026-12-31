@@ -29,7 +29,7 @@ carrying its provenance. -->
     <h1>Chokepoint <span class="dim">· world trade network</span></h1>
     <p class="sub">The world in {{ vm.meta.baseline_year }}:
       {{ vm.meta.n_nodes }} regions, {{ vm.meta.n_edges }} lanes,
-      {{ vm.meta.n_chokepoints }} chokepoints,
+      {{ vm.meta.n_chokepoints }} chokepoints{% if vm.meta.n_terminals %} and {{ vm.meta.n_terminals }} export terminal{% endif %},
       {{ "Mt a year" if vm.meta.unit == "Mt_per_year"
          else vm.meta.unit }}</p>
   </div>
@@ -89,7 +89,7 @@ carrying its provenance. -->
       <p>This is the cheapest way to satisfy the world's demand for crude
         oil, LNG and grain — one minimum-cost flow across
         {{ vm.meta.n_edges }} lanes, squeezed through
-        {{ vm.meta.n_chokepoints }} chokepoints.</p>
+        {{ vm.meta.n_chokepoints }} chokepoints{% if vm.meta.n_terminals %} and {{ vm.meta.n_terminals }} export terminal{% endif %}.</p>
       <p>Click any <strong>region</strong> for its balance sheet —
         production, consumption, imports by route, and its price proxy.
         Click a <strong>chokepoint tag</strong> for how full it is and

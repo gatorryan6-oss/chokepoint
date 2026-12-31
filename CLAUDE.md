@@ -2360,3 +2360,16 @@ kind of thing it is before adding it, and fix tools that take "the fullest
 chokepoint" (`m87_probe` did). (3) **Two pipes run full with no shock
 applied** (Iraq-Turkey, Atyrau-Samara). No test looks at pipes; M99's rule
 says that usually means a real cost or route is missing. Open, for the human.
+
+## What M102 added (what the pipes now say; PHASE 22 COMPLETE)
+
+**Held**: every identity, and every gas figure. **Changed**: a closed Hormuz
+strands 399 Mt of crude; the Saudi bypass oil sails east through Bab
+el-Mandeb; the foreseen 2026 event strands nobody; duration mistakes are 2.8
+to 1; Suez runs at 18% in an ordinary year. The list with reasons is in
+`BUILDLOG.md` M102.
+
+**Rule.** The page header counts regions (nodes that produce or use
+something) and straits; a place or a terminal is named beside them, never
+counted among them. `meta.n_nodes`, `n_chokepoints`, `n_terminals` in
+`mapview.py`.

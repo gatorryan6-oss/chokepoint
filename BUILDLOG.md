@@ -18,6 +18,10 @@ Entry format:
 
 ## Current state
 
+- **M102 IS DONE (2026-12-31): PHASE 22 COMPLETE. STOPPED for the human.**
+  Both Hormuz scenarios driven on the live page to the digit; the list of
+  what held and what changed is in the M102 entry. M101 is pushed
+  (24160f5); M102 is committed locally and not pushed.
 - **M101 IS DONE (2026-12-31): the pipes, their real endings and the canal
   tolls are in the dataset. STOPPED for the human.** After "1. a 2. a 3. a"
   (SUMED pays the canal's crude toll as an assumption; the LNG toll held
@@ -9544,3 +9548,47 @@ learned in March 78,384.4 and 55.5 Mt.
   re-hunted.
 - Open bugs: none known.
 - Verification: suite 399 passed, 0 failed, 5 skipped (404 tests, by `tools/run_suite.py`); `verify.py --restart` PASS; all 24 scorecard tools regenerated.
+
+## 2026-12-31 — M102: what the pipes now say (PHASE 22 COMPLETE)
+
+- Shipped: the page header counts 31 regions, 6 chokepoints and 1 export
+  terminal (it said 32 and 7); `n_terminals` in the view model; a README
+  paragraph on the bypass; both plates recaptured;
+  `test_the_header_counts_regions_and_straits_not_places`.
+- Driven live (port 5087, zero console errors), page against CLI:
+  `hormuz_closed` 433,548.3 and 463.7 Mt unmet on both; Hormuz SHUT, Bab
+  el-Mandeb 48%, Malacca 14%; the Saudi line 224.08, UAE 89.63, Iraq-Turkey
+  26.48, Goreh-Jask 14.94, all at their ceilings. `hormuz_2026_timed`
+  43,124.7, unmet none, chips naming months 3-6 and "authorise 23.5 Mt".
+- WHAT HELD: the strait's ceiling pins the total and storage picks the mix;
+  a release is worth its own volume; value of foresight equals the
+  pre-build; 2022 strands nobody under any belief; japan's address is a tie
+  in all twelve cells; the clock alone is exact; no gas figure moved
+  (mandate 1.0973, rolling hazard 0.0607, pooling premium 58.7, foreseen gas
+  pre-build 11.62).
+- WHAT CHANGED, and why:
+  1. A closed Hormuz strands 399 Mt of crude, not 420. The four bypass
+     pipes carry 355 Mt at their ceilings (Yanbu's loading limit cut the
+     Saudi line by 25; Iraq-Turkey and Goreh-Jask added 41).
+  2. The Saudi bypass oil goes EAST through Bab el-Mandeb (India 82,
+     Southeast Asia 117, China 26), none to Europe. It used to appear at
+     oman, past every strait.
+  3. The foreseen 2026 event strands nobody (was 1.5 Mt); as a surprise it
+     strands 48.6 (was 53.9). More oil can leave without the strait.
+  4. Guessing a month too short costs 2.8 times guessing too long (was
+     1.7). The US reserve no longer fills before the event, but too long
+     still strands 4.8 Mt; why is not measured.
+  5. In an ordinary year Yanbu ships 25 Mt (was 159 with no toll; real
+     38), and Suez runs at 18% (was 58%). The toll did that.
+  6. Closing Suez raises freight 1.2% (was 2.9%): with the toll charged,
+     little oil used the canal to begin with.
+  7. The 2022 release stands in for US and Canadian output only. Canadian
+     oil can no longer leave by sea beyond its two real outlets.
+  8. The dread buys the foresight stock by a half weight, not a quarter.
+- Deferred, open for the next phase: three ceilings full in the ordinary
+  year (Iraq-Turkey, Atyrau-Samara, Westridge); CPC and Baku-Ceyhan under
+  their real volumes; LNG freight and toll; SUMED's tariff; Panama idle;
+  Atyrau-Samara's length; the study items owed since Phase 17.
+- Open bugs: none known.
+- Verification: suite 400 passed, 0 failed, 5 skipped (405 tests, by
+  `tools/run_suite.py`); `verify.py --restart` PASS.

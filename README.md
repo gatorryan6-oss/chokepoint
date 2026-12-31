@@ -135,6 +135,12 @@ test fails if this page and those files ever disagree.
   While the strait is at its limit and someone is short, drawing a
   reserve does not change how much crosses. It changes which cargo
   crosses.
+- **The bypass of Hormuz is real, limited, and ends at another strait.**
+  With Hormuz shut, the Saudi pipeline to the Red Sea runs at its limit,
+  which is what the port of Yanbu can load and less than the pipe can
+  pump. Nearly all of that oil then sails east through Bab el-Mandeb to
+  Asia. The bypasses together cover just under half of what the rest of
+  the world needs from the Gulf.
 - **The value of foresight is the stock built in advance.** Losing all
   warning of that event leaves 48.6 Mt of demand unserved. A forewarned
   world serves everyone, out of exactly that much stock built ahead.

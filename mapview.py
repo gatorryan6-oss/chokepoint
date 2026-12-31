@@ -633,9 +633,18 @@ def view_model(world, sol, solve_ms=None, vmax=None, with_months=True):
             "solve_ms": None if solve_ms is None else round(solve_ms),
             "tie_broken": sol.tie_broken,
             "moved": moved,
-            "n_nodes": len(world.nodes),
+            # M102: a region is a node that produces or uses something.
+            # Yanbu is a pipe's end and is not counted as one.
+            "n_nodes": sum(1 for n in world.nodes
+                           if any(n.production.values())
+                           or any(n.consumption.values())),
             "n_edges": len(world.edges),
-            "n_chokepoints": len(world.chokepoints),
+            # M102: straits only; Westridge is a loading terminal and is
+            # counted beside them, not among them.
+            "n_chokepoints": sum(1 for c in world.chokepoints
+                                 if getattr(c, "kind", "strait") == "strait"),
+            "n_terminals": sum(1 for c in world.chokepoints
+                               if getattr(c, "kind", "strait") != "strait"),
         },
         "arcs": arcs,
         "nodes": nodes,

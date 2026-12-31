@@ -1795,3 +1795,27 @@ def test_the_report_says_when_a_shock_applies_and_rounds_once(client):
     before = flask_app._solution.total_cost
     exact = 100 * (bill["after"] - before) / before
     assert f"{bill['pct']:.1f}" == f"{exact:.1f}"
+
+
+def test_the_header_counts_regions_and_straits_not_places(vm, world):
+    """M102: the page said "32 regions, 7 chokepoints" for a day. Yanbu is a
+    pipe's end and Westridge a loading terminal; the header counts regions
+    that produce or use something and passages of water, and names the
+    terminal beside them. Under a closed Hormuz the map must also draw the
+    Saudi bypass where it really runs: out of Yanbu and east through
+    Bab el-Mandeb, with nothing through the shut strait."""
+    meta = vm["meta"]
+    assert meta["n_nodes"] == len(world.nodes) - 1
+    assert meta["n_chokepoints"] == 6 and meta["n_terminals"] == 1
+    scn = shock.load_scenario(ROOT / "scenarios" / "hormuz_closed.json")
+    after = solver.solve(shock.apply(world, scn))
+    out = {f["edge"]: f for f in after.flows
+           if f["edge"].startswith("saudi_red_sea__") and f["volume"] > 1}
+    assert out and all("bab_el_mandeb" in f["chokepoints"] for f in out.values())
+    pipe = next(e for e in world.edges
+                if e.id == "saudi_arabia__saudi_red_sea__pipe")
+    carried = sum(f["volume"] for f in after.flows if f["edge"] == pipe.id)
+    assert carried == pytest.approx(pipe.capacity, abs=1e-3)
+    used = {u["chokepoint"]: u for u in after.utilizations}
+    assert used["hormuz"]["used"] == pytest.approx(0.0, abs=1e-6)
+    assert used["bab_el_mandeb"]["utilization"] < 1.0
