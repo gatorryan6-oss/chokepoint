@@ -18,6 +18,14 @@ Entry format:
 
 ## Current state
 
+- **M100.5 AND THE M101 TOLL PROBE ARE DONE (2026-12-31). STOPPED for the
+  human.** After "a a, a" (SUMED shuts with Suez; Westridge a seventh
+  ceiling; hunt Yanbu first) the hunt found Yanbu shipped 37.8 Mt in 2025
+  against the model's 159. The model charges no canal toll. The human chose
+  to charge the published tolls at both canals. Staged
+  (`data/m101_staging/tolls.json`) and probed in memory
+  (`snapshots/tolls_probe.json`); 9 of 11 predictions held. Nothing is in
+  the dataset or the engine. Three choices are the human's: see the entry.
 - **M100 IS DONE (2026-12-29): the pipes probe. STOPPED for the human.**
   The human chose (a a a a): usable beats rated; the Saudi line ends at a
   Red Sea place; CPC, Iraq-Turkey, Jask, Atyrau-Samara and SUMED go in;
@@ -9426,3 +9434,41 @@ learned in March 78,384.4 and 55.5 Mt.
   ordinary year or first hunt its real normal-year exports.
 - Verification: full suite 397 passed, 0 failed, 5 skipped (402 tests); `verify.py` PASS.
 
+## 2026-12-31 — M100.5 and the M101 probe: Yanbu hunted, the canal tolls on trial
+
+- Shipped: `data/m101_staging/hunt.json` (Yanbu 0.76 mb/d = 37.84 Mt of
+  crude in 2025, Argus quoting Kpler; all eleven M99 snippet sources read
+  whole and confirmed; four of five pipe lengths sourced).
+  `tools/m101_tolls.py` -> `data/m101_staging/tolls.json`: laden toll in
+  dollars a tonne from the Suez Canal Authority's schedule (in force since
+  15 January 2024, plus the 2025 surcharge, at SDR 1 = $1.35491) and the
+  Panama Canal Authority's 2025 tariff. Suez crude 3.99, grain 4.50, LNG
+  11.67; Panama 4.10, 3.27, 9.01. `tools/m101_probe.py` ->
+  `snapshots/tolls_probe.json`, on M100's `all_sumed` world, the toll added
+  to the solver's cost vector after the LP is built (probe-only device).
+  Expectations first (a908432); 9 of 11 held.
+- Measured, ordinary year: Yanbu 159.4 Mt with no toll, 25.2 with the laden
+  toll and SUMED charged the canal's crude toll, 124.5 with SUMED free
+  (it becomes the free way round the toll). Real 37.8. Suez use 58% to 14%,
+  Bosphorus 63% to 37%. Bill +1.1%. No shortage figure moved in
+  `hormuz_closed` (399.3 / 35.2 / 29.2), `hormuz_2026_timed`, `suez_closed`,
+  `black_sea_grain_closed` or `spr_2022`. Largest price move 4.50
+  (east_africa grain).
+- Wrong predictions: (6) Panama carries NOTHING in the model with or without
+  a toll, in today's dataset too, so its toll changes nothing. (9) charging
+  the empty return changes no crude tonnage: the 25.2 Mt moves to SUMED.
+- Found, not predicted: (a) the LNG toll (11.67) removes all 12.4 Mt of
+  Qatar LNG from Suez. The model's freight is one rate for every cargo
+  (1 per tonne per 1,000 km), which is cheap for LNG, so a real-dollar toll
+  outweighs 11,000 km of sailing. Whether that rate is right for LNG has no
+  source read. (b) Panama idle in the ordinary year is a standing gap: the
+  real canal carries US gas and grain to Asia.
+- Deferred: the dry bulk and LNG surcharge start dates; Yanbu's coordinates
+  and Atyrau-Samara's length (snippets only); SUMED's tariff (not public).
+- Open bugs: none.
+- Decisions (the human's, before the dataset is written): (1) SUMED's
+  charge: the canal's crude toll, stated as an assumption, or nothing;
+  (2) the LNG toll: charge it as published, or hold LNG's toll out until
+  LNG freight is sourced; (3) laden only, or the empty return too.
+- Verification: no engine, dataset or served file changed; the suite and
+  `verify.py` stand from M100 (397 passed, 0 failed, 5 skipped; PASS).

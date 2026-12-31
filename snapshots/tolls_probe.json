@@ -1,0 +1,1449 @@
+{
+ "what": "M101 probe: the canal tolls in memory, on M100's all_sumed world",
+ "expectations": "data/m101_staging/expectations.md (a908432)",
+ "tolls_read_from": "data/m101_staging/tolls.json",
+ "tolls_per_tonne": {
+  "none": {},
+  "laden": {
+   "suez": {
+    "crude_oil": 3.9911,
+    "grain": 4.5018,
+    "lng": 11.6702
+   },
+   "panama": {
+    "crude_oil": 4.1009,
+    "grain": 3.2692,
+    "lng": 9.0069
+   }
+  },
+  "sumed_free": {
+   "suez": {
+    "crude_oil": 3.9911,
+    "grain": 4.5018,
+    "lng": 11.6702
+   },
+   "panama": {
+    "crude_oil": 4.1009,
+    "grain": 3.2692,
+    "lng": 9.0069
+   }
+  },
+  "round_trip": {
+   "suez": {
+    "crude_oil": 7.1136,
+    "grain": 8.325,
+    "lng": 21.5851
+   },
+   "panama": {
+    "crude_oil": 7.5866,
+    "grain": 6.0481,
+    "lng": 16.6628
+   }
+  },
+  "suez_only": {
+   "suez": {
+    "crude_oil": 3.9911,
+    "grain": 4.5018,
+    "lng": 11.6702
+   },
+   "panama": {
+    "crude_oil": 0.0,
+    "grain": 0.0,
+    "lng": 0.0
+   }
+  }
+ },
+ "sumed_charge": {
+  "none": 0.0,
+  "laden": 3.9911,
+  "sumed_free": 0.0,
+  "round_trip": 3.9911,
+  "suez_only": 3.9911
+ },
+ "real_yanbu_2025_mt": 37.84,
+ "price_moves_laden_minus_none": {
+  "argentina|lng": -0.482,
+  "brazil|lng": -0.482,
+  "caspian|crude_oil": 3.4768,
+  "caspian|grain": -0.6859,
+  "china|lng": -1.0869,
+  "east_africa|grain": 4.5018,
+  "europe_med|crude_oil": 3.9911,
+  "europe_med|grain": -0.1716,
+  "europe_med|lng": -0.2375,
+  "europe_nw|crude_oil": 1.1596,
+  "europe_nw|lng": -0.4614,
+  "india|grain": 4.3302,
+  "india|lng": -1.0776,
+  "iran|grain": 4.3302,
+  "iraq|grain": 4.3302,
+  "japan|crude_oil": 1.61,
+  "japan|lng": -1.0682,
+  "mexico|lng": -0.482,
+  "north_africa|crude_oil": 2.8974,
+  "north_africa|lng": -0.8331,
+  "norway|crude_oil": 1.1596,
+  "oman|grain": 4.3302,
+  "qatar|grain": 4.3302,
+  "russia|crude_oil": 1.61,
+  "saudi_arabia|grain": 4.3302,
+  "south_africa|grain": 4.5018,
+  "south_korea|crude_oil": 1.61,
+  "south_korea|lng": -1.066,
+  "southeast_asia|lng": -1.0776,
+  "turkey|crude_oil": 3.4768,
+  "turkey|lng": -1.0776,
+  "uae|grain": 4.3302,
+  "united_kingdom|crude_oil": 1.1596,
+  "united_kingdom|lng": -0.482,
+  "venezuela|crude_oil": 1.1596,
+  "west_africa|crude_oil": 1.1596
+ },
+ "worlds": {
+  "none": {
+   "undisturbed": {
+    "bill": 40388.2103903572,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 159.37817100867068,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.0747129618169076,
+     "bosphorus": 0.6253708970973633,
+     "hormuz": 0.528660846128263,
+     "malacca": 0.53204332287716,
+     "panama": 0.0,
+     "suez": 0.5752597048092647,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 22.254499999999943,
+      "lng": 12.400644118409378,
+      "crude_oil": 159.37817100867068
+     },
+     "panama": {}
+    },
+    "fullest_strait_month": 0.6509555664261613,
+    "lowest_oil_or_gas_price": 0.0,
+    "prices": {
+     "argentina|crude_oil": 0.0,
+     "argentina|grain": 2.257785416666666,
+     "argentina|lng": 35.16141666666666,
+     "australia|crude_oil": 5.258100000000001,
+     "australia|grain": 16.26976875,
+     "brazil|crude_oil": 0.0,
+     "brazil|grain": 3.347404166666666,
+     "brazil|lng": 31.967916666666657,
+     "canada|crude_oil": 0.0,
+     "canada|grain": 5.664412500000001,
+     "caspian|crude_oil": 2.2935000000000003,
+     "caspian|grain": 8.56656491448087,
+     "china|crude_oil": 11.172000000000002,
+     "china|grain": 15.994779166666667,
+     "china|lng": 36.461067072222214,
+     "east_africa|grain": 19.248812500000003,
+     "europe_med|crude_oil": 6.022747585519134,
+     "europe_med|grain": 12.295812500000004,
+     "europe_med|lng": 31.243092422159062,
+     "europe_nw|crude_oil": 8.272,
+     "europe_nw|lng": 30.69667590785478,
+     "india|crude_oil": 2.4811000000000014,
+     "india|grain": 18.977512500000003,
+     "india|lng": 24.810816666666668,
+     "iran|crude_oil": 0.9412000000000008,
+     "iran|grain": 20.517412500000002,
+     "iraq|crude_oil": 0.0,
+     "iraq|grain": 21.458612500000005,
+     "japan|crude_oil": 8.202200000000001,
+     "japan|grain": 14.333979166666667,
+     "japan|lng": 35.114622124815625,
+     "kuwait|crude_oil": 0.07930000000000037,
+     "kuwait|grain": 26.67883541666667,
+     "mexico|crude_oil": 0.0,
+     "mexico|grain": 5.4935125000000005,
+     "mexico|lng": 22.88801666666666,
+     "north_africa|crude_oil": 4.449400000000001,
+     "north_africa|grain": 13.200312500000003,
+     "north_africa|lng": 29.874633333333332,
+     "norway|crude_oil": 7.165200000000001,
+     "norway|grain": 13.5797125,
+     "oman|crude_oil": 0.8194000000000013,
+     "oman|grain": 20.392312500000003,
+     "qatar|crude_oil": 0.5144000000000002,
+     "qatar|grain": 20.944212500000003,
+     "russia|crude_oil": 6.621600000000001,
+     "russia|grain": 11.028112500000004,
+     "saudi_arabia|crude_oil": 0.3401000000000014,
+     "saudi_arabia|grain": 21.1185125,
+     "south_africa|crude_oil": 11.468200000000001,
+     "south_africa|grain": 15.991712500000004,
+     "south_korea|crude_oil": 10.450400000000002,
+     "south_korea|grain": 16.582179166666666,
+     "south_korea|lng": 34.68721509722222,
+     "southeast_asia|crude_oil": 7.2942,
+     "southeast_asia|grain": 19.47106875,
+     "southeast_asia|lng": 29.217808333333334,
+     "turkey|crude_oil": 3.3735000000000013,
+     "turkey|grain": 13.276212500000005,
+     "turkey|lng": 35.11848333333332,
+     "uae|crude_oil": 0.5794000000000015,
+     "uae|grain": 20.879312500000005,
+     "ukraine|grain": 11.222312500000001,
+     "united_kingdom|crude_oil": 8.133600000000001,
+     "united_kingdom|grain": 12.833712499999999,
+     "united_kingdom|lng": 32.29531666666666,
+     "united_states|crude_oil": 0.9,
+     "united_states|grain": 3.664412500000001,
+     "venezuela|crude_oil": 0.12819999999999965,
+     "venezuela|grain": 7.6418125,
+     "west_africa|crude_oil": 0.0,
+     "west_africa|grain": 15.893612500000001
+    },
+    "canal_lanes": {
+     "east_africa__north_africa|grain": 8.787,
+     "iraq__europe_med|grain": 3.97,
+     "oman__europe_med|grain": 1.129,
+     "qatar__europe_med|grain": 0.05,
+     "qatar__europe_med|lng": 12.401,
+     "russia__india|grain": 0.004,
+     "saudi_arabia__europe_med|grain": 8.314,
+     "saudi_red_sea__europe_med|crude_oil": 159.378
+    }
+   },
+   "hormuz_closed": {
+    "bill": 433453.8029286535,
+    "unmet": {
+     "crude_oil": 399.3201800000001,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "yanbu": 224.07929999999996,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.44415131343784275,
+     "bosphorus": 0.6105658413714373,
+     "hormuz": 0.0,
+     "malacca": 0.1262726890328845,
+     "panama": 0.0,
+     "suez": 0.10565251859711716,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 8.786899999999996,
+      "crude_oil": 26.84936699999996
+     },
+     "panama": {}
+    }
+   },
+   "hormuz_2026_timed": {
+    "bill": 42782.44196224907,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 180.42837100867067,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.0976345789509767,
+     "bosphorus": 0.6200602197573123,
+     "hormuz": 0.5753384336426455,
+     "malacca": 0.42854908766922983,
+     "panama": 0.0,
+     "suez": 0.5456833384891029,
+     "westridge": 0.8333333333333334
+    },
+    "through": {
+     "suez": {
+      "grain": 22.25449999999993,
+      "lng": 2.203560778687772,
+      "crude_oil": 159.59923767533732
+     },
+     "panama": {}
+    }
+   },
+   "suez_closed": {
+    "bill": 40983.08779828933,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 0.0,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.3172440647109217,
+     "hormuz": 0.6012469951287777,
+     "malacca": 0.6589070412015429,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {},
+     "panama": {}
+    }
+   },
+   "black_sea_grain_closed": {
+    "bill": 40470.18019699819,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 158.03130000000002,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.07471296181690759,
+     "bosphorus": 0.5829781812669625,
+     "hormuz": 0.5295319609301953,
+     "malacca": 0.5333161332880182,
+     "panama": 0.0,
+     "suez": 0.5712665729166484,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 22.25449999999993,
+      "lng": 12.400644118409378,
+      "crude_oil": 158.03130000000002
+     },
+     "panama": {}
+    }
+   },
+   "spr_2022": {
+    "bill": 41636.911092820446,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 26.47693333333334,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.08456146397790808,
+     "bosphorus": 0.6320861414622607,
+     "hormuz": 0.6846649715301475,
+     "malacca": 0.76430232860648,
+     "panama": 0.0,
+     "suez": 0.19478460702843509,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "crude_oil": 31.045100000000005,
+      "grain": 22.254499999999943,
+      "lng": 12.400644118409378
+     },
+     "panama": {}
+    }
+   }
+  },
+  "laden": {
+   "undisturbed": {
+    "bill": 40828.19472091151,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 25.245500000000035,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.045756145370497485,
+     "bosphorus": 0.3650452307396851,
+     "hormuz": 0.6002631294395091,
+     "malacca": 0.6483822099115799,
+     "panama": 0.0,
+     "suez": 0.1377694379699428,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 21.223704342003956,
+      "crude_oil": 25.245500000000035
+     },
+     "panama": {}
+    },
+    "fullest_strait_month": 0.6639799963409093,
+    "lowest_oil_or_gas_price": 0.0,
+    "prices": {
+     "argentina|crude_oil": 0.0,
+     "argentina|grain": 2.2577854166666667,
+     "argentina|lng": 34.67941666666666,
+     "australia|crude_oil": 5.258100000000001,
+     "australia|grain": 16.26976875,
+     "brazil|crude_oil": 0.0,
+     "brazil|grain": 3.347404166666666,
+     "brazil|lng": 31.485916666666657,
+     "canada|crude_oil": 0.0,
+     "canada|grain": 5.664412500000001,
+     "caspian|crude_oil": 5.770309102241001,
+     "caspian|grain": 7.880674016721872,
+     "china|crude_oil": 11.172000000000002,
+     "china|grain": 15.994779166666667,
+     "china|lng": 35.37417670138889,
+     "east_africa|grain": 23.750612500000003,
+     "europe_med|crude_oil": 10.013847585519134,
+     "europe_med|grain": 12.124212500000006,
+     "europe_med|lng": 31.005620943230074,
+     "europe_nw|crude_oil": 9.4316,
+     "europe_nw|lng": 30.23532094323008,
+     "india|crude_oil": 2.4811000000000014,
+     "india|grain": 23.307712500000004,
+     "india|lng": 23.73325,
+     "iran|crude_oil": 0.9412000000000008,
+     "iran|grain": 24.847612500000007,
+     "iraq|crude_oil": 0.0,
+     "iraq|grain": 25.788812500000006,
+     "japan|crude_oil": 9.8122,
+     "japan|grain": 14.333979166666667,
+     "japan|lng": 34.0464025833118,
+     "kuwait|crude_oil": 0.07930000000000037,
+     "kuwait|grain": 26.67883541666667,
+     "mexico|crude_oil": 0.0,
+     "mexico|grain": 5.4935125000000005,
+     "mexico|lng": 22.406016666666662,
+     "north_africa|crude_oil": 7.346847585519133,
+     "north_africa|grain": 13.200312500000003,
+     "north_africa|lng": 29.041524999999996,
+     "norway|crude_oil": 8.3248,
+     "norway|grain": 13.5797125,
+     "oman|crude_oil": 0.8194000000000013,
+     "oman|grain": 24.722512500000008,
+     "qatar|crude_oil": 0.5144000000000002,
+     "qatar|grain": 25.274412500000007,
+     "russia|crude_oil": 8.2316,
+     "russia|grain": 11.028112500000004,
+     "saudi_arabia|crude_oil": 0.3401000000000014,
+     "saudi_arabia|grain": 25.44871250000001,
+     "south_africa|crude_oil": 11.468200000000001,
+     "south_africa|grain": 20.4935125,
+     "south_korea|crude_oil": 12.060400000000001,
+     "south_korea|grain": 16.582179166666666,
+     "south_korea|lng": 33.62125153388889,
+     "southeast_asia|crude_oil": 7.2942,
+     "southeast_asia|grain": 19.47106875,
+     "southeast_asia|lng": 28.140241666666668,
+     "turkey|crude_oil": 6.850309102241002,
+     "turkey|grain": 13.276212500000005,
+     "turkey|lng": 34.04091666666666,
+     "uae|crude_oil": 0.5794000000000015,
+     "uae|grain": 25.209512500000006,
+     "ukraine|grain": 11.222312500000001,
+     "united_kingdom|crude_oil": 9.2932,
+     "united_kingdom|grain": 12.833712499999999,
+     "united_kingdom|lng": 31.813316666666662,
+     "united_states|crude_oil": 0.9,
+     "united_states|grain": 3.664412500000001,
+     "venezuela|crude_oil": 1.287799999999999,
+     "venezuela|grain": 7.6418125,
+     "west_africa|crude_oil": 1.1595999999999993,
+     "west_africa|grain": 15.893612500000001
+    },
+    "canal_lanes": {
+     "east_africa__north_africa|grain": 8.787,
+     "iraq__europe_med|grain": 3.97,
+     "oman__europe_med|grain": 1.129,
+     "qatar__europe_med|grain": 0.05,
+     "saudi_arabia__europe_med|grain": 7.288,
+     "saudi_red_sea__europe_med|crude_oil": 25.246
+    }
+   },
+   "hormuz_closed": {
+    "bill": 433547.6477487871,
+    "unmet": {
+     "crude_oil": 399.3201800000001,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "yanbu": 224.07929999999996,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.4830921530049556,
+     "bosphorus": 0.6276746968287488,
+     "hormuz": 0.0,
+     "malacca": 0.1433419570258754,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {},
+     "panama": {}
+    }
+   },
+   "hormuz_2026_timed": {
+    "bill": 43126.9555760573,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 91.52343333333334,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.20759173168928263,
+     "bosphorus": 0.44830219206179084,
+     "hormuz": 0.6458464558107475,
+     "malacca": 0.555633393459159,
+     "panama": 0.0,
+     "suez": 0.11392743606202917,
+     "westridge": 0.8333333333333334
+    },
+    "through": {
+     "suez": {
+      "grain": 21.59703767533729,
+      "crude_oil": 16.830333333333357
+     },
+     "panama": {}
+    }
+   },
+   "suez_closed": {
+    "bill": 40983.08779828933,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 0.0,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.3172440647109217,
+     "hormuz": 0.6012469951287777,
+     "malacca": 0.6589070412015429,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {},
+     "panama": {}
+    }
+   },
+   "black_sea_grain_closed": {
+    "bill": 40909.08012295102,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 25.245500000000035,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.04797843584413534,
+     "bosphorus": 0.3246816940767172,
+     "hormuz": 0.6002631294395091,
+     "malacca": 0.6483822099115799,
+     "panama": 0.0,
+     "suez": 0.1408254863889943,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 22.25449999999993,
+      "crude_oil": 25.245500000000035
+     },
+     "panama": {}
+    }
+   },
+   "spr_2022": {
+    "bill": 41807.36293984192,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 4.20758333333334,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.04776831699666416,
+     "bosphorus": 0.5722706441087654,
+     "hormuz": 0.6967369833532622,
+     "malacca": 0.789342879348773,
+     "panama": 0.0,
+     "suez": 0.07816443320015877,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 22.157037675337286,
+      "crude_oil": 4.20758333333334
+     },
+     "panama": {}
+    }
+   }
+  },
+  "sumed_free": {
+   "undisturbed": {
+    "bill": 40522.37317214492,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 124.48850000000003,
+    "sumed": 124.48850000000003,
+    "straits": {
+     "bab_el_mandeb": 0.046963448346197485,
+     "bosphorus": 0.6202236245444179,
+     "hormuz": 0.5479137366986241,
+     "malacca": 0.5718930354251676,
+     "panama": 0.0,
+     "suez": 0.06458317388035277,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 21.783704342003954
+     },
+     "panama": {}
+    },
+    "fullest_strait_month": 0.6325902468050061,
+    "lowest_oil_or_gas_price": 0.0,
+    "prices": {
+     "argentina|crude_oil": 0.0,
+     "argentina|grain": 2.257785416666666,
+     "argentina|lng": 34.67941666666666,
+     "australia|crude_oil": 5.258100000000001,
+     "australia|grain": 16.26976875,
+     "brazil|crude_oil": 0.0,
+     "brazil|grain": 3.3474041666666654,
+     "brazil|lng": 31.485916666666657,
+     "canada|crude_oil": 0.0,
+     "canada|grain": 5.664412500000001,
+     "caspian|crude_oil": 2.2935000000000008,
+     "caspian|grain": 7.880674016721863,
+     "china|crude_oil": 11.172000000000002,
+     "china|grain": 15.994779166666667,
+     "china|lng": 35.37417670138889,
+     "east_africa|grain": 23.750612500000003,
+     "europe_med|crude_oil": 6.537038483278134,
+     "europe_med|grain": 12.124212499999999,
+     "europe_med|lng": 31.005620943230074,
+     "europe_nw|crude_oil": 8.272,
+     "europe_nw|lng": 30.23532094323008,
+     "india|crude_oil": 2.4811000000000014,
+     "india|grain": 23.307712499999997,
+     "india|lng": 23.73325,
+     "iran|crude_oil": 0.9412000000000008,
+     "iran|grain": 24.8476125,
+     "iraq|crude_oil": 0.0,
+     "iraq|grain": 25.788812499999995,
+     "japan|crude_oil": 8.202200000000001,
+     "japan|grain": 14.333979166666667,
+     "japan|lng": 34.0464025833118,
+     "kuwait|crude_oil": 0.07930000000000037,
+     "kuwait|grain": 26.67883541666667,
+     "mexico|crude_oil": 0.0,
+     "mexico|grain": 5.4935125000000005,
+     "mexico|lng": 22.406016666666662,
+     "north_africa|crude_oil": 4.449400000000001,
+     "north_africa|grain": 13.200312500000003,
+     "north_africa|lng": 29.041524999999996,
+     "norway|crude_oil": 7.165200000000001,
+     "norway|grain": 13.5797125,
+     "oman|crude_oil": 0.8194000000000013,
+     "oman|grain": 24.722512499999997,
+     "qatar|crude_oil": 0.5144000000000002,
+     "qatar|grain": 25.2744125,
+     "russia|crude_oil": 6.621600000000001,
+     "russia|grain": 11.028112500000004,
+     "saudi_arabia|crude_oil": 0.3401000000000014,
+     "saudi_arabia|grain": 25.4487125,
+     "south_africa|crude_oil": 11.468200000000001,
+     "south_africa|grain": 20.4935125,
+     "south_korea|crude_oil": 10.450400000000002,
+     "south_korea|grain": 16.582179166666666,
+     "south_korea|lng": 33.62125153388889,
+     "southeast_asia|crude_oil": 7.2942,
+     "southeast_asia|grain": 19.47106875,
+     "southeast_asia|lng": 28.140241666666668,
+     "turkey|crude_oil": 3.3735000000000013,
+     "turkey|grain": 13.276212500000005,
+     "turkey|lng": 34.04091666666666,
+     "uae|crude_oil": 0.5794000000000015,
+     "uae|grain": 25.209512500000002,
+     "ukraine|grain": 11.222312500000001,
+     "united_kingdom|crude_oil": 8.133600000000001,
+     "united_kingdom|grain": 12.833712499999999,
+     "united_kingdom|lng": 31.813316666666662,
+     "united_states|crude_oil": 0.9,
+     "united_states|grain": 3.664412500000001,
+     "venezuela|crude_oil": 0.12819999999999965,
+     "venezuela|grain": 7.6418125,
+     "west_africa|crude_oil": 0.0,
+     "west_africa|grain": 15.893612500000001
+    },
+    "canal_lanes": {
+     "east_africa__north_africa|grain": 8.787,
+     "iraq__europe_med|grain": 3.97,
+     "oman__europe_med|grain": 1.129,
+     "qatar__europe_med|grain": 0.05,
+     "saudi_arabia__europe_med|grain": 7.848,
+     "saudi_red_sea__europe_med__pipe|crude_oil": 124.489
+    }
+   },
+   "hormuz_closed": {
+    "bill": 433470.4142675611,
+    "unmet": {
+     "crude_oil": 399.3201800000001,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "yanbu": 224.07929999999996,
+    "sumed": 26.84936699999996,
+    "straits": {
+     "bab_el_mandeb": 0.42520765180002434,
+     "bosphorus": 0.5891426054611187,
+     "hormuz": 0.0,
+     "malacca": 0.11796895367368403,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {},
+     "panama": {}
+    }
+   },
+   "hormuz_2026_timed": {
+    "bill": 42902.10351077248,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 157.68543333333335,
+    "sumed": 124.48850000000003,
+    "straits": {
+     "bab_el_mandeb": 0.11913630768663354,
+     "bosphorus": 0.6185893213911382,
+     "hormuz": 0.5947105239929631,
+     "malacca": 0.4626781348058207,
+     "panama": 0.0,
+     "suez": 0.06541330306327738,
+     "westridge": 0.8333333333333334
+    },
+    "through": {
+     "suez": {
+      "grain": 22.063704342003955
+     },
+     "panama": {}
+    }
+   },
+   "suez_closed": {
+    "bill": 40983.08779828933,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 0.0,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.3172440647109217,
+     "hormuz": 0.6012469951287777,
+     "malacca": 0.6589070412015429,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {},
+     "panama": {}
+    }
+   },
+   "black_sea_grain_closed": {
+    "bill": 40603.68317511276,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 124.48850000000003,
+    "sumed": 124.48850000000003,
+    "straits": {
+     "bab_el_mandeb": 0.04797843584413534,
+     "bosphorus": 0.5778420702707382,
+     "hormuz": 0.547913736820701,
+     "malacca": 0.5718930356035374,
+     "panama": 0.0,
+     "suez": 0.06597896393355511,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 22.25449999999993
+     },
+     "panama": {}
+    }
+   },
+   "spr_2022": {
+    "bill": 41756.48647384461,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 20.748083333333334,
+    "sumed": 20.748083333333334,
+    "straits": {
+     "bab_el_mandeb": 0.04776831699666416,
+     "bosphorus": 0.614590126251814,
+     "hormuz": 0.6880120847600681,
+     "malacca": 0.7765946838888118,
+     "panama": 0.0,
+     "suez": 0.0656900127909189,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 22.157037675337286
+     },
+     "panama": {}
+    }
+   }
+  },
+  "round_trip": {
+   "undisturbed": {
+    "bill": 40901.280602566425,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 25.245500000000035,
+    "sumed": 25.245500000000035,
+    "straits": {
+     "bab_el_mandeb": 0.0284900514501344,
+     "bosphorus": 0.34339579029553957,
+     "hormuz": 0.6002631296940081,
+     "malacca": 0.6483822099115799,
+     "panama": 0.0,
+     "suez": 0.039178936203759514,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 13.21493372682584
+     },
+     "panama": {}
+    },
+    "fullest_strait_month": 0.6639799963409093,
+    "lowest_oil_or_gas_price": 0.0,
+    "prices": {
+     "argentina|crude_oil": 0.0,
+     "argentina|grain": 2.872312500000001,
+     "argentina|lng": 34.67941666666666,
+     "australia|crude_oil": 5.258100000000001,
+     "australia|grain": 16.839420833333335,
+     "brazil|crude_oil": 0.0,
+     "brazil|grain": 3.8992312499999997,
+     "brazil|lng": 31.485916666666657,
+     "canada|crude_oil": 0.0,
+     "canada|grain": 6.1131208333333324,
+     "caspian|crude_oil": 5.770309102241001,
+     "caspian|grain": 7.0862625,
+     "china|crude_oil": 11.172000000000002,
+     "china|grain": 16.4434875,
+     "china|lng": 35.37417670138889,
+     "east_africa|grain": 26.395087500000002,
+     "europe_med|crude_oil": 10.013847585519134,
+     "europe_med|grain": 9.354587500000003,
+     "europe_med|lng": 31.005620943230074,
+     "europe_nw|crude_oil": 9.4316,
+     "europe_nw|lng": 30.23532094323008,
+     "india|crude_oil": 2.4811000000000014,
+     "india|grain": 24.361187500000003,
+     "india|lng": 23.73325,
+     "iran|crude_oil": 0.9412000000000008,
+     "iran|grain": 25.901087500000003,
+     "iraq|crude_oil": 0.0,
+     "iraq|grain": 26.8423875,
+     "japan|crude_oil": 9.8122,
+     "japan|grain": 14.7826875,
+     "japan|lng": 34.0464025833118,
+     "kuwait|crude_oil": 0.07930000000000037,
+     "kuwait|grain": 27.1857875,
+     "mexico|crude_oil": 0.0,
+     "mexico|grain": 6.358887500000001,
+     "mexico|lng": 22.406016666666662,
+     "north_africa|crude_oil": 7.346847585519133,
+     "north_africa|grain": 12.021587500000003,
+     "north_africa|lng": 29.041524999999996,
+     "norway|crude_oil": 8.3248,
+     "norway|grain": 13.962254166666666,
+     "oman|crude_oil": 0.8194000000000013,
+     "oman|grain": 25.776087500000003,
+     "qatar|crude_oil": 0.5144000000000002,
+     "qatar|grain": 26.327987500000003,
+     "russia|crude_oil": 8.2316,
+     "russia|grain": 9.849387500000004,
+     "saudi_arabia|crude_oil": 0.3401000000000014,
+     "saudi_arabia|grain": 26.502187500000005,
+     "south_africa|crude_oil": 11.468200000000001,
+     "south_africa|grain": 23.137987499999998,
+     "south_korea|crude_oil": 12.060400000000001,
+     "south_korea|grain": 17.030887500000002,
+     "south_korea|lng": 33.62125153388889,
+     "southeast_asia|crude_oil": 7.2942,
+     "southeast_asia|grain": 19.978020833333336,
+     "southeast_asia|lng": 28.140241666666668,
+     "turkey|crude_oil": 6.850309102241002,
+     "turkey|grain": 12.097487500000002,
+     "turkey|lng": 34.04091666666666,
+     "uae|crude_oil": 0.5794000000000015,
+     "uae|grain": 26.262987500000005,
+     "ukraine|grain": 10.043587500000005,
+     "united_kingdom|crude_oil": 9.2932,
+     "united_kingdom|grain": 13.216254166666666,
+     "united_kingdom|lng": 31.813316666666662,
+     "united_states|crude_oil": 0.9,
+     "united_states|grain": 4.5297875,
+     "venezuela|crude_oil": 1.287799999999999,
+     "venezuela|grain": 8.507187499999999,
+     "west_africa|crude_oil": 1.1595999999999993,
+     "west_africa|grain": 16.7589875
+    },
+    "canal_lanes": {
+     "east_africa__north_africa|grain": 8.787,
+     "iraq__europe_med|grain": 3.347,
+     "oman__europe_med|grain": 1.035,
+     "qatar__europe_med|grain": 0.046,
+     "saudi_red_sea__europe_med__pipe|crude_oil": 25.246
+    }
+   },
+   "hormuz_closed": {
+    "bill": 433547.6477487871,
+    "unmet": {
+     "crude_oil": 399.3201800000001,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "yanbu": 224.07929999999996,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.4830921530049556,
+     "bosphorus": 0.6276746968287488,
+     "hormuz": 0.0,
+     "malacca": 0.1433419570258754,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {},
+     "panama": {}
+    }
+   },
+   "hormuz_2026_timed": {
+    "bill": 43200.896783296346,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 91.52343333333334,
+    "sumed": 16.830333333333357,
+    "straits": {
+     "bab_el_mandeb": 0.18871590043453468,
+     "bosphorus": 0.4246343501033395,
+     "hormuz": 0.6458464561506263,
+     "malacca": 0.555633393459159,
+     "panama": 0.0,
+     "suez": 0.03807209724719138,
+     "westridge": 0.8333333333333334
+    },
+    "through": {
+     "suez": {
+      "grain": 12.841600377976178
+     },
+     "panama": {}
+    }
+   },
+   "suez_closed": {
+    "bill": 40983.08779828933,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 0.0,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.3172440647109217,
+     "hormuz": 0.6012469951287777,
+     "malacca": 0.6589070412015429,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {},
+     "panama": {}
+    }
+   },
+   "black_sea_grain_closed": {
+    "bill": 40992.201195498405,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 25.245500000000035,
+    "sumed": 25.245500000000035,
+    "straits": {
+     "bab_el_mandeb": 0.03865935886019532,
+     "bosphorus": 0.3140699778956879,
+     "hormuz": 0.6002631294395091,
+     "malacca": 0.6483822099115799,
+     "panama": 0.0,
+     "suez": 0.05316355981711267,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 17.931903919276664
+     },
+     "panama": {}
+    }
+   },
+   "spr_2022": {
+    "bill": 41885.818990623986,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 4.20758333333334,
+    "sumed": 4.20758333333334,
+    "straits": {
+     "bab_el_mandeb": 0.03511742530567396,
+     "bosphorus": 0.5564080689347869,
+     "hormuz": 0.6967973489121911,
+     "malacca": 0.7894310805705363,
+     "panama": 0.0,
+     "suez": 0.04829276521663843,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 16.28899999999996
+     },
+     "panama": {}
+    }
+   }
+  },
+  "suez_only": {
+   "undisturbed": {
+    "bill": 40828.19472091151,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 25.245500000000035,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.045756145370497485,
+     "bosphorus": 0.3650452307396851,
+     "hormuz": 0.6002631294395091,
+     "malacca": 0.6483822099115799,
+     "panama": 0.0,
+     "suez": 0.1377694379699428,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 21.223704342003956,
+      "crude_oil": 25.245500000000035
+     },
+     "panama": {}
+    },
+    "fullest_strait_month": 0.6639799963409093,
+    "lowest_oil_or_gas_price": 0.0,
+    "prices": {
+     "argentina|crude_oil": 0.0,
+     "argentina|grain": 2.2577854166666667,
+     "argentina|lng": 34.67941666666666,
+     "australia|crude_oil": 5.258100000000001,
+     "australia|grain": 16.26976875,
+     "brazil|crude_oil": 0.0,
+     "brazil|grain": 3.347404166666666,
+     "brazil|lng": 31.485916666666657,
+     "canada|crude_oil": 0.0,
+     "canada|grain": 5.664412500000001,
+     "caspian|crude_oil": 5.770309102241001,
+     "caspian|grain": 7.880674016721872,
+     "china|crude_oil": 11.172000000000002,
+     "china|grain": 15.994779166666667,
+     "china|lng": 35.37417670138889,
+     "east_africa|grain": 23.750612500000003,
+     "europe_med|crude_oil": 10.013847585519134,
+     "europe_med|grain": 12.124212500000006,
+     "europe_med|lng": 31.005620943230074,
+     "europe_nw|crude_oil": 9.4316,
+     "europe_nw|lng": 30.23532094323008,
+     "india|crude_oil": 2.4811000000000014,
+     "india|grain": 23.307712500000004,
+     "india|lng": 23.73325,
+     "iran|crude_oil": 0.9412000000000008,
+     "iran|grain": 24.847612500000007,
+     "iraq|crude_oil": 0.0,
+     "iraq|grain": 25.788812500000006,
+     "japan|crude_oil": 9.8122,
+     "japan|grain": 14.333979166666667,
+     "japan|lng": 34.0464025833118,
+     "kuwait|crude_oil": 0.07930000000000037,
+     "kuwait|grain": 26.67883541666667,
+     "mexico|crude_oil": 0.0,
+     "mexico|grain": 5.4935125000000005,
+     "mexico|lng": 22.406016666666662,
+     "north_africa|crude_oil": 7.346847585519133,
+     "north_africa|grain": 13.200312500000003,
+     "north_africa|lng": 29.041524999999996,
+     "norway|crude_oil": 8.3248,
+     "norway|grain": 13.5797125,
+     "oman|crude_oil": 0.8194000000000013,
+     "oman|grain": 24.722512500000008,
+     "qatar|crude_oil": 0.5144000000000002,
+     "qatar|grain": 25.274412500000007,
+     "russia|crude_oil": 8.2316,
+     "russia|grain": 11.028112500000004,
+     "saudi_arabia|crude_oil": 0.3401000000000014,
+     "saudi_arabia|grain": 25.44871250000001,
+     "south_africa|crude_oil": 11.468200000000001,
+     "south_africa|grain": 20.4935125,
+     "south_korea|crude_oil": 12.060400000000001,
+     "south_korea|grain": 16.582179166666666,
+     "south_korea|lng": 33.62125153388889,
+     "southeast_asia|crude_oil": 7.2942,
+     "southeast_asia|grain": 19.47106875,
+     "southeast_asia|lng": 28.140241666666668,
+     "turkey|crude_oil": 6.850309102241002,
+     "turkey|grain": 13.276212500000005,
+     "turkey|lng": 34.04091666666666,
+     "uae|crude_oil": 0.5794000000000015,
+     "uae|grain": 25.209512500000006,
+     "ukraine|grain": 11.222312500000001,
+     "united_kingdom|crude_oil": 9.2932,
+     "united_kingdom|grain": 12.833712499999999,
+     "united_kingdom|lng": 31.813316666666662,
+     "united_states|crude_oil": 0.9,
+     "united_states|grain": 3.664412500000001,
+     "venezuela|crude_oil": 1.287799999999999,
+     "venezuela|grain": 7.6418125,
+     "west_africa|crude_oil": 1.1595999999999993,
+     "west_africa|grain": 15.893612500000001
+    },
+    "canal_lanes": {
+     "east_africa__north_africa|grain": 8.787,
+     "iraq__europe_med|grain": 3.97,
+     "oman__europe_med|grain": 1.129,
+     "qatar__europe_med|grain": 0.05,
+     "saudi_arabia__europe_med|grain": 7.288,
+     "saudi_red_sea__europe_med|crude_oil": 25.246
+    }
+   },
+   "hormuz_closed": {
+    "bill": 433547.6477487871,
+    "unmet": {
+     "crude_oil": 399.3201800000001,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "yanbu": 224.07929999999996,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.4830921530049556,
+     "bosphorus": 0.6276746968287488,
+     "hormuz": 0.0,
+     "malacca": 0.1433419570258754,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {},
+     "panama": {}
+    }
+   },
+   "hormuz_2026_timed": {
+    "bill": 43126.9555760573,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 91.52343333333334,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.20759173168928263,
+     "bosphorus": 0.44830219206179084,
+     "hormuz": 0.6458464558107475,
+     "malacca": 0.555633393459159,
+     "panama": 0.0,
+     "suez": 0.11392743606202917,
+     "westridge": 0.8333333333333334
+    },
+    "through": {
+     "suez": {
+      "grain": 21.59703767533729,
+      "crude_oil": 16.830333333333357
+     },
+     "panama": {}
+    }
+   },
+   "suez_closed": {
+    "bill": 40983.08779828933,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 0.0,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.0,
+     "bosphorus": 0.3172440647109217,
+     "hormuz": 0.6012469951287777,
+     "malacca": 0.6589070412015429,
+     "panama": 0.0,
+     "suez": 0.0,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {},
+     "panama": {}
+    }
+   },
+   "black_sea_grain_closed": {
+    "bill": 40909.08012295102,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 25.245500000000035,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.04797843584413534,
+     "bosphorus": 0.3246816940767172,
+     "hormuz": 0.6002631294395091,
+     "malacca": 0.6483822099115799,
+     "panama": 0.0,
+     "suez": 0.1408254863889943,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 22.25449999999993,
+      "crude_oil": 25.245500000000035
+     },
+     "panama": {}
+    }
+   },
+   "spr_2022": {
+    "bill": 41807.36293984192,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "yanbu": 4.20758333333334,
+    "sumed": 0.0,
+    "straits": {
+     "bab_el_mandeb": 0.04776831699666416,
+     "bosphorus": 0.5722706441087654,
+     "hormuz": 0.6967369833532622,
+     "malacca": 0.789342879348773,
+     "panama": 0.0,
+     "suez": 0.07816443320015877,
+     "westridge": 1.0
+    },
+    "through": {
+     "suez": {
+      "grain": 22.157037675337286,
+      "crude_oil": 4.20758333333334
+     },
+     "panama": {}
+    }
+   }
+  }
+ },
+ "scored": [
+  {
+   "row": 1,
+   "prediction": "laden: Yanbu between 20 and 60 Mt",
+   "held": true,
+   "measured": {
+    "yanbu": 25.245500000000035,
+    "real_2025": 37.84
+   }
+  },
+  {
+   "row": 2,
+   "prediction": "laden: nobody short, no strait full, no negative oil or gas price",
+   "held": true,
+   "measured": {
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    },
+    "fullest": 0.6639799963409093,
+    "lowest_price": 0.0
+   }
+  },
+  {
+   "row": 3,
+   "prediction": "laden: hormuz_closed strands the same tonnes",
+   "held": true,
+   "measured": {
+    "none": {
+     "crude_oil": 399.3201800000001,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    },
+    "laden": {
+     "crude_oil": 399.3201800000001,
+     "lng": 35.2,
+     "grain": 29.211999999999996
+    }
+   }
+  },
+  {
+   "row": 4,
+   "prediction": "laden: the other four shocks strand the same tonnes",
+   "held": true,
+   "measured": {
+    "hormuz_2026_timed": {
+     "none": {
+      "crude_oil": 0.0,
+      "lng": 0.0,
+      "grain": 0.0
+     },
+     "laden": {
+      "crude_oil": 0.0,
+      "lng": 0.0,
+      "grain": 0.0
+     }
+    },
+    "suez_closed": {
+     "none": {
+      "crude_oil": 0.0,
+      "lng": 0.0,
+      "grain": 0.0
+     },
+     "laden": {
+      "crude_oil": 0.0,
+      "lng": 0.0,
+      "grain": 0.0
+     }
+    },
+    "black_sea_grain_closed": {
+     "none": {
+      "crude_oil": 0.0,
+      "lng": 0.0,
+      "grain": 0.0
+     },
+     "laden": {
+      "crude_oil": 0.0,
+      "lng": 0.0,
+      "grain": 0.0
+     }
+    },
+    "spr_2022": {
+     "none": {
+      "crude_oil": 0.0,
+      "lng": 0.0,
+      "grain": 0.0
+     },
+     "laden": {
+      "crude_oil": 0.0,
+      "lng": 0.0,
+      "grain": 0.0
+     }
+    }
+   }
+  },
+  {
+   "row": 5,
+   "prediction": "laden: the ordinary bill rises by less than 2%",
+   "held": true,
+   "measured": {
+    "none": 40388.2103903572,
+    "laden": 40828.19472091151,
+    "rise": 0.010893880325515859
+   }
+  },
+  {
+   "row": 6,
+   "prediction": "laden: Panama carries fewer tonnes, but more than half",
+   "held": false,
+   "measured": {
+    "none": 0,
+    "laden": 0
+   }
+  },
+  {
+   "row": 7,
+   "prediction": "laden: LNG through Suez does not rise",
+   "held": true,
+   "measured": {
+    "none": 12.400644118409378,
+    "laden": 0.0
+   }
+  },
+  {
+   "row": 8,
+   "prediction": "sumed_free: Yanbu above 100 Mt",
+   "held": true,
+   "measured": {
+    "yanbu": 124.48850000000003,
+    "sumed": 124.48850000000003
+   }
+  },
+  {
+   "row": 9,
+   "prediction": "round_trip: Yanbu below laden, nobody short",
+   "held": false,
+   "measured": {
+    "yanbu": 25.245500000000035,
+    "unmet": {
+     "crude_oil": 0.0,
+     "lng": 0.0,
+     "grain": 0.0
+    }
+   }
+  },
+  {
+   "row": 10,
+   "prediction": "laden: no annual price moves by more than 12",
+   "held": true,
+   "measured": {
+    "largest": "east_africa|grain",
+    "move": 4.501799999999999
+   }
+  },
+  {
+   "row": 11,
+   "prediction": "suez_only: Yanbu the same as laden within 1 Mt",
+   "held": true,
+   "measured": {
+    "suez_only": 25.245500000000035,
+    "laden": 25.245500000000035
+   }
+  }
+ ]
+}
