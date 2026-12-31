@@ -1,0 +1,305 @@
+{
+ "what": "m97_rerun.py - the M97 oil round, before and after, scored against the",
+ "round": "M97, 2026-12-28: crude netted to the modelled world on 2025 refinery intake, output and spare capacity",
+ "source": "data/m96_staging/oil_net.json",
+ "expectations": "snapshots/pre_m97/EXPECTATIONS.md (committed before the regeneration)",
+ "regenerate": "python tools/m97_rerun.py",
+ "rows": [
+  {
+   "headline": "baseline bill",
+   "file": "current.json",
+   "before": 38828.64995897153,
+   "after": 40687.336670902645,
+   "change": 1858.6867119311137,
+   "prediction": "no row: seen before the predictions",
+   "held": null
+  },
+  {
+   "headline": "value of foresight, 2026 window (Mt unmet)",
+   "file": "foresight_scorecard.json",
+   "before": 26.6079,
+   "after": 53.9375,
+   "change": 27.3296,
+   "prediction": "no row: seen before the predictions (about 53.9)",
+   "held": null
+  },
+  {
+   "headline": "hormuz_closed unmet (Mt)",
+   "file": "stop_price_sweep.json",
+   "before": 397.82239999999985,
+   "after": 484.4363000000001,
+   "change": 86.61390000000023,
+   "prediction": "no row: seen before the predictions (484.4)",
+   "held": null
+  },
+  {
+   "headline": "strait total, spread across the binding storage cases (Mt)",
+   "file": "hormuz_2026_scorecard.json",
+   "before": 0.0,
+   "after": 2.842170943040401e-14,
+   "change": 2.842170943040401e-14,
+   "prediction": "row 1: under 1e-9",
+   "held": true
+  },
+  {
+   "headline": "storage cases that go short with room left in the strait",
+   "file": "hormuz_2026_scorecard.json",
+   "before": 0,
+   "after": 0,
+   "change": 0,
+   "prediction": "row 1: none",
+   "held": true
+  },
+  {
+   "headline": "south_korea's gas mandate (Mt)",
+   "file": "national_scorecard.json",
+   "before": 1.0973,
+   "after": 1.0973,
+   "change": 0.0,
+   "prediction": "row 2: does not move",
+   "held": true
+  },
+  {
+   "headline": "implied fear (p)",
+   "file": "fear_scorecard.json",
+   "before": 0.16362,
+   "after": 0.09826499999999999,
+   "change": -0.065355,
+   "prediction": "row 3: between 0.10 and 0.20",
+   "held": false
+  },
+  {
+   "headline": "foresight LNG pre-build at the seam (Mt)",
+   "file": "location_trial.json",
+   "before": 11.623528295320217,
+   "after": 11.623528295320217,
+   "change": 0.0,
+   "prediction": "row 4: between 11 and 16",
+   "held": true
+  },
+  {
+   "headline": "cost of pinning japan under foresight",
+   "file": "location_trial.json",
+   "before": 1.185590763001528,
+   "after": 1.185590763023356,
+   "change": 2.1827872842550278e-11,
+   "prediction": "row 5: under 5",
+   "held": true
+  },
+  {
+   "headline": "duration asymmetry (too short over too long)",
+   "file": "duration_scorecard.json",
+   "before": 17.842876487353713,
+   "after": 1.675847848567243,
+   "change": -16.16702863878647,
+   "prediction": "row 6: stays above 10",
+   "held": false
+  },
+  {
+   "headline": "2022 largest unmet under any belief (Mt)",
+   "file": "duration_scorecard.json",
+   "before": 0,
+   "after": 0,
+   "change": 0,
+   "prediction": "row 6: still zero",
+   "held": true
+  },
+  {
+   "headline": "pooling premium",
+   "file": "national_ownership_scorecard.json",
+   "before": 58.72563547051686,
+   "after": 58.72563547050959,
+   "change": -7.275957614183426e-12,
+   "prediction": "row 7: between 40 and 200",
+   "held": true
+  },
+  {
+   "headline": "pooling premium, four-way closure gap",
+   "file": "national_ownership_scorecard.json",
+   "before": 1.8189894035458565e-12,
+   "after": 1.8189894035458565e-12,
+   "change": 0.0,
+   "prediction": "row 7: closes to 1e-6",
+   "held": true
+  },
+  {
+   "headline": "implied rolling hazard",
+   "file": "rolling_scorecard.json",
+   "before": 0.05955078124999999,
+   "after": 0.06068359375,
+   "change": 0.0011328125000000105,
+   "prediction": "row 8: moves by under 0.01",
+   "held": true
+  },
+  {
+   "headline": "2022 gas backtest, LNG shed (Mt)",
+   "file": "tranche_sensitivity.json",
+   "before": 13.5606,
+   "after": 13.5606,
+   "change": 0.0,
+   "prediction": "row 9: moves by no more than 0.5",
+   "held": true
+  },
+  {
+   "headline": "japan's address under every rule (cells that are a tie, of 12)",
+   "file": "holder_probe.json",
+   "before": 12,
+   "after": 12,
+   "change": 0,
+   "prediction": "row 10: a tie in all twelve",
+   "held": true
+  },
+  {
+   "headline": "months 1-4 is the worst window (1 = yes)",
+   "file": "seasons_scorecard.json",
+   "before": 1,
+   "after": 1,
+   "change": 0,
+   "prediction": "row 11: yes",
+   "held": true
+  },
+  {
+   "headline": "unmet when a four-month closure lands in months 1-4 (Mt)",
+   "file": "seasons_scorecard.json",
+   "before": 41.6,
+   "after": 70.471,
+   "change": 28.871000000000002,
+   "prediction": "row 11: between 60 and 110",
+   "held": true
+  },
+  {
+   "headline": "largest unmet of the other closure windows (Mt)",
+   "file": "seasons_scorecard.json",
+   "before": 0,
+   "after": 25.007,
+   "change": 25.007,
+   "prediction": "row 11: between 10 and 45",
+   "held": true
+  },
+  {
+   "headline": "remembered or derived leaves in the census",
+   "file": "leverage_census.json",
+   "before": 23,
+   "after": 23,
+   "change": 0,
+   "prediction": "no row: recorded",
+   "held": null
+  },
+  {
+   "headline": "US release: worst residual at any announcement month (Mt)",
+   "file": "foresight_scorecard.json",
+   "before": 0,
+   "after": 0.0,
+   "change": 0.0,
+   "prediction": "row 12: under 1e-3",
+   "held": true
+  },
+  {
+   "headline": "2022: share of the release drawn",
+   "file": "spr_2022_scorecard.json",
+   "before": 1.0,
+   "after": 1.0,
+   "change": 0.0,
+   "prediction": "row 13: all of it",
+   "held": true
+  },
+  {
+   "headline": "2022: month the release peaks",
+   "file": "spr_2022_scorecard.json",
+   "before": 3.0,
+   "after": 3.0,
+   "change": 0.0,
+   "prediction": "row 13: still month 3",
+   "held": true
+  },
+  {
+   "headline": "2022: unmet with the release (Mt)",
+   "file": "spr_2022_scorecard.json",
+   "before": 0.0,
+   "after": 0.0,
+   "change": 0.0,
+   "prediction": "row 13: none",
+   "held": true
+  },
+  {
+   "headline": "the clock alone, relative gap",
+   "file": "clock_neutrality.json",
+   "before": 6.857049461184523e-15,
+   "after": 1.0786529461739797e-14,
+   "change": 3.929480000555274e-15,
+   "prediction": "row 14: under 1e-9",
+   "held": true
+  },
+  {
+   "headline": "largest move in an undisturbed gas or grain price",
+   "file": "current.json",
+   "before": null,
+   "after": 1.9962999999999997,
+   "change": null,
+   "prediction": "row 15: no more than 0.01",
+   "held": false
+  },
+  {
+   "headline": "undisturbed prices that moved by more than 0.01",
+   "file": "current.json",
+   "before": null,
+   "after": 8,
+   "change": null,
+   "prediction": "no row: recorded",
+   "held": null,
+   "note": {
+    "australia|crude_oil": [
+     11.274,
+     5.258
+    ],
+    "caspian|crude_oil": [
+     4.164,
+     0.0
+    ],
+    "caspian|grain": [
+     7.652,
+     5.656
+    ],
+    "japan|crude_oil": [
+     8.202,
+     9.812
+    ],
+    "mexico|crude_oil": [
+     5.342,
+     2.684
+    ],
+    "russia|crude_oil": [
+     6.622,
+     8.232
+    ],
+    "south_africa|crude_oil": [
+     12.468,
+     11.468
+    ],
+    "south_korea|crude_oil": [
+     10.45,
+     12.06
+    ]
+   }
+  },
+  {
+   "headline": "room between the worst monthly grain price and the rent bound",
+   "file": "data/world.json",
+   "before": null,
+   "after": 9.969599999999996,
+   "change": null,
+   "prediction": "row 16: never negative",
+   "held": true,
+   "note": {
+    "lowest monthly grain price": -4.996574999999999
+   }
+  }
+ ],
+ "held": 20,
+ "scored": 23,
+ "wrong": [
+  "implied fear (p)",
+  "duration asymmetry (too short over too long)",
+  "largest move in an undisturbed gas or grain price"
+ ]
+}

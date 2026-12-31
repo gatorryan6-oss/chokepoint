@@ -331,6 +331,12 @@ class Chokepoint:
     # `contest_chokepoint` op (engine/shock.py) sets it, which is why it
     # defaults to 0.0 here and why the solver adds nothing when it is 0.
     contested_severity: float = 0.0
+    # M101: "strait" (a passage of water) or "terminal" (a loading
+    # terminal held as a shared ceiling, e.g. Canada's Westridge). The
+    # solver treats both alike. The undisturbed-world health checks do not:
+    # a strait running full with no shock means its ceiling is wrong, while
+    # a single export terminal running full is an ordinary state.
+    kind: str = "strait"
     # M23 SCENARIO state, as on Node and Edge — see the note there.
     capacity_by_period: dict | None = None
     severity_by_period: dict | None = None
@@ -369,6 +375,13 @@ class World:
     # schedule (hand-built toys); the real dataset must carry one, and
     # `load()` refuses a file without it.
     war_risk_premium: dict = field(default_factory=dict)
+    # M101: what a CANAL charges a tonne of each cargo that passes it —
+    # chokepoint id -> commodity id -> cost units per tonne. Unlike the
+    # war-risk premium this is DATASET state and always on: a toll is part
+    # of what the route costs in an ordinary year. Empty means no toll
+    # anywhere, which is every world before M101 bit for bit. It rides
+    # through apply(), collapsed() and the stitched worlds by reference.
+    canal_tolls: dict = field(default_factory=dict)
     # M23: how many periods the horizon is cut into. The dataset stays
     # ANNUAL whatever this is — dividing by T is the solver's job — so
     # `periods = 1` means the period IS the year, which is the pre-M23
@@ -429,7 +442,8 @@ class World:
         return World(commodities=self.commodities, nodes=nodes,
                      edges=self.edges, chokepoints=self.chokepoints,
                      raw=self.raw, warnings=self.warnings,
-                     war_risk_premium=self.war_risk_premium, periods=1,
+                     war_risk_premium=self.war_risk_premium,
+                     canal_tolls=self.canal_tolls, periods=1,
                      calendar_origin=self.calendar_origin)
 
     # -- lookups, so nothing downstream rebuilds these by hand ----------
@@ -1020,12 +1034,18 @@ def load(path):
                 f"{real} x modelled_share {share} = {real * share}. The "
                 "solver consumes the product, so the two must agree."
             )
+        kind = c.get("kind", "strait")
+        if kind not in ("strait", "terminal"):
+            problems.append(
+                f"chokepoint {cid!r} has kind {kind!r}; it must be "
+                "'strait' or 'terminal'.")
         chokepoints.append(Chokepoint(id=cid, name=c.get("name", cid),
                                       xy=tuple(c.get("xy", (0, 0))),
                                       capacity=cap,
                                       capacity_real=real,
                                       modelled_share=share,
-                                      capacity_basis=basis))
+                                      capacity_basis=basis,
+                                      kind=kind))
 
     # ---- edges -------------------------------------------------------
     edges = []
@@ -1165,6 +1185,34 @@ def load(path):
                 )
             war_risk_premium[c] = v
 
+    # ---- canal tolls (M101) ------------------------------------------
+    # Optional: a dataset with no block charges no toll. Where it is
+    # present every figure must name a real chokepoint and a real
+    # commodity and be non-negative — a negative toll is a subsidy, and a
+    # misspelt strait would be a toll nobody pays that LOOKS like a finding.
+    canal_tolls = {}
+    cp_ids = {c.id for c in chokepoints}
+    for cid, by_c in (raw.get("canal_tolls") or {}).items():
+        if cid == "note":
+            continue
+        if cid not in cp_ids:
+            problems.append(
+                f"canal_tolls names {cid!r}, which is not a chokepoint in "
+                "this dataset.")
+            continue
+        for c, fobj in by_c.items():
+            v = _value(fobj, f"canal_tolls[{cid!r}][{c!r}]")
+            if c not in commodities:
+                problems.append(
+                    f"canal_tolls[{cid!r}] names {c!r}, which is not a "
+                    "commodity in this dataset.")
+            elif v is None or v < 0:
+                problems.append(
+                    f"canal_tolls[{cid!r}][{c!r}] is {v!r}; a toll is a "
+                    "non-negative charge per tonne.")
+            elif v > 0:
+                canal_tolls.setdefault(cid, {})[c] = v
+
     # ---- M30: the calendar origin ------------------------------------
     # Which real month period 1 is, "YYYY-MM". Required the moment the
     # dataset makes any phase-sensitive claim — a profile or a cycle
@@ -1210,7 +1258,8 @@ def load(path):
 
     world = World(commodities=commodities, nodes=nodes, edges=edges,
                   chokepoints=chokepoints, raw=raw, warnings=warnings,
-                  war_risk_premium=war_risk_premium, periods=periods,
+                  war_risk_premium=war_risk_premium,
+                  canal_tolls=canal_tolls, periods=periods,
                   calendar_origin=calendar_origin)
 
     # ---- reachability: can every consumer actually be supplied? ------

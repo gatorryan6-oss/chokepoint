@@ -762,7 +762,16 @@ def test_closing_suez_reroutes_europe_and_raises_its_delivered_cost():
 
     assert d.chokepoint_change("suez")["used_after"] == pytest.approx(0.0)
     assert d.chokepoint_change("suez")["capacity_after"] == pytest.approx(0.0)
-    assert d.flow_change("iraq__europe_med", "crude_oil")["kind"] == "closed"
+    # M101: with the canal toll charged, the only crude through Suez in an
+    # ordinary year is Saudi oil from Yanbu. It goes by the canal or by the
+    # SUMED pipe beside it at the same cost (a tie: read nothing off which),
+    # and the scenario shuts both.
+    yanbu_med = ("saudi_red_sea__europe_med", "saudi_red_sea__europe_med__pipe")
+    def crude(sol):
+        return sum(f["volume"] for f in sol.flows
+                   if f["edge"] in yanbu_med and f["commodity"] == "crude_oil")
+    assert crude(base) > 1.0 and crude(after) == pytest.approx(0.0, abs=1e-6)
+    assert d.flow_change("qatar__europe_med", "lng")["kind"] == "closed"
     med = d.price_change("europe_med", "crude_oil")
     assert med["comparable"] and med["delta"] > 0, (
         "European delivered costs must rise when the canal shuts"

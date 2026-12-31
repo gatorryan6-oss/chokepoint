@@ -12,6 +12,104 @@
   },
   "built": "2026-08-26",
   "sources": {
+    "iea_hormuz": {
+      "title": "IEA - Strait of Hormuz (oil security and emergency response)",
+      "url": "https://www.iea.org/about/oil-security-and-emergency-response/Strait-of-hormuz",
+      "published": "2026",
+      "retrieved": "2026-12-28",
+      "used_for": "context for the two Gulf bypass pipelines (M99 staging)"
+    },
+    "argus_yanbu_2026": {
+      "title": "Argus Media - Yanbu gives Aramco limited option for rerouting crude",
+      "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2798868-yanbu-gives-aramco-limited-option-for-rerouting-crude",
+      "published": "2026",
+      "retrieved": "2026-12-28",
+      "used_for": "the Saudi East-West line's usable ceiling: Yanbu's nominal loading capacity of about 4.5 million b/d; and Yanbu's 2025 crude exports of 0.76 million b/d, which anchors nothing and is the scorecard for the toll"
+    },
+    "botas_crude": {
+      "title": "BOTAS - crude oil pipelines (Iraq-Turkiye, Baku-Tbilisi-Ceyhan), capacities and yearly volumes",
+      "url": "https://botas.gov.tr/pages/crude-oil/359",
+      "published": "data through 2025",
+      "retrieved": "2026-12-28",
+      "used_for": "Baku-Tbilisi-Ceyhan's 50 Mt/yr; the Iraq-Turkey line's best year carried (2019, 194.08 million bbl)"
+    },
+    "eia_chokepoints": {
+      "title": "EIA - World Oil Transit Chokepoints",
+      "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints",
+      "published": "2025",
+      "retrieved": "2026-12-30",
+      "used_for": "SUMED's capacity, 2.5 million b/d"
+    },
+    "egyptoilgas_sumed_2026": {
+      "title": "Egypt Oil & Gas - From transit to storage and trade: Egypt's evolving role in regional oil logistics",
+      "url": "https://egyptoil-gas.com/reports/from-transit-to-storage-and-trade-egypt%CA%BCs-evolving-role-in-regional-oil-logistics",
+      "published": "December 2026",
+      "retrieved": "2026-12-30",
+      "used_for": "pipe lengths: SUMED 320 km, Saudi East-West 1,200 km"
+    },
+    "tass_cpc_2025": {
+      "title": "TASS - Caspian Pipeline Consortium 2025 volumes",
+      "url": "https://tass.com/economy/2092233",
+      "published": "2026",
+      "retrieved": "2026-12-30",
+      "used_for": "the CPC line's length, 1,511 km"
+    },
+    "kaztransoil_ar_2025": {
+      "title": "KazTransOil - annual report 2025",
+      "url": "https://kaztransoil.kz/en/to_shareholders_and_investors/annual_reports?doc=2786&sc=ART",
+      "published": "2026",
+      "retrieved": "2026-12-30",
+      "used_for": "CPC's Kazakh-section capacity, 72.5 Mt/yr; Atyrau-Samara's capacity, 17.5 Mt/yr"
+    },
+    "enerji_tr_maps": {
+      "title": "Republic of Turkiye, Ministry of Energy and Natural Resources - pipeline maps and facts",
+      "url": "https://www.enerji.gov.tr/bilgi-merkezi-maps-en",
+      "published": "2026",
+      "retrieved": "2026-12-30",
+      "used_for": "the Iraq-Turkey line's length, 986 km"
+    },
+    "ogme_bypass_2026": {
+      "title": "Oil & Gas Middle East - Hormuz bypass pipelines",
+      "url": "https://www.oilandgasmiddleeast.com/news/hormuz-bypass-pipelines",
+      "published": "2026",
+      "retrieved": "2026-12-30",
+      "used_for": "the Goreh-Jask line's length, 'more than 1,000 km'"
+    },
+    "transmountain_2025": {
+      "title": "Trans Mountain - 2025 sustainability report",
+      "url": "https://docs.transmountain.com/Sustainability-Report/Trans-Mountain-2025-Sustainability-Report.pdf",
+      "published": "2026",
+      "retrieved": "2026-12-30",
+      "used_for": "Westridge Marine Terminal: can export up to 630,000 b/d; loaded 459,000 b/d in 2025"
+    },
+    "cer_nl_offshore_2026": {
+      "title": "Canada Energy Regulator - market snapshot: Newfoundland and Labrador offshore oil production",
+      "url": "https://cer-rec.gc.ca/en/data-analysis/energy-markets/market-snapshots/2026/market-snapshot-canada-newfoundland-labrador-offshore-oil-production-mature-fields-and-new-frontiers.html",
+      "published": "2026",
+      "retrieved": "2026-12-30",
+      "used_for": "Canada's Atlantic crude outlet: about 240 thousand b/d produced offshore in 2025, all of it leaving by tanker"
+    },
+    "wiki_yanbu": {
+      "title": "Wikipedia - Yanbu (coordinates)",
+      "url": "https://en.wikipedia.org/wiki/Yanbu",
+      "published": "read 2026-12-31",
+      "retrieved": "2026-12-31",
+      "used_for": "the position every Red Sea lane is measured from; Yanbu is not in searoute's port list"
+    },
+    "sca_circular_7_2023": {
+      "title": "Suez Canal Authority - transit dues rates schedules applicable from 15 January 2024 (Circular 7/2023)",
+      "url": "https://www.suezcanal.gov.eg/Arabic/Navigation/NavigationCirculars/Documents/english72023.pdf",
+      "published": "2023-10-16",
+      "retrieved": "2026-12-31",
+      "used_for": "the Suez toll, SDR per Suez Canal net ton by band; the arithmetic and the other inputs are in data/m101_staging/tolls.json"
+    },
+    "acp_tariff_1010": {
+      "title": "Panama Canal Authority - maritime tariff list, item 1010 (tolls), effective 1 January 2025",
+      "url": "https://pancanal.com/en/maritime-services/maritime-tariff",
+      "published": "2025",
+      "retrieved": "2026-12-31",
+      "used_for": "the Panama toll: a fixed tariff per transit plus a capacity tariff; arithmetic in data/m101_staging/tolls.json"
+    },
     "eia_spr_monthly": {
       "title": "EIA petroleum data — U.S. Ending Stocks of Crude Oil in the Strategic Petroleum Reserve, monthly (series MCSSTUS1)",
       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCSSTUS1&f=M",
@@ -781,6 +879,43 @@
         "value": 16.1538,
         "src": "derived",
         "note": "0.03 x 35,000,000 / 65,000.0 t, in model cost units read as US$ per tonne. Applied per transit of a contested chokepoint, times the scenario's severity."
+      }
+    }
+  },
+  "canal_tolls": {
+    "note": "What a canal charges one tonne of each cargo on a loaded ship, in model cost units read as US dollars a tonne (the war_risk block's reading), at 2025 rates. The solver adds it to every lane that passes the canal. Worked out in data/m101_staging/tolls.json by tools/m101_tolls.py from the two authorities' tariffs. Not charged: pilotage, tugs, the empty ship's return, the 2026 surcharge rises.",
+    "suez": {
+      "crude_oil": {
+        "value": 3.9911,
+        "src": "sca_circular_7_2023",
+        "note": "Suezmax tanker, laden: $518,837 a transit over 130,000 t of cargo. The tariff is sourced; the ship and the arithmetic are in tolls.json."
+      },
+      "grain": {
+        "value": 4.5018,
+        "src": "sca_circular_7_2023",
+        "note": "Panamax bulk carrier, laden: $292,618 a transit over 65,000 t of cargo. The tariff is sourced; the ship and the arithmetic are in tolls.json."
+      },
+      "lng": {
+        "value": 0.0,
+        "src": "derived",
+        "note": "HELD OUT (the human, 2026-12-31): the published toll works out at 11.6702 a tonne, staged in tolls.json; not charged until LNG freight is sourced."
+      }
+    },
+    "panama": {
+      "crude_oil": {
+        "value": 4.1009,
+        "src": "acp_tariff_1010",
+        "note": "Suezmax tanker, laden: $533,113 a transit over 130,000 t of cargo. The tariff is sourced; the ship and the arithmetic are in tolls.json."
+      },
+      "grain": {
+        "value": 3.2692,
+        "src": "acp_tariff_1010",
+        "note": "Panamax bulk carrier, laden: $212,500 a transit over 65,000 t of cargo. The tariff is sourced; the ship and the arithmetic are in tolls.json."
+      },
+      "lng": {
+        "value": 0.0,
+        "src": "derived",
+        "note": "HELD OUT (the human, 2026-12-31): the published toll works out at 9.0069 a tonne, staged in tolls.json; not charged until LNG freight is sourced."
       }
     }
   },
@@ -4142,6 +4277,82 @@
       }
     },
     {
+      "id": "saudi_red_sea",
+      "name": "Yanbu (Saudi Red Sea coast)",
+      "xy": [
+        57,
+        44
+      ],
+      "production": {
+        "crude_oil": {
+          "value": 0.0,
+          "src": "derived",
+          "note": "a pipe's end, not a country: nothing is produced or used here. The Red Sea refineries the line also feeds are inside saudi_arabia's own figures.",
+          "original": {
+            "value": 0.0,
+            "unit": "million_tonnes_per_year"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "consumption": {
+        "crude_oil": {
+          "value": 0.0,
+          "src": "derived",
+          "note": "a pipe's end, not a country: nothing is produced or used here. The Red Sea refineries the line also feeds are inside saudi_arabia's own figures.",
+          "original": {
+            "value": 0.0,
+            "unit": "million_tonnes_per_year"
+          }
+        },
+        "lng": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "bcf_per_day"
+          }
+        },
+        "grain": {
+          "value": 0.0,
+          "src": "derived",
+          "original": {
+            "value": 0.0,
+            "unit": "thousand_tonnes"
+          }
+        }
+      },
+      "port": {
+        "locode": "SAYNB",
+        "name": "Yanbu",
+        "lon": {
+          "value": 38.0619,
+          "src": "wiki_yanbu",
+          "note": "Yanbu, 24.0894 N 38.0619 E; searoute's port list does not carry it"
+        },
+        "lat": {
+          "value": 24.0894,
+          "src": "wiki_yanbu",
+          "note": "Yanbu, 24.0894 N 38.0619 E; searoute's port list does not carry it"
+        }
+      }
+    },
+    {
       "id": "north_africa",
       "name": "North Africa (Algeria, Libya, Egypt)",
       "xy": [
@@ -6819,6 +7030,202 @@
       "note": "Sohar (OMSOH) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 5900 km"
     },
     {
+      "id": "saudi_red_sea__india",
+      "from": "saudi_red_sea",
+      "to": "india",
+      "distance_km": {
+        "value": 4764.8083,
+        "src": "computed:searoute@1.6.0",
+        "note": "Yanbu (SAYNB) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 4300 km"
+      },
+      "cost": {
+        "value": 4.7648,
+        "src": "derived",
+        "note": "4764.808284994557 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bab_el_mandeb"
+      ],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Yanbu (SAYNB) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 4300 km"
+    },
+    {
+      "id": "saudi_red_sea__china",
+      "from": "saudi_red_sea",
+      "to": "china",
+      "distance_km": {
+        "value": 12377.0815,
+        "src": "computed:searoute@1.6.0",
+        "note": "Yanbu (SAYNB) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11500 km"
+      },
+      "cost": {
+        "value": 12.3771,
+        "src": "derived",
+        "note": "12377.081456897113 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bab_el_mandeb",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Yanbu (SAYNB) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11500 km"
+    },
+    {
+      "id": "saudi_red_sea__japan",
+      "from": "saudi_red_sea",
+      "to": "japan",
+      "distance_km": {
+        "value": 13935.1139,
+        "src": "computed:searoute@1.6.0",
+        "note": "Yanbu (SAYNB) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 13000 km"
+      },
+      "cost": {
+        "value": 13.9351,
+        "src": "derived",
+        "note": "13935.113904096428 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bab_el_mandeb",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Yanbu (SAYNB) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 13000 km"
+    },
+    {
+      "id": "saudi_red_sea__south_korea",
+      "from": "saudi_red_sea",
+      "to": "south_korea",
+      "distance_km": {
+        "value": 13265.5384,
+        "src": "computed:searoute@1.6.0",
+        "note": "Yanbu (SAYNB) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 12500 km"
+      },
+      "cost": {
+        "value": 13.2655,
+        "src": "derived",
+        "note": "13265.53836085762 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bab_el_mandeb",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Yanbu (SAYNB) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 12500 km"
+    },
+    {
+      "id": "saudi_red_sea__southeast_asia",
+      "from": "saudi_red_sea",
+      "to": "southeast_asia",
+      "distance_km": {
+        "value": 8499.3528,
+        "src": "computed:searoute@1.6.0",
+        "note": "Yanbu (SAYNB) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
+      },
+      "cost": {
+        "value": 8.4994,
+        "src": "derived",
+        "note": "8499.352752632038 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bab_el_mandeb",
+        "malacca"
+      ],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Yanbu (SAYNB) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
+    },
+    {
+      "id": "saudi_red_sea__europe_med",
+      "from": "saudi_red_sea",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 3962.6476,
+        "src": "computed:searoute@1.6.0",
+        "note": "Yanbu (SAYNB) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 3300 km"
+      },
+      "cost": {
+        "value": 3.9626,
+        "src": "derived",
+        "note": "3962.647585519134 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "suez"
+      ],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Yanbu (SAYNB) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 3300 km"
+    },
+    {
+      "id": "saudi_red_sea__europe_nw",
+      "from": "saudi_red_sea",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 7235.7438,
+        "src": "computed:searoute@1.6.0",
+        "note": "Yanbu (SAYNB) to Rotterdam (NLRTM), searoute 1.6.0, avoiding panama; map estimate was 6800 km"
+      },
+      "cost": {
+        "value": 7.2357,
+        "src": "derived",
+        "note": "7235.743782569221 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "suez"
+      ],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Yanbu (SAYNB) to Rotterdam (NLRTM), searoute 1.6.0, avoiding panama; map estimate was 6800 km"
+    },
+    {
+      "id": "saudi_red_sea__united_states",
+      "from": "saudi_red_sea",
+      "to": "united_states",
+      "distance_km": {
+        "value": 13504.0291,
+        "src": "computed:searoute@1.6.0",
+        "note": "Yanbu (SAYNB) to Houston (USHOU), searoute 1.6.0, avoiding panama; map estimate was 12000 km"
+      },
+      "cost": {
+        "value": 13.504,
+        "src": "derived",
+        "note": "13504.029103327051 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "suez"
+      ],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Yanbu (SAYNB) to Houston (USHOU), searoute 1.6.0, avoiding panama; map estimate was 12000 km"
+    },
+    {
       "id": "russia__china",
       "from": "russia",
       "to": "china",
@@ -7501,7 +7908,6 @@
       },
       "chokepoints": [],
       "commodities": [
-        "crude_oil",
         "lng",
         "grain"
       ],
@@ -7525,7 +7931,6 @@
       },
       "chokepoints": [],
       "commodities": [
-        "crude_oil",
         "lng",
         "grain"
       ],
@@ -7549,12 +7954,89 @@
       },
       "chokepoints": [],
       "commodities": [
-        "crude_oil",
         "lng",
         "grain"
       ],
       "mode": "sea",
       "capacity": null,
+      "note": "Halifax (CAHAL) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 5500 km"
+    },
+    {
+      "id": "canada__japan__crude",
+      "from": "canada",
+      "to": "japan",
+      "distance_km": {
+        "value": 8002.9247,
+        "src": "computed:searoute@1.6.0",
+        "note": "Vancouver (CAVAN) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
+      },
+      "cost": {
+        "value": 8.0029,
+        "src": "derived",
+        "note": "8002.924705774317 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "westridge"
+      ],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Vancouver (CAVAN) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
+    },
+    {
+      "id": "canada__china__crude",
+      "from": "canada",
+      "to": "china",
+      "distance_km": {
+        "value": 9663.6917,
+        "src": "computed:searoute@1.6.0",
+        "note": "Vancouver (CAVAN) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 9000 km"
+      },
+      "cost": {
+        "value": 9.6637,
+        "src": "derived",
+        "note": "9663.691665840744 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "westridge"
+      ],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "sea",
+      "capacity": null,
+      "note": "Vancouver (CAVAN) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 9000 km"
+    },
+    {
+      "id": "canada__europe_nw__crude",
+      "from": "canada",
+      "to": "europe_nw",
+      "distance_km": {
+        "value": 5159.0423,
+        "src": "computed:searoute@1.6.0",
+        "note": "Halifax (CAHAL) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 5500 km"
+      },
+      "cost": {
+        "value": 5.159,
+        "src": "derived",
+        "note": "5159.04230254591 km / 1000 * 1.0"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "sea",
+      "capacity": {
+        "value": 11.9509,
+        "src": "cer_nl_offshore_2026",
+        "note": "Newfoundland offshore production, about 240 thousand b/d in 2025: the only Canadian crude that reaches an Atlantic tanker. A lane's ceiling, crude only.",
+        "original": {
+          "value": 11.9509,
+          "unit": "million_tonnes_per_year"
+        }
+      },
       "note": "Halifax (CAHAL) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 5500 km"
     },
     {
@@ -8575,13 +9057,13 @@
       "note": "Yokohama (JPYOK) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 1000 km"
     },
     {
-      "id": "saudi_arabia__oman__pipe",
+      "id": "saudi_arabia__saudi_red_sea__pipe",
       "from": "saudi_arabia",
-      "to": "oman",
+      "to": "saudi_red_sea",
       "distance_km": {
         "value": 1200.0,
-        "src": "recollection",
-        "note": "pipeline length estimated from a world map"
+        "src": "egyptoilgas_sumed_2026",
+        "note": "the East-West line, 1,200 km"
       },
       "cost": {
         "value": 0.72,
@@ -8594,15 +9076,15 @@
       ],
       "mode": "pipeline",
       "capacity": {
-        "value": 248.9768,
-        "src": "eia_hormuz",
-        "note": "Saudi East-West pipeline, 5 million b/d (temporarily expanded to 7.0 in 2019) — crude to the Red Sea coast, bypassing Hormuz entirely",
+        "value": 224.0791,
+        "src": "argus_yanbu_2026",
+        "note": "Saudi East-West line (Petroline), Abqaiq to Yanbu. Ceiling: Yanbu's nominal loading capacity, about 4.5 million b/d (1.5 north terminal + 3 south). The pipe itself is rated 5 (design) to 7 (stated, untested); the model's lane carries exports only, so what Yanbu can load is what binds. Replaces 5.0 million b/d ending at oman.",
         "original": {
-          "value": 5.0,
+          "value": 4.5,
           "unit": "million_bbl_per_day"
         }
       },
-      "note": "Saudi East-West pipeline, 5 million b/d (temporarily expanded to 7.0 in 2019) — crude to the Red Sea coast, bypassing Hormuz entirely"
+      "note": "Saudi East-West line (Petroline), Abqaiq to Yanbu. Ceiling: Yanbu's nominal loading capacity, about 4.5 million b/d (1.5 north terminal + 3 south). The pipe itself is rated 5 (design) to 7 (stated, untested); the model's lane carries exports only, so what Yanbu can load is what binds. Replaces 5.0 million b/d ending at oman."
     },
     {
       "id": "uae__oman__pipe",
@@ -8714,15 +9196,167 @@
       ],
       "mode": "pipeline",
       "capacity": {
-        "value": 59.7544,
-        "src": "azmoe_btc_2026",
-        "note": "Baku-Tbilisi-Ceyhan, 1,768 km, in operation since 13 July 2006: Caspian crude to the Mediterranean. The recollection's 1.2 million b/d was correct and is now sourced.",
+        "value": 50.0,
+        "src": "botas_crude",
+        "note": "Baku-Tbilisi-Ceyhan, 1,768 km: Caspian crude to the Mediterranean. BOTAS gives 50 Mt/yr; Azerbaijan's energy ministry gives 1.2 million b/d (59.8 Mt, azmoe_btc_2026), which the dataset carried until M101. Best year actually carried: 34.9 Mt (2018).",
         "original": {
-          "value": 1.2,
+          "value": 50.0,
+          "unit": "million_tonnes_per_year"
+        }
+      },
+      "note": "Baku-Tbilisi-Ceyhan, 1,768 km: Caspian crude to the Mediterranean. BOTAS gives 50 Mt/yr; Azerbaijan's energy ministry gives 1.2 million b/d (59.8 Mt, azmoe_btc_2026), which the dataset carried until M101. Best year actually carried: 34.9 Mt (2018)."
+    },
+    {
+      "id": "caspian__europe_med__pipe",
+      "from": "caspian",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 1511.0,
+        "src": "tass_cpc_2025",
+        "note": "the CPC line, 1,511 km"
+      },
+      "cost": {
+        "value": 4.2501,
+        "src": "derived",
+        "note": "1511 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight), plus the sea leg Novorossiysk to Marseille, 3344 km / 1000 * 1.0"
+      },
+      "chokepoints": [
+        "bosphorus"
+      ],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 72.5,
+        "src": "kaztransoil_ar_2025",
+        "note": "Caspian Pipeline Consortium: Tengiz to Novorossiysk, then by tanker through the Bosphorus. Capacity of the Kazakh section, 72.5 Mt/yr (the whole line is rated 83). The main way out for the caspian node's oil: 64.8 Mt of Kazakh oil in 2025.",
+        "original": {
+          "value": 72.5,
+          "unit": "million_tonnes_per_year"
+        }
+      },
+      "note": "Caspian Pipeline Consortium: Tengiz to Novorossiysk, then by tanker through the Bosphorus. Capacity of the Kazakh section, 72.5 Mt/yr (the whole line is rated 83). The main way out for the caspian node's oil: 64.8 Mt of Kazakh oil in 2025."
+    },
+    {
+      "id": "caspian__russia__pipe",
+      "from": "caspian",
+      "to": "russia",
+      "distance_km": {
+        "value": 700.0,
+        "src": "recollection",
+        "note": "pipeline length estimated from a world map"
+      },
+      "cost": {
+        "value": 0.42,
+        "src": "derived",
+        "note": "700 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 17.5,
+        "src": "kaztransoil_ar_2025",
+        "note": "Atyrau-Samara: Kazakh crude into Russia's own system. Capacity 17.5 Mt/yr; carried 11.1 Mt in 2025.",
+        "original": {
+          "value": 17.5,
+          "unit": "million_tonnes_per_year"
+        }
+      },
+      "note": "Atyrau-Samara: Kazakh crude into Russia's own system. Capacity 17.5 Mt/yr; carried 11.1 Mt in 2025."
+    },
+    {
+      "id": "iraq__turkey__pipe",
+      "from": "iraq",
+      "to": "turkey",
+      "distance_km": {
+        "value": 986.0,
+        "src": "enerji_tr_maps",
+        "note": "the Iraq-Turkey line, 986 km"
+      },
+      "cost": {
+        "value": 0.5916,
+        "src": "derived",
+        "note": "986 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 26.478,
+        "src": "botas_crude",
+        "note": "Iraq-Turkey line to Ceyhan: a way out of Iraq that does not pass Hormuz. Ceiling: the best year it ever carried (2019, 194.08 million bbl = 26.5 Mt). The Turkish section is rated 70.9 Mt/yr, far above anything the Iraqi half has delivered; it carried 2.7 Mt in 2025.",
+        "original": {
+          "value": 26.478,
+          "unit": "million_tonnes_per_year"
+        }
+      },
+      "note": "Iraq-Turkey line to Ceyhan: a way out of Iraq that does not pass Hormuz. Ceiling: the best year it ever carried (2019, 194.08 million bbl = 26.5 Mt). The Turkish section is rated 70.9 Mt/yr, far above anything the Iraqi half has delivered; it carried 2.7 Mt in 2025."
+    },
+    {
+      "id": "iran__oman__pipe",
+      "from": "iran",
+      "to": "oman",
+      "distance_km": {
+        "value": 1000.0,
+        "src": "ogme_bypass_2026",
+        "note": "Goreh-Jask, 'more than 1,000 km'; carried as 1,000"
+      },
+      "cost": {
+        "value": 0.6,
+        "src": "derived",
+        "note": "1000 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 14.9386,
+        "src": "eia_hormuz",
+        "note": "Goreh-Jask: Iranian crude to Iran's own coast outside Hormuz, drawn to oman as the other two bypasses are. Ceiling: the EIA's effective capacity, about 300,000 b/d (reported capacity 1 million b/d; the IEA calls it effectively non-operational).",
+        "original": {
+          "value": 0.3,
           "unit": "million_bbl_per_day"
         }
       },
-      "note": "Baku-Tbilisi-Ceyhan, 1,768 km, in operation since 13 July 2006: Caspian crude to the Mediterranean. The recollection's 1.2 million b/d was correct and is now sourced."
+      "note": "Goreh-Jask: Iranian crude to Iran's own coast outside Hormuz, drawn to oman as the other two bypasses are. Ceiling: the EIA's effective capacity, about 300,000 b/d (reported capacity 1 million b/d; the IEA calls it effectively non-operational)."
+    },
+    {
+      "id": "saudi_red_sea__europe_med__pipe",
+      "from": "saudi_red_sea",
+      "to": "europe_med",
+      "distance_km": {
+        "value": 320.0,
+        "src": "egyptoilgas_sumed_2026",
+        "note": "SUMED's twin lines, 320 km"
+      },
+      "cost": {
+        "value": 7.9537,
+        "src": "derived",
+        "note": "priced as the canal lane beside it: Yanbu to Marseille, 3963 km / 1000 * 1.0, plus 3.9911 a tonne, the canal's crude toll. THE CHARGE IS AN ASSUMPTION: this pipe's tariff is not public."
+      },
+      "chokepoints": [],
+      "commodities": [
+        "crude_oil"
+      ],
+      "mode": "pipeline",
+      "capacity": {
+        "value": 124.4884,
+        "src": "eia_chokepoints",
+        "note": "SUMED, Ain Sukhna to Sidi Kerir: 2.5 million b/d of crude past the canal. Carried about 1 million b/d in 2025. Shuts with the canal in the suez_closed scenario.",
+        "original": {
+          "value": 2.5,
+          "unit": "million_bbl_per_day"
+        }
+      },
+      "note": "SUMED, Ain Sukhna to Sidi Kerir: 2.5 million b/d of crude past the canal. Carried about 1 million b/d in 2025. Shuts with the canal in the suez_closed scenario."
     },
     {
       "id": "canada__united_states__pipe",
@@ -8819,6 +9453,7 @@
     {
       "id": "hormuz",
       "name": "Strait of Hormuz",
+      "kind": "strait",
       "xy": [
         63,
         43
@@ -8848,6 +9483,7 @@
     {
       "id": "malacca",
       "name": "Strait of Malacca",
+      "kind": "strait",
       "xy": [
         78,
         52
@@ -8877,6 +9513,7 @@
     {
       "id": "suez",
       "name": "Suez Canal and SUMED",
+      "kind": "strait",
       "xy": [
         53,
         41
@@ -8906,6 +9543,7 @@
     {
       "id": "bab_el_mandeb",
       "name": "Bab el-Mandeb",
+      "kind": "strait",
       "xy": [
         56,
         50
@@ -8935,6 +9573,7 @@
     {
       "id": "panama",
       "name": "Panama Canal",
+      "kind": "strait",
       "xy": [
         25,
         53
@@ -8962,8 +9601,39 @@
       }
     },
     {
+      "id": "westridge",
+      "name": "Westridge terminal (Canada, Pacific)",
+      "kind": "terminal",
+      "xy": [
+        23,
+        30
+      ],
+      "capacity_basis": "authority",
+      "capacity_real": {
+        "value": 31.3711,
+        "src": "transmountain_2025",
+        "note": "the operator: Westridge Marine Terminal 'can export up to 630,000 b/d'. A terminal's loading capacity, crude only."
+      },
+      "modelled_share": {
+        "value": 1.0,
+        "src": "derived",
+        "note": "1.0 because the figure is already crude alone: nothing else loads at this terminal and only crude lanes pass it."
+      },
+      "capacity": {
+        "value": 31.3711,
+        "src": "derived",
+        "note": "capacity_real 31.4 Mt/yr x modelled_share 1 = 31.4 Mt/yr. Basis: authority. See DATA_NOTES.md for the argument behind the share."
+      },
+      "observed_oil_transit": {
+        "value": 22.8561,
+        "src": "transmountain_2025",
+        "note": "loaded at Westridge in 2025"
+      }
+    },
+    {
       "id": "bosphorus",
       "name": "Turkish Straits (Bosphorus)",
+      "kind": "strait",
       "xy": [
         53,
         33

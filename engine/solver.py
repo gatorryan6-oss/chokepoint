@@ -329,6 +329,20 @@ class Solution:
                    and (commodity is None or s["commodity"] == commodity))
 
 
+def lane_toll(world, edge, commodity):
+    """What the canals on this lane charge one tonne of this cargo (M101).
+
+    The sum over every tolled chokepoint the lane passes. Zero on a world
+    with no tolls. The ONE place the rule lives: the solver, the route
+    hand-check and every tool that takes a bill apart read it from here.
+    """
+    tolls = getattr(world, "canal_tolls", None)
+    if not tolls:
+        return 0.0
+    return sum(tolls.get(cp, {}).get(commodity, 0.0)
+               for cp in edge.chokepoints)
+
+
 class SolverError(Exception):
     """The LP did not produce a usable answer, and here is why."""
 
@@ -594,6 +608,19 @@ def _build(world, as_block=False):
                     cost[col] += extra
                     war_extra[(eid, c, t)] = extra
 
+    # ---- canal tolls (M101) ------------------------------------------
+    # A canal charges every tonne that passes it, in every month, shock or
+    # no shock. Same cost vector as the premium above, for the same reason:
+    # both HiGHS calls must see identical economics. A world with no tolls
+    # adds nothing here and its LP is bit-identical to the pre-M101 one.
+    toll_extra = {}
+    if world.canal_tolls:
+        for (eid, c, _d, t), col in flow_cols.items():
+            extra = lane_toll(world, edge_by_id[eid], c)
+            if extra:
+                cost[col] += extra
+                toll_extra[(eid, c, t)] = extra
+
     # ---- bounds ------------------------------------------------------
     bounds = [(0.0, None)] * n_cols
     # M23: a lane banned from carrying one commodity for SOME months keeps
@@ -772,6 +799,7 @@ def _build(world, as_block=False):
                domestic_cols=domestic_cols, stock_cols=stock_cols,
                n_cols=n_cols, edge_by_id=edge_by_id, node_by_id=node_by_id,
                store_of=store_of, cost=cost, war_extra=war_extra,
+               toll_extra=toll_extra,
                bounds=bounds, in_of=in_of, out_of=out_of, A_eq=A_eq,
                b_eq=b_eq, ub_rows=ub_rows, A_ub=A_ub, b_ub=b_ub)
 
@@ -844,6 +872,7 @@ def _extract(world, lp, x, eq_marginals, upper_marginals, ineq_marginals,
     transit_cols, domestic_cols = lp.transit_cols, lp.domestic_cols
     edge_by_id, node_by_id = lp.edge_by_id, lp.node_by_id
     store_of, cost, war_extra = lp.store_of, lp.cost, lp.war_extra
+    toll_extra = lp.toll_extra
     in_of, ub_rows = lp.in_of, lp.ub_rows
     if dual_scale != 1.0:
         eq_marginals = eq_marginals / dual_scale
@@ -869,7 +898,8 @@ def _extract(world, lp, x, eq_marginals, upper_marginals, ineq_marginals,
         # The reported cost is what the OBJECTIVE charged this flow —
         # freight plus any war-risk premium — so diff.freight_delta stays
         # the honest measure of a reroute under a contest scenario too.
-        unit = e.cost + war_extra.get((eid, c, t), 0.0)
+        unit = (e.cost + war_extra.get((eid, c, t), 0.0)
+                + toll_extra.get((eid, c, t), 0.0))
         rec = agg_flows.setdefault((eid, c, d), {"volume": 0.0, "cost": 0.0})
         rec["volume"] += v
         rec["cost"] += unit * v

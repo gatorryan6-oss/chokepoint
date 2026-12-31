@@ -362,7 +362,12 @@ def test_scenario_list_and_get(client):
              client.get("/api/scenarios").get_json()["scenarios"]}
     assert "suez_closed" in stems and "hormuz_closed" in stems
     one = client.get("/api/scenarios/suez_closed").get_json()
-    assert one["modifications"] == SUEZ["modifications"]
+    # M101: the scenario file also shuts the SUMED pipeline by name (a lane
+    # of its own since the Red Sea ending went in); SUEZ here is the bare
+    # canal closure the older tests post.
+    assert one["modifications"][0] == SUEZ["modifications"][0]
+    assert {"op": "close_edge", "edge": "saudi_red_sea__europe_med__pipe"} \
+        in one["modifications"]
     assert client.get("/api/scenarios/no_such_file").status_code == 404
     assert client.get("/api/scenarios/..%2Fdata%2Fworld").status_code in (400, 404)
 

@@ -147,6 +147,9 @@ STRAIT_SIDE = {
     "bab_el_mandeb": (-0.43, 0.90),
     "bosphorus": (-1.0, 0.0),
     "panama": (-0.71, 0.71),
+    # M101: a terminal, not a strait; only crude passes it, so the side
+    # never has to separate two cargoes. Across the lane out of Canada.
+    "westridge": (0.0, 1.0),
 }
 
 # DISPLAY-ONLY nudges, in the dataset's 0-100 units. Metro maps displace
@@ -170,15 +173,17 @@ DISPLAY_NUDGE = {
 # dataset names. Anything not listed falls back to the name with its
 # parenthetical stripped ("West Africa (Nigeria, ...)" -> "West Africa").
 SHORT_NAMES = {
+    "saudi_red_sea": "Yanbu",
     "europe_nw": "Europe NW",
     "europe_med": "Europe Med",
     "united_kingdom": "UK",
     "uae": "UAE",
 }
 CP_SHORT_NAMES = {
+    "saudi_red_sea": "Yanbu",
     "hormuz": "Hormuz", "suez": "Suez", "malacca": "Malacca",
     "bab_el_mandeb": "Bab el-Mandeb", "panama": "Panama",
-    "bosphorus": "Bosphorus",
+    "bosphorus": "Bosphorus", "westridge": "Westridge",
 }
 # Chokepoints whose name sits ABOVE the badge because nodes crowd below it.
 CP_LABEL_ABOVE = {"hormuz", "malacca", "panama"}
@@ -598,8 +603,15 @@ def view_model(world, sol, solve_ms=None, vmax=None, with_months=True):
             "utilization": round(u["utilization"], 4),
             "pct": round(u["utilization"] * 100, 1),
             "congestion_rent": round(u["congestion_rent"], 4),
-            "level": ("high" if u["utilization"] >= 0.8 else
+            # M101: a TERMINAL never takes the "high" level, because
+            # "high" prints in the alarm colour and red may not appear on
+            # the undisturbed map. Westridge runs full in an ordinary year
+            # (one terminal, and the model fills it); the figure beside it
+            # still says 100%.
+            "level": ("high" if u["utilization"] >= 0.8
+                      and getattr(cp, "kind", "strait") == "strait" else
                       "mid" if u["utilization"] >= 0.5 else "low"),
+            "kind": getattr(cp, "kind", "strait"),
             "capacity_basis": cp.capacity_basis,
         })
 

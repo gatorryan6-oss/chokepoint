@@ -818,7 +818,7 @@ def apply(world, scenario):
         chokepoints.append(Chokepoint(
             id=c.id, name=c.name, xy=tuple(c.xy), capacity=cap,
             capacity_real=c.capacity_real, modelled_share=c.modelled_share,
-            capacity_basis=c.capacity_basis, contested_severity=sev,
+            capacity_basis=c.capacity_basis, kind=c.kind, contested_severity=sev,
             capacity_by_period=cap_by, severity_by_period=sev_by))
 
     warnings = list(world.warnings)
@@ -839,6 +839,7 @@ def apply(world, scenario):
                  edges=edges, chokepoints=chokepoints, raw=world.raw,
                  warnings=warnings,
                  war_risk_premium=world.war_risk_premium,
+                 canal_tolls=world.canal_tolls,
                  periods=world.periods,
                  calendar_origin=getattr(world, "calendar_origin", None))
 
@@ -1346,6 +1347,8 @@ def cheapest_route(world, destination, commodity, solution=None):
         if closed_cps & set(e.chokepoints):
             continue
         cost = e.cost + prem * sum(sev.get(cp, 0.0) for cp in e.chokepoints)
+        # M101: and the canal toll, which every tonne through pays.
+        cost += solver.lane_toll(world, e, commodity)
         adj.setdefault(e.frm, []).append((e.to, cost))
         adj.setdefault(e.to, []).append((e.frm, cost))
 
@@ -1871,7 +1874,7 @@ def _remaining_world(world, announced, seam_levels):
             capacity=c.capacity * scale,
             capacity_real=c.capacity_real,
             modelled_share=c.modelled_share,
-            capacity_basis=c.capacity_basis,
+            capacity_basis=c.capacity_basis, kind=c.kind,
             contested_severity=c.contested_severity,
             capacity_by_period=rekey(c.capacity_by_period, True),
             severity_by_period=rekey(c.severity_by_period, False),
@@ -1882,7 +1885,8 @@ def _remaining_world(world, announced, seam_levels):
                  warnings=["remaining-horizon world built by "
                            "solve_surprise — instrumentation, never a "
                            "dataset"],
-                 war_risk_premium=world.war_risk_premium, periods=Tp,
+                 war_risk_premium=world.war_risk_premium,
+                 canal_tolls=world.canal_tolls, periods=Tp,
                  calendar_origin=_shift_origin(
                      getattr(world, "calendar_origin", None), a - 1))
 
@@ -2239,7 +2243,7 @@ def _head_world(world, branch_month):
             capacity=c.capacity * scale,
             capacity_real=c.capacity_real,
             modelled_share=c.modelled_share,
-            capacity_basis=c.capacity_basis,
+            capacity_basis=c.capacity_basis, kind=c.kind,
             contested_severity=c.contested_severity,
             capacity_by_period=rekey(c.capacity_by_period, True),
             severity_by_period=rekey(c.severity_by_period, False),
@@ -2249,7 +2253,8 @@ def _head_world(world, branch_month):
                  edges=edges, chokepoints=chokepoints, raw=world.raw,
                  warnings=["shared-block world built by solve_hedged — "
                            "instrumentation, never a dataset"],
-                 war_risk_premium=world.war_risk_premium, periods=Th,
+                 war_risk_premium=world.war_risk_premium,
+                 canal_tolls=world.canal_tolls, periods=Th,
                  calendar_origin=getattr(world, "calendar_origin", None))
 
 
@@ -3814,7 +3819,8 @@ def _hand_check(world, shocked, before, after, worst):
           f" -> {_z(worst['worst_price_after']):,.2f} per tonne "
           f"({_pct(worst['worst_price_pct']).strip()})")
 
-    edge_cost = {e.id: e.cost for e in world.edges}
+    edge_cost = {e.id: e.cost + solver.lane_toll(world, e, comm)
+                 for e in world.edges}
     for label, sol in (("supplied before", before), ("supplied now", after)):
         rows = sorted((f for f in sol.flows
                        if f["to"] == nid and f["commodity"] == comm),

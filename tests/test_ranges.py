@@ -124,7 +124,13 @@ def test_the_map_and_the_report_show_both_ends(world):
     vm = mapview.shock_view_model(
         world, base, shock.apply(world, scn), shot, d,
         shock.plan(world, scn), scn, restriction=True)
-    grain = vm["panel"]["iraq"]["commodities"]["grain"]
+    # M101: the node is FOUND, not named. This read iraq's grain until the
+    # canal tolls went in; on that world the surprise leaves one grain price
+    # a range (argentina's) and iraq's firm. Which prices are ranges is a
+    # property of the world; that a range reaches the screen is the test.
+    node = next(p["node"] for p in shot.prices
+                if p["commodity"] == "grain" and price_range(p))
+    grain = vm["panel"][node]["commodities"]["grain"]
     low, high = grain["price"]["range"]
     assert low < high and low <= grain["price"]["price"] <= high
     assert any(m["range"] for m in grain["price_strip"])

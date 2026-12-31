@@ -60,6 +60,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from engine import shock                                   # noqa: E402
+from engine import solver                                  # noqa: E402
 from engine.solver import solve, SolverError               # noqa: E402
 from engine.world import load                              # noqa: E402
 
@@ -269,8 +270,10 @@ def penalty_cost(sol):
 def freight_cost(world, sol):
     """The objective's FREIGHT term: every tonne on every lane at that
     lane's own per-tonne cost."""
-    by_id = {e.id: e.cost for e in world.edges}
-    return sum(f["volume"] * by_id[f["edge"]] for f in sol.flows)
+    by_id = {e.id: e for e in world.edges}
+    # M101: a canal toll is part of what the lane costs a tonne of that cargo.
+    return sum(f["volume"] * (by_id[f["edge"]].cost + solver.lane_toll(
+        world, by_id[f["edge"]], f["commodity"])) for f in sol.flows)
 
 
 def decompose(world, after, before):

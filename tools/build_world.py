@@ -49,6 +49,112 @@ OUT = os.path.join(ROOT, "data", "world.json")
 # SOURCES — every id here is a URL actually fetched on 2026-08-24.
 # --------------------------------------------------------------------------
 SOURCES = {
+    # ---- M101 (Phase 22): the pipes, the Red Sea ending, the canal tolls --
+    "iea_hormuz": {
+        "title": "IEA - Strait of Hormuz (oil security and emergency "
+                 "response)",
+        "url": "https://www.iea.org/about/oil-security-and-emergency-response/Strait-of-hormuz",
+        "published": "2026", "retrieved": "2026-12-28",
+        "used_for": "context for the two Gulf bypass pipelines (M99 staging)",
+    },
+    "argus_yanbu_2026": {
+        "title": "Argus Media - Yanbu gives Aramco limited option for "
+                 "rerouting crude",
+        "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2798868-yanbu-gives-aramco-limited-option-for-rerouting-crude",
+        "published": "2026", "retrieved": "2026-12-28",
+        "used_for": "the Saudi East-West line's usable ceiling: Yanbu's "
+                    "nominal loading capacity of about 4.5 million b/d; and "
+                    "Yanbu's 2025 crude exports of 0.76 million b/d, which "
+                    "anchors nothing and is the scorecard for the toll",
+    },
+    "botas_crude": {
+        "title": "BOTAS - crude oil pipelines (Iraq-Turkiye, "
+                 "Baku-Tbilisi-Ceyhan), capacities and yearly volumes",
+        "url": "https://botas.gov.tr/pages/crude-oil/359",
+        "published": "data through 2025", "retrieved": "2026-12-28",
+        "used_for": "Baku-Tbilisi-Ceyhan's 50 Mt/yr; the Iraq-Turkey line's "
+                    "best year carried (2019, 194.08 million bbl)",
+    },
+    "eia_chokepoints": {
+        "title": "EIA - World Oil Transit Chokepoints",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints",
+        "published": "2025", "retrieved": "2026-12-30",
+        "used_for": "SUMED's capacity, 2.5 million b/d",
+    },
+    "egyptoilgas_sumed_2026": {
+        "title": "Egypt Oil & Gas - From transit to storage and trade: "
+                 "Egypt's evolving role in regional oil logistics",
+        "url": "https://egyptoil-gas.com/reports/from-transit-to-storage-and-trade-egypt%CA%BCs-evolving-role-in-regional-oil-logistics",
+        "published": "December 2026", "retrieved": "2026-12-30",
+        "used_for": "pipe lengths: SUMED 320 km, Saudi East-West 1,200 km",
+    },
+    "tass_cpc_2025": {
+        "title": "TASS - Caspian Pipeline Consortium 2025 volumes",
+        "url": "https://tass.com/economy/2092233",
+        "published": "2026", "retrieved": "2026-12-30",
+        "used_for": "the CPC line's length, 1,511 km",
+    },
+    "kaztransoil_ar_2025": {
+        "title": "KazTransOil - annual report 2025",
+        "url": "https://kaztransoil.kz/en/to_shareholders_and_investors/annual_reports?doc=2786&sc=ART",
+        "published": "2026", "retrieved": "2026-12-30",
+        "used_for": "CPC's Kazakh-section capacity, 72.5 Mt/yr; "
+                    "Atyrau-Samara's capacity, 17.5 Mt/yr",
+    },
+    "enerji_tr_maps": {
+        "title": "Republic of Turkiye, Ministry of Energy and Natural "
+                 "Resources - pipeline maps and facts",
+        "url": "https://www.enerji.gov.tr/bilgi-merkezi-maps-en",
+        "published": "2026", "retrieved": "2026-12-30",
+        "used_for": "the Iraq-Turkey line's length, 986 km",
+    },
+    "ogme_bypass_2026": {
+        "title": "Oil & Gas Middle East - Hormuz bypass pipelines",
+        "url": "https://www.oilandgasmiddleeast.com/news/hormuz-bypass-pipelines",
+        "published": "2026", "retrieved": "2026-12-30",
+        "used_for": "the Goreh-Jask line's length, 'more than 1,000 km'",
+    },
+    "transmountain_2025": {
+        "title": "Trans Mountain - 2025 sustainability report",
+        "url": "https://docs.transmountain.com/Sustainability-Report/Trans-Mountain-2025-Sustainability-Report.pdf",
+        "published": "2026", "retrieved": "2026-12-30",
+        "used_for": "Westridge Marine Terminal: can export up to 630,000 "
+                    "b/d; loaded 459,000 b/d in 2025",
+    },
+    "cer_nl_offshore_2026": {
+        "title": "Canada Energy Regulator - market snapshot: "
+                 "Newfoundland and Labrador offshore oil production",
+        "url": "https://cer-rec.gc.ca/en/data-analysis/energy-markets/market-snapshots/2026/market-snapshot-canada-newfoundland-labrador-offshore-oil-production-mature-fields-and-new-frontiers.html",
+        "published": "2026", "retrieved": "2026-12-30",
+        "used_for": "Canada's Atlantic crude outlet: about 240 thousand "
+                    "b/d produced offshore in 2025, all of it leaving by "
+                    "tanker",
+    },
+    "wiki_yanbu": {
+        "title": "Wikipedia - Yanbu (coordinates)",
+        "url": "https://en.wikipedia.org/wiki/Yanbu",
+        "published": "read 2026-12-31", "retrieved": "2026-12-31",
+        "used_for": "the position every Red Sea lane is measured from; "
+                    "Yanbu is not in searoute's port list",
+    },
+    "sca_circular_7_2023": {
+        "title": "Suez Canal Authority - transit dues rates schedules "
+                 "applicable from 15 January 2024 (Circular 7/2023)",
+        "url": "https://www.suezcanal.gov.eg/Arabic/Navigation/NavigationCirculars/Documents/english72023.pdf",
+        "published": "2023-10-16", "retrieved": "2026-12-31",
+        "used_for": "the Suez toll, SDR per Suez Canal net ton by band; the "
+                    "arithmetic and the other inputs are in "
+                    "data/m101_staging/tolls.json",
+    },
+    "acp_tariff_1010": {
+        "title": "Panama Canal Authority - maritime tariff list, item 1010 "
+                 "(tolls), effective 1 January 2025",
+        "url": "https://pancanal.com/en/maritime-services/maritime-tariff",
+        "published": "2025", "retrieved": "2026-12-31",
+        "used_for": "the Panama toll: a fixed tariff per transit plus a "
+                    "capacity tariff; arithmetic in "
+                    "data/m101_staging/tolls.json",
+    },
     # ---- M22 (Phase 5 sourcing pass), entering the dataset at M24 ----
     "eia_spr_monthly": {
         "title": "EIA petroleum data — U.S. Ending Stocks of Crude Oil in "
@@ -1758,6 +1864,10 @@ _CRUDE_NOTE = ("2025 crude oil including lease condensate. Replaces the 2023 "
 # Grain figures are wheat + corn combined (kickoff §2 aggregates them).
 # M93: every figure comes from the netted 2025/26 ledger (psd_crop, psd_use).
 
+_YANBU_NOTE = ("a pipe's end, not a country: nothing is produced or used "
+               "here. The Red Sea refineries the line also feeds are inside "
+               "saudi_arabia's own figures.")
+
 NODES = [
     # ---- North America -----------------------------------------------
     dict(id="united_states", name="United States", xy=(22, 38),
@@ -1911,6 +2021,18 @@ NODES = [
          consumption=dict(crude_oil=oil_intake("oman"),
                           lng=lng(0.0, "derived"),
                           grain=psd_use("oman"))),
+    # M101: WHERE THE SAUDI EAST-WEST LINE REALLY ENDS. Not a country: a
+    # place on the Red Sea that produces and uses nothing. It exists so
+    # that oil leaving the pipe must still pass Bab-el-Mandeb to reach Asia
+    # and Suez (or SUMED) to reach Europe. Until M101 the pipe ended at
+    # oman, outside every strait, which made the bypass better than it is.
+    dict(id="saudi_red_sea", name="Yanbu (Saudi Red Sea coast)", xy=(57, 44),
+         production=dict(crude_oil=oil_annual_mt(0.0, "derived", _YANBU_NOTE),
+                         lng=lng(0.0, "derived"),
+                         grain=grain(0.0, "derived")),
+         consumption=dict(crude_oil=oil_annual_mt(0.0, "derived", _YANBU_NOTE),
+                          lng=lng(0.0, "derived"),
+                          grain=grain(0.0, "derived"))),
     # ---- Africa --------------------------------------------------------
     dict(id="north_africa", name="North Africa (Algeria, Libya, Egypt)",
          xy=(48, 43),
@@ -3394,6 +3516,85 @@ MALACCA_CAPACITY_MT = SUEZ_CARGO_2023_MT * (TRADE_SHARE["malacca"]
 
 ALLOWED_CAPACITY_BASES = ("authority", "study", "observed_peak")
 
+# --------------------------------------------------------------------------
+# M101 - THE STAGED FILES THE PIPES, THE TERMINALS AND THE TOLLS ARE READ
+# FROM. Never retype a figure from them: the builder reads the file, and a
+# test holds the dataset to it.
+# --------------------------------------------------------------------------
+with open(os.path.join(ROOT, "data", "m99_staging", "pipes.json"),
+          encoding="utf-8") as _f:
+    _PIPES_STAGED = json.load(_f)
+with open(os.path.join(ROOT, "data", "m101_staging", "tolls.json"),
+          encoding="utf-8") as _f:
+    _TOLLS_STAGED = json.load(_f)
+
+
+def _staged_rule(name):
+    """(value, unit, label) of the ceiling the human's rule picked for one
+    staged pipe: usable where a source gives one below rated, else rated."""
+    for row in _PIPES_STAGED["existing"]:
+        if row["edge"] == name:
+            label, value, unit = row["rule_value"]
+            return value, unit, label
+    for row in _PIPES_STAGED["missing"]:
+        if row["name"] == name:
+            label, value, unit = row["rule_value"]
+            return value, unit, label
+    raise KeyError(name)
+
+
+def _staged_canada(which):
+    """Mt/yr of one of Canada's two tanker outlets, from the staged figures."""
+    row = next(m for m in _PIPES_STAGED["missing"] if m["from"] == "canada")
+    for label, value, unit, _src in row["figures"]:
+        if which in label and "+" not in label:
+            return value * MBD_TO_MTYR if unit == "mbd" else value
+    raise KeyError(which)
+
+
+# What the two canals charge a tonne of each cargo, loaded ship only (the
+# human's choice, 2026-12-31). LNG'S TOLL IS HELD OUT, also the human's
+# choice: the model charges every cargo the same freight per kilometre,
+# which is cheap for LNG, so a real-dollar LNG toll (11.67 at Suez)
+# outweighed the whole trip round Africa in the probe. It goes in when LNG
+# freight is sourced.
+TOLL_HELD_OUT = ("lng",)
+CANAL_TOLL = {
+    canal: {c: (0.0 if c in TOLL_HELD_OUT else rec["laden_per_tonne"])
+            for c, rec in _TOLLS_STAGED[canal].items()}
+    for canal in ("suez", "panama")}
+_TOLL_SRC = {"suez": "sca_circular_7_2023", "panama": "acp_tariff_1010"}
+
+
+def canal_tolls_block():
+    out = {"note": "What a canal charges one tonne of each cargo on a "
+                   "loaded ship, in model cost units read as US dollars a "
+                   "tonne (the war_risk block's reading), at 2025 rates. "
+                   "The solver adds it to every lane that passes the "
+                   "canal. Worked out in data/m101_staging/tolls.json by "
+                   "tools/m101_tolls.py from the two authorities' "
+                   "tariffs. Not charged: pilotage, tugs, the empty ship's "
+                   "return, the 2026 surcharge rises."}
+    for canal, by_c in CANAL_TOLL.items():
+        out[canal] = {}
+        for c, v in by_c.items():
+            rec = _TOLLS_STAGED[canal][c]
+            if c in TOLL_HELD_OUT:
+                out[canal][c] = q(0.0, "derived",
+                                  f"HELD OUT (the human, 2026-12-31): the "
+                                  f"published toll works out at "
+                                  f"{rec['laden_per_tonne']} a tonne, staged "
+                                  f"in tolls.json; not charged until LNG "
+                                  f"freight is sourced.")
+            else:
+                out[canal][c] = q(v, _TOLL_SRC[canal],
+                                  f"{rec['ship']}, laden: "
+                                  f"${rec['laden_usd']:,} a transit over "
+                                  f"{rec['cargo_t']:,.0f} t of cargo. The "
+                                  f"tariff is sourced; the ship and the "
+                                  f"arithmetic are in tolls.json.")
+    return out
+
 CHOKEPOINTS = [
     dict(id="hormuz", name="Strait of Hormuz", xy=(63, 43),
          peak_oil_mbd=21.6, peak_src="eia_steo_chokepoints",
@@ -3490,6 +3691,23 @@ CHOKEPOINTS = [
                     "roughly 12 points. 0.22. THE LEAST ANCHORED SHARE OF THE "
                     "SIX: no ship-type or commodity split was found for "
                     "Panama, unlike Suez."),
+    # M101: NOT A STRAIT. Canada's only Pacific crude outlet is one
+    # terminal, and two sea lanes share it, so it is held as a shared
+    # ceiling the way a strait is (the human's choice, 2026-12-30). It
+    # gates crude only: the two crude lanes are the only ones tagged.
+    dict(id="westridge", name="Westridge terminal (Canada, Pacific)",
+         kind="terminal", xy=(23, 30),
+         peak_oil_mbd=0.459, peak_src="transmountain_2025",
+         peak_note="loaded at Westridge in 2025",
+         basis="authority",
+         real_mt=_staged_canada("Westridge"), real_src="transmountain_2025",
+         real_note="the operator: Westridge Marine Terminal 'can export up "
+                   "to 630,000 b/d'. A terminal's loading capacity, crude "
+                   "only.",
+         modelled_share=1.00,
+         share_note="1.0 because the figure is already crude alone: nothing "
+                    "else loads at this terminal and only crude lanes pass "
+                    "it."),
     dict(id="bosphorus", name="Turkish Straits (Bosphorus)", xy=(53, 33),
          peak_oil_mbd=3.8, peak_src="eia_steo_chokepoints",
          peak_note="1Q25",
@@ -3578,9 +3796,19 @@ CRUDE_ONLY = ("crude_oil",)           # a crude pipeline corridor, nothing else
 # the same pair, with id "<from>__<to>__pipe".
 #   (from, to, km, capacity_million_bbl_per_day, src, note)
 PIPELINES = [
-    ("saudi_arabia", "oman", 1200, 5.0, "eia_hormuz",
-     "Saudi East-West pipeline, 5 million b/d (temporarily expanded to 7.0 "
-     "in 2019) — crude to the Red Sea coast, bypassing Hormuz entirely"),
+    # M101: TWO CORRECTIONS. (1) It ends at Yanbu on the Red Sea, not at
+    # oman, so its oil still has a strait to pass. (2) Its ceiling is the
+    # smallest link on the way to a ship: the pipe pumps 5 to 7 million
+    # b/d, about 2 of that feeds Red Sea refineries, and Yanbu can load
+    # about 4.5 (the human's rule: usable beats rated).
+    ("saudi_arabia", "saudi_red_sea", 1200,
+     _staged_rule("saudi_arabia__oman__pipe")[0], "argus_yanbu_2026",
+     "Saudi East-West line (Petroline), Abqaiq to Yanbu. Ceiling: Yanbu's "
+     "nominal loading capacity, about 4.5 million b/d (1.5 north terminal + "
+     "3 south). The pipe itself is rated 5 (design) to 7 (stated, "
+     "untested); the model's lane carries exports only, so what Yanbu can "
+     "load is what binds. Replaces 5.0 million b/d ending at oman.", "mbd",
+     dict(km_src=("egyptoilgas_sumed_2026", "the East-West line, 1,200 km"))),
     ("uae", "oman", 400, 1.8, "eia_hormuz",
      "UAE Fujairah pipeline, 1.8 million b/d, bypassing Hormuz"),
     # M58.5: THE RECOLLECTION WAS THE WRONG PIPE, and that is why it was
@@ -3641,10 +3869,59 @@ PIPELINES = [
     # factor deliberately — the conversion note already documents that
     # grade spread, and a bespoke factor for one lane would break the
     # consistency that makes every other figure comparable.
-    ("caspian", "turkey", 1800, 1.2, "azmoe_btc_2026",
-     "Baku-Tbilisi-Ceyhan, 1,768 km, in operation since 13 July 2006: "
-     "Caspian crude to the Mediterranean. The recollection's 1.2 "
-     "million b/d was correct and is now sourced."),
+    # M101: two official figures disagree (Azerbaijan's ministry 1.2
+    # million b/d = 59.8 Mt; BOTAS, which operates the Turkish section,
+    # 50 Mt/yr). The human's rule takes the lower, usable one.
+    ("caspian", "turkey", 1800,
+     _staged_rule("caspian__turkey__pipe")[0], "botas_crude",
+     "Baku-Tbilisi-Ceyhan, 1,768 km: Caspian crude to the Mediterranean. "
+     "BOTAS gives 50 Mt/yr; Azerbaijan's energy ministry gives 1.2 million "
+     "b/d (59.8 Mt, azmoe_btc_2026), which the dataset carried until M101. "
+     "Best year actually carried: 34.9 Mt (2018).", "mtyr"),
+    # M101: THE MISSING PIPES. Until now Baku-Ceyhan stood in for every one
+    # of them and ran full in the ordinary year.
+    ("caspian", "europe_med", 1511,
+     _staged_rule("Caspian Pipeline Consortium (CPC)")[0],
+     "kaztransoil_ar_2025",
+     "Caspian Pipeline Consortium: Tengiz to Novorossiysk, then by tanker "
+     "through the Bosphorus. Capacity of the Kazakh section, 72.5 Mt/yr "
+     "(the whole line is rated 83). The main way out for the caspian "
+     "node's oil: 64.8 Mt of Kazakh oil in 2025.", "mtyr",
+     dict(cps=["bosphorus"], sea_leg=("russia", "europe_med"),
+          km_src=("tass_cpc_2025", "the CPC line, 1,511 km"))),
+    ("caspian", "russia", 700,
+     _staged_rule("Atyrau-Samara")[0], "kaztransoil_ar_2025",
+     "Atyrau-Samara: Kazakh crude into Russia's own system. Capacity 17.5 "
+     "Mt/yr; carried 11.1 Mt in 2025.", "mtyr"),
+    ("iraq", "turkey", 986,
+     _staged_rule("Iraq-Turkey (Kirkuk-Ceyhan / Silopi-Ceyhan)")[0],
+     "botas_crude",
+     "Iraq-Turkey line to Ceyhan: a way out of Iraq that does not pass "
+     "Hormuz. Ceiling: the best year it ever carried (2019, 194.08 million "
+     "bbl = 26.5 Mt). The Turkish section is rated 70.9 Mt/yr, far above "
+     "anything the Iraqi half has delivered; it carried 2.7 Mt in 2025.",
+     "mtyr", dict(km_src=("enerji_tr_maps", "the Iraq-Turkey line, 986 km"))),
+    ("iran", "oman", 1000,
+     _staged_rule("Goreh-Jask")[0], "eia_hormuz",
+     "Goreh-Jask: Iranian crude to Iran's own coast outside Hormuz, drawn "
+     "to oman as the other two bypasses are. Ceiling: the EIA's effective "
+     "capacity, about 300,000 b/d (reported capacity 1 million b/d; the "
+     "IEA calls it effectively non-operational).", "mbd",
+     dict(km_src=("ogme_bypass_2026",
+                  "Goreh-Jask, 'more than 1,000 km'; carried as 1,000"))),
+    # SUMED runs beside the Suez Canal, Ain Sukhna to Sidi Kerir. The lane
+    # here stands for the whole trip from Yanbu to the Mediterranean by
+    # that way, so it is PRICED AS THE CANAL LANE BESIDE IT, and charged
+    # the canal's crude toll. That charge is an ASSUMPTION (the human's
+    # choice, 2026-12-31): SUMED's tariff is not public, and a free pipe
+    # beside a tolled canal carried 124 Mt in the probe.
+    ("saudi_red_sea", "europe_med", 320,
+     _staged_rule("SUMED")[0], "eia_chokepoints",
+     "SUMED, Ain Sukhna to Sidi Kerir: 2.5 million b/d of crude past the "
+     "canal. Carried about 1 million b/d in 2025. Shuts with the canal in "
+     "the suez_closed scenario.", "mbd",
+     dict(beside_canal="suez",
+          km_src=("egyptoilgas_sumed_2026", "SUMED's twin lines, 320 km"))),
     # M58.8: the last recollection ceiling, and the ENDPOINT TEST pays
     # off a third time — this time by explaining what to LEAVE OUT.
     #
@@ -3754,6 +4031,8 @@ PORTS = {
     "uae":            ("AEDAS", "Das Island",      52.877,  25.148),
     "qatar":          ("QARLF", "Ras Laffan",      51.574,  25.915),
     "oman":           ("OMSOH", "Sohar",           56.750,  24.333),
+    # M101: not in searoute's port list. Position from wiki_yanbu.
+    "saudi_red_sea":  ("SAYNB", "Yanbu",           38.0619, 24.0894),
     "north_africa":   ("EGALY", "Alexandria",      29.895,  31.199),
     "west_africa":    ("NGBON", "Bonny",            7.158,   4.434),
     "east_africa":    ("KEMBA", "Mombasa",         39.666,  -4.068),
@@ -3776,6 +4055,15 @@ LANE_PORTS = {
     ("russia", "japan"):     {"russia": ("RUNJK", "Nakhodka", 132.883, 42.800)},
     ("canada", "europe_nw"): {"canada": ("CAHAL", "Halifax", -63.574, 44.626)},
 }
+
+# Ports whose position did NOT come from searoute's bundled list.
+PORT_SRC = {"saudi_red_sea": ("wiki_yanbu",
+                              "Yanbu, 24.0894 N 38.0619 E; searoute's "
+                              "port list does not carry it")}
+
+# A ceiling shared by lanes that is not a sea passage, so a sea-routing
+# tool will never report it and that is not a disagreement.
+TERMINALS = {"westridge"}
 
 # Lanes that are NOT sea routes, by the dataset's own description. A
 # sea-routing tool cannot measure them, so they keep their hand estimates and
@@ -4022,6 +4310,21 @@ EDGES = [
     ("oman", "india", 1900, [], ALL, "outside the strait by geography"),
     ("oman", "china", 10200, ["malacca"], ALL, None),
     ("oman", "europe_med", 5900, ["bab_el_mandeb", "suez"], ALL, None),
+    # M101: out of Yanbu, where the Saudi East-West line ends. Crude only:
+    # nothing else arrives there. East means Bab-el-Mandeb; north means
+    # the canal (or SUMED, which is in PIPELINES).
+    ("saudi_red_sea", "india", 4300, ["bab_el_mandeb"], CRUDE_ONLY, None),
+    ("saudi_red_sea", "china", 11500, ["bab_el_mandeb", "malacca"],
+     CRUDE_ONLY, None),
+    ("saudi_red_sea", "japan", 13000, ["bab_el_mandeb", "malacca"],
+     CRUDE_ONLY, None),
+    ("saudi_red_sea", "south_korea", 12500, ["bab_el_mandeb", "malacca"],
+     CRUDE_ONLY, None),
+    ("saudi_red_sea", "southeast_asia", 7500, ["bab_el_mandeb", "malacca"],
+     CRUDE_ONLY, None),
+    ("saudi_red_sea", "europe_med", 3300, ["suez"], CRUDE_ONLY, None),
+    ("saudi_red_sea", "europe_nw", 6800, ["suez"], CRUDE_ONLY, None),
+    ("saudi_red_sea", "united_states", 12000, ["suez"], CRUDE_ONLY, None),
     # NOTE: the Hormuz bypass pipelines are NOT sea lanes and are generated
     # from PIPELINES above, not here. Sailing from Saudi Arabia to Oman
     # means going through Hormuz — which is exactly what the pipelines
@@ -4072,9 +4375,26 @@ EDGES = [
      "pipeline and rail. NO LNG (M13): Canada-US gas trade is pipeline gas, "
      "not cryogenic cargo. Before this line existed the solver railed "
      "109.4 Mt/yr of US LNG into Canada and shipped it back out again"),
-    ("canada", "japan", 8000, [], ALL, "Pacific coast"),
-    ("canada", "china", 9000, [], ALL, None),
-    ("canada", "europe_nw", 5500, [], ALL, None),
+    # M101: CANADA'S CRUDE REACHES A TANKER IN TWO PLACES ONLY. Until now
+    # these three lanes had no ceiling and the model shipped 122 Mt of
+    # Canadian crude by sea against 43 Mt of real outlets. Crude now has
+    # its own lane beside each: the two Pacific ones share the Westridge
+    # terminal, the Atlantic one is capped at what the Newfoundland
+    # platforms produce. Gas and grain keep the old lanes.
+    ("canada", "japan", 8000, [], ("lng", "grain"), "Pacific coast"),
+    ("canada", "china", 9000, [], ("lng", "grain"), None),
+    ("canada", "europe_nw", 5500, [], ("lng", "grain"), None),
+    ("canada", "japan", 8000, ["westridge"], CRUDE_ONLY,
+     "crude from the Westridge terminal, Pacific coast", dict(suffix="__crude")),
+    ("canada", "china", 9000, ["westridge"], CRUDE_ONLY,
+     "crude from the Westridge terminal, Pacific coast", dict(suffix="__crude")),
+    ("canada", "europe_nw", 5500, [], CRUDE_ONLY,
+     "crude from the Newfoundland offshore platforms",
+     dict(suffix="__crude",
+          capacity=(_staged_canada("Newfoundland"), "cer_nl_offshore_2026",
+                    "Newfoundland offshore production, about 240 thousand "
+                    "b/d in 2025: the only Canadian crude that reaches an "
+                    "Atlantic tanker. A lane's ceiling, crude only."))),
     ("brazil", "china", 19000, [], ALL, "around the Cape"),
     ("brazil", "europe_nw", 9000, [], ALL, None),
     ("brazil", "united_states", 7000, [], ALL, None),
@@ -4147,6 +4467,10 @@ def build():
         chokepoints.append({
             "id": cp["id"],
             "name": cp["name"],
+            # M101: "strait" for a passage of water, "terminal" for a
+            # loading terminal held as a shared ceiling. The engine treats
+            # both alike; the health checks and the map do not.
+            "kind": cp.get("kind", "strait"),
             "xy": list(cp["xy"]),
             # What KIND of ceiling capacity_real is. Not the same claim as
             # its `src`, which says how the number was made.
@@ -4167,14 +4491,16 @@ def build():
     cp_ids = {c["id"] for c in CHOKEPOINTS}
 
     edges = []
-    for frm, to, km, cps, comms, note in EDGES:
+    for entry in EDGES:
+        frm, to, km, cps, comms, note = entry[:6]
+        extra = entry[6] if len(entry) > 6 else {}
         assert frm in node_ids, f"edge from unknown node {frm}"
         assert to in node_ids, f"edge to unknown node {to}"
         for c in cps:
             assert c in cp_ids, f"edge {frm}->{to} names unknown chokepoint {c}"
         is_pipeline = False
         factor = 1.0
-        eid = f"{frm}__{to}"
+        eid = f"{frm}__{to}" + extra.get("suffix", "")
         mode = "sea"
 
         # M7: measure the lane instead of estimating it, unless it is one of
@@ -4191,7 +4517,7 @@ def build():
             mode = "overland"
         else:
             measured, got, pa, pb, restrict = sea_distance_km(frm, to, cps)
-            disagree = sorted(set(cps) ^ set(got))
+            disagree = sorted((set(cps) - TERMINALS) ^ set(got))
             note = (f"{pa[1]} ({pa[0]}) to {pb[1]} ({pb[0]}), "
                     f"searoute {SEAROUTE_VERSION}"
                     + (f", avoiding {'/'.join(restrict)}" if restrict else "")
@@ -4234,6 +4560,10 @@ def build():
                     f"(M70; see both fields)")
             else:
                 edge["capacity"] = oil_annual_mt(mt, cap_src, cap_note)
+        elif "capacity" in extra:
+            # M101: a sea lane out of one terminal has that terminal's
+            # ceiling. Everywhere else the ocean is not the constraint.
+            edge["capacity"] = oil_annual_mt(*extra["capacity"])
         else:
             edge["capacity"] = None
         if note:
@@ -4247,18 +4577,41 @@ def build():
         unit = entry[6] if len(entry) > 6 else "mbd"
         assert frm in node_ids, f"pipeline from unknown node {frm}"
         assert to in node_ids, f"pipeline to unknown node {to}"
+        extra = entry[7] if len(entry) > 7 else {}
         cost = km / 1000.0 * COST_PER_1000KM * PIPELINE_COST_FACTOR
+        cost_note = (f"{km} km / 1000 * {COST_PER_1000KM} * "
+                     f"{PIPELINE_COST_FACTOR} (pipelines are cheaper per "
+                     f"tonne-km than sea freight)")
+        if "sea_leg" in extra:
+            # M101: a pipe to a port, then a ship. The sea leg is measured
+            # like any sea lane and charged the sea rate.
+            a, b = extra["sea_leg"]
+            leg, _got, pa, pb, _r = sea_distance_km(a, b, extra["cps"])
+            cost += leg / 1000.0 * COST_PER_1000KM
+            cost_note += (f", plus the sea leg {pa[1]} to {pb[1]}, "
+                          f"{leg:.0f} km / 1000 * {COST_PER_1000KM}")
+        if "beside_canal" in extra:
+            # M101: priced as the canal lane beside it, plus the canal's
+            # crude toll. See the SUMED entry in PIPELINES.
+            canal = extra["beside_canal"]
+            sea, _got, pa, pb, _r = sea_distance_km(frm, to, [canal])
+            toll = CANAL_TOLL[canal]["crude_oil"]
+            cost = sea / 1000.0 * COST_PER_1000KM + toll
+            cost_note = (f"priced as the canal lane beside it: {pa[1]} to "
+                         f"{pb[1]}, {sea:.0f} km / 1000 * {COST_PER_1000KM}, "
+                         f"plus {toll} a tonne, the canal's crude toll. THE "
+                         f"CHARGE IS AN ASSUMPTION: this pipe's tariff is "
+                         f"not public.")
+        km_src, km_note = extra.get(
+            "km_src", ("recollection",
+                       "pipeline length estimated from a world map"))
         edges.append({
             "id": f"{frm}__{to}__pipe",
             "from": frm,
             "to": to,
-            "distance_km": q(km, "recollection",
-                             "pipeline length estimated from a world map"),
-            "cost": q(cost, "derived",
-                      f"{km} km / 1000 * {COST_PER_1000KM} * "
-                      f"{PIPELINE_COST_FACTOR} (pipelines are cheaper per "
-                      f"tonne-km than sea freight)"),
-            "chokepoints": [],
+            "distance_km": q(km, km_src, km_note),
+            "cost": q(cost, "derived", cost_note),
+            "chokepoints": list(extra.get("cps", [])),
             "commodities": ["crude_oil"],
             "mode": "pipeline",
             "capacity": (oil(cap, src, why) if unit == "mbd"
@@ -4308,7 +4661,12 @@ def build():
         # it. `xy` stays what it always was — schematic map position, not
         # geography — and the two must not be confused.
         p = PORTS.get(n["id"])
-        if p:
+        if p and n["id"] in PORT_SRC:
+            psrc, pnote = PORT_SRC[n["id"]]
+            rec["port"] = {"locode": p[0], "name": p[1],
+                           "lon": q(p[2], psrc, pnote),
+                           "lat": q(p[3], psrc, pnote)}
+        elif p:
             rec["port"] = {
                 "locode": p[0], "name": p[1],
                 "lon": q(p[2], f"computed:searoute@{SEAROUTE_VERSION}",
@@ -4344,6 +4702,7 @@ def build():
         "sources": SOURCES,
         "conversions": CONVERSIONS_NOTE,
         "war_risk": WAR_RISK,
+        "canal_tolls": canal_tolls_block(),
         "crude_demand_basis": {
             "value": round(CRUDE_DEMAND_BASIS, 4),
             "src": "derived",

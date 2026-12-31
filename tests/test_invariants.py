@@ -526,6 +526,20 @@ def test_capacity_basis_reaches_the_view_model():
         assert 0.0 < panel["modelled_share"] <= 1.0
 
 
+def _straits(world):
+    """Ids of the ceilings that are passages of water (M101). A loading
+    TERMINAL held as a shared ceiling (Canada's Westridge) is left out of
+    the undisturbed-world checks, and the reason is what the checks are
+    for: a strait running full with no shock means its ceiling or its
+    modelled share is wrong, because no real strait is full in an ordinary
+    year. A single export terminal running full is an ordinary state. It is
+    still REPORTED: Westridge runs at 100% in the model's ordinary year
+    against 73% in the real 2025 (0.459 of 0.63 million b/d), and that gap
+    is in DATA_NOTES M101 as a gap, not hidden by this filter."""
+    return {c.id for c in world.chokepoints
+            if getattr(c, "kind", "strait") == "strait"}
+
+
 def test_no_chokepoint_saturates_in_the_baseline():
     """THE §2 TRIPWIRE, and it fires as a test rather than waiting to be
     noticed.
@@ -538,7 +552,8 @@ def test_no_chokepoint_saturates_in_the_baseline():
     """
     world, sol = _solved_or_skip()
     hot = [(u["chokepoint"], u["utilization"], u["used"], u["capacity"])
-           for u in sol.utilizations if u["utilization"] >= 1.0 - TOL]
+           for u in sol.utilizations if u["utilization"] >= 1.0 - TOL
+           and u["chokepoint"] in _straits(world)]
     assert not hot, (
         "these chokepoints saturate with NO shock applied:\n  "
         + "\n  ".join(f"{cid}: {used:,.1f} of {cap:,.1f} Mt/yr "
@@ -2187,7 +2202,11 @@ def _flattened(world):
               edges=world.edges, chokepoints=world.chokepoints,
               raw=world.raw, war_risk_premium=world.war_risk_premium,
               periods=world.periods,
-              calendar_origin=world.calendar_origin)
+              calendar_origin=world.calendar_origin,
+              # M101: the sixth World field this instrument had to be
+              # taught. Without it the flattened world lost its canal
+              # tolls and 133 Mt of crude went back through Suez.
+              canal_tolls=world.canal_tolls)
 
 
 def test_the_stationary_baseline_is_twelve_flat_months():
@@ -2250,7 +2269,8 @@ def test_the_stationary_baseline_is_twelve_flat_months():
         f"{sorted({s['month'] for s in timed.period_shortages})}")
 
     # 4. nothing saturates in ANY month
-    hot = [u for u in timed.period_utilizations if u["utilization"] > 0.999]
+    hot = [u for u in timed.period_utilizations if u["utilization"] > 0.999
+           and u["chokepoint"] in _straits(world)]
     assert not hot, (
         f"a chokepoint saturates in the undisturbed baseline: "
         f"{[(u['chokepoint'], u['month'], round(u['utilization'], 4)) for u in hot[:3]]}")
@@ -2299,7 +2319,8 @@ def test_the_periodic_baseline_breathes_and_returns():
         "the undisturbed seasonal world goes short in months "
         f"{sorted({s['month'] for s in sol.period_shortages})} — "
         "reconcile the data, never tune a profile until it stops")
-    hot = [u for u in sol.period_utilizations if u["utilization"] > 0.999]
+    hot = [u for u in sol.period_utilizations if u["utilization"] > 0.999
+           and u["chokepoint"] in _straits(world)]
     assert not hot, (
         f"a chokepoint saturates in the undisturbed seasonal baseline: "
         f"{[(u['chokepoint'], u['month']) for u in hot[:3]]}")
@@ -4274,7 +4295,8 @@ def test_the_mandated_baseline_still_feeds_itself_and_holds_the_floor():
     assert sum(x["volume"] for x in sol.shortages) < 1e-6, (
         "the mandated baseline goes short — the M9.5 rule: reconcile "
         "the data, never soften the obligation")
-    assert max(u["utilization"] for u in sol.utilizations) < 1.0 - 1e-9
+    assert max(u["utilization"] for u in sol.utilizations
+               if u["chokepoint"] in _straits(world)) < 1.0 - 1e-9
     kg = [s for n in world.nodes if n.id == "south_korea"
           for s in (n.stores or {}).get("lng", [])][0]
     floor = kg.obligation_level
@@ -6822,6 +6844,11 @@ def test_the_black_sea_sweep_still_describes_this_world():
         "the ranking may have become a finding; read it before changing this")
 
 
+# M101: nodes that are a place on the map and not an economy. They produce
+# and use nothing, so no sourced ledger lists them.
+PLACES = {"saudi_red_sea"}
+
+
 def test_the_oil_hunt_record_adds_up():
     """M95: the staged oil tables agree with their own totals, and every
     figure this project had to choose or read by hand is named in the file."""
@@ -6829,7 +6856,8 @@ def test_the_oil_hunt_record_adds_up():
                      .read_text(encoding="utf-8"))
     world = json.loads((ROOT / "data" / "world.json")
                        .read_text(encoding="utf-8"))
-    assert set(rec["nodes"]) == {n["id"] for n in world["nodes"]}
+    # M101: saudi_red_sea is a pipe's end, not a country; no ledger has it.
+    assert set(rec["nodes"]) == {n["id"] for n in world["nodes"]} - PLACES
     for name, node in rec["nodes"].items():
         for field in ("production", "intake", "imports", "exports"):
             total = sum(c[field] or 0.0 for c in node["countries"].values())
@@ -6876,8 +6904,12 @@ def test_the_dataset_carries_the_netted_oil_ledger():
     net = json.loads((ROOT / "data" / "m96_staging" / "oil_net.json")
                      .read_text(encoding="utf-8"))["chosen"]
     world = _world_or_skip()
-    assert {n.id for n in world.nodes} == set(net["nodes"])
+    assert {n.id for n in world.nodes} - PLACES == set(net["nodes"])
     for n in world.nodes:
+        if n.id in PLACES:
+            assert not n.production.get("crude_oil") and \
+                not n.consumption.get("crude_oil"), n.id
+            continue
         rec = net["nodes"][n.id]
         assert abs(n.production["crude_oil"] - rec["capacity"]) < 1e-3, n.id
         assert abs(n.consumption["crude_oil"] - rec["demand"]) < 1e-3, n.id
@@ -6886,49 +6918,143 @@ def test_the_dataset_carries_the_netted_oil_ledger():
 
 
 def test_the_pipes_hunt_still_describes_this_world():
-    """M99 staged what the sources say about every pipeline beside the
-    ceiling the dataset carried THAT DAY. If a ceiling has moved since, the
-    staged table compares against a world that no longer exists: re-run
-    `tools/m99_pipes.py`, do not edit the record. Every figure must also name
-    a source the record holds, and say how it was read."""
+    """M99 staged what the sources say about every pipeline. Every figure
+    must name a source the record holds and say how it was read.
+
+    AMENDED at M101: this test also required the dataset's ceilings to equal
+    the ones M99 measured THAT DAY. M101 moved them on purpose, to the
+    staged rule values, and `test_the_pipes_are_the_staged_pipes` holds them
+    there now."""
     import json
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
     rec = json.loads((root / "data" / "m99_staging" / "pipes.json").read_text(encoding="utf-8"))
-    world = json.loads((root / "data" / "world.json").read_text(encoding="utf-8"))
-    now = {e["id"]: (e["capacity"] or {}).get("value") for e in world["edges"] if e["mode"] != "sea"}
-    assert rec["measured_today"]["ceiling"] == now, "a pipeline or rail ceiling moved since M99 staged its table"
     for row in rec["existing"] + rec["missing"]:
         for label, value, unit, src in row["figures"]:
             assert src.startswith("dataset") or src in rec["sources"], (row["name"], label, src)
     assert {v["tier"] for v in rec["sources"].values()} <= {"fetched", "search_excerpt"}
-    covered = {r["edge"] for r in rec["existing"]} | set(rec["not_rehunted"])
-    assert covered == set(now), "every pipeline and overland lane is either hunted or listed as not hunted"
 
 
-def test_the_pipes_probe_used_the_staged_ceilings():
-    """M100 solved worlds whose new ceilings were READ from M99's staged
-    table. If the table is re-staged, the probe's record describes lanes that
-    are no longer the proposal: re-run `tools/m100_probe.py`, do not edit the
-    record. Nothing here solves."""
+def test_the_pipes_are_the_staged_pipes():
+    """M101: every bypass ceiling is the figure the human's rule picked from
+    M99's staged table (usable where a source gives one below rated, else
+    rated), every pipe ends where it really ends, and Canada's crude reaches
+    a tanker only through its two real outlets. Nothing here solves.
+
+    RETIRED with this test: `test_the_pipes_probe_used_the_staged_ceilings`,
+    which guarded M100's in-memory proposal and said to retire it the day
+    the Red Sea place entered the dataset. `snapshots/pipes_probe.json`
+    stays as a dated record of the proposal."""
     import json
     from pathlib import Path
-    import sys
     root = Path(__file__).resolve().parent.parent
-    sys.path.insert(0, str(root / "tools"))
-    import m100_probe
-    rec = json.loads((root / "snapshots" / "pipes_probe.json").read_text(encoding="utf-8"))
-    built = rec["worlds"]["all_sumed"]["undisturbed"]["built"]
-    staged = m100_probe.staged()
-    for edge in ("saudi_arabia__oman__pipe", "caspian__turkey__pipe"):
-        assert abs(built[edge][1] - staged["existing"][edge]) < 1e-9, edge
-    for name, (edge, *_rest) in m100_probe.NEW_PIPES.items():
-        assert abs(built[edge]["capacity"] - staged["missing"][name]) < 1e-9, edge
-    assert abs(built["sumed"]["capacity"] - staged["missing"]["SUMED"]) < 1e-9
-    pac, atl = m100_probe.canada_outlets()
-    assert abs(built["canada"]["pacific"] - pac) < 1e-9 and abs(built["canada"]["atlantic"] - atl) < 1e-9
-    assert len(rec["scored"]) == 12 and sum(r["held"] for r in rec["scored"]) == 10
+    rec = json.loads((root / "data" / "m99_staging" / "pipes.json").read_text(encoding="utf-8"))
+    k = rec["measured_today"]["mbd_to_mtyr"]
     world = json.loads((root / "data" / "world.json").read_text(encoding="utf-8"))
-    assert "saudi_red_sea" not in {n["id"] for n in world["nodes"]}, \
-        "the Red Sea place is in the dataset: M101 has run, retire this probe's guard with its reason"
+    edges = {e["id"]: e for e in world["edges"]}
+
+    def rule(row):
+        _label, value, unit = row["rule_value"]
+        return value * k if unit == "mbd" else value
+    existing = {r["edge"]: r for r in rec["existing"]}
+    missing = {r["name"]: r for r in rec["missing"]}
+    want = {   # dataset edge: (staged ceiling, from, to, straits it passes)
+        "saudi_arabia__saudi_red_sea__pipe":
+            (rule(existing["saudi_arabia__oman__pipe"]), "saudi_arabia", "saudi_red_sea", []),
+        "uae__oman__pipe": (rule(existing["uae__oman__pipe"]), "uae", "oman", []),
+        "caspian__turkey__pipe": (rule(existing["caspian__turkey__pipe"]), "caspian", "turkey", []),
+        "caspian__china__pipe": (rule(existing["caspian__china__pipe"]), "caspian", "china", []),
+        "caspian__europe_med__pipe":
+            (rule(missing["Caspian Pipeline Consortium (CPC)"]), "caspian", "europe_med", ["bosphorus"]),
+        "caspian__russia__pipe": (rule(missing["Atyrau-Samara"]), "caspian", "russia", []),
+        "iraq__turkey__pipe":
+            (rule(missing["Iraq-Turkey (Kirkuk-Ceyhan / Silopi-Ceyhan)"]), "iraq", "turkey", []),
+        "iran__oman__pipe": (rule(missing["Goreh-Jask"]), "iran", "oman", []),
+        "saudi_red_sea__europe_med__pipe": (rule(missing["SUMED"]), "saudi_red_sea", "europe_med", []),
+    }
+    for eid, (cap, frm, to, cps) in want.items():
+        e = edges[eid]
+        assert abs(e["capacity"]["value"] - cap) < 1e-3, (eid, e["capacity"]["value"], cap)
+        assert (e["from"], e["to"], e["chokepoints"]) == (frm, to, cps), eid
+        assert e["commodities"] == ["crude_oil"], eid
+    assert "saudi_arabia__oman__pipe" not in edges, "the Saudi line ends on the Red Sea, not at oman"
+    # out of Yanbu every sea lane passes a strait: that is the point of the ending
+    out = [e for e in world["edges"] if e["from"] == "saudi_red_sea" and e["mode"] == "sea"]
+    assert out and all(e["chokepoints"] and e["commodities"] == ["crude_oil"] for e in out)
+    assert all(("suez" in e["chokepoints"]) != ("bab_el_mandeb" in e["chokepoints"]) for e in out)
+    # the SUMED lane is charged the canal's crude toll, and says it is assumed
+    sumed, canal = edges["saudi_red_sea__europe_med__pipe"], edges["saudi_red_sea__europe_med"]
+    toll = world["canal_tolls"]["suez"]["crude_oil"]["value"]
+    assert abs(sumed["cost"]["value"] - (canal["cost"]["value"] + toll)) < 1e-3
+    assert "ASSUMPTION" in sumed["cost"]["note"]
+    # Canada: crude leaves by sea through Westridge or from Newfoundland only
+    canada = next(m for m in rec["missing"] if m["from"] == "canada")
+    figs = {f[0]: f[1] * (k if f[2] == "mbd" else 1) for f in canada["figures"]}
+    pacific = next(v for n, v in figs.items() if "Westridge" in n and "+" not in n)
+    atlantic = next(v for n, v in figs.items() if "Newfoundland" in n and "+" not in n)
+    cp = {c["id"]: c for c in world["chokepoints"]}
+    assert cp["westridge"]["kind"] == "terminal"
+    assert abs(cp["westridge"]["capacity"]["value"] - pacific) < 1e-3
+    sea_crude = {e["id"]: e for e in world["edges"]
+                 if e["from"] == "canada" and e["mode"] == "sea" and "crude_oil" in e["commodities"]}
+    assert set(sea_crude) == {"canada__japan__crude", "canada__china__crude", "canada__europe_nw__crude"}
+    assert sea_crude["canada__japan__crude"]["chokepoints"] == ["westridge"]
+    assert sea_crude["canada__china__crude"]["chokepoints"] == ["westridge"]
+    assert abs(sea_crude["canada__europe_nw__crude"]["capacity"]["value"] - atlantic) < 1e-3
+    assert [c["id"] for c in world["chokepoints"] if c.get("kind", "strait") == "strait"] == \
+        ["hormuz", "malacca", "suez", "bab_el_mandeb", "panama", "bosphorus"]
+
+
+def test_the_canal_tolls_are_the_staged_tolls():
+    """M101: what the dataset charges at Suez and Panama is the figure
+    `tools/m101_tolls.py` worked out from the two authorities' tariffs,
+    loaded ship only, for crude and grain. LNG's toll is HELD OUT (the
+    human, 2026-12-31) until LNG freight is sourced: the model charges
+    every cargo the same freight per kilometre, which is cheap for LNG, and
+    a real-dollar LNG toll took every tonne of Qatari gas out of the canal
+    in the probe. If LNG is ever charged here, that question was reopened."""
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    staged = json.loads((root / "data" / "m101_staging" / "tolls.json").read_text(encoding="utf-8"))
+    raw_world = json.loads((root / "data" / "world.json").read_text(encoding="utf-8"))
+    raw = raw_world["canal_tolls"]
+    world = _world_or_skip()
+    for canal in ("suez", "panama"):
+        for c in ("crude_oil", "grain"):
+            want = staged[canal][c]["laden_per_tonne"]
+            assert raw[canal][c]["value"] == want, (canal, c)
+            assert world.canal_tolls[canal][c] == want
+            assert raw[canal][c]["src"] in raw_world["sources"], (canal, c)
+        assert raw[canal]["lng"]["value"] == 0.0 and "HELD OUT" in raw[canal]["lng"]["note"]
+        assert "lng" not in world.canal_tolls[canal]
+
+
+def test_a_canal_toll_rides_through_every_world_the_engine_builds():
+    """M101: the toll is dataset state, so every world the engine derives
+    from the dataset must still carry it: a scenario applied, the collapsed
+    world and the stitched tail. (The test suite's own flattener dropped it
+    on the first run and 133 Mt went back through Suez.) And a lane's bill
+    includes the toll: unit cost times volume is what the lane is charged."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    solver = _module_or_skip("engine.solver", "M2")
+    assert world.canal_tolls
+    one = {"name": "one idle lane", "modifications": [
+        {"op": "scale_capacity", "edge": "uae__oman__pipe", "factor": 0.99}]}
+    assert shock.apply(world, one).canal_tolls == world.canal_tolls
+    assert world.collapsed().canal_tolls == world.canal_tolls
+    assert _flattened(world).canal_tolls == world.canal_tolls
+    by_id = {e.id: e for e in world.edges}
+    edge = by_id["saudi_red_sea__europe_med"]
+    assert solver.lane_toll(world, edge, "crude_oil") == world.canal_tolls["suez"]["crude_oil"]
+    assert solver.lane_toll(world, edge, "lng") == 0.0
+    sol = solver.solve(world.collapsed())
+    tolled = 0
+    for f in sol.flows:
+        e = by_id[f["edge"]]
+        toll = solver.lane_toll(world, e, f["commodity"])
+        tolled += toll > 0
+        assert abs(f["cost"] - (e.cost + toll) * f["volume"]) < 1e-6, f["edge"]
+    assert tolled, "no tolled lane carries anything; the check above proved nothing"
 
