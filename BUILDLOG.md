@@ -18,6 +18,9 @@ Entry format:
 
 ## Current state
 
+- **PHASE 23 IS SCOPED (2026-12-31): freight by cargo, M103 to M106.** The
+  human chose it. Brief: `docs/kickoffs/chokepoint_phase23_kickoff.md`.
+  Nothing is built. M102 is pushed (f04b337).
 - **M102 IS DONE (2026-12-31): PHASE 22 COMPLETE. STOPPED for the human.**
   Both Hormuz scenarios driven on the live page to the digit; the list of
   what held and what changed is in the M102 entry. M101 is pushed

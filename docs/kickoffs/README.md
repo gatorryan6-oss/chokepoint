@@ -34,3 +34,4 @@ build followed the revision.
 | 20 | [phase 20](chokepoint_phase20_kickoff.md) | Grain for the rest of the world: harvests and silos outside the US |
 | 21 | [phase 21](chokepoint_phase21_kickoff.md) | The oil ledger: crude supply, demand and spare capacity from tables that agree |
 | 22 | [phase 22](chokepoint_phase22_kickoff.md) | The pipes and the rails: every pipeline and overland ceiling sourced under one rule, every pipe ending where it really ends |
+| 23 | [phase 23](chokepoint_phase23_kickoff.md) | Freight by cargo: a sourced rate for oil, gas and grain in place of one invented rate for all three |
