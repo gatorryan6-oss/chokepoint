@@ -7109,3 +7109,42 @@ def test_a_canal_toll_rides_through_every_world_the_engine_builds():
         assert abs(f["cost"] - (e.cost + toll) * f["volume"]) < 1e-6, f["edge"]
     assert tolled, "no tolled lane carries anything; the check above proved nothing"
 
+
+def test_the_freight_hunt_still_describes_this_world():
+    """M103: the staged freight rates are arithmetic on fetched figures and
+    on this dataset's own lane distances. If a lane's distance moves, or a
+    staged toll, the per-kilometre figures the human chose from are stale.
+    Nothing here is in the dataset yet, and that is checked too."""
+    staged = json.loads((ROOT / "data" / "m103_staging" / "freight.json")
+                        .read_text(encoding="utf-8"))
+    assert staged["wired_into"] == "nothing"
+    assert {s["status"] for s in staged["sources"].values()} <= {
+        "fetched", "search_excerpt"}
+    raw = json.loads((ROOT / "data" / "world.json").read_text("utf-8"))
+    assert not set(staged["sources"]) & set(raw["sources"]), (
+        "a freight source is in the dataset: M105 has happened, so retire "
+        "this clause and hold each rate to the staged file instead")
+    dist = {e["id"]: e["distance_km"]["value"] for e in raw["edges"]
+            if isinstance(e.get("distance_km"), dict)}
+    checked = 0
+    for r in staged["rows"]:
+        if r["km"] is None:
+            assert r["per_1000km"] is None
+            continue
+        net = r["usd_per_tonne"] - r.get("canal_toll_inside", 0.0)
+        assert r["per_1000km"] == pytest.approx(net / r["km"] * 1000,
+                                                rel=2e-3), r["route"]
+        if "the model's lane " in r["distance"]:
+            lane = r["distance"].split("the model's lane ")[1].split()[0]
+            assert r["km"] == round(dist[lane]), (
+                f"{lane} is no longer {r['km']} km: re-run "
+                "tools/m103_freight.py")
+            checked += 1
+    assert checked >= 8
+    # the finding the stop rests on: every sourced sea rate is above today's
+    # 1.0, gas is dearer than oil, and a pipeline tariff is far above both
+    s = staged["summary"]
+    assert s["crude_oil, sea, long haul"][0] > 1.0
+    assert s["lng, sea, 2025 spot"][0] > s["crude_oil, sea, long haul"][1]
+    assert s["crude_oil, pipeline tariff"][0] > 10 * s[
+        "crude_oil, sea, long haul"][1]

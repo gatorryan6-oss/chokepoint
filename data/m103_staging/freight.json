@@ -1,0 +1,485 @@
+{
+ "milestone": "M103 (freight by cargo, staged)",
+ "retrieved": "2027-01-01",
+ "wired_into": "nothing",
+ "unit": "US dollars per tonne; per_1000km is dollars per tonne per 1,000 km after any canal toll inside the quote is taken out",
+ "conversions": {
+  "mmbtu_per_tonne_lng": 50.5019,
+  "bbl_per_tonne_crude": 7.33,
+  "nautical_mile_km": 1.852,
+  "cad_per_usd_2025": 1.3978,
+  "kzt_per_usd_2025": 521.31,
+  "bbl_per_m3": 6.289
+ },
+ "sources": {
+  "opec_asb_2026_dirty_costs": {
+   "url": "https://publications.opec.org/asb/chapter/show/154/2846/2850",
+   "what": "OPEC Annual Statistical Bulletin 2026, Oil transportation, 'Dirty tanker spot freight costs ($/t)', annual 2021-2025, nine routes",
+   "status": "fetched"
+  },
+  "opec_asb_2026_dirty_rates": {
+   "url": "https://publications.opec.org/asb/chapter/show/154/2846/2851",
+   "what": "the same routes in % of Worldscale (2025: ME/EAST 73, WAF/EAST 72, WAF/USGC 98, MED/MED 152)",
+   "status": "fetched"
+  },
+  "usda_gtor_2025q4": {
+   "url": "https://www.ams.usda.gov/sites/default/files/media/GTOR4thQtr2025.pdf",
+   "what": "USDA AMS Grain Truck and Ocean Rate Advisory, 4th quarter 2025, table 6: ocean rates for bulk grain, $/metric ton, quarterly and 2025 average (source: O'Neil Commodity Consulting)",
+   "status": "fetched"
+  },
+  "usda_brazil_2025": {
+   "url": "https://ams-prod.azureedge.us/sites/default/files/media/Brazil_Quarter4_2025.pdf",
+   "what": "USDA AMS Brazil Soybean Transportation, 2025 overview, table 9: ocean rates from Brazilian ports to Shanghai and Hamburg, US$/metric ton (source: ESALQ/USP)",
+   "status": "fetched"
+  },
+  "fti_accc_2025_12": {
+   "url": "https://www.accc.gov.au/system/files/gas-inquiry-lng-netback-price-series-fti-freight-rates-december-2025-final.pdf",
+   "what": "FTI Consulting for the ACCC, LNG freight rate estimates, December 2025, table 1: the Gladstone-Tokyo round voyage costed line by line (charter, fuel, boil-off, port fees)",
+   "status": "fetched"
+  },
+  "gecf_feature_2026_07": {
+   "url": "https://www.gecf.org/Portals/0/xBlog/uploads/2026/7/19/Featurearticle_2026-07_LNGshippingasacriticalpillarofenergysecurityamidgeopoliticaluncertainty.pdf",
+   "what": "GECF feature article, July 2026: spot LNG shipping cost on a TFDE carrier, US Gulf to SW Europe and to NE Asia, 2Q25 and July 2025",
+   "status": "fetched"
+  },
+  "gecf_agmr_2026": {
+   "url": "https://www.gecf.org/Portals/0/xBlog/uploads/2026/3/31/GECFAGMR2026-PUBLICVERSION.pdf",
+   "what": "GECF Annual Gas Market Report 2026: the 2025 average TFDE spot charter rate was $20,000 a day, half of 2024 and a record low. Its figure 159 charts 2025 shipping cost by route; the numbers are in the picture, not the text",
+   "status": "fetched"
+  },
+  "iea_gmr_2026q1": {
+   "url": "https://www.iea.org/files/f746c0aa-03f3-47ba-a0d9-b45c3c758150/GasMarketReport%2CQ1-2026.pdf",
+   "what": "IEA Gas Market Report Q1-2026: 2025 average spot charter rates USD 40,250/day Atlantic, 33,000 Pacific; five-year averages 103,400 and 102,200",
+   "status": "fetched"
+  },
+  "gaffney_accc_2025_12": {
+   "url": "https://www.accc.gov.au/system/files/gas-inquiry-lng-netback-price-series-gaffneycline-december-2025-report-final1.pdf",
+   "what": "Gaffney Cline for the ACCC, December 2025: US Gulf to Asia, 9,300 nautical miles with a round-trip Panama fee, $2.37/MMBtu in 2H 2025, for a NEW vessel at long-term average charter rates",
+   "status": "fetched"
+  },
+  "kmg_ar_2025_midstream": {
+   "url": "https://ar2025.kmg.kz/pdf/ar/en/strategic-report_operating-review_midstream.pdf",
+   "what": "KazMunayGas annual report 2025, midstream: weighted average export tariffs 2025 (KazTransOil 11,300 tenge per tonne per 1,000 km; CPC $36 a tonne, $38 for Kazakh volumes to the marine terminal); CPC length 1,511 km",
+   "status": "fetched"
+  },
+  "kmg_fx_2025": {
+   "url": "https://ar2025.kmg.kz/pdf/ar/en/strategic-report_financial-overview.pdf",
+   "what": "average 2025 exchange rate 521.31 tenge per US dollar",
+   "status": "fetched"
+  },
+  "transmountain_tariff_120": {
+   "url": "https://docs.transmountain.com/Tolls-and-Tariffs/Interim_Tariff_No._120.pdf",
+   "what": "Trans Mountain Interim Tariff No. 120, effective 1 May 2025: net tolls ex-Edmonton in Canadian dollars per cubic metre. Westridge heavy crude, tank metered: 87.3017 on the first schedule (81.2716 fixed + 6.0301 variable), and 79.9133, 74.3721, 72.5250, 67.5379 on the four that follow. The extract did not carry the schedules' headings, so which shipper class each belongs to is NOT READ. Westridge dock charges are extra",
+   "status": "fetched"
+  },
+  "boc_annual_fx": {
+   "url": "https://www.bankofcanada.ca/rates/exchange/annual-average-exchange-rates/",
+   "what": "Bank of Canada annual average 2025: 1 US dollar = 1.3978 Canadian dollars",
+   "status": "fetched"
+  }
+ },
+ "rows": [
+  {
+   "cargo": "crude_oil",
+   "route": "Middle East to East",
+   "usd_per_tonne": 17.19,
+   "canal_toll_inside": 0.0,
+   "km": 10832,
+   "per_1000km": 1.587,
+   "basis": "spot, 2025 average",
+   "source": "opec_asb_2026_dirty_costs",
+   "distance": "the model's lane saudi_arabia__china",
+   "note": ""
+  },
+  {
+   "cargo": "crude_oil",
+   "route": "West Africa to East",
+   "usd_per_tonne": 25.73,
+   "canal_toll_inside": 0.0,
+   "km": 18719,
+   "per_1000km": 1.375,
+   "basis": "spot, 2025 average",
+   "source": "opec_asb_2026_dirty_costs",
+   "distance": "the model's lane west_africa__china",
+   "note": ""
+  },
+  {
+   "cargo": "crude_oil",
+   "route": "West Africa to US Gulf",
+   "usd_per_tonne": 21.27,
+   "canal_toll_inside": 0.0,
+   "km": 11729,
+   "per_1000km": 1.813,
+   "basis": "spot, 2025 average",
+   "source": "opec_asb_2026_dirty_costs",
+   "distance": "the model's lane west_africa__united_states",
+   "note": ""
+  },
+  {
+   "cargo": "crude_oil",
+   "route": "Middle East to West",
+   "usd_per_tonne": 13.69,
+   "km": null,
+   "per_1000km": null,
+   "basis": "spot, 2025 average",
+   "source": "opec_asb_2026_dirty_costs",
+   "distance": "not assigned: the route's ports are not defined in the source",
+   "note": "short routes cost 12 to 20 a tonne whatever their length: a sign of a fixed part"
+  },
+  {
+   "cargo": "crude_oil",
+   "route": "West to US Gulf",
+   "usd_per_tonne": 15.88,
+   "km": null,
+   "per_1000km": null,
+   "basis": "spot, 2025 average",
+   "source": "opec_asb_2026_dirty_costs",
+   "distance": "not assigned: the route's ports are not defined in the source",
+   "note": "short routes cost 12 to 20 a tonne whatever their length: a sign of a fixed part"
+  },
+  {
+   "cargo": "crude_oil",
+   "route": "Indonesia to East",
+   "usd_per_tonne": 18.64,
+   "km": null,
+   "per_1000km": null,
+   "basis": "spot, 2025 average",
+   "source": "opec_asb_2026_dirty_costs",
+   "distance": "not assigned: the route's ports are not defined in the source",
+   "note": "short routes cost 12 to 20 a tonne whatever their length: a sign of a fixed part"
+  },
+  {
+   "cargo": "crude_oil",
+   "route": "Caribbean to US East Coast",
+   "usd_per_tonne": 17.02,
+   "km": null,
+   "per_1000km": null,
+   "basis": "spot, 2025 average",
+   "source": "opec_asb_2026_dirty_costs",
+   "distance": "not assigned: the route's ports are not defined in the source",
+   "note": "short routes cost 12 to 20 a tonne whatever their length: a sign of a fixed part"
+  },
+  {
+   "cargo": "crude_oil",
+   "route": "Mediterranean to Mediterranean",
+   "usd_per_tonne": 12.54,
+   "km": null,
+   "per_1000km": null,
+   "basis": "spot, 2025 average",
+   "source": "opec_asb_2026_dirty_costs",
+   "distance": "not assigned: the route's ports are not defined in the source",
+   "note": "short routes cost 12 to 20 a tonne whatever their length: a sign of a fixed part"
+  },
+  {
+   "cargo": "crude_oil",
+   "route": "Mediterranean to West",
+   "usd_per_tonne": 20.41,
+   "km": null,
+   "per_1000km": null,
+   "basis": "spot, 2025 average",
+   "source": "opec_asb_2026_dirty_costs",
+   "distance": "not assigned: the route's ports are not defined in the source",
+   "note": "short routes cost 12 to 20 a tonne whatever their length: a sign of a fixed part"
+  },
+  {
+   "cargo": "grain",
+   "route": "US Gulf to Japan",
+   "usd_per_tonne": 50.83,
+   "canal_toll_inside": 3.27,
+   "km": 17339,
+   "per_1000km": 2.743,
+   "basis": "spot, 2025 average",
+   "source": "usda_gtor_2025q4",
+   "distance": "the model's lane united_states__japan (through Panama)",
+   "note": "the quoted rate includes the canal; the staged Panama grain toll is taken out so it is not charged twice"
+  },
+  {
+   "cargo": "grain",
+   "route": "US Gulf to China",
+   "usd_per_tonne": 49.74,
+   "canal_toll_inside": 3.27,
+   "km": 19000,
+   "per_1000km": 2.446,
+   "basis": "spot, 2025 average",
+   "source": "usda_gtor_2025q4",
+   "distance": "the model's lane united_states__china (through Panama)",
+   "note": "as above"
+  },
+  {
+   "cargo": "grain",
+   "route": "US Gulf to Rotterdam",
+   "usd_per_tonne": 23.69,
+   "canal_toll_inside": 0.0,
+   "km": 9376,
+   "per_1000km": 2.527,
+   "basis": "spot, 2025 average",
+   "source": "usda_gtor_2025q4",
+   "distance": "the model's lane united_states__europe_nw",
+   "note": ""
+  },
+  {
+   "cargo": "grain",
+   "route": "US Gulf to Mexico",
+   "usd_per_tonne": 14.94,
+   "canal_toll_inside": 0.0,
+   "km": 1329,
+   "per_1000km": 11.24,
+   "basis": "spot, 2025 average",
+   "source": "usda_gtor_2025q4",
+   "distance": "the model's lane united_states__mexico",
+   "note": "a 1,300 km voyage at 15 a tonne: nearly all fixed cost"
+  },
+  {
+   "cargo": "grain",
+   "route": "US Pacific Northwest to Japan",
+   "usd_per_tonne": 28.09,
+   "canal_toll_inside": 0.0,
+   "km": 8003,
+   "per_1000km": 3.51,
+   "basis": "spot, 2025 average",
+   "source": "usda_gtor_2025q4",
+   "distance": "STAND-IN: the model's Vancouver to Yokohama distance; the model has no US Pacific port",
+   "note": ""
+  },
+  {
+   "cargo": "grain",
+   "route": "Santos to Shanghai",
+   "usd_per_tonne": 37.73,
+   "canal_toll_inside": 0.0,
+   "km": 20346,
+   "per_1000km": 1.854,
+   "basis": "negotiated, 2025 average",
+   "source": "usda_brazil_2025",
+   "distance": "the model's lane brazil__china (Santos to Ningbo)",
+   "note": ""
+  },
+  {
+   "cargo": "grain",
+   "route": "Santos to Hamburg",
+   "usd_per_tonne": 35.4,
+   "canal_toll_inside": 0.0,
+   "km": 10181,
+   "per_1000km": 3.477,
+   "basis": "negotiated, 2025 average",
+   "source": "usda_brazil_2025",
+   "distance": "the model's lane brazil__europe_nw (Santos to Rotterdam)",
+   "note": ""
+  },
+  {
+   "cargo": "lng",
+   "route": "Gladstone to Tokyo, whole voyage cost",
+   "usd_per_tonne": 43.43,
+   "canal_toll_inside": 0.0,
+   "km": 6945,
+   "per_1000km": 6.254,
+   "basis": "modelled, 2025",
+   "source": "fti_accc_2025_12",
+   "distance": "the source's 3,750 nautical miles",
+   "note": "0.86 $/MMBtu x 50.5019 MMBtu/t. round voyage, so the empty return is inside it. 45% of it is boil-off, which is cargo lost, not freight paid"
+  },
+  {
+   "cargo": "lng",
+   "route": "Gladstone to Tokyo, without boil-off",
+   "usd_per_tonne": 23.9,
+   "canal_toll_inside": 0.0,
+   "km": 6945,
+   "per_1000km": 3.441,
+   "basis": "modelled, 2025",
+   "source": "fti_accc_2025_12",
+   "distance": "the source's 3,750 nautical miles",
+   "note": "0.4732 $/MMBtu x 50.5019 MMBtu/t. charter 1,307 + fuel 64 + port 269 thousand dollars over 3,491,021 MMBtu"
+  },
+  {
+   "cargo": "lng",
+   "route": "US Gulf to SW Europe",
+   "usd_per_tonne": 30.3,
+   "canal_toll_inside": 0.0,
+   "km": 10146,
+   "per_1000km": 2.987,
+   "basis": "spot, 2Q25 only",
+   "source": "gecf_feature_2026_07",
+   "distance": "the model's lane united_states__europe_med (Houston to Marseille)",
+   "note": "0.6 $/MMBtu x 50.5019 MMBtu/t"
+  },
+  {
+   "cargo": "lng",
+   "route": "US Gulf to NE Asia round the Cape",
+   "usd_per_tonne": 90.9,
+   "canal_toll_inside": 0.0,
+   "km": 29449,
+   "per_1000km": 3.087,
+   "basis": "spot, 2Q25 only",
+   "source": "gecf_feature_2026_07",
+   "distance": "searoute, Houston to Yokohama avoiding both canals",
+   "note": "1.8 $/MMBtu x 50.5019 MMBtu/t"
+  },
+  {
+   "cargo": "lng",
+   "route": "US Gulf to NE Asia through Panama",
+   "usd_per_tonne": 80.8,
+   "canal_toll_inside": 16.66,
+   "km": 17339,
+   "per_1000km": 3.699,
+   "basis": "spot, July 2025 only",
+   "source": "gecf_feature_2026_07",
+   "distance": "the model's lane united_states__japan",
+   "note": "1.6 $/MMBtu x 50.5019 MMBtu/t. the staged round-trip Panama LNG toll is taken out; whether GECF's figure includes the canal is not stated"
+  },
+  {
+   "cargo": "lng",
+   "route": "US Gulf to Asia, new ship at long-run rates",
+   "usd_per_tonne": 119.69,
+   "canal_toll_inside": 16.66,
+   "km": 17224,
+   "per_1000km": 5.982,
+   "basis": "long-run cost, 2H25",
+   "source": "gaffney_accc_2025_12",
+   "distance": "the source's 9,300 nautical miles",
+   "note": "2.37 $/MMBtu x 50.5019 MMBtu/t. includes a round-trip Panama fee, taken out at the staged toll"
+  },
+  {
+   "cargo": "crude_oil (pipeline)",
+   "route": "CPC, Tengiz to Novorossiysk",
+   "usd_per_tonne": 38.0,
+   "canal_toll_inside": 0.0,
+   "km": 1511,
+   "per_1000km": 25.149,
+   "basis": "published tariff, 2025",
+   "source": "kmg_ar_2025_midstream",
+   "distance": "the source's 1,511 km",
+   "note": "includes the marine terminal; 36 averaged over all shippers"
+  },
+  {
+   "cargo": "crude_oil (pipeline)",
+   "route": "KazTransOil export lines (Atyrau-Samara)",
+   "usd_per_tonne": 21.68,
+   "canal_toll_inside": 0.0,
+   "km": 1000,
+   "per_1000km": 21.676,
+   "basis": "published tariff, 2025",
+   "source": "kmg_ar_2025_midstream",
+   "distance": "per 1,000 km by definition",
+   "note": "11,300 tenge at 521.31 to the dollar (kmg_fx_2025)"
+  },
+  {
+   "cargo": "crude_oil (pipeline)",
+   "route": "Trans Mountain, Edmonton to Westridge, heavy, highest schedule",
+   "usd_per_tonne": 72.79,
+   "canal_toll_inside": 0.0,
+   "km": 1150,
+   "per_1000km": 63.3,
+   "basis": "published toll, from May 2025",
+   "source": "transmountain_tariff_120",
+   "distance": "1,150 km: RECOLLECTION, not in any fetched source",
+   "note": "C$87.3017/m3 / 1.3978 / 6.289 bbl per m3 = $9.93 a barrel, x 7.33 bbl/t. Dock charges extra"
+  },
+  {
+   "cargo": "crude_oil (pipeline)",
+   "route": "Trans Mountain, Edmonton to Westridge, heavy, lowest schedule",
+   "usd_per_tonne": 56.32,
+   "canal_toll_inside": 0.0,
+   "km": 1150,
+   "per_1000km": 48.97,
+   "basis": "published toll, from May 2025",
+   "source": "transmountain_tariff_120",
+   "distance": "1,150 km: RECOLLECTION, not in any fetched source",
+   "note": "C$67.5379/m3 / 1.3978 / 6.289 bbl per m3 = $7.68 a barrel, x 7.33 bbl/t. Dock charges extra"
+  }
+ ],
+ "summary": {
+  "today": {
+   "sea, every cargo": 1.0,
+   "pipeline": 0.6
+  },
+  "crude_oil, sea, long haul": [
+   1.375,
+   1.813
+  ],
+  "grain, sea, long haul": [
+   1.854,
+   3.51
+  ],
+  "lng, sea, 2025 spot": [
+   2.987,
+   3.699
+  ],
+  "lng, sea, modelled or long-run": [
+   3.441,
+   6.254
+  ],
+  "crude_oil, pipeline tariff": [
+   21.676,
+   63.3
+  ]
+ },
+ "two_route_test": {
+  "crude_oil": {
+   "routes": [
+    "Middle East to East",
+    "West Africa to East"
+   ],
+   "per_1000km": [
+    1.375,
+    1.587
+   ],
+   "disagree_pct": 15.4,
+   "fixed_plus_rate": {
+    "fixed_per_tonne": 5.46,
+    "per_1000km": 1.083
+   }
+  },
+  "grain, US Gulf": {
+   "routes": [
+    "US Gulf to Rotterdam",
+    "US Gulf to Japan"
+   ],
+   "per_1000km": [
+    2.527,
+    2.743
+   ],
+   "disagree_pct": 8.5,
+   "fixed_plus_rate": {
+    "fixed_per_tonne": -4.42,
+    "per_1000km": 2.998
+   }
+  },
+  "grain, Brazil": {
+   "routes": [
+    "Santos to Hamburg",
+    "Santos to Shanghai"
+   ],
+   "per_1000km": [
+    1.854,
+    3.477
+   ],
+   "disagree_pct": 87.5,
+   "fixed_plus_rate": {
+    "fixed_per_tonne": 33.07,
+    "per_1000km": 0.229
+   }
+  },
+  "lng, 2Q25 spot": {
+   "routes": [
+    "US Gulf to SW Europe",
+    "US Gulf to NE Asia round the Cape"
+   ],
+   "per_1000km": [
+    2.987,
+    3.087
+   ],
+   "disagree_pct": 3.3,
+   "fixed_plus_rate": {
+    "fixed_per_tonne": -1.55,
+    "per_1000km": 3.139
+   }
+  }
+ },
+ "not_found": [
+  "OPEC's route definitions: ship size, and which ports 'EAST' and 'WEST' mean. The bulletin's definitions page did not list them. ME/WEST and WEST/USGC are staged but not used to fit a rate, because the distance is a guess without them.",
+  "A 2025 ANNUAL average LNG shipping cost by route in numbers. GECF's annual report has it as a chart only. What was found is one quarter (2Q25), one month (July 2025), one modelled year (FTI) and one long-run cost (Gaffney Cline).",
+  "A grain rate for the Black Sea, Argentina or Australia. The IGC publishes them; its public file is a sample with scrambled numbers.",
+  "Tariffs for Baku-Ceyhan, Iraq-Turkey, Goreh-Jask, the Saudi East-West line, the UAE line and SUMED. A shipping agent's page gives Baku-Ceyhan at $3.50 to $5.00 a barrel with no date; it is a search excerpt and is not staged as a figure.",
+  "Any rail tariff for the three rail lanes.",
+  "The headings of Trans Mountain's five toll schedules (see the source note)."
+ ]
+}

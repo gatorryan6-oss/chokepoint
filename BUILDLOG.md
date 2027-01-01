@@ -18,6 +18,14 @@ Entry format:
 
 ## Current state
 
+- **M103 IS DONE (2027-01-01): the freight hunt. STOPPED for the human.**
+  Staged in `data/m103_staging/freight.json`, wired into nothing. Sourced
+  2025 sea freight per tonne per 1,000 km: oil 1.4 to 1.8, grain 1.9 to
+  3.5, gas 3.0 to 3.7 at 2025's record-low spot rates and about 6 at
+  long-run cost; today's model charges 1.0 for all three. Published
+  pipeline tariffs are 22 to 63, against the model's 0.6. The human
+  chooses the rate rule before M104. Phase 23's scoping commit is pushed
+  (e14c409); M103 is not.
 - **PHASE 23 IS SCOPED (2026-12-31): freight by cargo, M103 to M106.** The
   human chose it. Brief: `docs/kickoffs/chokepoint_phase23_kickoff.md`.
   Nothing is built. M102 is pushed (f04b337).
@@ -9595,3 +9603,44 @@ learned in March 78,384.4 and 55.5 Mt.
 - Open bugs: none known.
 - Verification: suite 400 passed, 0 failed, 5 skipped (405 tests, by
   `tools/run_suite.py`); `verify.py --restart` PASS.
+
+## 2027-01-01 — M103: the freight hunt (Phase 23 opens)
+
+- Shipped: `tools/m103_freight.py` -> `data/m103_staging/freight.json`
+  (13 sources, all fetched; every conversion written out; a
+  looked-for-and-not-found list); `test_the_freight_hunt_still_describes_
+  this_world`. Wired into nothing.
+- Found, 2025, dollars a tonne per 1,000 km (today: 1.0 for every cargo):
+  CRUDE (OPEC's annual bulletin, spot): Gulf to East 1.59, West Africa to
+  East 1.38, West Africa to US Gulf 1.81. The two big-ship routes differ by
+  15%, inside the brief's one-third test.
+  GRAIN (USDA, 2025 averages): US Gulf to Japan 2.74 (Panama toll taken
+  out), to Rotterdam 2.53, to China 2.45; Santos to Shanghai 1.85, Santos
+  to Hamburg 3.48. The US pair agree (9%); the Brazil pair do NOT (88%):
+  Santos pays nearly the same to ship 10,000 km as 20,000.
+  GAS: 2025 spot 2.99 to 3.70 (GECF, one quarter and one month only); a
+  modelled 2025 voyage 6.25, of which 45% is boil-off (FTI for the ACCC);
+  a new ship at long-run rates 5.98 (Gaffney Cline). 2025 spot charter
+  rates were the lowest on record (GECF: $20,000 a day, half of 2024; IEA:
+  about 40% of the five-year average).
+  PIPELINES (published tariffs): CPC 25.2, KazTransOil export lines 21.7,
+  Trans Mountain to Westridge 49 to 63. Today: 0.6.
+- Verdict on the brief's prior: gas is 2 to 4 times oil per tonne-km, and
+  grain sits between. Held.
+- Not predicted: (a) EVERY sourced sea rate is above 1.0, so all freight
+  rises, not only gas. (b) A pipeline tariff is 15 to 40 times sea freight
+  per kilometre, the opposite of the model's 0.6 discount. A tariff repays
+  the builder and is not the cost of pumping one more tonne; which the
+  model should charge is the human's call. (c) Short sea routes cost 12 to
+  20 a tonne whatever their length, so a fixed cost per voyage is real.
+- Not found (in the staged file): OPEC's route definitions and ship sizes;
+  an annual 2025 gas shipping cost by route in numbers; grain rates for the
+  Black Sea, Argentina and Australia; tariffs for Baku-Ceyhan, Iraq-Turkey,
+  Goreh-Jask, the Saudi and UAE lines and SUMED; any rail tariff; the
+  headings of Trans Mountain's five toll schedules; Trans Mountain's length
+  (1,150 km is a recollection).
+- Decisions for the human (the brief's stop): the rate rule for each cargo;
+  which gas figure (2025 spot or long-run cost); whether gas boil-off
+  counts as freight; what pipelines pay.
+- Open bugs: none known.
+- Verification: suite 401 passed, 0 failed, 5 skipped (406 tests, by `tools/run_suite.py`); `verify.py` PASS.

@@ -9932,3 +9932,38 @@ forbid a full strait in the ordinary year look at straits only.
 
 **Not found or not done**: an LNG freight rate; SUMED's tariff; why Panama
 carries nothing in the ordinary year; a source for Atyrau-Samara's length.
+
+## M103 — the freight hunt (staged, in no lane yet)
+
+Every figure is in `data/m103_staging/freight.json` with its address; all
+thirteen sources were fetched on 2027-01-01. Distances are this dataset's own
+lane distances where the quoted route is a lane the model has, and the
+source's own distance where it states one.
+
+| cargo | route | $/t, 2025 | km | per 1,000 km | source |
+|---|---|---|---|---|---|
+| crude | Middle East to East | 17.19 | 10,832 | 1.59 | OPEC bulletin 2026 |
+| crude | West Africa to East | 25.73 | 18,719 | 1.38 | OPEC |
+| crude | West Africa to US Gulf | 21.27 | 11,729 | 1.81 | OPEC |
+| grain | US Gulf to Japan (Panama toll out) | 50.83 | 17,339 | 2.74 | USDA |
+| grain | US Gulf to Rotterdam | 23.69 | 9,376 | 2.53 | USDA |
+| grain | Santos to Shanghai | 37.73 | 20,346 | 1.85 | USDA / ESALQ |
+| grain | Santos to Hamburg | 35.40 | 10,181 | 3.48 | USDA / ESALQ |
+| gas | US Gulf to SW Europe, spot 2Q25 | 30.30 | 10,146 | 2.99 | GECF |
+| gas | US Gulf to NE Asia by the Cape, spot 2Q25 | 90.90 | 29,449 | 3.09 | GECF |
+| gas | Gladstone to Tokyo, modelled 2025 | 43.43 | 6,945 | 6.25 | FTI for the ACCC |
+| gas | US Gulf to Asia, new ship, long-run | 119.69 | 17,224 | 5.98 | Gaffney Cline for the ACCC |
+| pipe | CPC | 38.00 | 1,511 | 25.2 | KazMunayGas report 2025 |
+| pipe | KazTransOil export lines | 21.68 | 1,000 | 21.7 | KazMunayGas report 2025 |
+| pipe | Trans Mountain to Westridge | 56 to 73 | 1,150 | 49 to 63 | Trans Mountain tariff 120 |
+
+**Conversions.** Gas: dollars per MMBtu times 50.5019 MMBtu a tonne (the
+dataset's own chain). Tenge at 521.31 to the dollar (KazMunayGas, 2025
+average). Canadian dollars at 1.3978 (Bank of Canada, 2025 average); 6.289
+barrels a cubic metre and 7.33 barrels a tonne (the dataset's own).
+
+**What these figures are not.** OPEC's routes have no stated ports or ship
+sizes, so each was matched to the model's nearest lane by the builder. The
+two spot gas figures cover one quarter, not the year. The US Pacific
+Northwest row uses the model's Vancouver distance as a stand-in. Trans
+Mountain's length is a recollection. The full not-found list is in the file.

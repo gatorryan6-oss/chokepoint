@@ -2373,3 +2373,20 @@ to 1; Suez runs at 18% in an ordinary year. The list with reasons is in
 something) and straits; a place or a terminal is named beside them, never
 counted among them. `meta.n_nodes`, `n_chokepoints`, `n_terminals` in
 `mapview.py`.
+
+## What M103 added (Phase 23 opens: the freight hunt — STOPPED for the human)
+
+Phase 23's brief is `docs/kickoffs/chokepoint_phase23_kickoff.md`.
+`tools/m103_freight.py` -> `data/m103_staging/freight.json`; wired into
+nothing. Sourced 2025 sea freight per tonne per 1,000 km: oil 1.4 to 1.8,
+grain 1.9 to 3.5, gas 3.0 to 6.3. The model charges 1.0 for all.
+
+**Three rules.** (1) **A quoted freight rate may already contain a canal
+toll.** US Gulf to Japan does. Take the staged toll out before dividing by
+distance, or the canal is charged twice. (2) **A pipeline TARIFF is not the
+cost of pumping one more tonne.** Published tariffs run 22 to 63 per 1,000
+km, 15 to 40 times sea freight; they repay the pipe. Say which one a figure
+is. (3) **Gas shipping cost has three readings**: the spot rate of the year
+(2025 was a record low), the long-run cost of a new ship, and either with or
+without boil-off, which is cargo lost and not freight paid. Never quote one
+without naming it.
