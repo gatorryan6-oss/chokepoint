@@ -39,8 +39,9 @@ def lng_lanes(world):
         if "lng" not in e.commodities:
             continue
         cps = list(e.chokepoints)
-        out.setdefault((e.frm, e.to), []).append((e.id, "forward", e.cost, cps))
-        out.setdefault((e.to, e.frm), []).append((e.id, "backward", e.cost, cps[::-1]))
+        cost = solver.lane_cost(world, e, "lng")      # M105: gas's own freight
+        out.setdefault((e.frm, e.to), []).append((e.id, "forward", cost, cps))
+        out.setdefault((e.to, e.frm), []).append((e.id, "backward", cost, cps[::-1]))
     return out
 
 

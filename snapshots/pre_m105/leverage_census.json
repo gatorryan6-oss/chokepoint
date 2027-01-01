@@ -1,0 +1,1504 @@
+{
+ "what": "M56(a): every recollection figure perturbed +/-20%, the world re-solved, ranked by what moved. Aims the data hunt. Re-run and RE-AIMED at M64.",
+ "generated": "2026-12-31",
+ "world": "data/world.json",
+ "factors": [
+  0.8,
+  1.2
+ ],
+ "shocks": {
+  "hormuz_2026": "scenarios/hormuz_2026.json",
+  "hormuz_closed": "scenarios/hormuz_closed.json"
+ },
+ "aim": "M64 re-aim: hormuz_2026_timed stopped going short (0.0000 Mt at M58), which blinded the 41 of 77 recollection leaves that are tranche figures \u2014 they can only move a world that has a gap. Re-aimed at hormuz_2026 (167.5574 Mt unmet; crude short at 10 of 31 tranched nodes, LNG at 4 of 4) and hormuz_closed (411.5392 Mt; crude 25 of 31, LNG 4 of 4, and the only shipped regime with grain short). Ranked on the largest move across all three worlds, each reported separately. Re-derive the table with --survey.",
+ "worlds": {
+  "baseline": {
+   "bill": 40812.63415200238,
+   "carry": 26192.809453465074,
+   "saturated": [
+    "westridge"
+   ],
+   "unmet": 0,
+   "determinate_prices": 72
+  },
+  "hormuz_2026": {
+   "bill": 191737.23300558992,
+   "carry": 26143.748733852728,
+   "saturated": [
+    "hormuz",
+    "westridge"
+   ],
+   "unmet": 219.75056120000016,
+   "determinate_prices": 72
+  },
+  "hormuz_closed": {
+   "bill": 433548.3094472992,
+   "carry": 25996.24591032069,
+   "saturated": [
+    "westridge"
+   ],
+   "unmet": 463.73240000000015,
+   "determinate_prices": 72
+  }
+ },
+ "seconds": 350.6,
+ "leaves": [
+  {
+   "path": "nodes/27/tranches/lng/1/value",
+   "name": "china.tranches.lng.switchable.value",
+   "value": 303.01,
+   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable at M16/M18 (fallback iii) \u2014 $6 is the recalled middle of the pre-20",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": -1160.966820040514,
+      "carry_delta": 82.18217309964166,
+      "worst_price_delta": 39.82964396494441,
+      "worst_price_at": "china/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": -1160.9668200403103,
+      "carry_delta": 82.18217309963802,
+      "worst_price_delta": 39.82964396494435,
+      "worst_price_at": "china/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 1160.966820040514
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 482.45119787266594,
+      "carry_delta": 118.08247907404439,
+      "worst_price_delta": 18.173711906388917,
+      "worst_price_at": "china/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 482.45119787269505,
+      "carry_delta": 118.08247907404075,
+      "worst_price_delta": 18.173711906388917,
+      "worst_price_at": "china/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 482.45119787269505
+    }
+   },
+   "unperturbable": false,
+   "leverage": 1160.966820040514,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 1160.966820040514,
+   "leverage_hormuz_closed": 1160.9668200403103
+  },
+  {
+   "path": "nodes/29/tranches/lng/1/value",
+   "name": "south_korea.tranches.lng.switchable.value",
+   "value": 303.01,
+   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable at M16/M18 (fallback iii) \u2014 $6 is the recalled middle of the pre-20",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": -822.5718866417883,
+      "carry_delta": 62.306238439676235,
+      "worst_price_delta": 28.04315358666662,
+      "worst_price_at": "south_korea/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": -822.5718866416137,
+      "carry_delta": 62.306238439676235,
+      "worst_price_delta": 28.04315358666662,
+      "worst_price_at": "south_korea/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 822.5718866417883
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 278.4376607632148,
+      "carry_delta": 80.65739519368799,
+      "worst_price_delta": 12.33919288011117,
+      "worst_price_at": "south_korea/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 278.4376607633312,
+      "carry_delta": 80.65739519368799,
+      "worst_price_delta": 12.339192880111113,
+      "worst_price_at": "south_korea/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 278.4376607633312
+    }
+   },
+   "unperturbable": false,
+   "leverage": 822.5718866417883,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 822.5718866417883,
+   "leverage_hormuz_closed": 822.5718866416137
+  },
+  {
+   "path": "nodes/26/tranches/lng/1/value",
+   "name": "india.tranches.lng.switchable.value",
+   "value": 303.01,
+   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable at M16/M18 (fallback iii) \u2014 $6 is the recalled middle of the pre-20",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": -798.3464424550475,
+      "carry_delta": 71.98555686531836,
+      "worst_price_delta": 43.601241388888866,
+      "worst_price_at": "india/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": -798.3464424547274,
+      "carry_delta": 71.98555686531108,
+      "worst_price_delta": 43.601241388888866,
+      "worst_price_at": "india/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 798.3464424550475
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 251.04345985379769,
+      "carry_delta": 95.14206681174255,
+      "worst_price_delta": 16.619597500000054,
+      "worst_price_at": "india/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 251.0434598539723,
+      "carry_delta": 95.14206681173891,
+      "worst_price_delta": 16.619597500000054,
+      "worst_price_at": "india/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 251.0434598539723
+    }
+   },
+   "unperturbable": false,
+   "leverage": 798.3464424550475,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 798.3464424550475,
+   "leverage_hormuz_closed": 798.3464424547274
+  },
+  {
+   "path": "nodes/28/tranches/lng/1/value",
+   "name": "japan.tranches.lng.switchable.value",
+   "value": 303.01,
+   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable at M16/M18 (fallback iii) \u2014 $6 is the recalled middle of the pre-20",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": -590.8132436323212,
+      "carry_delta": 75.21433228694877,
+      "worst_price_delta": 15.852558503123646,
+      "worst_price_at": "japan/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": -590.8132436323212,
+      "carry_delta": 75.21433228694877,
+      "worst_price_delta": 15.852558503123646,
+      "worst_price_at": "japan/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 590.8132436323212
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 182.19024967669975,
+      "carry_delta": 74.03752702679412,
+      "worst_price_delta": 7.017891715846815,
+      "worst_price_at": "japan/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 182.19024967693258,
+      "carry_delta": 74.03752702678685,
+      "worst_price_delta": 7.017891715846815,
+      "worst_price_at": "japan/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 182.19024967693258
+    }
+   },
+   "unperturbable": false,
+   "leverage": 590.8132436323212,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 590.8132436323212,
+   "leverage_hormuz_closed": 590.8132436323212
+  },
+  {
+   "path": "nodes/26/tranches/lng/0/share",
+   "name": "india.tranches.lng.captive core.share",
+   "value": 0.3,
+   "note": "South Asian buyers 'rely more on global LNG spot markets' (eia_tie_57000, used qualitatively; its 2022 numbers are M20 scorecard, never anchor). The 0.3 contracted core is recalled, and says so.",
+   "cases": {
+    "x0.8": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'india' tranches['lng']: shares sum to 0.940000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    },
+    "x1.2": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'india' tranches['lng']: shares sum to 1.060000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    }
+   },
+   "unperturbable": true,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "nodes/26/tranches/lng/1/share",
+   "name": "india.tranches.lng.switchable.share",
+   "value": 0.7,
+   "note": "the residual of the captive core's share",
+   "cases": {
+    "x0.8": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'india' tranches['lng']: shares sum to 0.860000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    },
+    "x1.2": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'india' tranches['lng']: shares sum to 1.140000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    }
+   },
+   "unperturbable": true,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "nodes/27/tranches/lng/0/share",
+   "name": "china.tranches.lng.captive core.share",
+   "value": 0.6,
+   "note": "most Chinese LNG arrives on long-term oil-indexed contracts (the structure eia_tie_23132 documents for Asia); the margin is spot-exposed and backed by pipeline imports and coal. The 0.6 split is recal",
+   "cases": {
+    "x0.8": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'china' tranches['lng']: shares sum to 0.880000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    },
+    "x1.2": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'china' tranches['lng']: shares sum to 1.120000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    }
+   },
+   "unperturbable": true,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "nodes/27/tranches/lng/1/share",
+   "name": "china.tranches.lng.switchable.share",
+   "value": 0.4,
+   "note": "the residual of the captive core's share",
+   "cases": {
+    "x0.8": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'china' tranches['lng']: shares sum to 0.920000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    },
+    "x1.2": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'china' tranches['lng']: shares sum to 1.080000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    }
+   },
+   "unperturbable": true,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "nodes/29/tranches/lng/0/share",
+   "name": "south_korea.tranches.lng.captive core.share",
+   "value": 0.6,
+   "note": "no sourced split of Korean gas use was found (M16); the core is set BELOW Japan's 0.8 because Korea's power sector demonstrably dispatches away from gas on price \u2014 gas burn -20% in early 2015 while co",
+   "cases": {
+    "x0.8": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'south_korea' tranches['lng']: shares sum to 0.880000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    },
+    "x1.2": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'south_korea' tranches['lng']: shares sum to 1.120000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    }
+   },
+   "unperturbable": true,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "nodes/29/tranches/lng/1/share",
+   "name": "south_korea.tranches.lng.switchable.share",
+   "value": 0.4,
+   "note": "the residual of the captive core's share",
+   "cases": {
+    "x0.8": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'south_korea' tranches['lng']: shares sum to 0.920000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    },
+    "x1.2": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 1 integrity check(s):\n  - node 'south_korea' tranches['lng']: shares sum to 1.080000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    }
+   },
+   "unperturbable": true,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/41/distance_km",
+   "name": "russia__china.distance_km",
+   "value": 5800.0,
+   "note": "kept as a map estimate: the M1 note says 'overland rail and road' \u2014 a sea-routing tool cannot measure it",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/47/distance_km",
+   "name": "caspian__china.distance_km",
+   "value": 4500.0,
+   "note": "kept as a map estimate: the Caspian is landlocked; this is pipeline and rail \u2014 a sea-routing tool cannot measure it",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/48/distance_km",
+   "name": "caspian__europe_med.distance_km",
+   "value": 3500.0,
+   "note": "kept as a map estimate: the Caspian is landlocked; pipeline plus a short sea leg \u2014 a sea-routing tool cannot measure it",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/49/distance_km",
+   "name": "caspian__turkey.distance_km",
+   "value": 1800.0,
+   "note": "kept as a map estimate: the Caspian is landlocked; the BTC pipeline corridor \u2014 a sea-routing tool cannot measure it",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/63/distance_km",
+   "name": "canada__united_states.distance_km",
+   "value": 1500.0,
+   "note": "kept as a map estimate: the M1 note says 'pipeline and rail' \u2014 a sea-routing tool cannot measure it",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/113/distance_km",
+   "name": "uae__oman__pipe.distance_km",
+   "value": 400.0,
+   "note": "pipeline length estimated from a world map",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/114/distance_km",
+   "name": "russia__china__pipe.distance_km",
+   "value": 5800.0,
+   "note": "pipeline length estimated from a world map",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/115/distance_km",
+   "name": "caspian__china__pipe.distance_km",
+   "value": 4500.0,
+   "note": "pipeline length estimated from a world map",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/116/distance_km",
+   "name": "caspian__turkey__pipe.distance_km",
+   "value": 1800.0,
+   "note": "pipeline length estimated from a world map",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/118/distance_km",
+   "name": "caspian__russia__pipe.distance_km",
+   "value": 700.0,
+   "note": "pipeline length estimated from a world map",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/122/distance_km",
+   "name": "canada__united_states__pipe.distance_km",
+   "value": 1500.0,
+   "note": "pipeline length estimated from a world map",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/123/distance_km",
+   "name": "russia__europe_nw__pipe.distance_km",
+   "value": 2000.0,
+   "note": "pipeline length estimated from a world map",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "edges/124/distance_km",
+   "name": "russia__ukraine__pipe.distance_km",
+   "value": 1000.0,
+   "note": "pipeline length estimated from a world map",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  }
+ ],
+ "groups": [
+  {
+   "members": 4,
+   "value": 303.01,
+   "note": "~$6/MMBtu x 50.50 MMBtu/t. The stop-price of a buyer with a cheaper alternative fuel. No gas-to-coal parity document was retrievable at M16/M18 (fallback iii) \u2014 $6 is the recalled middle of the pre-20",
+   "names": [
+    "india.tranches.lng.switchable.value",
+    "china.tranches.lng.switchable.value",
+    "japan.tranches.lng.switchable.value",
+    "south_korea.tranches.lng.switchable.value"
+   ],
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": -2133.190399999905,
+      "carry_delta": 0.0,
+      "worst_price_delta": 60.60200000000003,
+      "worst_price_at": "southeast_asia/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": -2133.190399999905,
+      "carry_delta": 0.0,
+      "worst_price_delta": 60.60200000000003,
+      "worst_price_at": "brazil/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 2133.190399999905
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 2133.190399999963,
+      "carry_delta": 0.0,
+      "worst_price_delta": 60.601999999999975,
+      "worst_price_at": "argentina/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 2133.190400000254,
+      "carry_delta": -3.637978807091713e-12,
+      "worst_price_delta": 60.60200000000003,
+      "worst_price_at": "mexico/lng",
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 2133.190400000254
+    }
+   },
+   "unperturbable": false,
+   "leverage": 2133.190400000254,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 2133.190399999963,
+   "leverage_hormuz_closed": 2133.190400000254
+  },
+  {
+   "members": 2,
+   "value": 0.4,
+   "note": "the residual of the captive core's share",
+   "names": [
+    "china.tranches.lng.switchable.share",
+    "south_korea.tranches.lng.switchable.share"
+   ],
+   "cases": {
+    "x0.8": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 2 integrity check(s):\n  - node 'china' tranches['lng']: shares sum to 0.920000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice.\n  - node 'south_korea' tranches['lng']: shares sum to 0.920000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    },
+    "x1.2": {
+     "rejected": "C:\\Users\\gator\\Desktop\\chokepoint\\data\\_m56_probe.json failed 2 integrity check(s):\n  - node 'china' tranches['lng']: shares sum to 1.080000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice.\n  - node 'south_korea' tranches['lng']: shares sum to 1.080000, not 1. The tranches partition this node's demand; a gap would be demand with no value and an overlap would be demand counted twice."
+    }
+   },
+   "unperturbable": true,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  }
+ ]
+}

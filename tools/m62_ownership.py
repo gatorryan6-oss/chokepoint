@@ -272,8 +272,11 @@ def freight_cost(world, sol):
     lane's own per-tonne cost."""
     by_id = {e.id: e for e in world.edges}
     # M101: a canal toll is part of what the lane costs a tonne of that cargo.
-    return sum(f["volume"] * (by_id[f["edge"]].cost + solver.lane_toll(
-        world, by_id[f["edge"]], f["commodity"])) for f in sol.flows)
+    # M105: and the lane's freight is the cargo's own, through lane_cost.
+    return sum(f["volume"] * (
+        solver.lane_cost(world, by_id[f["edge"]], f["commodity"])
+        + solver.lane_toll(world, by_id[f["edge"]], f["commodity"]))
+        for f in sol.flows)
 
 
 def decompose(world, after, before):

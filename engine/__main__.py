@@ -77,10 +77,20 @@ def cmd_check(args):
     for canal, by_c in tolls.items():
         if canal == "note":
             continue
-        print(f"  {canal} toll, per tonne: " + ", ".join(
-            f"{c} {rec['value']:.2f}" + (" (held out)" if "HELD OUT" in
-                                         (rec.get("note") or "") else "")
-            for c, rec in by_c.items()))
+        print(f"  {canal} toll, per tonne, both passages: " + ", ".join(
+            f"{c} {rec['value']:.2f}" for c, rec in by_c.items()))
+    freight = world.raw.get("freight") or {}
+    if freight:
+        print()
+        print("  freight, dollars a tonne per 1,000 km:")
+        for c, rec in freight.get("sea_per_1000km", {}).items():
+            print(f"    sea, {c:<10} {rec['value']:>6.3f}  "
+                  f"[{', '.join(rec.get('sources', [rec['src']]))}]")
+        for key in ("pipeline_per_1000km", "overland_per_1000km"):
+            if key in freight:
+                print(f"    {key.split('_')[0] + ',':<15} "
+                      f"{freight[key]['value']:>6.3f}  "
+                      f"[{freight[key]['src']}: unsourced]")
     if world.warnings:
         print()
         print(f"  {len(world.warnings)} warning(s):")
@@ -147,13 +157,22 @@ def cmd_node(args):
     print()
     lanes = [e for e in world.edges if n.id in (e.frm, e.to)]
     print(f"  {len(lanes)} lane(s):")
-    for e in sorted(lanes, key=lambda e: e.cost):
+    for e in sorted(lanes, key=lambda e: e.distance_km):
         other = e.to if e.frm == n.id else e.frm
         cps = ", ".join(e.chokepoints) or "—"
         cap = f"{_mt(e.capacity)} Mt/yr" if e.capacity else "uncapped"
-        print(f"    {other:<20} {e.distance_km:>7,.0f} km  cost {e.cost:>5.2f}"
+        print(f"    {other:<20} {e.distance_km:>7,.0f} km  cost "
+              f"{_costs(world, e):<34}"
               f"  {e.mode:<9} {cap:<16} via {cps}")
     return 0
+
+
+def _costs(world, e):
+    """A lane's freight for each cargo it carries, tolls not included."""
+    from .solver import lane_cost
+    short = {"crude_oil": "oil", "lng": "gas", "grain": "grain"}
+    return ", ".join(f"{short.get(c, c)} {lane_cost(world, e, c):.2f}"
+                     for c in e.commodities)
 
 
 def cmd_routes(args):
@@ -180,6 +199,15 @@ def cmd_routes(args):
         adj.setdefault(e.to, []).append((e.frm, e))     # lanes are undirected
 
     routes = []
+    # M105: a route's cost is the cargo's own freight plus its canal tolls.
+    # With no --commodity, the dearest cargo the lane carries, and the
+    # header says so.
+    from .solver import lane_cost, lane_toll
+
+    def _price(e):
+        cs = [commodity] if commodity else e.commodities
+        return max(lane_cost(world, e, c) + lane_toll(world, e, c)
+                   for c in cs)
 
     def walk(at, path_nodes, path_edges, cost):
         if len(path_edges) > args.max_hops:
@@ -192,14 +220,15 @@ def cmd_routes(args):
                 continue
             path_nodes.append(nxt)
             path_edges.append(e)
-            walk(nxt, path_nodes, path_edges, cost + e.cost)
+            walk(nxt, path_nodes, path_edges, cost + _price(e))
             path_nodes.pop()
             path_edges.pop()
 
     walk(args.frm, [args.frm], [], 0.0)
     routes.sort(key=lambda r: r[0])
 
-    what = f" carrying {commodity}" if commodity else ""
+    what = (f" carrying {commodity}" if commodity
+            else " (each lane at its dearest cargo; use --commodity)")
     print(f"Routes {args.frm} -> {args.to}{what}, "
           f"up to {args.max_hops} hop(s), cheapest first:")
     if not routes:
@@ -247,9 +276,9 @@ def cmd_chokepoint(args):
     lanes = world.edges_through(cp.id)
     print()
     print(f"  {len(lanes)} lane(s) squeeze through it:")
-    for e in sorted(lanes, key=lambda e: e.cost):
+    for e in sorted(lanes, key=lambda e: e.distance_km):
         others = ", ".join(c for c in e.chokepoints if c != cp.id) or "—"
-        print(f"    {e.frm:<16} -> {e.to:<16} cost {e.cost:>5.2f}  "
+        print(f"    {e.frm:<16} -> {e.to:<16} cost {_costs(world, e):<34}  "
               f"also via: {others}")
     return 0
 

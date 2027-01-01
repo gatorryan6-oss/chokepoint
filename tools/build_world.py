@@ -3552,47 +3552,70 @@ def _staged_canada(which):
     raise KeyError(which)
 
 
-# What the two canals charge a tonne of each cargo, loaded ship only (the
-# human's choice, 2026-12-31). LNG'S TOLL IS HELD OUT, also the human's
-# choice: the model charges every cargo the same freight per kilometre,
-# which is cheap for LNG, so a real-dollar LNG toll (11.67 at Suez)
-# outweighed the whole trip round Africa in the probe. It goes in when LNG
-# freight is sourced.
-TOLL_HELD_OUT = ("lng",)
+# What the two canals charge a tonne of each cargo. M101 charged the loaded
+# passage only and held LNG's toll out. M105 (the human, 2027-01-01, after
+# the M104 probe): BOTH PASSAGES, loaded and the empty ship's return, and
+# LNG's toll is charged. The reason is consistency: a sourced freight rate
+# is for a round voyage, so a one-way toll beside it under-charges the canal
+# (the probe put Yanbu at 115 Mt against a real 38 that way).
+TOLL_KEY = "round_trip_per_tonne"
 CANAL_TOLL = {
-    canal: {c: (0.0 if c in TOLL_HELD_OUT else rec["laden_per_tonne"])
-            for c, rec in _TOLLS_STAGED[canal].items()}
+    canal: {c: rec[TOLL_KEY] for c, rec in _TOLLS_STAGED[canal].items()}
     for canal in ("suez", "panama")}
 _TOLL_SRC = {"suez": "sca_circular_7_2023", "panama": "acp_tariff_1010"}
 
 
+SOURCES.update({
+    # ---- M105: sea freight by cargo (fetched at M103, 2027-01-01) --------
+    'opec_asb_2026_dirty_costs': {
+        "title": "OPEC Annual Statistical Bulletin 2026, Oil transportation, 'Dirty tanker spot freight costs ($/t)', annual 2021-2025, nine routes",
+        "url": 'https://publications.opec.org/asb/chapter/show/154/2846/2850',
+        "retrieved": "2027-01-01",
+        "used_for": 'crude tanker freight, dollars a tonne, 2025: the crude sea rate',
+    },
+    'usda_gtor_2025q4': {
+        "title": "USDA AMS Grain Truck and Ocean Rate Advisory, 4th quarter 2025, table 6: ocean rates for bulk grain, $/metric ton, quarterly and 2025 average (source: O'Neil Commodity Consulting)",
+        "url": 'https://www.ams.usda.gov/sites/default/files/media/GTOR4thQtr2025.pdf',
+        "retrieved": "2027-01-01",
+        "used_for": 'bulk grain ocean rates from the US Gulf, 2025 average: the grain sea rate',
+    },
+    'usda_brazil_2025': {
+        "title": 'USDA AMS Brazil Soybean Transportation, 2025 overview, table 9: ocean rates from Brazilian ports to Shanghai and Hamburg, US$/metric ton (source: ESALQ/USP)',
+        "url": 'https://ams-prod.azureedge.us/sites/default/files/media/Brazil_Quarter4_2025.pdf',
+        "retrieved": "2027-01-01",
+        "used_for": 'bulk grain ocean rates from Santos, 2025: the grain sea rate',
+    },
+    'gecf_feature_2026_07': {
+        "title": 'GECF feature article, July 2026: spot LNG shipping cost on a TFDE carrier, US Gulf to SW Europe and to NE Asia, 2Q25 and July 2025',
+        "url": 'https://www.gecf.org/Portals/0/xBlog/uploads/2026/7/19/Featurearticle_2026-07_LNGshippingasacriticalpillarofenergysecurityamidgeopoliticaluncertainty.pdf',
+        "retrieved": "2027-01-01",
+        "used_for": 'spot LNG shipping cost, US Gulf to SW Europe and to NE Asia, 2Q25: the gas sea rate',
+    },
+})
+
+
 def canal_tolls_block():
-    out = {"note": "What a canal charges one tonne of each cargo on a "
-                   "loaded ship, in model cost units read as US dollars a "
-                   "tonne (the war_risk block's reading), at 2025 rates. "
-                   "The solver adds it to every lane that passes the "
-                   "canal. Worked out in data/m101_staging/tolls.json by "
-                   "tools/m101_tolls.py from the two authorities' "
-                   "tariffs. Not charged: pilotage, tugs, the empty ship's "
-                   "return, the 2026 surcharge rises."}
+    out = {"note": "What a canal charges one tonne of each cargo for the "
+                   "loaded passage AND the empty ship's return (M105, the "
+                   "human's choice: a freight rate covers a round voyage, "
+                   "so the toll must too), in model cost units read as US "
+                   "dollars a tonne, at 2025 rates. The solver adds it to "
+                   "every lane that passes the canal. Worked out in "
+                   "data/m101_staging/tolls.json by tools/m101_tolls.py "
+                   "from the two authorities' tariffs. Not charged: "
+                   "pilotage, tugs, the 2026 surcharge rises."}
     for canal, by_c in CANAL_TOLL.items():
         out[canal] = {}
         for c, v in by_c.items():
             rec = _TOLLS_STAGED[canal][c]
-            if c in TOLL_HELD_OUT:
-                out[canal][c] = q(0.0, "derived",
-                                  f"HELD OUT (the human, 2026-12-31): the "
-                                  f"published toll works out at "
-                                  f"{rec['laden_per_tonne']} a tonne, staged "
-                                  f"in tolls.json; not charged until LNG "
-                                  f"freight is sourced.")
-            else:
-                out[canal][c] = q(v, _TOLL_SRC[canal],
-                                  f"{rec['ship']}, laden: "
-                                  f"${rec['laden_usd']:,} a transit over "
-                                  f"{rec['cargo_t']:,.0f} t of cargo. The "
-                                  f"tariff is sourced; the ship and the "
-                                  f"arithmetic are in tolls.json.")
+            out[canal][c] = q(v, _TOLL_SRC[canal],
+                              f"{rec['ship']}: loaded passage "
+                              f"{rec['laden_per_tonne']} a tonne "
+                              f"(${rec['laden_usd']:,} a transit over "
+                              f"{rec['cargo_t']:,.0f} t of cargo) plus the "
+                              f"empty return = {rec[TOLL_KEY]} a tonne. The "
+                              f"tariff is sourced; the ship and the "
+                              f"arithmetic are in tolls.json.")
     return out
 
 CHOKEPOINTS = [
@@ -3756,6 +3779,65 @@ def capacity_real_of(cp):
 # capacity from a source where one exists.
 COST_PER_1000KM = 1.0          # cost units per tonne per 1,000 km
 PIPELINE_COST_FACTOR = 0.6     # pipelines are cheaper per tonne-km than sea
+
+# M105: SEA freight is each cargo's own sourced 2025 rate, dollars a tonne
+# per 1,000 km, read from the staged file (the human's choices at M103's
+# stop). COST_PER_1000KM above is still what a rail lane pays and what the
+# pipeline factor multiplies; neither has a source and both say so.
+with open(os.path.join(ROOT, "data", "m103_staging", "freight.json"),
+          encoding="utf-8") as _f:
+    _FREIGHT_STAGED = json.load(_f)
+SEA_RATE = dict(_FREIGHT_STAGED["chosen"]["per_1000km"])
+_FREIGHT_SRC = {"crude_oil": ["opec_asb_2026_dirty_costs"],
+                "grain": ["usda_gtor_2025q4", "usda_brazil_2025"],
+                "lng": ["gecf_feature_2026_07"]}
+
+
+def freight_block():
+    ch = _FREIGHT_STAGED["chosen"]
+    out = {"note": "What moving one tonne 1,000 km costs, in model cost "
+                   "units read as 2025 US dollars. Each sea lane's "
+                   "`cost_by_cargo` is its measured distance times the "
+                   "cargo's rate here. " + ch["rule"] + " Chosen by the "
+                   "human (" + ch["decided"] + "). Every route, its "
+                   "source and the arithmetic: data/m103_staging/"
+                   "freight.json, by tools/m103_freight.py.",
+           "sea_per_1000km": {}}
+    for c, rate in SEA_RATE.items():
+        out["sea_per_1000km"][c] = q(
+            rate, "derived",
+            f"the mean of {ch['routes_used'][c]} sourced 2025 routes, each "
+            f"dollars a tonne over its distance; sources: "
+            + ", ".join(_FREIGHT_SRC[c]))
+        out["sea_per_1000km"][c]["sources"] = list(_FREIGHT_SRC[c])
+    out["pipeline_per_1000km"] = q(
+        COST_PER_1000KM * PIPELINE_COST_FACTOR, "recollection",
+        "UNSOURCED, kept by the human's choice (2027-01-01). Published "
+        "tariffs (22 to 63 per 1,000 km, staged) repay the pipe and are "
+        "not the cost of pumping one more tonne; charged, they emptied "
+        "CPC and Atyrau-Samara in the M104 probe.")
+    out["overland_per_1000km"] = q(
+        COST_PER_1000KM, "recollection",
+        "UNSOURCED: no rail tariff was found at M103.")
+    return out
+
+
+def by_cargo(comms, sea_km, land_cost, extra_by_cargo=None):
+    """{cargo: q(cost)} for one lane: sea distance at the cargo's own rate,
+    plus whatever part of the lane is not sea (a pipe, a railway)."""
+    out = {}
+    for c in comms:
+        cost = sea_km / 1000.0 * SEA_RATE[c] + land_cost
+        note = (f"{sea_km:.0f} km of sea / 1000 * {SEA_RATE[c]} "
+                f"(freight.sea_per_1000km.{c})" if sea_km else "")
+        if land_cost:
+            note = (note + " + " if note else "") + f"{land_cost:.4f} overland"
+        extra = (extra_by_cargo or {}).get(c)
+        if extra:
+            cost += extra[0]
+            note += extra[1]
+        out[c] = q(cost, "derived", note)
+    return out
 ALL = ("crude_oil", "lng", "grain")
 LIQUID = ("crude_oil", "lng")
 
@@ -4541,6 +4623,16 @@ def build():
             "commodities": list(comms),
             "mode": mode,
         }
+        # M105: what the lane charges each cargo. `cost` above is the
+        # pre-M105 single figure, kept for the record; NOTHING prices a
+        # tonne from it while cost_by_cargo covers every cargo the lane
+        # carries (a test holds that).
+        edge["cost"]["note"] += ("; SUPERSEDED at M105 by cost_by_cargo, "
+                                 "kept as the old one-rate figure")
+        if mode == "sea":
+            edge["cost_by_cargo"] = by_cargo(comms, km, 0.0)
+        else:
+            edge["cost_by_cargo"] = by_cargo(comms, 0.0, cost)
         # Uncapped by design — the ocean is not the constraint. See PIPELINES.
         # M58.9: except the overland lanes for which a corridor capacity was
         # sourced; see OVERLAND_CAPACITY.
@@ -4582,12 +4674,14 @@ def build():
         cost_note = (f"{km} km / 1000 * {COST_PER_1000KM} * "
                      f"{PIPELINE_COST_FACTOR} (pipelines are cheaper per "
                      f"tonne-km than sea freight)")
+        pipe_cost, sea_km, extra_c = cost, 0.0, None
         if "sea_leg" in extra:
             # M101: a pipe to a port, then a ship. The sea leg is measured
             # like any sea lane and charged the sea rate.
             a, b = extra["sea_leg"]
             leg, _got, pa, pb, _r = sea_distance_km(a, b, extra["cps"])
             cost += leg / 1000.0 * COST_PER_1000KM
+            sea_km = leg
             cost_note += (f", plus the sea leg {pa[1]} to {pb[1]}, "
                           f"{leg:.0f} km / 1000 * {COST_PER_1000KM}")
         if "beside_canal" in extra:
@@ -4597,6 +4691,11 @@ def build():
             sea, _got, pa, pb, _r = sea_distance_km(frm, to, [canal])
             toll = CANAL_TOLL[canal]["crude_oil"]
             cost = sea / 1000.0 * COST_PER_1000KM + toll
+            pipe_cost, sea_km = 0.0, sea
+            extra_c = {"crude_oil": (toll, f" + {toll} a tonne, the canal's "
+                                           f"crude toll both ways. THE "
+                                           f"CHARGE IS AN ASSUMPTION: this "
+                                           f"pipe's tariff is not public.")}
             cost_note = (f"priced as the canal lane beside it: {pa[1]} to "
                          f"{pb[1]}, {sea:.0f} km / 1000 * {COST_PER_1000KM}, "
                          f"plus {toll} a tonne, the canal's crude toll. THE "
@@ -4610,7 +4709,10 @@ def build():
             "from": frm,
             "to": to,
             "distance_km": q(km, km_src, km_note),
-            "cost": q(cost, "derived", cost_note),
+            "cost": q(cost, "derived", cost_note + "; SUPERSEDED at M105 "
+                      "by cost_by_cargo, kept as the old one-rate figure"),
+            "cost_by_cargo": by_cargo(["crude_oil"], sea_km, pipe_cost,
+                                      extra_c),
             "chokepoints": list(extra.get("cps", [])),
             "commodities": ["crude_oil"],
             "mode": "pipeline",
@@ -4703,6 +4805,7 @@ def build():
         "conversions": CONVERSIONS_NOTE,
         "war_risk": WAR_RISK,
         "canal_tolls": canal_tolls_block(),
+        "freight": freight_block(),
         "crude_demand_basis": {
             "value": round(CRUDE_DEMAND_BASIS, 4),
             "src": "derived",

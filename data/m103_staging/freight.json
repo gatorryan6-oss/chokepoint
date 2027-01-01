@@ -19,7 +19,7 @@
   }
  },
  "retrieved": "2027-01-01",
- "wired_into": "nothing",
+ "wired_into": "data/world.json since M105: the three chosen sea rates, through tools/build_world.py",
  "unit": "US dollars per tonne; per_1000km is dollars per tonne per 1,000 km after any canal toll inside the quote is taken out",
  "conversions": {
   "mmbtu_per_tonne_lng": 50.5019,

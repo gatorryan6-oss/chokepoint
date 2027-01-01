@@ -382,6 +382,12 @@ class World:
     # anywhere, which is every world before M101 bit for bit. It rides
     # through apply(), collapsed() and the stitched worlds by reference.
     canal_tolls: dict = field(default_factory=dict)
+    # M105: what a LANE charges a tonne of each cargo, where cargoes pay
+    # different freight — edge id -> commodity id -> cost units per tonne.
+    # A lane or cargo absent here pays the lane's one `cost`, so an empty
+    # dict is every world before M105 bit for bit. Read it ONLY through
+    # `solver.lane_cost`. Rides by reference wherever canal_tolls does.
+    lane_costs: dict = field(default_factory=dict)
     # M23: how many periods the horizon is cut into. The dataset stays
     # ANNUAL whatever this is — dividing by T is the solver's job — so
     # `periods = 1` means the period IS the year, which is the pre-M23
@@ -443,7 +449,8 @@ class World:
                      edges=self.edges, chokepoints=self.chokepoints,
                      raw=self.raw, warnings=self.warnings,
                      war_risk_premium=self.war_risk_premium,
-                     canal_tolls=self.canal_tolls, periods=1,
+                     canal_tolls=self.canal_tolls,
+                     lane_costs=self.lane_costs, periods=1,
                      calendar_origin=self.calendar_origin)
 
     # -- lookups, so nothing downstream rebuilds these by hand ----------
@@ -1049,6 +1056,7 @@ def load(path):
 
     # ---- edges -------------------------------------------------------
     edges = []
+    lane_costs = {}
     seen_edges = set()
     for e in raw.get("edges", []):
         eid = e.get("id")
@@ -1126,6 +1134,19 @@ def load(path):
                     "identity holds on an overland corridor exactly as on "
                     "a chokepoint; regenerate with tools/build_world.py."
                 )
+        # ---- M105: a lane may charge each cargo its own freight -------
+        for c, fobj in (e.get("cost_by_cargo") or {}).items():
+            v = _value(fobj, f"edge {eid!r} cost_by_cargo[{c!r}]")
+            if c not in ecomms:
+                problems.append(
+                    f"edge {eid!r} prices {c!r} in cost_by_cargo, but the "
+                    "lane does not carry it.")
+            elif v is None or v < 0:
+                problems.append(
+                    f"edge {eid!r} cost_by_cargo[{c!r}] is {v!r}; must be "
+                    ">= 0")
+            else:
+                lane_costs.setdefault(eid, {})[c] = v
         edges.append(Edge(id=eid, frm=frm, to=to, cost=cost, capacity=cap,
                           chokepoints=list(e.get("chokepoints", [])),
                           commodities=list(ecomms),
@@ -1259,7 +1280,8 @@ def load(path):
     world = World(commodities=commodities, nodes=nodes, edges=edges,
                   chokepoints=chokepoints, raw=raw, warnings=warnings,
                   war_risk_premium=war_risk_premium,
-                  canal_tolls=canal_tolls, periods=periods,
+                  canal_tolls=canal_tolls, lane_costs=lane_costs,
+                  periods=periods,
                   calendar_origin=calendar_origin)
 
     # ---- reachability: can every consumer actually be supplied? ------

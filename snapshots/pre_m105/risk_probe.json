@@ -1,0 +1,1249 @@
+{
+ "what": "M72: the probe \u2014 what risk aversion does to a hedge, measured BEFORE",
+ "expectations": {
+  "A1_two_branch_equivalence": "On the toy with two branches, at every (l, a) on the grid the CVaR LP's optimal objective equals the plain hedge's at the closed-form p' to 1e-8, and the seam stock agrees to 1e-6 \u2014 in BOTH regimes (tail inside the event; tail straddling both).",
+  "A2_minimax_corner": "l = 1 with a above 1 - min(p) reproduces a hand-built min-max LP (minimise t s.t. head + tail_s <= t for every s) to 1e-8.",
+  "A3_delegation": "l = 0 is the plain hedge: the probe never emits the CVaR columns at l = 0 (a free eta with no cost would make the tie-break's second LP unbounded), and the kickoff's delegation rule is therefore the only safe shape \u2014 stated, not measured.",
+  "B1_effective_weights_are_a_probability": "With three branches, w_s = (1-l) p_s + l mu_s sums to 1 at every l (1e-9), each w_s >= 0, and the plain hedge AT w reproduces the CVaR objective to 1e-8 \u2014 CVaR is a hedge at endogenous risk-adjusted probabilities.",
+  "B2_theorems": "E[plan] is non-decreasing and CVaR[plan] non-increasing in l on the toy ladder (tolerance 1e-9); the risk-neutral plan's CVaR is >= every l's CVaR.",
+  "B3_duals": "In the toy's determinate regimes, each branch's conditional price (raw IN-row dual / w_s, plus the shortage-bound term / w_s) agrees with the plain hedge at w to 1e-6; the raw objective derivative equals the raw dual (LP duality, a sanity row).",
+  "C1_real_two_branch": "On the real world, M40's question at today's implied p under CVaR (a = 0.9, l on the ladder) equals the shipped solve_hedged at p' = p + l(1-p): expected objective within 1e-6 relative and the world LNG seam within 1e-4 Mt \u2014 the tail is inside the event at a = 0.9 because 1 - p > 0.1.",
+  "D1_quantity_rises": "On the three-duration question the world's all-commodity seam stock is non-decreasing in l, and the LNG seam rises above the risk-neutral figure by l = 0.5.",
+  "D2_address_does_not_move": "japan's own LNG tanks hold < 0.05 Mt at the seam at EVERY l \u2014 the M60/M62 tie: fear, and now dread, buy the quantity and never the address.",
+  "D3_tail_identity": "Between l = 0 and each l, the gain in all-commodity seam stock equals the fall in the TAIL branch's unmet demand tonne for tonne (1e-6 Mt) while the strait is at its ceiling \u2014 M26's identity on the risk axis. Stated for the longest (month-7) branch, the one a dreading planner insures.",
+  "D4_theorems_real": "E[bill] non-decreasing and CVaR non-increasing in l on the real ladder; the fearless plan remains feasible, so E[risk-averse] >= E[risk-neutral] at every l.",
+  "D5_reweighting_real": "The plain hedge at the effective weights w reproduces each CVaR row's expected objective within 1e-6 relative \u2014 the three-duration question is ALSO a reweighting, with the weights chosen by the plan; what l adds is the RULE for them.",
+  "D6_solve_time": "A four-branch CVaR hedge on the real world solves (first solve + canonical tie-break) under the kickoff's 30 s bar."
+ },
+ "A1_two_branch_equivalence": {
+  "grid": [
+   {
+    "p": 0.05,
+    "l": 0.25,
+    "a": 0.5,
+    "p_prime": 0.0625,
+    "regime": "tail straddles both",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.037500000000000006
+   },
+   {
+    "p": 0.05,
+    "l": 0.25,
+    "a": 0.9,
+    "p_prime": 0.16250000000000003,
+    "regime": "tail straddles both",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.037500000000000006
+   },
+   {
+    "p": 0.05,
+    "l": 0.25,
+    "a": 0.99,
+    "p_prime": 0.2875,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.037500000000000006
+   },
+   {
+    "p": 0.05,
+    "l": 0.5,
+    "a": 0.5,
+    "p_prime": 0.07500000000000001,
+    "regime": "tail straddles both",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.025
+   },
+   {
+    "p": 0.05,
+    "l": 0.5,
+    "a": 0.9,
+    "p_prime": 0.2750000000000001,
+    "regime": "tail straddles both",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.025
+   },
+   {
+    "p": 0.05,
+    "l": 0.5,
+    "a": 0.99,
+    "p_prime": 0.525,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.025
+   },
+   {
+    "p": 0.05,
+    "l": 1.0,
+    "a": 0.5,
+    "p_prime": 0.1,
+    "regime": "tail straddles both",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.1
+   },
+   {
+    "p": 0.05,
+    "l": 1.0,
+    "a": 0.9,
+    "p_prime": 0.5000000000000001,
+    "regime": "tail straddles both",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.5000000000000001
+   },
+   {
+    "p": 0.05,
+    "l": 1.0,
+    "a": 0.99,
+    "p_prime": 1.0,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 1.0
+   },
+   {
+    "p": 0.2,
+    "l": 0.25,
+    "a": 0.5,
+    "p_prime": 0.25,
+    "regime": "tail straddles both",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.15000000000000002
+   },
+   {
+    "p": 0.2,
+    "l": 0.25,
+    "a": 0.9,
+    "p_prime": 0.4,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.4
+   },
+   {
+    "p": 0.2,
+    "l": 0.25,
+    "a": 0.99,
+    "p_prime": 0.4,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.4
+   },
+   {
+    "p": 0.2,
+    "l": 0.5,
+    "a": 0.5,
+    "p_prime": 0.30000000000000004,
+    "regime": "tail straddles both",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.1
+   },
+   {
+    "p": 0.2,
+    "l": 0.5,
+    "a": 0.9,
+    "p_prime": 0.6000000000000001,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.6
+   },
+   {
+    "p": 0.2,
+    "l": 0.5,
+    "a": 0.99,
+    "p_prime": 0.6000000000000001,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.6
+   },
+   {
+    "p": 0.2,
+    "l": 1.0,
+    "a": 0.5,
+    "p_prime": 0.4,
+    "regime": "tail straddles both",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.4
+   },
+   {
+    "p": 0.2,
+    "l": 1.0,
+    "a": 0.9,
+    "p_prime": 1.0,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 1.0
+   },
+   {
+    "p": 0.2,
+    "l": 1.0,
+    "a": 0.99,
+    "p_prime": 1.0,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 1.0
+   },
+   {
+    "p": 0.5,
+    "l": 0.25,
+    "a": 0.5,
+    "p_prime": 0.625,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.625
+   },
+   {
+    "p": 0.5,
+    "l": 0.25,
+    "a": 0.9,
+    "p_prime": 0.625,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.625
+   },
+   {
+    "p": 0.5,
+    "l": 0.25,
+    "a": 0.99,
+    "p_prime": 0.625,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.625
+   },
+   {
+    "p": 0.5,
+    "l": 0.5,
+    "a": 0.5,
+    "p_prime": 0.75,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.75
+   },
+   {
+    "p": 0.5,
+    "l": 0.5,
+    "a": 0.9,
+    "p_prime": 0.75,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.75
+   },
+   {
+    "p": 0.5,
+    "l": 0.5,
+    "a": 0.99,
+    "p_prime": 0.75,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 0.75
+   },
+   {
+    "p": 0.5,
+    "l": 1.0,
+    "a": 0.5,
+    "p_prime": 1.0,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 1.0
+   },
+   {
+    "p": 0.5,
+    "l": 1.0,
+    "a": 0.9,
+    "p_prime": 1.0,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 1.0
+   },
+   {
+    "p": 0.5,
+    "l": 1.0,
+    "a": 0.99,
+    "p_prime": 1.0,
+    "regime": "tail inside event",
+    "cvar_objective": 1180.0,
+    "hedge_at_p_prime": 1180.0,
+    "objective_gap": 0.0,
+    "seam_gap": 0.0,
+    "w_event_measured": 1.0
+   }
+  ],
+  "worst_objective_gap": 0.0,
+  "worst_seam_gap": 0.0,
+  "held": true
+ },
+ "A2_minimax_corner": {
+  "minimax_lp": 1180.0,
+  "cvar_l1_a099_objective": 1180.0,
+  "worst_branch_realized": 1180.0,
+  "gap": 0.0,
+  "held": true
+ },
+ "A3_delegation": {
+  "held": true,
+  "note": "l = 0 is never assembled with the CVaR columns in this probe; the engine delegates at l = 0 (M73)"
+ },
+ "B1_effective_weights_are_a_probability": {
+  "ladder": [
+   {
+    "l": 0.1,
+    "expected": 1180.0,
+    "cvar": 1180.0,
+    "objective": 1180.0000000000002,
+    "mu": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "w": [
+     0.63,
+     0.23500000000000001,
+     0.135
+    ],
+    "eta": 640.0,
+    "seam": 30.0,
+    "realized": [
+     1180.0,
+     1180.0,
+     1180.0
+    ],
+    "hedge_at_w_objective": 1180.0000000000002,
+    "reweighting_gap": 0.0,
+    "tail_unmet": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "l": 0.25,
+    "expected": 1180.0,
+    "cvar": 1180.0,
+    "objective": 1180.0,
+    "mu": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "w": [
+     0.5249999999999999,
+     0.3625,
+     0.11249999999999999
+    ],
+    "eta": 640.0,
+    "seam": 30.0,
+    "realized": [
+     1180.0,
+     1180.0,
+     1180.0
+    ],
+    "hedge_at_w_objective": 1180.0,
+    "reweighting_gap": 0.0,
+    "tail_unmet": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "l": 0.5,
+    "expected": 1180.0,
+    "cvar": 1180.0,
+    "objective": 1180.0,
+    "mu": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "w": [
+     0.35,
+     0.575,
+     0.075
+    ],
+    "eta": 640.0,
+    "seam": 30.0,
+    "realized": [
+     1180.0,
+     1180.0,
+     1180.0
+    ],
+    "hedge_at_w_objective": 1180.0,
+    "reweighting_gap": 0.0,
+    "tail_unmet": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "l": 0.75,
+    "expected": 1180.0,
+    "cvar": 1180.0,
+    "objective": 1180.0,
+    "mu": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "w": [
+     0.175,
+     0.7875,
+     0.0375
+    ],
+    "eta": 640.0,
+    "seam": 30.0,
+    "realized": [
+     1180.0,
+     1180.0,
+     1180.0
+    ],
+    "hedge_at_w_objective": 1180.0,
+    "reweighting_gap": 0.0,
+    "tail_unmet": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "l": 1.0,
+    "expected": 1180.0,
+    "cvar": 1180.0,
+    "objective": 1180.0,
+    "mu": [
+     0.0,
+     0.9849548645937813,
+     0.015045135406218655
+    ],
+    "w": [
+     0.0,
+     0.9849548645937813,
+     0.015045135406218655
+    ],
+    "eta": 640.0,
+    "seam": 30.0,
+    "realized": [
+     1180.0,
+     1180.0,
+     1180.0
+    ],
+    "hedge_at_w_objective": 1179.9999999999998,
+    "reweighting_gap": 2.2737367544323206e-13,
+    "tail_unmet": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "worst_weight_sum_gap": 1.1102230246251565e-16,
+  "worst_reweighting_gap": 2.2737367544323206e-13,
+  "held": true
+ },
+ "B2_theorems": {
+  "neutral_expected": 1180.0,
+  "neutral_cvar": 1180.0,
+  "monotone": true,
+  "every_cvar_below_neutral": true,
+  "held": true
+ },
+ "B3_duals": {
+  "l": 0.5,
+  "checks": [
+   {
+    "branch": 0,
+    "month_index": 0,
+    "raw_dual": -0.34999999999999987,
+    "objective_derivative": 3.400000000056025,
+    "objective_derivative_down": -0.8500000001276931,
+    "kink": true,
+    "dual_inside_kink_range": true,
+    "duality_gap": 0.0,
+    "conditional_price": -0.9999999999999997,
+    "conditional_price_at_w_hedge": -0.9999999999999997,
+    "gap": 0.0
+   },
+   {
+    "branch": 0,
+    "month_index": 2,
+    "raw_dual": 1.05,
+    "objective_derivative": 6.80000000011205,
+    "objective_derivative_down": 1.0499999998501153,
+    "kink": true,
+    "dual_inside_kink_range": true,
+    "duality_gap": 0.0,
+    "conditional_price": 3.0000000000000004,
+    "conditional_price_at_w_hedge": 3.0000000000000004,
+    "gap": 0.0
+   },
+   {
+    "branch": 1,
+    "month_index": 0,
+    "raw_dual": -0.5749999999999997,
+    "objective_derivative": 2.300000000104774,
+    "objective_derivative_down": -0.5749999997988198,
+    "kink": true,
+    "dual_inside_kink_range": true,
+    "duality_gap": 0.0,
+    "conditional_price": -0.9999999999999997,
+    "conditional_price_at_w_hedge": -0.9999999999999997,
+    "gap": 0.0
+   },
+   {
+    "branch": 1,
+    "month_index": 2,
+    "raw_dual": 1.725,
+    "objective_derivative": 4.599999999982174,
+    "objective_derivative_down": 0.2250000000003638,
+    "kink": true,
+    "dual_inside_kink_range": true,
+    "duality_gap": 0.0,
+    "conditional_price": 3.0000000000000004,
+    "conditional_price_at_w_hedge": 3.0000000000000004,
+    "gap": 0.0
+   },
+   {
+    "branch": 2,
+    "month_index": 0,
+    "raw_dual": 12.924999999999999,
+    "objective_derivative": 14.92499999994834,
+    "objective_derivative_down": 8.299999999962893,
+    "kink": true,
+    "dual_inside_kink_range": true,
+    "duality_gap": 0.0,
+    "conditional_price": 172.33333333333331,
+    "conditional_price_at_w_hedge": 172.33333333333331,
+    "gap": 0.0
+   },
+   {
+    "branch": 2,
+    "month_index": 2,
+    "raw_dual": 13.225,
+    "objective_derivative": 16.72499999995125,
+    "objective_derivative_down": 8.599999999887586,
+    "kink": true,
+    "dual_inside_kink_range": true,
+    "duality_gap": 0.0,
+    "conditional_price": 176.33333333333334,
+    "conditional_price_at_w_hedge": 176.33333333333334,
+    "gap": 0.0
+   }
+  ],
+  "worst_duality_gap": 0.0,
+  "worst_conditional_gap": 0.0,
+  "kinks_catalogued": 6,
+  "held": 1.0,
+  "note": "the toy's branch-month duals sit at KINKS (the objective is piecewise linear in the rhs and the dual is one end of the range between the one-sided derivatives - the M2/M3 kink kinds wearing a branch); a dual inside its kink range counts as held, and the identity against the w-hedge is exact"
+ },
+ "C1_real_two_branch": {
+  "rows": [
+   {
+    "l": 0.25,
+    "a": 0.9,
+    "p": 0.15171,
+    "p_prime": 0.3637825,
+    "cvar_objective": 38277.358766603866,
+    "shipped_hedge_at_p_prime": 38277.358766603764,
+    "relative_gap": 2.661192148070618e-15,
+    "seam_lng_cvar": 14.25521563893274,
+    "seam_lng_shipped": 14.25521565143948,
+    "seam_gap": 1.2506740532103322e-08,
+    "w_event": 0.3637825,
+    "seconds": 3.0861520000034943
+   },
+   {
+    "l": 0.5,
+    "a": 0.9,
+    "p": 0.15171,
+    "p_prime": 0.575855,
+    "cvar_objective": 38702.67912962931,
+    "shipped_hedge_at_p_prime": 38702.679129629134,
+    "relative_gap": 4.5119094250691875e-15,
+    "seam_lng_cvar": 14.525831975106822,
+    "seam_lng_shipped": 14.525831975106822,
+    "seam_gap": 0.0,
+    "w_event": 0.575855,
+    "seconds": 3.134250500006601
+   },
+   {
+    "l": 0.9,
+    "a": 0.9,
+    "p": 0.15171,
+    "p_prime": 0.9151710000000001,
+    "cvar_objective": 39382.06576215857,
+    "shipped_hedge_at_p_prime": 39382.06576215857,
+    "relative_gap": 0.0,
+    "seam_lng_cvar": 14.52583197510682,
+    "seam_lng_shipped": 14.525831975106822,
+    "seam_gap": 1.7763568394002505e-15,
+    "w_event": 0.9151710000000001,
+    "seconds": 3.3226198999909684
+   }
+  ],
+  "worst_relative_gap": 4.5119094250691875e-15,
+  "worst_seam_gap": 1.2506740532103322e-08,
+  "held": true
+ },
+ "D0_setup": {
+  "branch_month": 3,
+  "ends": [
+   5,
+   6,
+   7
+  ],
+  "probabilities": [
+   0.84829,
+   0.050570000000000004,
+   0.050570000000000004,
+   0.050570000000000004
+  ],
+  "names": [
+   "Hormuz 2026, contested \u2014 given its duration (backtest) [believed to end at month 5]",
+   "Hormuz 2026, contested \u2014 given its duration (backtest) [believed to end at month 6]",
+   "Hormuz 2026, contested \u2014 given its duration (backtest) [believed to end at month 7]"
+  ]
+ },
+ "D_neutral": {
+  "expected": 37916.199275881,
+  "cvar": 42346.01647814154,
+  "realized": [
+   37326.26925500893,
+   38998.84410593288,
+   40285.20640202035,
+   44360.36969274843
+  ],
+  "unmet": [
+   0.0,
+   0.0,
+   2.382821853283888,
+   19.288668619950563
+  ],
+  "seam_lng": 5.162213816493633,
+  "seam_all": 1213.7123638551561,
+  "seam_by_node": {
+   "argentina": 0.052,
+   "europe_nw": 0.619,
+   "india": 0.48,
+   "mexico": 0.033,
+   "south_korea": 1.613,
+   "southeast_asia": 1.684,
+   "united_kingdom": 0.681
+  },
+  "japan_seam": 0.0,
+  "seconds": 11.587687400053255
+ },
+ "D_ladder": [
+  {
+   "l": 0.1,
+   "a": 0.9,
+   "expected": 38023.36539689705,
+   "cvar": 40616.97915559755,
+   "objective": 38282.72677276721,
+   "eta": 32726.890776393637,
+   "mu": [
+    0.0,
+    0.0,
+    0.49429999999999985,
+    0.5057000000000001
+   ],
+   "w": [
+    0.7634610000000001,
+    0.045513000000000005,
+    0.094943,
+    0.09608300000000003
+   ],
+   "realized": [
+    37676.57255496725,
+    38673.027939493506,
+    39748.005073626504,
+    41466.36394641877
+   ],
+   "unmet": [
+    0.0,
+    0.0,
+    0.0,
+    5.4421496259461
+   ],
+   "seam_lng": 11.776899515827328,
+   "seam_all": 1227.5588828491605,
+   "japan_seam": 3.442,
+   "seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 0.773,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "japan": 3.442,
+    "mexico": 0.033,
+    "south_korea": 2.972,
+    "united_kingdom": 0.681
+   },
+   "hedge_at_w_expected": 38282.72677276707,
+   "reweighting_gap": 3.611111493965621e-15,
+   "hedge_at_w_japan_seam": 0.0,
+   "hedge_at_w_seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 0.773,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "mexico": 0.033,
+    "south_korea": 4.73,
+    "southeast_asia": 1.684,
+    "united_kingdom": 0.681
+   },
+   "japan_capped_at_zero_penalty": -1.0186340659856796e-10,
+   "japan_capped_seam_lng": 11.776899515827328,
+   "japan_capped_seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "china": 0.935,
+    "europe_med": 0.773,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "mexico": 0.033,
+    "south_korea": 5.479,
+    "united_kingdom": 0.681
+   },
+   "japan_capped_cvar": 40616.97915559755,
+   "japan_address_basis": "tie",
+   "seam_all_gain_vs_neutral": 13.846518994004327,
+   "tail_unmet_fall_vs_neutral": 13.846518994004462,
+   "tail_identity_residual": 1.3500311979441904e-13,
+   "seconds": 8.012830200023018
+  },
+  {
+   "l": 0.25,
+   "a": 0.9,
+   "expected": 38078.08618222572,
+   "cvar": 40369.39696634082,
+   "objective": 38650.91387825421,
+   "eta": 32490.031270003772,
+   "mu": [
+    0.0,
+    0.0,
+    0.49429999999999985,
+    0.5057000000000001
+   ],
+   "w": [
+    0.6362175,
+    0.0379275,
+    0.16150249999999997,
+    0.16435250000000004
+   ],
+   "realized": [
+    37777.06551844913,
+    38561.53708321146,
+    39633.9005687936,
+    41088.313061471505
+   ],
+   "unmet": [
+    0.0,
+    0.0,
+    0.0,
+    2.693217166666612
+   ],
+   "seam_lng": 14.525831975106822,
+   "seam_all": 1230.30781530844,
+   "japan_seam": 3.113,
+   "seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 2.181,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "japan": 3.113,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 3.693,
+    "united_kingdom": 0.88
+   },
+   "hedge_at_w_expected": 38650.91387825459,
+   "reweighting_gap": 9.977144518921258e-15,
+   "hedge_at_w_japan_seam": 0.0,
+   "hedge_at_w_seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 2.181,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 5.122,
+    "southeast_asia": 1.684,
+    "united_kingdom": 0.88
+   },
+   "japan_capped_at_zero_penalty": 5.820766091346741e-11,
+   "japan_capped_seam_lng": 14.525831975106822,
+   "japan_capped_seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "china": 1.327,
+    "europe_med": 2.181,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 5.479,
+    "united_kingdom": 0.88
+   },
+   "japan_capped_cvar": 40369.39696634082,
+   "japan_address_basis": "tie",
+   "seam_all_gain_vs_neutral": 16.595451453283886,
+   "tail_unmet_fall_vs_neutral": 16.59545145328395,
+   "tail_identity_residual": 6.394884621840902e-14,
+   "seconds": 9.477691100095399
+  },
+  {
+   "l": 0.5,
+   "a": 0.9,
+   "expected": 38093.90702288958,
+   "cvar": 40335.305478345625,
+   "objective": 39214.60625061757,
+   "eta": 32480.080948550436,
+   "mu": [
+    0.0,
+    0.0,
+    0.49429999999999985,
+    0.5057000000000001
+   ],
+   "w": [
+    0.424145,
+    0.025285000000000002,
+    0.2724349999999999,
+    0.2781350000000001
+   ],
+   "realized": [
+    37798.88196694913,
+    38575.57281547323,
+    39645.76669584026,
+    41009.299981395656
+   ],
+   "unmet": [
+    0.0,
+    0.0,
+    0.0,
+    1.618250499999949
+   ],
+   "seam_lng": 14.525831975106822,
+   "seam_all": 1231.3827819751068,
+   "japan_seam": 3.113,
+   "seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 2.181,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "japan": 3.113,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 3.693,
+    "united_kingdom": 0.88
+   },
+   "hedge_at_w_expected": 39214.60625061764,
+   "reweighting_gap": 1.669878261919806e-15,
+   "hedge_at_w_japan_seam": 0.0,
+   "hedge_at_w_seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 2.181,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 5.122,
+    "southeast_asia": 1.684,
+    "united_kingdom": 0.88
+   },
+   "japan_capped_at_zero_penalty": -2.1827872842550278e-11,
+   "japan_capped_seam_lng": 14.525831975106822,
+   "japan_capped_seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "china": 1.327,
+    "europe_med": 2.181,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 5.479,
+    "united_kingdom": 0.88
+   },
+   "japan_capped_cvar": 40335.305478345625,
+   "japan_address_basis": "tie",
+   "seam_all_gain_vs_neutral": 17.670418119950682,
+   "tail_unmet_fall_vs_neutral": 17.670418119950615,
+   "tail_identity_residual": 6.750155989720952e-14,
+   "seconds": 11.09564189997036
+  },
+  {
+   "l": 0.75,
+   "a": 0.9,
+   "expected": 38096.627073936754,
+   "cvar": 40333.791371078965,
+   "objective": 39774.50029679314,
+   "eta": 32475.360169042153,
+   "mu": [
+    0.0,
+    0.0,
+    0.4942999999999998,
+    0.5057000000000001
+   ],
+   "w": [
+    0.2120725,
+    0.012642500000000001,
+    0.38336749999999986,
+    0.39191750000000014
+   ],
+   "realized": [
+    37802.359263935046,
+    38574.05870821469,
+    39644.25258857362,
+    41007.785874129
+   ],
+   "unmet": [
+    0.0,
+    0.0,
+    0.0,
+    1.6182504999999312
+   ],
+   "seam_lng": 14.525831975106822,
+   "seam_all": 1231.3827819751068,
+   "japan_seam": 3.362,
+   "seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 1.262,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "japan": 3.362,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 4.563,
+    "united_kingdom": 0.681
+   },
+   "hedge_at_w_expected": 39774.50029679305,
+   "reweighting_gap": 2.3780927045866805e-15,
+   "hedge_at_w_japan_seam": 0.762,
+   "hedge_at_w_seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "europe_med": 1.262,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "japan": 0.762,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 5.479,
+    "southeast_asia": 1.684,
+    "united_kingdom": 0.681
+   },
+   "japan_capped_at_zero_penalty": 1.4551915228366852e-11,
+   "japan_capped_seam_lng": 14.525831975106822,
+   "japan_capped_seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.189,
+    "china": 2.446,
+    "europe_med": 1.262,
+    "europe_nw": 2.029,
+    "india": 1.605,
+    "mexico": 0.033,
+    "north_africa": 0.749,
+    "south_korea": 5.479,
+    "united_kingdom": 0.681
+   },
+   "japan_capped_cvar": 40333.79137107898,
+   "japan_address_basis": "tie",
+   "seam_all_gain_vs_neutral": 17.670418119950682,
+   "tail_unmet_fall_vs_neutral": 17.670418119950632,
+   "tail_identity_residual": 4.973799150320701e-14,
+   "seconds": 9.877248700009659
+  },
+  {
+   "l": 1.0,
+   "a": 0.9,
+   "expected": 39713.17700196183,
+   "cvar": 40333.76190621661,
+   "objective": 40333.76190621656,
+   "eta": 32460.931624024597,
+   "mu": [
+    0.0,
+    0.0,
+    0.49429999999999985,
+    0.5057000000000001
+   ],
+   "w": [
+    0.0,
+    0.0,
+    0.49429999999999985,
+    0.5057000000000001
+   ],
+   "realized": [
+    39644.22312371131,
+    39644.22312371124,
+    39644.2231237112,
+    41007.756409266585
+   ],
+   "unmet": [
+    0.5482877669298762,
+    0.0,
+    0.0,
+    1.618250499999949
+   ],
+   "seam_lng": 14.52583197510682,
+   "seam_all": 1231.3827819744574,
+   "japan_seam": 5.493,
+   "seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.158,
+    "europe_med": 0.415,
+    "india": 1.605,
+    "japan": 5.493,
+    "south_korea": 5.479,
+    "turkey": 0.443,
+    "united_kingdom": 0.88
+   },
+   "hedge_at_w_expected": 40333.761906216576,
+   "reweighting_gap": 3.607874530077988e-16,
+   "hedge_at_w_japan_seam": 3.808,
+   "hedge_at_w_seam_by_node": {
+    "argentina": 0.052,
+    "europe_nw": 0.54,
+    "india": 1.605,
+    "japan": 3.808,
+    "mexico": 0.033,
+    "south_korea": 5.479,
+    "southeast_asia": 1.684,
+    "turkey": 0.443,
+    "united_kingdom": 0.88
+   },
+   "japan_capped_at_zero_penalty": 0.0,
+   "japan_capped_seam_lng": 14.52583197510682,
+   "japan_capped_seam_by_node": {
+    "argentina": 0.052,
+    "brazil": 0.158,
+    "china": 4.705,
+    "europe_med": 0.415,
+    "india": 1.605,
+    "south_korea": 6.266,
+    "turkey": 0.443,
+    "united_kingdom": 0.88
+   },
+   "japan_capped_cvar": 40333.76190621661,
+   "japan_address_basis": "tie",
+   "seam_all_gain_vs_neutral": 17.670418119301303,
+   "tail_unmet_fall_vs_neutral": 17.670418119950615,
+   "tail_identity_residual": 6.493117155059736e-10,
+   "seconds": 10.140259300009347
+  }
+ ],
+ "D_minimax_corner": {
+  "expected": 41007.75640926676,
+  "cvar": 41007.75640926679,
+  "realized": [
+   41007.75640926679,
+   41007.75640926676,
+   41007.756409266614,
+   41007.75640926663
+  ],
+  "unmet": [
+   5.4421496259461,
+   0.0,
+   0.0,
+   1.618250499999949
+  ],
+  "seam_lng": 14.52583197510682,
+  "seam_all": 1231.3827819725486,
+  "japan_seam": 5.493,
+  "w": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "mu": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "seconds": 14.948374700034037,
+  "japan_capped_at_zero_penalty": 0.0,
+  "japan_capped_seam_by_node": {
+   "argentina": 0.052,
+   "brazil": 0.158,
+   "china": 4.705,
+   "europe_med": 0.415,
+   "india": 1.605,
+   "south_korea": 6.266,
+   "turkey": 0.443,
+   "united_kingdom": 0.88
+  }
+ },
+ "D1_quantity_rises": {
+  "seam_all_neutral": 1213.7123638551561,
+  "seam_all_by_l": {
+   "0.1": 1227.5588828491605,
+   "0.25": 1230.30781530844,
+   "0.5": 1231.3827819751068,
+   "0.75": 1231.3827819751068,
+   "1.0": 1231.3827819744574
+  },
+  "seam_lng_neutral": 5.162213816493633,
+  "seam_lng_by_l": {
+   "0.1": 11.776899515827328,
+   "0.25": 14.525831975106822,
+   "0.5": 14.525831975106822,
+   "0.75": 14.525831975106822,
+   "1.0": 14.52583197510682
+  },
+  "held": true
+ },
+ "D2_address_does_not_move": {
+  "japan_seam_by_l": {
+   "0.1": 3.442,
+   "0.25": 3.113,
+   "0.5": 3.113,
+   "0.75": 3.362,
+   "1.0": 5.493
+  },
+  "japan_seam_corner": 5.493,
+  "japan_capped_penalty_by_l": {
+   "0.1": -1.0186340659856796e-10,
+   "0.25": 5.820766091346741e-11,
+   "0.5": -2.1827872842550278e-11,
+   "0.75": 1.4551915228366852e-11,
+   "1.0": 0.0
+  },
+  "japan_address_basis_by_l": {
+   "0.1": "tie",
+   "0.25": "tie",
+   "0.5": "tie",
+   "0.75": "tie",
+   "1.0": "tie"
+  },
+  "japan_capped_penalty_corner": 0.0,
+  "held": false
+ },
+ "D3_tail_identity": {
+  "residual_by_l": {
+   "0.1": 1.3500311979441904e-13,
+   "0.25": 6.394884621840902e-14,
+   "0.5": 6.750155989720952e-14,
+   "0.75": 4.973799150320701e-14,
+   "1.0": 6.493117155059736e-10
+  },
+  "held": true
+ },
+ "D4_theorems_real": {
+  "monotone": true,
+  "expected_neutral": 37916.199275881,
+  "held": true
+ },
+ "D5_reweighting_real": {
+  "worst_relative_gap": 9.977144518921258e-15,
+  "held": true
+ },
+ "D6_solve_time": {
+  "seconds": [
+   11.587687400053255,
+   8.012830200023018,
+   9.477691100095399,
+   11.09564189997036,
+   9.877248700009659,
+   10.140259300009347
+  ],
+  "worst": 11.587687400053255,
+  "held": true
+ },
+ "scored": {
+  "A1_two_branch_equivalence": true,
+  "A2_minimax_corner": true,
+  "A3_delegation": true,
+  "B1_effective_weights_are_a_probability": true,
+  "B2_theorems": true,
+  "B3_duals": 1.0,
+  "C1_real_two_branch": true,
+  "D1_quantity_rises": true,
+  "D2_address_does_not_move": false,
+  "D3_tail_identity": true,
+  "D4_theorems_real": true,
+  "D5_reweighting_real": true,
+  "D6_solve_time": true
+ },
+ "seconds": 219.2
+}

@@ -1,0 +1,137 @@
+{
+  "built": "2026-08-26",
+  "what": "M24 \u2014 every determinate ANNUAL price on the twelve-month world, measured by perturb-and-resolve rather than trusted. The pro-rata question the reported annual price answers is exactly the one scale_demand asks, so the referee needed no change when the clock arrived.",
+  "minutes": 25.3,
+  "worlds": [
+    {
+      "scenario": "(baseline)",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 103.34,
+      "worst_gap": 3.2933886728869766e-09,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "china_demand_surge",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 121.54,
+      "worst_gap": 2.0917738652315165e-09,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "europe_2022_gas",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 128.61,
+      "worst_gap": 4.020984434305319e-09,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "hormuz_2026",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 131.94,
+      "worst_gap": 3.938384907087311e-08,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "hormuz_2026_contested",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 136.72,
+      "worst_gap": 4.229423211654648e-08,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "hormuz_closed",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 99.25,
+      "worst_gap": 6.445230837925919e-08,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "hormuz_contested",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 125.57,
+      "worst_gap": 6.475477931644491e-09,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "iran_blockaded",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 114.1,
+      "worst_gap": 2.3829755946280784e-09,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "russia_oil_embargo",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 97.49,
+      "worst_gap": 2.1584796172646747e-09,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "russia_sanctioned",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 113.34,
+      "worst_gap": 2.297687373697954e-09,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "spr_release_example",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 130.13,
+      "worst_gap": 7.0387784489867045e-09,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "suez_closed",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 109.22,
+      "worst_gap": 4.33742464167608e-09,
+      "kink_nodes": [],
+      "disagreements": []
+    },
+    {
+      "scenario": "ukraine_harvest_halved",
+      "checked": 73,
+      "disagree": 0,
+      "kinks": 0,
+      "seconds": 106.62,
+      "worst_gap": 3.2933886728869766e-09,
+      "kink_nodes": [],
+      "disagreements": []
+    }
+  ]
+}

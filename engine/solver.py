@@ -343,6 +343,21 @@ def lane_toll(world, edge, commodity):
                for cp in edge.chokepoints)
 
 
+def lane_cost(world, edge, commodity):
+    """What this lane's FREIGHT charges one tonne of this cargo (M105).
+
+    The lane's own figure for that cargo where the dataset gives one, and
+    the lane's single `cost` otherwise, which is every lane of every world
+    before M105. Tolls and war-risk premiums are NOT in it: add
+    `lane_toll`. The ONE place the rule lives; nothing outside this
+    function may read `edge.cost` to price a tonne.
+    """
+    by_cargo = getattr(world, "lane_costs", None)
+    if not by_cargo:
+        return edge.cost
+    return by_cargo.get(edge.id, {}).get(commodity, edge.cost)
+
+
 class SolverError(Exception):
     """The LP did not produce a usable answer, and here is why."""
 
@@ -557,8 +572,8 @@ def _build(world, as_block=False):
 
     # ---- objective ---------------------------------------------------
     cost = np.zeros(n_cols)
-    for (eid, _c, _d, _t), col in flow_cols.items():
-        cost[col] = edge_by_id[eid].cost
+    for (eid, c, _d, _t), col in flow_cols.items():
+        cost[col] = lane_cost(world, edge_by_id[eid], c)
     # Production itself is free here: the dataset carries transport costs,
     # not wellhead costs, so "delivered cost" means the cost of moving it.
     # M17: an unserved tonne costs its TRANCHE's value — the willingness to
@@ -898,7 +913,7 @@ def _extract(world, lp, x, eq_marginals, upper_marginals, ineq_marginals,
         # The reported cost is what the OBJECTIVE charged this flow —
         # freight plus any war-risk premium — so diff.freight_delta stays
         # the honest measure of a reroute under a contest scenario too.
-        unit = (e.cost + war_extra.get((eid, c, t), 0.0)
+        unit = (lane_cost(world, e, c) + war_extra.get((eid, c, t), 0.0)
                 + toll_extra.get((eid, c, t), 0.0))
         rec = agg_flows.setdefault((eid, c, d), {"volume": 0.0, "cost": 0.0})
         rec["volume"] += v

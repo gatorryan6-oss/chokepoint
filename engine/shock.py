@@ -840,6 +840,7 @@ def apply(world, scenario):
                  warnings=warnings,
                  war_risk_premium=world.war_risk_premium,
                  canal_tolls=world.canal_tolls,
+                 lane_costs=world.lane_costs,
                  periods=world.periods,
                  calendar_origin=getattr(world, "calendar_origin", None))
 
@@ -1346,7 +1347,8 @@ def cheapest_route(world, destination, commodity, solution=None):
             continue
         if closed_cps & set(e.chokepoints):
             continue
-        cost = e.cost + prem * sum(sev.get(cp, 0.0) for cp in e.chokepoints)
+        cost = (solver.lane_cost(world, e, commodity)
+                + prem * sum(sev.get(cp, 0.0) for cp in e.chokepoints))
         # M101: and the canal toll, which every tonne through pays.
         cost += solver.lane_toll(world, e, commodity)
         adj.setdefault(e.frm, []).append((e.to, cost))
@@ -1886,7 +1888,8 @@ def _remaining_world(world, announced, seam_levels):
                            "solve_surprise — instrumentation, never a "
                            "dataset"],
                  war_risk_premium=world.war_risk_premium,
-                 canal_tolls=world.canal_tolls, periods=Tp,
+                 canal_tolls=world.canal_tolls,
+                 lane_costs=world.lane_costs, periods=Tp,
                  calendar_origin=_shift_origin(
                      getattr(world, "calendar_origin", None), a - 1))
 
@@ -2254,7 +2257,8 @@ def _head_world(world, branch_month):
                  warnings=["shared-block world built by solve_hedged — "
                            "instrumentation, never a dataset"],
                  war_risk_premium=world.war_risk_premium,
-                 canal_tolls=world.canal_tolls, periods=Th,
+                 canal_tolls=world.canal_tolls,
+                 lane_costs=world.lane_costs, periods=Th,
                  calendar_origin=getattr(world, "calendar_origin", None))
 
 
@@ -3819,7 +3823,8 @@ def _hand_check(world, shocked, before, after, worst):
           f" -> {_z(worst['worst_price_after']):,.2f} per tonne "
           f"({_pct(worst['worst_price_pct']).strip()})")
 
-    edge_cost = {e.id: e.cost + solver.lane_toll(world, e, comm)
+    edge_cost = {e.id: solver.lane_cost(world, e, comm)
+                 + solver.lane_toll(world, e, comm)
                  for e in world.edges}
     for label, sol in (("supplied before", before), ("supplied now", after)):
         rows = sorted((f for f in sol.flows

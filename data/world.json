@@ -809,6 +809,30 @@
       "published": "2026",
       "retrieved": "2026-10-28",
       "used_for": "'The average CO2 allowance price in 2025 amounted to EUR 73.43 per tCO2' — SECONDARY, no primary named; the European cross-check only, not an input to the Asian band"
+    },
+    "opec_asb_2026_dirty_costs": {
+      "title": "OPEC Annual Statistical Bulletin 2026, Oil transportation, 'Dirty tanker spot freight costs ($/t)', annual 2021-2025, nine routes",
+      "url": "https://publications.opec.org/asb/chapter/show/154/2846/2850",
+      "retrieved": "2027-01-01",
+      "used_for": "crude tanker freight, dollars a tonne, 2025: the crude sea rate"
+    },
+    "usda_gtor_2025q4": {
+      "title": "USDA AMS Grain Truck and Ocean Rate Advisory, 4th quarter 2025, table 6: ocean rates for bulk grain, $/metric ton, quarterly and 2025 average (source: O'Neil Commodity Consulting)",
+      "url": "https://www.ams.usda.gov/sites/default/files/media/GTOR4thQtr2025.pdf",
+      "retrieved": "2027-01-01",
+      "used_for": "bulk grain ocean rates from the US Gulf, 2025 average: the grain sea rate"
+    },
+    "usda_brazil_2025": {
+      "title": "USDA AMS Brazil Soybean Transportation, 2025 overview, table 9: ocean rates from Brazilian ports to Shanghai and Hamburg, US$/metric ton (source: ESALQ/USP)",
+      "url": "https://ams-prod.azureedge.us/sites/default/files/media/Brazil_Quarter4_2025.pdf",
+      "retrieved": "2027-01-01",
+      "used_for": "bulk grain ocean rates from Santos, 2025: the grain sea rate"
+    },
+    "gecf_feature_2026_07": {
+      "title": "GECF feature article, July 2026: spot LNG shipping cost on a TFDE carrier, US Gulf to SW Europe and to NE Asia, 2Q25 and July 2025",
+      "url": "https://www.gecf.org/Portals/0/xBlog/uploads/2026/7/19/Featurearticle_2026-07_LNGshippingasacriticalpillarofenergysecurityamidgeopoliticaluncertainty.pdf",
+      "retrieved": "2027-01-01",
+      "used_for": "spot LNG shipping cost, US Gulf to SW Europe and to NE Asia, 2Q25: the gas sea rate"
     }
   },
   "conversions": {
@@ -883,40 +907,80 @@
     }
   },
   "canal_tolls": {
-    "note": "What a canal charges one tonne of each cargo on a loaded ship, in model cost units read as US dollars a tonne (the war_risk block's reading), at 2025 rates. The solver adds it to every lane that passes the canal. Worked out in data/m101_staging/tolls.json by tools/m101_tolls.py from the two authorities' tariffs. Not charged: pilotage, tugs, the empty ship's return, the 2026 surcharge rises.",
+    "note": "What a canal charges one tonne of each cargo for the loaded passage AND the empty ship's return (M105, the human's choice: a freight rate covers a round voyage, so the toll must too), in model cost units read as US dollars a tonne, at 2025 rates. The solver adds it to every lane that passes the canal. Worked out in data/m101_staging/tolls.json by tools/m101_tolls.py from the two authorities' tariffs. Not charged: pilotage, tugs, the 2026 surcharge rises.",
     "suez": {
       "crude_oil": {
-        "value": 3.9911,
+        "value": 7.1136,
         "src": "sca_circular_7_2023",
-        "note": "Suezmax tanker, laden: $518,837 a transit over 130,000 t of cargo. The tariff is sourced; the ship and the arithmetic are in tolls.json."
+        "note": "Suezmax tanker: loaded passage 3.9911 a tonne ($518,837 a transit over 130,000 t of cargo) plus the empty return = 7.1136 a tonne. The tariff is sourced; the ship and the arithmetic are in tolls.json."
       },
       "grain": {
-        "value": 4.5018,
+        "value": 8.325,
         "src": "sca_circular_7_2023",
-        "note": "Panamax bulk carrier, laden: $292,618 a transit over 65,000 t of cargo. The tariff is sourced; the ship and the arithmetic are in tolls.json."
+        "note": "Panamax bulk carrier: loaded passage 4.5018 a tonne ($292,618 a transit over 65,000 t of cargo) plus the empty return = 8.325 a tonne. The tariff is sourced; the ship and the arithmetic are in tolls.json."
       },
       "lng": {
-        "value": 0.0,
-        "src": "derived",
-        "note": "HELD OUT (the human, 2026-12-31): the published toll works out at 11.6702 a tonne, staged in tolls.json; not charged until LNG freight is sourced."
+        "value": 21.5851,
+        "src": "sca_circular_7_2023",
+        "note": "membrane LNG carrier: loaded passage 11.6702 a tonne ($716,686 a transit over 61,412 t of cargo) plus the empty return = 21.5851 a tonne. The tariff is sourced; the ship and the arithmetic are in tolls.json."
       }
     },
     "panama": {
       "crude_oil": {
-        "value": 4.1009,
+        "value": 7.5866,
         "src": "acp_tariff_1010",
-        "note": "Suezmax tanker, laden: $533,113 a transit over 130,000 t of cargo. The tariff is sourced; the ship and the arithmetic are in tolls.json."
+        "note": "Suezmax tanker: loaded passage 4.1009 a tonne ($533,113 a transit over 130,000 t of cargo) plus the empty return = 7.5866 a tonne. The tariff is sourced; the ship and the arithmetic are in tolls.json."
       },
       "grain": {
-        "value": 3.2692,
+        "value": 6.0481,
         "src": "acp_tariff_1010",
-        "note": "Panamax bulk carrier, laden: $212,500 a transit over 65,000 t of cargo. The tariff is sourced; the ship and the arithmetic are in tolls.json."
+        "note": "Panamax bulk carrier: loaded passage 3.2692 a tonne ($212,500 a transit over 65,000 t of cargo) plus the empty return = 6.0481 a tonne. The tariff is sourced; the ship and the arithmetic are in tolls.json."
       },
       "lng": {
-        "value": 0.0,
-        "src": "derived",
-        "note": "HELD OUT (the human, 2026-12-31): the published toll works out at 9.0069 a tonne, staged in tolls.json; not charged until LNG freight is sourced."
+        "value": 16.6628,
+        "src": "acp_tariff_1010",
+        "note": "membrane LNG carrier: loaded passage 9.0069 a tonne ($648,500 a transit over 72,000 t of cargo) plus the empty return = 16.6628 a tonne. The tariff is sourced; the ship and the arithmetic are in tolls.json."
       }
+    }
+  },
+  "freight": {
+    "note": "What moving one tonne 1,000 km costs, in model cost units read as 2025 US dollars. Each sea lane's `cost_by_cargo` is its measured distance times the cargo's rate here. one rate per cargo per 1,000 km: the mean of its long-haul routes (over 5,000 km) measured on a real lane. Gas: the 2025 spot rows with no canal toll inside the quote. Boil-off is not freight. Pipelines and rail are unchanged. Chosen by the human (2027-01-01, by the human: 1a 2a 3a 4a). Every route, its source and the arithmetic: data/m103_staging/freight.json, by tools/m103_freight.py.",
+    "sea_per_1000km": {
+      "crude_oil": {
+        "value": 1.5917,
+        "src": "derived",
+        "note": "the mean of 3 sourced 2025 routes, each dollars a tonne over its distance; sources: opec_asb_2026_dirty_costs",
+        "sources": [
+          "opec_asb_2026_dirty_costs"
+        ]
+      },
+      "grain": {
+        "value": 2.6094,
+        "src": "derived",
+        "note": "the mean of 5 sourced 2025 routes, each dollars a tonne over its distance; sources: usda_gtor_2025q4, usda_brazil_2025",
+        "sources": [
+          "usda_gtor_2025q4",
+          "usda_brazil_2025"
+        ]
+      },
+      "lng": {
+        "value": 3.037,
+        "src": "derived",
+        "note": "the mean of 2 sourced 2025 routes, each dollars a tonne over its distance; sources: gecf_feature_2026_07",
+        "sources": [
+          "gecf_feature_2026_07"
+        ]
+      }
+    },
+    "pipeline_per_1000km": {
+      "value": 0.6,
+      "src": "recollection",
+      "note": "UNSOURCED, kept by the human's choice (2027-01-01). Published tariffs (22 to 63 per 1,000 km, staged) repay the pipe and are not the cost of pumping one more tonne; charged, they emptied CPC and Atyrau-Samara in the M104 probe."
+    },
+    "overland_per_1000km": {
+      "value": 1.0,
+      "src": "recollection",
+      "note": "UNSOURCED: no rail tariff was found at M103."
     }
   },
   "crude_demand_basis": {
@@ -6160,7 +6224,7 @@
       "cost": {
         "value": 2.141,
         "src": "derived",
-        "note": "2141.0378718582456 km / 1000 * 1.0"
+        "note": "2141.0378718582456 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz"
@@ -6171,6 +6235,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 3.4079,
+          "src": "derived",
+          "note": "2141 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 6.5023,
+          "src": "derived",
+          "note": "2141 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 5.5868,
+          "src": "derived",
+          "note": "2141 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Tanura (SARTA) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2600 km"
     },
@@ -6186,7 +6267,7 @@
       "cost": {
         "value": 10.8319,
         "src": "derived",
-        "note": "10831.885879947025 km / 1000 * 1.0"
+        "note": "10831.885879947025 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6198,6 +6279,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 17.2411,
+          "src": "derived",
+          "note": "10832 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 32.8964,
+          "src": "derived",
+          "note": "10832 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 28.2647,
+          "src": "derived",
+          "note": "10832 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Tanura (SARTA) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11000 km"
     },
@@ -6213,7 +6311,7 @@
       "cost": {
         "value": 12.3899,
         "src": "derived",
-        "note": "12389.918327146339 km / 1000 * 1.0"
+        "note": "12389.918327146339 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6225,6 +6323,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 19.721,
+          "src": "derived",
+          "note": "12390 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 37.6282,
+          "src": "derived",
+          "note": "12390 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 32.3303,
+          "src": "derived",
+          "note": "12390 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Tanura (SARTA) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12500 km"
     },
@@ -6240,7 +6355,7 @@
       "cost": {
         "value": 11.7203,
         "src": "derived",
-        "note": "11720.342783907532 km / 1000 * 1.0"
+        "note": "11720.342783907532 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6252,6 +6367,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 18.6553,
+          "src": "derived",
+          "note": "11720 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 35.5947,
+          "src": "derived",
+          "note": "11720 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 30.5831,
+          "src": "derived",
+          "note": "11720 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Tanura (SARTA) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 12000 km"
     },
@@ -6267,7 +6399,7 @@
       "cost": {
         "value": 8.8227,
         "src": "derived",
-        "note": "8822.72579463854 km / 1000 * 1.0"
+        "note": "8822.72579463854 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6280,6 +6412,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 14.0431,
+          "src": "derived",
+          "note": "8823 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 26.7946,
+          "src": "derived",
+          "note": "8823 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 23.022,
+          "src": "derived",
+          "note": "8823 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Tanura (SARTA) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 6400 km"
     },
@@ -6295,7 +6444,7 @@
       "cost": {
         "value": 20.954,
         "src": "derived",
-        "note": "20954.017438256786 km / 1000 * 1.0"
+        "note": "20954.017438256786 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz"
@@ -6306,6 +6455,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 33.3525,
+          "src": "derived",
+          "note": "20954 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 63.6374,
+          "src": "derived",
+          "note": "20954 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 54.6774,
+          "src": "derived",
+          "note": "20954 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Tanura (SARTA) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 11500 km"
     },
@@ -6321,7 +6487,7 @@
       "cost": {
         "value": 23.3486,
         "src": "derived",
-        "note": "23348.59052319072 km / 1000 * 1.0"
+        "note": "23348.59052319072 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz"
@@ -6332,6 +6498,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 37.164,
+          "src": "derived",
+          "note": "23349 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 70.9097,
+          "src": "derived",
+          "note": "23349 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 60.9258,
+          "src": "derived",
+          "note": "23349 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Tanura (SARTA) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 15000 km"
     },
@@ -6347,7 +6530,7 @@
       "cost": {
         "value": 2.4812,
         "src": "derived",
-        "note": "2481.1617470753777 km / 1000 * 1.0"
+        "note": "2481.1617470753777 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz"
@@ -6358,6 +6541,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 3.9493,
+          "src": "derived",
+          "note": "2481 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 7.5353,
+          "src": "derived",
+          "note": "2481 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 6.4743,
+          "src": "derived",
+          "note": "2481 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Umm Qasr (IQUQR) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2900 km"
     },
@@ -6373,7 +6573,7 @@
       "cost": {
         "value": 11.172,
         "src": "derived",
-        "note": "11172.009755164157 km / 1000 * 1.0"
+        "note": "11172.009755164157 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6385,6 +6585,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 17.7825,
+          "src": "derived",
+          "note": "11172 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 33.9294,
+          "src": "derived",
+          "note": "11172 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 29.1522,
+          "src": "derived",
+          "note": "11172 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Umm Qasr (IQUQR) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11300 km"
     },
@@ -6400,7 +6617,7 @@
       "cost": {
         "value": 9.1628,
         "src": "derived",
-        "note": "9162.849669855674 km / 1000 * 1.0"
+        "note": "9162.849669855674 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6413,6 +6630,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 14.5845,
+          "src": "derived",
+          "note": "9163 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 27.8276,
+          "src": "derived",
+          "note": "9163 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 23.9095,
+          "src": "derived",
+          "note": "9163 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Umm Qasr (IQUQR) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 6100 km"
     },
@@ -6428,7 +6662,7 @@
       "cost": {
         "value": 10.2308,
         "src": "derived",
-        "note": "10230.778428971911 km / 1000 * 1.0"
+        "note": "10230.778428971911 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6440,6 +6674,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 16.2843,
+          "src": "derived",
+          "note": "10231 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 31.0709,
+          "src": "derived",
+          "note": "10231 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 26.6962,
+          "src": "derived",
+          "note": "10231 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Bandar Abbas (IRBND) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10800 km"
     },
@@ -6455,7 +6706,7 @@
       "cost": {
         "value": 1.5399,
         "src": "derived",
-        "note": "1539.9304208831315 km / 1000 * 1.0"
+        "note": "1539.9304208831315 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz"
@@ -6466,6 +6717,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 2.4511,
+          "src": "derived",
+          "note": "1540 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 4.6768,
+          "src": "derived",
+          "note": "1540 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 4.0183,
+          "src": "derived",
+          "note": "1540 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Bandar Abbas (IRBND) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2400 km"
     },
@@ -6481,7 +6749,7 @@
       "cost": {
         "value": 11.0927,
         "src": "derived",
-        "note": "11092.66574395831 km / 1000 * 1.0"
+        "note": "11092.66574395831 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6493,6 +6761,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 17.6562,
+          "src": "derived",
+          "note": "11093 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 33.6884,
+          "src": "derived",
+          "note": "11093 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 28.9452,
+          "src": "derived",
+          "note": "11093 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Mena Al Ahmadi (KWMAA) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11200 km"
     },
@@ -6508,7 +6793,7 @@
       "cost": {
         "value": 12.6507,
         "src": "derived",
-        "note": "12650.698191157624 km / 1000 * 1.0"
+        "note": "12650.698191157624 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6520,6 +6805,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 20.1361,
+          "src": "derived",
+          "note": "12651 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 38.4202,
+          "src": "derived",
+          "note": "12651 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 33.0107,
+          "src": "derived",
+          "note": "12651 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Mena Al Ahmadi (KWMAA) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12700 km"
     },
@@ -6535,7 +6837,7 @@
       "cost": {
         "value": 10.5926,
         "src": "derived",
-        "note": "10592.598606566613 km / 1000 * 1.0"
+        "note": "10592.598606566613 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6547,6 +6849,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 16.8602,
+          "src": "derived",
+          "note": "10593 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 32.1697,
+          "src": "derived",
+          "note": "10593 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 27.6403,
+          "src": "derived",
+          "note": "10593 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Das Island (AEDAS) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10500 km"
     },
@@ -6562,7 +6881,7 @@
       "cost": {
         "value": 12.1506,
         "src": "derived",
-        "note": "12150.631053765928 km / 1000 * 1.0"
+        "note": "12150.631053765928 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6574,6 +6893,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 19.3402,
+          "src": "derived",
+          "note": "12151 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 36.9015,
+          "src": "derived",
+          "note": "12151 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 31.7059,
+          "src": "derived",
+          "note": "12151 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Das Island (AEDAS) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12000 km"
     },
@@ -6589,7 +6925,7 @@
       "cost": {
         "value": 1.9018,
         "src": "derived",
-        "note": "1901.7505984778338 km / 1000 * 1.0"
+        "note": "1901.7505984778338 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz"
@@ -6600,6 +6936,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 3.027,
+          "src": "derived",
+          "note": "1902 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 5.7756,
+          "src": "derived",
+          "note": "1902 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 4.9624,
+          "src": "derived",
+          "note": "1902 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Das Island (AEDAS) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
     },
@@ -6615,7 +6968,7 @@
       "cost": {
         "value": 1.9668,
         "src": "derived",
-        "note": "1966.7554026722185 km / 1000 * 1.0"
+        "note": "1966.7554026722185 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz"
@@ -6626,6 +6979,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 3.1305,
+          "src": "derived",
+          "note": "1967 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 5.973,
+          "src": "derived",
+          "note": "1967 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 5.1321,
+          "src": "derived",
+          "note": "1967 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Laffan (QARLF) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 2300 km"
     },
@@ -6641,7 +7011,7 @@
       "cost": {
         "value": 10.6576,
         "src": "derived",
-        "note": "10657.603410760998 km / 1000 * 1.0"
+        "note": "10657.603410760998 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6653,6 +7023,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 16.9637,
+          "src": "derived",
+          "note": "10658 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 32.3671,
+          "src": "derived",
+          "note": "10658 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 27.81,
+          "src": "derived",
+          "note": "10658 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Laffan (QARLF) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10700 km"
     },
@@ -6668,7 +7055,7 @@
       "cost": {
         "value": 12.2156,
         "src": "derived",
-        "note": "12215.635857960313 km / 1000 * 1.0"
+        "note": "12215.635857960313 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6680,6 +7067,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 19.4436,
+          "src": "derived",
+          "note": "12216 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 37.0989,
+          "src": "derived",
+          "note": "12216 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 31.8755,
+          "src": "derived",
+          "note": "12216 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Laffan (QARLF) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 12200 km"
     },
@@ -6695,7 +7099,7 @@
       "cost": {
         "value": 11.5461,
         "src": "derived",
-        "note": "11546.060314721504 km / 1000 * 1.0"
+        "note": "11546.060314721504 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6707,6 +7111,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 18.3779,
+          "src": "derived",
+          "note": "11546 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 35.0654,
+          "src": "derived",
+          "note": "11546 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 30.1283,
+          "src": "derived",
+          "note": "11546 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Laffan (QARLF) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 11700 km"
     },
@@ -6722,7 +7143,7 @@
       "cost": {
         "value": 20.7797,
         "src": "derived",
-        "note": "20779.73496907076 km / 1000 * 1.0"
+        "note": "20779.73496907076 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz"
@@ -6733,6 +7154,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 33.0751,
+          "src": "derived",
+          "note": "20780 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 63.1081,
+          "src": "derived",
+          "note": "20780 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 54.2226,
+          "src": "derived",
+          "note": "20780 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Laffan (QARLF) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 11300 km"
     },
@@ -6748,7 +7186,7 @@
       "cost": {
         "value": 8.6484,
         "src": "derived",
-        "note": "8648.443325452517 km / 1000 * 1.0"
+        "note": "8648.443325452517 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6761,6 +7199,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 13.7657,
+          "src": "derived",
+          "note": "8648 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 26.2653,
+          "src": "derived",
+          "note": "8648 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 22.5672,
+          "src": "derived",
+          "note": "8648 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Laffan (QARLF) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 6300 km"
     },
@@ -6776,7 +7231,7 @@
       "cost": {
         "value": 6.9542,
         "src": "derived",
-        "note": "6954.1571756819485 km / 1000 * 1.0"
+        "note": "6954.1571756819485 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6788,6 +7243,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 11.0689,
+          "src": "derived",
+          "note": "6954 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 21.1198,
+          "src": "derived",
+          "note": "6954 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 18.1462,
+          "src": "derived",
+          "note": "6954 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Tanura (SARTA) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6400 km"
     },
@@ -6803,7 +7275,7 @@
       "cost": {
         "value": 7.2943,
         "src": "derived",
-        "note": "7294.281050899081 km / 1000 * 1.0"
+        "note": "7294.281050899081 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6815,6 +7287,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 11.6103,
+          "src": "derived",
+          "note": "7294 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 22.1527,
+          "src": "derived",
+          "note": "7294 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 19.0337,
+          "src": "derived",
+          "note": "7294 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Umm Qasr (IQUQR) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6700 km"
     },
@@ -6830,7 +7319,7 @@
       "cost": {
         "value": 6.353,
         "src": "derived",
-        "note": "6353.049724706834 km / 1000 * 1.0"
+        "note": "6353.049724706834 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6842,6 +7331,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 10.1121,
+          "src": "derived",
+          "note": "6353 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 19.2942,
+          "src": "derived",
+          "note": "6353 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 16.5776,
+          "src": "derived",
+          "note": "6353 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Bandar Abbas (IRBND) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6200 km"
     },
@@ -6857,7 +7363,7 @@
       "cost": {
         "value": 7.2149,
         "src": "derived",
-        "note": "7214.937039693234 km / 1000 * 1.0"
+        "note": "7214.937039693234 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6869,6 +7375,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 11.484,
+          "src": "derived",
+          "note": "7215 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 21.9118,
+          "src": "derived",
+          "note": "7215 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 18.8267,
+          "src": "derived",
+          "note": "7215 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Mena Al Ahmadi (KWMAA) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6600 km"
     },
@@ -6884,7 +7407,7 @@
       "cost": {
         "value": 6.7149,
         "src": "derived",
-        "note": "6714.869902301536 km / 1000 * 1.0"
+        "note": "6714.869902301536 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6896,6 +7419,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 10.6881,
+          "src": "derived",
+          "note": "6715 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 20.3931,
+          "src": "derived",
+          "note": "6715 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 17.5218,
+          "src": "derived",
+          "note": "6715 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Das Island (AEDAS) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 5900 km"
     },
@@ -6911,7 +7451,7 @@
       "cost": {
         "value": 6.7799,
         "src": "derived",
-        "note": "6779.874706495921 km / 1000 * 1.0"
+        "note": "6779.874706495921 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "hormuz",
@@ -6923,6 +7463,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 10.7915,
+          "src": "derived",
+          "note": "6780 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 20.5905,
+          "src": "derived",
+          "note": "6780 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 17.6914,
+          "src": "derived",
+          "note": "6780 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ras Laffan (QARLF) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 6100 km"
     },
@@ -6938,7 +7495,7 @@
       "cost": {
         "value": 6.228,
         "src": "derived",
-        "note": "6227.975317330536 km / 1000 * 1.0"
+        "note": "6227.975317330536 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "malacca"
@@ -6949,6 +7506,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 9.9131,
+          "src": "derived",
+          "note": "6228 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 18.9144,
+          "src": "derived",
+          "note": "6228 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 16.2513,
+          "src": "derived",
+          "note": "6228 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Sohar (OMSOH) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 5500 km"
     },
@@ -6964,7 +7538,7 @@
       "cost": {
         "value": 1.4149,
         "src": "derived",
-        "note": "1414.8560135068349 km / 1000 * 1.0"
+        "note": "1414.8560135068349 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -6973,6 +7547,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 2.252,
+          "src": "derived",
+          "note": "1415 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 4.2969,
+          "src": "derived",
+          "note": "1415 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 3.6919,
+          "src": "derived",
+          "note": "1415 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Sohar (OMSOH) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 1900 km"
     },
@@ -6988,7 +7579,7 @@
       "cost": {
         "value": 10.1057,
         "src": "derived",
-        "note": "10105.704021595613 km / 1000 * 1.0"
+        "note": "10105.704021595613 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "malacca"
@@ -6999,6 +7590,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 16.0852,
+          "src": "derived",
+          "note": "10106 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 30.691,
+          "src": "derived",
+          "note": "10106 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 26.3698,
+          "src": "derived",
+          "note": "10106 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Sohar (OMSOH) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 10200 km"
     },
@@ -7014,7 +7622,7 @@
       "cost": {
         "value": 8.0965,
         "src": "derived",
-        "note": "8096.543936287131 km / 1000 * 1.0"
+        "note": "8096.543936287131 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bab_el_mandeb",
@@ -7026,6 +7634,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 12.8873,
+          "src": "derived",
+          "note": "8097 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 24.5892,
+          "src": "derived",
+          "note": "8097 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 21.1271,
+          "src": "derived",
+          "note": "8097 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Sohar (OMSOH) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 5900 km"
     },
@@ -7041,7 +7666,7 @@
       "cost": {
         "value": 4.7648,
         "src": "derived",
-        "note": "4764.808284994557 km / 1000 * 1.0"
+        "note": "4764.808284994557 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bab_el_mandeb"
@@ -7050,6 +7675,13 @@
         "crude_oil"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 7.5841,
+          "src": "derived",
+          "note": "4765 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        }
+      },
       "capacity": null,
       "note": "Yanbu (SAYNB) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 4300 km"
     },
@@ -7065,7 +7697,7 @@
       "cost": {
         "value": 12.3771,
         "src": "derived",
-        "note": "12377.081456897113 km / 1000 * 1.0"
+        "note": "12377.081456897113 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bab_el_mandeb",
@@ -7075,6 +7707,13 @@
         "crude_oil"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 19.7006,
+          "src": "derived",
+          "note": "12377 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        }
+      },
       "capacity": null,
       "note": "Yanbu (SAYNB) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 11500 km"
     },
@@ -7090,7 +7729,7 @@
       "cost": {
         "value": 13.9351,
         "src": "derived",
-        "note": "13935.113904096428 km / 1000 * 1.0"
+        "note": "13935.113904096428 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bab_el_mandeb",
@@ -7100,6 +7739,13 @@
         "crude_oil"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 22.1805,
+          "src": "derived",
+          "note": "13935 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        }
+      },
       "capacity": null,
       "note": "Yanbu (SAYNB) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 13000 km"
     },
@@ -7115,7 +7761,7 @@
       "cost": {
         "value": 13.2655,
         "src": "derived",
-        "note": "13265.53836085762 km / 1000 * 1.0"
+        "note": "13265.53836085762 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bab_el_mandeb",
@@ -7125,6 +7771,13 @@
         "crude_oil"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 21.1148,
+          "src": "derived",
+          "note": "13266 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        }
+      },
       "capacity": null,
       "note": "Yanbu (SAYNB) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 12500 km"
     },
@@ -7140,7 +7793,7 @@
       "cost": {
         "value": 8.4994,
         "src": "derived",
-        "note": "8499.352752632038 km / 1000 * 1.0"
+        "note": "8499.352752632038 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bab_el_mandeb",
@@ -7150,6 +7803,13 @@
         "crude_oil"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 13.5284,
+          "src": "derived",
+          "note": "8499 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        }
+      },
       "capacity": null,
       "note": "Yanbu (SAYNB) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
     },
@@ -7165,7 +7825,7 @@
       "cost": {
         "value": 3.9626,
         "src": "derived",
-        "note": "3962.647585519134 km / 1000 * 1.0"
+        "note": "3962.647585519134 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "suez"
@@ -7174,6 +7834,13 @@
         "crude_oil"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 6.3073,
+          "src": "derived",
+          "note": "3963 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        }
+      },
       "capacity": null,
       "note": "Yanbu (SAYNB) to Marseille (FRMRS), searoute 1.6.0, avoiding panama; map estimate was 3300 km"
     },
@@ -7189,7 +7856,7 @@
       "cost": {
         "value": 7.2357,
         "src": "derived",
-        "note": "7235.743782569221 km / 1000 * 1.0"
+        "note": "7235.743782569221 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "suez"
@@ -7198,6 +7865,13 @@
         "crude_oil"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 11.5171,
+          "src": "derived",
+          "note": "7236 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        }
+      },
       "capacity": null,
       "note": "Yanbu (SAYNB) to Rotterdam (NLRTM), searoute 1.6.0, avoiding panama; map estimate was 6800 km"
     },
@@ -7213,7 +7887,7 @@
       "cost": {
         "value": 13.504,
         "src": "derived",
-        "note": "13504.029103327051 km / 1000 * 1.0"
+        "note": "13504.029103327051 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "suez"
@@ -7222,6 +7896,13 @@
         "crude_oil"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 21.4944,
+          "src": "derived",
+          "note": "13504 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        }
+      },
       "capacity": null,
       "note": "Yanbu (SAYNB) to Houston (USHOU), searoute 1.6.0, avoiding panama; map estimate was 12000 km"
     },
@@ -7237,7 +7918,7 @@
       "cost": {
         "value": 5.8,
         "src": "derived",
-        "note": "5800 km / 1000 * 1.0"
+        "note": "5800 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7245,6 +7926,18 @@
         "grain"
       ],
       "mode": "overland",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 5.8,
+          "src": "derived",
+          "note": "5.8000 overland"
+        },
+        "grain": {
+          "value": 5.8,
+          "src": "derived",
+          "note": "5.8000 overland"
+        }
+      },
       "capacity_real": {
         "value": 43.9,
         "src": "intermodalnews_rzd_2024",
@@ -7282,7 +7975,7 @@
       "cost": {
         "value": 7.9494,
         "src": "derived",
-        "note": "7949.424805320869 km / 1000 * 1.0"
+        "note": "7949.424805320869 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bosphorus",
@@ -7295,6 +7988,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 12.6531,
+          "src": "derived",
+          "note": "7949 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 24.1424,
+          "src": "derived",
+          "note": "7949 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 20.7432,
+          "src": "derived",
+          "note": "7949 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Novorossiysk (RUNVS) to Sikka (INSIK), searoute 1.6.0, avoiding panama; map estimate was 12000 km"
     },
@@ -7310,7 +8020,7 @@
       "cost": {
         "value": 2.3394,
         "src": "derived",
-        "note": "2339.36403617451 km / 1000 * 1.0"
+        "note": "2339.36403617451 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7319,6 +8029,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 3.7236,
+          "src": "derived",
+          "note": "2339 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 7.1046,
+          "src": "derived",
+          "note": "2339 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 6.1043,
+          "src": "derived",
+          "note": "2339 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Primorsk (RUPRI) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
     },
@@ -7334,7 +8061,7 @@
       "cost": {
         "value": 2.2481,
         "src": "derived",
-        "note": "2248.0756058950665 km / 1000 * 1.0"
+        "note": "2248.0756058950665 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bosphorus"
@@ -7345,6 +8072,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 3.5783,
+          "src": "derived",
+          "note": "2248 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 6.8274,
+          "src": "derived",
+          "note": "2248 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 5.8661,
+          "src": "derived",
+          "note": "2248 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Novorossiysk (RUNVS) to Mersin (TRMER), searoute 1.6.0, avoiding suez/panama; map estimate was 1100 km"
     },
@@ -7360,7 +8104,7 @@
       "cost": {
         "value": 2.1722,
         "src": "derived",
-        "note": "2172.224279260145 km / 1000 * 1.0"
+        "note": "2172.224279260145 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bosphorus"
@@ -7371,6 +8115,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 3.4575,
+          "src": "derived",
+          "note": "2172 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 6.597,
+          "src": "derived",
+          "note": "2172 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 5.6682,
+          "src": "derived",
+          "note": "2172 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Novorossiysk (RUNVS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 3000 km"
     },
@@ -7386,7 +8147,7 @@
       "cost": {
         "value": 1.5806,
         "src": "derived",
-        "note": "1580.5621229604428 km / 1000 * 1.0"
+        "note": "1580.5621229604428 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7394,6 +8155,18 @@
         "lng"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 2.5158,
+          "src": "derived",
+          "note": "1581 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 4.8002,
+          "src": "derived",
+          "note": "1581 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        }
+      },
       "capacity": null,
       "note": "Nakhodka (RUNJK) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 2500 km"
     },
@@ -7409,7 +8182,7 @@
       "cost": {
         "value": 4.5,
         "src": "derived",
-        "note": "4500 km / 1000 * 1.0"
+        "note": "4500 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7417,6 +8190,18 @@
         "grain"
       ],
       "mode": "overland",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 4.5,
+          "src": "derived",
+          "note": "4.5000 overland"
+        },
+        "grain": {
+          "value": 4.5,
+          "src": "derived",
+          "note": "4.5000 overland"
+        }
+      },
       "capacity_real": {
         "value": 28.0,
         "src": "timesca_kz_rail_2026",
@@ -7454,7 +8239,7 @@
       "cost": {
         "value": 3.5,
         "src": "derived",
-        "note": "3500 km / 1000 * 1.0"
+        "note": "3500 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bosphorus"
@@ -7464,6 +8249,18 @@
         "grain"
       ],
       "mode": "overland",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 3.5,
+          "src": "derived",
+          "note": "3.5000 overland"
+        },
+        "grain": {
+          "value": 3.5,
+          "src": "derived",
+          "note": "3.5000 overland"
+        }
+      },
       "capacity_real": {
         "value": 37.3,
         "src": "investingeorgia_2026",
@@ -7501,13 +8298,20 @@
       "cost": {
         "value": 1.8,
         "src": "derived",
-        "note": "1800 km / 1000 * 1.0"
+        "note": "1800 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
         "crude_oil"
       ],
       "mode": "overland",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 1.8,
+          "src": "derived",
+          "note": "1.8000 overland"
+        }
+      },
       "capacity_real": {
         "value": 5.0,
         "src": "aztransit_rail_2026",
@@ -7545,7 +8349,7 @@
       "cost": {
         "value": 1.978,
         "src": "derived",
-        "note": "1978.0186378953506 km / 1000 * 1.0"
+        "note": "1978.0186378953506 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bosphorus"
@@ -7554,6 +8358,13 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "grain": {
+          "value": 5.1614,
+          "src": "derived",
+          "note": "1978 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Odessa (UAODS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 2200 km"
     },
@@ -7569,7 +8380,7 @@
       "cost": {
         "value": 3.1493,
         "src": "derived",
-        "note": "3149.3328419133386 km / 1000 * 1.0"
+        "note": "3149.3328419133386 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bosphorus"
@@ -7580,6 +8391,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 5.0128,
+          "src": "derived",
+          "note": "3149 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 9.5645,
+          "src": "derived",
+          "note": "3149 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 8.2179,
+          "src": "derived",
+          "note": "3149 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Odessa (UAODS) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
     },
@@ -7595,7 +8423,7 @@
       "cost": {
         "value": 11.4898,
         "src": "derived",
-        "note": "11489.763631593552 km / 1000 * 1.0"
+        "note": "11489.763631593552 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bosphorus",
@@ -7607,6 +8435,13 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "grain": {
+          "value": 29.9814,
+          "src": "derived",
+          "note": "11490 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Odessa (UAODS) to Singapore (SGSIN), searoute 1.6.0, avoiding panama; map estimate was 11000 km"
     },
@@ -7622,7 +8457,7 @@
       "cost": {
         "value": 15.3675,
         "src": "derived",
-        "note": "15367.492335858627 km / 1000 * 1.0"
+        "note": "15367.492335858627 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bosphorus",
@@ -7634,6 +8469,13 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "grain": {
+          "value": 40.0999,
+          "src": "derived",
+          "note": "15367 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Odessa (UAODS) to Ningbo (CNNGB), searoute 1.6.0, avoiding panama; map estimate was 12000 km"
     },
@@ -7649,7 +8491,7 @@
       "cost": {
         "value": 9.3756,
         "src": "derived",
-        "note": "9375.590443090092 km / 1000 * 1.0"
+        "note": "9375.590443090092 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7658,6 +8500,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 14.9231,
+          "src": "derived",
+          "note": "9376 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 28.4737,
+          "src": "derived",
+          "note": "9376 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 24.4647,
+          "src": "derived",
+          "note": "9376 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Houston (USHOU) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 6500 km"
     },
@@ -7673,7 +8532,7 @@
       "cost": {
         "value": 10.1459,
         "src": "derived",
-        "note": "10145.881674582532 km / 1000 * 1.0"
+        "note": "10145.881674582532 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7682,6 +8541,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 16.1492,
+          "src": "derived",
+          "note": "10146 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 30.813,
+          "src": "derived",
+          "note": "10146 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 26.4747,
+          "src": "derived",
+          "note": "10146 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Houston (USHOU) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
     },
@@ -7697,7 +8573,7 @@
       "cost": {
         "value": 17.3388,
         "src": "derived",
-        "note": "17338.828081522002 km / 1000 * 1.0"
+        "note": "17338.828081522002 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "panama"
@@ -7708,6 +8584,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 27.5982,
+          "src": "derived",
+          "note": "17339 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 52.658,
+          "src": "derived",
+          "note": "17339 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 45.2439,
+          "src": "derived",
+          "note": "17339 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Houston (USHOU) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez; map estimate was 16000 km"
     },
@@ -7723,7 +8616,7 @@
       "cost": {
         "value": 18.9996,
         "src": "derived",
-        "note": "18999.595041588425 km / 1000 * 1.0"
+        "note": "18999.595041588425 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "panama"
@@ -7734,6 +8627,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 30.2417,
+          "src": "derived",
+          "note": "19000 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 57.7018,
+          "src": "derived",
+          "note": "19000 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 49.5775,
+          "src": "derived",
+          "note": "19000 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Houston (USHOU) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez; map estimate was 16500 km"
     },
@@ -7749,7 +8659,7 @@
       "cost": {
         "value": 17.9927,
         "src": "derived",
-        "note": "17992.69203771844 km / 1000 * 1.0"
+        "note": "17992.69203771844 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "panama"
@@ -7760,6 +8670,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 28.639,
+          "src": "derived",
+          "note": "17993 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 54.6438,
+          "src": "derived",
+          "note": "17993 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 46.9501,
+          "src": "derived",
+          "note": "17993 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Houston (USHOU) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez; map estimate was 16200 km"
     },
@@ -7775,7 +8702,7 @@
       "cost": {
         "value": 22.8465,
         "src": "derived",
-        "note": "22846.502417513133 km / 1000 * 1.0"
+        "note": "22846.502417513133 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7784,6 +8711,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 36.3648,
+          "src": "derived",
+          "note": "22847 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 69.3848,
+          "src": "derived",
+          "note": "22847 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 59.6157,
+          "src": "derived",
+          "note": "22847 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Houston (USHOU) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 14000 km"
     },
@@ -7799,7 +8743,7 @@
       "cost": {
         "value": 1.3291,
         "src": "derived",
-        "note": "1329.144060691105 km / 1000 * 1.0"
+        "note": "1329.144060691105 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7808,6 +8752,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 2.1156,
+          "src": "derived",
+          "note": "1329 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 4.0366,
+          "src": "derived",
+          "note": "1329 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 3.4683,
+          "src": "derived",
+          "note": "1329 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Houston (USHOU) to Coatzacoalcos (MXCOA), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
     },
@@ -7823,7 +8784,7 @@
       "cost": {
         "value": 12.1826,
         "src": "derived",
-        "note": "12182.598845734568 km / 1000 * 1.0"
+        "note": "12182.598845734568 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7832,6 +8793,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 19.391,
+          "src": "derived",
+          "note": "12183 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 36.9986,
+          "src": "derived",
+          "note": "12183 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 31.7893,
+          "src": "derived",
+          "note": "12183 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Houston (USHOU) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
     },
@@ -7847,7 +8825,7 @@
       "cost": {
         "value": 22.6346,
         "src": "derived",
-        "note": "22634.62395456371 km / 1000 * 1.0"
+        "note": "22634.62395456371 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "panama"
@@ -7858,6 +8836,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 36.0275,
+          "src": "derived",
+          "note": "22635 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 68.7414,
+          "src": "derived",
+          "note": "22635 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 59.0628,
+          "src": "derived",
+          "note": "22635 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Houston (USHOU) to Singapore (SGSIN), searoute 1.6.0, avoiding suez; map estimate was 17000 km"
     },
@@ -7873,7 +8868,7 @@
       "cost": {
         "value": 1.5,
         "src": "derived",
-        "note": "1500 km / 1000 * 1.0"
+        "note": "1500 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7881,6 +8876,18 @@
         "grain"
       ],
       "mode": "overland",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 1.5,
+          "src": "derived",
+          "note": "1.5000 overland"
+        },
+        "grain": {
+          "value": 1.5,
+          "src": "derived",
+          "note": "1.5000 overland"
+        }
+      },
       "capacity": {
         "value": 98.6544,
         "src": "cer_crude_rail_2018",
@@ -7904,7 +8911,7 @@
       "cost": {
         "value": 8.0029,
         "src": "derived",
-        "note": "8002.924705774317 km / 1000 * 1.0"
+        "note": "8002.924705774317 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7912,6 +8919,18 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "lng": {
+          "value": 24.3049,
+          "src": "derived",
+          "note": "8003 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 20.8828,
+          "src": "derived",
+          "note": "8003 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Vancouver (CAVAN) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
     },
@@ -7927,7 +8946,7 @@
       "cost": {
         "value": 9.6637,
         "src": "derived",
-        "note": "9663.691665840744 km / 1000 * 1.0"
+        "note": "9663.691665840744 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7935,6 +8954,18 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "lng": {
+          "value": 29.3486,
+          "src": "derived",
+          "note": "9664 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 25.2164,
+          "src": "derived",
+          "note": "9664 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Vancouver (CAVAN) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 9000 km"
     },
@@ -7950,7 +8981,7 @@
       "cost": {
         "value": 5.159,
         "src": "derived",
-        "note": "5159.04230254591 km / 1000 * 1.0"
+        "note": "5159.04230254591 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -7958,6 +8989,18 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "lng": {
+          "value": 15.668,
+          "src": "derived",
+          "note": "5159 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 13.462,
+          "src": "derived",
+          "note": "5159 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Halifax (CAHAL) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 5500 km"
     },
@@ -7973,7 +9016,7 @@
       "cost": {
         "value": 8.0029,
         "src": "derived",
-        "note": "8002.924705774317 km / 1000 * 1.0"
+        "note": "8002.924705774317 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "westridge"
@@ -7982,6 +9025,13 @@
         "crude_oil"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 12.7383,
+          "src": "derived",
+          "note": "8003 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        }
+      },
       "capacity": null,
       "note": "Vancouver (CAVAN) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
     },
@@ -7997,7 +9047,7 @@
       "cost": {
         "value": 9.6637,
         "src": "derived",
-        "note": "9663.691665840744 km / 1000 * 1.0"
+        "note": "9663.691665840744 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "westridge"
@@ -8006,6 +9056,13 @@
         "crude_oil"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 15.3817,
+          "src": "derived",
+          "note": "9664 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        }
+      },
       "capacity": null,
       "note": "Vancouver (CAVAN) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 9000 km"
     },
@@ -8021,13 +9078,20 @@
       "cost": {
         "value": 5.159,
         "src": "derived",
-        "note": "5159.04230254591 km / 1000 * 1.0"
+        "note": "5159.04230254591 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
         "crude_oil"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 8.2116,
+          "src": "derived",
+          "note": "5159 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        }
+      },
       "capacity": {
         "value": 11.9509,
         "src": "cer_nl_offshore_2026",
@@ -8051,7 +9115,7 @@
       "cost": {
         "value": 20.346,
         "src": "derived",
-        "note": "20345.961904750628 km / 1000 * 1.0"
+        "note": "20345.961904750628 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8060,6 +9124,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 32.3847,
+          "src": "derived",
+          "note": "20346 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 61.7907,
+          "src": "derived",
+          "note": "20346 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 53.0908,
+          "src": "derived",
+          "note": "20346 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Santos (BRSSZ) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 19000 km"
     },
@@ -8075,7 +9156,7 @@
       "cost": {
         "value": 10.1806,
         "src": "derived",
-        "note": "10180.586197782004 km / 1000 * 1.0"
+        "note": "10180.586197782004 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8084,6 +9165,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 16.2044,
+          "src": "derived",
+          "note": "10181 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 30.9184,
+          "src": "derived",
+          "note": "10181 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 26.5652,
+          "src": "derived",
+          "note": "10181 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Santos (BRSSZ) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 9000 km"
     },
@@ -8099,7 +9197,7 @@
       "cost": {
         "value": 10.409,
         "src": "derived",
-        "note": "10409.040726535417 km / 1000 * 1.0"
+        "note": "10409.040726535417 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8108,6 +9206,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 16.5681,
+          "src": "derived",
+          "note": "10409 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 31.6123,
+          "src": "derived",
+          "note": "10409 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 27.1614,
+          "src": "derived",
+          "note": "10409 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Santos (BRSSZ) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 7000 km"
     },
@@ -8123,7 +9238,7 @@
       "cost": {
         "value": 11.6191,
         "src": "derived",
-        "note": "11619.053341991415 km / 1000 * 1.0"
+        "note": "11619.053341991415 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8132,6 +9247,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 18.494,
+          "src": "derived",
+          "note": "11619 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 35.2871,
+          "src": "derived",
+          "note": "11619 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 30.3188,
+          "src": "derived",
+          "note": "11619 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Santos (BRSSZ) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
     },
@@ -8147,7 +9279,7 @@
       "cost": {
         "value": 16.7798,
         "src": "derived",
-        "note": "16779.844692887 km / 1000 * 1.0"
+        "note": "16779.844692887 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8156,6 +9288,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 26.7085,
+          "src": "derived",
+          "note": "16780 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 50.9604,
+          "src": "derived",
+          "note": "16780 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 43.7853,
+          "src": "derived",
+          "note": "16780 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Santos (BRSSZ) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 17000 km"
     },
@@ -8171,7 +9320,7 @@
       "cost": {
         "value": 2.1935,
         "src": "derived",
-        "note": "2193.4971064940673 km / 1000 * 1.0"
+        "note": "2193.4971064940673 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8180,6 +9329,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 3.4914,
+          "src": "derived",
+          "note": "2193 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 6.6617,
+          "src": "derived",
+          "note": "2193 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 5.7237,
+          "src": "derived",
+          "note": "2193 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Rosario (ARROS) to Santos (BRSSZ), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
     },
@@ -8195,7 +9361,7 @@
       "cost": {
         "value": 20.9741,
         "src": "derived",
-        "note": "20974.13002891682 km / 1000 * 1.0"
+        "note": "20974.13002891682 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8204,6 +9370,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 33.3845,
+          "src": "derived",
+          "note": "20974 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 63.6984,
+          "src": "derived",
+          "note": "20974 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 54.7299,
+          "src": "derived",
+          "note": "20974 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Rosario (ARROS) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 19500 km"
     },
@@ -8219,7 +9402,7 @@
       "cost": {
         "value": 13.5184,
         "src": "derived",
-        "note": "13518.367635855215 km / 1000 * 1.0"
+        "note": "13518.367635855215 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8228,6 +9411,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 21.5172,
+          "src": "derived",
+          "note": "13518 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 41.0553,
+          "src": "derived",
+          "note": "13518 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 35.2748,
+          "src": "derived",
+          "note": "13518 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Rosario (ARROS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 9500 km"
     },
@@ -8243,7 +9443,7 @@
       "cost": {
         "value": 17.408,
         "src": "derived",
-        "note": "17408.012817053193 km / 1000 * 1.0"
+        "note": "17408.012817053193 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8252,6 +9452,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 27.7083,
+          "src": "derived",
+          "note": "17408 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 52.8681,
+          "src": "derived",
+          "note": "17408 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 45.4245,
+          "src": "derived",
+          "note": "17408 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Rosario (ARROS) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 17500 km"
     },
@@ -8267,7 +9484,7 @@
       "cost": {
         "value": 3.4774,
         "src": "derived",
-        "note": "3477.406613725614 km / 1000 * 1.0"
+        "note": "3477.406613725614 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8276,6 +9493,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 5.535,
+          "src": "derived",
+          "note": "3477 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 10.5609,
+          "src": "derived",
+          "note": "3477 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 9.0739,
+          "src": "derived",
+          "note": "3477 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Amuay (VEAMY) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 3000 km"
     },
@@ -8291,7 +9525,7 @@
       "cost": {
         "value": 17.4536,
         "src": "derived",
-        "note": "17453.563328123837 km / 1000 * 1.0"
+        "note": "17453.563328123837 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "panama"
@@ -8302,6 +9536,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 27.7808,
+          "src": "derived",
+          "note": "17454 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 53.0065,
+          "src": "derived",
+          "note": "17454 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 45.5433,
+          "src": "derived",
+          "note": "17454 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Amuay (VEAMY) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez; map estimate was 17000 km"
     },
@@ -8317,7 +9568,7 @@
       "cost": {
         "value": 8.1438,
         "src": "derived",
-        "note": "8143.7658550150845 km / 1000 * 1.0"
+        "note": "8143.7658550150845 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8326,6 +9577,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 12.9624,
+          "src": "derived",
+          "note": "8144 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 24.7326,
+          "src": "derived",
+          "note": "8144 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 21.2503,
+          "src": "derived",
+          "note": "8144 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Amuay (VEAMY) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
     },
@@ -8341,7 +9609,7 @@
       "cost": {
         "value": 8.272,
         "src": "derived",
-        "note": "8272.020874196705 km / 1000 * 1.0"
+        "note": "8272.020874196705 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8350,6 +9618,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 13.1666,
+          "src": "derived",
+          "note": "8272 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 25.1221,
+          "src": "derived",
+          "note": "8272 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 21.585,
+          "src": "derived",
+          "note": "8272 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Bonny (NGBON) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 6000 km"
     },
@@ -8365,7 +9650,7 @@
       "cost": {
         "value": 18.7192,
         "src": "derived",
-        "note": "18719.249729902436 km / 1000 * 1.0"
+        "note": "18719.249729902436 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8374,6 +9659,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 29.7954,
+          "src": "derived",
+          "note": "18719 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 56.8504,
+          "src": "derived",
+          "note": "18719 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 48.846,
+          "src": "derived",
+          "note": "18719 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Bonny (NGBON) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 15000 km"
     },
@@ -8389,7 +9691,7 @@
       "cost": {
         "value": 13.6236,
         "src": "derived",
-        "note": "13623.570197974108 km / 1000 * 1.0"
+        "note": "13623.570197974108 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8398,6 +9700,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 21.6846,
+          "src": "derived",
+          "note": "13624 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 41.3748,
+          "src": "derived",
+          "note": "13624 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 35.5493,
+          "src": "derived",
+          "note": "13624 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Bonny (NGBON) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 11000 km"
     },
@@ -8413,7 +9732,7 @@
       "cost": {
         "value": 11.7292,
         "src": "derived",
-        "note": "11729.227193832225 km / 1000 * 1.0"
+        "note": "11729.227193832225 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8422,6 +9741,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 18.6694,
+          "src": "derived",
+          "note": "11729 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 35.6217,
+          "src": "derived",
+          "note": "11729 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 30.6062,
+          "src": "derived",
+          "note": "11729 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Bonny (NGBON) to Houston (USHOU), searoute 1.6.0, avoiding suez/panama; map estimate was 8500 km"
     },
@@ -8437,7 +9773,7 @@
       "cost": {
         "value": 2.667,
         "src": "derived",
-        "note": "2667.0420443711637 km / 1000 * 1.0"
+        "note": "2667.0420443711637 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8446,6 +9782,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 4.2451,
+          "src": "derived",
+          "note": "2667 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 8.0998,
+          "src": "derived",
+          "note": "2667 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 6.9594,
+          "src": "derived",
+          "note": "2667 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Alexandria (EGALY) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 1500 km"
     },
@@ -8461,7 +9814,7 @@
       "cost": {
         "value": 5.9143,
         "src": "derived",
-        "note": "5914.313524976742 km / 1000 * 1.0"
+        "note": "5914.313524976742 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8470,6 +9823,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 9.4138,
+          "src": "derived",
+          "note": "5914 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 17.9618,
+          "src": "derived",
+          "note": "5914 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 15.4328,
+          "src": "derived",
+          "note": "5914 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Alexandria (EGALY) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 3000 km"
     },
@@ -8485,7 +9855,7 @@
       "cost": {
         "value": 4.73,
         "src": "derived",
-        "note": "4729.9853122400555 km / 1000 * 1.0"
+        "note": "4729.9853122400555 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8494,6 +9864,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 7.5287,
+          "src": "derived",
+          "note": "4730 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 14.365,
+          "src": "derived",
+          "note": "4730 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 12.3424,
+          "src": "derived",
+          "note": "4730 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Mombasa (KEMBA) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 4500 km"
     },
@@ -8509,7 +9896,7 @@
       "cost": {
         "value": 6.0485,
         "src": "derived",
-        "note": "6048.451626275199 km / 1000 * 1.0"
+        "note": "6048.451626275199 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "bab_el_mandeb",
@@ -8521,6 +9908,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 9.6273,
+          "src": "derived",
+          "note": "6048 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 18.3691,
+          "src": "derived",
+          "note": "6048 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 15.7828,
+          "src": "derived",
+          "note": "6048 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Mombasa (KEMBA) to Alexandria (EGALY), searoute 1.6.0, avoiding panama; map estimate was 3000 km"
     },
@@ -8536,7 +9940,7 @@
       "cost": {
         "value": 3.2571,
         "src": "derived",
-        "note": "3257.1204628731552 km / 1000 * 1.0"
+        "note": "3257.1204628731552 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8545,6 +9949,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 5.1844,
+          "src": "derived",
+          "note": "3257 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 9.8919,
+          "src": "derived",
+          "note": "3257 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 8.4991,
+          "src": "derived",
+          "note": "3257 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Durban (ZADUR) to Mombasa (KEMBA), searoute 1.6.0, avoiding suez/panama; map estimate was 4000 km"
     },
@@ -8560,7 +9981,7 @@
       "cost": {
         "value": 12.8095,
         "src": "derived",
-        "note": "12809.45972827367 km / 1000 * 1.0"
+        "note": "12809.45972827367 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8569,6 +9990,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 20.3888,
+          "src": "derived",
+          "note": "12809 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 38.9023,
+          "src": "derived",
+          "note": "12809 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 33.425,
+          "src": "derived",
+          "note": "12809 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Durban (ZADUR) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 12000 km"
     },
@@ -8584,7 +10022,7 @@
       "cost": {
         "value": 1.1068,
         "src": "derived",
-        "note": "1106.8014241170063 km / 1000 * 1.0"
+        "note": "1106.8014241170063 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8593,6 +10031,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 1.7617,
+          "src": "derived",
+          "note": "1107 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 3.3614,
+          "src": "derived",
+          "note": "1107 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 2.8881,
+          "src": "derived",
+          "note": "1107 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Mongstad (NOMON) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 1200 km"
     },
@@ -8608,7 +10063,7 @@
       "cost": {
         "value": 0.9684,
         "src": "derived",
-        "note": "968.4310147411499 km / 1000 * 1.0"
+        "note": "968.4310147411499 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8617,6 +10072,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 1.5415,
+          "src": "derived",
+          "note": "968 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 2.9411,
+          "src": "derived",
+          "note": "968 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 2.527,
+          "src": "derived",
+          "note": "968 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Mongstad (NOMON) to Immingham (GBIMM), searoute 1.6.0, avoiding suez/panama; map estimate was 900 km"
     },
@@ -8632,7 +10104,7 @@
       "cost": {
         "value": 0.3608,
         "src": "derived",
-        "note": "360.7674138248855 km / 1000 * 1.0"
+        "note": "360.7674138248855 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8641,6 +10113,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 0.5742,
+          "src": "derived",
+          "note": "361 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 1.0957,
+          "src": "derived",
+          "note": "361 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 0.9414,
+          "src": "derived",
+          "note": "361 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Immingham (GBIMM) to Rotterdam (NLRTM), searoute 1.6.0, avoiding suez/panama; map estimate was 600 km"
     },
@@ -8656,7 +10145,7 @@
       "cost": {
         "value": 3.8776,
         "src": "derived",
-        "note": "3877.5963538247092 km / 1000 * 1.0"
+        "note": "3877.5963538247092 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8665,6 +10154,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 6.172,
+          "src": "derived",
+          "note": "3878 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 11.7763,
+          "src": "derived",
+          "note": "3878 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 10.1182,
+          "src": "derived",
+          "note": "3878 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Rotterdam (NLRTM) to Marseille (FRMRS), searoute 1.6.0, avoiding suez/panama; map estimate was 2500 km"
     },
@@ -8680,7 +10186,7 @@
       "cost": {
         "value": 6.238,
         "src": "derived",
-        "note": "6238.0251039595 km / 1000 * 1.0"
+        "note": "6238.0251039595 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8689,6 +10195,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 9.9291,
+          "src": "derived",
+          "note": "6238 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 18.9449,
+          "src": "derived",
+          "note": "6238 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 16.2775,
+          "src": "derived",
+          "note": "6238 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Rotterdam (NLRTM) to Mersin (TRMER), searoute 1.6.0, avoiding suez/panama; map estimate was 4000 km"
     },
@@ -8704,7 +10227,7 @@
       "cost": {
         "value": 2.919,
         "src": "derived",
-        "note": "2918.9729270793387 km / 1000 * 1.0"
+        "note": "2918.9729270793387 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8713,6 +10236,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 4.6461,
+          "src": "derived",
+          "note": "2919 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 8.8649,
+          "src": "derived",
+          "note": "2919 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 7.6168,
+          "src": "derived",
+          "note": "2919 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Marseille (FRMRS) to Mersin (TRMER), searoute 1.6.0, avoiding suez/panama; map estimate was 1500 km"
     },
@@ -8728,7 +10268,7 @@
       "cost": {
         "value": 2.667,
         "src": "derived",
-        "note": "2667.0420443711637 km / 1000 * 1.0"
+        "note": "2667.0420443711637 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8737,6 +10277,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 4.2451,
+          "src": "derived",
+          "note": "2667 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 8.0998,
+          "src": "derived",
+          "note": "2667 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 6.9594,
+          "src": "derived",
+          "note": "2667 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Marseille (FRMRS) to Alexandria (EGALY), searoute 1.6.0, avoiding suez/panama; map estimate was 1400 km"
     },
@@ -8752,7 +10309,7 @@
       "cost": {
         "value": 5.9139,
         "src": "derived",
-        "note": "5913.909355910744 km / 1000 * 1.0"
+        "note": "5913.909355910744 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8761,6 +10318,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 9.4132,
+          "src": "derived",
+          "note": "5914 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 17.9605,
+          "src": "derived",
+          "note": "5914 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 15.4318,
+          "src": "derived",
+          "note": "5914 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Dampier (AUDAM) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
     },
@@ -8776,7 +10350,7 @@
       "cost": {
         "value": 7.1351,
         "src": "derived",
-        "note": "7135.103662262922 km / 1000 * 1.0"
+        "note": "7135.103662262922 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8785,6 +10359,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 11.3569,
+          "src": "derived",
+          "note": "7135 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 21.6693,
+          "src": "derived",
+          "note": "7135 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 18.6183,
+          "src": "derived",
+          "note": "7135 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Dampier (AUDAM) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 7000 km"
     },
@@ -8800,7 +10391,7 @@
       "cost": {
         "value": 6.8024,
         "src": "derived",
-        "note": "6802.366259871252 km / 1000 * 1.0"
+        "note": "6802.366259871252 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8809,6 +10400,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 10.8273,
+          "src": "derived",
+          "note": "6802 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 20.6588,
+          "src": "derived",
+          "note": "6802 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 17.7501,
+          "src": "derived",
+          "note": "6802 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Dampier (AUDAM) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 7500 km"
     },
@@ -8824,7 +10432,7 @@
       "cost": {
         "value": 7.7924,
         "src": "derived",
-        "note": "7792.373534304929 km / 1000 * 1.0"
+        "note": "7792.373534304929 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8833,6 +10441,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 12.4031,
+          "src": "derived",
+          "note": "7792 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 23.6654,
+          "src": "derived",
+          "note": "7792 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 20.3334,
+          "src": "derived",
+          "note": "7792 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Dampier (AUDAM) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 8500 km"
     },
@@ -8848,7 +10473,7 @@
       "cost": {
         "value": 3.2013,
         "src": "derived",
-        "note": "3201.3109864344733 km / 1000 * 1.0"
+        "note": "3201.3109864344733 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8857,6 +10482,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 5.0955,
+          "src": "derived",
+          "note": "3201 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 9.7224,
+          "src": "derived",
+          "note": "3201 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 8.3535,
+          "src": "derived",
+          "note": "3201 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Dampier (AUDAM) to Singapore (SGSIN), searoute 1.6.0, avoiding suez/panama; map estimate was 5000 km"
     },
@@ -8872,7 +10514,7 @@
       "cost": {
         "value": 3.8885,
         "src": "derived",
-        "note": "3888.529362343833 km / 1000 * 1.0"
+        "note": "3888.529362343833 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8881,6 +10523,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 6.1894,
+          "src": "derived",
+          "note": "3889 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 11.8095,
+          "src": "derived",
+          "note": "3889 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 10.1467,
+          "src": "derived",
+          "note": "3889 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Singapore (SGSIN) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 3500 km"
     },
@@ -8896,7 +10555,7 @@
       "cost": {
         "value": 5.4466,
         "src": "derived",
-        "note": "5446.561809543154 km / 1000 * 1.0"
+        "note": "5446.561809543154 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8905,6 +10564,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 8.6693,
+          "src": "derived",
+          "note": "5447 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 16.5412,
+          "src": "derived",
+          "note": "5447 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 14.2123,
+          "src": "derived",
+          "note": "5447 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Singapore (SGSIN) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 5000 km"
     },
@@ -8920,7 +10596,7 @@
       "cost": {
         "value": 4.777,
         "src": "derived",
-        "note": "4776.9862663043405 km / 1000 * 1.0"
+        "note": "4776.9862663043405 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -8929,6 +10605,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 7.6035,
+          "src": "derived",
+          "note": "4777 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 14.5077,
+          "src": "derived",
+          "note": "4777 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 12.4651,
+          "src": "derived",
+          "note": "4777 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Singapore (SGSIN) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 4500 km"
     },
@@ -8944,7 +10637,7 @@
       "cost": {
         "value": 5.2688,
         "src": "derived",
-        "note": "5268.784504221004 km / 1000 * 1.0"
+        "note": "5268.784504221004 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "malacca"
@@ -8955,6 +10648,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 8.3863,
+          "src": "derived",
+          "note": "5269 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 16.0013,
+          "src": "derived",
+          "note": "5269 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 13.7484,
+          "src": "derived",
+          "note": "5269 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Singapore (SGSIN) to Sikka (INSIK), searoute 1.6.0, avoiding suez/panama; map estimate was 3800 km"
     },
@@ -8970,7 +10680,7 @@
       "cost": {
         "value": 9.1465,
         "src": "derived",
-        "note": "9146.51320848608 km / 1000 * 1.0"
+        "note": "9146.51320848608 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [
         "malacca"
@@ -8981,6 +10691,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 14.5585,
+          "src": "derived",
+          "note": "9147 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 27.778,
+          "src": "derived",
+          "note": "9147 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 23.8669,
+          "src": "derived",
+          "note": "9147 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Sikka (INSIK) to Ningbo (CNNGB), searoute 1.6.0, avoiding suez/panama; map estimate was 8000 km"
     },
@@ -8996,7 +10723,7 @@
       "cost": {
         "value": 1.9698,
         "src": "derived",
-        "note": "1969.8429017869191 km / 1000 * 1.0"
+        "note": "1969.8429017869191 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -9005,6 +10732,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 3.1354,
+          "src": "derived",
+          "note": "1970 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 5.9824,
+          "src": "derived",
+          "note": "1970 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 5.1401,
+          "src": "derived",
+          "note": "1970 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ningbo (CNNGB) to Yokohama (JPYOK), searoute 1.6.0, avoiding suez/panama; map estimate was 2000 km"
     },
@@ -9020,7 +10764,7 @@
       "cost": {
         "value": 1.045,
         "src": "derived",
-        "note": "1045.036867949747 km / 1000 * 1.0"
+        "note": "1045.036867949747 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -9029,6 +10773,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 1.6634,
+          "src": "derived",
+          "note": "1045 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 3.1738,
+          "src": "derived",
+          "note": "1045 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 2.7269,
+          "src": "derived",
+          "note": "1045 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Ningbo (CNNGB) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 1000 km"
     },
@@ -9044,7 +10805,7 @@
       "cost": {
         "value": 1.2482,
         "src": "derived",
-        "note": "1248.1613675498172 km / 1000 * 1.0"
+        "note": "1248.1613675498172 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
       },
       "chokepoints": [],
       "commodities": [
@@ -9053,6 +10814,23 @@
         "grain"
       ],
       "mode": "sea",
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 1.9867,
+          "src": "derived",
+          "note": "1248 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil)"
+        },
+        "lng": {
+          "value": 3.7907,
+          "src": "derived",
+          "note": "1248 km of sea / 1000 * 3.037 (freight.sea_per_1000km.lng)"
+        },
+        "grain": {
+          "value": 3.257,
+          "src": "derived",
+          "note": "1248 km of sea / 1000 * 2.6094 (freight.sea_per_1000km.grain)"
+        }
+      },
       "capacity": null,
       "note": "Yokohama (JPYOK) to Ulsan (KRUSN), searoute 1.6.0, avoiding suez/panama; map estimate was 1000 km"
     },
@@ -9068,7 +10846,14 @@
       "cost": {
         "value": 0.72,
         "src": "derived",
-        "note": "1200 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+        "note": "1200 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight); SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 0.72,
+          "src": "derived",
+          "note": "0.7200 overland"
+        }
       },
       "chokepoints": [],
       "commodities": [
@@ -9098,7 +10883,14 @@
       "cost": {
         "value": 0.24,
         "src": "derived",
-        "note": "400 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+        "note": "400 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight); SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 0.24,
+          "src": "derived",
+          "note": "0.2400 overland"
+        }
       },
       "chokepoints": [],
       "commodities": [
@@ -9128,7 +10920,14 @@
       "cost": {
         "value": 3.48,
         "src": "derived",
-        "note": "5800 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+        "note": "5800 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight); SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 3.48,
+          "src": "derived",
+          "note": "3.4800 overland"
+        }
       },
       "chokepoints": [],
       "commodities": [
@@ -9158,7 +10957,14 @@
       "cost": {
         "value": 2.7,
         "src": "derived",
-        "note": "4500 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+        "note": "4500 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight); SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 2.7,
+          "src": "derived",
+          "note": "2.7000 overland"
+        }
       },
       "chokepoints": [],
       "commodities": [
@@ -9188,7 +10994,14 @@
       "cost": {
         "value": 1.08,
         "src": "derived",
-        "note": "1800 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+        "note": "1800 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight); SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 1.08,
+          "src": "derived",
+          "note": "1.0800 overland"
+        }
       },
       "chokepoints": [],
       "commodities": [
@@ -9218,7 +11031,14 @@
       "cost": {
         "value": 4.2501,
         "src": "derived",
-        "note": "1511 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight), plus the sea leg Novorossiysk to Marseille, 3344 km / 1000 * 1.0"
+        "note": "1511 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight), plus the sea leg Novorossiysk to Marseille, 3344 km / 1000 * 1.0; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 6.2285,
+          "src": "derived",
+          "note": "3344 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil) + 0.9066 overland"
+        }
       },
       "chokepoints": [
         "bosphorus"
@@ -9250,7 +11070,14 @@
       "cost": {
         "value": 0.42,
         "src": "derived",
-        "note": "700 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+        "note": "700 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight); SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 0.42,
+          "src": "derived",
+          "note": "0.4200 overland"
+        }
       },
       "chokepoints": [],
       "commodities": [
@@ -9280,7 +11107,14 @@
       "cost": {
         "value": 0.5916,
         "src": "derived",
-        "note": "986 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+        "note": "986 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight); SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 0.5916,
+          "src": "derived",
+          "note": "0.5916 overland"
+        }
       },
       "chokepoints": [],
       "commodities": [
@@ -9310,7 +11144,14 @@
       "cost": {
         "value": 0.6,
         "src": "derived",
-        "note": "1000 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+        "note": "1000 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight); SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 0.6,
+          "src": "derived",
+          "note": "0.6000 overland"
+        }
       },
       "chokepoints": [],
       "commodities": [
@@ -9338,9 +11179,16 @@
         "note": "SUMED's twin lines, 320 km"
       },
       "cost": {
-        "value": 7.9537,
+        "value": 11.0762,
         "src": "derived",
-        "note": "priced as the canal lane beside it: Yanbu to Marseille, 3963 km / 1000 * 1.0, plus 3.9911 a tonne, the canal's crude toll. THE CHARGE IS AN ASSUMPTION: this pipe's tariff is not public."
+        "note": "priced as the canal lane beside it: Yanbu to Marseille, 3963 km / 1000 * 1.0, plus 7.1136 a tonne, the canal's crude toll. THE CHARGE IS AN ASSUMPTION: this pipe's tariff is not public.; SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 13.4209,
+          "src": "derived",
+          "note": "3963 km of sea / 1000 * 1.5917 (freight.sea_per_1000km.crude_oil) + 7.1136 a tonne, the canal's crude toll both ways. THE CHARGE IS AN ASSUMPTION: this pipe's tariff is not public."
+        }
       },
       "chokepoints": [],
       "commodities": [
@@ -9370,7 +11218,14 @@
       "cost": {
         "value": 0.9,
         "src": "derived",
-        "note": "1500 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+        "note": "1500 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight); SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 0.9,
+          "src": "derived",
+          "note": "0.9000 overland"
+        }
       },
       "chokepoints": [],
       "commodities": [
@@ -9400,7 +11255,14 @@
       "cost": {
         "value": 1.2,
         "src": "derived",
-        "note": "2000 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+        "note": "2000 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight); SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 1.2,
+          "src": "derived",
+          "note": "1.2000 overland"
+        }
       },
       "chokepoints": [],
       "commodities": [
@@ -9430,7 +11292,14 @@
       "cost": {
         "value": 0.6,
         "src": "derived",
-        "note": "1000 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight)"
+        "note": "1000 km / 1000 * 1.0 * 0.6 (pipelines are cheaper per tonne-km than sea freight); SUPERSEDED at M105 by cost_by_cargo, kept as the old one-rate figure"
+      },
+      "cost_by_cargo": {
+        "crude_oil": {
+          "value": 0.6,
+          "src": "derived",
+          "note": "0.6000 overland"
+        }
       },
       "chokepoints": [],
       "commodities": [

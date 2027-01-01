@@ -2213,7 +2213,9 @@ def _flattened(world):
               # M101: the sixth World field this instrument had to be
               # taught. Without it the flattened world lost its canal
               # tolls and 133 Mt of crude went back through Suez.
-              canal_tolls=world.canal_tolls)
+              canal_tolls=world.canal_tolls,
+              # M105: the seventh, carried the day the field was added.
+              lane_costs=world.lane_costs)
 
 
 def test_the_stationary_baseline_is_twelve_flat_months():
@@ -7036,8 +7038,10 @@ def test_the_pipes_are_the_staged_pipes():
     # the SUMED lane is charged the canal's crude toll, and says it is assumed
     sumed, canal = edges["saudi_red_sea__europe_med__pipe"], edges["saudi_red_sea__europe_med"]
     toll = world["canal_tolls"]["suez"]["crude_oil"]["value"]
-    assert abs(sumed["cost"]["value"] - (canal["cost"]["value"] + toll)) < 1e-3
-    assert "ASSUMPTION" in sumed["cost"]["note"]
+    # M105: the lane's price is its cost_by_cargo, and the toll is both ways
+    sc, cc = (e["cost_by_cargo"]["crude_oil"] for e in (sumed, canal))
+    assert abs(sc["value"] - (cc["value"] + toll)) < 1e-3
+    assert "ASSUMPTION" in sc["note"]
     # Canada: crude leaves by sea through Westridge or from Newfoundland only
     canada = next(m for m in rec["missing"] if m["from"] == "canada")
     figs = {f[0]: f[1] * (k if f[2] == "mbd" else 1) for f in canada["figures"]}
@@ -7058,12 +7062,15 @@ def test_the_pipes_are_the_staged_pipes():
 
 def test_the_canal_tolls_are_the_staged_tolls():
     """M101: what the dataset charges at Suez and Panama is the figure
-    `tools/m101_tolls.py` worked out from the two authorities' tariffs,
-    loaded ship only, for crude and grain. LNG's toll is HELD OUT (the
-    human, 2026-12-31) until LNG freight is sourced: the model charges
-    every cargo the same freight per kilometre, which is cheap for LNG, and
-    a real-dollar LNG toll took every tonne of Qatari gas out of the canal
-    in the probe. If LNG is ever charged here, that question was reopened."""
+    `tools/m101_tolls.py` worked out from the two authorities' tariffs.
+
+    AMENDED at M105, deliberately, by the human (2027-01-01, after the M104
+    probe). M101 charged the loaded passage only and HELD LNG's toll OUT
+    until gas freight was sourced. Gas freight is sourced now, so gas pays;
+    and all three cargoes pay BOTH passages, because a freight rate covers
+    a round voyage and a one-way toll beside it put Yanbu at 115 Mt against
+    a real 38 in the probe. Gas leaves Suez under its toll: the probe
+    measured that at every freight rate, and it is reported, not tuned."""
     import json
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
@@ -7072,13 +7079,13 @@ def test_the_canal_tolls_are_the_staged_tolls():
     raw = raw_world["canal_tolls"]
     world = _world_or_skip()
     for canal in ("suez", "panama"):
-        for c in ("crude_oil", "grain"):
-            want = staged[canal][c]["laden_per_tonne"]
+        for c in ("crude_oil", "grain", "lng"):
+            want = staged[canal][c]["round_trip_per_tonne"]
+            assert want > staged[canal][c]["laden_per_tonne"]
             assert raw[canal][c]["value"] == want, (canal, c)
             assert world.canal_tolls[canal][c] == want
             assert raw[canal][c]["src"] in raw_world["sources"], (canal, c)
-        assert raw[canal]["lng"]["value"] == 0.0 and "HELD OUT" in raw[canal]["lng"]["note"]
-        assert "lng" not in world.canal_tolls[canal]
+            assert "HELD OUT" not in raw[canal][c]["note"]
 
 
 def test_a_canal_toll_rides_through_every_world_the_engine_builds():
@@ -7099,14 +7106,17 @@ def test_a_canal_toll_rides_through_every_world_the_engine_builds():
     by_id = {e.id: e for e in world.edges}
     edge = by_id["saudi_red_sea__europe_med"]
     assert solver.lane_toll(world, edge, "crude_oil") == world.canal_tolls["suez"]["crude_oil"]
-    assert solver.lane_toll(world, edge, "lng") == 0.0
+    # M105: gas pays the canal too (it was held out until gas freight was
+    # sourced); a lane through no canal still pays nothing
+    assert solver.lane_toll(world, by_id["qatar__japan"], "lng") == 0.0
     sol = solver.solve(world.collapsed())
     tolled = 0
     for f in sol.flows:
         e = by_id[f["edge"]]
         toll = solver.lane_toll(world, e, f["commodity"])
         tolled += toll > 0
-        assert abs(f["cost"] - (e.cost + toll) * f["volume"]) < 1e-6, f["edge"]
+        unit = solver.lane_cost(world, e, f["commodity"]) + toll
+        assert abs(f["cost"] - unit * f["volume"]) < 1e-6, f["edge"]
     assert tolled, "no tolled lane carries anything; the check above proved nothing"
 
 
@@ -7114,16 +7124,17 @@ def test_the_freight_hunt_still_describes_this_world():
     """M103: the staged freight rates are arithmetic on fetched figures and
     on this dataset's own lane distances. If a lane's distance moves, or a
     staged toll, the per-kilometre figures the human chose from are stale.
-    Nothing here is in the dataset yet, and that is checked too."""
+    M105 wrote the three chosen rates into the dataset; the test that
+    holds them there is test_each_lane_charges_each_cargo_its_staged_rate."""
     staged = json.loads((ROOT / "data" / "m103_staging" / "freight.json")
                         .read_text(encoding="utf-8"))
-    assert staged["wired_into"] == "nothing"
+    assert "M105" in staged["wired_into"]
     assert {s["status"] for s in staged["sources"].values()} <= {
         "fetched", "search_excerpt"}
     raw = json.loads((ROOT / "data" / "world.json").read_text("utf-8"))
-    assert not set(staged["sources"]) & set(raw["sources"]), (
-        "a freight source is in the dataset: M105 has happened, so retire "
-        "this clause and hold each rate to the staged file instead")
+    # only a fetched source may enter the dataset
+    for sid in set(staged["sources"]) & set(raw["sources"]):
+        assert staged["sources"][sid]["status"] == "fetched", sid
     dist = {e["id"]: e["distance_km"]["value"] for e in raw["edges"]
             if isinstance(e.get("distance_km"), dict)}
     checked = 0
@@ -7164,7 +7175,7 @@ def test_the_freight_probe_still_describes_this_world():
     assert rec["rates_per_1000km"] == staged["chosen"]["per_1000km"]
     und = {k: v["undisturbed"] for k, v in rec["worlds"].items()}
     world, solved = _solved_or_skip()
-    if not getattr(world, "freight", None):      # until M105 writes the rates
+    if not world.lane_costs:                     # until M105 wrote the rates
         assert und["today"]["bill"] == pytest.approx(
             solved.total_cost, rel=1e-9), (
             "the dataset has moved since the probe: re-run tools/m104_probe.py")
@@ -7181,3 +7192,78 @@ def test_the_freight_probe_still_describes_this_world():
     for case in ("gastoll_only", "all_gastoll", "all_rt_gastoll"):
         assert und[case]["through"]["suez"].get("lng", 0.0) < 1e-6
     assert all(not u["through"]["panama"] for u in und.values())
+
+
+def test_each_lane_charges_each_cargo_its_staged_rate():
+    """M105: sea freight is each cargo's own sourced 2025 rate. The dataset's
+    `freight` block must BE the staged choice (data/m103_staging/
+    freight.json, the human's, 2027-01-01), every sea lane must charge each
+    cargo its measured distance times that rate, and every lane must price
+    EVERY cargo it carries, so that the old single `cost` prices nothing.
+    Pipelines and rail keep their unsourced rates and say so."""
+    staged = json.loads((ROOT / "data" / "m103_staging" / "freight.json")
+                        .read_text(encoding="utf-8"))
+    raw = json.loads((ROOT / "data" / "world.json").read_text("utf-8"))
+    world = _world_or_skip()
+    solver = _module_or_skip("engine.solver", "M2")
+    block = raw["freight"]
+    rate = {c: r["value"] for c, r in block["sea_per_1000km"].items()}
+    assert rate == staged["chosen"]["per_1000km"]
+    for c, r in block["sea_per_1000km"].items():
+        for sid in r["sources"]:
+            assert sid in raw["sources"], sid
+            assert staged["sources"][sid]["status"] == "fetched", sid
+    assert block["pipeline_per_1000km"]["src"] == "recollection"
+    assert block["overland_per_1000km"]["src"] == "recollection"
+    by_id = {e.id: e for e in world.edges}
+    for e in raw["edges"]:
+        assert set(e["cost_by_cargo"]) == set(e["commodities"]), e["id"]
+        for c, rec in e["cost_by_cargo"].items():
+            assert solver.lane_cost(world, by_id[e["id"]], c) == rec["value"]
+            if e["mode"] == "sea":
+                want = e["distance_km"]["value"] / 1000 * rate[c]
+                assert rec["value"] == pytest.approx(want, abs=1e-3), e["id"]
+            elif e["mode"] == "overland":
+                assert rec["value"] == e["cost"]["value"], e["id"]
+    # gas pays more than oil on the same water, and grain sits between
+    both = by_id["united_states__japan"]
+    assert (solver.lane_cost(world, both, "lng")
+            > solver.lane_cost(world, both, "grain")
+            > solver.lane_cost(world, both, "crude_oil"))
+
+
+def test_a_lane_cost_rides_through_every_world_the_engine_builds():
+    """M105, the decision-5 audit as a test. Every place a World is built
+    must carry `lane_costs` (M101 found the suite's own flattener had
+    dropped the tolls), and nothing in the engine or the live tools may
+    price a tonne from `edge.cost`: that is `solver.lane_cost`'s job."""
+    world = _world_or_skip()
+    shock = _module_or_skip("engine.shock", "M3")
+    assert world.lane_costs
+    one = {"name": "one idle lane", "modifications": [
+        {"op": "scale_capacity", "edge": "uae__oman__pipe", "factor": 0.99}]}
+    scn = shock.load_scenario(ROOT / "scenarios" / "hormuz_2026_timed.json")
+    built = {"apply": shock.apply(world, one),
+             "collapsed": world.collapsed(),
+             "flattened": _flattened(world),
+             "remaining": shock._remaining_world(
+                 shock.apply(world, scn), 4, {}),
+             "head": shock._head_world(world, 3)}
+    for name, w in built.items():
+        assert w.lane_costs == world.lane_costs, name
+    import re
+    # every World(...) in the engine names the field
+    for path in (ROOT / "engine").glob("*.py"):
+        text = path.read_text(encoding="utf-8")
+        assert text.count("canal_tolls=") == text.count("lane_costs="), (
+            f"{path.name} builds a World that carries canal_tolls but not "
+            "lane_costs")
+    # and nobody prices from the single cost
+    pricing = re.compile(r"\b(e|edge|by_id\[[^\]]+\])\.cost\b")
+    allowed = {"solver.py": 3,      # all three inside lane_cost itself
+               "__main__.py": 0, "shock.py": 0}
+    for path in list((ROOT / "engine").glob("*.py")) + [
+            ROOT / "mapview.py", ROOT / "tools" / "m62_ownership.py"]:
+        hits = [ln for ln in path.read_text(encoding="utf-8").splitlines()
+                if pricing.search(ln) and "cost=e.cost" not in ln]
+        assert len(hits) <= allowed.get(path.name, 0), (path.name, hits)

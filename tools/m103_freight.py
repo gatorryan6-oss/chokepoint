@@ -346,7 +346,7 @@ def main():
             "caspian__russia__pipe_per_1000km": round(11300 / kzt, 4)},
     }
     out = {"milestone": "M103 (freight by cargo, staged)", "chosen": chosen,
-           "retrieved": "2027-01-01", "wired_into": "nothing",
+           "retrieved": "2027-01-01", "wired_into": "data/world.json since M105: the three chosen sea rates, through tools/build_world.py",
            "unit": "US dollars per tonne; per_1000km is dollars per tonne "
                    "per 1,000 km after any canal toll inside the quote is "
                    "taken out",

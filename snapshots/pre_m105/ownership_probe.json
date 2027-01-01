@@ -1,0 +1,685 @@
+{
+ "what": "M78: the probe \u2014 \"drawn stock stays home\", measured BEFORE it is built.",
+ "expectations": {
+  "A1_reduction": "On the toy, the rule rows with NO home node leave the plan and the objective bit-identical.",
+  "A2_binds_when_relayed": "On the toy, variant A binds (positive row dual) only in the month a home tank's draw would have been relayed; with the row in place the home tank's stock is consumed at home and the relay carries fresh imports instead \u2014 the LEAK: the neighbour is still fed, the objective rises by at most the carry difference, and the home node's seam stock changes by less than the relayed volume.",
+  "A3_dual_is_the_rent": "The binding row's dual equals the objective's derivative with respect to the row's right-hand side (perturb-and-resolve) to 1e-6, outside kinks.",
+  "B1_baseline_unbound": "On the undisturbed real baseline, variant A with every LNG tank home changes the bill by less than 1e-6: no tank's draw is relayed in a world with nothing shocked.",
+  "B2_address_variant_A": "Under variant A with every LNG tank home, the hedge at today's implied fear STILL puts japan's own tank at < 0.05 Mt and capping japan costs 0.0 \u2014 the leak: a home nation re-exports fresh imports and eats its stock, so the pre-build's address stays a tie. (This REVERSES the kickoff's decision 4 for variant A, on the toy's logic; it is written down before the number is read.)",
+  "B3_address_variant_B": "Under variant B (no relay from any home node) the address is STILL a tie for japan, because supply leaks through the market rather than the relay: a home nation that eats its own stock imports less, and the cargoes it releases reach japan directly. Capping japan costs 0.0 at every curation.",
+  "B4_premium_small": "The rule's premium against the pooled twin is under 1% of the bill in every curation and variant under foresight; the four-way decomposition closes to 1e-9.",
+  "B5_relabelling_on_ruled_world": "CVaR at (p*, l=0.25, a=0.9) equals the plain hedge at p' on the ruled world to 1e-9 relative \u2014 a rule changes the feasible set, not the objective.",
+  "B6_solve_time": "A ruled hedge solves under 30 s."
+ },
+ "A_toy": {
+  "plain": {
+   "objective": 75.0,
+   "relay_ab": [
+    -0.0,
+    -0.0,
+    10.0
+   ],
+   "stock_A": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stock_B": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "shortB": 0.0
+  },
+  "variant_A": {
+   "objective": 75.0,
+   "relay_ab": [
+    -0.0,
+    -0.0,
+    10.0
+   ],
+   "imports_xa": [
+    10.0,
+    10.0,
+    20.0
+   ],
+   "stock_A": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stock_B": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "shortB": 0.0,
+   "row_duals": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "variant_B": {
+   "objective": 1050.0,
+   "relay_ab": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "stock_A": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stock_B": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "shortB": 10.0,
+   "row_duals": [
+    97.5,
+    97.4,
+    97.5
+   ]
+  }
+ },
+ "A1_reduction": {
+  "held": true,
+  "note": "the engine emits NO row for a node without a home tank, so the reduction is the absence of the row \u2014 nothing to compare on the toy; pinned at M79 by snapshot on the pooled world"
+ },
+ "A2_binds_when_relayed": {
+  "months_binding": [],
+  "plain_relay_by_month": [
+   -0.0,
+   -0.0,
+   10.0
+  ],
+  "ruled_relay_by_month": [
+   -0.0,
+   -0.0,
+   10.0
+  ],
+  "ruled_imports_A_by_month": [
+   10.0,
+   10.0,
+   20.0
+  ],
+  "B_still_fed": true,
+  "objective_rise": 0.0,
+  "held": true
+ },
+ "A3_dual_is_the_rent": {
+  "checks": [],
+  "held": false
+ },
+ "B_pooled": {
+  "foresight_bill": 39551.73221245587,
+  "foresight_seam_by_node": {
+   "argentina": 0.052,
+   "brazil": 0.672,
+   "china": 9.812,
+   "europe_med": 1.255,
+   "india": 1.605,
+   "south_korea": 1.128
+  },
+  "hedge_expected": 37775.1696095821,
+  "hedge_seam_by_node": {
+   "argentina": 0.052,
+   "europe_nw": 0.619,
+   "india": 0.48,
+   "mexico": 0.033,
+   "south_korea": 1.613,
+   "southeast_asia": 1.684,
+   "united_kingdom": 0.681
+  },
+  "hedge_japan": 0.0,
+  "hedge_japan_cap_penalty": 0.0,
+  "baseline_bill": 36942.400385887006
+ },
+ "B_results": {
+  "all_lng_tanks/A": {
+   "curation": "all_lng_tanks",
+   "variant": "A",
+   "home_nodes": [
+    "argentina",
+    "brazil",
+    "china",
+    "europe_med",
+    "europe_nw",
+    "india",
+    "japan",
+    "mexico",
+    "north_africa",
+    "south_korea",
+    "southeast_asia",
+    "turkey",
+    "united_kingdom"
+   ],
+   "baseline_bill_delta": -4.3655745685100555e-11,
+   "baseline_binding_rows": 0,
+   "foresight": {
+    "bill": 39551.73221245587,
+    "premium_vs_pooled": 0.0,
+    "seam_by_node": {
+     "argentina": 0.052,
+     "brazil": 0.475,
+     "china": 9.812,
+     "europe_med": 1.453,
+     "india": 1.605,
+     "south_korea": 1.128
+    },
+    "japan_seam": 0.0,
+    "binding_rows": 0,
+    "rents": [],
+    "decomposition": {
+     "freight_component": 2.8558133635669947e-10,
+     "shortage_component": 0.0,
+     "carry_component": -4.220055416226387e-10,
+     "relay_component": 1.3460521586239338e-10,
+     "premium": 0.0,
+     "closure_gap": 1.8189894035458565e-12
+    },
+    "seconds": 1.4386022000107914
+   },
+   "hedge_at_p_star": {
+    "expected": 37775.169609582095,
+    "premium_vs_pooled": -7.275957614183426e-12,
+    "seam_lng": 5.162213786952222,
+    "seam_by_node": {
+     "argentina": 0.052,
+     "europe_nw": 0.619,
+     "india": 0.48,
+     "mexico": 0.033,
+     "south_korea": 1.613,
+     "southeast_asia": 1.684,
+     "united_kingdom": 0.681
+    },
+    "japan_seam": 0.0,
+    "japan_cap_penalty": -5.093170329928398e-11,
+    "japan_address_basis": "tie",
+    "seam_by_node_japan_capped": {
+     "argentina": 0.052,
+     "europe_nw": 0.619,
+     "india": 0.48,
+     "mexico": 0.033,
+     "south_korea": 1.613,
+     "southeast_asia": 1.684,
+     "united_kingdom": 0.681
+    },
+    "unmet_by_branch": [
+     0.0,
+     2.382821853283888
+    ],
+    "seconds": 3.991288899909705
+   },
+   "relabelling": {
+    "cvar_objective": 38277.39935995129,
+    "plain_at_p_prime": 38277.39935995119,
+    "relative_gap": 2.661189325864845e-15
+   }
+  },
+  "all_lng_tanks/B": {
+   "curation": "all_lng_tanks",
+   "variant": "B",
+   "home_nodes": [
+    "argentina",
+    "brazil",
+    "china",
+    "europe_med",
+    "europe_nw",
+    "india",
+    "japan",
+    "mexico",
+    "north_africa",
+    "south_korea",
+    "southeast_asia",
+    "turkey",
+    "united_kingdom"
+   ],
+   "baseline_bill_delta": 7893.659953731265,
+   "baseline_binding_rows": 41,
+   "foresight": {
+    "bill": 46878.56645798663,
+    "premium_vs_pooled": 7326.8342455307575,
+    "seam_by_node": {
+     "argentina": 0.052,
+     "brazil": 0.475,
+     "china": 10.223,
+     "europe_med": 2.181,
+     "europe_nw": 0.223,
+     "india": 1.605,
+     "south_korea": 1.128
+    },
+    "japan_seam": 0.0,
+    "binding_rows": 47,
+    "rents": [
+     {
+      "node": "brazil",
+      "month": 1,
+      "rent": 12.501900000000006
+     },
+     {
+      "node": "brazil",
+      "month": 2,
+      "rent": 12.501900000000006
+     },
+     {
+      "node": "brazil",
+      "month": 3,
+      "rent": 12.501899999999992
+     },
+     {
+      "node": "brazil",
+      "month": 4,
+      "rent": 12.501899999999992
+     },
+     {
+      "node": "brazil",
+      "month": 5,
+      "rent": 12.501899999999978
+     },
+     {
+      "node": "brazil",
+      "month": 6,
+      "rent": 12.501899999999964
+     },
+     {
+      "node": "brazil",
+      "month": 7,
+      "rent": 8.539399999999999
+     },
+     {
+      "node": "brazil",
+      "month": 8,
+      "rent": 12.501899999999996
+     },
+     {
+      "node": "brazil",
+      "month": 9,
+      "rent": 12.501900000000006
+     },
+     {
+      "node": "brazil",
+      "month": 10,
+      "rent": 12.501900000000006
+     },
+     {
+      "node": "brazil",
+      "month": 11,
+      "rent": 12.501899999999978
+     },
+     {
+      "node": "brazil",
+      "month": 12,
+      "rent": 12.501899999999978
+     }
+    ],
+    "decomposition": {
+     "freight_component": -85.4429776439083,
+     "shortage_component": 8169.4,
+     "carry_component": -148.11298764392268,
+     "relay_component": -609.0097891814112,
+     "premium": 7326.8342455307575,
+     "closure_gap": 0.0
+    },
+    "seconds": 1.6019445999991149
+   },
+   "hedge_at_p_star": {
+    "expected": 45512.74367095876,
+    "premium_vs_pooled": 7737.574061376654,
+    "seam_lng": 5.294080897113835,
+    "seam_by_node": {
+     "europe_nw": 1.401,
+     "india": 0.604,
+     "mexico": 0.033,
+     "south_korea": 1.128,
+     "southeast_asia": 1.684,
+     "turkey": 0.443
+    },
+    "japan_seam": 0.0,
+    "japan_cap_penalty": -5.093170329928398e-11,
+    "japan_address_basis": "tie",
+    "seam_by_node_japan_capped": {
+     "europe_nw": 1.401,
+     "india": 0.604,
+     "mexico": 0.033,
+     "south_korea": 1.128,
+     "southeast_asia": 1.684,
+     "turkey": 0.443
+    },
+    "unmet_by_branch": [
+     6.807833333333333,
+     6.807833333333333
+    ],
+    "seconds": 5.687804999994114
+   },
+   "relabelling": null
+  },
+  "sourced_four/A": {
+   "curation": "sourced_four",
+   "variant": "A",
+   "home_nodes": [
+    "japan",
+    "south_korea",
+    "europe_nw",
+    "europe_med"
+   ],
+   "baseline_bill_delta": -6.548361852765083e-11,
+   "baseline_binding_rows": 0,
+   "foresight": {
+    "bill": 39551.73221245587,
+    "premium_vs_pooled": 0.0,
+    "seam_by_node": {
+     "argentina": 0.052,
+     "brazil": 0.672,
+     "china": 9.812,
+     "europe_med": 1.255,
+     "india": 1.605,
+     "south_korea": 1.128
+    },
+    "japan_seam": 0.0,
+    "binding_rows": 0,
+    "rents": [],
+    "decomposition": {
+     "freight_component": 0.0,
+     "shortage_component": 0.0,
+     "carry_component": 0.0,
+     "relay_component": 0.0,
+     "premium": 0.0,
+     "closure_gap": 0.0
+    },
+    "seconds": 1.4502040001098067
+   },
+   "hedge_at_p_star": {
+    "expected": 37775.1696095821,
+    "premium_vs_pooled": 0.0,
+    "seam_lng": 5.16221378223382,
+    "seam_by_node": {
+     "argentina": 0.052,
+     "europe_nw": 0.619,
+     "india": 0.48,
+     "mexico": 0.033,
+     "south_korea": 1.613,
+     "southeast_asia": 1.684,
+     "united_kingdom": 0.681
+    },
+    "japan_seam": 0.0,
+    "japan_cap_penalty": -1.4551915228366852e-11,
+    "japan_address_basis": "tie",
+    "seam_by_node_japan_capped": {
+     "argentina": 0.052,
+     "europe_nw": 0.619,
+     "india": 0.48,
+     "mexico": 0.033,
+     "south_korea": 1.613,
+     "southeast_asia": 1.684,
+     "united_kingdom": 0.681
+    },
+    "unmet_by_branch": [
+     0.0,
+     2.382821853283888
+    ],
+    "seconds": 3.8015141999349
+   },
+   "relabelling": null
+  },
+  "sourced_four/B": {
+   "curation": "sourced_four",
+   "variant": "B",
+   "home_nodes": [
+    "japan",
+    "south_korea",
+    "europe_nw",
+    "europe_med"
+   ],
+   "baseline_bill_delta": 7883.695220397909,
+   "baseline_binding_rows": 17,
+   "foresight": {
+    "bill": 46866.48485296783,
+    "premium_vs_pooled": 7314.752640511957,
+    "seam_by_node": {
+     "argentina": 0.052,
+     "brazil": 0.672,
+     "china": 10.442,
+     "europe_med": 1.987,
+     "india": 1.605,
+     "south_korea": 1.128
+    },
+    "japan_seam": 0.0,
+    "binding_rows": 23,
+    "rents": [
+     {
+      "node": "europe_nw",
+      "month": 1,
+      "rent": 962.0563666666666
+     },
+     {
+      "node": "europe_nw",
+      "month": 2,
+      "rent": 944.8022
+     },
+     {
+      "node": "europe_nw",
+      "month": 3,
+      "rent": 927.5480333333333
+     },
+     {
+      "node": "europe_nw",
+      "month": 4,
+      "rent": 910.2938666666666
+     },
+     {
+      "node": "europe_nw",
+      "month": 5,
+      "rent": 893.0396999999999
+     },
+     {
+      "node": "europe_nw",
+      "month": 6,
+      "rent": 883.9068
+     },
+     {
+      "node": "europe_nw",
+      "month": 7,
+      "rent": 989.2636
+     },
+     {
+      "node": "europe_nw",
+      "month": 8,
+      "rent": 975.9719333333333
+     },
+     {
+      "node": "europe_nw",
+      "month": 9,
+      "rent": 958.7177666666666
+     },
+     {
+      "node": "europe_nw",
+      "month": 10,
+      "rent": 941.4635999999999
+     },
+     {
+      "node": "europe_nw",
+      "month": 11,
+      "rent": 924.2094333333333
+     },
+     {
+      "node": "europe_nw",
+      "month": 12,
+      "rent": 906.9552666666666
+     }
+    ],
+    "decomposition": {
+     "freight_component": -99.30126424978334,
+     "shortage_component": 8169.4,
+     "carry_component": -148.1129876436462,
+     "relay_component": -607.2331075946167,
+     "premium": 7314.752640511957,
+     "closure_gap": 3.637978807091713e-12
+    },
+    "seconds": 1.2715552998706698
+   },
+   "hedge_at_p_star": {
+    "expected": 45502.56593673613,
+    "premium_vs_pooled": 7727.396327154027,
+    "seam_lng": 5.127414227850422,
+    "seam_by_node": {
+     "argentina": 0.052,
+     "europe_nw": 1.265,
+     "india": 0.521,
+     "mexico": 0.033,
+     "south_korea": 1.128,
+     "southeast_asia": 1.684,
+     "turkey": 0.443
+    },
+    "japan_seam": 0.0,
+    "japan_cap_penalty": 7.275957614183426e-12,
+    "japan_address_basis": "tie",
+    "seam_by_node_japan_capped": {
+     "argentina": 0.052,
+     "europe_nw": 1.265,
+     "india": 0.521,
+     "mexico": 0.033,
+     "south_korea": 1.128,
+     "southeast_asia": 1.684,
+     "turkey": 0.443
+    },
+    "unmet_by_branch": [
+     6.807833333333333,
+     6.807833333333333
+    ],
+    "seconds": 5.6466179001145065
+   },
+   "relabelling": null
+  },
+  "none/A": {
+   "curation": "none",
+   "variant": "A",
+   "home_nodes": [],
+   "baseline_bill_delta": -6.548361852765083e-11,
+   "baseline_binding_rows": 0,
+   "foresight": {
+    "bill": 39551.73221245587,
+    "premium_vs_pooled": 0.0,
+    "seam_by_node": {
+     "argentina": 0.052,
+     "brazil": 0.672,
+     "china": 9.812,
+     "europe_med": 1.255,
+     "india": 1.605,
+     "south_korea": 1.128
+    },
+    "japan_seam": 0.0,
+    "binding_rows": 0,
+    "rents": [],
+    "decomposition": null,
+    "seconds": 1.4991585998795927
+   },
+   "hedge_at_p_star": {
+    "expected": 37775.1696095821,
+    "premium_vs_pooled": 0.0,
+    "seam_lng": 5.16221378223382,
+    "seam_by_node": {
+     "argentina": 0.052,
+     "europe_nw": 0.619,
+     "india": 0.48,
+     "mexico": 0.033,
+     "south_korea": 1.613,
+     "southeast_asia": 1.684,
+     "united_kingdom": 0.681
+    },
+    "japan_seam": 0.0,
+    "japan_cap_penalty": 0.0,
+    "japan_address_basis": "tie",
+    "seam_by_node_japan_capped": {
+     "argentina": 0.052,
+     "europe_nw": 0.619,
+     "india": 0.48,
+     "mexico": 0.033,
+     "south_korea": 1.613,
+     "southeast_asia": 1.684,
+     "united_kingdom": 0.681
+    },
+    "unmet_by_branch": [
+     0.0,
+     2.382821853283888
+    ],
+    "seconds": 3.650136600015685
+   },
+   "relabelling": null
+  }
+ },
+ "B1_baseline_unbound": {
+  "delta": -4.3655745685100555e-11,
+  "binding_rows": 0,
+  "held": true
+ },
+ "B2_address_variant_A": {
+  "japan_seam_by_curation": {
+   "all_lng_tanks/A": 0.0,
+   "sourced_four/A": 0.0,
+   "none/A": 0.0
+  },
+  "cap_penalty_by_curation": {
+   "all_lng_tanks/A": -5.093170329928398e-11,
+   "sourced_four/A": -1.4551915228366852e-11,
+   "none/A": 0.0
+  },
+  "held": true
+ },
+ "B3_address_variant_B": {
+  "japan_seam_by_curation": {
+   "all_lng_tanks/B": 0.0,
+   "sourced_four/B": 0.0
+  },
+  "cap_penalty_by_curation": {
+   "all_lng_tanks/B": -5.093170329928398e-11,
+   "sourced_four/B": 7.275957614183426e-12
+  },
+  "held": true
+ },
+ "B4_premium_small": {
+  "premiums": {
+   "all_lng_tanks/A": 0.0,
+   "all_lng_tanks/B": 7326.8342455307575,
+   "sourced_four/A": 0.0,
+   "sourced_four/B": 7314.752640511957,
+   "none/A": 0.0
+  },
+  "held": false
+ },
+ "B5_relabelling_on_ruled_world": {
+  "cvar_objective": 38277.39935995129,
+  "plain_at_p_prime": 38277.39935995119,
+  "relative_gap": 2.661189325864845e-15,
+  "held": true
+ },
+ "B6_solve_time": {
+  "seconds": [
+   3.991288899909705,
+   5.687804999994114,
+   3.8015141999349,
+   5.6466179001145065,
+   3.650136600015685
+  ],
+  "worst": 5.687804999994114,
+  "held": true
+ },
+ "C_frontier": {
+  "note": "a rule about discharge changes no tank size, so M62's equal-cover frontier (S* = 10.1569 Mt, binding first on europe_nw) is unchanged by construction; not re-solved"
+ },
+ "scored": {
+  "A1_reduction": true,
+  "A2_binds_when_relayed": true,
+  "A3_dual_is_the_rent": false,
+  "B1_baseline_unbound": true,
+  "B2_address_variant_A": true,
+  "B3_address_variant_B": true,
+  "B4_premium_small": false,
+  "B5_relabelling_on_ruled_world": true,
+  "B6_solve_time": true
+ },
+ "seconds": 77.3
+}
