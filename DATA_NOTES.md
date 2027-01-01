@@ -9967,3 +9967,53 @@ sizes, so each was matched to the model's nearest lane by the builder. The
 two spot gas figures cover one quarter, not the year. The US Pacific
 Northwest row uses the model's Vancouver distance as a stand-in. Trans
 Mountain's length is a recollection. The full not-found list is in the file.
+
+## M105 — freight by cargo (in the dataset)
+
+**What each lane charges.** Every sea lane charges its measured distance
+times one rate per cargo, per tonne per 1,000 km. The rates are the ones
+the human chose at M103's and M104's stops, read by the builder from
+`data/m103_staging/freight.json` (`chosen.per_1000km`):
+
+| cargo | rate | what it is | sources (all fetched) |
+|---|---|---|---|
+| crude oil | 1.5917 | mean of three 2025 dirty-tanker routes | `opec_asb_2026_dirty_costs` |
+| grain | 2.6094 | mean of four 2025 bulk routes, the Panama toll taken out of one | `usda_gtor_2025q4`, `usda_brazil_2025` |
+| gas | 3.037 | mean of two 2Q25 spot routes; boil-off not counted as freight | `gecf_feature_2026_07` |
+| pipeline | 0.6 | UNSOURCED, a recollection, unchanged since M2 | none |
+| rail | 1.0 | UNSOURCED, a recollection, unchanged since M2 | none |
+
+The old single `cost` stays on each lane, marked superseded. A pipeline
+that ends in a sea leg charges the sea leg at the oil rate.
+
+**Canal tolls.** Charged for both passages (the loaded ship and its empty
+return), and gas now pays: Suez oil 7.11, grain 8.32, gas 21.59; Panama oil
+7.59, grain 6.05, gas 16.66 a tonne (`data/m101_staging/tolls.json`,
+`round_trip_per_tonne`). M101 charged the loaded passage only and held gas
+out; the human reversed both at M104's stop. SUMED pays the canal's crude
+toll both ways and that is still an assumption.
+
+**What these figures are not.** The freight rates are one year (2025) and,
+for gas, one quarter of a record-low spot market. Published pipeline
+tariffs (22 to 63 per 1,000 km) are not used: they repay the pipe and are
+not the cost of one more tonne. A freight quote is a round voyage and the
+toll is now counted the same way.
+
+**A known inconsistency.** The staged grain rate took the LOADED Panama
+toll (3.27) out of the US Gulf to Japan quote before dividing by distance;
+the dataset now charges 6.05 for both passages. Redone with 6.05 the route
+would read about 2.58 instead of 2.74 and the grain rate about 1.5% lower.
+Not changed: the human chose the rates as staged.
+
+**What the ordinary year looks like now.** Bill 53,881 (from 40,813).
+Suez carries 47.5 Mt, 14% of its ceiling: grain and Yanbu crude, no gas.
+Panama carries nothing (real: it carries all three). Yanbu ships 25.2 Mt
+(real 37.8). Russia's pipe to China runs full (30.0 Mt), as do Iraq-Turkey,
+Atyrau-Samara and Caspian-China; none of the Russian or Chinese pipes has
+been re-hunted. Prices: oil up a median 1.5 a tonne, gas 20.3, grain 18.5;
+two grain exporters' prices fell (argentina, brazil), because an
+exporter's price is its buyer's less freight.
+
+**The implied fear fell, 0.099 to 0.075**, against a committed prediction
+that it would rise. It is still an implied volatility, not a hazard rate,
+and the cause of the fall is not measured.

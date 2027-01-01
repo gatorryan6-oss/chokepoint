@@ -3,50 +3,50 @@
  "built_with": "tools/m32_seasons.py",
  "us_grain_cycle": {
   "monthly_closing_path_mt": [
-   305.53,
-   268.75,
-   234.18,
-   199.62,
-   165.06,
-   140.6,
-   116.15,
-   86.0,
-   150.23,
-   312.68,
-   379.44,
+   307.12,
+   272.56,
+   237.99,
+   203.43,
+   168.86,
+   144.41,
+   119.95,
+   89.8,
+   154.03,
+   314.77,
+   379.51,
    343.86
   ],
   "points": {
    "Mar 1 2026": {
     "period_closing": 2,
     "observed_mt": 264.488,
-    "model_mt": 268.748,
-    "error_pct": 1.6
+    "model_mt": 272.556,
+    "error_pct": 3.1
    },
    "Jun 1 2026": {
     "period_closing": 5,
     "observed_mt": 159.404,
-    "model_mt": 165.057,
-    "error_pct": 3.5
+    "model_mt": 168.865,
+    "error_pct": 5.9
    },
    "Sep 1 2025": {
     "period_closing": 8,
     "observed_mt": 96.559,
-    "model_mt": 85.995,
-    "error_pct": -10.9
+    "model_mt": 89.803,
+    "error_pct": -7.0
    },
    "Dec 1 2025": {
     "period_closing": 11,
     "observed_mt": 383.542,
-    "model_mt": 379.436,
+    "model_mt": 379.506,
     "error_pct": -1.1
    }
   },
   "trough_month": 8,
   "peak_month": 11,
-  "amplitude_model_mt": 293.44,
+  "amplitude_model_mt": 289.7,
   "amplitude_observed_quarterly_mt": 286.98,
-  "amplitude_ratio": 1.0225,
+  "amplitude_ratio": 1.0095,
   "caveats": [
    "the Mar-1 point is PARTIALLY CONSTRAINED: the store's opening interpolates the Dec-1 and Mar-1 readings, so agreement there is earned only against the interpolation's linearity",
    "WITHDRAWN at M92: this said the drawdown is too deep because one silo bridges the whole world's seasons. Measured, that is not the cause: giving every grower its own harvest and full-size silo leaves most of the Sep-1 gap. Spare crop that the real world does not have, and stock held elsewhere, each explain more. See snapshots/grain_probe.json"
@@ -55,15 +55,15 @@
  "silo_cycles": {
   "caspian": {
    "monthly_closing_path_mt": [
-    13.81,
-    12.36,
-    10.9,
-    9.44,
-    7.98,
-    6.52,
-    5.06,
-    9.87,
-    14.68,
+    14.79,
+    13.33,
+    11.87,
+    10.41,
+    8.95,
+    7.47,
+    5.77,
+    10.34,
+    14.9,
     19.47,
     17.95,
     16.25
@@ -72,23 +72,23 @@
     "month_3": {
      "reading": "2026-03",
      "observed_mt": 10.799,
-     "model_mt": 10.897,
-     "error_mt": 0.098,
+     "model_mt": 11.87,
+     "error_mt": 1.072,
      "same_bill_range_mt": [
-      10.576,
-      10.898
+      11.146,
+      11.871
      ],
-     "observed_inside_range": true,
+     "observed_inside_range": false,
      "anchor": null
     },
     "month_6": {
      "reading": "2026-06",
      "observed_mt": 5.687,
-     "model_mt": 6.52,
-     "error_mt": 0.833,
+     "model_mt": 7.469,
+     "error_mt": 1.782,
      "same_bill_range_mt": [
       6.2,
-      6.522
+      7.47
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -96,11 +96,11 @@
     "month_9": {
      "reading": "2026-09",
      "observed_mt": 15.392,
-     "model_mt": 14.677,
-     "error_mt": -0.715,
+     "model_mt": 14.902,
+     "error_mt": -0.49,
      "same_bill_range_mt": [
-      14.356,
-      14.678
+      14.357,
+      14.902
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -119,36 +119,36 @@
     }
    },
    "scored_readings": 3,
-   "mean_error_mt": 0.549,
+   "mean_error_mt": 1.115,
    "mean_error_same_bill_mt": [
-    0.409,
-    0.698
+    0.45,
+    1.296
    ],
    "mean_error_if_the_silo_never_moved_mt": 5.621,
-   "skill": 0.902,
+   "skill": 0.802,
    "skill_same_bill": [
-    0.876,
-    0.927
+    0.769,
+    0.92
    ],
    "low_month_model": 7,
    "low_month_observed": 6,
    "low_month_model_at_the_reading_months": 6,
-   "swing_ratio_at_the_reading_months": 0.905,
+   "swing_ratio_at_the_reading_months": 0.816,
    "swing_is_circular": false,
    "all_holders_counted": true
   },
   "canada": {
    "monthly_closing_path_mt": [
-    32.01,
-    23.14,
-    14.27,
-    6.14,
+    33.21,
+    24.78,
+    16.35,
+    7.92,
     0.0,
-    2.08,
-    4.16,
-    13.43,
-    26.78,
-    43.93,
+    2.01,
+    4.13,
+    13.84,
+    27.11,
+    44.09,
     44.09,
     39.47
    ],
@@ -156,11 +156,11 @@
     "month_3": {
      "reading": "2026-03",
      "observed_mt": 28.012,
-     "model_mt": 14.266,
-     "error_mt": -13.746,
+     "model_mt": 16.348,
+     "error_mt": -11.664,
      "same_bill_range_mt": [
-      12.856,
-      14.268
+      14.173,
+      16.35
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -168,11 +168,11 @@
     "month_7": {
      "reading": "2026-07",
      "observed_mt": 8.381,
-     "model_mt": 4.156,
-     "error_mt": -4.225,
+     "model_mt": 4.13,
+     "error_mt": -4.251,
      "same_bill_range_mt": [
       0.0,
-      4.157
+      4.238
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -191,36 +191,36 @@
     }
    },
    "scored_readings": 2,
-   "mean_error_mt": 8.985,
+   "mean_error_mt": 7.957,
    "mean_error_same_bill_mt": [
-    8.984,
-    11.768
+    7.903,
+    11.11
    ],
    "mean_error_if_the_silo_never_moved_mt": 21.274,
-   "skill": 0.578,
+   "skill": 0.626,
    "skill_same_bill": [
-    0.447,
-    0.578
+    0.478,
+    0.629
    ],
    "low_month_model": 5,
    "low_month_observed": 7,
    "low_month_model_at_the_reading_months": 7,
-   "swing_ratio_at_the_reading_months": 1.136,
+   "swing_ratio_at_the_reading_months": 1.137,
    "swing_is_circular": false,
    "all_holders_counted": true
   },
   "south_africa": {
    "monthly_closing_path_mt": [
-    4.63,
-    3.11,
-    1.65,
-    0.85,
-    1.3,
-    5.22,
-    9.84,
-    10.78,
-    9.93,
-    8.9,
+    5.03,
+    3.74,
+    2.46,
+    1.31,
+    1.42,
+    5.09,
+    9.71,
+    10.65,
+    9.8,
+    8.77,
     7.65,
     6.14
    ],
@@ -228,10 +228,10 @@
     "month_1": {
      "reading": "2026-01",
      "observed_mt": 5.152,
-     "model_mt": 4.626,
-     "error_mt": -0.527,
+     "model_mt": 5.032,
+     "error_mt": -0.12,
      "same_bill_range_mt": [
-      4.625,
+      4.681,
       5.032
      ],
      "observed_inside_range": false,
@@ -240,11 +240,11 @@
     "month_2": {
      "reading": "2026-02",
      "observed_mt": 4.445,
-     "model_mt": 3.111,
-     "error_mt": -1.334,
+     "model_mt": 3.741,
+     "error_mt": -0.704,
      "same_bill_range_mt": [
-      3.11,
-      4.091
+      3.389,
+      3.848
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -252,11 +252,11 @@
     "month_3": {
      "reading": "2026-03",
      "observed_mt": 3.588,
-     "model_mt": 1.652,
-     "error_mt": -1.936,
+     "model_mt": 2.465,
+     "error_mt": -1.123,
      "same_bill_range_mt": [
-      1.595,
-      3.166
+      2.113,
+      2.572
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -264,11 +264,11 @@
     "month_4": {
      "reading": "2026-04",
      "observed_mt": 2.926,
-     "model_mt": 0.845,
-     "error_mt": -2.081,
+     "model_mt": 1.307,
+     "error_mt": -1.619,
      "same_bill_range_mt": [
-      0.4,
-      2.359
+      0.956,
+      1.415
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -276,11 +276,11 @@
     "month_5": {
      "reading": "2026-05",
      "observed_mt": 3.051,
-     "model_mt": 1.305,
-     "error_mt": -1.746,
+     "model_mt": 1.416,
+     "error_mt": -1.635,
      "same_bill_range_mt": [
-      0.86,
-      2.818
+      1.065,
+      1.524
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -288,35 +288,35 @@
     "month_6": {
      "reading": "2026-06",
      "observed_mt": 6.355,
-     "model_mt": 5.218,
-     "error_mt": -1.137,
+     "model_mt": 5.086,
+     "error_mt": -1.269,
      "same_bill_range_mt": [
       4.773,
-      6.732
+      5.087
      ],
-     "observed_inside_range": true,
+     "observed_inside_range": false,
      "anchor": null
     },
     "month_7": {
      "reading": "2026-07",
      "observed_mt": 11.347,
-     "model_mt": 9.841,
-     "error_mt": -1.506,
+     "model_mt": 9.709,
+     "error_mt": -1.638,
      "same_bill_range_mt": [
-      9.396,
-      11.355
+      9.397,
+      9.71
      ],
-     "observed_inside_range": true,
+     "observed_inside_range": false,
      "anchor": null
     },
     "month_8": {
      "reading": "2026-08",
      "observed_mt": 12.568,
-     "model_mt": 10.779,
-     "error_mt": -1.789,
+     "model_mt": 10.646,
+     "error_mt": -1.921,
      "same_bill_range_mt": [
       10.334,
-      12.199
+      10.647
      ],
      "observed_inside_range": false,
      "anchor": "sets the size"
@@ -324,11 +324,11 @@
     "month_9": {
      "reading": "2026-09",
      "observed_mt": 12.052,
-     "model_mt": 9.931,
-     "error_mt": -2.121,
+     "model_mt": 9.799,
+     "error_mt": -2.253,
      "same_bill_range_mt": [
       9.486,
-      10.685
+      9.8
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -336,11 +336,11 @@
     "month_10": {
      "reading": "2026-10",
      "observed_mt": 11.243,
-     "model_mt": 8.904,
-     "error_mt": -2.339,
+     "model_mt": 8.771,
+     "error_mt": -2.472,
      "same_bill_range_mt": [
       8.459,
-      9.17
+      8.772
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -371,48 +371,48 @@
     }
    },
    "scored_readings": 10,
-   "mean_error_mt": 1.74,
+   "mean_error_mt": 1.551,
    "mean_error_same_bill_mt": [
-    0.781,
-    2.044
+    1.507,
+    1.883
    ],
    "mean_error_if_the_silo_never_moved_mt": 3.216,
-   "skill": 0.459,
+   "skill": 0.518,
    "skill_same_bill": [
-    0.364,
-    0.757
+    0.415,
+    0.531
    ],
    "low_month_model": 4,
    "low_month_observed": 4,
    "low_month_model_at_the_reading_months": 4,
-   "swing_ratio_at_the_reading_months": 1.03,
+   "swing_ratio_at_the_reading_months": 0.969,
    "swing_is_circular": false,
    "all_holders_counted": true
   },
   "russia": {
    "monthly_closing_path_mt": [
-    33.23,
-    29.53,
-    25.79,
-    21.52,
-    17.25,
-    12.98,
-    24.62,
-    35.91,
+    32.73,
+    28.37,
+    24.02,
+    19.66,
+    15.3,
+    10.94,
+    22.08,
+    32.93,
     45.55,
-    45.55,
-    41.45,
+    43.83,
+    41.49,
     37.09
    ],
    "points": {
     "month_1": {
      "reading": "2025-01",
      "observed_mt": 29.824,
-     "model_mt": 33.227,
-     "error_mt": 3.403,
+     "model_mt": 32.732,
+     "error_mt": 2.908,
      "same_bill_range_mt": [
-      32.731,
-      33.228
+      32.38,
+      32.733
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -420,11 +420,11 @@
     "month_2": {
      "reading": "2025-02",
      "observed_mt": 26.513,
-     "model_mt": 29.531,
-     "error_mt": 3.018,
+     "model_mt": 28.373,
+     "error_mt": 1.86,
      "same_bill_range_mt": [
-      28.372,
-      29.532
+      27.915,
+      28.374
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -432,11 +432,11 @@
     "month_3": {
      "reading": "2025-03",
      "observed_mt": 23.311,
-     "model_mt": 25.794,
-     "error_mt": 2.483,
+     "model_mt": 24.015,
+     "error_mt": 0.704,
      "same_bill_range_mt": [
-      24.014,
-      25.851
+      23.557,
+      24.016
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -444,35 +444,35 @@
     "month_4": {
      "reading": "2025-04",
      "observed_mt": 20.084,
-     "model_mt": 21.524,
-     "error_mt": 1.44,
+     "model_mt": 19.657,
+     "error_mt": -0.428,
      "same_bill_range_mt": [
-      19.656,
-      21.97
+      19.199,
+      19.658
      ],
-     "observed_inside_range": true,
+     "observed_inside_range": false,
      "anchor": null
     },
     "month_5": {
      "reading": "2025-05",
      "observed_mt": 16.91,
-     "model_mt": 17.254,
-     "error_mt": 0.344,
+     "model_mt": 15.298,
+     "error_mt": -1.612,
      "same_bill_range_mt": [
-      15.297,
-      17.7
+      14.84,
+      15.299
      ],
-     "observed_inside_range": true,
+     "observed_inside_range": false,
      "anchor": null
     },
     "month_6": {
      "reading": "2025-06",
      "observed_mt": 14.513,
-     "model_mt": 12.985,
-     "error_mt": -1.528,
+     "model_mt": 10.94,
+     "error_mt": -3.573,
      "same_bill_range_mt": [
-      10.939,
-      13.432
+      10.482,
+      10.941
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -480,11 +480,11 @@
     "month_7": {
      "reading": "2025-07",
      "observed_mt": 31.27,
-     "model_mt": 24.617,
-     "error_mt": -6.653,
+     "model_mt": 22.076,
+     "error_mt": -9.194,
      "same_bill_range_mt": [
-      17.123,
-      25.064
+      16.174,
+      22.134
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -492,11 +492,11 @@
     "month_8": {
      "reading": "2025-08",
      "observed_mt": 40.542,
-     "model_mt": 35.908,
-     "error_mt": -4.635,
+     "model_mt": 32.928,
+     "error_mt": -7.615,
      "same_bill_range_mt": [
-      24.95,
-      36.355
+      26.67,
+      33.327
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -507,7 +507,7 @@
      "model_mt": 45.55,
      "error_mt": 0.0,
      "same_bill_range_mt": [
-      38.625,
+      39.906,
       45.55
      ],
      "observed_inside_range": true,
@@ -516,10 +516,10 @@
     "month_10": {
      "reading": "2025-10",
      "observed_mt": 44.288,
-     "model_mt": 45.55,
-     "error_mt": 1.262,
+     "model_mt": 43.83,
+     "error_mt": -0.458,
      "same_bill_range_mt": [
-      39.835,
+      40.677,
       45.55
      ],
      "observed_inside_range": true,
@@ -528,13 +528,13 @@
     "month_11": {
      "reading": "2025-11",
      "observed_mt": 41.717,
-     "model_mt": 41.448,
-     "error_mt": -0.268,
+     "model_mt": 41.486,
+     "error_mt": -0.23,
      "same_bill_range_mt": [
-      41.045,
-      41.449
+      41.447,
+      41.8
      ],
-     "observed_inside_range": false,
+     "observed_inside_range": true,
      "anchor": null
     },
     "month_12": {
@@ -551,60 +551,60 @@
     }
    },
    "scored_readings": 10,
-   "mean_error_mt": 2.503,
+   "mean_error_mt": 2.858,
    "mean_error_same_bill_mt": [
-    1.721,
-    5.09
+    2.617,
+    4.531
    ],
    "mean_error_if_the_silo_never_moved_mt": 11.248,
-   "skill": 0.777,
+   "skill": 0.746,
    "skill_same_bill": [
-    0.547,
-    0.847
+    0.597,
+    0.767
    ],
    "low_month_model": 6,
    "low_month_observed": 6,
    "low_month_model_at_the_reading_months": 6,
-   "swing_ratio_at_the_reading_months": 1.049,
+   "swing_ratio_at_the_reading_months": 1.115,
    "swing_is_circular": true,
    "all_holders_counted": false
   },
   "ukraine": {
    "monthly_closing_path_mt": [
-    17.42,
-    16.13,
-    14.85,
-    13.57,
-    12.28,
-    11.0,
-    12.47,
-    11.19,
-    14.47,
-    14.93,
-    19.62,
+    17.07,
+    15.78,
+    14.5,
+    13.22,
+    11.93,
+    10.65,
+    12.12,
+    10.84,
+    11.22,
+    15.29,
+    19.98,
     18.7
    ],
    "points": {
     "month_2": {
      "reading": "2026-02",
      "observed_mt": 16.65,
-     "model_mt": 16.133,
-     "error_mt": -0.517,
+     "model_mt": 15.783,
+     "error_mt": -0.867,
      "same_bill_range_mt": [
-      16.132,
-      17.292
+      15.675,
+      16.134
      ],
-     "observed_inside_range": true,
+     "observed_inside_range": false,
      "anchor": null
     },
     "month_3": {
      "reading": "2026-03",
      "observed_mt": 14.2,
-     "model_mt": 14.85,
-     "error_mt": 0.65,
+     "model_mt": 14.5,
+     "error_mt": 0.3,
      "same_bill_range_mt": [
-      14.849,
-      16.686
+      14.392,
+      14.851
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -612,11 +612,11 @@
     "month_4": {
      "reading": "2026-04",
      "observed_mt": 11.5,
-     "model_mt": 13.567,
-     "error_mt": 2.067,
+     "model_mt": 13.216,
+     "error_mt": 1.716,
      "same_bill_range_mt": [
-      13.566,
-      15.88
+      13.109,
+      13.568
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -624,11 +624,11 @@
     "month_5": {
      "reading": "2026-05",
      "observed_mt": 8.6,
-     "model_mt": 12.283,
-     "error_mt": 3.683,
+     "model_mt": 11.933,
+     "error_mt": 3.333,
      "same_bill_range_mt": [
-      12.282,
-      14.685
+      11.825,
+      12.284
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -636,11 +636,11 @@
     "month_6": {
      "reading": "2026-06",
      "observed_mt": 6.2,
-     "model_mt": 11.0,
-     "error_mt": 4.8,
+     "model_mt": 10.65,
+     "error_mt": 4.45,
      "same_bill_range_mt": [
-      10.999,
-      13.492
+      10.542,
+      11.001
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -648,11 +648,11 @@
     "month_8": {
      "reading": "2026-08",
      "observed_mt": 17.4,
-     "model_mt": 11.187,
-     "error_mt": -6.213,
+     "model_mt": 10.837,
+     "error_mt": -6.563,
      "same_bill_range_mt": [
-      11.186,
-      21.2
+      10.729,
+      19.774
      ],
      "observed_inside_range": true,
      "anchor": null
@@ -660,10 +660,10 @@
     "month_9": {
      "reading": "2026-09",
      "observed_mt": 17.06,
-     "model_mt": 14.469,
-     "error_mt": -2.591,
+     "model_mt": 11.222,
+     "error_mt": -5.838,
      "same_bill_range_mt": [
-      13.676,
+      11.22,
       21.2
      ],
      "observed_inside_range": true,
@@ -672,27 +672,27 @@
     "month_10": {
      "reading": "2026-10",
      "observed_mt": 21.2,
-     "model_mt": 14.927,
-     "error_mt": -6.273,
+     "model_mt": 15.291,
+     "error_mt": -5.909,
      "same_bill_range_mt": [
-      14.887,
-      20.736
+      15.29,
+      21.086
      ],
      "observed_inside_range": false,
      "anchor": "sets the size"
     }
    },
    "scored_readings": 7,
-   "mean_error_mt": 2.932,
+   "mean_error_mt": 3.295,
    "mean_error_same_bill_mt": [
-    1.599,
-    4.463
+    1.412,
+    3.527
    ],
    "mean_error_if_the_silo_never_moved_mt": 5.613,
-   "skill": 0.478,
+   "skill": 0.413,
    "skill_same_bill": [
-    0.205,
-    0.715
+    0.372,
+    0.748
    ],
    "low_month_model": 6,
    "low_month_observed": 6,
@@ -704,16 +704,16 @@
   "argentina": {
    "monthly_closing_path_mt": [
     14.73,
-    4.25,
-    2.12,
-    0.0,
-    0.0,
-    5.12,
-    10.24,
-    15.76,
-    17.69,
-    19.62,
-    23.87,
+    11.43,
+    9.31,
+    7.18,
+    5.06,
+    2.93,
+    8.45,
+    13.97,
+    15.9,
+    17.84,
+    22.37,
     26.51
    ],
    "points": {
@@ -723,7 +723,7 @@
      "model_mt": 14.726,
      "error_mt": -8.796,
      "same_bill_range_mt": [
-      14.725,
+      14.724,
       14.727
      ],
      "observed_inside_range": false,
@@ -732,11 +732,11 @@
     "month_2": {
      "reading": "2026-02",
      "observed_mt": 23.113,
-     "model_mt": 4.25,
-     "error_mt": -18.863,
+     "model_mt": 11.433,
+     "error_mt": -11.68,
      "same_bill_range_mt": [
-      4.227,
-      4.251
+      11.43,
+      11.435
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -744,11 +744,11 @@
     "month_3": {
      "reading": "2026-03",
      "observed_mt": 27.749,
-     "model_mt": 2.125,
-     "error_mt": -25.624,
+     "model_mt": 9.308,
+     "error_mt": -18.441,
      "same_bill_range_mt": [
-      2.102,
-      2.126
+      9.305,
+      9.31
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -756,11 +756,11 @@
     "month_4": {
      "reading": "2026-04",
      "observed_mt": 24.128,
-     "model_mt": 0.0,
-     "error_mt": -24.128,
+     "model_mt": 7.183,
+     "error_mt": -16.944,
      "same_bill_range_mt": [
-      0.0,
-      0.001
+      7.18,
+      7.185
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -768,11 +768,11 @@
     "month_5": {
      "reading": "2026-05",
      "observed_mt": 23.515,
-     "model_mt": 0.0,
-     "error_mt": -23.515,
+     "model_mt": 5.058,
+     "error_mt": -18.456,
      "same_bill_range_mt": [
-      0.0,
-      0.001
+      5.055,
+      5.06
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -780,11 +780,11 @@
     "month_6": {
      "reading": "2026-06",
      "observed_mt": 22.746,
-     "model_mt": 5.12,
-     "error_mt": -17.626,
+     "model_mt": 2.933,
+     "error_mt": -19.813,
      "same_bill_range_mt": [
-      4.085,
-      5.121
+      2.93,
+      2.935
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -792,11 +792,11 @@
     "month_7": {
      "reading": "2026-07",
      "observed_mt": 25.892,
-     "model_mt": 10.241,
-     "error_mt": -15.652,
+     "model_mt": 8.453,
+     "error_mt": -17.44,
      "same_bill_range_mt": [
-      9.205,
-      10.242
+      8.45,
+      8.454
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -804,11 +804,11 @@
     "month_8": {
      "reading": "2026-08",
      "observed_mt": 31.618,
-     "model_mt": 15.76,
-     "error_mt": -15.858,
+     "model_mt": 13.972,
+     "error_mt": -17.646,
      "same_bill_range_mt": [
-      14.439,
-      15.761
+      13.969,
+      13.974
      ],
      "observed_inside_range": false,
      "anchor": "sets the size"
@@ -816,11 +816,11 @@
     "month_9": {
      "reading": "2026-09",
      "observed_mt": 30.79,
-     "model_mt": 17.691,
-     "error_mt": -13.099,
+     "model_mt": 15.904,
+     "error_mt": -14.887,
      "same_bill_range_mt": [
-      16.371,
-      17.692
+      15.901,
+      15.905
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -828,11 +828,11 @@
     "month_10": {
      "reading": "2026-10",
      "observed_mt": 28.364,
-     "model_mt": 19.623,
-     "error_mt": -8.741,
+     "model_mt": 17.835,
+     "error_mt": -10.529,
      "same_bill_range_mt": [
-      18.302,
-      19.624
+      17.832,
+      17.837
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -851,21 +851,21 @@
     }
    },
    "scored_readings": 9,
-   "mean_error_mt": 17.338,
+   "mean_error_mt": 15.22,
    "mean_error_same_bill_mt": [
-    17.337,
-    17.867
+    15.219,
+    15.223
    ],
    "mean_error_if_the_silo_never_moved_mt": 2.613,
-   "skill": -5.635,
+   "skill": -4.825,
    "skill_same_bill": [
-    -5.838,
-    -5.635
+    -4.826,
+    -4.824
    ],
-   "low_month_model": 4,
+   "low_month_model": 6,
    "low_month_observed": 6,
-   "low_month_model_at_the_reading_months": 4,
-   "swing_ratio_at_the_reading_months": 2.988,
+   "low_month_model_at_the_reading_months": 6,
+   "swing_ratio_at_the_reading_months": 2.658,
    "swing_is_circular": true,
    "all_holders_counted": false
   },
@@ -876,12 +876,12 @@
     30.62,
     41.0,
     51.38,
-    47.77,
-    44.16,
-    40.55,
-    36.94,
-    33.35,
-    29.8,
+    47.8,
+    44.49,
+    41.12,
+    37.75,
+    34.38,
+    30.83,
     27.46
    ],
    "points": {
@@ -891,8 +891,8 @@
      "model_mt": 23.853,
      "error_mt": -1.783,
      "same_bill_range_mt": [
-      23.852,
-      23.859
+      23.853,
+      24.095
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -903,8 +903,8 @@
      "model_mt": 20.243,
      "error_mt": -3.379,
      "same_bill_range_mt": [
-      20.242,
-      20.49
+      20.243,
+      20.727
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -916,7 +916,7 @@
      "error_mt": 8.831,
      "same_bill_range_mt": [
       30.622,
-      30.949
+      31.348
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -928,7 +928,7 @@
      "error_mt": -1.796,
      "same_bill_range_mt": [
       41.002,
-      41.328
+      41.969
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -939,8 +939,8 @@
      "model_mt": 51.382,
      "error_mt": -2.032,
      "same_bill_range_mt": [
-      51.381,
-      51.708
+      51.382,
+      52.59
      ],
      "observed_inside_range": false,
      "anchor": "sets the size"
@@ -948,11 +948,11 @@
     "month_6": {
      "reading": "2026-06",
      "observed_mt": 52.274,
-     "model_mt": 47.772,
-     "error_mt": -4.502,
+     "model_mt": 47.796,
+     "error_mt": -4.478,
      "same_bill_range_mt": [
-      47.771,
-      49.123
+      47.796,
+      49.066
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -960,10 +960,10 @@
     "month_7": {
      "reading": "2026-07",
      "observed_mt": 50.531,
-     "model_mt": 44.162,
-     "error_mt": -6.369,
+     "model_mt": 44.485,
+     "error_mt": -6.046,
      "same_bill_range_mt": [
-      44.161,
+      44.428,
       45.513
      ],
      "observed_inside_range": false,
@@ -972,11 +972,11 @@
     "month_8": {
      "reading": "2026-08",
      "observed_mt": 47.992,
-     "model_mt": 40.552,
-     "error_mt": -7.44,
+     "model_mt": 41.117,
+     "error_mt": -6.875,
      "same_bill_range_mt": [
-      40.551,
-      41.904
+      41.059,
+      41.903
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -984,11 +984,11 @@
     "month_9": {
      "reading": "2026-09",
      "observed_mt": 46.316,
-     "model_mt": 36.942,
-     "error_mt": -9.374,
+     "model_mt": 37.748,
+     "error_mt": -8.568,
      "same_bill_range_mt": [
-      36.941,
-      38.294
+      37.691,
+      38.293
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -996,11 +996,11 @@
     "month_11": {
      "reading": "2025-11",
      "observed_mt": 29.141,
-     "model_mt": 29.801,
-     "error_mt": 0.66,
+     "model_mt": 30.832,
+     "error_mt": 1.691,
      "same_bill_range_mt": [
-      29.796,
-      31.074
+      30.831,
+      31.073
      ],
      "observed_inside_range": false,
      "anchor": null
@@ -1019,15 +1019,15 @@
     }
    },
    "scored_readings": 9,
-   "mean_error_mt": 4.904,
+   "mean_error_mt": 4.827,
    "mean_error_same_bill_mt": [
-    4.238,
-    5.082
+    4.236,
+    4.954
    ],
    "mean_error_if_the_silo_never_moved_mt": 12.846,
-   "skill": 0.618,
+   "skill": 0.624,
    "skill_same_bill": [
-    0.604,
+    0.614,
     0.67
    ],
    "low_month_model": 2,
@@ -1051,7 +1051,7 @@
     0.0,
     0.0,
     0.0,
-    2.52,
+    3.25,
     5.31
    ],
    "observed_vs_model": {
@@ -1105,7 +1105,7 @@
  "sensitivity": {
   "base": {
    "grain_trough_month": 8,
-   "grain_amplitude_ratio": 1.0225,
+   "grain_amplitude_ratio": 1.0095,
    "no_month_short": true,
    "japan_tank_empty_by_end_feb": true
   },
@@ -1126,21 +1126,21 @@
    },
    "lng_carry_+20%": {
     "grain_trough_month": 8,
-    "grain_amplitude_ratio": 1.0225,
+    "grain_amplitude_ratio": 1.0095,
     "no_month_short": true,
     "japan_tank_empty_by_end_feb": true,
     "flips": []
    },
    "lng_carry_-20%": {
     "grain_trough_month": 8,
-    "grain_amplitude_ratio": 1.0225,
+    "grain_amplitude_ratio": 1.0095,
     "no_month_short": true,
     "japan_tank_empty_by_end_feb": true,
     "flips": []
    },
    "harvest_amplitude_+20%": {
     "grain_trough_month": 8,
-    "grain_amplitude_ratio": 1.066,
+    "grain_amplitude_ratio": 1.053,
     "no_month_short": true,
     "japan_tank_empty_by_end_feb": true,
     "flips": []

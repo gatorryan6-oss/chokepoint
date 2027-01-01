@@ -771,7 +771,17 @@ def test_closing_suez_reroutes_europe_and_raises_its_delivered_cost():
         return sum(f["volume"] for f in sol.flows
                    if f["edge"] in yanbu_med and f["commodity"] == "crude_oil")
     assert crude(base) > 1.0 and crude(after) == pytest.approx(0.0, abs=1e-6)
-    assert d.flow_change("qatar__europe_med", "lng")["kind"] == "closed"
+    # M105: the gas lane is no longer in the diff, because no gas uses the
+    # canal to begin with. With gas paying the toll (21.59 a tonne for the
+    # two passages) Qatar sells east and Europe buys Atlantic gas: M104's
+    # swap. What the closure strands now is grain and the Yanbu crude.
+    def through_suez(sol, commodity):
+        return sum(f["volume"] for f in sol.flows
+                   if f["commodity"] == commodity
+                   and "suez" in (w.edge(f["edge"]).chokepoints or []))
+    assert through_suez(base, "lng") == pytest.approx(0.0, abs=1e-6)
+    assert through_suez(base, "grain") > 1.0
+    assert through_suez(after, "grain") == pytest.approx(0.0, abs=1e-6)
     med = d.price_change("europe_med", "crude_oil")
     assert med["comparable"] and med["delta"] > 0, (
         "European delivered costs must rise when the canal shuts"

@@ -10,74 +10,68 @@
  "rows": {
   "a1_foresight": {
    "what": "cost of forcing 4.803 Mt into japan's tank through the seam (months 1-2), under FORESIGHT",
-   "free_cost": 43124.73338514224,
-   "pinned_cost": 43125.91897590525,
-   "penalty": 1.18559076301608,
-   "free_japan_seam": 0.0880007104097853,
+   "free_cost": 56589.027093100696,
+   "pinned_cost": 56594.28632619901,
+   "penalty": 5.259233098317054,
+   "free_japan_seam": 0.0,
    "pinned_japan_seam": 4.803,
    "free_seam_total": 11.623528295320217,
    "pinned_seam_total": 11.623528295320215,
    "free_by_node": {
     "argentina": 0.052,
     "brazil": 0.497,
-    "china": 7.716,
-    "europe_med": 0.567,
+    "china": 8.371,
     "india": 1.605,
-    "japan": 0.088,
     "south_korea": 1.097
    },
    "pinned_by_node": {
-    "argentina": 0.052,
-    "brazil": 0.164,
-    "china": 3.901,
+    "china": 4.118,
     "india": 1.605,
     "japan": 4.803,
     "south_korea": 1.097
    },
-   "carry_component": -7.275957614183426e-12,
-   "rest_component": 1.185590763023356,
-   "seconds": 2.4
+   "carry_component": 0.0,
+   "rest_component": 5.259233098317054,
+   "seconds": 1.5
   },
   "a1_hedged": {
-   "what": "japan floored at 4.803 Mt ALL YEAR, hedged at the implied fear p=0.09944 (the seam-only pin is unavailable here: _head_world forbids an authorization on the baseline world)",
-   "free_cost": 41527.64965734826,
-   "pinned_cost": 42054.14772313487,
-   "penalty": 526.4980657866108,
-   "carry_component": 517.3364564475523,
-   "rest_component": 9.161609339058487,
+   "what": "japan floored at 4.803 Mt ALL YEAR, hedged at the implied fear p=0.07454 (the seam-only pin is unavailable here: _head_world forbids an authorization on the baseline world)",
+   "free_cost": 54658.47147207375,
+   "pinned_cost": 55151.4023219857,
+   "penalty": 492.93084991195065,
+   "carry_component": 512.3755370044528,
+   "rest_component": -19.444687092502136,
    "free_japan_seam": 0.0,
    "pinned_japan_seam": 4.803,
    "free_by_node": {
     "argentina": 0.05,
-    "europe_nw": 1.205,
-    "india": 1.002,
+    "europe_nw": 1.892,
+    "india": 1.605,
     "mexico": 0.017,
     "south_korea": 1.097,
-    "southeast_asia": 1.141,
     "united_kingdom": 0.325
    },
    "pinned_by_node": {
     "argentina": 0.05,
-    "europe_nw": 0.315,
-    "india": 0.392,
+    "europe_nw": 0.787,
+    "india": 1.605,
     "japan": 4.803,
     "mexico": 0.017,
     "south_korea": 1.097,
-    "southeast_asia": 1.684,
     "united_kingdom": 0.325
    },
-   "seconds": 14.1
+   "seconds": 7.8
   },
   "a1b_level_sweep": {
    "what": "the pin's cost against how much japan is made to hold (capacity 8.391) \u2014 a flat region means indifference",
-   "free_cost": 43124.73338514224,
+   "free_cost": 56589.027093100696,
    "levels": {
     "0.500": {
      "penalty": 0.0,
      "japan_seam": 0.5,
      "seam_total": 11.623528295320217,
      "japan_path": [
-      2.463,
+      1.374,
       0.5,
       0.0,
       0.0,
@@ -87,7 +81,7 @@
       0.0,
       0.0,
       0.0,
-      2.517,
+      3.25,
       5.313
      ]
     },
@@ -96,7 +90,7 @@
      "japan_seam": 1.0,
      "seam_total": 11.623528295320215,
      "japan_path": [
-      2.463,
+      1.374,
       1.0,
       0.0,
       0.0,
@@ -106,16 +100,16 @@
       0.0,
       0.0,
       0.0,
-      2.517,
+      3.25,
       5.313
      ]
     },
     "2.000": {
-     "penalty": -7.275957614183426e-12,
+     "penalty": 0.0,
      "japan_seam": 2.0,
      "seam_total": 11.623528295320215,
      "japan_path": [
-      2.463,
+      2.0,
       2.0,
       0.21,
       0.0,
@@ -125,12 +119,12 @@
       0.0,
       0.0,
       0.0,
-      2.517,
+      3.25,
       5.313
      ]
     },
     "4.803": {
-     "penalty": 1.18559076301608,
+     "penalty": 5.259233098317054,
      "japan_seam": 4.803,
      "seam_total": 11.623528295320215,
      "japan_path": [
@@ -144,64 +138,64 @@
       0.0,
       0.0,
       0.0,
-      2.517,
+      3.25,
       5.313
      ]
     },
     "6.000": {
-     "penalty": 3.5526726653260994,
+     "penalty": 12.126395307655912,
      "japan_seam": 6.0,
-     "seam_total": 11.623528295320215,
+     "seam_total": 11.623528295320211,
      "japan_path": [
       6.0,
       6.0,
-      3.893,
-      2.169,
+      3.381,
+      1.974,
       0.892,
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
-      2.517,
+      3.25,
       5.313
      ]
     },
     "7.000": {
-     "penalty": 5.911690877459478,
+     "penalty": 17.927646012525656,
      "japan_seam": 7.0,
-     "seam_total": 11.623528295320215,
+     "seam_total": 11.623528295320211,
      "japan_path": [
       7.0,
       7.0,
-      4.273,
-      2.549,
-      1.15,
+      3.381,
+      1.974,
+      0.892,
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
-      2.517,
+      3.25,
       5.313
      ]
     },
     "8.000": {
-     "penalty": 12.532987295933708,
+     "penalty": 27.125045115462854,
      "japan_seam": 8.0,
-     "seam_total": 11.623528295320215,
+     "seam_total": 11.623528295320211,
      "japan_path": [
       8.0,
       8.0,
-      4.273,
-      2.549,
-      1.15,
+      3.381,
+      1.974,
+      0.892,
       0.0,
       0.0,
       0.0,
       0.0,
       0.0,
-      2.517,
+      3.25,
       5.313
      ]
     },
@@ -220,7 +214,7 @@
   },
   "a1c_node_sweep": {
    "what": "1.5 Mt pinned into each nation's tank in turn \u2014 does WHICH nation holds it cost anything?",
-   "free_cost": 43124.73338514224,
+   "free_cost": 56589.027093100696,
    "nodes": {
     "japan": {
      "penalty": 0.0,
@@ -235,46 +229,40 @@
      }
     },
     "china": {
-     "penalty": -1.4551915228366852e-11,
+     "penalty": 0.0,
      "seam_total": 11.623528295320217,
      "by_node": {
       "argentina": 0.052,
       "brazil": 0.497,
-      "china": 7.716,
-      "europe_med": 0.567,
+      "china": 8.371,
       "india": 1.605,
-      "japan": 0.088,
       "south_korea": 1.097
      }
     },
     "south_korea": {
-     "penalty": -1.4551915228366852e-11,
-     "seam_total": 11.623528295320215,
-     "by_node": {
-      "argentina": 0.052,
-      "brazil": 0.497,
-      "china": 7.313,
-      "europe_med": 0.567,
-      "india": 1.605,
-      "japan": 0.088,
-      "south_korea": 1.5
-     }
-    },
-    "india": {
-     "penalty": -2.1827872842550278e-11,
+     "penalty": -7.275957614183426e-12,
      "seam_total": 11.623528295320217,
      "by_node": {
       "argentina": 0.052,
       "brazil": 0.497,
-      "china": 7.716,
-      "europe_med": 0.567,
+      "china": 7.968,
       "india": 1.605,
-      "japan": 0.088,
+      "south_korea": 1.5
+     }
+    },
+    "india": {
+     "penalty": 0.0,
+     "seam_total": 11.623528295320217,
+     "by_node": {
+      "argentina": 0.052,
+      "brazil": 0.497,
+      "china": 8.371,
+      "india": 1.605,
       "south_korea": 1.097
      }
     },
     "europe_nw": {
-     "penalty": 1.906922877249599,
+     "penalty": 3.862200000017765,
      "seam_total": 11.623528295320215,
      "by_node": {
       "argentina": 0.052,
@@ -289,11 +277,11 @@
   },
   "a2_carry_snap": {
    "what": "china's LNG carry bumped by a hair, foresight re-solved \u2014 does its 8.603 Mt move?",
-   "baseline_china_seam": 7.716,
+   "baseline_china_seam": 8.371,
    "cases": {
     "+0.01%": {
      "china_seam": 0.0,
-     "moved_mt": -7.716,
+     "moved_mt": -8.371,
      "seam_total": 11.623528295320217,
      "by_node": {
       "argentina": 0.052,
@@ -301,21 +289,18 @@
       "europe_med": 0.567,
       "india": 1.605,
       "japan": 2.89,
-      "south_korea": 4.327,
-      "southeast_asia": 1.684
+      "south_korea": 6.011
      }
     },
     "-0.01%": {
-     "china_seam": 7.716,
-     "moved_mt": 0.0,
-     "seam_total": 11.623528295320217,
+     "china_seam": 8.704,
+     "moved_mt": 0.3330000000000002,
+     "seam_total": 11.623528295320215,
      "by_node": {
       "argentina": 0.052,
-      "brazil": 0.248,
-      "china": 7.716,
-      "europe_med": 0.524,
+      "brazil": 0.164,
+      "china": 8.704,
       "india": 1.605,
-      "japan": 0.381,
       "south_korea": 1.097
      }
     }
@@ -329,18 +314,16 @@
     "japan/terminal_tanks": 8.3908,
     "south_korea/terminal_tanks": 6.2664
    },
-   "foresight_cost_free": 43124.73338514224,
-   "foresight_cost_twin": 43142.47988179677,
-   "foresight_penalty": 17.746496654530347,
+   "foresight_cost_free": 56589.027093100696,
+   "foresight_cost_twin": 56645.67337737087,
+   "foresight_penalty": 56.646284270173055,
    "seam_total_free": 11.623528295320217,
    "seam_total_twin": 11.623528295320217,
    "seam_by_node_free": {
     "argentina": 0.052,
     "brazil": 0.497,
-    "china": 7.716,
-    "europe_med": 0.567,
+    "china": 8.371,
     "india": 1.605,
-    "japan": 0.088,
     "south_korea": 1.097
    },
    "seam_by_node_twin": {
@@ -350,7 +333,7 @@
    },
    "japan_seam_twin": 4.240213779365917,
    "japan_path_twin": [
-    6.615,
+    6.493,
     4.24,
     2.45,
     1.043,
@@ -363,80 +346,80 @@
     7.148,
     5.313
    ],
-   "implied_p_twin": 0.10278320312500001,
+   "implied_p_twin": 0.0754638671875,
    "curve_twin": [
     [
      0.001,
      1.097,
      0.0,
-     1263.56,
+     1276.289,
      48.578
     ],
     [
      0.002,
      1.097,
      0.0,
-     1263.56,
+     1276.289,
      48.578
     ],
     [
      0.005,
      1.097,
      0.0,
-     1274.256,
-     37.882
+     1284.371,
+     40.496
     ],
     [
      0.01,
      1.097,
      0.0,
-     1282.401,
-     29.738
+     1290.581,
+     34.286
     ],
     [
      0.02,
      1.097,
      0.0,
-     1301.612,
-     10.526
+     1299.056,
+     25.811
     ],
     [
      0.05,
      1.097,
      0.0,
-     1301.612,
+     1314.341,
      10.526
     ],
     [
      0.1,
-     3.881,
-     0.0,
-     1309.755,
-     2.383
+     7.478,
+     0.838,
+     1320.722,
+     4.145
     ],
     [
      0.2,
-     7.223,
-     0.0,
-     1312.138,
+     9.273,
+     0.245,
+     1324.867,
      0
     ],
     [
      0.3,
-     9.273,
-     0.0,
-     1312.138,
+     9.721,
+     0.182,
+     1324.867,
      0
     ],
     [
      0.5,
-     11.481,
-     1.942,
-     1312.138,
+     10.473,
+     0.934,
+     1324.867,
      0
     ]
    ],
-   "seconds": 118.2
+   "seconds": 84.9
   },
   "c_leak": {
    "what": "can each holder drink its own tank locally within the 4-month contested window? If it can, the home-discharge rule does not bind it and its imports are freed for japan regardless.",
@@ -456,18 +439,11 @@
      "times_over": 1.1
     },
     "china": {
-     "held_mt": 7.716,
+     "held_mt": 8.371,
      "own_demand_per_month_mt": 5.3,
      "own_demand_in_window_mt": 21.2,
      "can_absorb_own_holding": true,
-     "times_over": 2.7
-    },
-    "europe_med": {
-     "held_mt": 0.567,
-     "own_demand_per_month_mt": 2.958,
-     "own_demand_in_window_mt": 11.833,
-     "can_absorb_own_holding": true,
-     "times_over": 20.9
+     "times_over": 2.5
     },
     "india": {
      "held_mt": 1.605,
@@ -475,13 +451,6 @@
      "own_demand_in_window_mt": 8.0,
      "can_absorb_own_holding": true,
      "times_over": 5.0
-    },
-    "japan": {
-     "held_mt": 0.088,
-     "own_demand_per_month_mt": 5.117,
-     "own_demand_in_window_mt": 20.467,
-     "can_absorb_own_holding": true,
-     "times_over": 232.6
     },
     "south_korea": {
      "held_mt": 1.097,
@@ -499,11 +468,11 @@
  "verdict": {
   "a_indeterminacy": {
    "result": "CONFIRMED \u2014 the expectation was wrong",
-   "detail": "forcing japan to hold 4.803 Mt through the seam costs EXACTLY 1.2e+00. The free region runs to 3.790 Mt and the observed target sits -1.013 Mt inside it; the world LNG seam total is 11.624 under every pin, every level and every nation. A 0.01% carry bump moves china's whole 7.716 Mt holding by -7.716 Mt without changing that total. The planner does not choose the location \u2014 the tie-break does. (M70.5: these figures are read from the rows above, never remembered; the prose carried 12.537 and 8.603 as literals before.)"
+   "detail": "forcing japan to hold 4.803 Mt through the seam costs EXACTLY 5.3e+00. The free region runs to 3.790 Mt and the observed target sits -1.013 Mt inside it; the world LNG seam total is 11.624 under every pin, every level and every nation. A 0.01% carry bump moves china's whole 8.371 Mt holding by -8.371 Mt without changing that total. The planner does not choose the location \u2014 the tie-break does. (M70.5: these figures are read from the rows above, never remembered; the prose carried 12.537 and 8.603 as literals before.)"
   },
   "b_curation": {
    "result": "REAL BUT NOT BINDING",
-   "detail": "with the ten unsourced free tanks removed the seam total is 11.624 against 11.624 \u2014 identical \u2014 and japan holds 4.240 of it. The penalty is 17.75 on a bill of 43125 (0.05%). The asymmetry decides WHICH tank, never HOW MUCH, which is (a) again from the data side."
+   "detail": "with the ten unsourced free tanks removed the seam total is 11.624 against 11.624 \u2014 identical \u2014 and japan holds 4.240 of it. The penalty is 56.65 on a bill of 56589 (0.05%). The asymmetry decides WHICH tank, never HOW MUCH, which is (a) again from the data side."
   },
   "c_fungibility": {
    "result": "INERT \u2014 do not build it",

@@ -18,6 +18,15 @@ Entry format:
 
 ## Current state
 
+- **M105 IS DONE (2027-01-01): freight by cargo is in the dataset. STOPPED
+  for the human.** Sea freight is oil 1.59, grain 2.61, gas 3.04 per tonne
+  per 1,000 km (from 1.0 for all); canal tolls are charged both ways and gas
+  pays them. Ordinary bill 40,813 -> 53,881, nobody short, no strait full,
+  no negative oil or gas price. 26 of 28 checks held
+  (`snapshots/hardening_m105.json`); wrong: the implied fear FELL (0.099 ->
+  0.075) and two exporters' grain prices fell. No shortage, stock build or
+  identity moved. Three findings restated (below). M106 (what freight now
+  says, the README re-read, the page driven) waits for the go-ahead.
 - **M104 IS DONE (2027-01-01): the freight probe. STOPPED for the human.**
   11 of 12 predictions held. No shortage moves in any shock; the ordinary
   bill rises 12,732. With the toll charged one way Yanbu ships 115 Mt
@@ -9703,3 +9712,95 @@ learned in March 78,384.4 and 55.5 Mt.
 - Not measured: the implied fear, the duration figures, any scorecard.
 - Open bugs: none known.
 - Verification: suite 402 passed, 0 failed, 5 skipped (407 tests, by `tools/run_suite.py`); `verify.py` PASS.
+
+## 2027-01-01 — M105: freight by cargo, in the dataset
+
+- The human's choices at M104's stop: the sourced rates go in; canal tolls
+  are charged for both passages (this reverses M101's loaded-ship-only
+  choice); gas pays the toll.
+- Shipped, engine: `World.lane_costs` ({lane: {cargo: cost}}), read only
+  through `solver.lane_cost(world, edge, commodity)`, which falls back to
+  the lane's single cost. Proved on the OLD dataset before any figure
+  moved: zero snapshot differences above 1e-9, and four shocked bills
+  identical to the last digit (`snapshots/pre_m105/pre_engine*`).
+  `test_a_lane_cost_rides_through_every_world_the_engine_builds` holds the
+  field through every place a World is built and greps that nothing prices
+  a lane from `edge.cost`.
+- Shipped, data (all through `tools/build_world.py` from
+  `data/m103_staging/freight.json` and `data/m101_staging/tolls.json`): a
+  `freight` block with each rate and its sources; every lane carries
+  `cost_by_cargo`; tolls are `round_trip_per_tonne` (Suez oil 7.11, grain
+  8.32, gas 21.59; Panama oil 7.59, grain 6.05, gas 16.66). Pipelines stay
+  at 0.6 and rail at 1.0, both unsourced and labelled so.
+  `test_each_lane_charges_each_cargo_its_staged_rate` holds each rate to
+  the staged file. `python -m engine check` prints the freight table with
+  its sources.
+- The round: 21 predictions committed before regeneration
+  (`snapshots/pre_m105/EXPECTATIONS.md`, cfa4f96); all 24 tools re-run;
+  scored by `tools/m105_rerun.py` into `snapshots/hardening_m105.json`:
+  26 of 28 checks held. M101's record is archived in `snapshots/pre_m105/`.
+- Decision 8's stop rules, checked on the regenerated ordinary year: nobody
+  short; no strait full (fullest Malacca 65%); no negative oil or gas
+  price in any month. No stop.
+- WRONG, row 3: the implied fear FELL, 0.0994 -> 0.0745 (predicted a rise
+  to 0.10 to 0.16). Why is not measured. A candidate: the event's gas
+  comes by longer routes than an ordinary month's, so dearer freight
+  raises what a stored tonne saves in the event by more than what it
+  costs to buy; not tested.
+- WRONG, row 18: two undisturbed prices fell by more than 0.5, both grain
+  at an exporter (argentina 2.26 -> 0.36, brazil 3.35 -> 2.68). An
+  exporter's price is the buyer's price less freight, and freight rose.
+  Median moves: oil +1.5, gas +20.3, grain +18.5 a tonne.
+- Did not move at all: every shortage (closed Hormuz 463.7 Mt in all), the
+  value of foresight (48.58 Mt), the foreseen gas pre-build (11.62 Mt),
+  the 2022 gas shed (13.56 Mt), the window sweep, Korea's mandate.
+  Moved as predicted: duration asymmetry 2.81 -> 2.76; pooling premium
+  58.7 -> 73.9; rolling hazard 0.0607 -> 0.0616; cost of pinning japan
+  1.19 -> 5.26; the dearest Black Sea closure 0.25% -> 0.43% of the bill.
+- RESTATED, three findings, each with its reason in its test:
+  (1) THE OWNERSHIP IDENTITY GAINS A TERM. Extra stock the floors force ==
+  demand not served + supply produced earlier. The national world holds
+  0.793 Mt more at the seam and nobody is short: exactly 0.793 Mt more gas
+  is produced in months 1-2 from wells with room, and the year's
+  production is unchanged. M62's form was the case where that term is
+  zero. `tools/m62_ownership.py` writes `produced_earlier_mt`.
+  (2) "THE SEAM RESPONDS TO THE EVENT MASS, NOT ITS SPLIT" (M74) IS OFF
+  TRIAL, and M86.5's open question is answered: the gap is real, not the
+  knife edge. Two-future / three-duration seams: 3.88 / 1.10 Mt at 0.9 p*,
+  4.99 / 1.60 at p*, 6.11 / 2.87 at 1.1 p*, 6.13 / 5.15 at 1.3 p*. Why is
+  not measured.
+  (3) THE DREAD LADDER SLID DOWN ITS OWN STAIRCASE. A quarter weight now
+  stores 7.95 Mt (10.47), a half 10.47 (13.09), full weight 13.09 (15.03,
+  foresight of the longest duration). The seam is the same function of
+  the weight on each event future; the implied fear fell below 1 - alpha,
+  so full weight no longer puts everything on the event.
+- Re-read, not restated: the implied fear no longer moves with the window
+  on EITHER side (M40's first reading; M57 had overturned it). Korea's
+  mandate prices 16.22 in February and 18.29 in March where both were the
+  rent (17.25); the four deep months still average the rent to the cent.
+  japan's tank holds 0.755 Mt in the p = 0.2 hedge and capping it costs
+  -7e-11: a tie, and that test now scores the cap (M84's rule). The 2022
+  value of foresight is 0.85 (0.0015% of the bill): grain timing and one
+  month of India's crude tank, traced. The 2022 shed is shared differently
+  among four equal-value slices (japan 2.35 -> 3.18, total unchanged).
+  M85's record scores 3 of 8 (was 4): prediction 5 is void again.
+- Full with no shock applied, by name: Westridge (terminal); pipes
+  Iraq-Turkey (26.5), Atyrau-Samara (17.5), Russia-China (30.0),
+  Caspian-China (17.5); rail Russia-China (5.27), Caspian-China (1.12),
+  the Georgian corridor (19.28); Canada's Atlantic crude lane (11.95).
+  Russia's pipe to China is new on this list, as M104 measured.
+- Suez carries 47.5 Mt (14%): 22.3 grain, 25.2 Yanbu crude, no gas. Panama
+  carries nothing. Yanbu ships 25.2 Mt (real 37.8).
+- A known inconsistency, left for the human: the staged grain rate took
+  the LOADED Panama toll (3.27) out of the US Gulf to Japan quote, and the
+  dataset now charges 6.05 for both passages. About 1.5% of the grain rate.
+- README: only the figures its test guards were re-read (implied fear
+  7.5%, the dread paragraph, the pinning share, the Suez caption 0.9%);
+  both pictures re-taken. The rest is M106's.
+- The caption test now solves the scenario FILE the picture loads (it
+  shuts SUMED too); its own canal-only shock rounds to 0.8%.
+- Not measured: why the implied fear fell; why the split matters; which
+  lanes make February's gas cheaper than March's; whether the longest
+  duration is still what full dread would buy at a fear above 1 - alpha.
+- Open bugs: none known.
+- Verification: suite 404 passed, 0 failed, 5 skipped (409 tests, by `tools/run_suite.py`); `verify.py --restart` PASS.

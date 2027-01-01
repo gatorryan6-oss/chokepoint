@@ -2411,3 +2411,25 @@ edge.** Yanbu ships 159, 25, 115 or 25 Mt as the toll-to-freight ratio
 moves; none is a finding about Yanbu. (3) **A round-voyage freight rate
 beside a one-way toll is an inconsistent pair.** Say which way each charge
 is counted before comparing a route with its real volume.
+
+## What M105 added (freight by cargo in the dataset — STOPPED for the human)
+
+**A lane's cost depends on the cargo: `solver.lane_cost(world, edge,
+commodity)`, from `World.lane_costs`.** Never price a lane from `edge.cost`
+(a test greps for it). Sea freight is oil 1.59, grain 2.61, gas 3.04 per
+tonne per 1,000 km, read by the builder from `data/m103_staging/freight.json`;
+pipelines (0.6) and rail (1.0) are unsourced. Canal tolls are charged both
+ways and gas pays them. No gas uses Suez; Panama carries nothing.
+
+**What moved** (`snapshots/hardening_m105.json`, 26 of 28): bill 40,813 ->
+53,881; implied fear 0.099 -> 0.075 (predicted to rise); no shortage, stock
+build or identity moved.
+
+**Three rules.** (1) **Stock a floor forces into tanks == demand not served
++ supply produced earlier.** M62's identity was the case where wells have no
+room. (2) **The dread ladder is a staircase in the weight on each event
+future, not in the risk weight.** When the implied fear moves, the rungs
+slide; compare ladders by effective weight. And three durations store less
+than two futures at the same fear: M74's "mass, not split" is off trial.
+(3) **A picture's caption is checked against the scenario the picture
+loads**, not a similar shock.

@@ -2,8 +2,8 @@
  "what": "M25 \u2014 the 2022 SPR backtest: does the LP draw, draw DURING the disruption, and send the barrels where the gap is? Scored on shape and timing against EIA's retrieved monthly SPR series (scorecard, anchors nothing).",
  "scenario": "spr_2022.json",
  "world_periods": 12,
- "baseline_cost": 40812.63415200238,
- "baseline_carrying_charge": 26192.809453465074,
+ "baseline_cost": 53880.9378441424,
+ "baseline_carrying_charge": 26269.04380049807,
  "reference_conclusions": {
   "drew": true,
   "net_drawdown_mt": 24.5566,
@@ -31,8 +31,8 @@
   "commercial_store_moved": false,
   "unmet_total_twin": 0,
   "unmet_total_authorised": 0,
-  "cost_twin": 42251.34677539394,
-  "cost_authorised": 41791.807822893934,
+  "cost_twin": 56204.34724196736,
+  "cost_authorised": 55744.80828946736,
   "benefit_of_release": 459.5389525000064,
   "carry_saved": 449.9996950000059,
   "carry_share_of_benefit": 0.9792416781034456
@@ -113,9 +113,9 @@
   "zero_carry_worst_price_step": 0.0,
   "degenerate_note": "at zero carry the price path is FLAT, so holding costs nothing and gains nothing: every drawdown schedule is equally cheap and the peak month is the tie-break's choice, not a timing signal. A flip at a POSITIVE carry is not that tie: there the price climbs by the carry each month and waiting costs money (M97). Quote how the draw spreads, never the peak at zero carry.",
   "bracketed": true,
-  "flip_factor": 0.23897135257720947,
-  "flip_carry_per_tonne_year": 5.254980043172836,
-  "flip_carry_per_tonne_month": 0.43791500359773633
+  "flip_factor": 0.242928147315979,
+  "flip_carry_per_tonne_year": 5.3419899594783775,
+  "flip_carry_per_tonne_month": 0.4451658299565315
  },
  "where_the_barrels_went": {
   "production_displaced": [
@@ -147,58 +147,58 @@
     "cost_delta": -9.53925749999999
    },
    {
-    "edge": "saudi_arabia__china",
-    "commodity": "crude_oil",
-    "before": 123.76861623974193,
-    "after": 123.768616385261,
-    "delta": 1.4551906701854023e-07,
-    "cost_delta": 1.5762479961267672e-06
-   },
-   {
-    "edge": "saudi_arabia__south_korea",
-    "commodity": "crude_oil",
-    "before": 117.67450042692477,
-    "after": 117.6745002814057,
-    "delta": -1.4551906701854023e-07,
-    "cost_delta": -1.7055272110155784e-06
-   },
-   {
     "edge": "australia__china",
-    "commodity": "crude_oil",
-    "before": 0.062100426924711696,
-    "after": 0.06210028140565163,
-    "delta": -1.4551906006576854e-07,
-    "cost_delta": -8.605851693488376e-07
+    "commodity": "lng",
+    "before": 27.505653209113504,
+    "after": 27.505653136355562,
+    "delta": -7.275794189354201e-08,
+    "cost_delta": -1.306769036091282e-06
+   },
+   {
+    "edge": "australia__south_korea",
+    "commodity": "lng",
+    "before": 17.76637892717425,
+    "after": 17.766378999932193,
+    "delta": 7.275794189354201e-08,
+    "cost_delta": 1.5030917666081223e-06
+   },
+   {
+    "edge": "southeast_asia__china",
+    "commodity": "lng",
+    "before": 1.249712260507585,
+    "after": 1.2497123332655269,
+    "delta": 7.275794189354201e-08,
+    "cost_delta": 8.592349143299316e-07
+   },
+   {
+    "edge": "southeast_asia__south_korea",
+    "commodity": "lng",
+    "before": 22.750287739492414,
+    "after": 22.750287666734472,
+    "delta": -7.275794189354201e-08,
+    "cost_delta": -1.055550399087224e-06
+   },
+   {
+    "edge": "canada__europe_nw",
+    "commodity": "lng",
+    "before": 7.372846473385912,
+    "after": 7.372846473385911,
+    "delta": -8.881784197001252e-16,
+    "cost_delta": 0.0
+   },
+   {
+    "edge": "canada__japan",
+    "commodity": "lng",
+    "before": 6.62715352661409,
+    "after": 6.627153526614091,
+    "delta": 8.881784197001252e-16,
+    "cost_delta": 2.842170943040401e-14
    },
    {
     "edge": "argentina__brazil",
     "commodity": "grain",
-    "before": 18.0102,
-    "after": 18.0102,
-    "delta": 0.0,
-    "cost_delta": 0.0
-   },
-   {
-    "edge": "argentina__brazil",
-    "commodity": "lng",
-    "before": 0.6,
-    "after": 0.6,
-    "delta": 0.0,
-    "cost_delta": 0.0
-   },
-   {
-    "edge": "argentina__southeast_asia",
-    "commodity": "grain",
-    "before": 3.383731976305064,
-    "after": 3.383731976305064,
-    "delta": 0.0,
-    "cost_delta": 0.0
-   },
-   {
-    "edge": "australia__china",
-    "commodity": "lng",
-    "before": 14.107247078940137,
-    "after": 14.107247078940137,
+    "before": 10.82672620522024,
+    "after": 10.82672620522024,
     "delta": 0.0,
     "cost_delta": 0.0
    }
@@ -211,7 +211,7 @@
    "conclusions": {
     "drew": true,
     "net_drawdown_mt": 24.5566,
-    "gross_drawn_mt": 24.5566,
+    "gross_drawn_mt": 24.556600218291955,
     "authorised_mt": 24.5566,
     "share_of_authorisation_taken": 1.0,
     "monthly_draw_mt": [
@@ -235,11 +235,11 @@
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 37012.568691589564,
-    "cost_authorised": 36643.02967808959,
-    "benefit_of_release": 369.53901349997614,
+    "cost_twin": 50948.24456066694,
+    "cost_authorised": 50578.70554716698,
+    "benefit_of_release": 369.5390134999616,
     "carry_saved": 359.9997560000156,
-    "carry_share_of_benefit": 0.9741860611424695
+    "carry_share_of_benefit": 0.9741860611425078
    },
    "flips_vs_reference": {},
    "shape_correlation": -0.2238097312646724
@@ -273,8 +273,8 @@
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 47489.07401632154,
-    "cost_authorised": 46939.53512482149,
+    "cost_twin": 61454.366146426146,
+    "cost_authorised": 60904.827254926095,
     "benefit_of_release": 549.5388915000512,
     "carry_saved": 539.999633999978,
     "carry_share_of_benefit": 0.9826413423187677
@@ -311,8 +311,8 @@
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 42251.34677539394,
-    "cost_authorised": 41881.807761893906,
+    "cost_twin": 56204.34724196736,
+    "cost_authorised": 55834.80822846733,
     "benefit_of_release": 369.53901350003434,
     "carry_saved": 359.99975599999743,
     "carry_share_of_benefit": 0.9741860611422668
@@ -349,8 +349,8 @@
     "commercial_store_moved": false,
     "unmet_total_twin": 0,
     "unmet_total_authorised": 0,
-    "cost_twin": 42251.34677539394,
-    "cost_authorised": 41701.80788389389,
+    "cost_twin": 56204.34724196736,
+    "cost_authorised": 55654.80835046731,
     "benefit_of_release": 549.5388915000512,
     "carry_saved": 539.9996340000143,
     "carry_share_of_benefit": 0.9826413423188338

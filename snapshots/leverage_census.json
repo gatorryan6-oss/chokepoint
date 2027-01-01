@@ -1,6 +1,6 @@
 {
  "what": "M56(a): every recollection figure perturbed +/-20%, the world re-solved, ranked by what moved. Aims the data hunt. Re-run and RE-AIMED at M64.",
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "world": "data/world.json",
  "factors": [
   0.8,
@@ -13,8 +13,8 @@
  "aim": "M64 re-aim: hormuz_2026_timed stopped going short (0.0000 Mt at M58), which blinded the 41 of 77 recollection leaves that are tranche figures \u2014 they can only move a world that has a gap. Re-aimed at hormuz_2026 (167.5574 Mt unmet; crude short at 10 of 31 tranched nodes, LNG at 4 of 4) and hormuz_closed (411.5392 Mt; crude 25 of 31, LNG 4 of 4, and the only shipped regime with grain short). Ranked on the largest move across all three worlds, each reported separately. Re-derive the table with --survey.",
  "worlds": {
   "baseline": {
-   "bill": 40812.63415200238,
-   "carry": 26192.809453465074,
+   "bill": 53880.9378441424,
+   "carry": 26269.04380049807,
    "saturated": [
     "westridge"
    ],
@@ -22,26 +22,26 @@
    "determinate_prices": 72
   },
   "hormuz_2026": {
-   "bill": 191737.23300558992,
-   "carry": 26143.748733852728,
+   "bill": 203912.36786817992,
+   "carry": 26223.87483721906,
    "saturated": [
     "hormuz",
     "westridge"
    ],
-   "unmet": 219.75056120000016,
+   "unmet": 219.7505612,
    "determinate_prices": 72
   },
   "hormuz_closed": {
-   "bill": 433548.3094472992,
-   "carry": 25996.24591032069,
+   "bill": 444374.78711461596,
+   "carry": 26119.60391386337,
    "saturated": [
     "westridge"
    ],
-   "unmet": 463.73240000000015,
+   "unmet": 463.7324000000001,
    "determinate_prices": 72
   }
  },
- "seconds": 350.6,
+ "seconds": 526.0,
  "leaves": [
   {
    "path": "nodes/27/tranches/lng/1/value",
@@ -60,24 +60,24 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -1160.966820040514,
-      "carry_delta": 82.18217309964166,
-      "worst_price_delta": 39.82964396494441,
+      "bill_delta": -1142.3377886312956,
+      "carry_delta": 82.18217309963802,
+      "worst_price_delta": 38.98386222961108,
       "worst_price_at": "china/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -1160.9668200403103,
+      "bill_delta": -1142.3377886313247,
       "carry_delta": 82.18217309963802,
-      "worst_price_delta": 39.82964396494435,
+      "worst_price_delta": 38.98386222961102,
       "worst_price_at": "china/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 1160.966820040514
+     "moved": 1142.3377886313247
     },
     "x1.2": {
      "baseline": {
@@ -90,31 +90,31 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 482.45119787266594,
-      "carry_delta": 118.08247907404439,
-      "worst_price_delta": 18.173711906388917,
+      "bill_delta": 479.10875414917246,
+      "carry_delta": 97.48683299405457,
+      "worst_price_delta": 19.63735959138893,
       "worst_price_at": "china/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": 482.45119787269505,
-      "carry_delta": 118.08247907404075,
-      "worst_price_delta": 18.173711906388917,
+      "bill_delta": 479.10875414905604,
+      "carry_delta": 97.48683299404729,
+      "worst_price_delta": 19.63735959138893,
       "worst_price_at": "china/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 482.45119787269505
+     "moved": 479.10875414917246
     }
    },
    "unperturbable": false,
-   "leverage": 1160.966820040514,
+   "leverage": 1142.3377886313247,
    "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 1160.966820040514,
-   "leverage_hormuz_closed": 1160.9668200403103
+   "leverage_hormuz_2026": 1142.3377886312956,
+   "leverage_hormuz_closed": 1142.3377886313247
   },
   {
    "path": "nodes/29/tranches/lng/1/value",
@@ -133,24 +133,24 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -822.5718866417883,
-      "carry_delta": 62.306238439676235,
-      "worst_price_delta": 28.04315358666662,
+      "bill_delta": -823.9517525437695,
+      "carry_delta": 62.30623843967987,
+      "worst_price_delta": 29.125798756666654,
       "worst_price_at": "south_korea/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -822.5718866416137,
+      "bill_delta": -823.9517525435658,
       "carry_delta": 62.306238439676235,
-      "worst_price_delta": 28.04315358666662,
+      "worst_price_delta": 29.125798756666654,
       "worst_price_at": "south_korea/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 822.5718866417883
+     "moved": 823.9517525437695
     },
     "x1.2": {
      "baseline": {
@@ -163,31 +163,31 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 278.4376607632148,
-      "carry_delta": 80.65739519368799,
-      "worst_price_delta": 12.33919288011117,
+      "bill_delta": 284.0555672608607,
+      "carry_delta": 80.65739519368435,
+      "worst_price_delta": 14.539741856111107,
       "worst_price_at": "south_korea/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": 278.4376607633312,
-      "carry_delta": 80.65739519368799,
-      "worst_price_delta": 12.339192880111113,
+      "bill_delta": 284.05556726059876,
+      "carry_delta": 80.65739519367708,
+      "worst_price_delta": 14.539741856111107,
       "worst_price_at": "south_korea/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 278.4376607633312
+     "moved": 284.0555672608607
     }
    },
    "unperturbable": false,
-   "leverage": 822.5718866417883,
+   "leverage": 823.9517525437695,
    "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 822.5718866417883,
-   "leverage_hormuz_closed": 822.5718866416137
+   "leverage_hormuz_2026": 823.9517525437695,
+   "leverage_hormuz_closed": 823.9517525435658
   },
   {
    "path": "nodes/26/tranches/lng/1/value",
@@ -206,24 +206,24 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -798.3464424550475,
-      "carry_delta": 71.98555686531836,
-      "worst_price_delta": 43.601241388888866,
+      "bill_delta": -783.4276021557162,
+      "carry_delta": 65.51584002793243,
+      "worst_price_delta": 47.918407222222214,
       "worst_price_at": "india/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -798.3464424547274,
-      "carry_delta": 71.98555686531108,
-      "worst_price_delta": 43.601241388888866,
+      "bill_delta": -783.4276021555415,
+      "carry_delta": 65.51584002793606,
+      "worst_price_delta": 47.918407222222214,
       "worst_price_at": "india/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 798.3464424550475
+     "moved": 783.4276021557162
     },
     "x1.2": {
      "baseline": {
@@ -236,31 +236,31 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 251.04345985379769,
-      "carry_delta": 95.14206681174255,
-      "worst_price_delta": 16.619597500000054,
+      "bill_delta": 251.2630349409883,
+      "carry_delta": 108.94540014507584,
+      "worst_price_delta": 19.378089999999986,
       "worst_price_at": "india/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": 251.0434598539723,
-      "carry_delta": 95.14206681173891,
-      "worst_price_delta": 16.619597500000054,
+      "bill_delta": 251.26303494081367,
+      "carry_delta": 108.94540014506856,
+      "worst_price_delta": 19.378089999999986,
       "worst_price_at": "india/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 251.0434598539723
+     "moved": 251.2630349409883
     }
    },
    "unperturbable": false,
-   "leverage": 798.3464424550475,
+   "leverage": 783.4276021557162,
    "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 798.3464424550475,
-   "leverage_hormuz_closed": 798.3464424547274
+   "leverage_hormuz_2026": 783.4276021557162,
+   "leverage_hormuz_closed": 783.4276021555415
   },
   {
    "path": "nodes/28/tranches/lng/1/value",
@@ -279,24 +279,24 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -590.8132436323212,
-      "carry_delta": 75.21433228694877,
-      "worst_price_delta": 15.852558503123646,
+      "bill_delta": -572.705487016472,
+      "carry_delta": 82.11599895361724,
+      "worst_price_delta": 18.71505528431709,
       "worst_price_at": "japan/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -590.8132436323212,
-      "carry_delta": 75.21433228694877,
-      "worst_price_delta": 15.852558503123646,
+      "bill_delta": -572.7054870163556,
+      "carry_delta": 82.11599895360268,
+      "worst_price_delta": 18.71505528431709,
       "worst_price_at": "japan/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 590.8132436323212
+     "moved": 572.705487016472
     },
     "x1.2": {
      "baseline": {
@@ -309,31 +309,177 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 182.19024967669975,
-      "carry_delta": 74.03752702679412,
-      "worst_price_delta": 7.017891715846815,
+      "bill_delta": 189.50787626978126,
+      "carry_delta": 63.68502702678961,
+      "worst_price_delta": 8.10549867945548,
       "worst_price_at": "japan/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": 182.19024967693258,
-      "carry_delta": 74.03752702678685,
-      "worst_price_delta": 7.017891715846815,
+      "bill_delta": 189.50787626975216,
+      "carry_delta": 63.685027026785974,
+      "worst_price_delta": 8.10549867945548,
       "worst_price_at": "japan/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 182.19024967693258
+     "moved": 189.50787626978126
     }
    },
    "unperturbable": false,
-   "leverage": 590.8132436323212,
+   "leverage": 572.705487016472,
    "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 590.8132436323212,
-   "leverage_hormuz_closed": 590.8132436323212
+   "leverage_hormuz_2026": 572.705487016472,
+   "leverage_hormuz_closed": 572.7054870163556
+  },
+  {
+   "path": "freight/pipeline_per_1000km",
+   "name": "freight.pipeline_per_1000km",
+   "value": 0.6,
+   "note": "UNSOURCED, kept by the human's choice (2027-01-01). Published tariffs (22 to 63 per 1,000 km, staged) repay the pipe and are not the cost of pumping one more tonne; charged, they emptied CPC and Atyra",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
+  },
+  {
+   "path": "freight/overland_per_1000km",
+   "name": "freight.overland_per_1000km",
+   "value": 1.0,
+   "note": "UNSOURCED: no rail tariff was found at M103.",
+   "cases": {
+    "x0.8": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    },
+    "x1.2": {
+     "baseline": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0
+     },
+     "hormuz_2026": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "hormuz_closed": {
+      "bill_delta": 0.0,
+      "carry_delta": 0.0,
+      "worst_price_delta": 0.0,
+      "worst_price_at": null,
+      "prices_lost": [],
+      "new_saturation": [],
+      "unmet_delta": 0.0
+     },
+     "moved": 0.0
+    }
+   },
+   "unperturbable": false,
+   "leverage": 0.0,
+   "leverage_baseline": 0.0,
+   "leverage_hormuz_2026": 0.0,
+   "leverage_hormuz_closed": 0.0
   },
   {
    "path": "nodes/26/tranches/lng/0/share",
@@ -1422,24 +1568,24 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": -2133.190399999905,
+      "bill_delta": -2133.1904000000213,
       "carry_delta": 0.0,
       "worst_price_delta": 60.60200000000003,
-      "worst_price_at": "southeast_asia/lng",
+      "worst_price_at": "india/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": -2133.190399999905,
+      "bill_delta": -2133.1904000000795,
       "carry_delta": 0.0,
-      "worst_price_delta": 60.60200000000003,
-      "worst_price_at": "brazil/lng",
+      "worst_price_delta": 60.602000000000004,
+      "worst_price_at": "india/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 2133.190399999905
+     "moved": 2133.1904000000795
     },
     "x1.2": {
      "baseline": {
@@ -1452,7 +1598,7 @@
       "unmet_delta": 0
      },
      "hormuz_2026": {
-      "bill_delta": 2133.190399999963,
+      "bill_delta": 2133.1904000000504,
       "carry_delta": 0.0,
       "worst_price_delta": 60.601999999999975,
       "worst_price_at": "argentina/lng",
@@ -1461,22 +1607,22 @@
       "unmet_delta": 0.0
      },
      "hormuz_closed": {
-      "bill_delta": 2133.190400000254,
-      "carry_delta": -3.637978807091713e-12,
-      "worst_price_delta": 60.60200000000003,
-      "worst_price_at": "mexico/lng",
+      "bill_delta": 2133.1904000000213,
+      "carry_delta": 0.0,
+      "worst_price_delta": 60.601999999999975,
+      "worst_price_at": "argentina/lng",
       "prices_lost": [],
       "new_saturation": [],
       "unmet_delta": 0.0
      },
-     "moved": 2133.190400000254
+     "moved": 2133.1904000000504
     }
    },
    "unperturbable": false,
-   "leverage": 2133.190400000254,
+   "leverage": 2133.1904000000795,
    "leverage_baseline": 0.0,
-   "leverage_hormuz_2026": 2133.190399999963,
-   "leverage_hormuz_closed": 2133.190400000254
+   "leverage_hormuz_2026": 2133.1904000000504,
+   "leverage_hormuz_closed": 2133.1904000000795
   },
   {
    "members": 2,

@@ -3208,9 +3208,16 @@ def test_the_foresight_backtest_direction_holds():
     # month under both calendars (it took two), and the two plans differ
     # by under a hundredth of a unit. Still zero to every digit that
     # matters; the reserve and unmet demand are identical, asserted below.
-    assert abs(s22["value_of_foresight_cost"] - 0.0065) < 5e-3, (
+    # RE-PINNED at M105 (0.0065 -> 0.8539), traced first as asked: the two
+    # plans differ in WHEN 7.1 Mt-moves of grain travel (Canada to the US
+    # in month 1 or month 3, a few South African and Ukrainian silo
+    # months) and in 1.18 Mt of crude that India's strategic tank takes a
+    # month early. 0.0015% of the bill; nobody short under either calendar
+    # and the reserve identical, asserted below. Freight by cargo made
+    # grain timing dearer, which is all this is.
+    assert abs(s22["value_of_foresight_cost"] - 0.8539) < 5e-2, (
         f"2022's value of foresight is {s22['value_of_foresight_cost']:.4f} "
-        "where M101 measured 0.0065 (0.3876 at M97, 1.5318 "
+        "where M105 measured 0.8539 (0.0065 at M101, 0.3876 at M97, 1.5318 "
         "at M93, 0.0000 at M70, 0.0578 at M59, 0.0000 at M36). Read which flows and silos differ "
         "between the two calendars before touching this pin.")
     for key in ("unmet_mt", "spr_drawn_mt", "peak_draw_month"):
@@ -3425,11 +3432,24 @@ def test_the_implied_fear_extraction_direction_holds():
     hi = shock.solve_hedged(world, [
         {"probability": 0.8, "scenario": None},
         {"probability": 0.2, "scenario": scn}], 3)
-    assert seam(lo, "lng", "japan") < 0.5 and seam(hi, "lng", "japan") < 0.5, (
-        "the hedge has started filling japan's own tanks — the "
-        "national-vs-collective finding (M40) has changed; re-run "
-        "tools/m40_fear.py and re-read the scorecard before believing "
-        "either result")
+    # M105: SCORED BY THE CAP, NOT THE LEVEL (M84's rule, which this test
+    # had not been given). It asserted japan's tank held under 0.5 Mt in
+    # both hedges; on the freight-by-cargo world the p = 0.2 hedge leaves
+    # 0.755 Mt there, and capping the tank at zero costs -7e-11. A tie
+    # re-broken, not an address chosen. The cap is M72's own instrument.
+    sys.path.insert(0, str(ROOT / "tools"))
+    import m72_probe as m72
+    japan = {("japan", "lng", "terminal_tanks"): 0.0}
+    for p in (0.05, 0.2):
+        asm = m72.assemble(world, [None, scn], [1 - p, p], 3)
+        free = m72.solve_real(asm, [1 - p, p], 0.0, None)
+        capped = m72.solve_real(asm, [1 - p, p], 0.0, None, caps=japan)
+        penalty = capped["objective"] - free["objective"]
+        assert abs(penalty) < 1e-6 * free["objective"], (
+            f"capping japan's own tanks at the seam costs {penalty:.4f} "
+            f"at p = {p}: the address has become CHOSEN. That puts M61's "
+            "retirement on trial; re-run tools/m40_fear.py and read it, "
+            "do not re-pin")
     gain = seam(hi, "lng") - seam(lo, "lng")
     # RE-PINNED AT M57 (5.0 -> 4.0). The channel is intact — the gain is
     # 4.87 Mt — but the curve moved along the p axis: M56's double-count
@@ -3627,14 +3647,24 @@ def test_the_implied_fear_extraction_direction_holds():
     # RE-PINNED AT M101 (window -1: 0.15903 -> 0.16470; base 0.09827 ->
     # 0.09944, inside its predicted 0.06 to 0.16). The longer window did
     # not move at all (0.09827), so it sits a hair BELOW the base again.
-    for k, expected in (("window_-1_month", 0.16470),
-                        ("window_+1_month", 0.09827)):
+    #
+    # RE-PINNED AT M105 (window -1: 0.16470 -> 0.07454; window +1: 0.09827
+    # -> 0.07454; base 0.09944 -> 0.07454), on freight by cargo. BOTH
+    # SIDES ARE FLAT NOW: a month shorter or longer leaves the implied
+    # fear where it is, to the digit, which is what M40 first measured and
+    # M57 overturned. DATA_NOTES M57 gave the cause of the overturning as
+    # "no gap for the pre-build to be capped against"; whether that is
+    # what came back is NOT measured here. The rent still moves it
+    # (0.101 / 0.053 at carry +/-20%). The base FELL where row 3 of
+    # snapshots/pre_m105/EXPECTATIONS.md said it would rise: scored wrong.
+    for k, expected in (("window_-1_month", 0.07454),
+                        ("window_+1_month", 0.07454)):
         assert abs(mid(k) - expected) < 5e-3, (
-            f"the implied p under {k} moved to {mid(k):.5f}, where M101 "
+            f"the implied p under {k} moved to {mid(k):.5f}, where M105 "
             f"measured {expected:.5f}. M40's window-INsensitivity was "
             "overturned at M57; if it has come back, or moved again, "
             "read DATA_NOTES M57 before touching this pin.")
-    assert mid("window_-1_month") > base_mid \
+    assert mid("window_-1_month") >= base_mid - 5e-5 \
         and mid("window_+1_month") <= base_mid + 5e-5, (
         "the implied fear no longer falls as the feared event lengthens "
         "— a longer disruption must make the same stock easier to "
@@ -4409,11 +4439,20 @@ def test_the_national_backtest_direction_holds():
     # (18.411). The mandate's dual is never below the rent and never
     # far above it; what the extra 1.16 is (a seasonal freight term is
     # the obvious candidate) is not measured and not claimed.
-    assert deep and all(-0.01 < d - rent < 1.5 for d in deep), (
-        "the deep-empty months stopped pricing at (or just above) the "
-        "full cryo rent — the convenience-yield reading (M48/M54) needs "
-        "revisiting")
-    assert sum(abs(d - rent) < 0.01 for d in deep) >= 3
+    # RE-READ AT M105. The four months read 16.219 / 18.289 / 17.254 /
+    # 17.254: February is 1.035 BELOW the rent and March 1.035 above, so
+    # "never below the rent" is no longer true month by month. Their MEAN
+    # is the rent to the cent, which is the convenience-yield reading
+    # stated properly: over the months the tank sits empty at its legal
+    # minimum, the law costs the rent. The 1.035 that moves between two
+    # months is a seasonal difference in what gas costs to deliver (gas
+    # freight tripled at M105); which lanes it comes from is not measured.
+    assert deep and all(abs(d - rent) < 1.5 for d in deep), (
+        "a deep-empty month prices far from the cryo rent — the "
+        "convenience-yield reading (M48/M54) needs revisiting")
+    assert sum(deep) / len(deep) == pytest.approx(rent, abs=0.01), (
+        "the deep-empty months no longer AVERAGE the cryo rent")
+    assert sum(abs(d - rent) < 0.01 for d in deep) >= 2
     dec = next(x for x in sp["records"] if x["month"] == 12)
     assert not dec["governs"] and dec["mandate_dual"] == 0.0, (
         "December's closing-bound month read as mandate-governed — "
@@ -4972,8 +5011,19 @@ def test_a_national_floor_costs_supply_and_the_identity_holds():
     # The identity below still holds, as 0 == 0, and the supply-cost
     # reading is asserted only when there is a shortage to read it off.
     assert extra > -1e-6, "the national world holds LESS than its floors"
-    assert extra == pytest.approx(unmet, abs=1e-6), (
-        f"extra stock {extra:,.6f} Mt against unmet {unmet:,.6f} Mt. "
+    # RESTATED AT M105: extra stock == demand not served + SUPPLY BROUGHT
+    # FORWARD. On the freight-by-cargo world the floors make the world
+    # hold 0.793 Mt more at the seam and nobody goes short: exactly 0.793
+    # Mt more gas is produced in months 1-2, from wells with room, and the
+    # year's production is unchanged. M62's form was the case where that
+    # term is zero (M86's regime change had already left the wells room).
+    early = sum(sign * r["volume"]
+                for sign, sol in ((1, national), (-1, pooled))
+                for r in sol.period_production
+                if r["commodity"] == "lng" and r["month"] <= 2)
+    assert extra == pytest.approx(unmet + early, abs=1e-6), (
+        f"extra stock {extra:,.6f} Mt against unmet {unmet:,.6f} Mt "
+        f"plus {early:,.6f} Mt produced earlier. "
         "M26's identity says a tonne of stock made available inside a "
         "binding window is a tonne of demand served; backwards, a tonne "
         "forced into a tank nobody wanted it in is a tonne never "
@@ -6148,9 +6198,16 @@ def test_a_risk_averse_branch_price_obeys_the_identity_under_its_weight():
     # is a kink and the two programmes report opposite ends. A wrong WEIGHT
     # would move every price, so at most a couple may differ, and each must
     # lie inside its own measured range.
-    assert checked > 10 and len(differ) <= 2, (
+    # M105: five differ, all grain, each inside its own measured range
+    # (checked below). M94.5 had already measured that every grain price is
+    # a range once months are locked in, so "at most two" was a count of
+    # how many kinks happened to show, not a rule. What a wrong weight
+    # would do is move oil and gas prices, which have no such ranges.
+    assert checked > 10 and all(com == "grain" for _n, com in differ), (
         f"{len(differ)} conditional prices differ from the reweighted "
-        "hedge's — the duals were divided by the wrong weight")
+        f"hedge's, and not all are grain: {sorted(differ)} — the duals "
+        "were divided by the wrong weight")
+    assert len(differ) <= 8
     T = world.periods
     for (node, com), pair in differ.items():
         demand = sum(world.node(node).consumption_in(com, m)
@@ -6243,10 +6300,18 @@ def test_the_risk_scorecard_direction_holds():
     # netted ledger. Whether that 0.69 Mt is the knife edge or a real
     # effect of the split is NOT measured, and is listed as open in
     # BUILDLOG M86.5.
-    assert abs(b["seam_lng"] - b["two_branch_seam_at_p_star"]) < 1.0, (
-        "the three-duration risk-neutral hedge holds a seam more than "
-        "1 Mt from M40's two-branch one at p* — the event mass stopped "
-        "being what the seam responds to")
+    # OFF TRIAL AT M105, and M86.5's open question is answered: the gap is
+    # REAL. Measured on the freight-by-cargo world either side of p*
+    # (two-branch / three-duration, Mt at the seam): 3.88 / 1.10 at 0.9 p*,
+    # 3.88 / 1.21 at 0.98, 4.99 / 1.60 at p*, 5.44 / 1.60 at 1.02, 6.11 /
+    # 2.87 at 1.1, 6.13 / 5.15 at 1.3. A knife edge would close within a
+    # hair of p*; this one is open across the whole neighbourhood. So M74's
+    # "the seam responds to the event MASS, not its split" does not hold on
+    # this world: split over three durations, the same fear stores less,
+    # and reaches the two-future level only near 1.3 p*. Why is not
+    # measured. What stands is M74's denominator rule: a risk-weight row is
+    # compared only with the three-duration neutral row, never with M40's.
+    assert b["seam_lng"] > 0 and b["seam_lng"] < b["two_branch_seam_at_p_star"] + 1.0
 
     ladder = stored["c_ladder"]
     for r0, r1 in zip(ladder, ladder[1:]):
@@ -6294,11 +6359,19 @@ def test_the_risk_scorecard_direction_holds():
         # the six-month future strands nobody (it was 1.54 Mt short), so a
         # quarter weight buys 10.47 Mt, which is M86.5's reading again; a
         # half weight buys 13.09, past foresight of the event itself.
-        if r["l"] >= 0.5:
+        # RE-READ AT M105: by l = 0.75, and the top rung stops short of
+        # the longest duration (13.09 against 15.03). Nothing about the
+        # dread changed; the implied fear fell to 0.0745, under 1 - alpha,
+        # so even at full weight a quarter of the effective weight stays
+        # on the quiet future. The seam is the same staircase in the
+        # weight on each event future it was at M101 (10.47 up to 0.14,
+        # 13.09 from 0.18 to 0.26, 15.03 at 0.33); the rungs slid down it.
+        if r["l"] >= 0.75:
             assert r["seam_lng"] >= fore - 1e-3, (
                 f"at l={r['l']} the seam is {r['seam_lng']:.4f}, under the "
                 f"foresight pre-build {fore:.4f} M60 measured")
-        if r["l"] == 1.0:
+        if r["l"] == 1.0 and r["effective_weights"][0] < 0.01:
+            # only when the whole weight is on the event futures
             assert abs(r["seam_lng"] - worst) < 1e-3
         assert r["tail_identity_residual"] < 1e-6
 
@@ -6554,34 +6627,35 @@ def test_the_lng_slack_is_the_sourced_spare_and_nothing_else():
             assert c["basis"] in ("observed_peak", "nominal"), (nid, country)
 
 
-def test_the_m101_round_record_still_describes_this_world():
-    """THE M64 LESSON, applied to the round's own record. `hardening_m101.json`
-    stores each headline's value after the M101 round. If a later round
-    moves a scorecard and nobody re-runs `tools/m101_rerun.py`, the record
+def test_the_m105_round_record_still_describes_this_world():
+    """THE M64 LESSON, applied to the round's own record. `hardening_m105.json`
+    stores each headline's value after the M105 round. If a later round
+    moves a scorecard and nobody re-runs `tools/m105_rerun.py`, the record
     would go stale in place. It solves nothing, so this is cheap: every
     stored "after" must equal what the live scorecard says now.
 
-    (M84's, M86's and M93's records are history and live in snapshots/pre_m86/,
-    pre_m93/ and pre_m101/, as their own tests said they should.)
+    (M84's, M86's, M93's and M101's records are history and live in
+    snapshots/pre_m86/, pre_m93/, pre_m101/ and pre_m105/, as their own
+    tests said they should.)
 
     If this fires after a NEW data round, that is expected: archive this
     record under the new round's folder and point this test at the new one.
     Do not regenerate it to make it pass.
     """
     sys.path.insert(0, str(ROOT / "tools"))
-    import m101_rerun
-    stored = json.loads((ROOT / "snapshots" / "hardening_m101.json")
+    import m105_rerun
+    stored = json.loads((ROOT / "snapshots" / "hardening_m105.json")
                         .read_text(encoding="utf-8"))
     by_name = {r["headline"]: r for r in stored["rows"]}
-    for name, fname, read, _prediction, _test in m101_rerun.ROWS:
+    for name, fname, read, _prediction, _test in m105_rerun.ROWS:
         live = read(json.loads((ROOT / "snapshots" / fname)
                                .read_text(encoding="utf-8")))
         assert by_name[name]["after"] == pytest.approx(live, rel=1e-9, abs=1e-12), (
-            f"hardening_m101.json says {name!r} is {by_name[name]['after']} "
+            f"hardening_m105.json says {name!r} is {by_name[name]['after']} "
             f"but snapshots/{fname} now says {live}")
-    assert stored["wrong"] == m101_rerun.KNOWN_WRONG, (
-        "the M101 record's score changed; the rows that missed their "
-        f"prediction were {m101_rerun.KNOWN_WRONG}")
+    assert stored["wrong"] == m105_rerun.KNOWN_WRONG, (
+        "the M105 record's score changed; the rows that missed their "
+        f"prediction were {m105_rerun.KNOWN_WRONG}")
 
 
 def test_the_holder_probe_record_still_describes_this_world():
@@ -6614,7 +6688,10 @@ def test_the_holder_probe_record_still_describes_this_world():
     # M97: one cargo costs 0.003 where it was free, and the feared event now
     # leaves people short (8.33 Mt), so the stock a floor adds or displaces
     # shows up there, tonne for tonne. It used to be 0 on both sides.
-    assert floors["sbl_one_cargo"]["cost_against_pooled_twin"] < 0.01
+    # M105: 0.003 -> 0.039 (the bound was 0.01). A floor is a restriction
+    # and its cost here is freight; gas freight tripled. Still under a
+    # millionth of the bill.
+    assert floors["sbl_one_cargo"]["cost_against_pooled_twin"] < 0.1
     assert 0 < floors["observed"]["cost_against_pooled_twin"] < 20
     for r in floors.values():
         assert r["extra_event_unmet_mt"] == pytest.approx(
@@ -6627,7 +6704,11 @@ def test_the_holder_probe_record_still_describes_this_world():
     # strands 11.4 Mt under foresight, where M86.5's world had none to strand.
     # M101: 5 -> 4. Prediction 4 asked for more than 5 Mt stranded by the
     # strict lane rule; with the missing pipes in it strands 4.50.
-    assert rec["held"] == 4 and rec["scored"] == 8
+    # M105: 4 -> 3. Prediction 5 compares stranded tonnes under two rule
+    # strengths, and the strict lane rule strands nobody again (it costs
+    # 472, of which 307 is relay charges). The record itself calls the
+    # prediction void on such a world (M85's rule 2); the count follows.
+    assert rec["held"] == 3 and rec["scored"] == 8
 
 
 def test_the_exposure_probe_record_still_describes_this_world():

@@ -652,12 +652,20 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # undisturbed world (the frozen stock no longer held all year);
     # freight +1.93 (1.3 Mt of US LNG displaces Qatari in the annual
     # mix). Prices did not move at all.
-    assert bill["freight_before"] == pytest.approx(14619.8, abs=0.1)  # M101: was 14498.3 before the pipes and the canal tolls
-    assert bill["freight_after"] == pytest.approx(14800.4, abs=0.1)  # M101: was 14917.3
+    assert bill["freight_before"] == pytest.approx(27611.9, abs=0.1)  # M105: was 14619.8 at one freight rate for every cargo; sourced rates are 1.6 (oil), 2.6 (grain) and 3.0 (gas) times it
+    assert bill["freight_after"] == pytest.approx(28047.6, abs=0.1)  # M105: was 14800.4; closing Suez now adds 435.7 of freight (was 180.6): the grain that detours pays 2.6 times the old rate
     # M98: the README's picture caption quotes this change, and had said
     # 1.1% for two data rounds after it stopped being true.
+    # M105: compared with the scenario FILE the picture loads, which also
+    # shuts the SUMED pipe. This test's own shock shuts the canal only; the
+    # two rounded alike until M105 (0.8% here, 0.9% in the picture).
+    import json as _json
+    pictured = client.post("/api/shock", json={"modifications": _json.loads(
+        (ROOT / "scenarios" / "suez_closed.json").read_text(
+            encoding="utf-8"))["modifications"]}).get_json()["vm"]
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert f"the bill up {bill['pct']:.1f}%" in readme, (
+    assert (f"the bill up {pictured['report']['bill']['pct']:.1f}%"
+            in readme), (
         "re-run tools/make_screenshots.py and update the Suez caption")
     # the freight percentage is the honest number — the rent dilutes pct
     assert bill["freight_pct"] > bill["pct"], (
@@ -682,7 +690,7 @@ def test_the_bill_can_be_taken_apart_into_rent_and_freight(client):
     # invariant.
     # RE-PINNED at M86.5 (2.98 -> 3.09): the same detour on a smaller
     # freight half (12,290 against 12,656) after the netted LNG ledger.
-    assert bill["freight_pct"] == pytest.approx(1.24, abs=0.05)  # M101: was 2.89; with the toll charged, little crude used the canal to begin with
+    assert bill["freight_pct"] == pytest.approx(1.58, abs=0.05)  # M105: was 1.24; the grain that detours round Africa pays 2.6 times the old freight
 
 
 def test_the_2022_backtest_loads_from_the_picker(client):
@@ -737,11 +745,11 @@ def test_the_2022_backtest_loads_from_the_picker(client):
     # -174.1 on the undisturbed world plus the squeeze costing 7.8 less
     # on a world whose European tanks may now swing. The 29.2 Mt Asian
     # LNG shortage stands: cycling Europe's 2.04 Mt does not feed Asia.
-    assert vm["report"]["bill"]["after"] == pytest.approx(45556.3, abs=0.1)  # M101: was 45431.0 before the pipes and the canal tolls
+    assert vm["report"]["bill"]["after"] == pytest.approx(59256.6, abs=0.1)  # M105: was 45556.3 before freight by cargo (the ordinary bill rose 13,068 with it)
     b = vm["report"]["bill"]
     # M98: the undisturbed world has ONE freight figure, whichever shock it
     # is compared with (the Suez test pins the same number).
-    assert b["freight_before"] == pytest.approx(14619.8, abs=0.1)
+    assert b["freight_before"] == pytest.approx(27611.9, abs=0.1)  # M105: freight by cargo
     assert b["freight_after"] == pytest.approx(
         b["after"] - b["carrying_charge"], abs=0.15), (
         "the bill no longer decomposes into freight + rent")
@@ -775,7 +783,12 @@ def test_the_node_panel_carries_the_tranche_composition(client):
     # 29.6 to 13.6 Mt on the netted LNG ledger (predicted before the
     # run), and japan's slice of it fell with it. Core fed, switchable
     # dropped - the composition story is unchanged.
-    assert switch["unmet"] == pytest.approx(2.35, abs=0.2)
+    # RE-PINNED at M105 (2.35 -> 3.18). The whole shed is 13.5606 Mt
+    # before and after, to the fourth decimal; it is shared among four
+    # switchable slices that all stop at the same price, so WHO sheds is
+    # decided by freight, and gas freight tripled. Core fed, switchable
+    # dropped: unchanged.
+    assert switch["unmet"] == pytest.approx(3.18, abs=0.2)
     assert switch["value"] < core["value"], (
         "the panel's tranche rows must arrive in canonical descending-"
         "value order — the captive core first")
@@ -1363,8 +1376,13 @@ def test_the_mandate_reaches_the_store_panel(client):
     assert len(by_month) == 12
     assert by_month[2]["binds"], "month 2 must bind (the tank sits at " \
         "the legal minimum)"
-    assert by_month[2]["shadow_price"] == pytest.approx(17.25, abs=0.01), (
-        "the attributed shadow price in a deep-empty month is the full "
+    # M105: the months the tank sits empty at its minimum AVERAGE the
+    # monthly cryo rent (17.25); February alone reads 16.22 and March
+    # 18.29. See test_the_national_backtest_direction_holds.
+    deep = [by_month[m]["shadow_price"] for m in (2, 3, 4, 5)]
+    assert all(by_month[m]["binds"] for m in (2, 3, 4, 5))
+    assert sum(deep) / 4 == pytest.approx(17.25, abs=0.01), (
+        "the attributed shadow price over the deep-empty months is the "
         "monthly cryo rent — the M48 convenience-yield reading")
     assert not by_month[12]["binds"], (
         "December is the year-end closing bound's month; the mandate "

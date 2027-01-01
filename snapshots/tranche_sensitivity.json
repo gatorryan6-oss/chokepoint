@@ -8,7 +8,7 @@
    "scenarios/europe_2022_gas.json"
   ],
   "flip_tolerance_mt": 0.5,
-  "seconds": 8.6
+  "seconds": 10.4
  },
  "reference_conclusions": {
   "lng_through_hormuz": 0,
@@ -581,10 +581,10 @@
   {
    "severity": 0.0,
    "lng_premium_per_tonne": 0.0,
-   "qatar_lng_sold": 56.6,
-   "lng_through_hormuz": 62.2,
+   "qatar_lng_sold": 53.9,
+   "lng_through_hormuz": 59.5,
    "lng_unmet_by_tranche": {},
-   "total_cost": 14451.6004
+   "total_cost": 27413.9804
   },
   {
    "severity": 1.0,
@@ -592,7 +592,7 @@
    "qatar_lng_sold": 29.6,
    "lng_through_hormuz": 35.2,
    "lng_unmet_by_tranche": {},
-   "total_cost": 24397.503
+   "total_cost": 37713.0715
   },
   {
    "severity": 2.0,
@@ -600,7 +600,7 @@
    "qatar_lng_sold": 29.6,
    "lng_through_hormuz": 35.2,
    "lng_unmet_by_tranche": {},
-   "total_cost": 32926.5834
+   "total_cost": 46277.2201
   },
   {
    "severity": 2.5,
@@ -608,7 +608,7 @@
    "qatar_lng_sold": 29.6,
    "lng_through_hormuz": 35.2,
    "lng_unmet_by_tranche": {},
-   "total_cost": 37191.1236
+   "total_cost": 50541.7604
   },
   {
    "severity": 3.0,
@@ -618,7 +618,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 40849.7693
+   "total_cost": 53646.6654
   },
   {
    "severity": 3.5,
@@ -628,7 +628,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 43280.9756
+   "total_cost": 56077.8717
   },
   {
    "severity": 4.0,
@@ -638,7 +638,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 45712.1819
+   "total_cost": 58509.078
   },
   {
    "severity": 4.5,
@@ -648,7 +648,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 48143.3882
+   "total_cost": 60940.2843
   },
   {
    "severity": 5.0,
@@ -658,7 +658,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 50574.5945
+   "total_cost": 63371.4906
   },
   {
    "severity": 5.5,
@@ -668,7 +668,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 53005.8008
+   "total_cost": 65802.6969
   },
   {
    "severity": 6.0,
@@ -678,7 +678,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 55437.0071
+   "total_cost": 68233.9032
   },
   {
    "severity": 7.0,
@@ -688,7 +688,7 @@
    "lng_unmet_by_tranche": {
     "switchable": 35.2
    },
-   "total_cost": 60299.4197
+   "total_cost": 73096.3158
   }
  ]
 }

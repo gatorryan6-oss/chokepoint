@@ -9,7 +9,7 @@
   ],
   "sweep": {
    "announced_1": {
-    "cost": 43124.7334,
+    "cost": 56589.0271,
     "unmet_mt": 0,
     "unmet_by_commodity": {
      "crude_oil": 0,
@@ -22,13 +22,13 @@
     "spr_draw_by_month": {
      "3": 15.3792,
      "4": 15.3792,
-     "5": 15.3357,
-     "6": 13.0122
+     "5": 15.3792,
+     "6": 12.9687
     },
     "months_short": []
    },
    "announced_2": {
-    "cost": 54818.9954,
+    "cost": 67984.3792,
     "unmet_mt": 21.2759,
     "unmet_by_commodity": {
      "crude_oil": 13.5333,
@@ -39,10 +39,10 @@
     "release_erases_mt": 23.4652,
     "prebuild_before_window_mt": 27.302,
     "spr_draw_by_month": {
-     "3": 13.0122,
-     "4": 12.1775,
-     "5": 11.5509,
-     "6": 8.8326
+     "3": 12.9687,
+     "4": 11.8879,
+     "5": 11.8879,
+     "6": 8.8286
     },
     "months_short": [
      3,
@@ -52,7 +52,7 @@
     ]
    },
    "announced_3": {
-    "cost": 73648.0534,
+    "cost": 86510.7422,
     "unmet_mt": 48.5779,
     "unmet_by_commodity": {
      "crude_oil": 38.0517,
@@ -63,10 +63,10 @@
     "release_erases_mt": 23.4652,
     "prebuild_before_window_mt": 0.0,
     "spr_draw_by_month": {
-     "3": 8.7773,
-     "4": 7.4185,
-     "5": 4.2583,
-     "6": 3.0111
+     "3": 8.5809,
+     "4": 7.4945,
+     "5": 6.2457,
+     "6": 1.1441
     },
     "months_short": [
      3,
@@ -78,7 +78,7 @@
   },
   "headline": {
    "value_of_foresight_unmet_mt": 48.5779,
-   "value_of_foresight_cost": 30523.32,
+   "value_of_foresight_cost": 29921.7151,
    "authorised_mt": 23.4652,
    "release_identity_residual_by_a": {
     "announced_1": 0.0,
@@ -95,7 +95,7 @@
  },
  "spr_2022": {
   "foresight": {
-   "cost": 41791.8078,
+   "cost": 55744.8083,
    "unmet_mt": 0,
    "spr_drawn_mt": 24.5566,
    "share_of_authorisation": 1.0,
@@ -105,7 +105,7 @@
    "peak_draw_month": 3
   },
   "announced_3_sourced": {
-   "cost": 41791.8143,
+   "cost": 55745.6622,
    "unmet_mt": 0,
    "spr_drawn_mt": 24.5566,
    "share_of_authorisation": 1.0,
@@ -114,7 +114,7 @@
    },
    "peak_draw_month": 3
   },
-  "value_of_foresight_cost": 0.0065,
+  "value_of_foresight_cost": 0.8539,
   "expectation_stated_in_advance": "the early-dump stands under surprise \u2014 it was carry-driven (M25: no monthly price step covers 1.83/t-month) and surprise does not change the carry. Peak month and share are recorded either way; a move is a finding."
  },
  "sensitivity": {

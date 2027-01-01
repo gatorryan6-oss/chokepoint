@@ -506,6 +506,15 @@ def premium_foresight(world, scn, free=None):
     # already (1.54 Mt since M97), and that is not ownership's doing.
     already = sum(s["volume"] for s in free.shortages)
     unmet = sum(s["volume"] for s in nat.shortages) - already
+    # M105: AND WHAT THE WELLS BROUGHT FORWARD. A tonne forced into a tank
+    # before the seam comes either out of somebody's consumption or out of
+    # a well with room, produced earlier than the pool would have. Until
+    # M105 the second term was zero on every world measured.
+    def _early(sol):
+        return sum(r["volume"] for r in sol.period_production
+                   if r["commodity"] == "lng"
+                   and r["month"] <= BRANCH_MONTH - 1)
+    early = _early(nat) - _early(free)
     d = decompose(shocked, nat, free)
     return {
         "what": ("THE HEADLINE. The foresight world's own seam total, "
@@ -528,7 +537,8 @@ def premium_foresight(world, scn, free=None):
             "extra_seam_stock_mt": extra,
             "unmet_mt": unmet,
             "unmet_already_in_the_pooled_world_mt": already,
-            "identity_gap_mt": abs(extra - unmet),
+            "produced_earlier_mt": early,
+            "identity_gap_mt": abs(extra - unmet - early),
             "statement": (
                 "EXTRA STOCK HELD == DEMAND NOT SERVED, tonne for tonne. "
                 "M26 measured that each storage channel erases exactly "
@@ -732,8 +742,10 @@ def main(argv=None):
                   f"{ind['identity_gap_mt']:.2e} Mt, priced at "
                   f"{ind['price_per_tonne']:.2f}/t")
         else:
-            print(f"    IDENTITY: extra stock == demand not served holds "
-                  f"as 0 == 0 (gap {ind['identity_gap_mt']:.2e} Mt)")
+            print(f"    IDENTITY: extra stock == demand not served + "
+                  f"supply produced earlier "
+                  f"({ind['produced_earlier_mt']:.4f} Mt), gap "
+                  f"{ind['identity_gap_mt']:.2e} Mt")
         cap = f["caps"]
         print(f"    a FIXED-total twin is infeasible "
               f"({cap['blocked_by']}), so this premium is a LOWER BOUND:")
@@ -815,9 +827,11 @@ def main(argv=None):
             f"demand goes unmet (extra unmet {ind['unmet_mt']:.4f} Mt on "
             f"the {ind['unmet_already_in_the_pooled_world_mt']:.4f} the "
             "pooled world already leaves, extra stock "
-            f"held {ind['extra_seam_stock_mt']:.4f} Mt, so M62's "
-            "extra-stock-equals-demand-not-served identity holds only as "
-            "0 == 0). The premium splits into carry "
+            f"held {ind['extra_seam_stock_mt']:.4f} Mt, of which "
+            f"{ind['produced_earlier_mt']:.4f} Mt is gas produced earlier "
+            "from wells with room: extra stock == demand not served + "
+            "supply brought forward, gap "
+            f"{ind['identity_gap_mt']:.1e} Mt). The premium splits into carry "
             f"{f['carry_component']:+,.2f}, freight "
             f"{f['freight_component']:+,.2f} and relay "
             f"{f['relay_component']:+,.2f}. Until M86.5 this headline "

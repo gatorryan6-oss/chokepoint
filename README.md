@@ -22,7 +22,7 @@ merely *fear* a closure at some probability. It re-solves and reports
 the difference: what reroutes, whose costs rise, who goes short, which
 chokepoint fills up next.
 
-![The same world with the Suez Canal closed: Suez marked SHUT in red, emptied lanes dotted, the bill up 0.3%](docs/img/atlas-suez-closed.png)
+![The same world with the Suez Canal closed: Suez marked SHUT in red, emptied lanes dotted, the bill up 0.9%](docs/img/atlas-suez-closed.png)
 
 Think of it as fault injection at planetary scale.
 
@@ -149,7 +149,7 @@ test fails if this page and those files ever disagree.
   believing it will end a month too late does, and both leave people
   short. The ratio has moved with every correction to the oil data (18 to
   1, then 2 to 1), so read it as a direction, not a constant.
-- **The observed winter stock implies a fear of about 9.9%.** That is
+- **The observed winter stock implies a fear of about 7.5%.** That is
   the probability of disruption at which a hedging planner holds, across
   the world, the winter LNG stock Japan was observed to hold. It is an
   implied volatility, not a hazard
@@ -157,10 +157,10 @@ test fails if this page and those files ever disagree.
   aversion: the two are provably the same number relabelled.
 - **A planner who dreads the tail stocks up for the worst case it can
   see.** Give the same planner three possible durations and a quarter
-  weight on the worst outcomes, and it stores 10.5 Mt of LNG, most of the
-  11.6 that perfect foresight of the event itself stores; at a half weight
-  it stores more than that. At full weight it stores 15.0,
-  which is what foresight of the longest duration would have stored.
+  weight on the worst outcomes, and it stores 8.0 Mt of LNG, about two
+  thirds of the 11.6 that perfect foresight of the event itself stores; at
+  a half weight it stores 10.5, and at three quarters and above 13.1,
+  which is more than that foresight does.
 - **Letting each nation hold its own reserve costs about 0.1% of the
   bill.** On the current data the cost is tank rent and freight, and
   nobody extra goes short. An earlier dataset, whose LNG supply and demand
@@ -173,7 +173,7 @@ Twice this project published an explanation for why the model leaves
 Japan's tanks empty before a feared disruption: a cost-minimising world
 planner pools its precaution in whichever tank is cheapest. That
 explanation was **withdrawn**. Forcing stock into Japan's tanks costs
-exactly nothing up to a few million tonnes, and about three thousandths
+exactly nothing up to a few million tonnes, and about a hundredth
 of one percent of the bill at the level Japan was observed to hold, so
 the location was never a real choice. It was the solver's tie-break. The quantity of precaution is a real result; its
 address is not, under any fear, any risk weight, or any rule about

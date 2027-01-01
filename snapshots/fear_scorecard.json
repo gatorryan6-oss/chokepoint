@@ -10,8 +10,7 @@
  "japan_extraction": {
   "verdict": "FLAT AT ZERO \u2014 no disruption probability prices japan's own tanks (see the curve's japan column)",
   "foresight_japan_path": [
-   2.46,
-   0.09,
+   1.37,
    0.0,
    0.0,
    0.0,
@@ -20,17 +19,16 @@
    0.0,
    0.0,
    0.0,
-   2.52,
+   0.0,
+   3.25,
    5.31
   ],
   "foresight_japan_unmet_mt": 0,
   "foresight_seam_by_node": {
    "argentina": 0.052,
    "brazil": 0.497,
-   "china": 7.716,
-   "europe_med": 0.567,
+   "china": 8.371,
    "india": 1.605,
-   "japan": 0.088,
    "south_korea": 1.097
   },
   "why": "even p=1 drains japan by February and parks the pre-build in other nations' spare tanks; no p can close what p=1 leaves open. THE CAUSE M40 GAVE FOR THIS WAS WITHDRAWN AT M61: 'a world planner insures collectively at the cheapest tank' describes a choice the planner does not make \u2014 pinning japan to the observed level costs EXACTLY 0.0 (M60), so the location is M3.5's tie-break's and not an economic result. The observation stands; the explanation is retired. See shock.verify_locations."
@@ -48,108 +46,107 @@
     0.001,
     1.0973,
     0.0,
-    1263.5601,
+    1276.2893,
     48.5779
    ],
    [
     0.002,
     1.0973,
     0.0,
-    1263.5601,
+    1276.2893,
     48.5779
    ],
    [
     0.005,
     1.0973,
     0.0,
-    1274.2561,
-    37.882
+    1284.371,
+    40.4962
    ],
    [
     0.01,
     1.0973,
     0.0,
-    1282.4006,
-    29.7375
+    1290.5809,
+    34.2863
    ],
    [
     0.02,
     1.0973,
     0.0,
-    1301.6118,
-    10.5263
+    1299.0561,
+    25.8111
    ],
    [
     0.05,
     1.0973,
     0.0,
-    1301.6118,
+    1314.341,
     10.5263
    ],
    [
     0.1,
-    4.837,
-    0.0,
-    1310.7112,
-    1.4269
+    7.7974,
+    0.5794,
+    1321.0411,
+    3.8262
    ],
    [
     0.2,
-    7.7805,
-    0.0,
-    1312.1381,
+    9.2734,
+    0.7554,
+    1324.8673,
     0
    ],
    [
     0.3,
-    9.2734,
-    0.0,
-    1312.1381,
+    10.45,
+    0.2568,
+    1324.8673,
     0
    ],
    [
     0.5,
-    11.6235,
-    0.0,
-    1312.1381,
+    10.4734,
+    0.2568,
+    1324.8673,
     0
    ]
   ]
  },
  "implied_p_interval": [
-  0.09941,
-  0.09946
+  0.07451,
+  0.07456
  ],
- "implied_p_midpoint": 0.09944,
+ "implied_p_midpoint": 0.07454,
  "plateau_identity": {
-  "lng_plateau_mt": 11.624,
-  "lng_seam_gain_mt": 10.526,
+  "lng_plateau_mt": 10.473,
+  "lng_seam_gain_mt": 9.376,
   "all_seam_gain_mt": 48.578,
-  "crude_grain_share_mt": 38.052,
+  "crude_grain_share_mt": 39.202,
   "unmet_erased_mt": 48.578,
   "statement": "the ALL-COMMODITY seam gain equals the unmet erased, tonne for tonne \u2014 M26's identity on the fear axis, and the total is M36's value-of-foresight pre-build wearing probability. The decomposition is the finding: the cheap-carry crude channel (M26's SPR-headroom figure) prices in at p ~ 0.005, long before a single LNG tonne is stored \u2014 the fear threshold is per-commodity, ordered by the rent on the tank."
  },
  "target_robustness": {
   "target_halved": [
-   0.05947,
-   0.05952
+   0.06499,
+   0.06504
   ],
   "target_doubled": [
-   0.31777,
-   0.31797
+   0.24902,
+   0.24912
   ]
  },
  "rescore_at_implied_p": {
-  "world_seam_mt": 4.837,
+  "world_seam_mt": 4.986,
   "japan_seam_mt": 0.0,
   "observed_japan_end_feb_mt": 4.803,
   "where_the_fear_sits": {
    "argentina": 0.05,
-   "europe_nw": 1.205,
-   "india": 1.002,
+   "europe_nw": 1.892,
+   "india": 1.605,
    "mexico": 0.017,
    "south_korea": 1.097,
-   "southeast_asia": 1.141,
    "united_kingdom": 0.325
   },
   "divergence_verdict": "the QUANTITY of fear-priced stock is reproduced at the implied p; the LOCATION is not \u2014 japan's own tanks stay near empty while the hedge holds other nations'. The M32 divergence stands for japan and moves to the world's ledger.",
@@ -162,40 +159,40 @@
   "rolling_fear_gap": "once the branch resolves quiet, the model retires its fear for the year and the tanks dump \u2014 reality rolls the fear forward month after month. A one-branch model holds through the SHARED months only; the observed March level needs next month's fear, which is rolling-horizon territory, recorded as out of scope."
  },
  "insurance_table": {
-  "p": 0.09944,
-  "hedged_no_event": 41284.38,
-  "hedged_event": 43730.79,
-  "fearless_no_event": 40812.63,
-  "fearless_event_solve_surprise": 73648.05,
-  "premium_paid_in_quiet_years": 471.74,
-  "loss_avoided_in_the_loud_one": 29917.27,
-  "break_even_p": 0.01552,
-  "unmet_hedged_event_mt": 1.427,
+  "p": 0.07454,
+  "hedged_no_event": 54390.46,
+  "hedged_event": 57985.94,
+  "fearless_no_event": 53880.94,
+  "fearless_event_solve_surprise": 86510.74,
+  "premium_paid_in_quiet_years": 509.53,
+  "loss_avoided_in_the_loud_one": 28524.8,
+  "break_even_p": 0.01755,
+  "unmet_hedged_event_mt": 6.637,
   "unmet_fearless_event_mt": 48.578
  },
  "sensitivity": {
   "lng_carry_+20%": {
    "implied_p_interval": [
-    0.12363,
-    0.12373
+    0.10068,
+    0.10078
    ]
   },
   "lng_carry_-20%": {
    "implied_p_interval": [
-    0.07422,
-    0.07427
+    0.05293,
+    0.05298
    ]
   },
   "window_-1_month": {
    "implied_p_interval": [
-    0.16465,
-    0.16475
+    0.07451,
+    0.07456
    ]
   },
   "window_+1_month": {
    "implied_p_interval": [
-    0.09824,
-    0.09829
+    0.07451,
+    0.07456
    ]
   }
  }

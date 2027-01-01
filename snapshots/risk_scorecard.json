@@ -15,7 +15,7 @@
   ],
   "branch_month": 3,
   "alpha": 0.9,
-  "p_star": 0.09944,
+  "p_star": 0.07454,
   "target_mt": 4.803,
   "split": "equal thirds of the event mass"
  },
@@ -62,75 +62,75 @@
   "rows": [
    {
     "l": 0.1,
-    "p_prime": 0.18893600000000005,
-    "cvar_objective": 41712.29928030961,
-    "plain_at_p_prime": 41712.299280309715,
-    "relative_gap": 2.4420472703755404e-15,
-    "seam_gap": 0.0,
-    "w_event": 0.18893600000000005
+    "p_prime": 0.14162600000000003,
+    "cvar_objective": 54854.15960858214,
+    "plain_at_p_prime": 54854.15960858303,
+    "relative_gap": 1.6314948454784633e-14,
+    "seam_gap": 4.986251411764897e-10,
+    "w_event": 0.141626
    },
    {
     "l": 0.25,
-    "p_prime": 0.32318,
-    "cvar_objective": 41964.965019202486,
-    "plain_at_p_prime": 41964.96501920282,
-    "relative_gap": 7.975558900127389e-15,
-    "seam_gap": 1.7763568394002505e-15,
-    "w_event": 0.32318
+    "p_prime": 0.24225500000000003,
+    "cvar_objective": 55066.4617402658,
+    "plain_at_p_prime": 55066.46174026584,
+    "relative_gap": 7.927828356035175e-16,
+    "seam_gap": 0.0,
+    "w_event": 0.242255
    },
    {
     "l": 0.5,
-    "p_prime": 0.5469200000000001,
-    "cvar_objective": 42353.16577682842,
-    "plain_at_p_prime": 42353.165776828406,
-    "relative_gap": 3.4358506528284754e-16,
-    "seam_gap": 0.0,
-    "w_event": 0.5469200000000001
+    "p_prime": 0.40997000000000006,
+    "cvar_objective": 55408.97610946172,
+    "plain_at_p_prime": 55408.976109461546,
+    "relative_gap": 3.151528777493217e-15,
+    "seam_gap": 1.7763568394002505e-15,
+    "w_event": 0.40997000000000006
    },
    {
     "l": 0.75,
-    "p_prime": 0.7706600000000002,
-    "cvar_objective": 42734.84030470319,
-    "plain_at_p_prime": 42734.84030470314,
-    "relative_gap": 1.1918075026403865e-15,
-    "seam_gap": 1.7763568394002505e-15,
-    "w_event": 0.7706600000000002
+    "p_prime": 0.5776850000000001,
+    "cvar_objective": 55749.888173223095,
+    "plain_at_p_prime": 55749.88817322295,
+    "relative_gap": 2.6102142453007172e-15,
+    "seam_gap": 1.7221282178070396e-09,
+    "w_event": 0.577685
    },
    {
     "l": 0.9,
-    "p_prime": 0.9049040000000004,
-    "cvar_objective": 42963.09300639636,
-    "plain_at_p_prime": 42963.09300639646,
-    "relative_gap": 2.3709514252943163e-15,
+    "p_prime": 0.6783140000000002,
+    "cvar_objective": 55950.90998066187,
+    "plain_at_p_prime": 55950.90998066213,
+    "relative_gap": 4.681505165887984e-15,
     "seam_gap": 0.0,
-    "w_event": 0.9049040000000003
+    "w_event": 0.6783140000000001
    }
   ],
-  "worst_relative_gap": 7.975558900127389e-15,
-  "worst_seam_gap": 1.7763568394002505e-15
+  "worst_relative_gap": 1.6314948454784633e-14,
+  "worst_seam_gap": 1.7221282178070396e-09
  },
  "b_neutral_row": {
-  "objective": 41815.04566050673,
-  "expected": 41815.04566050673,
-  "cvar": 46834.20597172606,
+  "objective": 54916.19554330345,
+  "expected": 54916.19554330345,
+  "cvar": 60174.248313494165,
   "eta": null,
   "realized": [
-   41257.36118148181,
-   42845.282368486725,
-   43977.13748524375,
-   53774.41667817749
+   54331.96745772597,
+   56371.17656885803,
+   58816.28096590831,
+   71321.78340469088
   ],
   "unmet": [
    0,
    0,
-   2.383015572733621,
-   21.16612918010937
+   9.88373842202124,
+   28.66685202939703
   ],
   "effective_weights": [
-   0.90056,
-   0.033146666666666665,
-   0.033146666666666665,
-   0.033146666666666665
+   0.92546,
+   0.024846666666666663,
+   0.024846666666666663,
+   0.024846666666666663
   ],
   "tail_weights": [
    0.0,
@@ -138,271 +138,263 @@
    0.0,
    0.0
   ],
-  "seam_lng": 3.880866455919965,
-  "seam_all": 1309.755044272955,
+  "seam_lng": 1.5972852732989964,
+  "seam_all": 1314.9835242097765,
   "seam_by_node": {
-   "argentina": 0.05,
-   "europe_nw": 0.64,
-   "india": 1.533,
-   "mexico": 0.017,
-   "south_korea": 1.097,
-   "southeast_asia": 0.543
+   "india": 0.5,
+   "south_korea": 1.097
   },
   "japan_seam": 0.0,
-  "two_branch_seam_at_p_star": 4.837
+  "two_branch_seam_at_p_star": 4.986
  },
  "c_ladder": [
   {
-   "objective": 42286.98482425784,
-   "expected": 41831.53825654625,
-   "cvar": 46386.003933656415,
-   "eta": 33978.75483239737,
+   "objective": 55295.9155304306,
+   "expected": 54942.36322370441,
+   "cvar": 58477.88629098141,
+   "eta": 44999.6272457976,
    "realized": [
-    41325.48651464512,
-    42690.64017020032,
-    43381.98024052223,
-    53170.8868575027
+    54549.5273273403,
+    56121.05497035186,
+    56856.54936150617,
+    66481.38399698782
    ],
    "unmet": [
     0,
     0,
     0,
-    18.783113607375753
+    18.783113607375768
    ],
    "effective_weights": [
-    0.811064,
-    0.06297866666666667,
-    0.06297866666666667,
-    0.06297866666666667
+    0.858374,
+    0.04720866666666666,
+    0.04720866666666666,
+    0.04720866666666666
    ],
    "tail_weights": [
-    0.005599999999999911,
-    0.3314666666666667,
-    0.3314666666666667,
-    0.3314666666666667
+    0.25459999999999994,
+    0.2484666666666667,
+    0.2484666666666667,
+    0.2484666666666667
    ],
-   "seam_lng": 6.263882028653585,
-   "seam_all": 1312.1380598456888,
+   "seam_lng": 6.2638820286535575,
+   "seam_all": 1324.867262631798,
    "seam_by_node": {
     "argentina": 0.05,
     "brazil": 0.133,
-    "europe_nw": 2.029,
+    "europe_med": 1.775,
     "india": 1.605,
-    "mexico": 0.017,
-    "south_korea": 2.105,
+    "japan": 0.137,
+    "south_korea": 2.238,
     "united_kingdom": 0.325
    },
-   "japan_seam": 0.0,
-   "seam_all_gain_vs_neutral": 2.3830155727337115,
-   "tail_unmet_fall_vs_neutral": 2.3830155727336155,
-   "tail_identity_residual": 9.592326932761353e-14,
-   "expected_delta_vs_neutral": 16.492596039519412,
-   "cvar_delta_vs_neutral": -448.20203806964855,
+   "japan_seam": 0.137,
+   "seam_all_gain_vs_neutral": 9.883738422021452,
+   "tail_unmet_fall_vs_neutral": 9.883738422021263,
+   "tail_identity_residual": 1.8829382497642655e-13,
+   "expected_delta_vs_neutral": 26.16768040095485,
+   "cvar_delta_vs_neutral": -1696.3620225127524,
    "l": 0.1
   },
   {
-   "objective": 42923.574278282955,
-   "expected": 41913.55083412948,
-   "cvar": 45953.644610745105,
-   "eta": 33932.63792026735,
+   "objective": 55811.21917461283,
+   "expected": 54966.47831548841,
+   "cvar": 58345.44175198555,
+   "eta": 44939.59728159029,
    "realized": [
-    41464.65152561663,
-    42524.7199596644,
-    43209.18604884345,
-    52202.86761036276
+    54591.0379336554,
+    56024.96690223328,
+    56755.12956326769,
+    66103.3090647253
    ],
    "unmet": [
     0,
     0,
     0,
-    14.573580384007627
+    17.09580947507484
    ],
    "effective_weights": [
-    0.67682,
-    0.10772666666666669,
-    0.10772666666666669,
-    0.10772666666666669
+    0.7577449999999999,
+    0.08075166666666667,
+    0.08075166666666667,
+    0.08075166666666667
    ],
    "tail_weights": [
-    0.005599999999999716,
-    0.33146666666666674,
-    0.33146666666666674,
-    0.33146666666666674
+    0.2546000000000001,
+    0.24846666666666667,
+    0.24846666666666667,
+    0.24846666666666667
    ],
-   "seam_lng": 10.47341525202171,
-   "seam_all": 1316.3475930690568,
+   "seam_lng": 7.9511861609544825,
+   "seam_all": 1326.554566764099,
    "seam_by_node": {
     "argentina": 0.05,
     "brazil": 0.133,
-    "europe_med": 1.12,
-    "europe_nw": 2.029,
+    "europe_med": 1.775,
     "india": 1.605,
-    "japan": 1.58,
-    "mexico": 0.017,
-    "south_korea": 3.615,
+    "japan": 0.992,
+    "south_korea": 3.07,
     "united_kingdom": 0.325
    },
-   "japan_seam": 1.58,
-   "seam_all_gain_vs_neutral": 6.59254879610171,
-   "tail_unmet_fall_vs_neutral": 6.592548796101742,
-   "tail_identity_residual": 3.197442310920451e-14,
-   "expected_delta_vs_neutral": 98.50517362274695,
-   "cvar_delta_vs_neutral": -880.5613609809589,
+   "japan_seam": 0.992,
+   "seam_all_gain_vs_neutral": 11.571042554322503,
+   "tail_unmet_fall_vs_neutral": 11.57104255432219,
+   "tail_identity_residual": 3.126388037344441e-13,
+   "expected_delta_vs_neutral": 50.28277218496078,
+   "cvar_delta_vs_neutral": -1828.8065615086161,
    "l": 0.25
   },
   {
-   "objective": 43906.64732244595,
-   "expected": 41985.75319755185,
-   "cvar": 45827.54144733938,
-   "eta": 33911.45148585756,
+   "objective": 56626.487897602514,
+   "expected": 55033.46393904989,
+   "cvar": 58219.51185615565,
+   "eta": 44866.48236582118,
    "realized": [
-    41558.887836464346,
-    42612.245049398276,
-    43244.89863133701,
-    51697.59789847382
+    54679.45861492703,
+    55977.334014748834,
+    56704.12169363098,
+    65604.51837048482
    ],
    "unmet": [
     0,
     0,
     0,
-    11.961063122593917
+    14.573580384007611
    ],
    "effective_weights": [
-    0.45307999999999987,
-    0.1823066666666667,
-    0.1823066666666667,
-    0.1823066666666667
+    0.59003,
+    0.13665666666666668,
+    0.13665666666666668,
+    0.13665666666666668
    ],
    "tail_weights": [
-    0.005599999999999716,
-    0.33146666666666674,
-    0.33146666666666674,
-    0.33146666666666674
+    0.2546000000000001,
+    0.24846666666666667,
+    0.24846666666666667,
+    0.24846666666666667
    ],
-   "seam_lng": 13.08593251343542,
-   "seam_all": 1318.9601103304706,
+   "seam_lng": 10.47341525202171,
+   "seam_all": 1329.076795855166,
    "seam_by_node": {
     "argentina": 0.05,
     "brazil": 0.133,
+    "china": 1.532,
     "europe_med": 2.181,
-    "europe_nw": 2.029,
+    "europe_nw": 0.034,
     "india": 1.605,
-    "japan": 0.947,
-    "mexico": 0.017,
+    "japan": 0.65,
     "north_africa": 0.633,
-    "south_korea": 4.611,
-    "united_kingdom": 0.88
+    "south_korea": 3.329,
+    "united_kingdom": 0.325
    },
-   "japan_seam": 0.947,
-   "seam_all_gain_vs_neutral": 9.205066057515523,
-   "tail_unmet_fall_vs_neutral": 9.205066057515452,
-   "tail_identity_residual": 7.105427357601002e-14,
-   "expected_delta_vs_neutral": 170.70753704512026,
-   "cvar_delta_vs_neutral": -1006.6645243866806,
+   "japan_seam": 0.65,
+   "seam_all_gain_vs_neutral": 14.09327164538945,
+   "tail_unmet_fall_vs_neutral": 14.09327164538942,
+   "tail_identity_residual": 3.019806626980426e-14,
+   "expected_delta_vs_neutral": 117.26839574643964,
+   "cvar_delta_vs_neutral": -1954.736457338513,
    "l": 0.5
   },
   {
-   "objective": 44867.00012395637,
-   "expected": 41986.25509116464,
-   "cvar": 45827.24846822066,
-   "eta": 33911.393972664584,
+   "objective": 57409.095791906424,
+   "expected": 55115.37681135831,
+   "cvar": 58173.66878542294,
+   "eta": 44798.52815782459,
    "realized": [
-    41559.47804926953,
-    42611.947096650976,
-    43244.6006784411,
-    51697.2999455779
+    54775.5665920178,
+    56064.83605199953,
+    56764.738628400955,
+    65173.41511472373
    ],
    "unmet": [
     0,
     0,
     0,
-    11.961063122593917
+    11.961063122593902
    ],
    "effective_weights": [
-    0.22933999999999988,
-    0.2568866666666667,
-    0.2568866666666667,
-    0.2568866666666667
+    0.42231499999999994,
+    0.1925616666666667,
+    0.1925616666666667,
+    0.1925616666666667
    ],
    "tail_weights": [
-    0.005599999999999827,
-    0.33146666666666674,
-    0.33146666666666674,
-    0.33146666666666674
+    0.25459999999999994,
+    0.2484666666666667,
+    0.2484666666666667,
+    0.2484666666666667
    ],
-   "seam_lng": 13.08593251343542,
-   "seam_all": 1318.9601103304706,
+   "seam_lng": 13.085932513435417,
+   "seam_all": 1331.6893131165798,
    "seam_by_node": {
     "argentina": 0.05,
     "brazil": 0.133,
-    "europe_med": 2.061,
+    "china": 2.783,
+    "europe_med": 2.181,
     "europe_nw": 2.029,
     "india": 1.605,
-    "japan": 0.947,
     "mexico": 0.017,
     "north_africa": 0.633,
-    "south_korea": 4.861,
-    "united_kingdom": 0.75
+    "south_korea": 3.329,
+    "united_kingdom": 0.325
    },
-   "japan_seam": 0.947,
-   "seam_all_gain_vs_neutral": 9.205066057515523,
-   "tail_unmet_fall_vs_neutral": 9.205066057515452,
-   "tail_identity_residual": 7.105427357601002e-14,
-   "expected_delta_vs_neutral": 171.20943065790925,
-   "cvar_delta_vs_neutral": -1006.9575035054004,
+   "japan_seam": 0.0,
+   "seam_all_gain_vs_neutral": 16.705788906803264,
+   "tail_unmet_fall_vs_neutral": 16.70578890680313,
+   "tail_identity_residual": 1.3500311979441904e-13,
+   "expected_delta_vs_neutral": 199.18126805485372,
+   "cvar_delta_vs_neutral": -2000.5795280712264,
    "l": 0.75
   },
   {
-   "objective": 45806.897168917276,
-   "expected": 42056.31993542283,
-   "cvar": 45806.897168917276,
-   "eta": 33917.23882863809,
+   "objective": 58172.01985957488,
+   "expected": 55126.2731837381,
+   "cvar": 58172.01985957506,
+   "eta": 44804.70187909096,
    "realized": [
-    41639.58913170122,
-    42678.89207472833,
-    43310.199219327274,
-    51502.00525596377
+    54787.85688642289,
+    56061.64171185913,
+    56758.393494492935,
+    65163.72450504498
    ],
    "unmet": [
     0,
     0,
     0,
-    10.019567166666768
+    11.961063122593902
    ],
    "effective_weights": [
-    0.005599999999999716,
-    0.33146666666666674,
-    0.33146666666666674,
-    0.33146666666666674
+    0.2546000000000001,
+    0.24846666666666667,
+    0.24846666666666667,
+    0.24846666666666667
    ],
    "tail_weights": [
-    0.005599999999999716,
-    0.33146666666666674,
-    0.33146666666666674,
-    0.33146666666666674
+    0.2546000000000001,
+    0.24846666666666667,
+    0.24846666666666667,
+    0.24846666666666667
    ],
-   "seam_lng": 15.02742846936259,
-   "seam_all": 1320.9016062863977,
+   "seam_lng": 13.085932513435417,
+   "seam_all": 1331.6893131165798,
    "seam_by_node": {
     "argentina": 0.05,
     "brazil": 0.133,
-    "china": 2.577,
-    "europe_med": 1.925,
-    "europe_nw": 2.029,
+    "china": 3.787,
+    "europe_med": 2.181,
+    "europe_nw": 0.805,
     "india": 1.605,
-    "japan": 1.207,
-    "mexico": 0.017,
+    "japan": 0.237,
     "north_africa": 0.633,
-    "south_korea": 2.842,
-    "southeast_asia": 1.684,
+    "south_korea": 3.329,
     "united_kingdom": 0.325
    },
-   "japan_seam": 1.207,
-   "seam_all_gain_vs_neutral": 11.14656201344269,
-   "tail_unmet_fall_vs_neutral": 11.146562013442601,
-   "tail_identity_residual": 8.881784197001252e-14,
-   "expected_delta_vs_neutral": 241.27427491609706,
-   "cvar_delta_vs_neutral": -1027.3088028087877,
+   "japan_seam": 0.237,
+   "seam_all_gain_vs_neutral": 16.705788906803264,
+   "tail_unmet_fall_vs_neutral": 16.70578890680313,
+   "tail_identity_residual": 1.3500311979441904e-13,
+   "expected_delta_vs_neutral": 210.07764043464704,
+   "cvar_delta_vs_neutral": -2002.2284539191023,
    "l": 1.0
   }
  ],
@@ -412,42 +404,42 @@
    {
     "p": 0.02,
     "implied_l_interval": [
-     0.5888671875,
-     0.58984375
+     0.4150390625,
+     0.416015625
     ],
-    "implied_l": 0.58935546875
+    "implied_l": 0.41552734375
    },
    {
     "p": 0.05,
     "implied_l_interval": [
-     0.1689453125,
-     0.169921875
+     0.0986328125,
+     0.099609375
     ],
-    "implied_l": 0.16943359375
+    "implied_l": 0.09912109375
    },
    {
     "p": 0.08,
     "implied_l_interval": [
-     0.0634765625,
-     0.064453125
+     0.0205078125,
+     0.021484375
     ],
-    "implied_l": 0.06396484375
+    "implied_l": 0.02099609375
    },
    {
     "p": 0.1,
     "implied_l_interval": [
-     0.0283203125,
-     0.029296875
+     0.0,
+     0.0
     ],
-    "implied_l": 0.02880859375
+    "implied_l": 0.0
    },
    {
     "p": 0.12,
     "implied_l_interval": [
-     0.005859375,
-     0.0068359375
+     0.0,
+     0.0
     ],
-    "implied_l": 0.00634765625
+    "implied_l": 0.0
    },
    {
     "p": 0.15,
@@ -458,170 +450,170 @@
     "implied_l": 0.0
    },
    {
-    "p": 0.09944,
+    "p": 0.07454,
     "implied_l_interval": [
      0.0,
      0.0
     ],
     "implied_l": 0.0,
-    "note": "at p* the risk-neutral hedge already holds 3.881 >= 4.803: l = 0 by construction"
+    "note": "at p* the risk-neutral hedge already holds 1.597 >= 4.803: l = 0 by construction"
    }
   ],
   "p_at_l": [
    {
     "l": 0.1,
     "implied_p_interval": [
-     0.0662741796875,
-     0.0663703125
+     0.04983515625,
+     0.04990697265625
     ],
-    "implied_p": 0.06632224609375001
+    "implied_p": 0.049871064453125
    },
    {
     "l": 0.25,
     "implied_p_interval": [
-     0.0387801953125,
-     0.038876328125000005
+     0.029152031249999998,
+     0.029223847656249996
     ],
-    "implied_p": 0.03882826171875001
+    "implied_p": 0.029187939453125
    },
    {
     "l": 0.5,
     "implied_p_interval": [
-     0.02291828125,
-     0.0230144140625
+     0.0172305078125,
+     0.017302324218749998
     ],
-    "implied_p": 0.022966347656249997
+    "implied_p": 0.017266416015625
    },
    {
     "l": 0.75,
     "implied_p_interval": [
-     0.016188984375,
-     0.0162851171875
+     0.012203359375,
+     0.01227517578125
     ],
-    "implied_p": 0.016237050781249998
+    "implied_p": 0.012239267578125
    }
   ],
   "quoted": {
    "l_at_p_0.10": {
     "p": 0.1,
     "implied_l_interval": [
-     0.0283203125,
-     0.029296875
+     0.0,
+     0.0
     ],
-    "implied_l": 0.02880859375
+    "implied_l": 0.0
    },
    "p_at_l_0.5": {
     "l": 0.5,
     "implied_p_interval": [
-     0.02291828125,
-     0.0230144140625
+     0.0172305078125,
+     0.017302324218749998
     ],
-    "implied_p": 0.022966347656249997
+    "implied_p": 0.017266416015625
    },
    "l_at_p_star": {
-    "p": 0.09944,
+    "p": 0.07454,
     "implied_l_interval": [
      0.0,
      0.0
     ],
     "implied_l": 0.0,
-    "note": "at p* the risk-neutral hedge already holds 3.881 >= 4.803: l = 0 by construction"
+    "note": "at p* the risk-neutral hedge already holds 1.597 >= 4.803: l = 0 by construction"
    }
   },
   "reading": "ONE STOCK LEVEL DOES NOT IDENTIFY p AND l: every pair on this curve holds the observed seam. The fear scorecard's p* is the l = 0 end of it."
  },
  "e_insurance": {
   "p": 0.1,
-  "l": 0.02880859375,
-  "premium_in_quiet_years": 470.35547028601286,
+  "l": 0.0,
+  "premium_in_quiet_years": 663.6453032724312,
   "loss_avoided_by_branch": [
-   18577.56258657998,
-   29904.682631601638,
-   32890.978621077236
+   18132.1807358464,
+   29606.741520809977,
+   32672.089056314348
   ],
-  "cvar_bought": 46687.24831205124,
-  "expected_hedged": 41823.41549126468,
-  "expected_fearless_same_split": 44112.536362649225,
-  "break_even_p": 0.01704509885383774,
+  "cvar_bought": null,
+  "expected_hedged": 55075.77032690427,
+  "expected_fearless_same_split": 57158.85659772428,
+  "break_even_p": 0.024161272602387072,
   "unmet_hedged_by_branch": [
    0,
    0,
-   1.4760580782750514,
-   20.25917168565082
+   0.21140209405668742,
+   18.994515701432466
   ],
   "unmet_fearless_by_branch": [
    0.0,
-   32.04859527804919,
-   48.57792175468104,
-   67.3610353620568
+   32.04859527804916,
+   48.57792175468101,
+   67.36103536205674
   ]
  },
  "f_address": {
   "rows": [
    {
     "l": 0.1,
-    "japan_seam": 0.0,
+    "japan_seam": 0.137,
     "japan_seam_at_effective_weights": 0.0,
-    "seam_lng": 6.263882028653585
+    "seam_lng": 6.2638820286535575
    },
    {
     "l": 0.25,
-    "japan_seam": 1.58,
-    "japan_seam_at_effective_weights": 0.0,
-    "seam_lng": 10.47341525202171
+    "japan_seam": 0.992,
+    "japan_seam_at_effective_weights": 0.733,
+    "seam_lng": 7.9511861609544825
    },
    {
     "l": 0.5,
-    "japan_seam": 0.947,
-    "japan_seam_at_effective_weights": 0.0,
-    "seam_lng": 13.08593251343542
+    "japan_seam": 0.65,
+    "japan_seam_at_effective_weights": 0.257,
+    "seam_lng": 10.47341525202171
    },
    {
     "l": 0.75,
-    "japan_seam": 0.947,
+    "japan_seam": 0.0,
     "japan_seam_at_effective_weights": 0.0,
-    "seam_lng": 13.08593251343542
+    "seam_lng": 13.085932513435417
    },
    {
     "l": 1.0,
-    "japan_seam": 1.207,
-    "japan_seam_at_effective_weights": 0.764,
-    "seam_lng": 15.02742846936259
+    "japan_seam": 0.237,
+    "japan_seam_at_effective_weights": 0.237,
+    "seam_lng": 13.085932513435417
    }
   ],
   "cap_penalty_on_this_world_by_l": {
    "0.1": {
-    "cvar_objective": 4.3655745685100555e-11,
-    "plain_hedge_at_effective_weights": 1.1641532182693481e-10,
-    "seam_lng_free": 6.263882028653586,
-    "seam_lng_capped": 6.263882028653586
+    "cvar_objective": 1.8189894035458565e-10,
+    "plain_hedge_at_effective_weights": 3.637978807091713e-11,
+    "seam_lng_free": 6.263882028653565,
+    "seam_lng_capped": 6.263882028653565
    },
    "0.25": {
-    "cvar_objective": 9.458744898438454e-11,
-    "plain_hedge_at_effective_weights": -2.9103830456733704e-11,
-    "seam_lng_free": 10.473415252021711,
-    "seam_lng_capped": 10.473415252021711
+    "cvar_objective": -8.731149137020111e-11,
+    "plain_hedge_at_effective_weights": 9.458744898438454e-11,
+    "seam_lng_free": 7.951186160954484,
+    "seam_lng_capped": 7.951186160954484
    },
    "0.5": {
     "cvar_objective": 0.0,
-    "plain_hedge_at_effective_weights": -3.637978807091713e-11,
-    "seam_lng_free": 13.08593251343542,
-    "seam_lng_capped": 13.08593251343542
+    "plain_hedge_at_effective_weights": -5.820766091346741e-11,
+    "seam_lng_free": 10.473415252021711,
+    "seam_lng_capped": 10.47341525202171
    },
    "0.75": {
-    "cvar_objective": -3.637978807091713e-11,
-    "plain_hedge_at_effective_weights": -3.637978807091713e-11,
+    "cvar_objective": -1.4551915228366852e-11,
+    "plain_hedge_at_effective_weights": -1.4551915228366852e-11,
     "seam_lng_free": 13.085932513435418,
     "seam_lng_capped": 13.085932513435418
    },
    "1.0": {
-    "cvar_objective": -2.9103830456733704e-11,
-    "plain_hedge_at_effective_weights": -1.5279510989785194e-10,
-    "seam_lng_free": 15.027428469362599,
-    "seam_lng_capped": 15.027428469362597
+    "cvar_objective": 1.4551915228366852e-11,
+    "plain_hedge_at_effective_weights": 3.637978807091713e-11,
+    "seam_lng_free": 13.08593251343542,
+    "seam_lng_capped": 13.08593251343542
    }
   },
-  "worst_cap_penalty_on_this_world": 1.5279510989785194e-10,
+  "worst_cap_penalty_on_this_world": 1.8189894035458565e-10,
   "m72_cap_penalty_by_l": {
    "0.1": -1.0186340659856796e-10,
    "0.25": 5.820766091346741e-11,
@@ -641,28 +633,28 @@
  "g_sensitivity": {
   "lng_carry_+20%": {
    "neutral": {
-    "expected": 42038.14293255727,
-    "cvar": 47047.30985347785,
-    "seam_lng": 3.880866455919965
+    "expected": 55130.130830518894,
+    "cvar": 60458.768465368245,
+    "seam_lng": 1.0972602739726027
    },
    "l_0.25": {
-    "expected": 42127.18536837384,
-    "cvar": 46398.0371325509,
-    "seam_lng": 8.500273647521194,
+    "expected": 55198.33919008291,
+    "cvar": 58657.1115004184,
+    "seam_lng": 7.002557165277891,
     "japan_seam": 1.397
    }
   },
   "lng_carry_-20%": {
    "neutral": {
-    "expected": 41590.8483589601,
-    "cvar": 46321.452840519116,
-    "seam_lng": 5.382390114246868
+    "expected": 54689.980924685085,
+    "cvar": 59310.59515975644,
+    "seam_lng": 6.109519494287818
    },
    "l_0.25": {
-    "expected": 41662.59673883596,
-    "cvar": 45582.371427910184,
-    "seam_lng": 11.62352829532021,
-    "japan_seam": 1.58
+    "expected": 54738.28802255715,
+    "cvar": 58003.71510026987,
+    "seam_lng": 9.27341525202171,
+    "japan_seam": 1.445
    }
   },
   "split_long_heavy": {
@@ -672,17 +664,17 @@
     0.5
    ],
    "neutral": {
-    "expected": 41986.79854039831,
-    "cvar": 48551.7347706448,
-    "seam_lng": 3.8808664559199646
+    "expected": 55056.33745639407,
+    "cvar": 60409.61548082871,
+    "seam_lng": 1.5972852732989964
    },
    "l_0.25": {
-    "expected": 42095.20374364705,
-    "cvar": 47385.234943061434,
-    "seam_lng": 11.701327563852502,
-    "japan_seam": 1.58,
-    "expected_delta_vs_neutral": 108.40520324873796,
-    "cvar_delta_vs_neutral": -1166.499827583364
+    "expected": 55118.24711418126,
+    "cvar": 59450.479009289906,
+    "seam_lng": 9.273415252021708,
+    "japan_seam": 1.445,
+    "expected_delta_vs_neutral": 61.909657787189644,
+    "cvar_delta_vs_neutral": -959.1364715388045
    }
   },
   "split_short_heavy": {
@@ -692,31 +684,31 @@
     0.25
    ],
    "neutral": {
-    "expected": 41715.10026145937,
-    "cvar": 45834.751981254194,
-    "seam_lng": 3.880866455919965
+    "expected": 54806.45328598895,
+    "cvar": 59181.48740616317,
+    "seam_lng": 1.0972602739726027
    },
    "l_0.25": {
-    "expected": 41827.6793082715,
-    "cvar": 45094.929352167266,
-    "seam_lng": 10.47341525202171,
-    "japan_seam": 1.58,
-    "expected_delta_vs_neutral": 112.57904681213404,
-    "cvar_delta_vs_neutral": -739.8226290869279
+    "expected": 54899.33948635959,
+    "cvar": 57674.0534606973,
+    "seam_lng": 7.9511861609544825,
+    "japan_seam": 0.992,
+    "expected_delta_vs_neutral": 92.88620037063811,
+    "cvar_delta_vs_neutral": -1507.4339454658693
    }
   },
   "alpha_0.8": {
    "alpha": 0.8,
    "by_l": {
     "0.25": {
-     "expected": 41831.538256549444,
-     "cvar": 43855.74522414187,
-     "seam_lng": 6.263882028854543
+     "expected": 54942.36322370432,
+     "cvar": 56513.706809160445,
+     "seam_lng": 6.2638820286535575
     },
     "0.75": {
-     "expected": 41942.705029663804,
-     "cvar": 43694.680597496845,
-     "seam_lng": 11.62352829532021
+     "expected": 54984.569069270015,
+     "cvar": 56459.17334069156,
+     "seam_lng": 8.678363830851561
     }
    }
   },
@@ -724,22 +716,22 @@
    "alpha": 0.95,
    "by_l": {
     "0.25": {
-     "expected": 41985.75319755206,
-     "cvar": 48848.474732164235,
-     "seam_lng": 13.08593251343542
+     "expected": 55033.46393904927,
+     "cvar": 61122.567851151725,
+     "seam_lng": 10.47341525202171
     },
     "0.75": {
-     "expected": 42053.9868924816,
-     "cvar": 48741.36380852487,
-     "seam_lng": 15.02742846936259
+     "expected": 55199.57302895134,
+     "cvar": 60892.37142251832,
+     "seam_lng": 15.027428469362595
     }
    }
   },
   "checks": {
    "carry_ok": false,
-   "long_split_ok": false,
+   "long_split_ok": true,
    "alpha_brackets_ok": true
   }
  },
- "seconds": 3249.5
+ "seconds": 1871.2
 }
