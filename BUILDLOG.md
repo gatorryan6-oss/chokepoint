@@ -18,6 +18,11 @@ Entry format:
 
 ## Current state
 
+- **M106 IS DONE (2027-01-01): what freight now says. PHASE 23 COMPLETE.
+  STOPPED for the human.** The page was driven against the engine and
+  agrees to the digit; no gas uses Suez or Panama in the ordinary year or
+  in any saved shock (real: Qatar sold 9.0 Mt to Europe in 2025). README
+  re-read in full. No dataset or engine change. Next phase not scoped.
 - **M105 IS DONE (2027-01-01): freight by cargo is in the dataset. STOPPED
   for the human.** Sea freight is oil 1.59, grain 2.61, gas 3.04 per tonne
   per 1,000 km (from 1.0 for all); canal tolls are charged both ways and gas
@@ -9804,3 +9809,59 @@ learned in March 78,384.4 and 55.5 Mt.
   duration is still what full dread would buy at a fear above 1 - alpha.
 - Open bugs: none known.
 - Verification: suite 404 passed, 0 failed, 5 skipped (409 tests, by `tools/run_suite.py`); `verify.py --restart` PASS.
+
+## 2027-01-01 — M106: what freight now says (PHASE 23 COMPLETE)
+
+- Shipped: the README re-read in full against the scorecards and the
+  dataset (the freight rates named; a finding on freight; "one freight
+  rate for every cargo" replaced by what is true now; 118 sources; 23
+  phases; the parallel suite runner). `test_the_readme_quotes_the_
+  scorecards` now also holds the three rates, the registry's size and
+  Qatar's real sales to Europe. No dataset, engine or page change.
+- Driven live (port 5087, zero console errors), page against engine:
+  ordinary year 53,880.9, unmet none, Hormuz 60%, Malacca 65%, Suez 14%
+  (47.5 of 337.3 Mt: Yanbu crude 25.25 and grain, no gas), Panama 0 of
+  103.5, Westridge 100%. `suez_closed` 54,364.2 (+0.9%); `hormuz_closed`
+  444,374.8 and 463.7 Mt unmet, Bab el-Mandeb 49%, Suez 1%;
+  `hormuz_2026_timed` 56,589.0, unmet none. All equal to the engine's.
+- THE GAS LANES: on the page all of Qatar's gas goes east (China 34.84,
+  India 8.80, South Korea 3.98) and Europe's comes from the US (81.6),
+  West Africa, Canada, Russia and North Africa. No gas lane passes Suez
+  or Panama in the ordinary year or in any of the fifteen saved shocks
+  (measured, each one solved). GIIGNL's 2025 matrix (staged at M86) has
+  Qatar selling 9.0 Mt to Europe. The model's swap costs a single planner
+  less than the toll (M104: 3.3 a tonne against 11.67); real cargoes
+  follow contracts, which are not in the engine (Phase 19).
+- WHAT HELD: every shortage in every shock (closed Hormuz 463.7 Mt); the
+  value of foresight (48.58 Mt) and its equality with the pre-build; the
+  foreseen gas pre-build (11.62 Mt); the 2022 gas shed (13.56 Mt); the
+  strait's ceiling pins the total; a release is worth its own volume;
+  japan's address is a tie; Korea's mandate; the window sweep.
+- WHAT CHANGED, and why:
+  1. The ordinary bill is 53,881, not 40,813. Every sourced sea rate is
+     above the old 1.0.
+  2. The implied fear is 7.5%, not 9.9%. Predicted to rise. Why is not
+     measured.
+  3. No gas uses Suez (was 19.5 Mt before the gas toll). The toll is
+     dearer than swapping buyers.
+  4. Each nation holding its own reserve costs 73.9 (was 58.7), and the
+     extra stock is gas produced two months earlier, not demand unserved.
+  5. Three possible durations store less than two futures at the same
+     fear (1.6 against 5.0 Mt). "Mass, not split" is withdrawn. Why is
+     not measured.
+  6. The dread stores 8.0 Mt at a quarter weight (was 10.5) and 13.1 at
+     full weight (was 15.0). It follows from 2.
+  7. Closing Suez costs 0.9% of the bill (was 0.4%); the dearest Black
+     Sea closure 0.43% (was 0.25%). Detours cost more at real freight.
+  8. Grain prices at two exporters fell (argentina, brazil): an
+     exporter's price is the buyer's less freight.
+  9. Russia's pipe to China runs full in the ordinary year. Sea freight
+     rose and the pipe's unsourced 0.6 did not.
+- Deferred, open for the next phase: why the implied fear fell; why the
+  split matters; pipeline and rail rates (unsourced); the Russian and
+  Chinese pipes (not re-hunted); nine lanes and one terminal full in the
+  ordinary year; Panama idle; Yanbu 25 against 38; the grain rate's toll
+  inconsistency (about 1.5%); SUMED's charge; argentina's silo; japan's
+  stock; the study items owed since Phase 17.
+- Open bugs: none known.
+- Verification: suite 404 passed, 0 failed, 5 skipped (409 tests, by `tools/run_suite.py`); `verify.py` PASS.

@@ -6467,6 +6467,22 @@ def test_the_readme_quotes_the_scorecards():
         "the pooling premium's share of the bill":
             f"{own['premium_foresight']['premium_share_of_bill'] * 100:.1f}%",
     }
+    # M106: the figures the page reads from the DATASET and from a staged
+    # source table are held the same way
+    raw = json.loads((ROOT / "data" / "world.json").read_text(encoding="utf-8"))
+    sea = raw["freight"]["sea_per_1000km"]
+    matrix = json.loads((ROOT / "data" / "m86_staging" / "giignl_matrix.json")
+                        .read_text(encoding="utf-8"))
+    qatar_to_europe = matrix["received_2025_mt"]["rows"]["EUROPE"]["cells"]["Qatar"]
+    quoted.update({
+        "sea freight by cargo":
+            f"oil {sea['crude_oil']['value']:.2f}, grain "
+            f"{sea['grain']['value']:.2f}\nand gas {sea['lng']['value']:.2f}",
+        "the source registry's size":
+            f"registry of {len(raw['sources'])} sources",
+        "Qatar's real gas sales to Europe":
+            f"{qatar_to_europe:.1f} Mt of gas to Europe",
+    })
     stale = {what: text for what, text in quoted.items() if text not in page}
     assert not stale, (
         "README.md no longer quotes what the scorecards say. Expected "

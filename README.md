@@ -11,7 +11,8 @@ commodities. One hundred and twenty-five shipping lanes and pipelines
 connect them, each with a real capacity and a cost. Six maritime
 chokepoints (Hormuz, Suez, Malacca, Panama, Bab el-Mandeb, the Bosphorus)
 sit on top as shared ceilings, and the two canals charge their published
-toll. Pipelines end where they really end: the Saudi bypass of Hormuz
+toll. Each cargo pays its own sourced sea freight: oil 1.59, grain 2.61
+and gas 3.04 dollars a tonne per 1,000 km. Pipelines end where they really end: the Saudi bypass of Hormuz
 comes out on the Red Sea, so its oil still has a strait or a canal to
 pass. The engine finds the minimum-cost way to meet world
 demand, which gives a baseline: who ships what to whom, through where,
@@ -161,6 +162,11 @@ test fails if this page and those files ever disagree.
   thirds of the 11.6 that perfect foresight of the event itself stores; at
   a half weight it stores 10.5, and at three quarters and above 13.1,
   which is more than that foresight does.
+- **Dearer freight changes the bill, not who goes short.** Replacing one
+  invented freight rate with a sourced rate per cargo raised the ordinary
+  year's bill by about a third and moved no shortage in any shock. How
+  many tonnes a closed strait strands is set by ceilings and stocks, not
+  by what shipping costs.
 - **Letting each nation hold its own reserve costs about 0.1% of the
   bill.** On the current data the cost is tank rent and freight, and
   nobody extra goes short. An earlier dataset, whose LNG supply and demand
@@ -196,11 +202,16 @@ The model is stylised on purpose, and the notes say where.
   "above or below the farm price", and it can dip below zero before a
   harvest, by no more than the rent still owed on stored grain. A test
   holds it to that.
-- **One freight rate for every cargo.** A tonne of gas pays what a tonne
-  of oil pays per kilometre, which is too cheap for gas. That is why the
-  canal toll is charged on oil and grain only: at the real toll, gas left
-  Suez entirely. Canada's one Pacific oil terminal also runs full in the
-  model's ordinary year, where the real one ran at about three quarters.
+- **No gas uses either canal.** With sourced freight and the canal toll
+  both charged, the model sends no gas through Suez and nothing at all
+  through Panama. Qatar really sold 9.0 Mt of gas to Europe in 2025; here
+  all of Qatar's gas goes east and Europe buys Atlantic gas, a swap that
+  costs a single planner less than the toll. Real cargoes follow
+  contracts, which the model does not have.
+- **Pipeline and rail freight are not sourced.** Published pipeline
+  tariffs repay the builder and are far above what the model charges.
+  Several pipes, and Canada's one Pacific oil terminal, run full in the
+  model's ordinary year, which usually means a real cost is missing.
 - **Three commodities, thirty-one regions.** Refined products,
   containers and most countries are not here.
 - **The map is a schematic.** Regions sit where they read clearly, and
@@ -214,7 +225,7 @@ The model is stylised on purpose, and the notes say where.
 | Path | What it is |
 |---|---|
 | `engine/` | The headless solver: `load`, `solve`, `apply`, `diff` and the knowledge modes. Never imports Flask. |
-| `data/world.json` | The dataset: regions, lanes, chokepoints, stores, tranches and a registry of 114 sources. |
+| `data/world.json` | The dataset: regions, lanes, chokepoints, stores, tranches and a registry of 118 sources. |
 | `scenarios/` | Fifteen saved shocks, from a closed canal to the 2022 and 2026 backtests. |
 | `app.py`, `mapview.py`, `templates/`, `static/` | The map page. Server-rendered SVG; the browser computes nothing. |
 | `tools/` | Probes, backtests and sweeps. Each one regenerates a scorecard. |
@@ -232,8 +243,10 @@ The model is stylised on purpose, and the notes say where.
 python -m pytest tests/ -q
 ```
 
-The full suite takes ten to twenty-five minutes, because many tests
-re-solve the real twelve-month world. It checks the things that would
+Run that way the full suite takes ten to twenty-five minutes, because
+many tests re-solve the real twelve-month world.
+`python tools/run_suite.py` runs the same tests in parallel in a few
+minutes. The suite checks the things that would
 quietly make the numbers fiction: flow conservation, capacity limits,
 that restricting the network never lowers total cost, that every price
 equals the sum of the duals it claims to be, and that the committed
@@ -241,7 +254,7 @@ scorecards still describe the current dataset.
 
 ## How it was built
 
-Chokepoint was built over seventeen phases and some eighty milestones by
+Chokepoint was built over twenty-three phases and more than a hundred milestones by
 a scientist describing what he wanted in plain English, with
 [Claude Code](https://claude.com/claude-code) writing and running the
 code. Three habits did most of the work:

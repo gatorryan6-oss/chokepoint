@@ -2433,3 +2433,16 @@ slide; compare ladders by effective weight. And three durations store less
 than two futures at the same fear: M74's "mass, not split" is off trial.
 (3) **A picture's caption is checked against the scenario the picture
 loads**, not a similar shock.
+
+## What M106 added (what freight now says; PHASE 23 COMPLETE)
+
+**Held**: every shortage, the value of foresight, every identity.
+**Changed**: the bill (53,881), the implied fear (7.5%), the ownership
+premium (73.9), the dread ladder; no gas uses Suez or Panama in any saved
+shock, where the real Qatar sold 9.0 Mt to Europe. The list with reasons is
+in `BUILDLOG.md` M106.
+
+**Rule.** The README's test also holds figures read from the DATASET and
+from a staged source table (the freight rates, the registry's size, Qatar's
+sales to Europe). A figure quoted on the front page gets a line there.
+
