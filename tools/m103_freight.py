@@ -316,7 +316,36 @@ def main():
         "lng, 2Q25 spot": two("US Gulf to SW Europe",
                               "US Gulf to NE Asia round the Cape"),
     }
-    out = {"milestone": "M103 (freight by cargo, staged)",
+    def mean(cargo, keep):
+        v = [r["per_1000km"] for r in rows
+             if r["cargo"] == cargo and r["per_1000km"] and keep(r)]
+        return round(sum(v) / len(v), 4), len(v)
+    # THE HUMAN'S CHOICES at M103's stop (2027-01-01, "1a 2a 3a 4a"):
+    # one rate per cargo, the mean of its long-haul routes; gas at 2025
+    # spot; boil-off is not freight; pipelines keep 0.6, unsourced, with the
+    # published tariffs probed as a separate case.
+    own_lane = lambda r: long_haul(r) and "STAND-IN" not in r["distance"]
+    chosen = {
+        "decided": "2027-01-01, by the human: 1a 2a 3a 4a",
+        "rule": "one rate per cargo per 1,000 km: the mean of its long-haul "
+                "routes (over 5,000 km) measured on a real lane. Gas: the "
+                "2025 spot rows with no canal toll inside the quote. "
+                "Boil-off is not freight. Pipelines and rail are unchanged.",
+        "per_1000km": {
+            "crude_oil": mean("crude_oil", own_lane)[0],
+            "grain": mean("grain", own_lane)[0],
+            "lng": mean("lng", lambda r: "spot" in r["basis"]
+                        and not r["canal_toll_inside"])[0]},
+        "routes_used": {
+            "crude_oil": mean("crude_oil", own_lane)[1],
+            "grain": mean("grain", own_lane)[1],
+            "lng": mean("lng", lambda r: "spot" in r["basis"]
+                        and not r["canal_toll_inside"])[1]},
+        "pipeline_tariff_case": {
+            "caspian__europe_med__pipe": 38.0,
+            "caspian__russia__pipe_per_1000km": round(11300 / kzt, 4)},
+    }
+    out = {"milestone": "M103 (freight by cargo, staged)", "chosen": chosen,
            "retrieved": "2027-01-01", "wired_into": "nothing",
            "unit": "US dollars per tonne; per_1000km is dollars per tonne "
                    "per 1,000 km after any canal toll inside the quote is "
@@ -345,6 +374,7 @@ def main():
     for k, v in tests.items():
         print(f"  {k}: {v['per_1000km']} disagree {v['disagree_pct']}%; "
               f"as fixed + rate: {v['fixed_plus_rate']}")
+    print(f"\n  chosen: {chosen['per_1000km']} from {chosen['routes_used']} routes")
     print(f"\nwrote {OUT.relative_to(ROOT)}")
 
 

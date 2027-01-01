@@ -1,5 +1,23 @@
 {
  "milestone": "M103 (freight by cargo, staged)",
+ "chosen": {
+  "decided": "2027-01-01, by the human: 1a 2a 3a 4a",
+  "rule": "one rate per cargo per 1,000 km: the mean of its long-haul routes (over 5,000 km) measured on a real lane. Gas: the 2025 spot rows with no canal toll inside the quote. Boil-off is not freight. Pipelines and rail are unchanged.",
+  "per_1000km": {
+   "crude_oil": 1.5917,
+   "grain": 2.6094,
+   "lng": 3.037
+  },
+  "routes_used": {
+   "crude_oil": 3,
+   "grain": 5,
+   "lng": 2
+  },
+  "pipeline_tariff_case": {
+   "caspian__europe_med__pipe": 38.0,
+   "caspian__russia__pipe_per_1000km": 21.6762
+  }
+ },
  "retrieved": "2027-01-01",
  "wired_into": "nothing",
  "unit": "US dollars per tonne; per_1000km is dollars per tonne per 1,000 km after any canal toll inside the quote is taken out",
