@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from engine import solver                                          # noqa: E402
 from engine.world import load                                      # noqa: E402
 
 STAGE84 = ROOT / "data" / "m84_staging" / "giignl_exports.json"
