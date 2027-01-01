@@ -7148,3 +7148,36 @@ def test_the_freight_hunt_still_describes_this_world():
     assert s["lng, sea, 2025 spot"][0] > s["crude_oil, sea, long haul"][1]
     assert s["crude_oil, pipeline tariff"][0] > 10 * s[
         "crude_oil, sea, long haul"][1]
+
+
+def test_the_freight_probe_still_describes_this_world():
+    """M104: the probe re-priced every sea lane in memory at the rates the
+    human chose. Its record is only worth reading while its `today` case IS
+    this dataset and its rates ARE the staged ones. The findings the stop
+    rests on are held here so they cannot drift unseen: no shortage moves,
+    the loaded-only toll lets Yanbu run far past its real volume, and the
+    gas toll empties Suez of gas at either freight rate."""
+    rec = json.loads((ROOT / "snapshots" / "freight_probe.json")
+                     .read_text(encoding="utf-8"))
+    staged = json.loads((ROOT / "data" / "m103_staging" / "freight.json")
+                        .read_text(encoding="utf-8"))
+    assert rec["rates_per_1000km"] == staged["chosen"]["per_1000km"]
+    und = {k: v["undisturbed"] for k, v in rec["worlds"].items()}
+    world, solved = _solved_or_skip()
+    if not getattr(world, "freight", None):      # until M105 writes the rates
+        assert und["today"]["bill"] == pytest.approx(
+            solved.total_cost, rel=1e-9), (
+            "the dataset has moved since the probe: re-run tools/m104_probe.py")
+    held = [r["held"] for r in rec["scored"]]
+    assert (sum(held), len(held)) == (11, 12)
+    for run in ("hormuz_closed", "hormuz_2026_timed", "suez_closed",
+                "black_sea_grain_closed", "spr_2022"):
+        a, b = rec["worlds"]["today"][run], rec["worlds"]["all"][run]
+        for c in a["unmet"]:
+            assert b["unmet"][c] == pytest.approx(a["unmet"][c], abs=1e-6)
+    real = rec["real_2025"]["yanbu"]
+    assert und["all"]["yanbu"] > 2.5 * real          # loaded-only toll
+    assert und["all_rt"]["yanbu"] < real             # toll both ways
+    for case in ("gastoll_only", "all_gastoll", "all_rt_gastoll"):
+        assert und[case]["through"]["suez"].get("lng", 0.0) < 1e-6
+    assert all(not u["through"]["panama"] for u in und.values())

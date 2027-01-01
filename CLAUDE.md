@@ -2390,3 +2390,24 @@ is. (3) **Gas shipping cost has three readings**: the spot rate of the year
 (2025 was a record low), the long-run cost of a new ship, and either with or
 without boil-off, which is cargo lost and not freight paid. Never quote one
 without naming it.
+
+## What M104 added (the freight probe — STOPPED for the human)
+
+`tools/m104_probe.py`, `snapshots/freight_probe.json`, expectations first
+(a8c7fc9); 11 of 12 held. Nothing is in the dataset. Rates chosen by the
+human: oil 1.59, grain 2.61, gas 3.04 per tonne per 1,000 km of sea;
+pipelines stay at 0.6.
+
+**No shortage moves; the ordinary bill rises 12,732; cargoes do not touch
+each other's prices (0.0).** Gas leaves Suez under its toll at every
+freight rate, by a swap (Qatar sells east, Europe buys Atlantic gas), not
+by sailing round Africa. Panama stays empty.
+
+**Three rules.** (1) **Multiplying one cargo's sea freight cannot reorder
+its sea routes.** It changes a choice only where freight meets a charge
+that did not scale: a toll, a pipe, rail, storage rent, a stop-price.
+Predict from that. (2) **A lane that competes through a swap is a knife
+edge.** Yanbu ships 159, 25, 115 or 25 Mt as the toll-to-freight ratio
+moves; none is a finding about Yanbu. (3) **A round-voyage freight rate
+beside a one-way toll is an inconsistent pair.** Say which way each charge
+is counted before comparing a route with its real volume.

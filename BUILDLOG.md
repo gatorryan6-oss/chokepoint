@@ -18,6 +18,13 @@ Entry format:
 
 ## Current state
 
+- **M104 IS DONE (2027-01-01): the freight probe. STOPPED for the human.**
+  11 of 12 predictions held. No shortage moves in any shock; the ordinary
+  bill rises 12,732. With the toll charged one way Yanbu ships 115 Mt
+  (real 38); charged both ways, 25. Gas leaves Suez under its toll at
+  either freight rate. Panama stays empty. Nothing is in the dataset. The
+  human decides: rates in or not, tolls one way or both, the gas toll.
+  M103 is pushed (2fcd932); M104's two commits are not.
 - **M103 IS DONE (2027-01-01): the freight hunt. STOPPED for the human.**
   Staged in `data/m103_staging/freight.json`, wired into nothing. Sourced
   2025 sea freight per tonne per 1,000 km: oil 1.4 to 1.8, grain 1.9 to
@@ -9644,3 +9651,55 @@ learned in March 78,384.4 and 55.5 Mt.
   counts as freight; what pipelines pay.
 - Open bugs: none known.
 - Verification: suite 401 passed, 0 failed, 5 skipped (406 tests, by `tools/run_suite.py`); `verify.py` PASS.
+
+## 2027-01-01 — M104: the freight probe
+
+- The human's choices at M103's stop ("1a 2a 3a 4a"): one rate per cargo,
+  the mean of its long-haul routes; gas at 2025 spot; boil-off is not
+  freight; pipelines keep 0.6 with the tariffs probed apart. Recorded in
+  the staged file (`chosen`): oil 1.5917, grain 2.6094, gas 3.037 per tonne
+  per 1,000 km of sea.
+- Shipped: `tools/m104_probe.py` -> `snapshots/freight_probe.json` (eleven
+  cases by six runs); `test_the_freight_probe_still_describes_this_world`.
+  Predictions committed first (a8c7fc9). Nothing is in the dataset.
+- Measured, ordinary year, every cargo re-priced (`all`): bill 40,813 ->
+  53,545 (+12,732: oil +5,717, grain +2,601, gas +4,407, and they add up
+  because no cargo's price moves another's, measured 0.0). Nobody short,
+  fullest strait month 62%, no negative oil or gas price.
+- Measured, shocks: unmet tonnes identical to today's to 1e-6 in all five
+  (closed Hormuz 399.32 / 35.20 / 29.21). Closing Suez costs 819 (today
+  171); the Black Sea closure 211 (81); the 2026 event 2,802 (2,312).
+- 11 of 12 held. WRONG, 7: I predicted gas would stay in Suez once gas
+  freight was sourced. It leaves at every rate (19.5 Mt -> 0). It does not
+  sail round Africa: Qatar sells to Asia instead and Europe buys Atlantic
+  gas, a swap that costs the system 64 in all, 3.3 a tonne, against a toll
+  of 11.67. The brief's prior (a) is wrong for the same reason.
+- The brief's prior, verdicts: (a) wrong, above. (b) Panama carries gas:
+  WRONG, it carries nothing in any case. (c) gas prices spread: held, +2.7
+  to +25.7 a tonne; the implied fear is not measured here. (d) oil
+  shortages do not move: held. (e) the pipes' gaps narrow only with a
+  tariff: WRONG both ways; they do not narrow without one, and with one
+  CPC and Atyrau-Samara carry nothing (real 64.8 and 11.1).
+- Found, not predicted:
+  (1) YANBU IS A KNIFE EDGE ON THE TOLL. 159 Mt with no toll (M101), 25.2
+  with the loaded-ship toll at today's freight, 114.7 at sourced freight,
+  25.2 again with the toll charged both ways. Real: 37.8. Two cases were
+  ADDED AFTER THE FIRST RUN to measure that (`all_rt`, `all_rt_gastoll`);
+  they carry no prediction and the file says so.
+  (2) Against 2025 the seven-route gap gets WORSE with sourced freight and
+  a one-way toll (114 -> 177), and is the same as today with the toll both
+  ways (113).
+  (3) Dearer sea freight fills Russia's land routes in the ordinary year:
+  the pipe to China 0 -> 30.0 (its ceiling), the pipe to NW Europe 31.5 ->
+  49.8 (its ceiling), rail to China 0 -> 5.3. Neither pipe was re-hunted
+  in Phase 22.
+  (4) The round-trip and loaded gas toll give the same answer: no gas in
+  Suez either way.
+- Still full with no shock applied: Westridge, Iraq-Turkey, Atyrau-Samara,
+  the Caspian lanes to China, the Georgian corridor, Canada's Atlantic
+  crude lane; and now the two Russian pipes.
+- Decisions for the human: whether the rates go in; the canal toll one way
+  or both ways (this reopens M101's "loaded ship only"); the gas toll.
+- Not measured: the implied fear, the duration figures, any scorecard.
+- Open bugs: none known.
+- Verification: suite 402 passed, 0 failed, 5 skipped (407 tests, by `tools/run_suite.py`); `verify.py` PASS.
