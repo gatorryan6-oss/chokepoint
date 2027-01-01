@@ -18,6 +18,10 @@ Entry format:
 
 ## Current state
 
+- **PHASE 24 IS SCOPED (2027-01-01), not started:**
+  `docs/kickoffs/chokepoint_phase24_kickoff.md`, M107 to M109. Measurement
+  only: why the implied fear fell, and why three durations store less than
+  two futures. No dataset or engine change. Waits for the human's go.
 - **M106 IS DONE (2027-01-01): what freight now says. PHASE 23 COMPLETE.
   STOPPED for the human.** The page was driven against the engine and
   agrees to the digit; no gas uses Suez or Panama in the ordinary year or
