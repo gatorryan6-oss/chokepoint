@@ -7395,3 +7395,37 @@ def test_the_fear_decomposition_still_describes_this_world():
     assert "NOT a hazard rate" in rec["honesty"]
     # the two ends are the only rungs the records can check; say so
     assert abs(sum(rec["single_moves"].values()) - rec["fall"]) < 0.01
+
+
+def test_the_flat_season_record_still_describes_this_world():
+    """M107.5 (`snapshots/fear_flat.json`): gas demand seasons removed in
+    memory, to test whether they explain M107's freight saving. They do
+    not. The record quotes the seasonal world from `fear_why.json`, so it
+    must agree with it; and its verdict must follow from its own numbers.
+
+    If the first check fires, run `tools/m107_5_flat.py` (after
+    `m107_fear_why`) and READ the new table. If the verdict has changed,
+    that is a finding: report it, do not edit the record."""
+    rec = json.loads((ROOT / "snapshots" / "fear_flat.json")
+                     .read_text(encoding="utf-8"))
+    why = json.loads((ROOT / "snapshots" / "fear_why.json")
+                     .read_text(encoding="utf-8"))
+    for rung in ("old", "whole"):
+        got = rec["seasonal_world_from_fear_why"][rung]["implied_fear_mid"]
+        want = why["rungs"][rung]["implied_fear_mid"]
+        assert abs(got - want) < 1e-5, (
+            f"fear_flat.json quotes the seasonal {rung} fear as {got}; "
+            f"fear_why.json says {want}. Regenerate with "
+            "tools/m107_5_flat.py and read the table again.")
+    flat = rec["worlds"]["flat"]
+    change = flat["whole"]["implied_fear_mid"] - flat["old"]["implied_fear_mid"]
+    assert abs(change - rec["change_in_fear"]["flat"]) < 1e-9
+    f2 = rec["predictions"]["F2_the_fall_disappears"]
+    assert f2["a5_wrong"] == (change < -0.010)
+    assert f2["held"] == (change >= -0.002)
+    for block in rec["worlds"].values():
+        for rung in ("old", "whole"):
+            j = block[rung]["jump"]
+            assert abs(j["fear_from_the_bills"] - j["fear_extracted"]) < 1e-3
+            assert max(j["unmet_in_shared_months"]) < 1e-6
+    assert "not a hazard rate" in rec["honesty"]

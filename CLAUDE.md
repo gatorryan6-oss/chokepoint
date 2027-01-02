@@ -2469,3 +2469,20 @@ prediction about "the stock" can be right for one group of tonnes and
 wrong for the group the target sits in. (3) **When a hand-worked toy and
 the LP disagree, check the hand first**, and record which was wrong.
 
+## What M107.5 added (the seasons are not the reason)
+
+`tools/m107_5_flat.py` -> `snapshots/fear_flat.json`; predictions first
+(29ace94); 1 of 4 held, and the three that failed are the finding.
+
+**A5 is RULED OUT.** With every gas demand season removed the implied fear
+still falls with dear freight (0.1051 to 0.0787, against 0.0994 to 0.0745),
+and a January tonne still saves freight while it waits (6.2 a tonne before,
+14.4 after). The old-freight saving is 6.2412 with or without seasons. Why
+the fear fell is located (gas freight, the January tonnes) and NOT
+explained. No explanation goes in the README.
+
+**Rule.** **Build the world that would satisfy an explanation before
+keeping it.** A5 fitted every row of M107 and was wrong. The rows with one
+region's seasons removed are unpredicted; the Europe-only old-freight row
+sits on a different step (its event gain is 82 a tonne, not 270) and must
+not be compared with the others.

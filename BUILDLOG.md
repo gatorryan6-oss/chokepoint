@@ -18,6 +18,10 @@ Entry format:
 
 ## Current state
 
+- **M107.5 IS DONE (2027-01-02): A5 (gas seasons) RULED OUT. STOPPED for
+  the human.** With flat gas demand the fall and the January freight saving
+  are both still there. The fall is located and not explained. Next by the
+  brief: M108 (why the split matters), on the human's go.
 - **M107 IS DONE (2027-01-02): why the fear fell. STOPPED for the human.**
   All of the fall is gas freight (gas rate 0.0994 -> 0.0662, the gas toll
   gives 0.008 back; oil, grain and their tolls move nothing). The fear a
@@ -9926,3 +9930,55 @@ learned in March 78,384.4 and 55.5 Mt.
 - Open bugs: none known.
 
 - Verification: suite 405 passed, 0 failed, 5 skipped (410 tests, by `tools/run_suite.py`); `verify.py` PASS.
+
+## 2027-01-02 — M107.5: the world built to test A5 (flat gas seasons)
+
+**Why a decimal milestone.** M107 left one candidate standing (A5: winter's
+last tonne of gas comes from further away, so a tonne made early saves
+freight) and Phase 24's own rule says an explanation is a prediction until
+a world built to satisfy it is solved. The human chose to test it.
+
+**Shipped.** `tools/m107_5_flat.py`, `snapshots/fear_flat.json`, a direction
+test, a `regenerate.py` entry. Predictions F1 to F4 committed first
+(29ace94). Nothing in the dataset or the engine changed.
+
+**The test world.** Today's dataset with gas demand seasons removed in
+memory (annual figures untouched), on the `old` and `whole` freight rungs,
+same event, same 4.803 Mt target.
+
+| world | fear, old freight | fear, today's freight | change | saving a tonne, old | today |
+|---|---|---|---|---|---|
+| seasonal (M107) | 0.0994 | 0.0745 | -0.0249 | 6.24 | 15.44 |
+| all gas seasons flat | 0.1051 | 0.0787 | -0.0264 | 6.24 | 14.41 |
+| Asia flat only (unpredicted) | 0.1038 | 0.0745 | -0.0292 | 6.24 | 15.44 |
+| Europe flat only (unpredicted) | 0.1464 | 0.0776 | -0.0689 | see below | 14.41 |
+
+(Saving = months held x 17.255 rent, less the measured cost if nothing
+happens. Every jump's tonnes are made in January.)
+
+**Score: 1 of 4.** F1 held (both flat worlds feed themselves). F2 WRONG: the
+fall did not disappear; by the committed rule A5 is wrong. F3 WRONG: the
+saving still grows with freight (8.17 against 9.20). F4 WRONG: the saving is
+6.24 and 14.41, not under 3.
+
+**What it says.** The January tonnes' freight saving does not come from the
+gas seasons. At old freight it is 6.2412 a tonne in the seasonal world, the
+flat world and the Asia-flat world alike. Europe's season is worth 1.03 of
+today's 15.44. The zero-fear stock is 1.097 Mt in every world.
+
+**Not to be read.** The Europe-only old-freight row sits on a different
+step of the staircase (event gain 82 a tonne against about 270 elsewhere,
+cost if quiet 12.0), so its fear and its change are not comparable with the
+other rows. Unpredicted, unexplained, recorded.
+
+**Open.** Why a tonne made in January saves 6.2 a tonne of freight (14 to
+15 at today's rates) when gas demand is the same every month. Candidates
+nobody has tested: the four cycle tanks draining in January and rebuilding
+in December; the event's own pre-build in other cargoes. Neither is
+claimed.
+
+**Verification.** `tools/run_suite.py`: 405 passed, 1 failed, 0 errors, 5
+skipped (411 tests). The one failure was the speed test
+(`test_real_world_solves_fast_enough_to_explore`) on a busy machine (the
+suite took 576 s against the usual 180); run alone it passes. `verify.py`
+PASS.

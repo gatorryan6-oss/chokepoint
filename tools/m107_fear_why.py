@@ -43,7 +43,9 @@ alone raises the fear, as M105 predicted. The top line fell further (28.3
 to 19.1): the tonnes that reach the target are made in JANUARY, cost two
 months' rent, and save freight elsewhere while they wait; that saving grew
 from 6.2 to 15.4 a tonne. WHY a January tonne saves freight is NOT
-confirmed here (the committed test of it, prediction 9, was void).
+confirmed here (the committed test of it, prediction 9, was void). M107.5
+(tools/m107_5_flat.py) then ruled the seasonal explanation OUT: with gas
+demand flat in every month the saving and the fall are both still there.
 
 THE FIRST READING WAS AN IDENTITY, and the record keeps it as a warning.
 N / D from the duals at a tank with room equals the fear the hedge was

@@ -1,0 +1,1075 @@
+{
+ "what": "M107.5: gas demand seasons removed in memory; the two freight rungs read again at the 4.803 Mt target.",
+ "expectations": "data/m107_staging/expectations.md (29ace94)",
+ "honesty": "The implied fear is model- and event-conditional: an implied volatility, not a hazard rate. A world with flat gas seasons is an instrument for one question, not a description of anything.",
+ "target_mt": 4.803,
+ "rent_per_tonne_month": 17.254167,
+ "seasonal_world_from_fear_why": {
+  "old": {
+   "implied_fear_mid": 0.09943847656250002,
+   "cost_if_quiet_per_t": 28.267133333273836,
+   "saving_per_t": 6.2412006667261615
+  },
+  "whole": {
+   "implied_fear_mid": 0.07453613281250002,
+   "cost_if_quiet_per_t": 19.066933333342355,
+   "saving_per_t": 15.441400666657643
+  }
+ },
+ "seasonal_change_in_fear": -0.02490234375,
+ "worlds": {
+  "flat": {
+   "seasons_removed_at": [
+    "europe_nw",
+    "europe_med",
+    "china",
+    "japan",
+    "south_korea"
+   ],
+   "old": {
+    "bill": 40548.33189996229,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "implied_fear": [
+     0.10507812500000002,
+     0.10517578125000002
+    ],
+    "implied_fear_mid": 0.10512695312500002,
+    "curve": [
+     [
+      0.001,
+      1.0972602739726027
+     ],
+     [
+      0.002,
+      1.0972602739726027
+     ],
+     [
+      0.005,
+      1.0972602739726027
+     ],
+     [
+      0.01,
+      1.0972602739726027
+     ],
+     [
+      0.02,
+      1.0972602739726027
+     ],
+     [
+      0.05,
+      1.0972602739726027
+     ],
+     [
+      0.1,
+      4.004280673972628
+     ],
+     [
+      0.2,
+      7.956539007306019
+     ],
+     [
+      0.3,
+      8.708266666666669
+     ],
+     [
+      0.5,
+      12.688089007305996
+     ]
+    ],
+    "jump": {
+     "fear_below": 0.10507812500000002,
+     "fear_above": 0.10517578125000002,
+     "stock_below_mt": 4.072260273972603,
+     "stock_above_mt": 4.804280673972635,
+     "jump_mt": 0.7320204000000325,
+     "extra_production_mt": 0.7320204000000299,
+     "extra_production_by_exporter_month": {
+      "australia|month 1": {
+       "extra_mt": 0.7320204000000299,
+       "spare_left_mt": 1.7456526593607018
+      }
+     },
+     "unmet_in_shared_months": [
+      0,
+      0
+     ],
+     "where_the_jump_sits": {
+      "europe_nw": 0.8486870666666988,
+      "southeast_asia": 0.3666666666666649,
+      "mexico": 0.01666666666666667,
+      "brazil": -0.13333333333333336,
+      "china": -0.3666666666666645
+     },
+     "spent_in_shared_months_per_t": 25.03458706902038,
+     "saved_if_nothing_happens_per_t": -3.2325462643101934,
+     "saved_if_the_event_happens_per_t": 265.72788706779056,
+     "net_cost_if_nothing_happens_per_t": 28.267133333330573,
+     "gain_of_the_event_over_quiet_per_t": 268.96043333210076,
+     "fear_from_the_bills": 0.1050977386641385,
+     "fear_extracted": 0.10512695312500002,
+     "premium_below": [
+      {
+       "node": "brazil",
+       "february_over_march": 11.012966666666662,
+       "D": 269.0106369268897,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.012966666666667,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 11.012966666666664,
+       "D": 269.0106369268896,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.012966666666664,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 11.012966666666669,
+       "D": 269.0106369268897,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.012966666666667,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 11.541362039866145,
+       "D": 274.03923230008917,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.541362039866147,
+       "at_capacity": false
+      },
+      {
+       "node": "china",
+       "february_over_march": 11.541362039866144,
+       "D": 274.03923230008917,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.541362039866147,
+       "at_capacity": false
+      }
+     ],
+     "premium_above": [
+      {
+       "node": "mexico",
+       "february_over_march": 11.012966666666669,
+       "D": 268.7608591767255,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.012966666666674,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 11.012966666666665,
+       "D": 268.76085917672543,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.012966666666667,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 11.012966666666673,
+       "D": 268.7608591767255,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.012966666666674,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 11.541910833424284,
+       "D": 273.7900033434831,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.541910833424282,
+       "at_capacity": false
+      },
+      {
+       "node": "southeast_asia",
+       "february_over_march": 11.541910833424284,
+       "D": 273.7900033434831,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.541910833424282,
+       "at_capacity": false
+      }
+     ]
+    },
+    "extra_production_by_month_mt": {
+     "1": 0.7320204000000299
+    },
+    "months_held": 2.0,
+    "saving_per_t": 6.241200666669425,
+    "seconds": 82.1
+   },
+   "whole": {
+    "bill": 53618.93266788692,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "implied_fear": [
+     0.07866210937500001,
+     0.07871093750000001
+    ],
+    "implied_fear_mid": 0.07868652343750002,
+    "curve": [
+     [
+      0.001,
+      1.0972602739726027
+     ],
+     [
+      0.002,
+      1.0972602739726027
+     ],
+     [
+      0.005,
+      1.0972602739726027
+     ],
+     [
+      0.01,
+      1.0972602739726027
+     ],
+     [
+      0.02,
+      1.0972602739726027
+     ],
+     [
+      0.05,
+      1.0972602739726027
+     ],
+     [
+      0.1,
+      6.963926940639267
+     ],
+     [
+      0.2,
+      10.430593607305934
+     ],
+     [
+      0.3,
+      11.630593607305933
+     ],
+     [
+      0.5,
+      11.630593607305933
+     ]
+    ],
+    "jump": {
+     "fear_below": 0.07866210937500001,
+     "fear_above": 0.07871093750000001,
+     "stock_below_mt": 4.727460273972603,
+     "stock_above_mt": 5.3691269406392665,
+     "jump_mt": 0.6416666666666639,
+     "extra_production_mt": 0.6416666666666639,
+     "extra_production_by_exporter_month": {
+      "australia|month 1": {
+       "extra_mt": 0.6416666666666639,
+       "spare_left_mt": 1.1808063926940688
+      }
+     },
+     "unmet_in_shared_months": [
+      0,
+      0
+     ],
+     "where_the_jump_sits": {
+      "southeast_asia": 0.6416666666666639
+     },
+     "spent_in_shared_months_per_t": 40.65933333333204,
+     "saved_if_nothing_happens_per_t": 20.55770000000266,
+     "saved_if_the_event_happens_per_t": 276.0388333367327,
+     "net_cost_if_nothing_happens_per_t": 20.10163333332938,
+     "gain_of_the_event_over_quiet_per_t": 255.48113333673004,
+     "fear_from_the_bills": 0.07868147863128101,
+     "fear_extracted": 0.07868652343750002,
+     "premium_below": [
+      {
+       "node": "mexico",
+       "february_over_march": 1.8904077473958445,
+       "D": 243.3773333333334,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.890407747395841,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 1.890407747395841,
+       "D": 243.37733333333335,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.8904077473958374,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 1.890407747395841,
+       "D": 243.37733333333333,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.8904077473958374,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 2.8474666666666684,
+       "D": 279.7828333333333,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 4.754141170247397,
+       "at_capacity": true
+      }
+     ],
+     "premium_above": [
+      {
+       "node": "mexico",
+       "february_over_march": 1.8947652213541808,
+       "D": 243.2817153019025,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.8947652213541772,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 1.8947652213541772,
+       "D": 243.28171530190252,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.8947652213541772,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 1.8947652213541772,
+       "D": 243.2817153019025,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.8947652213541772,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 2.8474666666666657,
+       "D": 279.7828333333333,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 4.76780244140625,
+       "at_capacity": true
+      },
+      {
+       "node": "southeast_asia",
+       "february_over_march": 2.847466666666673,
+       "D": 255.38551530190253,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 2.84746666666668,
+       "at_capacity": false
+      }
+     ]
+    },
+    "extra_production_by_month_mt": {
+     "1": 0.6416666666666639
+    },
+    "months_held": 2.0,
+    "saving_per_t": 14.406700666670616,
+    "seconds": 66.7
+   }
+  },
+  "flat_asia_only": {
+   "seasons_removed_at": [
+    "china",
+    "japan",
+    "south_korea"
+   ],
+   "old": {
+    "bill": 40555.17927381337,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "implied_fear": [
+     0.1037109375,
+     0.10380859375000001
+    ],
+    "implied_fear_mid": 0.103759765625,
+    "curve": [
+     [
+      0.001,
+      1.0972602739726027
+     ],
+     [
+      0.002,
+      1.0972602739726027
+     ],
+     [
+      0.005,
+      1.0972602739726027
+     ],
+     [
+      0.01,
+      1.0972602739726027
+     ],
+     [
+      0.02,
+      1.0972602739726027
+     ],
+     [
+      0.05,
+      1.0972602739726027
+     ],
+     [
+      0.1,
+      4.696001791263023
+     ],
+     [
+      0.2,
+      9.73836679135695
+     ],
+     [
+      0.3,
+      10.999540709642897
+     ],
+     [
+      0.5,
+      14.75892694063926
+     ]
+    ],
+    "jump": {
+     "fear_below": 0.1037109375,
+     "fear_above": 0.10380859375000001,
+     "stock_below_mt": 4.696001791263023,
+     "stock_above_mt": 5.4542202325278115,
+     "jump_mt": 0.7582184412647885,
+     "extra_production_mt": 0.7582184412647903,
+     "extra_production_by_exporter_month": {
+      "australia|month 1": {
+       "extra_mt": 0.7582184412647903,
+       "spare_left_mt": 1.3542942834264906
+      }
+     },
+     "unmet_in_shared_months": [
+      0,
+      0
+     ],
+     "where_the_jump_sits": {
+      "europe_nw": 0.6248851079314548,
+      "brazil": 0.13333333333333336
+     },
+     "spent_in_shared_months_per_t": 37.824457568946116,
+     "saved_if_nothing_happens_per_t": 9.55732423560922,
+     "saved_if_the_event_happens_per_t": 281.91902153528866,
+     "net_cost_if_nothing_happens_per_t": 28.267133333336893,
+     "gain_of_the_event_over_quiet_per_t": 272.36169729967946,
+     "fear_from_the_bills": 0.10378527382370722,
+     "fear_extracted": 0.103759765625,
+     "premium_below": [
+      {
+       "node": "mexico",
+       "february_over_march": 11.012966666666669,
+       "D": 272.5569165097301,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.01296666666667,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 11.012966666666667,
+       "D": 272.5569165097301,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.01296666666667,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 11.01296666666667,
+       "D": 272.5569165097301,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.01296666666667,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 11.533691486888944,
+       "D": 277.5778413299524,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.53369148688894,
+       "at_capacity": false
+      },
+      {
+       "node": "southeast_asia",
+       "february_over_march": 11.533691486888944,
+       "D": 277.5778413299524,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.53369148688894,
+       "at_capacity": false
+      }
+     ],
+     "premium_above": [
+      {
+       "node": "mexico",
+       "february_over_march": 11.019675754603902,
+       "D": 272.3651424212706,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.01967575460391,
+       "at_capacity": false
+      },
+      {
+       "node": "brazil",
+       "february_over_march": 11.019675754603902,
+       "D": 272.36514242127055,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.019675754603902,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 11.019675754603902,
+       "D": 272.36514242127055,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.019675754603902,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 11.019675754603908,
+       "D": 272.3651424212706,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.01967575460391,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 11.540947695325272,
+       "D": 277.3866143619919,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.540947695325272,
+       "at_capacity": false
+      },
+      {
+       "node": "southeast_asia",
+       "february_over_march": 11.540947695325272,
+       "D": 277.3866143619919,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.540947695325272,
+       "at_capacity": false
+      }
+     ]
+    },
+    "extra_production_by_month_mt": {
+     "1": 0.7582184412647903
+    },
+    "months_held": 2.0,
+    "saving_per_t": 6.241200666663104,
+    "seconds": 146.8
+   },
+   "whole": {
+    "bill": 53625.88994615475,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "implied_fear": [
+     0.07451171875000001,
+     0.07456054687500001
+    ],
+    "implied_fear_mid": 0.07453613281250002,
+    "curve": [
+     [
+      0.001,
+      1.0972602739726027
+     ],
+     [
+      0.002,
+      1.0972602739726027
+     ],
+     [
+      0.005,
+      1.0972602739726027
+     ],
+     [
+      0.01,
+      1.0972602739726027
+     ],
+     [
+      0.02,
+      1.0972602739726027
+     ],
+     [
+      0.05,
+      1.0972602739726027
+     ],
+     [
+      0.1,
+      8.339174789926902
+     ],
+     [
+      0.2,
+      12.145693607305933
+     ],
+     [
+      0.3,
+      12.698013058023575
+     ],
+     [
+      0.5,
+      13.898013058023576
+     ]
+    ],
+    "jump": {
+     "fear_below": 0.07451171875000001,
+     "fear_above": 0.07456054687500001,
+     "stock_below_mt": 4.301201791263025,
+     "stock_above_mt": 4.98604143239061,
+     "jump_mt": 0.684839641127585,
+     "extra_production_mt": 0.684839641127585,
+     "extra_production_by_exporter_month": {
+      "australia|month 1": {
+       "extra_mt": 0.684839641127585,
+       "spare_left_mt": 1.8224730835636933
+      }
+     },
+     "unmet_in_shared_months": [
+      0,
+      0
+     ],
+     "where_the_jump_sits": {
+      "europe_nw": 0.6848396411275852
+     },
+     "spent_in_shared_months_per_t": 47.54063333332997,
+     "saved_if_nothing_happens_per_t": 28.473700000006115,
+     "saved_if_the_event_happens_per_t": 284.31449999918436,
+     "net_cost_if_nothing_happens_per_t": 19.066933333323856,
+     "gain_of_the_event_over_quiet_per_t": 255.84079999917824,
+     "fear_from_the_bills": 0.07452655453463677,
+     "fear_extracted": 0.07453613281250002,
+     "premium_below": [
+      {
+       "node": "mexico",
+       "february_over_march": 1.8127666666666649,
+       "D": 255.89173962428995,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.8127666666666613,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 1.8127666666666542,
+       "D": 255.89173962428993,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.8127666666666578,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 1.8127666666666613,
+       "D": 255.89173962428995,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.8127666666666613,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 2.8474666666666675,
+       "D": 279.7828333333333,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 3.5929331217447924,
+       "at_capacity": true
+      }
+     ],
+     "premium_above": [
+      {
+       "node": "mexico",
+       "february_over_march": 1.8214632942708384,
+       "D": 255.84080000000003,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.8214632942708384,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 1.821463294270842,
+       "D": 255.8408,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.8214632942708349,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 1.8214632942708384,
+       "D": 255.84080000000003,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.8214632942708384,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 2.8474666666666684,
+       "D": 279.7828333333333,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 3.6065943929036486,
+       "at_capacity": true
+      }
+     ]
+    },
+    "extra_production_by_month_mt": {
+     "1": 0.684839641127585
+    },
+    "months_held": 2.0,
+    "saving_per_t": 15.441400666676142,
+    "seconds": 130.0
+   }
+  },
+  "flat_europe_only": {
+   "seasons_removed_at": [
+    "europe_nw",
+    "europe_med"
+   ],
+   "old": {
+    "bill": 40843.792296942855,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "implied_fear": [
+     0.14638671875000003,
+     0.14648437500000003
+    ],
+    "implied_fear_mid": 0.14643554687500004,
+    "curve": [
+     [
+      0.001,
+      1.0972602739726027
+     ],
+     [
+      0.002,
+      1.0972602739726027
+     ],
+     [
+      0.005,
+      1.0972602739726027
+     ],
+     [
+      0.01,
+      1.0972602739726027
+     ],
+     [
+      0.02,
+      1.0972602739726027
+     ],
+     [
+      0.05,
+      1.0972602739726027
+     ],
+     [
+      0.1,
+      3.9348716891552518
+     ],
+     [
+      0.2,
+      6.156326545184231
+     ],
+     [
+      0.3,
+      8.009271645000181
+     ],
+     [
+      0.5,
+      9.791838311666844
+     ]
+    ],
+    "jump": {
+     "fear_below": 0.14638671875000003,
+     "fear_above": 0.14648437500000003,
+     "stock_below_mt": 4.482054244602648,
+     "stock_above_mt": 4.918814878517563,
+     "jump_mt": 0.4367606339149148,
+     "extra_production_mt": 0.4367606339149148,
+     "extra_production_by_exporter_month": {
+      "australia|month 1": {
+       "extra_mt": 0.4367606339149148,
+       "spare_left_mt": 0.9321234331492878
+      }
+     },
+     "unmet_in_shared_months": [
+      0,
+      0
+     ],
+     "where_the_jump_sits": {
+      "europe_nw": 0.4367606339149148
+     },
+     "spent_in_shared_months_per_t": 21.375233333332698,
+     "saved_if_nothing_happens_per_t": 9.375599999998299,
+     "saved_if_the_event_happens_per_t": 91.31663333237543,
+     "net_cost_if_nothing_happens_per_t": 11.9996333333344,
+     "gain_of_the_event_over_quiet_per_t": 81.94103333237713,
+     "fear_from_the_bills": 0.14644229936252243,
+     "fear_extracted": 0.14643554687500004,
+     "premium_below": [
+      {
+       "node": "mexico",
+       "february_over_march": 11.012966666666669,
+       "D": 193.0990295752724,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.01296666666667,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 11.012966666666676,
+       "D": 193.09902957527245,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.012966666666681,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 11.012966666666674,
+       "D": 193.0990295752724,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.01296666666667,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 11.784709007359965,
+       "D": 198.3709719159657,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.784709007359961,
+       "at_capacity": false
+      },
+      {
+       "node": "southeast_asia",
+       "february_over_march": 11.784709007359965,
+       "D": 198.37097191596575,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.784709007359968,
+       "at_capacity": false
+      }
+     ],
+     "premium_above": [
+      {
+       "node": "mexico",
+       "february_over_march": 11.012966666666669,
+       "D": 192.97029688888887,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.01296666666667,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 11.012966666666662,
+       "D": 192.97029688888884,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.012966666666664,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 11.012966666666669,
+       "D": 192.97029688888887,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.01296666666667,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 11.785312204424109,
+       "D": 198.24284242664632,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.785312204424109,
+       "at_capacity": false
+      },
+      {
+       "node": "southeast_asia",
+       "february_over_march": 11.785312204424107,
+       "D": 198.2428424266463,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 11.785312204424105,
+       "at_capacity": false
+      }
+     ]
+    },
+    "extra_production_by_month_mt": {
+     "1": 0.4367606339149148
+    },
+    "months_held": 2.0,
+    "saving_per_t": 22.508700666665597,
+    "seconds": 170.3
+   },
+   "whole": {
+    "bill": 53910.35808226519,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "implied_fear": [
+     0.07753906250000002,
+     0.07758789062500002
+    ],
+    "implied_fear_mid": 0.07756347656250001,
+    "curve": [
+     [
+      0.001,
+      1.0972602739726027
+     ],
+     [
+      0.002,
+      1.0972602739726027
+     ],
+     [
+      0.005,
+      1.0972602739726027
+     ],
+     [
+      0.01,
+      1.0972602739726027
+     ],
+     [
+      0.02,
+      1.0972602739726027
+     ],
+     [
+      0.05,
+      1.0972602739726027
+     ],
+     [
+      0.1,
+      6.156326545184229
+     ],
+     [
+      0.2,
+      7.692604978333517
+     ],
+     [
+      0.3,
+      8.171134816351413
+     ],
+     [
+      0.5,
+      9.290569852591505
+     ]
+    ],
+    "jump": {
+     "fear_below": 0.07753906250000002,
+     "fear_above": 0.07758789062500002,
+     "stock_below_mt": 4.77498257346533,
+     "stock_above_mt": 4.816649314897261,
+     "jump_mt": 0.041666741431931165,
+     "extra_production_mt": 0.041666741431931165,
+     "extra_production_by_exporter_month": {
+      "australia|month 1": {
+       "extra_mt": 0.041666741431931165,
+       "spare_left_mt": 1.0342889967695887
+      }
+     },
+     "unmet_in_shared_months": [
+      0,
+      0
+     ],
+     "where_the_jump_sits": {
+      "southeast_asia": 0.04166674143193082
+     },
+     "spent_in_shared_months_per_t": 40.659337093818706,
+     "saved_if_nothing_happens_per_t": 20.5577037603417,
+     "saved_if_the_event_happens_per_t": 279.7666370775969,
+     "net_cost_if_nothing_happens_per_t": 20.101633333477007,
+     "gain_of_the_event_over_quiet_per_t": 259.2089333172552,
+     "fear_from_the_bills": 0.07754992498223004,
+     "fear_extracted": 0.07756347656250001,
+     "premium_below": [
+      {
+       "node": "mexico",
+       "february_over_march": 1.9089493619791718,
+       "D": 247.14144601175474,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.9089493619791646,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 1.9089493619791753,
+       "D": 247.14144601175474,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.9089493619791646,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 1.9089493619791682,
+       "D": 247.14144601175477,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.9089493619791682,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 2.8474666666666657,
+       "D": 279.7828333333333,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 4.439931933593755,
+       "at_capacity": true
+      },
+      {
+       "node": "southeast_asia",
+       "february_over_march": 2.8474666666666693,
+       "D": 259.2452460117548,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 2.8474666666666693,
+       "at_capacity": false
+      }
+     ],
+     "premium_above": [
+      {
+       "node": "mexico",
+       "february_over_march": 1.9083583561197948,
+       "D": 246.9782960771973,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.9083583561197877,
+       "at_capacity": false
+      },
+      {
+       "node": "argentina",
+       "february_over_march": 1.9083583561197912,
+       "D": 246.97829607719734,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.9083583561197912,
+       "at_capacity": false
+      },
+      {
+       "node": "united_kingdom",
+       "february_over_march": 1.9083583561197912,
+       "D": 246.97829607719737,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 1.9083583561197948,
+       "at_capacity": false
+      },
+      {
+       "node": "india",
+       "february_over_march": 2.8474666666666675,
+       "D": 279.7828333333333,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 4.4535932047526074,
+       "at_capacity": true
+      },
+      {
+       "node": "southeast_asia",
+       "february_over_march": 2.8474666666666657,
+       "D": 259.0820960771974,
+       "rent": 17.254166666666666,
+       "fear_x_D_less_rent": 2.8474666666666693,
+       "at_capacity": false
+      }
+     ]
+    },
+    "extra_production_by_month_mt": {
+     "1": 0.041666741431931165
+    },
+    "months_held": 2.0,
+    "saving_per_t": 14.40670066652299,
+    "seconds": 175.9
+   }
+  }
+ },
+ "change_in_fear": {
+  "flat": -0.026440429687500003,
+  "flat_asia_only": -0.029223632812499983,
+  "flat_europe_only": -0.06887207031250003
+ },
+ "predictions": {
+  "F1_flat_worlds_feed_themselves": true,
+  "F2_the_fall_disappears": {
+   "flat_change_in_fear": -0.026440429687500003,
+   "seasonal_change": -0.02490234375,
+   "held": false,
+   "a5_wrong": true,
+   "reading": "A5 WRONG"
+  },
+  "F3_saving_does_not_grow": {
+   "flat_old": 6.241200666669425,
+   "flat_whole": 14.406700666670616,
+   "rise": 8.165500000001192,
+   "seasonal_rise": 9.200199999931481,
+   "held": false
+  },
+  "F4_saving_under_3": {
+   "flat_old": 6.241200666669425,
+   "flat_whole": 14.406700666670616,
+   "held": false
+  }
+ },
+ "unpredicted": "flat_asia_only, flat_europe_only, every zero_fear_gas_mt and every months_held"
+}
