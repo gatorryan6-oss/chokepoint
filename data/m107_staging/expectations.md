@@ -317,3 +317,37 @@ Unpredicted, labelled so: which month and exporter makes each step's
 tonnes for the short and long durations, the stock at zero weight, and
 whether any staircase is not monotone (if one is not, the tool uses its
 running maximum and says so).
+
+## M108 follow-up, 2027-01-02: why the rule failed. Written BEFORE the test world is solved
+
+Scored so far: H1, H4, H5, H6, H8 held; H2, H3, H7 wrong. The rule
+over-predicts: each duration alone holds the same gas at the same weight,
+yet three together hold less.
+
+What is already known and could bias this (one scratch diagnostic at 1.1
+times the fear, today's world): the gas plan is the same for each duration
+alone (6.11 Mt, same tanks); the crude stored ahead is not (US reserve
+76.8, 92.0, 97.4 Mt for closures ending month 5, 6, 7); a pair containing
+the short closure holds 1.21 Mt of gas, the pair 6+7 holds 6.11.
+
+Candidate C1. Crude and gas stock are substitutes through the strait's
+shared ceiling (M26: storage picks the mix). Feared together, the crude
+stock is sized for the longer closures; in the short future that is more
+crude than it needs, the crude leaves room in the strait, more gas sails,
+and a stored tonne of gas is worth less there.
+
+The test world: `no_oil_prebuild` (M107.6's: the two crude tanks with room
+get none), so no duration can store more crude than another. Read at 0.9,
+1.1 and 1.3 times today's implied fear.
+
+H9.  In `no_oil_prebuild`, three durations hold within 0.5 Mt of what the
+     sourced duration alone holds at the same total fear, at all three
+     fears. If the gap there is still more than half of today's gap at two
+     or more fears, C1 is WRONG.
+H10. On today's world at 1.1 times the fear, more gas crosses Hormuz in
+     the shocked months of the short future when the three are feared
+     together than when the short closure is feared alone (by more than
+     0.1 Mt).
+
+Unpredicted: what `no_oil_prebuild` does to the stock each duration alone
+holds, and whether anyone goes short there.
