@@ -131,3 +131,45 @@ B. The jump's extra stored tonnes are extra PRODUCTION in January and
 C. No prediction is made about WHICH exporter supplies them or why that
    costs less with dear freight. Those rows are observations and are
    labelled unpredicted.
+
+## M107.5, 2027-01-02: the world built to test A5. Written BEFORE the tool exists
+
+M107 left one candidate standing and unconfirmed. A5 says: gas demand is
+seasonal, so the last tonne bought in a winter month comes from further away
+than the last tonne bought in March; a tonne made in January and stored
+therefore saves freight while it waits, and that saving grows with the gas
+freight rate. In the seasonal world the saving was 6.2 a tonne on `old` and
+15.4 on `whole` (two months' rent, 34.51, less the measured cost if nothing
+happens).
+
+The test world: today's dataset with every gas demand season removed in
+memory (each node's gas demand the same in all twelve months; the annual
+figure untouched). Nothing else changes: stores, openings, the event, the
+4.803 Mt target. Two rungs of it, `old` freight and `whole` freight.
+
+Definitions. Months held = 2 for a tonne made in January, 1 for February,
+weighted by the jump's extra production. Saving = months held x 17.255
+- the measured cost if nothing happens, per tonne of the jump.
+
+Predictions:
+
+F1. (A check, not a finding.) Both flat worlds feed themselves with no
+    fear applied: no unmet demand. If not, stop and report.
+F2. The fall disappears. The implied fear on flat `whole` is not more than
+    0.002 below flat `old`. (Seasonal world: 0.0249 below.) If the fall is
+    still more than 0.010, A5 is WRONG.
+F3. The saving does not grow with freight. It rises by less than 2.0 a
+    tonne from flat `old` to flat `whole`. (Seasonal world: 9.2.)
+F4. The saving itself is under 3.0 a tonne on both flat rungs.
+
+Between 0.002 and 0.010 on F2, or F2 and F3 disagreeing: "partly", and A5
+stays unconfirmed.
+
+Unpredicted rows, labelled so: the same two rungs with only the Asian
+seasons removed (japan, south_korea, china) and with only the European
+seasons removed (europe_nw, europe_med). They say which season does it, if
+one does. Also unpredicted: the flat world's stock at zero fear and which
+months the jump's tonnes are made in.
+
+What is already known and could bias this: nothing has been solved on a
+flat-gas world in this phase.
