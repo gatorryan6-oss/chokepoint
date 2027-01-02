@@ -228,3 +228,92 @@ G5. (A check.) Every test world feeds itself with no fear applied. If
 Unpredicted, labelled so: which exporter makes each step's tonnes, the
 stock at zero fear in each world, and whether any shared ceiling is full in
 January or February.
+
+## M108, 2027-01-02: why the split matters. Written BEFORE the tool exists
+
+The question (B): at the same total fear, a hedge against three possible
+durations (the closure ends in month 5, 6 or 7, a third of the fear each)
+stores less gas than a hedge against the one sourced duration (ends month
+6).
+
+What is already known and could bias this. M107.6's staircase for the
+sourced duration on today's world (first tonnes made in February, the
+tonnes that reach 4.803 Mt made in January at fear 0.072 to 0.076). The
+committed risk scorecards: AT the implied fear (a knife edge, so not a
+finding) three durations hold 1.60 Mt against 4.99 today and 3.88 against
+4.84 before M105, and the dread ladders reach 6.26 Mt at a weight of 0.047
+on each event future today. Nothing has been solved for the short or the
+long duration alone. A correction to the brief, not a change to it: the
+brief says the pre-M105 fear was 0.15; the pre-M105 scorecard says 0.0994
+(0.15 was M74's own, older world, which today's loader cannot read).
+
+The instrument. For each duration d alone (two futures: nothing happens,
+or the closure ends in month d), the gas stock at the end of February
+against the weight w on the event, on a grid of 0.004 from 0.020 to 0.200.
+Call the smallest weight at which d alone holds at least s tonnes w_d(s).
+It is bracketed by two grid points.
+
+THE RULE (candidate B1 made exact). A tonne is stored when what it costs
+if nothing happens, times the chance of nothing, is covered by what the
+event gains, times the chance of the event. One duration alone buys level
+s when gain_d / cost >= (1 - w) / w, so the staircase gives
+
+    v_d(s) = gain_d(s) / cost(s) = (1 - w_d(s)) / w_d(s).
+
+Three durations at total fear p, a third each, should then buy level s when
+
+    (v_5(s) + v_6(s) + v_7(s)) / 3  >=  (1 - p) / p.
+
+A duration that never reaches s on the grid counts as v = 0 for the low end
+of the prediction and as (1 - 0.2) / 0.2 for the high end. The grid
+brackets give a low and a high predicted stock at each fear. THE TOOL WRITES
+THOSE PREDICTED NUMBERS TO THE RECORD, AND THE RECORD IS COMMITTED, BEFORE
+ANY THREE-DURATION HEDGE IS SOLVED.
+
+The rule assumes the stock is one quantity with one cost whichever duration
+is feared. If different durations want different tonnes (another month,
+another tank), it can fail.
+
+Predictions (today's world unless it says otherwise; p* is read from
+fear_scorecard.json; every comparison at 0.9, 1.1 and 1.3 times p*):
+
+H1. (A check.) The sourced duration's staircase first holds 4.803 Mt at a
+    grid weight of 0.072, 0.076 or 0.080.
+H2. (B2.) The short duration (ends month 5) is worth less: alone, it needs
+    a weight at least 0.008 higher than the sourced duration to hold 4.803
+    Mt, or never holds it on the grid. The long duration (ends month 7)
+    needs no more than the sourced one plus 0.004. If the short one needs
+    the same weight (within 0.004), B2 is WRONG.
+H3. (B1, the rule.) The solved three-duration stock lies inside the
+    predicted low-to-high range, widened by 0.1 Mt, at all three fears.
+H4. (A check on the gap.) The three-duration stock is below the
+    two-future stock at the same fear by more than 0.5 Mt at two or more
+    of the three fears.
+H5. The cruder reading of B1, "each future alone at a third of the fear"
+    (the largest of the three staircases read at p / 3), is too low: the
+    solved stock is at least that at every fear and more than 0.5 Mt above
+    it at one or more. The weights pool.
+H6. (The steps.) Each step of each staircase is read from whole-bill
+    differences across it (M107's rule, not duals on one side): fear from
+    the bills = cost if nothing happens / the event's gain over that. A
+    step is "explained" if that figure lies inside its grid cell widened by
+    one cell each side, otherwise "unexplained". At least four fifths of
+    the steps on today's three staircases are explained.
+H7. (B3, the pre-M105 world, from git into memory.) The rule holds there
+    too (H3's test at 0.9, 1.1, 1.3 times that world's own implied fear),
+    and that world also shows a gap of more than 0.5 Mt at one or more of
+    the three fears. So the equality M74 saw is not a property of the
+    pre-M105 world either. M74's own world is not tested; that is stated,
+    not worked around.
+H8. (B2 under foresight.) With the event certain, the gas held at the end
+    of February is no larger for a shorter closure: F5 <= F6 <= F7, each
+    within 0.001 Mt.
+
+Verdicts these imply. B1 confirmed if H3 holds (and on the old world, H7).
+B2 confirmed if H2 holds. B3: "the equality belonged to a world that is
+gone" if H7 holds; not tested further.
+
+Unpredicted, labelled so: which month and exporter makes each step's
+tonnes for the short and long durations, the stock at zero weight, and
+whether any staircase is not monotone (if one is not, the tool uses its
+running maximum and says so).
