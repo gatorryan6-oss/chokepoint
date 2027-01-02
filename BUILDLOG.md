@@ -18,6 +18,10 @@ Entry format:
 
 ## Current state
 
+- **M108 IS DONE (2027-01-02): three feared durations store less gas than
+  two futures because of the CRUDE stored ahead. CONFIRMED by a built
+  world. STOPPED for the human.** Question (B) of Phase 24 is answered.
+  Next by the brief: M109 (what the fear now says), on the human's go.
 - **M107.6 IS DONE (2027-01-02): the January saving is the four cycle gas
   tanks draining in January. CONFIRMED by a built world. STOPPED for the
   human.** Question (A) of Phase 24 is answered. Next by the brief: M108
@@ -10042,3 +10046,85 @@ the 7.5% too low is a question for the human, not tuned here.
 
 **Verification.** `tools/run_suite.py`: 407 passed, 0 failed, 0 errors, 5
 skipped (412 tests). `verify.py` PASS.
+
+## 2027-01-02 — M108: why the split matters
+
+**Shipped.** `tools/m108_split.py`, `snapshots/split_why.json`, a test
+(`test_the_split_record_still_describes_this_world`), a line in
+`tools/regenerate.py`. Nothing in the dataset or the engine changed.
+Predictions were committed three times, each before its run: the rule
+(651e39c), the predicted three-duration stock itself (516ae8c, before any
+three-duration hedge was solved), and the follow-up (dad806c, before the
+test world was solved).
+
+**The instrument.** For each duration alone (the closure ends in month 5,
+6 or 7) the gas stock at the end of February against the weight on the
+event, grid 0.004 from 0.020 to 0.200, on today's world and on the
+pre-M105 freight. Every one of the 44 steps on today's three staircases is
+explained from whole-bill differences across it (M107's rule).
+
+**The rule on trial, and it FAILED.** "Three durations hold level s when
+the average of the three one-duration values covers (1 - p) / p." On
+today's world the three staircases are identical up to 6.1 Mt, so the rule
+says three durations hold what two futures do.
+
+| fear | two futures | rule predicted | three durations solved |
+|---|---|---|---|
+| 0.9 x | 3.881 | 2.297 to 3.881 | 1.097 |
+| 1.1 x | 6.110 | 6.109 | 2.871 |
+| 1.3 x | 6.127 | 6.127 to 7.003 | 5.152 |
+
+Pre-M105 freight: 3.881 / 3.881 / 5.035 solved against 3.881 / 3.881 /
+6.05 to 6.11 predicted (two of three inside).
+
+**Why it failed, CONFIRMED by a built world.** Each duration alone wants
+the same gas plan (same tonnes, same tanks) but a different amount of
+crude stored ahead: US reserve 76.8, 92.0 and 97.4 Mt. Feared together,
+the crude stock is sized for the longer closures (92.0 to 97.4). In the
+short future that is more crude than it needs; the crude leaves room in
+the strait and gas sails instead: 7.60 Mt of gas crosses Hormuz in the
+short future's shocked months when the three are feared together, 0.09
+when it is feared alone. A stored tonne of gas is then worth little in
+that future. With the two crude tanks given no room (`no_oil_prebuild`),
+the gap is 0.000 Mt at all three fears. This is M26's rule (storage picks
+the strait's mix; crude vacating the strait is what lets gas through)
+acting across futures.
+
+**Score.** First set: H1, H4, H5, H6, H8 held; H2, H3, H7 wrong (5 of 8).
+Follow-up: H9, H10 held (2 of 2).
+
+**Verdicts on the brief's candidates.**
+- B1 (a staircase in the weight on each future): WRONG as a rule, in both
+  forms. The exact form over-predicts (H3); "each alone at a third"
+  under-predicts (1.097 at every fear, H5).
+- B2 (the short duration needs no gas stock): WRONG as worded. Alone, the
+  short closure wants the same gas (and under foresight 10.47 Mt against
+  11.62 and 15.03). It is the odd one all the same, through crude: any mix
+  containing it drops the gas (pairs 5+6 and 5+7 hold 1.21 Mt, 6+7 holds
+  6.11; scratch diagnostic, at 1.1 x).
+- B3 (M74's equality was the accident): the pre-M105 world shows the gap
+  too (2.23 and 1.23 Mt at 1.1 x and 1.3 x), so the equality is not a
+  property of that world. M74's own world cannot be loaded by today's
+  loader and was not tested.
+
+**A correction to the brief, not a change to it.** The brief says the
+pre-M105 implied fear was 0.15. The pre-M105 scorecard says 0.0994.
+
+**Unpredicted, recorded.** On the old freight the short closure alone
+needs a weight of 0.168 to hold 4.803 Mt against 0.100 for the other two;
+on today's freight all three need 0.076. In `no_oil_prebuild` the feared
+futures leave 27 to 65 Mt unserved (no crude bridge), and nobody is short
+with no fear. All six staircases are monotone.
+
+**Open.** The README's dread paragraph and its "three durations" wording
+are M109's job and were not touched. Not measured: why the old freight
+makes the short closure's gas worth less on its own.
+
+**Verification.** `tools/run_suite.py`: 407 passed, 1 failed, 0 errors, 5
+skipped (413 tests, 709 s). The one failure is
+`test_real_world_solves_fast_enough_to_explore` (3.4 to 5.2 s against a
+3.0 s bar, six tries). Other programs on this machine were running their
+own test suites throughout; no engine, app or dataset file differs from
+904f3c9, where it passed. NOT re-run on a quiet machine yet: do that
+before trusting the timing. `verify.py` PASS.
+

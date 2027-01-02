@@ -2511,3 +2511,27 @@ prediction.** Write down WHICH step, row or cell a prediction reads before
 the run, not "the January step".
 
 South_korea's legal minimum (1.097 Mt) is the whole gas stock at zero fear.
+
+## What M108 added (three durations store less because of the oil)
+
+`tools/m108_split.py` -> `snapshots/split_why.json`; predictions first,
+three times (651e39c, 516ae8c, dad806c); 5 of 8, then 2 of 2.
+
+**CONFIRMED by a world built to remove it.** Each duration alone wants the
+same gas but a different amount of crude stored ahead (US reserve 76.8,
+92.0, 97.4 Mt for closures ending month 5, 6, 7). Feared together, the
+crude is sized for the longer ones. In the short future the extra crude
+leaves room in the strait, gas sails, and stored gas is worth little
+there. With no room to pre-store crude the gap is 0.000. B1 and B2 were
+both wrong as worded.
+
+**Three rules.** (1) **Stock is not one quantity.** Gas and crude stock
+are substitutes through the strait (M26), so a one-cargo staircase cannot
+predict a mix of futures. Two futures that want the same gas can still
+disagree about the plan. (2) **If each future alone picks X and the mix
+does not, the futures want different shared months.** Compare their whole
+January and February plans, every cargo, before anything else. (3) **Put
+the predicted NUMBER in a commit before solving the case**, not only the
+rule. A grid coarser than a step means a hedge is compared with the
+staircase's two neighbouring points, never one.
+

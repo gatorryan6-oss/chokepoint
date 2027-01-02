@@ -27,10 +27,27 @@ TWO STAGES, so the prediction is on record before the case is solved:
     python tools/m108_split.py --staircase   staircases + predicted stock
     (commit snapshots/split_why.json)
     python tools/m108_split.py --solve       the hedges, and the score
-    python tools/m108_split.py               both, in that order
+    python tools/m108_split.py --why         why the rule failed (stage 3)
+    python tools/m108_split.py               all three, in that order
 
 THE KNIFE-EDGE RULE (M85): every comparison is at 0.9, 1.1 and 1.3 times
 the implied fear, never at it.
+
+WHAT IT FOUND (the record is snapshots/split_why.json). THE RULE FAILED,
+and the failure is the finding. On today's world each duration alone holds
+the SAME gas at the same weight (identical staircases up to 6.1 Mt), so
+the rule predicts three durations hold what two futures do. They hold far
+less (1.10, 2.87, 5.15 Mt against 3.88, 6.11, 6.13). The gas plan is the
+same for each duration; the CRUDE stored ahead is not (US reserve 76.8,
+92.0, 97.4 Mt for closures ending month 5, 6, 7). Feared together, the
+crude stock is sized for the longer closures. In the short future that is
+more crude than it needs, the crude leaves room in the strait, gas sails
+(7.6 Mt through Hormuz in its shocked months against 0.09 when feared
+alone) and a stored tonne of gas is worth little there. CONFIRMED BY A
+BUILT WORLD (stage 3): with no room to pre-store crude the gap is 0.000 at
+all three fears. So the stock is not one quantity: gas and crude stock are
+substitutes through the strait's shared ceiling (M26's mix rule), and a
+one-cargo staircase cannot predict a mix of durations.
 """
 import json
 import sys
@@ -44,7 +61,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 from engine import shock                                   # noqa: E402
 from engine.solver import solve                            # noqa: E402
 from engine.world import load                              # noqa: E402
-from tools.m40_fear import TARGET, hedge, world_seam       # noqa: E402
+from tools.m40_fear import (BRANCH_MONTH, TARGET,  # noqa: E402
+                             hedge, world_seam)
 from tools.m107_fear_why import (NOW, PATH, PRE, SUMED,    # noqa: E402
                                  _side, jump_between, old_dataset,
                                  rung_world, tolls_of)
@@ -257,6 +275,96 @@ def stage_solve():
         print(k, v)
 
 
+# --------------------------------------------------------------------- #
+#  Stage 3: why the rule failed (follow-up predictions, dad806c)
+# --------------------------------------------------------------------- #
+def _mix(world, p, parts):
+    return shock.solve_hedged(
+        world, [{"probability": 1 - p, "scenario": None}]
+        + [{"probability": p * f, "scenario": s} for f, s in parts],
+        BRANCH_MONTH)
+
+
+def _crude_ahead(h):
+    return {f"{r['node']}/{r['store']}": round(r["closing"], 3)
+            for r in h.stock_levels
+            if r["commodity"] == "crude_oil" and r["month"] == BRANCH_MONTH - 1
+            and r["node"] in ("united_states", "india")}
+
+
+def _gas_through_hormuz(branch, end):
+    """Gas crossing Hormuz in the shocked months of one future."""
+    months = sorted({f["month"] for f in branch.period_flows})
+    first = BRANCH_MONTH if months[0] >= BRANCH_MONTH else 1
+    last = first + (end - BRANCH_MONTH)
+    return sum(f["volume"] for f in branch.period_flows
+               if f["commodity"] == "lng" and first <= f["month"] <= last
+               and any("hormuz" in str(c) for c in f["chokepoints"]))
+
+
+def stage_why():
+    from tools.m107_6_january import no_oil_prebuild
+    rec = json.loads(OUT.read_text(encoding="utf-8"))
+    world = load(ROOT / "data" / "world.json")
+    scn = json.loads((ROOT / "scenarios" / "hormuz_2026_timed.json")
+                     .read_text(encoding="utf-8"))
+    ends, scns = three_durations(world, scn)
+    noil, hit = no_oil_prebuild(world)
+    fearless = solve(noil)
+    p_star = rec["worlds"]["today"]["implied_fear"]
+    rows = []
+    for m in MULTIPLES:
+        p = m * p_star
+        row = {"multiple": m, "fear": p}
+        for label, w in (("today", world), ("no_oil_prebuild", noil)):
+            alone = {str(e): _mix(w, p, [(1.0, s)]) for e, s in zip(ends, scns)}
+            three = _mix(w, p, [(1 / 3, s) for s in scns])
+            row[label] = {
+                "each_alone_gas_mt": {e: world_seam(h)[0]
+                                      for e, h in alone.items()},
+                "each_alone_crude_ahead_mt": {e: _crude_ahead(h)
+                                              for e, h in alone.items()},
+                "three_gas_mt": world_seam(three)[0],
+                "three_crude_ahead_mt": _crude_ahead(three),
+                "gap_mt": world_seam(alone["6"])[0] - world_seam(three)[0],
+                "unmet_by_future_three": [b["unmet_mt"] for b in three.branches]}
+            if label == "today" and m == 1.1:
+                short_alone = list(alone["5"].branch_detail.values())[1]
+                short_mixed = list(three.branch_detail.values())[1]
+                row["gas_through_hormuz_short_future_mt"] = {
+                    "feared_alone": _gas_through_hormuz(short_alone, ends[0]),
+                    "feared_with_the_others":
+                        _gas_through_hormuz(short_mixed, ends[0])}
+            r = row[label]
+            print(f"{label} {m} x p*: alone "
+                  f"{ {e: round(v, 3) for e, v in r['each_alone_gas_mt'].items()} }"
+                  f" three {r['three_gas_mt']:.3f} gap {r['gap_mt']:.3f}",
+                  flush=True)
+        rows.append(row)
+    g = next(r for r in rows if r["multiple"] == 1.1)[
+        "gas_through_hormuz_short_future_mt"]
+    still = sum(r["no_oil_prebuild"]["gap_mt"] > 0.5 * r["today"]["gap_mt"]
+                and r["today"]["gap_mt"] > 0.5 for r in rows)
+    h9 = all(abs(r["no_oil_prebuild"]["gap_mt"]) <= 0.5 for r in rows)
+    rec["why_the_rule_failed"] = {
+        "expectations": "data/m107_staging/expectations.md (dad806c)",
+        "no_oil_prebuild_changed": hit,
+        "no_oil_prebuild_unmet_with_no_fear_mt":
+            sum(s["volume"] for s in fearless.shortages),
+        "rows": rows,
+        "H9_no_gap_without_the_crude_prebuild": {
+            "held": h9, "c1_wrong": still >= 2,
+            "gaps_mt": [[r["multiple"], r["today"]["gap_mt"],
+                         r["no_oil_prebuild"]["gap_mt"]] for r in rows]},
+        "H10_more_gas_sails_in_the_short_future_when_mixed": {
+            "held": g["feared_with_the_others"] > g["feared_alone"] + 0.1,
+            **g}}
+    OUT.write_text(json.dumps(rec, indent=1), encoding="utf-8")
+    print(rec["why_the_rule_failed"]["H9_no_gap_without_the_crude_prebuild"])
+    print(rec["why_the_rule_failed"][
+        "H10_more_gas_sails_in_the_short_future_when_mixed"])
+
+
 def score(worlds):
     t, o = worlds["today"], worlds["pre_m105"]
     reach = {d: s["weight_reaching_target"] for d, s in t["staircases"].items()}
@@ -313,10 +421,14 @@ def main():
         for k, v in rec["predictions"].items():
             print(k, v)
         return
+    if "--why" in sys.argv:
+        stage_why()
+        return
     if "--solve" not in sys.argv:
         stage_staircase()
     if "--staircase" not in sys.argv:
         stage_solve()
+        stage_why()
 
 
 if __name__ == "__main__":

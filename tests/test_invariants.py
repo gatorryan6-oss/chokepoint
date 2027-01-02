@@ -7477,3 +7477,48 @@ def test_the_january_saving_record_still_describes_this_world():
     assert (low["whole"]["fear_reaching_target_on_grid"]
             >= low["old"]["fear_reaching_target_on_grid"] - rec["grid_step"])
     assert "not a hazard rate" in rec["honesty"]
+
+
+def test_the_split_record_still_describes_this_world():
+    """M108 (`snapshots/split_why.json`): three feared durations store less
+    gas than two futures because the CRUDE stored ahead differs by duration
+    and crude and gas stock are substitutes through the strait. The
+    sourced duration's staircase IS M40's two-future hedge, so it must
+    agree with the fear scorecard and with the hedges solved beside it;
+    and the finding itself is re-read from the record.
+
+    If the first checks fire, regenerate (`m108_split`, after
+    `m107_6_january`) and READ the new record. If the finding check fires,
+    the explanation no longer holds on this world: report it."""
+    rec = json.loads((ROOT / "snapshots" / "split_why.json")
+                     .read_text(encoding="utf-8"))
+    card = json.loads((ROOT / "snapshots" / "fear_scorecard.json")
+                      .read_text(encoding="utf-8"))
+    today = rec["worlds"]["today"]
+    assert abs(today["implied_fear"] - card["implied_p_midpoint"]) < 1e-9, (
+        "split_why.json was measured at another implied fear. Regenerate.")
+    reach = today["staircases"]["6"]["weight_reaching_target"]
+    lo, hi = card["implied_p_interval"]
+    assert reach - rec["grid_step"] - 1e-9 <= lo and hi <= reach + 1e-9, (
+        f"the sourced staircase reaches the target by weight {reach}; the "
+        f"fear scorecard says {lo} to {hi}. Regenerate and read.")
+    pts = today["staircases"]["6"]["points"]
+    for r in today["three_duration"]:
+        # the grid is coarser than a step, so the hedge must sit between
+        # the staircase's two neighbouring points
+        below = max(x for w, x in pts if w <= r["fear"])
+        above = min(x for w, x in pts if w >= r["fear"])
+        assert below - 0.01 <= r["two_future_mt"] <= above + 0.01, (
+            f"at {r['multiple']} x the fear the two-future hedge holds "
+            f"{r['two_future_mt']:.3f} Mt; the staircase brackets it with "
+            f"{below:.3f} to {above:.3f}.")
+    # the finding: a gap today, none without the crude pre-build
+    why = rec["why_the_rule_failed"]
+    gaps = why["H9_no_gap_without_the_crude_prebuild"]["gaps_mt"]
+    assert sum(g[1] > 0.5 for g in gaps) >= 2, (
+        "three durations no longer store less than two futures; the M108 "
+        "finding has nothing to explain. Read the record.")
+    assert all(abs(g[2]) <= 0.5 for g in gaps), (
+        "the gap survives without the crude pre-build: crude stock no "
+        "longer explains it. Report it.")
+    assert "not a hazard rate" in rec["honesty"]
