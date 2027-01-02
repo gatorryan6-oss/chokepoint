@@ -103,3 +103,31 @@ and must match these eight figures to 1e-4.
 If prediction 8 fails, the interaction row is reported and no single cause
 is named. If prediction 10 fails, the two sides of the threshold are not
 the right reading of the jump and 9 is void, not held.
+
+## Addendum, 2027-01-02, written AFTER the first full run and BEFORE the follow-up
+
+The first run is in `snapshots/fear_why.json`. What it showed, stated here so
+the follow-up's predictions are honest about what was already seen:
+
+- predictions 2 to 7 held; 8 missed by a hair (interaction 0.0055 against a
+  0.005 allowance); 10 was WRONG, so 9 is void by the rule above;
+- why 10 was wrong: N / D at a tank with room came out equal to the fear the
+  hedge was solved at (0.9 times the implied fear, to five digits, on every
+  rung). February's price is not a cost the fear has to beat; it is bid up
+  by the fear itself. So N / D is an identity and predicts nothing;
+- what the same rows do show: on `old`, February's gas price sits 8.5 a
+  tonne ABOVE an ordinary March at every tank; on `gas_rate` it sits at or
+  below it.
+
+The follow-up reads each jump from both sides (the two ends of the implied
+fear's own bracket, which are 0.00005 apart and on either side of it):
+
+A. The premium identity: on each side, (February dual - quiet March dual)
+   equals fear x D - one month's rent within 0.05, at every ordinary tank
+   holding stock. (A check that the reading is right, not a finding.)
+B. The jump's extra stored tonnes are extra PRODUCTION in January and
+   February (within 0.1 Mt of the jump), not tonnes taken from any buyer:
+   unmet demand in the shared months stays zero.
+C. No prediction is made about WHICH exporter supplies them or why that
+   costs less with dear freight. Those rows are observations and are
+   labelled unpredicted.
