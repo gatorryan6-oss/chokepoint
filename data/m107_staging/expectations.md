@@ -173,3 +173,58 @@ months the jump's tonnes are made in.
 
 What is already known and could bias this: nothing has been solved on a
 flat-gas world in this phase.
+
+## M107.6, 2027-01-02: chasing the January saving. Written BEFORE the tool exists
+
+M107.5 ruled the gas seasons out. Still unexplained: the tonnes that reach
+the target are made in January, and each saves freight while it waits (6.24
+a tonne at old freight, 15.44 today).
+
+What is already known and could bias this: only M107 and M107.5. Nothing
+has been solved with the tanks changed.
+
+Candidate B1 (the cycle tanks). Four gas tanks (japan, south_korea,
+europe_nw, europe_med) open the year holding 12.26 Mt and may drain it.
+They drain in January, so January needs fewer imports than March, so the
+last tonne bought in January comes from nearer than the last tonne bought
+in March. A tonne made in January and released in March then swaps a far
+tonne for a near one.
+
+Candidate B2 (the other cargoes). The feared event also makes the world
+store crude in January and February (the US reserve and india have room).
+That could reach gas only through a ceiling both cargoes share.
+
+Test worlds, all in memory, seasons left as they are:
+- `control`: today's dataset.
+- `tanks_open_low`: each of the four cycle gas tanks opens at the lowest
+  level it may hold (zero, or its legal minimum), so there is nothing to
+  drain in January.
+- `no_oil_prebuild`: the two crude tanks with room (US reserve, india) get
+  no room.
+
+Each on `old` and `whole` freight. The reading is the whole staircase, not
+one step: gas stock against the fear on a grid of 0.002 from 0.04 to 0.16,
+and for every step the months its tonnes are held and
+
+    saving = months held x 17.255 - measured cost if nothing happens.
+
+Predictions:
+
+G1. (A check.) `control` reproduces M107: it has a step made in January
+    whose saving is 6.24 (old) and 15.44 (whole), each within 0.3.
+G2. B1 is right: in `tanks_open_low` no step has a saving above 2.0, on
+    either rung. If any step there saves more than 5.0, B1 is WRONG.
+    Between 2 and 5: "partly".
+G3. B2 is wrong: in `no_oil_prebuild` the January step's saving is within
+    0.5 of `control`'s on both rungs.
+G4. (What G2 implies.) In `tanks_open_low` the fear at which the gas stock
+    first reaches 4.803 Mt is not lower on `whole` than on `old` by more
+    than one grid step (0.002): without the saving, dear freight no longer
+    lowers the fear.
+G5. (A check.) Every test world feeds itself with no fear applied. If
+    `tanks_open_low` does not (winter gas with empty tanks), stop and
+    report before reading anything.
+
+Unpredicted, labelled so: which exporter makes each step's tonnes, the
+stock at zero fear in each world, and whether any shared ceiling is full in
+January or February.
