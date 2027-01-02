@@ -1,0 +1,105 @@
+# M107 (why the fear fell): predictions, written before the tool exists
+
+Date: 2027-01-02. Phase 24, decision 4. Nothing here has been run. What is
+already known, from the two committed records
+(`snapshots/pre_m105/fear_scorecard.json`, `snapshots/fear_scorecard.json`):
+
+- implied fear 0.09944 before the freight change, 0.07454 after: a fall of
+  0.0249;
+- the gas in store with almost no fear (p = 0.001) is 1.0973 Mt in both;
+- the stock does not rise smoothly with the fear. It jumps. The implied fear
+  is the fear at which the jump that passes 4.803 Mt happens;
+- the old and new datasets differ ONLY in the freight a lane charges each
+  cargo and in the canal tolls (checked field by field, 2027-01-02).
+
+## The rungs
+
+Each is the OLD world with one thing changed, built in memory:
+
+| rung | what changes |
+|---|---|
+| `old` | nothing (one rate of 1.0, tolls one way, no gas toll) |
+| `gas_rate` | gas sea freight 1.0 -> 3.037 |
+| `grain_rate` | grain sea freight 1.0 -> 2.6094 |
+| `oil_rate` | oil sea freight 1.0 -> 1.5917 |
+| `tolls_both_ways` | oil and grain pay the canal both ways |
+| `gas_toll` | gas pays the canals (Suez 21.59, Panama 16.66) |
+| `whole` | all five (today's dataset) |
+
+A second path adds them one after another (gas rate, gas toll, grain rate,
+oil rate, tolls both ways), so any interaction has a row of its own.
+
+## The two sides of the threshold
+
+For a tank that could hold one more tonne over the end of February:
+
+    N = price in February + one month's rent - price in March if nothing happens
+    D = price in March if the event happens - price in March if nothing happens
+    the tank is worth filling when  fear >= N / D
+
+All four terms are the solver's own duals (the IN-row dual at the tank's
+node; the rent is the store's `carry_cost` / 12). Read at 0.9 times the
+implied fear, before the jump, at every gas tank with room.
+
+## A candidate the brief did not name
+
+(A5) *The ordinary year's own month-to-month gas price rise pays part of the
+rent, and that rise is a freight difference, so it grows with the gas rate.*
+Then N falls when gas freight rises. It is tested on the same rows as A1.
+
+## Predictions
+
+1. CHECK, not a prediction: `old` gives [0.09941, 0.09946] and `whole` gives
+   [0.07451, 0.07456]. If either fails the tool is wrong and stops.
+2. The gas in store at zero fear is 1.0973 Mt on EVERY rung. **A4 is ruled
+   out.**
+3. `oil_rate` alone moves the fear by less than 0.002.
+4. `grain_rate` alone moves the fear by less than 0.002.
+5. `tolls_both_ways` alone moves the fear by less than 0.002. (3 to 5
+   together: **A3 is ruled out**, and so is the oil and grain half of A2.)
+6. `gas_toll` alone moves the fear by less than 0.005. (**A2 is ruled
+   out.**)
+7. `gas_rate` alone gives a fear between 0.065 and 0.085: at least 60% of
+   the fall.
+8. The five single changes add up to the whole fall (-0.0249) within 0.005.
+9. On `gas_rate`, at the tank that fills next, **D is SMALLER than on
+   `old`**: the event's value of a tonne is capped by the 303.01 stop-price
+   of switchable gas, while its ordinary value rises with freight. So **A1
+   as the brief wrote it is ruled out**. The fall comes from N: N falls by a
+   larger share than D does, because the February-to-March price rise in the
+   ordinary year is larger with dear freight (**A5 confirmed**).
+10. The formula predicts the jump: at 0.9 times the implied fear, the
+    smallest N / D among gas tanks with room is within 0.003 of the implied
+    fear, on `old` and on `whole`.
+
+## The toy, worked by hand before it is solved
+
+One buyer, one tank (rent r = 2 a tonne a month), two months. Month 1 is
+shared; month 2 is either quiet or the event. Supplier A is near (1
+thousand km). Freight is f a tonne per thousand km, f = 1 then f = 3. A
+tonne unserved costs V = 100. The event closes A's lane in month 2.
+
+- **Case S (the event leaves the buyer short).** No other supplier. A stored
+  tonne saves f in a quiet month 2 and V in the event. Threshold
+  r / (V - f): 0.02020 at f = 1, 0.02062 at f = 3. **Dearer freight RAISES
+  the fear needed.** (M105's committed prediction assumed this case.)
+- **Case R (the event is met by a longer haul).** Supplier B is 4 thousand
+  km away, unlimited. A stored tonne saves 4f in the event. Threshold
+  r / (3f): 0.66667 at f = 1, 0.22222 at f = 3. **Dearer freight LOWERS
+  it.** (This is A1.)
+- **Case G (the quiet second month already buys from further away).** A can
+  ship 12 a month; demand is 10 then 14; supplier G, 1.5 thousand km away,
+  covers the rest in a quiet month 2 and can ship only 5 in the event. The
+  first 2 stored tonnes are bought from A: N = r + f - 1.5f, D = V - 1.5f,
+  threshold 0.01523 at f = 1 and 0.00524 at f = 3. **Dearer freight LOWERS
+  it, through N.** (This is A5.) Past 2 tonnes the tank is filled from G:
+  threshold r / (V - 1.5f), 0.02030 then 0.02094, a second step that RISES.
+
+The tool solves each case as a small LP, finds the threshold by bisection,
+and must match these eight figures to 1e-4.
+
+## What would count as "not identified"
+
+If prediction 8 fails, the interaction row is reported and no single cause
+is named. If prediction 10 fails, the two sides of the threshold are not
+the right reading of the jump and 9 is void, not held.
