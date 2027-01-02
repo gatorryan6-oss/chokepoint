@@ -402,14 +402,23 @@ def _side(world, scn, p):
                          "D": me - mq, "rent": rent,
                          "fear_x_D_less_rent": p * (me - mq) - rent,
                          "at_capacity": st.capacity - held < 1e-6})
+    full = sorted({r["chokepoint"] for r in h.period_utilizations
+                   if r["month"] <= SEAM and r["utilization"] > 1 - 1e-9})
     return {"fear": p, "seam": seam, "made": made, "short_shared": short,
+            "full_in_shared_months": full,
             "head_bill": sum(h.period_costs[:SEAM]),
             "quiet_bill": sum(quiet.period_costs),
             "event_bill": sum(event.period_costs), "premium": prem}
 
 
 def jump(world, scn, lo, hi):
-    a, b = _side(world, scn, lo), _side(world, scn, hi)
+    return jump_between(_side(world, scn, lo), _side(world, scn, hi),
+                        lo, hi)
+
+
+def jump_between(a, b, lo, hi):
+    """The per-tonne bills of the stock added between two solved sides
+    (split out at M107.6 so a staircase scan can reuse its solves)."""
     stock = sum(b["seam"].values()) - sum(a["seam"].values())
     extra = {}
     for key in set(a["made"]) | set(b["made"]):

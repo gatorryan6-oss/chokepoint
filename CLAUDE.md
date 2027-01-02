@@ -2486,3 +2486,28 @@ keeping it.** A5 fitted every row of M107 and was wrong. The rows with one
 region's seasons removed are unpredicted; the Europe-only old-freight row
 sits on a different step (its event gain is 82 a tonne, not 270) and must
 not be compared with the others.
+
+## What M107.6 added (the January saving is the cycle tanks)
+
+`tools/m107_6_january.py` -> `snapshots/fear_january.json`; predictions
+first (3fb0384); 5 of 5 held, after a scoring error of mine was corrected
+(it had picked the largest January step, not the one the target sits on).
+
+**CONFIRMED by a world built to remove it.** Four gas tanks (japan,
+south_korea, europe_nw, europe_med) open the year holding 12.26 Mt and
+drain it in January. January then buys less gas than March, so Australia
+has room in January and not in March. A tonne made in January and released
+in March replaces a tonne from further away: 6.24 a tonne at old freight,
+15.44 today. Open the tanks at their lowest level and the saving is 0.0,
+the January tonnes come from the United States, and dear freight RAISES
+the fear at the target (0.122 to 0.136). The crude pre-build is not
+involved. **M105's prediction was right about the mechanism it knew; the
+fall came from one it did not.**
+
+**Two rules.** (1) **The implied fear depends on what the cycle tanks
+hold at New Year.** Any round that changes a gas tank's opening level or
+boundary rule moves it; say so when it does. (2) **A scorer is part of the
+prediction.** Write down WHICH step, row or cell a prediction reads before
+the run, not "the January step".
+
+South_korea's legal minimum (1.097 Mt) is the whole gas stock at zero fear.

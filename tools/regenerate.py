@@ -40,6 +40,7 @@ JOBS = {
     "m60_probe": ([], ["m40_fear"]),
     "m107_fear_why": ([], ["m40_fear"]),
     "m107_5_flat": ([], ["m107_fear_why"]),
+    "m107_6_january": ([], ["m107_5_flat"]),
     "m61_locations": ([], ["m60_probe"]),
     "m74_risk": ([], ["m40_fear", "m60_probe"]),
     "m62_ownership": ([], ["m40_fear", "m60_probe", "m61_locations"]),

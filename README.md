@@ -155,7 +155,11 @@ test fails if this page and those files ever disagree.
   the world, the winter LNG stock Japan was observed to hold. It is an
   implied volatility, not a hazard
   rate, and with only two futures it cannot be told apart from risk
-  aversion: the two are provably the same number relabelled.
+  aversion: the two are provably the same number relabelled. It also
+  depends on stock the tanks already hold: four gas tanks open the year
+  part full and drain in January, which leaves nearby exporters idle
+  that month, so gas made then and kept for March saves freight. Open
+  those tanks low and the saving is gone and the implied fear is higher.
 - **A planner who dreads the tail stocks up for the worst case it can
   see.** Give the same planner three possible durations and a quarter
   weight on the worst outcomes, and it stores 8.0 Mt of LNG, about two

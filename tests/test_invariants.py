@@ -7429,3 +7429,51 @@ def test_the_flat_season_record_still_describes_this_world():
             assert abs(j["fear_from_the_bills"] - j["fear_extracted"]) < 1e-3
             assert max(j["unmet_in_shared_months"]) < 1e-6
     assert "not a hazard rate" in rec["honesty"]
+
+
+def test_the_january_saving_record_still_describes_this_world():
+    """M107.6 (`snapshots/fear_january.json`): the freight a January tonne
+    of gas saves while it waits comes from the four cycle gas tanks
+    draining in January. Its control world IS today's world, so its target
+    step must agree with `fear_why.json` and the fear scorecard; and the
+    finding itself is re-read from the record.
+
+    If the first checks fire, regenerate (`m107_fear_why`, `m107_5_flat`,
+    then `m107_6_january`) and READ the new staircases. If the finding
+    check fires, the explanation no longer holds on this world: report
+    it, and take the sentence out of the README."""
+    rec = json.loads((ROOT / "snapshots" / "fear_january.json")
+                     .read_text(encoding="utf-8"))
+    why = json.loads((ROOT / "snapshots" / "fear_why.json")
+                     .read_text(encoding="utf-8"))
+    card = json.loads((ROOT / "snapshots" / "fear_scorecard.json")
+                      .read_text(encoding="utf-8"))
+
+    def january(block):
+        return [s for s in block["steps"]
+                if s["months_held"] is not None and s["months_held"] > 1.95]
+
+    for rung in ("old", "whole"):
+        got = january(rec["worlds"]["control"][rung])[0][
+            "cost_if_nothing_happens_per_t"]
+        want = why["jump"][rung]["net_cost_if_nothing_happens_per_t"]
+        assert abs(got - want) < 0.05, (
+            f"control/{rung}: a January tonne costs {got:.2f} if nothing "
+            f"happens; fear_why.json says {want:.2f}. Regenerate and read.")
+    reach = rec["worlds"]["control"]["whole"]["fear_reaching_target_on_grid"]
+    lo, hi = card["implied_p_interval"]
+    assert reach - rec["grid_step"] - 1e-9 <= lo and hi <= reach + 1e-9, (
+        f"the control staircase reaches the target by fear {reach}; the "
+        f"fear scorecard says {lo} to {hi}. Regenerate and read.")
+    # the finding: no January drain, no saving, and dear freight no longer
+    # lowers the fear
+    low = rec["worlds"]["tanks_open_low"]
+    for rung in ("old", "whole"):
+        worst = max(s["saving_per_t"] for s in low[rung]["steps"]
+                    if s["saving_per_t"] is not None)
+        assert worst <= 2.0, (
+            f"tanks_open_low/{rung}: a step still saves {worst:.2f} a "
+            "tonne. The cycle tanks no longer explain the saving.")
+    assert (low["whole"]["fear_reaching_target_on_grid"]
+            >= low["old"]["fear_reaching_target_on_grid"] - rec["grid_step"])
+    assert "not a hazard rate" in rec["honesty"]

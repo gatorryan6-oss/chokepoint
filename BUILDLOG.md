@@ -18,6 +18,10 @@ Entry format:
 
 ## Current state
 
+- **M107.6 IS DONE (2027-01-02): the January saving is the four cycle gas
+  tanks draining in January. CONFIRMED by a built world. STOPPED for the
+  human.** Question (A) of Phase 24 is answered. Next by the brief: M108
+  (why the split matters), on the human's go.
 - **M107.5 IS DONE (2027-01-02): A5 (gas seasons) RULED OUT. STOPPED for
   the human.** With flat gas demand the fall and the January freight saving
   are both still there. The fall is located and not explained. Next by the
@@ -9982,3 +9986,59 @@ skipped (411 tests). The one failure was the speed test
 (`test_real_world_solves_fast_enough_to_explore`) on a busy machine (the
 suite took 576 s against the usual 180); run alone it passes. `verify.py`
 PASS.
+
+## 2027-01-02 — M107.6: why a January tonne saves freight
+
+**Why a decimal milestone.** M107.5 ruled the seasons out and left the
+saving unexplained. The human chose to chase it before M108.
+
+**Shipped.** `tools/m107_6_january.py`, `snapshots/fear_january.json`, a
+direction test, a `regenerate.py` entry, one sentence in the README (no
+figures). `tools/m107_fear_why.py` gained `jump_between` (the old `jump`
+split in two, same arithmetic) and one added key in `_side`. Predictions G1
+to G5 committed first (3fb0384). Nothing in the dataset or engine changed.
+
+**The test worlds** (in memory), each on old and today's freight, read as a
+whole staircase on a fear grid of 0.002:
+
+| world | first January step: who makes it | saving a tonne, old | today | fear reaching 4.803 Mt, old | today |
+|---|---|---|---|---|---|
+| control | Australia | 6.25 | 15.44 | 0.100 | 0.076 |
+| four cycle gas tanks opened low | United States | 0.00 | -0.55 | 0.122 | 0.136 |
+| no room in the crude tanks | Australia | 6.26 | 15.44 | 0.100 | 0.076 |
+
+**Score: 5 of 5.** G1 control reproduces M107. G2 with no January drain no
+step saves more than 1.03 (allowance 2.0): B1 held. G3 the crude pre-build
+is not involved. G4 without the saving, dear freight raises the fear. G5
+every world feeds itself.
+
+**A scoring error, mine, corrected without a re-solve.** The first scoring
+took "the January step" to be the largest one. On today's freight that is
+a later step (United States tonnes, saving 9.91), so G1 and G3 printed as
+failed. The committed wording names the step whose saving is 6.24 / 15.44,
+which is the first January step. `score()` carries the note and
+`--rescore` re-reads the saved record.
+
+**What it says.** The four cycle gas tanks open the year holding 12.26 Mt
+and drain it in January (M31's first-chance drain). January therefore buys
+less gas than March, and Australia has room in January that it does not
+have in March. A tonne made in January and released in March replaces a
+tonne from further away. That is the saving, and it grows with the gas
+freight rate, which is why the implied fear fell at M105. With the tanks
+opened low the fear behaves as M105 predicted: it rises.
+
+**Unpredicted, recorded.** The February tonnes come from the United States
+(and Qatar on today's freight). Gas stock at zero fear is 1.097 Mt in
+every world: south_korea's legal minimum. No shared ceiling is full in
+January or February in the control; Westridge is when the crude tanks get
+no room. Later January steps (United States, Qatar) save 9.91 down to
+nothing. One control step at old freight (fear 0.154) costs 13.2 if quiet;
+not explained.
+
+**Open.** The implied fear now visibly depends on the four tanks' opening
+levels and on their draining in January, which the real tanks do not do
+(M32: reality holds 4.7 to 4.9 Mt through the winter). Whether that makes
+the 7.5% too low is a question for the human, not tuned here.
+
+**Verification.** `tools/run_suite.py`: 407 passed, 0 failed, 0 errors, 5
+skipped (412 tests). `verify.py` PASS.

@@ -1,0 +1,3435 @@
+{
+ "what": "M107.6: the January freight saving, tried against two candidate causes by building the world that removes each.",
+ "expectations": "data/m107_staging/expectations.md (3fb0384)",
+ "honesty": "The implied fear is model- and event-conditional: an implied volatility, not a hazard rate. Each test world is an instrument for one question, not a description of anything.",
+ "target_mt": 4.803,
+ "rent_per_tonne_month": 17.254167,
+ "grid_step": 0.002,
+ "worlds": {
+  "control": {
+   "changed": [],
+   "old": {
+    "bill": 40812.63415200238,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "points": [
+     [
+      0.04,
+      1.0973
+     ],
+     [
+      0.042,
+      1.0973
+     ],
+     [
+      0.044,
+      1.0973
+     ],
+     [
+      0.046,
+      1.0973
+     ],
+     [
+      0.048,
+      1.0973
+     ],
+     [
+      0.05,
+      1.0973
+     ],
+     [
+      0.052,
+      1.0973
+     ],
+     [
+      0.054,
+      1.0973
+     ],
+     [
+      0.056,
+      1.0973
+     ],
+     [
+      0.058,
+      2.2973
+     ],
+     [
+      0.06,
+      3.8809
+     ],
+     [
+      0.062,
+      3.8809
+     ],
+     [
+      0.064,
+      3.8809
+     ],
+     [
+      0.066,
+      3.8809
+     ],
+     [
+      0.068,
+      3.8809
+     ],
+     [
+      0.07,
+      3.8809
+     ],
+     [
+      0.072,
+      3.8809
+     ],
+     [
+      0.074,
+      3.8809
+     ],
+     [
+      0.076,
+      3.8809
+     ],
+     [
+      0.078,
+      3.8809
+     ],
+     [
+      0.08,
+      3.8809
+     ],
+     [
+      0.082,
+      3.8809
+     ],
+     [
+      0.084,
+      3.8809
+     ],
+     [
+      0.086,
+      3.8809
+     ],
+     [
+      0.088,
+      3.8809
+     ],
+     [
+      0.09,
+      3.8809
+     ],
+     [
+      0.092,
+      3.8809
+     ],
+     [
+      0.094,
+      3.8809
+     ],
+     [
+      0.096,
+      3.8809
+     ],
+     [
+      0.098,
+      3.8809
+     ],
+     [
+      0.1,
+      4.837
+     ],
+     [
+      0.102,
+      5.0352
+     ],
+     [
+      0.104,
+      5.0352
+     ],
+     [
+      0.106,
+      5.7934
+     ],
+     [
+      0.108,
+      6.0525
+     ],
+     [
+      0.11,
+      6.1095
+     ],
+     [
+      0.112,
+      6.1095
+     ],
+     [
+      0.114,
+      6.2639
+     ],
+     [
+      0.116,
+      6.2639
+     ],
+     [
+      0.118,
+      6.2639
+     ],
+     [
+      0.12,
+      6.2639
+     ],
+     [
+      0.122,
+      6.2639
+     ],
+     [
+      0.124,
+      6.2639
+     ],
+     [
+      0.126,
+      6.2639
+     ],
+     [
+      0.128,
+      6.2639
+     ],
+     [
+      0.13,
+      6.2639
+     ],
+     [
+      0.132,
+      6.2639
+     ],
+     [
+      0.134,
+      6.2639
+     ],
+     [
+      0.136,
+      6.2639
+     ],
+     [
+      0.138,
+      6.2639
+     ],
+     [
+      0.14,
+      6.2639
+     ],
+     [
+      0.142,
+      6.2639
+     ],
+     [
+      0.144,
+      6.2639
+     ],
+     [
+      0.146,
+      6.2639
+     ],
+     [
+      0.148,
+      6.2639
+     ],
+     [
+      0.15,
+      6.2639
+     ],
+     [
+      0.152,
+      6.2639
+     ],
+     [
+      0.154,
+      6.2639
+     ],
+     [
+      0.156,
+      6.7495
+     ],
+     [
+      0.158,
+      6.7495
+     ],
+     [
+      0.16,
+      6.7495
+     ]
+    ],
+    "steps": [
+     {
+      "fear_between": [
+       0.056,
+       0.058
+      ],
+      "stock_mt": [
+       1.0972602739726027,
+       2.2972602739726025
+      ],
+      "made_in_month_mt": {
+       "2": 1.200000000000001
+      },
+      "made_by": {
+       "united_states|month 2": 1.2
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.254166666664336,
+      "event_over_quiet_per_t": 299.5457000014722,
+      "fear_from_the_bills": 0.05760111617886531,
+      "saving_per_t": 3.3333566307192086e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.058,
+       0.06
+      ],
+      "stock_mt": [
+       2.2972602739726025,
+       3.8808664559199624
+      ],
+      "made_in_month_mt": {
+       "2": 1.5836061819473608
+      },
+      "made_by": {
+       "united_states|month 2": 1.5836
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.260506999164598,
+      "event_over_quiet_per_t": 289.95621900851864,
+      "fear_from_the_bills": 0.0595279765275788,
+      "saving_per_t": -0.006339999164598709,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.098,
+       0.1
+      ],
+      "stock_mt": [
+       3.8808664559199646,
+       4.836973165000885
+      ],
+      "made_in_month_mt": {
+       "1": 0.9561067090809199
+      },
+      "made_by": {
+       "australia|month 1": 0.9561
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 28.25808871848162,
+      "event_over_quiet_per_t": 285.9190763114662,
+      "fear_from_the_bills": 0.0988324706522857,
+      "saving_per_t": 6.250245281518378,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.1,
+       0.102
+      ],
+      "stock_mt": [
+       4.836973165000885,
+       5.035190832187683
+      ],
+      "made_in_month_mt": {
+       "1": 0.1982176671867979
+      },
+      "made_by": {
+       "australia|month 1": 0.1982
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 28.267133333361855,
+      "event_over_quiet_per_t": 281.73620000313076,
+      "fear_from_the_bills": 0.10033191806039742,
+      "saving_per_t": 6.241200666638143,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.104,
+       0.106
+      ],
+      "stock_mt": [
+       5.035190832187683,
+       5.793409273452471
+      ],
+      "made_in_month_mt": {
+       "1": 0.7582184412647912
+      },
+      "made_by": {
+       "australia|month 1": 0.7582
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 28.26713333332733,
+      "event_over_quiet_per_t": 270.6815454501323,
+      "fear_from_the_bills": 0.10442948109491633,
+      "saving_per_t": 6.241200666672668,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.106,
+       0.108
+      ],
+      "stock_mt": [
+       5.793409273452471,
+       6.052479934596871
+      ],
+      "made_in_month_mt": {
+       "1": 0.25907066114439914
+      },
+      "made_by": {
+       "australia|month 1": 0.2591
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 29.42393333332579,
+      "event_over_quiet_per_t": 275.5767068664861,
+      "fear_from_the_bills": 0.10677220752035971,
+      "saving_per_t": 5.084400666674206,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.108,
+       0.11
+      ],
+      "stock_mt": [
+       6.052479934596871,
+       6.109519494287816
+      ],
+      "made_in_month_mt": {
+       "1": 0.05703955969094476
+      },
+      "made_by": {
+       "australia|month 1": 0.057
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 29.423933333341637,
+      "event_over_quiet_per_t": 271.70383330292566,
+      "fear_from_the_bills": 0.10829414136581784,
+      "saving_per_t": 5.084400666658361,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.112,
+       0.114
+      ],
+      "stock_mt": [
+       6.109519494287816,
+       6.263882028653585
+      ],
+      "made_in_month_mt": {
+       "1": 0.15436253436577008
+      },
+      "made_by": {
+       "united_states|month 1": 0.1544
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 30.90563333334449,
+      "event_over_quiet_per_t": 271.7038333415077,
+      "fear_from_the_bills": 0.11374750570596051,
+      "saving_per_t": 3.602700666655508,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.154,
+       0.156
+      ],
+      "stock_mt": [
+       6.263882028653585,
+       6.749473695320306
+      ],
+      "made_in_month_mt": {
+       "1": 0.48559166666672127
+      },
+      "made_by": {
+       "united_states|month 1": 0.4856
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 13.21243333333853,
+      "event_over_quiet_per_t": 85.01713333331163,
+      "fear_from_the_bills": 0.15540906656472267,
+      "saving_per_t": 21.295900666661467,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     }
+    ],
+    "fear_reaching_target_on_grid": 0.1,
+    "ceilings_full_in_shared_months": [],
+    "seconds": 187.7
+   },
+   "whole": {
+    "bill": 53880.9378441424,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "points": [
+     [
+      0.04,
+      1.0973
+     ],
+     [
+      0.042,
+      1.0973
+     ],
+     [
+      0.044,
+      1.0973
+     ],
+     [
+      0.046,
+      1.0973
+     ],
+     [
+      0.048,
+      1.0973
+     ],
+     [
+      0.05,
+      1.0973
+     ],
+     [
+      0.052,
+      1.0973
+     ],
+     [
+      0.054,
+      1.0973
+     ],
+     [
+      0.056,
+      1.2114
+     ],
+     [
+      0.058,
+      1.2114
+     ],
+     [
+      0.06,
+      1.5973
+     ],
+     [
+      0.062,
+      2.2973
+     ],
+     [
+      0.064,
+      2.2973
+     ],
+     [
+      0.066,
+      3.4095
+     ],
+     [
+      0.068,
+      3.8809
+     ],
+     [
+      0.07,
+      3.8809
+     ],
+     [
+      0.072,
+      3.8809
+     ],
+     [
+      0.074,
+      4.2996
+     ],
+     [
+      0.076,
+      5.4404
+     ],
+     [
+      0.078,
+      6.1095
+     ],
+     [
+      0.08,
+      6.1095
+     ],
+     [
+      0.082,
+      6.1095
+     ],
+     [
+      0.084,
+      6.1095
+     ],
+     [
+      0.086,
+      6.1095
+     ],
+     [
+      0.088,
+      6.1095
+     ],
+     [
+      0.09,
+      6.1095
+     ],
+     [
+      0.092,
+      6.1095
+     ],
+     [
+      0.094,
+      6.1095
+     ],
+     [
+      0.096,
+      6.1268
+     ],
+     [
+      0.098,
+      6.4577
+     ],
+     [
+      0.1,
+      7.7974
+     ],
+     [
+      0.102,
+      7.7974
+     ],
+     [
+      0.104,
+      7.8012
+     ],
+     [
+      0.106,
+      7.9512
+     ],
+     [
+      0.108,
+      7.9512
+     ],
+     [
+      0.11,
+      7.9512
+     ],
+     [
+      0.112,
+      7.9512
+     ],
+     [
+      0.114,
+      7.9512
+     ],
+     [
+      0.116,
+      7.9512
+     ],
+     [
+      0.118,
+      7.9512
+     ],
+     [
+      0.12,
+      7.9512
+     ],
+     [
+      0.122,
+      7.9512
+     ],
+     [
+      0.124,
+      7.9512
+     ],
+     [
+      0.126,
+      7.9512
+     ],
+     [
+      0.128,
+      7.9512
+     ],
+     [
+      0.13,
+      7.9512
+     ],
+     [
+      0.132,
+      7.9512
+     ],
+     [
+      0.134,
+      7.9512
+     ],
+     [
+      0.136,
+      7.9512
+     ],
+     [
+      0.138,
+      7.9512
+     ],
+     [
+      0.14,
+      7.9512
+     ],
+     [
+      0.142,
+      7.9512
+     ],
+     [
+      0.144,
+      8.1525
+     ],
+     [
+      0.146,
+      8.2679
+     ],
+     [
+      0.148,
+      8.2679
+     ],
+     [
+      0.15,
+      8.4786
+     ],
+     [
+      0.152,
+      8.4786
+     ],
+     [
+      0.154,
+      8.4786
+     ],
+     [
+      0.156,
+      8.4786
+     ],
+     [
+      0.158,
+      8.4786
+     ],
+     [
+      0.16,
+      8.4786
+     ]
+    ],
+    "steps": [
+     {
+      "fear_between": [
+       0.054,
+       0.056
+      ],
+      "stock_mt": [
+       1.0972602739726027,
+       1.2114493148972607
+      ],
+      "made_in_month_mt": {
+       "2": 0.11418904092465798
+      },
+      "made_by": {
+       "qatar|month 2": 0.1142
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 16.219466666668644,
+      "event_over_quiet_per_t": 296.0023000176159,
+      "fear_from_the_bills": 0.05479506971973995,
+      "saving_per_t": 1.0347003333313545,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.058,
+       0.06
+      ],
+      "stock_mt": [
+       1.2114493148972607,
+       1.5972852732989964
+      ],
+      "made_in_month_mt": {
+       "2": 0.3858359584017359
+      },
+      "made_by": {
+       "qatar|month 2": 0.3858
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.254166666660268,
+      "event_over_quiet_per_t": 297.0369999846729,
+      "fear_from_the_bills": 0.05808760076202824,
+      "saving_per_t": 3.333397309290831e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.06,
+       0.062
+      ],
+      "stock_mt": [
+       1.5972852732989964,
+       2.2972602739726025
+      ],
+      "made_in_month_mt": {
+       "2": 0.6999750006736072
+      },
+      "made_by": {
+       "united_states|month 2": 0.7
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 18.288866666666824,
+      "event_over_quiet_per_t": 297.03700000326637,
+      "fear_from_the_bills": 0.061571005182740564,
+      "saving_per_t": -1.0346996666668247,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.064,
+       0.066
+      ],
+      "stock_mt": [
+       2.2972602739726025,
+       3.4095351245963585
+      ],
+      "made_in_month_mt": {
+       "2": 1.1122748506237556
+      },
+      "made_by": {
+       "united_states|month 2": 1.1123
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.631106269106507,
+      "event_over_quiet_per_t": 270.553372557113,
+      "fear_from_the_bills": 0.06516683234242306,
+      "saving_per_t": -0.3769392691065079,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.066,
+       0.068
+      ],
+      "stock_mt": [
+       3.4095351245963585,
+       3.880866455919964
+      ],
+      "made_in_month_mt": {
+       "2": 0.47133133132360605
+      },
+      "made_by": {
+       "united_states|month 2": 0.4713
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.254166666679893,
+      "event_over_quiet_per_t": 260.6314999878005,
+      "fear_from_the_bills": 0.06620138650733896,
+      "saving_per_t": 3.333201057387214e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.072,
+       0.074
+      ],
+      "stock_mt": [
+       3.880866455919964,
+       4.299624165521017
+      ],
+      "made_in_month_mt": {
+       "1": 0.4187577096010524
+      },
+      "made_by": {
+       "australia|month 1": 0.4188
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 19.06693333331975,
+      "event_over_quiet_per_t": 260.63150000289005,
+      "fear_from_the_bills": 0.07315667267044974,
+      "saving_per_t": 15.441400666680249,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.074,
+       0.076
+      ],
+      "stock_mt": [
+       4.299624165521017,
+       5.440390832187683
+      ],
+      "made_in_month_mt": {
+       "1": 1.140766666666666
+      },
+      "made_by": {
+       "australia|month 1": 1.1408
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 19.479065186455447,
+      "event_over_quiet_per_t": 260.6615526834318,
+      "fear_from_the_bills": 0.07472933766381872,
+      "saving_per_t": 15.029268813544551,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.076,
+       0.078
+      ],
+      "stock_mt": [
+       5.440390832187683,
+       6.109519494287818
+      ],
+      "made_in_month_mt": {
+       "1": 0.6691286621001344
+      },
+      "made_by": {
+       "australia|month 1": 0.6691
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 20.101733333327815,
+      "event_over_quiet_per_t": 260.3520459417486,
+      "fear_from_the_bills": 0.07720981512019842,
+      "saving_per_t": 14.406600666672183,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.094,
+       0.096
+      ],
+      "stock_mt": [
+       6.1095194942878175,
+       6.126808123260237
+      ],
+      "made_in_month_mt": {
+       "1": 0.017288628972418785
+      },
+      "made_by": {
+       "united_states|month 1": 0.0173
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 23.567033333026266,
+      "event_over_quiet_per_t": 247.1051334911133,
+      "fear_from_the_bills": 0.09537249590921111,
+      "saving_per_t": 10.941300666973731,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.096,
+       0.098
+      ],
+      "stock_mt": [
+       6.126808123260237,
+       6.457679934596871
+      ],
+      "made_in_month_mt": {
+       "1": 0.33087181133663357
+      },
+      "made_by": {
+       "united_states|month 1": 0.3309
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 24.601733333333556,
+      "event_over_quiet_per_t": 253.40773332100568,
+      "fear_from_the_bills": 0.09708359334941516,
+      "saving_per_t": 9.906600666666442,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.098,
+       0.1
+      ],
+      "stock_mt": [
+       6.457679934596871,
+       7.797357164883839
+      ],
+      "made_in_month_mt": {
+       "1": 1.3396772302869686
+      },
+      "made_by": {
+       "united_states|month 1": 1.3397
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 24.60173333333251,
+      "event_over_quiet_per_t": 249.42161563725062,
+      "fear_from_the_bills": 0.09863512939917903,
+      "saving_per_t": 9.906600666667487,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.102,
+       0.104
+      ],
+      "stock_mt": [
+       7.797357164883839,
+       7.801241597788275
+      ],
+      "made_in_month_mt": {
+       "1": 0.003884432904436075
+      },
+      "made_by": {
+       "united_states|month 1": 0.0039
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 24.601733334784733,
+      "event_over_quiet_per_t": 237.1640662328142,
+      "fear_from_the_bills": 0.10373297154820335,
+      "saving_per_t": 9.906600665215265,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.104,
+       0.106
+      ],
+      "stock_mt": [
+       7.801241597788275,
+       7.951186160954484
+      ],
+      "made_in_month_mt": {
+       "1": 0.1499445631662093
+      },
+      "made_by": {
+       "united_states|month 1": 0.1499
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 24.601733333325015,
+      "event_over_quiet_per_t": 236.15356666614412,
+      "fear_from_the_bills": 0.10417684424857773,
+      "saving_per_t": 9.906600666674983,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.142,
+       0.144
+      ],
+      "stock_mt": [
+       7.951186160954484,
+       8.15245606113853
+      ],
+      "made_in_month_mt": {
+       "1": 0.20126990018404545
+      },
+      "made_by": {
+       "united_states|month 1": 0.2013
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 33.54283333330421,
+      "event_over_quiet_per_t": 233.43626666284055,
+      "fear_from_the_bills": 0.1436916114741982,
+      "saving_per_t": 0.9655006666957888,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.144,
+       0.146
+      ],
+      "stock_mt": [
+       8.15245606113853,
+       8.26785282762115
+      ],
+      "made_in_month_mt": {
+       "1": 0.11539676648262098
+      },
+      "made_by": {
+       "united_states|month 1": 0.1154
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 33.63889432623184,
+      "event_over_quiet_per_t": 232.52182766871002,
+      "fear_from_the_bills": 0.14466983449897663,
+      "saving_per_t": 0.8694396737681558,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.148,
+       0.15
+      ],
+      "stock_mt": [
+       8.26785282762115,
+       8.47861525202171
+      ],
+      "made_in_month_mt": {
+       "1": 0.21076242440055903
+      },
+      "made_by": {
+       "qatar|month 1": 0.2108
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.70573333334517,
+      "event_over_quiet_per_t": 232.6231666775799,
+      "fear_from_the_bills": 0.1491929364947902,
+      "saving_per_t": -0.19739933334517445,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     }
+    ],
+    "fear_reaching_target_on_grid": 0.076,
+    "ceilings_full_in_shared_months": [],
+    "seconds": 275.4
+   }
+  },
+  "tanks_open_low": {
+   "changed": [
+    "europe_nw/lng/terminal_tanks: 0.7257 of 2.0286 -> 0.0 of 2.0286",
+    "europe_med/lng/terminal_tanks: 1.3152 of 2.1813 -> 0.0 of 2.1813",
+    "japan/lng/terminal_tanks: 5.3132 of 8.3908 -> 0.0 of 8.3908",
+    "south_korea/lng/terminal_tanks: 4.9034 of 6.2664 -> 1.0972602739726027 of 6.2664"
+   ],
+   "old": {
+    "bill": 39963.060464334536,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "points": [
+     [
+      0.04,
+      1.0973
+     ],
+     [
+      0.042,
+      1.0973
+     ],
+     [
+      0.044,
+      1.0973
+     ],
+     [
+      0.046,
+      1.0973
+     ],
+     [
+      0.048,
+      1.0973
+     ],
+     [
+      0.05,
+      1.0973
+     ],
+     [
+      0.052,
+      1.0973
+     ],
+     [
+      0.054,
+      1.0973
+     ],
+     [
+      0.056,
+      1.0973
+     ],
+     [
+      0.058,
+      2.2973
+     ],
+     [
+      0.06,
+      3.8809
+     ],
+     [
+      0.062,
+      3.8809
+     ],
+     [
+      0.064,
+      3.8809
+     ],
+     [
+      0.066,
+      3.8809
+     ],
+     [
+      0.068,
+      3.8809
+     ],
+     [
+      0.07,
+      3.8809
+     ],
+     [
+      0.072,
+      3.8809
+     ],
+     [
+      0.074,
+      3.8809
+     ],
+     [
+      0.076,
+      3.8809
+     ],
+     [
+      0.078,
+      3.8809
+     ],
+     [
+      0.08,
+      3.8809
+     ],
+     [
+      0.082,
+      3.8809
+     ],
+     [
+      0.084,
+      3.8809
+     ],
+     [
+      0.086,
+      3.8809
+     ],
+     [
+      0.088,
+      3.8809
+     ],
+     [
+      0.09,
+      3.8809
+     ],
+     [
+      0.092,
+      3.8809
+     ],
+     [
+      0.094,
+      3.8809
+     ],
+     [
+      0.096,
+      3.8809
+     ],
+     [
+      0.098,
+      3.8809
+     ],
+     [
+      0.1,
+      3.8809
+     ],
+     [
+      0.102,
+      3.8809
+     ],
+     [
+      0.104,
+      3.8809
+     ],
+     [
+      0.106,
+      3.8809
+     ],
+     [
+      0.108,
+      3.8809
+     ],
+     [
+      0.11,
+      3.8809
+     ],
+     [
+      0.112,
+      3.8809
+     ],
+     [
+      0.114,
+      3.8809
+     ],
+     [
+      0.116,
+      3.8809
+     ],
+     [
+      0.118,
+      3.8809
+     ],
+     [
+      0.12,
+      3.9469
+     ],
+     [
+      0.122,
+      4.837
+     ],
+     [
+      0.124,
+      4.9505
+     ],
+     [
+      0.126,
+      4.9505
+     ],
+     [
+      0.128,
+      4.9505
+     ],
+     [
+      0.13,
+      4.9505
+     ],
+     [
+      0.132,
+      4.9505
+     ],
+     [
+      0.134,
+      4.9505
+     ],
+     [
+      0.136,
+      4.9505
+     ],
+     [
+      0.138,
+      4.9505
+     ],
+     [
+      0.14,
+      4.9505
+     ],
+     [
+      0.142,
+      4.9505
+     ],
+     [
+      0.144,
+      4.9505
+     ],
+     [
+      0.146,
+      4.9505
+     ],
+     [
+      0.148,
+      4.9505
+     ],
+     [
+      0.15,
+      4.9505
+     ],
+     [
+      0.152,
+      4.9505
+     ],
+     [
+      0.154,
+      4.9505
+     ],
+     [
+      0.156,
+      4.9505
+     ],
+     [
+      0.158,
+      4.9505
+     ],
+     [
+      0.16,
+      4.9505
+     ]
+    ],
+    "steps": [
+     {
+      "fear_between": [
+       0.056,
+       0.058
+      ],
+      "stock_mt": [
+       1.0972602739726027,
+       2.2972602739726025
+      ],
+      "made_in_month_mt": {
+       "2": 1.200000000000001
+      },
+      "made_by": {
+       "united_states|month 2": 1.2
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.25416666666358,
+      "event_over_quiet_per_t": 299.54570000156315,
+      "fear_from_the_bills": 0.0576011161788453,
+      "saving_per_t": 3.3333641979993445e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.058,
+       0.06
+      ],
+      "stock_mt": [
+       2.2972602739726025,
+       3.8808664559199624
+      ],
+      "made_in_month_mt": {
+       "2": 1.5836061819473608
+      },
+      "made_by": {
+       "united_states|month 2": 1.5836
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.260506999160004,
+      "event_over_quiet_per_t": 289.9562190083119,
+      "fear_from_the_bills": 0.05952797652760541,
+      "saving_per_t": -0.00633999916000505,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.118,
+       0.12
+      ],
+      "stock_mt": [
+       3.880866455919963,
+       3.9468841240762274
+      ],
+      "made_in_month_mt": {
+       "1": 0.06601766815626231
+      },
+      "made_by": {
+       "united_states|month 1": 0.066
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.50833333333756,
+      "event_over_quiet_per_t": 287.8012000029115,
+      "fear_from_the_bills": 0.11990336848139778,
+      "saving_per_t": 6.666624372542174e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.12,
+       0.122
+      ],
+      "stock_mt": [
+       3.9468841240762274,
+       4.836973165000886
+      ],
+      "made_in_month_mt": {
+       "1": 0.8900890409246616
+      },
+      "made_by": {
+       "united_states|month 1": 0.8901
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.49999779488559,
+      "event_over_quiet_per_t": 285.7794796955681,
+      "fear_from_the_bills": 0.12072244596301088,
+      "saving_per_t": 0.008336205114410689,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.122,
+       0.124
+      ],
+      "stock_mt": [
+       4.836973165000886,
+       4.9505220766685465
+      ],
+      "made_in_month_mt": {
+       "1": 0.11354891166765846
+      },
+      "made_by": {
+       "united_states|month 1": 0.1135
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.50833333334565,
+      "event_over_quiet_per_t": 281.7361990734245,
+      "fear_from_the_bills": 0.12248455628647238,
+      "saving_per_t": 6.666543512778844e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     }
+    ],
+    "fear_reaching_target_on_grid": 0.122,
+    "ceilings_full_in_shared_months": [],
+    "seconds": 334.4
+   },
+   "whole": {
+    "bill": 52997.6606095331,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "points": [
+     [
+      0.04,
+      1.0973
+     ],
+     [
+      0.042,
+      1.0973
+     ],
+     [
+      0.044,
+      1.0973
+     ],
+     [
+      0.046,
+      1.0973
+     ],
+     [
+      0.048,
+      1.0973
+     ],
+     [
+      0.05,
+      1.0973
+     ],
+     [
+      0.052,
+      1.0973
+     ],
+     [
+      0.054,
+      1.0973
+     ],
+     [
+      0.056,
+      1.2114
+     ],
+     [
+      0.058,
+      1.2114
+     ],
+     [
+      0.06,
+      1.5973
+     ],
+     [
+      0.062,
+      2.2973
+     ],
+     [
+      0.064,
+      2.2973
+     ],
+     [
+      0.066,
+      3.4095
+     ],
+     [
+      0.068,
+      3.8809
+     ],
+     [
+      0.07,
+      3.8809
+     ],
+     [
+      0.072,
+      3.8809
+     ],
+     [
+      0.074,
+      3.8809
+     ],
+     [
+      0.076,
+      3.8809
+     ],
+     [
+      0.078,
+      3.8809
+     ],
+     [
+      0.08,
+      3.8809
+     ],
+     [
+      0.082,
+      3.8809
+     ],
+     [
+      0.084,
+      3.8809
+     ],
+     [
+      0.086,
+      3.8809
+     ],
+     [
+      0.088,
+      3.8809
+     ],
+     [
+      0.09,
+      3.8809
+     ],
+     [
+      0.092,
+      3.8809
+     ],
+     [
+      0.094,
+      3.8809
+     ],
+     [
+      0.096,
+      3.8809
+     ],
+     [
+      0.098,
+      3.8809
+     ],
+     [
+      0.1,
+      3.8809
+     ],
+     [
+      0.102,
+      3.8809
+     ],
+     [
+      0.104,
+      3.8809
+     ],
+     [
+      0.106,
+      3.8809
+     ],
+     [
+      0.108,
+      3.8809
+     ],
+     [
+      0.11,
+      3.8809
+     ],
+     [
+      0.112,
+      3.8809
+     ],
+     [
+      0.114,
+      3.8809
+     ],
+     [
+      0.116,
+      3.8809
+     ],
+     [
+      0.118,
+      3.8809
+     ],
+     [
+      0.12,
+      3.8809
+     ],
+     [
+      0.122,
+      3.8809
+     ],
+     [
+      0.124,
+      3.8809
+     ],
+     [
+      0.126,
+      3.8809
+     ],
+     [
+      0.128,
+      3.8809
+     ],
+     [
+      0.13,
+      3.8809
+     ],
+     [
+      0.132,
+      3.8809
+     ],
+     [
+      0.134,
+      4.7788
+     ],
+     [
+      0.136,
+      4.9505
+     ],
+     [
+      0.138,
+      4.9505
+     ],
+     [
+      0.14,
+      4.9505
+     ],
+     [
+      0.142,
+      4.9505
+     ],
+     [
+      0.144,
+      4.9505
+     ],
+     [
+      0.146,
+      4.9505
+     ],
+     [
+      0.148,
+      4.9505
+     ],
+     [
+      0.15,
+      4.9505
+     ],
+     [
+      0.152,
+      4.9505
+     ],
+     [
+      0.154,
+      4.9505
+     ],
+     [
+      0.156,
+      4.9505
+     ],
+     [
+      0.158,
+      4.9505
+     ],
+     [
+      0.16,
+      4.9505
+     ]
+    ],
+    "steps": [
+     {
+      "fear_between": [
+       0.054,
+       0.056
+      ],
+      "stock_mt": [
+       1.0972602739726027,
+       1.2114493148972607
+      ],
+      "made_in_month_mt": {
+       "2": 0.11418904092465798
+      },
+      "made_by": {
+       "qatar|month 2": 0.1142
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 16.219466666684575,
+      "event_over_quiet_per_t": 296.0023000082493,
+      "fear_from_the_bills": 0.05479506972152769,
+      "saving_per_t": 1.034700333315424,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.058,
+       0.06
+      ],
+      "stock_mt": [
+       1.2114493148972607,
+       1.5972852732989964
+      ],
+      "made_in_month_mt": {
+       "2": 0.3858359584017359
+      },
+      "made_by": {
+       "qatar|month 2": 0.3858
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.254166666679126,
+      "event_over_quiet_per_t": 297.03699999023587,
+      "fear_from_the_bills": 0.05808760076100385,
+      "saving_per_t": 3.33320873124876e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.06,
+       0.062
+      ],
+      "stock_mt": [
+       1.5972852732989964,
+       2.2972602739726025
+      ],
+      "made_in_month_mt": {
+       "2": 0.6999750006736072
+      },
+      "made_by": {
+       "united_states|month 2": 0.7
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 18.288866666666824,
+      "event_over_quiet_per_t": 297.0370000030065,
+      "fear_from_the_bills": 0.06157100518279444,
+      "saving_per_t": -1.0346996666668247,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.064,
+       0.066
+      ],
+      "stock_mt": [
+       2.2972602739726025,
+       3.4095351245963585
+      ],
+      "made_in_month_mt": {
+       "2": 1.1122748506237556
+      },
+      "made_by": {
+       "united_states|month 2": 1.1123
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.631106269106507,
+      "event_over_quiet_per_t": 270.5533725555169,
+      "fear_from_the_bills": 0.06516683234280751,
+      "saving_per_t": -0.3769392691065079,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.066,
+       0.068
+      ],
+      "stock_mt": [
+       3.4095351245963585,
+       3.880866455919964
+      ],
+      "made_in_month_mt": {
+       "2": 0.47133133132360605
+      },
+      "made_by": {
+       "united_states|month 2": 0.4713
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.2541666666606,
+      "event_over_quiet_per_t": 260.6314999921229,
+      "fear_from_the_bills": 0.06620138650616704,
+      "saving_per_t": 3.3333940052671096e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.132,
+       0.134
+      ],
+      "stock_mt": [
+       3.880866455919964,
+       4.778762477187865
+      ],
+      "made_in_month_mt": {
+       "1": 0.8978960212679024
+      },
+      "made_by": {
+       "united_states|month 1": 0.8979
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 35.06047344682216,
+      "event_over_quiet_per_t": 264.53394115796226,
+      "fear_from_the_bills": 0.13253676746866425,
+      "saving_per_t": -0.5521394468221601,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.134,
+       0.136
+      ],
+      "stock_mt": [
+       4.778762477187865,
+       4.950522076668547
+      ],
+      "made_in_month_mt": {
+       "1": 0.17175959948068176
+      },
+      "made_by": {
+       "united_states|month 1": 0.1718
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.5083333333523,
+      "event_over_quiet_per_t": 255.84079999531687,
+      "fear_from_the_bills": 0.13488205686498778,
+      "saving_per_t": 6.666477005978777e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     }
+    ],
+    "fear_reaching_target_on_grid": 0.136,
+    "ceilings_full_in_shared_months": [],
+    "seconds": 327.3
+   }
+  },
+  "no_oil_prebuild": {
+   "changed": [
+    "united_states/crude_oil/spr: 56.4071 of 97.4079 -> 56.4071 of 56.4071",
+    "india/crude_oil/strategic: 2.9195 of 5.33 -> 2.9195 of 2.9195"
+   ],
+   "old": {
+    "bill": 40812.634152002334,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "points": [
+     [
+      0.04,
+      1.0973
+     ],
+     [
+      0.042,
+      1.0973
+     ],
+     [
+      0.044,
+      1.0973
+     ],
+     [
+      0.046,
+      1.0973
+     ],
+     [
+      0.048,
+      1.0973
+     ],
+     [
+      0.05,
+      1.0973
+     ],
+     [
+      0.052,
+      1.0973
+     ],
+     [
+      0.054,
+      1.0973
+     ],
+     [
+      0.056,
+      1.0973
+     ],
+     [
+      0.058,
+      2.2973
+     ],
+     [
+      0.06,
+      3.8809
+     ],
+     [
+      0.062,
+      3.8809
+     ],
+     [
+      0.064,
+      3.8809
+     ],
+     [
+      0.066,
+      3.8809
+     ],
+     [
+      0.068,
+      3.8809
+     ],
+     [
+      0.07,
+      3.8809
+     ],
+     [
+      0.072,
+      3.8809
+     ],
+     [
+      0.074,
+      3.8809
+     ],
+     [
+      0.076,
+      3.8809
+     ],
+     [
+      0.078,
+      3.8809
+     ],
+     [
+      0.08,
+      3.8809
+     ],
+     [
+      0.082,
+      3.8809
+     ],
+     [
+      0.084,
+      3.8809
+     ],
+     [
+      0.086,
+      3.8809
+     ],
+     [
+      0.088,
+      3.8809
+     ],
+     [
+      0.09,
+      3.8809
+     ],
+     [
+      0.092,
+      3.8809
+     ],
+     [
+      0.094,
+      3.8809
+     ],
+     [
+      0.096,
+      3.8809
+     ],
+     [
+      0.098,
+      3.9469
+     ],
+     [
+      0.1,
+      5.0352
+     ],
+     [
+      0.102,
+      5.4404
+     ],
+     [
+      0.104,
+      5.7934
+     ],
+     [
+      0.106,
+      6.1095
+     ],
+     [
+      0.108,
+      6.1095
+     ],
+     [
+      0.11,
+      6.1095
+     ],
+     [
+      0.112,
+      6.3968
+     ],
+     [
+      0.114,
+      7.29
+     ],
+     [
+      0.116,
+      7.7974
+     ],
+     [
+      0.118,
+      7.7974
+     ],
+     [
+      0.12,
+      7.7974
+     ],
+     [
+      0.122,
+      7.9512
+     ],
+     [
+      0.124,
+      7.9512
+     ],
+     [
+      0.126,
+      7.9512
+     ],
+     [
+      0.128,
+      7.9512
+     ],
+     [
+      0.13,
+      8.2679
+     ],
+     [
+      0.132,
+      8.2679
+     ],
+     [
+      0.134,
+      8.5003
+     ],
+     [
+      0.136,
+      10.4734
+     ],
+     [
+      0.138,
+      10.4734
+     ],
+     [
+      0.14,
+      10.4734
+     ],
+     [
+      0.142,
+      10.4734
+     ],
+     [
+      0.144,
+      10.4734
+     ],
+     [
+      0.146,
+      10.5347
+     ],
+     [
+      0.148,
+      11.6235
+     ],
+     [
+      0.15,
+      11.6235
+     ],
+     [
+      0.152,
+      11.6235
+     ],
+     [
+      0.154,
+      11.6235
+     ],
+     [
+      0.156,
+      11.6235
+     ],
+     [
+      0.158,
+      11.6235
+     ],
+     [
+      0.16,
+      11.6235
+     ]
+    ],
+    "steps": [
+     {
+      "fear_between": [
+       0.056,
+       0.058
+      ],
+      "stock_mt": [
+       1.0972602739726027,
+       2.2972602739726025
+      ],
+      "made_in_month_mt": {
+       "2": 1.200000000000001
+      },
+      "made_by": {
+       "united_states|month 2": 1.2
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.254166666664336,
+      "event_over_quiet_per_t": 299.5457000017996,
+      "fear_from_the_bills": 0.057601116178802356,
+      "saving_per_t": 3.3333566307192086e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.058,
+       0.06
+      ],
+      "stock_mt": [
+       2.2972602739726025,
+       3.8808664559199637
+      ],
+      "made_in_month_mt": {
+       "2": 1.5836061819473608
+      },
+      "made_by": {
+       "united_states|month 2": 1.5836
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.260506999166875,
+      "event_over_quiet_per_t": 289.9562190083898,
+      "fear_from_the_bills": 0.059527976527613116,
+      "saving_per_t": -0.006339999166875998,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.096,
+       0.098
+      ],
+      "stock_mt": [
+       3.880866455919964,
+       3.9468841240762274
+      ],
+      "made_in_month_mt": {
+       "1": 0.06601766815626275
+      },
+      "made_by": {
+       "australia|month 1": 0.066
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 28.246033333371052,
+      "event_over_quiet_per_t": 289.6125999984166,
+      "fear_from_the_bills": 0.09753040210793826,
+      "saving_per_t": 6.262300666628946,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.098,
+       0.1
+      ],
+      "stock_mt": [
+       3.9468841240762274,
+       5.035190832187683
+      ],
+      "made_in_month_mt": {
+       "1": 1.088306708111455
+      },
+      "made_by": {
+       "australia|month 1": 1.0883
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 28.25918739596542,
+      "event_over_quiet_per_t": 287.30492631425454,
+      "fear_from_the_bills": 0.09835956437814602,
+      "saving_per_t": 6.2491466040345784,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.1,
+       0.102
+      ],
+      "stock_mt": [
+       5.035190832187683,
+       5.440390832187683
+      ],
+      "made_in_month_mt": {
+       "1": 0.40520000000000067
+      },
+      "made_by": {
+       "australia|month 1": 0.4052
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 28.267133333335423,
+      "event_over_quiet_per_t": 277.79133333559696,
+      "fear_from_the_bills": 0.10175671427152184,
+      "saving_per_t": 6.241200666664575,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.102,
+       0.104
+      ],
+      "stock_mt": [
+       5.440390832187683,
+       5.793409273452472
+      ],
+      "made_in_month_mt": {
+       "1": 0.35301844126479054
+      },
+      "made_by": {
+       "australia|month 1": 0.353
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 28.267133333341157,
+      "event_over_quiet_per_t": 273.0784329493954,
+      "fear_from_the_bills": 0.10351287367530553,
+      "saving_per_t": 6.241200666658841,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.104,
+       0.106
+      ],
+      "stock_mt": [
+       5.793409273452472,
+       6.109519494287816
+      ],
+      "made_in_month_mt": {
+       "1": 0.3161102208353439
+      },
+      "made_by": {
+       "australia|month 1": 0.3161
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 29.42393333333161,
+      "event_over_quiet_per_t": 278.25241322986733,
+      "fear_from_the_bills": 0.10574547401687467,
+      "saving_per_t": 5.084400666668387,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.11,
+       0.112
+      ],
+      "stock_mt": [
+       6.109519494287816,
+       6.3968269406392695
+      ],
+      "made_in_month_mt": {
+       "1": 0.28730744635145367
+      },
+      "made_by": {
+       "united_states|month 1": 0.2873
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 30.905633333318285,
+      "event_over_quiet_per_t": 278.01543333531725,
+      "fear_from_the_bills": 0.11116517152500194,
+      "saving_per_t": 3.602700666681713,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.112,
+       0.114
+      ],
+      "stock_mt": [
+       6.3968269406392695,
+       7.289991601263537
+      ],
+      "made_in_month_mt": {
+       "1": 0.8931646606242676
+      },
+      "made_by": {
+       "united_states|month 1": 0.8932
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 31.031480526700882,
+      "event_over_quiet_per_t": 274.31128324145857,
+      "fear_from_the_bills": 0.1131250605516867,
+      "saving_per_t": 3.4768534732991156,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.114,
+       0.116
+      ],
+      "stock_mt": [
+       7.289991601263537,
+       7.79735716488384
+      ],
+      "made_in_month_mt": {
+       "1": 0.5073655636203025
+      },
+      "made_by": {
+       "united_states|month 1": 0.5074
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 31.246333333333162,
+      "event_over_quiet_per_t": 273.87703333037655,
+      "fear_from_the_bills": 0.1140889141136594,
+      "saving_per_t": 3.262000666666836,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.12,
+       0.122
+      ],
+      "stock_mt": [
+       7.79735716488384,
+       7.951186160954482
+      ],
+      "made_in_month_mt": {
+       "1": 0.15382899607064227
+      },
+      "made_by": {
+       "united_states|month 1": 0.1538
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 31.24633333333236,
+      "event_over_quiet_per_t": 257.964825502168,
+      "fear_from_the_bills": 0.12112633291188668,
+      "saving_per_t": 3.262000666667639,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.128,
+       0.13
+      ],
+      "stock_mt": [
+       7.951186160954482,
+       8.267852827621148
+      ],
+      "made_in_month_mt": {
+       "1": 0.3166666666666669
+      },
+      "made_by": {
+       "qatar|month 1": 0.3167
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 33.363733333340214,
+      "event_over_quiet_per_t": 257.79356666770167,
+      "fear_from_the_bills": 0.12942034886520803,
+      "saving_per_t": 1.1446006666597839,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.132,
+       0.134
+      ],
+      "stock_mt": [
+       8.267852827621148,
+       8.500273647521196
+      ],
+      "made_in_month_mt": {
+       "1": 0.23242081990004593
+      },
+      "made_by": {
+       "qatar|month 1": 0.2324
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.50833333332747,
+      "event_over_quiet_per_t": 257.793566666409,
+      "fear_from_the_bills": 0.13386033553731802,
+      "saving_per_t": 6.666725269610652e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.134,
+       0.136
+      ],
+      "stock_mt": [
+       8.500273647521196,
+       10.473415252021711
+      ],
+      "made_in_month_mt": {
+       "1": 1.9731416045005163
+      },
+      "made_by": {
+       "qatar|month 1": 1.9731
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.51070079315727,
+      "event_over_quiet_per_t": 255.95168048816493,
+      "fear_from_the_bills": 0.13483287442120556,
+      "saving_per_t": -0.0023667931572717293,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.144,
+       0.146
+      ],
+      "stock_mt": [
+       10.473415252021711,
+       10.53466089657728
+      ],
+      "made_in_month_mt": {
+       "1": 0.061245644555569356
+      },
+      "made_by": {
+       "qatar|month 1": 0.0612
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.50833333134285,
+      "event_over_quiet_per_t": 238.01779999792512,
+      "fear_from_the_bills": 0.14498215398866668,
+      "saving_per_t": 6.68657150981744e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.146,
+       0.148
+      ],
+      "stock_mt": [
+       10.53466089657728,
+       11.623528295320211
+      ],
+      "made_in_month_mt": {
+       "1": 1.0888673987429307
+      },
+      "made_by": {
+       "united_states|month 1": 1.0889
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.84917173187406,
+      "event_over_quiet_per_t": 238.0179383985361,
+      "fear_from_the_bills": 0.14641405587474154,
+      "saving_per_t": -0.3408377318740605,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     }
+    ],
+    "fear_reaching_target_on_grid": 0.1,
+    "ceilings_full_in_shared_months": [
+     "westridge"
+    ],
+    "seconds": 350.9
+   },
+   "whole": {
+    "bill": 53880.937844142376,
+    "zero_fear_gas_mt": 1.0972602739726027,
+    "points": [
+     [
+      0.04,
+      1.0973
+     ],
+     [
+      0.042,
+      1.0973
+     ],
+     [
+      0.044,
+      1.0973
+     ],
+     [
+      0.046,
+      1.0973
+     ],
+     [
+      0.048,
+      1.0973
+     ],
+     [
+      0.05,
+      1.0973
+     ],
+     [
+      0.052,
+      1.0973
+     ],
+     [
+      0.054,
+      1.0973
+     ],
+     [
+      0.056,
+      1.2114
+     ],
+     [
+      0.058,
+      1.2114
+     ],
+     [
+      0.06,
+      1.5973
+     ],
+     [
+      0.062,
+      2.2973
+     ],
+     [
+      0.064,
+      2.2973
+     ],
+     [
+      0.066,
+      3.4095
+     ],
+     [
+      0.068,
+      3.8809
+     ],
+     [
+      0.07,
+      3.8809
+     ],
+     [
+      0.072,
+      3.8809
+     ],
+     [
+      0.074,
+      4.2996
+     ],
+     [
+      0.076,
+      5.4404
+     ],
+     [
+      0.078,
+      6.1095
+     ],
+     [
+      0.08,
+      6.1095
+     ],
+     [
+      0.082,
+      6.1095
+     ],
+     [
+      0.084,
+      6.1095
+     ],
+     [
+      0.086,
+      6.1095
+     ],
+     [
+      0.088,
+      6.1095
+     ],
+     [
+      0.09,
+      6.1095
+     ],
+     [
+      0.092,
+      6.1095
+     ],
+     [
+      0.094,
+      6.1095
+     ],
+     [
+      0.096,
+      6.1268
+     ],
+     [
+      0.098,
+      6.4577
+     ],
+     [
+      0.1,
+      7.7974
+     ],
+     [
+      0.102,
+      7.7974
+     ],
+     [
+      0.104,
+      7.8012
+     ],
+     [
+      0.106,
+      7.9512
+     ],
+     [
+      0.108,
+      7.9512
+     ],
+     [
+      0.11,
+      7.9512
+     ],
+     [
+      0.112,
+      7.9512
+     ],
+     [
+      0.114,
+      7.9512
+     ],
+     [
+      0.116,
+      7.9512
+     ],
+     [
+      0.118,
+      7.9512
+     ],
+     [
+      0.12,
+      7.9512
+     ],
+     [
+      0.122,
+      7.9512
+     ],
+     [
+      0.124,
+      7.9512
+     ],
+     [
+      0.126,
+      7.9512
+     ],
+     [
+      0.128,
+      7.9512
+     ],
+     [
+      0.13,
+      7.9512
+     ],
+     [
+      0.132,
+      7.9512
+     ],
+     [
+      0.134,
+      7.9512
+     ],
+     [
+      0.136,
+      7.9512
+     ],
+     [
+      0.138,
+      7.9512
+     ],
+     [
+      0.14,
+      7.9512
+     ],
+     [
+      0.142,
+      7.9512
+     ],
+     [
+      0.144,
+      8.2679
+     ],
+     [
+      0.146,
+      8.2679
+     ],
+     [
+      0.148,
+      8.3566
+     ],
+     [
+      0.15,
+      8.6784
+     ],
+     [
+      0.152,
+      9.2734
+     ],
+     [
+      0.154,
+      10.4734
+     ],
+     [
+      0.156,
+      10.4734
+     ],
+     [
+      0.158,
+      10.4734
+     ],
+     [
+      0.16,
+      10.4734
+     ]
+    ],
+    "steps": [
+     {
+      "fear_between": [
+       0.054,
+       0.056
+      ],
+      "stock_mt": [
+       1.0972602739726027,
+       1.2114493148972607
+      ],
+      "made_in_month_mt": {
+       "2": 0.11418904092465798
+      },
+      "made_by": {
+       "qatar|month 2": 0.1142
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 16.219466666684575,
+      "event_over_quiet_per_t": 296.0023000171061,
+      "fear_from_the_bills": 0.05479506971988814,
+      "saving_per_t": 1.034700333315424,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.058,
+       0.06
+      ],
+      "stock_mt": [
+       1.2114493148972607,
+       1.5972852732989964
+      ],
+      "made_in_month_mt": {
+       "2": 0.3858359584017359
+      },
+      "made_by": {
+       "qatar|month 2": 0.3858
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.254166666655557,
+      "event_over_quiet_per_t": 297.0369999932154,
+      "fear_from_the_bills": 0.05808760076034184,
+      "saving_per_t": 3.333444418274212e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.06,
+       0.062
+      ],
+      "stock_mt": [
+       1.5972852732989964,
+       2.2972602739726025
+      ],
+      "made_in_month_mt": {
+       "2": 0.6999750006736072
+      },
+      "made_by": {
+       "united_states|month 2": 0.7
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 18.28886666666942,
+      "event_over_quiet_per_t": 297.0370000023932,
+      "fear_from_the_bills": 0.06157100518293031,
+      "saving_per_t": -1.0346996666694217,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.064,
+       0.066
+      ],
+      "stock_mt": [
+       2.2972602739726025,
+       3.4095351245963585
+      ],
+      "made_in_month_mt": {
+       "2": 1.1122748506237556
+      },
+      "made_by": {
+       "united_states|month 2": 1.1123
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.631106269106507,
+      "event_over_quiet_per_t": 270.5533725556804,
+      "fear_from_the_bills": 0.06516683234276811,
+      "saving_per_t": -0.3769392691065079,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.066,
+       0.068
+      ],
+      "stock_mt": [
+       3.4095351245963585,
+       3.880866455919964
+      ],
+      "made_in_month_mt": {
+       "2": 0.47133133132360605
+      },
+      "made_by": {
+       "united_states|month 2": 0.4713
+      },
+      "made_equals_jump": true,
+      "months_held": 1.0,
+      "cost_if_nothing_happens_per_t": 17.254166666676035,
+      "event_over_quiet_per_t": 260.63149999172157,
+      "fear_from_the_bills": 0.0662013865063282,
+      "saving_per_t": 3.3332396398577657e-07,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.072,
+       0.074
+      ],
+      "stock_mt": [
+       3.880866455919964,
+       4.299624165521017
+      ],
+      "made_in_month_mt": {
+       "1": 0.4187577096010524
+      },
+      "made_by": {
+       "australia|month 1": 0.4188
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 19.06693333331975,
+      "event_over_quiet_per_t": 260.631500003168,
+      "fear_from_the_bills": 0.07315667267037172,
+      "saving_per_t": 15.441400666680249,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.074,
+       0.076
+      ],
+      "stock_mt": [
+       4.299624165521017,
+       5.440390832187683
+      ],
+      "made_in_month_mt": {
+       "1": 1.140766666666666
+      },
+      "made_by": {
+       "australia|month 1": 1.1408
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 19.479065186457046,
+      "event_over_quiet_per_t": 260.6615526845161,
+      "fear_from_the_bills": 0.07472933766351399,
+      "saving_per_t": 15.029268813542952,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.076,
+       0.078
+      ],
+      "stock_mt": [
+       5.440390832187683,
+       6.109519494287818
+      ],
+      "made_in_month_mt": {
+       "1": 0.6691286621001344
+      },
+      "made_by": {
+       "australia|month 1": 0.6691
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 20.101733333327815,
+      "event_over_quiet_per_t": 260.3520459378558,
+      "fear_from_the_bills": 0.07720981512135287,
+      "saving_per_t": 14.406600666672183,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.094,
+       0.096
+      ],
+      "stock_mt": [
+       6.1095194942878175,
+       6.126808123260237
+      ],
+      "made_in_month_mt": {
+       "1": 0.017288628972418785
+      },
+      "made_by": {
+       "united_states|month 1": 0.0173
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 23.567033333026266,
+      "event_over_quiet_per_t": 247.1051334658622,
+      "fear_from_the_bills": 0.095372495918957,
+      "saving_per_t": 10.941300666973731,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.096,
+       0.098
+      ],
+      "stock_mt": [
+       6.126808123260237,
+       6.457679934596871
+      ],
+      "made_in_month_mt": {
+       "1": 0.33087181133663357
+      },
+      "made_by": {
+       "united_states|month 1": 0.3309
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 24.601733333339055,
+      "event_over_quiet_per_t": 253.40773332441412,
+      "fear_from_the_bills": 0.09708359334813103,
+      "saving_per_t": 9.906600666660943,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.098,
+       0.1
+      ],
+      "stock_mt": [
+       6.457679934596871,
+       7.797357164883839
+      ],
+      "made_in_month_mt": {
+       "1": 1.3396772302869686
+      },
+      "made_by": {
+       "united_states|month 1": 1.3397
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 24.60173333333251,
+      "event_over_quiet_per_t": 249.42161563528998,
+      "fear_from_the_bills": 0.09863512939995438,
+      "saving_per_t": 9.906600666667487,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.102,
+       0.104
+      ],
+      "stock_mt": [
+       7.797357164883839,
+       7.801241597788275
+      ],
+      "made_in_month_mt": {
+       "1": 0.003884432904436075
+      },
+      "made_by": {
+       "united_states|month 1": 0.0039
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 24.601733334316457,
+      "event_over_quiet_per_t": 237.16406680411177,
+      "fear_from_the_bills": 0.10373297129634956,
+      "saving_per_t": 9.906600665683541,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.104,
+       0.106
+      ],
+      "stock_mt": [
+       7.801241597788275,
+       7.951186160954484
+      ],
+      "made_in_month_mt": {
+       "1": 0.1499445631662093
+      },
+      "made_by": {
+       "united_states|month 1": 0.1499
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 24.60173333333715,
+      "event_over_quiet_per_t": 236.15356666609563,
+      "fear_from_the_bills": 0.10417684424865052,
+      "saving_per_t": 9.906600666662847,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.142,
+       0.144
+      ],
+      "stock_mt": [
+       7.951186160954484,
+       8.267852827621152
+      ],
+      "made_in_month_mt": {
+       "1": 0.31666666666666643
+      },
+      "made_by": {
+       "united_states|month 1": 0.3167
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 33.577839000574414,
+      "event_over_quiet_per_t": 236.18857233290277,
+      "fear_from_the_bills": 0.1421653836547484,
+      "saving_per_t": 0.9304949994255836,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.146,
+       0.148
+      ],
+      "stock_mt": [
+       8.267852827621152,
+       8.356574394471863
+      ],
+      "made_in_month_mt": {
+       "1": 0.08872156685071264
+      },
+      "made_by": {
+       "qatar|month 1": 0.0887
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.705733333354104,
+      "event_over_quiet_per_t": 236.35096664778706,
+      "fear_from_the_bills": 0.14683981972061486,
+      "saving_per_t": -0.19739933335410598,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.148,
+       0.15
+      ],
+      "stock_mt": [
+       8.356574394471863,
+       8.678363830851563
+      ],
+      "made_in_month_mt": {
+       "1": 0.3217894363796989
+      },
+      "made_by": {
+       "qatar|month 1": 0.3218
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.70573333332,
+      "event_over_quiet_per_t": 233.63366667294702,
+      "fear_from_the_bills": 0.14854765508561293,
+      "saving_per_t": -0.19739933331999993,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.15,
+       0.152
+      ],
+      "stock_mt": [
+       8.678363830851563,
+       9.273415245877523
+      ],
+      "made_in_month_mt": {
+       "1": 0.5950514150259631
+      },
+      "made_by": {
+       "united_states|month 1": 0.1437,
+       "qatar|month 1": 0.4514
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 35.24067427294192,
+      "event_over_quiet_per_t": 232.99294332673364,
+      "fear_from_the_bills": 0.15125210991271423,
+      "saving_per_t": -0.7323402729419186,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     },
+     {
+      "fear_between": [
+       0.152,
+       0.154
+      ],
+      "stock_mt": [
+       9.273415245877523,
+       10.473415252021711
+      ],
+      "made_in_month_mt": {
+       "1": 1.2000000061441873
+      },
+      "made_by": {
+       "united_states|month 1": 0.7014,
+       "qatar|month 1": 0.4986
+      },
+      "made_equals_jump": true,
+      "months_held": 2.0,
+      "cost_if_nothing_happens_per_t": 34.90953707095203,
+      "event_over_quiet_per_t": 228.66025194729238,
+      "fear_from_the_bills": 0.15266989681704232,
+      "saving_per_t": -0.4012030709520289,
+      "unmet_in_shared_months": [
+       0,
+       0
+      ]
+     }
+    ],
+    "fear_reaching_target_on_grid": 0.076,
+    "ceilings_full_in_shared_months": [
+     "westridge"
+    ],
+    "seconds": 333.3
+   }
+  }
+ },
+ "predictions": {
+  "scoring_note": "THE FIRST SCORING WAS WRONG AND IS CORRECTED HERE, with no re-solve.\nIt took \"the January step\" to be the LARGEST one, which on today's\nfreight is a later step (United States tonnes, saving 9.91), and so\nmarked G1 and G3 failed. The committed wording is \"a step made in\nJanuary whose saving is 6.24 / 15.44\" (G1) and \"the January step\" that\nG1 names (G3): the FIRST January step, the one the target sits on.",
+  "G1_control_reproduces_m107": {
+   "old": 6.250245281518378,
+   "whole": 15.441400666680249,
+   "held": true
+  },
+  "G2_no_saving_without_the_january_drain": {
+   "largest_saving_old": 0.008336205114410689,
+   "largest_saving_whole": 1.034700333315424,
+   "held": true,
+   "reading": "B1 held"
+  },
+  "G3_oil_prebuild_is_not_it": {
+   "old": 6.262300666628946,
+   "whole": 15.441400666680249,
+   "held": true
+  },
+  "G4_dear_freight_no_longer_lowers_the_fear": {
+   "old": 0.122,
+   "whole": 0.136,
+   "held": true
+  },
+  "G5_every_world_feeds_itself": true
+ },
+ "unpredicted": "made_by, zero_fear_gas_mt, ceilings_full_in_shared_months, and every step other than the ones the predictions name"
+}
