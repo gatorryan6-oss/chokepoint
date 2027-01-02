@@ -7364,3 +7364,34 @@ def test_a_lane_cost_rides_through_every_world_the_engine_builds():
         hits = [ln for ln in path.read_text(encoding="utf-8").splitlines()
                 if pricing.search(ln) and "cost=e.cost" not in ln]
         assert len(hits) <= allowed.get(path.name, 0), (path.name, hits)
+
+
+def test_the_fear_decomposition_still_describes_this_world():
+    """M107 (`snapshots/fear_why.json`): why the implied fear fell when
+    freight got dearer. The record's last rung IS today's world, so it must
+    carry today's implied fear; and the fear read from the bills across
+    each jump must be the fear that was extracted.
+
+    If the first check fires, a data round moved the implied fear: run
+    `tools/m107_fear_why.py` (after `m40_fear`) and READ the new table
+    before touching anything here. If the second fires, the reading of the
+    threshold is broken: stop and report, never widen the 1e-3."""
+    rec = json.loads((ROOT / "snapshots" / "fear_why.json")
+                     .read_text(encoding="utf-8"))
+    card = json.loads((ROOT / "snapshots" / "fear_scorecard.json")
+                      .read_text(encoding="utf-8"))
+    got = rec["rungs"]["whole"]["implied_fear"]
+    want = card["implied_p_interval"]
+    assert max(abs(a - b) for a, b in zip(got, want)) < 1e-5, (
+        f"fear_why.json ends at {got}; the fear scorecard says {want}. "
+        "The decomposition describes an older world. Regenerate it with "
+        "tools/m107_fear_why.py and read the table again.")
+    for name, j in rec["jump"].items():
+        gap = abs(j["fear_from_the_bills"] - j["fear_extracted"])
+        assert gap < 1e-3, (
+            f"rung {name}: the bills give {j['fear_from_the_bills']:.5f}, "
+            f"the extraction {j['fear_extracted']:.5f}. Stop and report.")
+        assert max(j["unmet_in_shared_months"]) < 1e-6
+    assert "NOT a hazard rate" in rec["honesty"]
+    # the two ends are the only rungs the records can check; say so
+    assert abs(sum(rec["single_moves"].values()) - rec["fall"]) < 0.01

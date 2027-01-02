@@ -18,10 +18,16 @@ Entry format:
 
 ## Current state
 
-- **PHASE 24 IS SCOPED (2027-01-01), not started:**
-  `docs/kickoffs/chokepoint_phase24_kickoff.md`, M107 to M109. Measurement
-  only: why the implied fear fell, and why three durations store less than
-  two futures. No dataset or engine change. Waits for the human's go.
+- **M107 IS DONE (2027-01-02): why the fear fell. STOPPED for the human.**
+  All of the fall is gas freight (gas rate 0.0994 -> 0.0662, the gas toll
+  gives 0.008 back; oil, grain and their tolls move nothing). The fear a
+  stored tonne needs = what it costs if nothing happens / what the event
+  gains over that, read from bills across the jump, exact to 2e-5. The
+  bottom line fell (284 -> 256), which alone raises the fear; the top line
+  fell further (28.3 -> 19.1) because the target's tonnes are made in
+  January and save freight while they wait (6.2 -> 15.4 a tonne). WHY a
+  January tonne saves freight is NOT confirmed. `snapshots/fear_why.json`.
+  Phase 24 brief: `docs/kickoffs/chokepoint_phase24_kickoff.md`; M108 next.
 - **M106 IS DONE (2027-01-01): what freight now says. PHASE 23 COMPLETE.
   STOPPED for the human.** The page was driven against the engine and
   agrees to the digit; no gas uses Suez or Panama in the ordinary year or
@@ -9869,3 +9875,54 @@ learned in March 78,384.4 and 55.5 Mt.
   stock; the study items owed since Phase 17.
 - Open bugs: none known.
 - Verification: suite 404 passed, 0 failed, 5 skipped (409 tests, by `tools/run_suite.py`); `verify.py` PASS.
+
+## 2027-01-02 — M107: why the implied fear fell (Phase 24 opens)
+
+- Shipped: `tools/m107_fear_why.py` -> `snapshots/fear_why.json`;
+  predictions first (`data/m107_staging/expectations.md`, 68e41e4, with an
+  addendum committed before the follow-up);
+  `test_the_fear_decomposition_still_describes_this_world`; the tool is in
+  `tools/regenerate.py` after `m40_fear`. No dataset or engine change.
+- HOW: the old and new datasets differ only in per-cargo lane costs and
+  canal tolls (checked field by field on every run; SUMED's single cost
+  carries the canal toll inside it and is priced per rung). Each rung is
+  the old world with one change, in memory. The two ends reproduce the two
+  committed fear records exactly, and the old rung the old bill.
+- THE LADDER (implied fear): old 0.0994; gas rate alone 0.0662; gas toll
+  alone 0.1035; oil rate alone 0.0983; grain rate, tolls both ways: no
+  change; gas rate + gas toll 0.0745 = the whole. The singles sum to
+  -0.0304 against -0.0249: the gas toll bites twice as hard on top of the
+  gas rate (+0.0084) as alone (+0.0040), and the oil rate's -0.0012
+  vanishes on the path.
+- THE TWO SIDES, a tonne of the jump, from bill differences:
+  | rung | costs if nothing happens | event gains over quiet | fear |
+  |---|---|---|---|
+  | old | 28.27 | 284.32 | 0.0994 |
+  | gas rate | 17.25 (one month's rent) | 260.63 | 0.0662 |
+  | gas toll | 29.76 | 287.73 | 0.1035 |
+  | whole | 19.07 | 255.84 | 0.0745 |
+- THE STAIRCASE (unpredicted, added after). Both worlds have two groups of
+  tonnes. Group 1, up to 3.88 Mt: made in February, cost one month's rent;
+  its fear ROSE (0.058 to 0.060 -> 0.055 to 0.068), which is M105's
+  prediction, correct for those tonnes. Group 2, 3.88 to about 6.1 Mt:
+  made in January (Australia), two months' rent less a freight saving; its
+  fear FELL (0.098 to 0.110 -> 0.072 to 0.078). The target 4.803 sits in
+  group 2 in both worlds. Old has a flat stretch from 0.060 to 0.098.
+- SCORE: 2 to 7 held. 8 wrong by a hair (interaction 0.0055, allowance
+  0.005). 10 WRONG: N / D from the duals equals the fear the hedge was
+  solved at, on every rung, so it is an identity. 9 VOID by the committed
+  rule. 11: six of eight toy figures; my hand arithmetic for case G's
+  second step was wrong and the LP was right (recorded, corrected).
+  Addendum A and B held.
+- VERDICTS: A1 as written RULED OUT (the event's gain over quiet fell, it
+  did not rise). A2 RULED OUT as the cause (the gas toll pushes the fear
+  up). A3 RULED OUT. A4 RULED OUT (1.0973 Mt at zero fear on every rung).
+  A5 (winter's marginal gas comes from further away, so a tonne made early
+  saves freight, and that saving scales with the rate) is CONSISTENT with
+  every row and NOT CONFIRMED: no world was built to satisfy it.
+- Deferred: the world that would confirm A5 (flat gas seasons: the saving
+  should vanish and the target's fear rise to about two rents over the
+  gain). The human's call at this stop.
+- Open bugs: none known.
+
+- Verification: suite 405 passed, 0 failed, 5 skipped (410 tests, by `tools/run_suite.py`); `verify.py` PASS.

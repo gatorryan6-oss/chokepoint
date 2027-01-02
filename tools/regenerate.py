@@ -38,6 +38,7 @@ JOBS = {
     "m70_tranche_sensitivity": ([], []),
     "m67_duration": ([], ["m36_foresight"]),
     "m60_probe": ([], ["m40_fear"]),
+    "m107_fear_why": ([], ["m40_fear"]),
     "m61_locations": ([], ["m60_probe"]),
     "m74_risk": ([], ["m40_fear", "m60_probe"]),
     "m62_ownership": ([], ["m40_fear", "m60_probe", "m61_locations"]),

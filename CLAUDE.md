@@ -2446,3 +2446,26 @@ in `BUILDLOG.md` M106.
 from a staged source table (the freight rates, the registry's size, Qatar's
 sales to Europe). A figure quoted on the front page gets a line there.
 
+## What M107 added (Phase 24 opens: why the fear fell — STOPPED for the human)
+
+Phase 24's brief is `docs/kickoffs/chokepoint_phase24_kickoff.md`.
+`tools/m107_fear_why.py` -> `snapshots/fear_why.json`; expectations first
+(68e41e4). Nothing is in the dataset.
+
+**All of the fall is gas freight.** Gas rate alone: 0.0994 to 0.0662; the
+gas toll gives 0.008 back; oil, grain and their tolls move nothing. The
+stock rises in steps. The first 3.9 Mt are made in February and cost one
+month's rent; their fear ROSE. The tonnes that reach the 4.803 target are
+made in January, cost two months' rent and save freight while they wait
+(6.2 a tonne before, 15.4 after); their fear FELL. Why a January tonne
+saves freight is not confirmed.
+
+**Three rules.** (1) **The fear a stored tonne needs = what it costs if
+nothing happens / what the event gains over that, read as differences of
+whole bills across the jump.** Never from duals on one side: February's
+price is bid up by the fear itself, so N / D there equals the fear you
+solved at. (2) **Scan the staircase before explaining one step.** A
+prediction about "the stock" can be right for one group of tonnes and
+wrong for the group the target sits in. (3) **When a hand-worked toy and
+the LP disagree, check the hand first**, and record which was wrong.
+
