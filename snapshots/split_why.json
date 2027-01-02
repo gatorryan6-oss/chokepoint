@@ -1,0 +1,2750 @@
+{
+ "what": "M108: the gas stock against the weight on one feared duration, and a rule that predicts the three-duration stock from it.",
+ "expectations": "data/m107_staging/expectations.md (651e39c)",
+ "honesty": "The implied fear is model- and event-conditional: an implied volatility, not a hazard rate. The three durations and their equal thirds are a choice about the question, not a measured belief of anyone.",
+ "target_mt": 4.803,
+ "grid_step": 0.004,
+ "stage": "staircase: the predicted three-duration stock is written; no three-duration hedge has been solved",
+ "brief_correction": "The brief says the pre-M105 implied fear was 0.15; the pre-M105 scorecard says 0.0994. 0.15 was M74's own, older world, which is not tested here.",
+ "worlds": {
+  "today": {
+   "implied_fear": 0.07454,
+   "durations_end_at": [
+    5,
+    6,
+    7
+   ],
+   "zero_fear_gas_mt": 1.0972602739726027,
+   "foresight_gas_at_end_february_mt": {
+    "5": 10.473415252021715,
+    "6": 11.623528295320217,
+    "7": 15.027428469362606
+   },
+   "staircases": {
+    "5": {
+     "points": [
+      [
+       0.02,
+       1.0973
+      ],
+      [
+       0.024,
+       1.0973
+      ],
+      [
+       0.028,
+       1.0973
+      ],
+      [
+       0.032,
+       1.0973
+      ],
+      [
+       0.036,
+       1.0973
+      ],
+      [
+       0.04,
+       1.0973
+      ],
+      [
+       0.044,
+       1.0973
+      ],
+      [
+       0.048,
+       1.0973
+      ],
+      [
+       0.052,
+       1.0973
+      ],
+      [
+       0.056,
+       1.2114
+      ],
+      [
+       0.06,
+       1.5973
+      ],
+      [
+       0.064,
+       2.2973
+      ],
+      [
+       0.068,
+       3.8809
+      ],
+      [
+       0.072,
+       3.8809
+      ],
+      [
+       0.076,
+       5.4404
+      ],
+      [
+       0.08,
+       6.1095
+      ],
+      [
+       0.084,
+       6.1095
+      ],
+      [
+       0.088,
+       6.1095
+      ],
+      [
+       0.092,
+       6.1095
+      ],
+      [
+       0.096,
+       6.1268
+      ],
+      [
+       0.1,
+       7.0026
+      ],
+      [
+       0.104,
+       7.0064
+      ],
+      [
+       0.108,
+       7.9512
+      ],
+      [
+       0.112,
+       7.9512
+      ],
+      [
+       0.116,
+       7.9512
+      ],
+      [
+       0.12,
+       7.9512
+      ],
+      [
+       0.124,
+       7.9512
+      ],
+      [
+       0.128,
+       7.9512
+      ],
+      [
+       0.132,
+       7.9512
+      ],
+      [
+       0.136,
+       7.9512
+      ],
+      [
+       0.14,
+       7.9512
+      ],
+      [
+       0.144,
+       7.9512
+      ],
+      [
+       0.148,
+       7.9512
+      ],
+      [
+       0.152,
+       7.9512
+      ],
+      [
+       0.156,
+       7.9512
+      ],
+      [
+       0.16,
+       7.9512
+      ],
+      [
+       0.164,
+       7.9512
+      ],
+      [
+       0.168,
+       7.9512
+      ],
+      [
+       0.172,
+       7.9512
+      ],
+      [
+       0.176,
+       7.9512
+      ],
+      [
+       0.18,
+       7.9512
+      ],
+      [
+       0.184,
+       7.9512
+      ],
+      [
+       0.188,
+       7.9512
+      ],
+      [
+       0.192,
+       7.9512
+      ],
+      [
+       0.196,
+       7.9512
+      ],
+      [
+       0.2,
+       7.9512
+      ]
+     ],
+     "monotone": true,
+     "steps": [
+      {
+       "weight_between": [
+        0.052,
+        0.056
+       ],
+       "stock_mt": [
+        1.0972602739726027,
+        1.2114493148972607
+       ],
+       "made_in_month_mt": {
+        "2": 0.11418904092465798
+       },
+       "made_by": {
+        "qatar|month 2": 0.1142
+       },
+       "cost_if_nothing_happens_per_t": 16.219466666668644,
+       "event_over_quiet_per_t": 296.00230002781086,
+       "fear_from_the_bills": 0.05479506971785269,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.056,
+        0.06
+       ],
+       "stock_mt": [
+        1.2114493148972607,
+        1.5972852732989964
+       ],
+       "made_in_month_mt": {
+        "2": 0.3858359584017359
+       },
+       "made_by": {
+        "qatar|month 2": 0.3858
+       },
+       "cost_if_nothing_happens_per_t": 17.254166666683844,
+       "event_over_quiet_per_t": 297.0369999955537,
+       "fear_from_the_bills": 0.0580876007599798,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.06,
+        0.064
+       ],
+       "stock_mt": [
+        1.5972852732989964,
+        2.2972602739726025
+       ],
+       "made_in_month_mt": {
+        "2": 0.6999750006736072
+       },
+       "made_by": {
+        "united_states|month 2": 0.7
+       },
+       "cost_if_nothing_happens_per_t": 18.28886666665383,
+       "event_over_quiet_per_t": 297.03699999868235,
+       "fear_from_the_bills": 0.06157100518364702,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.064,
+        0.068
+       ],
+       "stock_mt": [
+        2.2972602739726025,
+        3.880866455919964
+       ],
+       "made_in_month_mt": {
+        "2": 1.5836061819473617
+       },
+       "made_by": {
+        "united_states|month 2": 1.5836
+       },
+       "cost_if_nothing_happens_per_t": 18.26717779212842,
+       "event_over_quiet_per_t": 279.0344960444714,
+       "fear_from_the_bills": 0.06546566123930811,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.072,
+        0.076
+       ],
+       "stock_mt": [
+        3.880866455919964,
+        5.440390832187683
+       ],
+       "made_in_month_mt": {
+        "1": 1.5595243762677184
+       },
+       "made_by": {
+        "australia|month 1": 1.5595
+       },
+       "cost_if_nothing_happens_per_t": 19.368401067641138,
+       "event_over_quiet_per_t": 260.6534830497035,
+       "fear_from_the_bills": 0.07430708709903491,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.076,
+        0.08
+       ],
+       "stock_mt": [
+        5.440390832187683,
+        6.109519494287818
+       ],
+       "made_in_month_mt": {
+        "1": 0.6691286621001344
+       },
+       "made_by": {
+        "australia|month 1": 0.6691
+       },
+       "cost_if_nothing_happens_per_t": 20.101733333335968,
+       "event_over_quiet_per_t": 260.35204593677935,
+       "fear_from_the_bills": 0.07720981512170341,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.092,
+        0.096
+       ],
+       "stock_mt": [
+        6.1095194942878175,
+        6.126808123260237
+       ],
+       "made_in_month_mt": {
+        "1": 0.017288628972418785
+       },
+       "made_by": {
+        "united_states|month 1": 0.0173
+       },
+       "cost_if_nothing_happens_per_t": 769.0582708946561,
+       "event_over_quiet_per_t": 8017.9303727706,
+       "fear_from_the_bills": 0.09591730473320481,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.096,
+        0.1
+       ],
+       "stock_mt": [
+        6.126808123260237,
+        7.002557164883839
+       ],
+       "made_in_month_mt": {
+        "1": 0.8757490416236027
+       },
+       "made_by": {
+        "united_states|month 1": 0.8757
+       },
+       "cost_if_nothing_happens_per_t": 49.81525835741757,
+       "event_over_quiet_per_t": 511.4019136028182,
+       "fear_from_the_bills": 0.09740921383432041,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.1,
+        0.104
+       ],
+       "stock_mt": [
+        7.002557164883839,
+        7.006441597788275
+       ],
+       "made_in_month_mt": {
+        "1": 0.0038844329044356307
+       },
+       "made_by": {
+        "united_states|month 1": 0.0039
+       },
+       "cost_if_nothing_happens_per_t": 24.601733333385525,
+       "event_over_quiet_per_t": 237.1640663902094,
+       "fear_from_the_bills": 0.10373297147346067,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.104,
+        0.108
+       ],
+       "stock_mt": [
+        7.006441597788275,
+        7.951186160954484
+       ],
+       "made_in_month_mt": {
+        "1": 0.9447445631662093
+       },
+       "made_by": {
+        "united_states|month 1": 0.9447
+       },
+       "cost_if_nothing_happens_per_t": 24.601733333330444,
+       "event_over_quiet_per_t": 235.03352995631195,
+       "fear_from_the_bills": 0.10467329209540194,
+       "explained": true
+      }
+     ],
+     "weight_reaching_target": 0.076,
+     "seconds": 401.3
+    },
+    "6": {
+     "points": [
+      [
+       0.02,
+       1.0973
+      ],
+      [
+       0.024,
+       1.0973
+      ],
+      [
+       0.028,
+       1.0973
+      ],
+      [
+       0.032,
+       1.0973
+      ],
+      [
+       0.036,
+       1.0973
+      ],
+      [
+       0.04,
+       1.0973
+      ],
+      [
+       0.044,
+       1.0973
+      ],
+      [
+       0.048,
+       1.0973
+      ],
+      [
+       0.052,
+       1.0973
+      ],
+      [
+       0.056,
+       1.2114
+      ],
+      [
+       0.06,
+       1.5973
+      ],
+      [
+       0.064,
+       2.2973
+      ],
+      [
+       0.068,
+       3.8809
+      ],
+      [
+       0.072,
+       3.8809
+      ],
+      [
+       0.076,
+       5.4404
+      ],
+      [
+       0.08,
+       6.1095
+      ],
+      [
+       0.084,
+       6.1095
+      ],
+      [
+       0.088,
+       6.1095
+      ],
+      [
+       0.092,
+       6.1095
+      ],
+      [
+       0.096,
+       6.1268
+      ],
+      [
+       0.1,
+       7.7974
+      ],
+      [
+       0.104,
+       7.8012
+      ],
+      [
+       0.108,
+       7.9512
+      ],
+      [
+       0.112,
+       7.9512
+      ],
+      [
+       0.116,
+       7.9512
+      ],
+      [
+       0.12,
+       7.9512
+      ],
+      [
+       0.124,
+       7.9512
+      ],
+      [
+       0.128,
+       7.9512
+      ],
+      [
+       0.132,
+       7.9512
+      ],
+      [
+       0.136,
+       7.9512
+      ],
+      [
+       0.14,
+       7.9512
+      ],
+      [
+       0.144,
+       8.1525
+      ],
+      [
+       0.148,
+       8.2679
+      ],
+      [
+       0.152,
+       8.4786
+      ],
+      [
+       0.156,
+       8.4786
+      ],
+      [
+       0.16,
+       8.4786
+      ],
+      [
+       0.164,
+       8.4786
+      ],
+      [
+       0.168,
+       8.4786
+      ],
+      [
+       0.172,
+       8.4786
+      ],
+      [
+       0.176,
+       8.6784
+      ],
+      [
+       0.18,
+       8.8221
+      ],
+      [
+       0.184,
+       9.2734
+      ],
+      [
+       0.188,
+       9.2734
+      ],
+      [
+       0.192,
+       9.2734
+      ],
+      [
+       0.196,
+       9.2734
+      ],
+      [
+       0.2,
+       9.2734
+      ]
+     ],
+     "monotone": true,
+     "steps": [
+      {
+       "weight_between": [
+        0.052,
+        0.056
+       ],
+       "stock_mt": [
+        1.0972602739726027,
+        1.2114493148972607
+       ],
+       "made_in_month_mt": {
+        "2": 0.11418904092465798
+       },
+       "made_by": {
+        "qatar|month 2": 0.1142
+       },
+       "cost_if_nothing_happens_per_t": 16.219466666668644,
+       "event_over_quiet_per_t": 296.00230004871054,
+       "fear_from_the_bills": 0.0547950697139838,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.056,
+        0.06
+       ],
+       "stock_mt": [
+        1.2114493148972607,
+        1.5972852732989964
+       ],
+       "made_in_month_mt": {
+        "2": 0.3858359584017359
+       },
+       "made_by": {
+        "qatar|month 2": 0.3858
+       },
+       "cost_if_nothing_happens_per_t": 17.254166666660268,
+       "event_over_quiet_per_t": 297.03699998329625,
+       "fear_from_the_bills": 0.05808760076229745,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.06,
+        0.064
+       ],
+       "stock_mt": [
+        1.5972852732989964,
+        2.2972602739726025
+       ],
+       "made_in_month_mt": {
+        "2": 0.6999750006736072
+       },
+       "made_by": {
+        "united_states|month 2": 0.7
+       },
+       "cost_if_nothing_happens_per_t": 18.288866666666824,
+       "event_over_quiet_per_t": 297.0370000010523,
+       "fear_from_the_bills": 0.0615710051831995,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.064,
+        0.068
+       ],
+       "stock_mt": [
+        2.2972602739726025,
+        3.880866455919964
+       ],
+       "made_in_month_mt": {
+        "2": 1.5836061819473617
+       },
+       "made_by": {
+        "united_states|month 2": 1.5836
+       },
+       "cost_if_nothing_happens_per_t": 17.518917110800835,
+       "event_over_quiet_per_t": 267.6003091878058,
+       "fear_from_the_bills": 0.06546672970585322,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.072,
+        0.076
+       ],
+       "stock_mt": [
+        3.880866455919964,
+        5.440390832187683
+       ],
+       "made_in_month_mt": {
+        "1": 1.5595243762677184
+       },
+       "made_by": {
+        "australia|month 1": 1.5595
+       },
+       "cost_if_nothing_happens_per_t": 19.368401067638807,
+       "event_over_quiet_per_t": 260.65348304895696,
+       "fear_from_the_bills": 0.07430708709923879,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.076,
+        0.08
+       ],
+       "stock_mt": [
+        5.440390832187683,
+        6.109519494287818
+       ],
+       "made_in_month_mt": {
+        "1": 0.6691286621001344
+       },
+       "made_by": {
+        "australia|month 1": 0.6691
+       },
+       "cost_if_nothing_happens_per_t": 20.101733333325093,
+       "event_over_quiet_per_t": 260.35204594069387,
+       "fear_from_the_bills": 0.07720981512050076,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.092,
+        0.096
+       ],
+       "stock_mt": [
+        6.1095194942878175,
+        6.126808123260237
+       ],
+       "made_in_month_mt": {
+        "1": 0.017288628972418785
+       },
+       "made_by": {
+        "united_states|month 1": 0.0173
+       },
+       "cost_if_nothing_happens_per_t": 23.567033333026266,
+       "event_over_quiet_per_t": 247.10513336064912,
+       "fear_from_the_bills": 0.09537249595956496,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.096,
+        0.1
+       ],
+       "stock_mt": [
+        6.126808123260237,
+        7.797357164883839
+       ],
+       "made_in_month_mt": {
+        "1": 1.6705490416236022
+       },
+       "made_by": {
+        "united_states|month 1": 1.6705
+       },
+       "cost_if_nothing_happens_per_t": 24.60173333333272,
+       "event_over_quiet_per_t": 250.21111294942963,
+       "fear_from_the_bills": 0.09832390353623101,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.1,
+        0.104
+       ],
+       "stock_mt": [
+        7.797357164883839,
+        7.801241597788275
+       ],
+       "made_in_month_mt": {
+        "1": 0.003884432904436075
+       },
+       "made_by": {
+        "united_states|month 1": 0.0039
+       },
+       "cost_if_nothing_happens_per_t": 24.601733334784733,
+       "event_over_quiet_per_t": 237.16406618973275,
+       "fear_from_the_bills": 0.10373297156704672,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.104,
+        0.108
+       ],
+       "stock_mt": [
+        7.801241597788275,
+        7.951186160954484
+       ],
+       "made_in_month_mt": {
+        "1": 0.1499445631662093
+       },
+       "made_by": {
+        "united_states|month 1": 0.1499
+       },
+       "cost_if_nothing_happens_per_t": 24.601733333325015,
+       "event_over_quiet_per_t": 236.15356666886152,
+       "fear_from_the_bills": 0.10417684424737898,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.14,
+        0.144
+       ],
+       "stock_mt": [
+        7.951186160954484,
+        8.15245606113853
+       ],
+       "made_in_month_mt": {
+        "1": 0.20126990018404545
+       },
+       "made_by": {
+        "united_states|month 1": 0.2013
+       },
+       "cost_if_nothing_happens_per_t": 81.43448721749564,
+       "event_over_quiet_per_t": 573.8966964182806,
+       "fear_from_the_bills": 0.1418974664355668,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.144,
+        0.148
+       ],
+       "stock_mt": [
+        8.15245606113853,
+        8.26785282762115
+       ],
+       "made_in_month_mt": {
+        "1": 0.11539676648262098
+       },
+       "made_by": {
+        "united_states|month 1": 0.1154
+       },
+       "cost_if_nothing_happens_per_t": 33.63889432623184,
+       "event_over_quiet_per_t": 232.5218276511816,
+       "fear_from_the_bills": 0.1446698345098824,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.148,
+        0.152
+       ],
+       "stock_mt": [
+        8.26785282762115,
+        8.47861525202171
+       ],
+       "made_in_month_mt": {
+        "1": 0.21076242440055992
+       },
+       "made_by": {
+        "qatar|month 1": 0.2108
+       },
+       "cost_if_nothing_happens_per_t": 34.70573333334517,
+       "event_over_quiet_per_t": 232.6231666740586,
+       "fear_from_the_bills": 0.14919293649704857,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.172,
+        0.176
+       ],
+       "stock_mt": [
+        8.47861525202171,
+        8.678363830851563
+       ],
+       "made_in_month_mt": {
+        "1": 0.19974857882985209
+       },
+       "made_by": {
+        "qatar|month 1": 0.1997
+       },
+       "cost_if_nothing_happens_per_t": 9.952633333311645,
+       "event_over_quiet_per_t": 57.69563332934931,
+       "fear_from_the_bills": 0.1725023673195181,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.176,
+        0.18
+       ],
+       "stock_mt": [
+        8.678363830851563,
+        8.822063083900893
+       ],
+       "made_in_month_mt": {
+        "1": 0.1436992530493324
+       },
+       "made_by": {
+        "united_states|month 1": 0.1437
+       },
+       "cost_if_nothing_happens_per_t": 9.755233333355921,
+       "event_over_quiet_per_t": 54.902395759621044,
+       "fear_from_the_bills": 0.17768319940111946,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.18,
+        0.184
+       ],
+       "stock_mt": [
+        8.822063083900893,
+        9.27341525202171
+       ],
+       "made_in_month_mt": {
+        "1": 0.45135216812081724
+       },
+       "made_by": {
+        "qatar|month 1": 0.4514
+       },
+       "cost_if_nothing_happens_per_t": 10.720733333332827,
+       "event_over_quiet_per_t": 58.266333336535,
+       "fear_from_the_bills": 0.18399533177095526,
+       "explained": true
+      }
+     ],
+     "weight_reaching_target": 0.076,
+     "seconds": 475.7
+    },
+    "7": {
+     "points": [
+      [
+       0.02,
+       1.0973
+      ],
+      [
+       0.024,
+       1.0973
+      ],
+      [
+       0.028,
+       1.0973
+      ],
+      [
+       0.032,
+       1.0973
+      ],
+      [
+       0.036,
+       1.0973
+      ],
+      [
+       0.04,
+       1.0973
+      ],
+      [
+       0.044,
+       1.0973
+      ],
+      [
+       0.048,
+       1.0973
+      ],
+      [
+       0.052,
+       1.0973
+      ],
+      [
+       0.056,
+       1.2114
+      ],
+      [
+       0.06,
+       1.5973
+      ],
+      [
+       0.064,
+       2.2973
+      ],
+      [
+       0.068,
+       3.8809
+      ],
+      [
+       0.072,
+       3.8809
+      ],
+      [
+       0.076,
+       5.4404
+      ],
+      [
+       0.08,
+       6.1095
+      ],
+      [
+       0.084,
+       6.1095
+      ],
+      [
+       0.088,
+       6.1095
+      ],
+      [
+       0.092,
+       6.1095
+      ],
+      [
+       0.096,
+       6.1268
+      ],
+      [
+       0.1,
+       7.7974
+      ],
+      [
+       0.104,
+       7.8012
+      ],
+      [
+       0.108,
+       7.9512
+      ],
+      [
+       0.112,
+       7.9512
+      ],
+      [
+       0.116,
+       7.9512
+      ],
+      [
+       0.12,
+       7.9512
+      ],
+      [
+       0.124,
+       7.9512
+      ],
+      [
+       0.128,
+       7.9512
+      ],
+      [
+       0.132,
+       7.9512
+      ],
+      [
+       0.136,
+       7.9512
+      ],
+      [
+       0.14,
+       7.9512
+      ],
+      [
+       0.144,
+       8.2679
+      ],
+      [
+       0.148,
+       8.3566
+      ],
+      [
+       0.152,
+       9.2734
+      ],
+      [
+       0.156,
+       10.4734
+      ],
+      [
+       0.16,
+       10.4734
+      ],
+      [
+       0.164,
+       10.4734
+      ],
+      [
+       0.168,
+       11.6235
+      ],
+      [
+       0.172,
+       11.6235
+      ],
+      [
+       0.176,
+       11.6235
+      ],
+      [
+       0.18,
+       11.6319
+      ],
+      [
+       0.184,
+       12.4849
+      ],
+      [
+       0.188,
+       12.4849
+      ],
+      [
+       0.192,
+       12.4849
+      ],
+      [
+       0.196,
+       12.9099
+      ],
+      [
+       0.2,
+       12.9099
+      ]
+     ],
+     "monotone": true,
+     "steps": [
+      {
+       "weight_between": [
+        0.052,
+        0.056
+       ],
+       "stock_mt": [
+        1.0972602739726027,
+        1.2114493148972607
+       ],
+       "made_in_month_mt": {
+        "2": 0.11418904092465798
+       },
+       "made_by": {
+        "qatar|month 2": 0.1142
+       },
+       "cost_if_nothing_happens_per_t": 16.219466666684575,
+       "event_over_quiet_per_t": 296.00230005113184,
+       "fear_from_the_bills": 0.0547950697135894,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.056,
+        0.06
+       ],
+       "stock_mt": [
+        1.2114493148972607,
+        1.5972852732989964
+       ],
+       "made_in_month_mt": {
+        "2": 0.3858359584017359
+       },
+       "made_by": {
+        "qatar|month 2": 0.3858
+       },
+       "cost_if_nothing_happens_per_t": 17.254166666679126,
+       "event_over_quiet_per_t": 297.0369999828625,
+       "fear_from_the_bills": 0.05808760076244577,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.06,
+        0.064
+       ],
+       "stock_mt": [
+        1.5972852732989964,
+        2.2972602739726025
+       ],
+       "made_in_month_mt": {
+        "2": 0.6999750006736072
+       },
+       "made_by": {
+        "united_states|month 2": 0.7
+       },
+       "cost_if_nothing_happens_per_t": 18.288866666656432,
+       "event_over_quiet_per_t": 297.03700000041823,
+       "fear_from_the_bills": 0.06157100518329595,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.064,
+        0.068
+       ],
+       "stock_mt": [
+        2.2972602739726025,
+        3.880866455919964
+       ],
+       "made_in_month_mt": {
+        "2": 1.5836061819473617
+       },
+       "made_by": {
+        "united_states|month 2": 1.5836
+       },
+       "cost_if_nothing_happens_per_t": 17.518917110799684,
+       "event_over_quiet_per_t": 267.6003091877553,
+       "fear_from_the_bills": 0.06546672970586129,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.072,
+        0.076
+       ],
+       "stock_mt": [
+        3.880866455919964,
+        5.440390832187683
+       ],
+       "made_in_month_mt": {
+        "1": 1.5595243762677184
+       },
+       "made_by": {
+        "australia|month 1": 1.5595
+       },
+       "cost_if_nothing_happens_per_t": 19.368401067639972,
+       "event_over_quiet_per_t": 260.65348304895696,
+       "fear_from_the_bills": 0.07430708709924326,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.076,
+        0.08
+       ],
+       "stock_mt": [
+        5.440390832187683,
+        6.109519494287818
+       ],
+       "made_in_month_mt": {
+        "1": 0.6691286621001344
+       },
+       "made_by": {
+        "australia|month 1": 0.6691
+       },
+       "cost_if_nothing_happens_per_t": 20.101733333333254,
+       "event_over_quiet_per_t": 260.35204594088964,
+       "fear_from_the_bills": 0.07720981512047405,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.092,
+        0.096
+       ],
+       "stock_mt": [
+        6.1095194942878175,
+        6.126808123260237
+       ],
+       "made_in_month_mt": {
+        "1": 0.017288628972418785
+       },
+       "made_by": {
+        "united_states|month 1": 0.0173
+       },
+       "cost_if_nothing_happens_per_t": 23.56703333344712,
+       "event_over_quiet_per_t": 247.10513336443682,
+       "fear_from_the_bills": 0.0953724959598062,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.096,
+        0.1
+       ],
+       "stock_mt": [
+        6.126808123260237,
+        7.797357164883839
+       ],
+       "made_in_month_mt": {
+        "1": 1.6705490416236022
+       },
+       "made_by": {
+        "united_states|month 1": 1.6705
+       },
+       "cost_if_nothing_happens_per_t": 24.60173333333272,
+       "event_over_quiet_per_t": 250.21111294959948,
+       "fear_from_the_bills": 0.09832390353616427,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.1,
+        0.104
+       ],
+       "stock_mt": [
+        7.797357164883839,
+        7.801241597788275
+       ],
+       "made_in_month_mt": {
+        "1": 0.003884432904436075
+       },
+       "made_by": {
+        "united_states|month 1": 0.0039
+       },
+       "cost_if_nothing_happens_per_t": 24.60173333291162,
+       "event_over_quiet_per_t": 237.16406614290509,
+       "fear_from_the_bills": 0.10373297157963067,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.104,
+        0.108
+       ],
+       "stock_mt": [
+        7.801241597788275,
+        7.951186160954484
+       ],
+       "made_in_month_mt": {
+        "1": 0.1499445631662093
+       },
+       "made_by": {
+        "united_states|month 1": 0.1499
+       },
+       "cost_if_nothing_happens_per_t": 24.60173333333715,
+       "event_over_quiet_per_t": 236.1535666692982,
+       "fear_from_the_bills": 0.10417684424723773,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.14,
+        0.144
+       ],
+       "stock_mt": [
+        7.951186160954484,
+        8.267852827621152
+       ],
+       "made_in_month_mt": {
+        "1": 0.31666666666666643
+       },
+       "made_by": {
+        "united_states|month 1": 0.3167
+       },
+       "cost_if_nothing_happens_per_t": 33.57783900059165,
+       "event_over_quiet_per_t": 236.18857232759518,
+       "fear_from_the_bills": 0.1421653836580161,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.144,
+        0.148
+       ],
+       "stock_mt": [
+        8.267852827621152,
+        8.356574394471863
+       ],
+       "made_in_month_mt": {
+        "1": 0.08872156685071264
+       },
+       "made_by": {
+        "qatar|month 1": 0.0887
+       },
+       "cost_if_nothing_happens_per_t": 34.70573333327209,
+       "event_over_quiet_per_t": 236.3509666627127,
+       "fear_from_the_bills": 0.14683981971099488,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.148,
+        0.152
+       ],
+       "stock_mt": [
+        8.356574394471863,
+        9.27341521777346
+       ],
+       "made_in_month_mt": {
+        "1": 0.9168408233015981
+       },
+       "made_by": {
+        "united_states|month 1": 0.1437,
+        "qatar|month 1": 0.7731
+       },
+       "cost_if_nothing_happens_per_t": 35.0529226527748,
+       "event_over_quiet_per_t": 233.21782204921826,
+       "fear_from_the_bills": 0.15030121774045738,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.152,
+        0.156
+       ],
+       "stock_mt": [
+        9.27341521777346,
+        10.473415252021711
+       ],
+       "made_in_month_mt": {
+        "1": 1.2000000342482513
+       },
+       "made_by": {
+        "united_states|month 1": 0.7014,
+        "qatar|month 1": 0.4986
+       },
+       "cost_if_nothing_happens_per_t": 34.909537084169514,
+       "event_over_quiet_per_t": 228.660252058078,
+       "fear_from_the_bills": 0.15266989680087797,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.164,
+        0.168
+       ],
+       "stock_mt": [
+        10.473415252021711,
+        11.623528295320211
+       ],
+       "made_in_month_mt": {
+        "1": 1.1501130432985
+       },
+       "made_by": {
+        "united_states|month 1": 1.1501
+       },
+       "cost_if_nothing_happens_per_t": 34.50833333333708,
+       "event_over_quiet_per_t": 206.91871579796077,
+       "fear_from_the_bills": 0.16677241205687574,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.176,
+        0.18
+       ],
+       "stock_mt": [
+        11.623528295320211,
+        11.631918433735725
+       ],
+       "made_in_month_mt": {
+        "1": 0.008390138415512283
+       },
+       "made_by": {
+        "united_states|month 1": 0.0084
+       },
+       "cost_if_nothing_happens_per_t": 34.50833333325308,
+       "event_over_quiet_per_t": 195.34263311880864,
+       "fear_from_the_bills": 0.17665541199224488,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.18,
+        0.184
+       ],
+       "stock_mt": [
+        11.631918433735725,
+        12.484882648230593
+       ],
+       "made_in_month_mt": {
+        "1": 0.8529642144948699
+       },
+       "made_by": {
+        "united_states|month 1": 0.853
+       },
+       "cost_if_nothing_happens_per_t": 34.50833333333277,
+       "event_over_quiet_per_t": 190.17739247540993,
+       "fear_from_the_bills": 0.18145339403470223,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.192,
+        0.196
+       ],
+       "stock_mt": [
+        12.484882648230593,
+        12.909882648230594
+       ],
+       "made_in_month_mt": {
+        "1": 0.4249999999999998
+       },
+       "made_by": {
+        "united_states|month 1": 0.425
+       },
+       "cost_if_nothing_happens_per_t": 37.024333333345716,
+       "event_over_quiet_per_t": 191.7829333320736,
+       "fear_from_the_bills": 0.19305332695708538,
+       "explained": true
+      }
+     ],
+     "weight_reaching_target": 0.076,
+     "seconds": 518.5
+    }
+   },
+   "three_duration": [
+    {
+     "multiple": 0.9,
+     "fear": 0.06708599999999999,
+     "predicted_low_mt": 2.297,
+     "predicted_high_mt": 3.881,
+     "each_alone_at_a_third_mt": 1.0973
+    },
+    {
+     "multiple": 1.1,
+     "fear": 0.081994,
+     "predicted_low_mt": 6.109,
+     "predicted_high_mt": 6.109,
+     "each_alone_at_a_third_mt": 1.0973
+    },
+    {
+     "multiple": 1.3,
+     "fear": 0.096902,
+     "predicted_low_mt": 6.127,
+     "predicted_high_mt": 7.003,
+     "each_alone_at_a_third_mt": 1.0973
+    }
+   ]
+  },
+  "pre_m105": {
+   "implied_fear": 0.09944,
+   "durations_end_at": [
+    5,
+    6,
+    7
+   ],
+   "zero_fear_gas_mt": 1.0972602739726027,
+   "foresight_gas_at_end_february_mt": {
+    "5": 10.473415252021715,
+    "6": 11.623528295320217,
+    "7": 15.027428469362606
+   },
+   "staircases": {
+    "5": {
+     "points": [
+      [
+       0.02,
+       1.0973
+      ],
+      [
+       0.024,
+       1.0973
+      ],
+      [
+       0.028,
+       1.0973
+      ],
+      [
+       0.032,
+       1.0973
+      ],
+      [
+       0.036,
+       1.0973
+      ],
+      [
+       0.04,
+       1.0973
+      ],
+      [
+       0.044,
+       1.0973
+      ],
+      [
+       0.048,
+       1.0973
+      ],
+      [
+       0.052,
+       1.0973
+      ],
+      [
+       0.056,
+       1.0973
+      ],
+      [
+       0.06,
+       3.8809
+      ],
+      [
+       0.064,
+       3.8809
+      ],
+      [
+       0.068,
+       3.8809
+      ],
+      [
+       0.072,
+       3.8809
+      ],
+      [
+       0.076,
+       3.8809
+      ],
+      [
+       0.08,
+       3.8809
+      ],
+      [
+       0.084,
+       3.8809
+      ],
+      [
+       0.088,
+       3.8809
+      ],
+      [
+       0.092,
+       3.8809
+      ],
+      [
+       0.096,
+       3.8809
+      ],
+      [
+       0.1,
+       3.8809
+      ],
+      [
+       0.104,
+       3.8809
+      ],
+      [
+       0.108,
+       3.8809
+      ],
+      [
+       0.112,
+       3.8809
+      ],
+      [
+       0.116,
+       3.8809
+      ],
+      [
+       0.12,
+       3.8809
+      ],
+      [
+       0.124,
+       3.8809
+      ],
+      [
+       0.128,
+       3.8809
+      ],
+      [
+       0.132,
+       3.8809
+      ],
+      [
+       0.136,
+       3.8809
+      ],
+      [
+       0.14,
+       3.8809
+      ],
+      [
+       0.144,
+       3.8809
+      ],
+      [
+       0.148,
+       3.8809
+      ],
+      [
+       0.152,
+       3.8809
+      ],
+      [
+       0.156,
+       3.8809
+      ],
+      [
+       0.16,
+       3.9469
+      ],
+      [
+       0.164,
+       4.5861
+      ],
+      [
+       0.168,
+       4.837
+      ],
+      [
+       0.172,
+       5.0352
+      ],
+      [
+       0.176,
+       5.0352
+      ],
+      [
+       0.18,
+       5.0352
+      ],
+      [
+       0.184,
+       5.0352
+      ],
+      [
+       0.188,
+       5.0352
+      ],
+      [
+       0.192,
+       5.9916
+      ],
+      [
+       0.196,
+       5.9916
+      ],
+      [
+       0.2,
+       6.0525
+      ]
+     ],
+     "monotone": true,
+     "steps": [
+      {
+       "weight_between": [
+        0.056,
+        0.06
+       ],
+       "stock_mt": [
+        1.0972602739726027,
+        3.8808664559199624
+       ],
+       "made_in_month_mt": {
+        "2": 2.783606181947362
+       },
+       "made_by": {
+        "united_states|month 2": 2.7836
+       },
+       "cost_if_nothing_happens_per_t": 17.257773710580295,
+       "event_over_quiet_per_t": 294.02808201667017,
+       "fear_from_the_bills": 0.05869430427261656,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.156,
+        0.16
+       ],
+       "stock_mt": [
+        3.8808664559199646,
+        3.9468841240762274
+       ],
+       "made_in_month_mt": {
+        "1": 0.06601766815626275
+       },
+       "made_by": {
+        "australia|month 1": 0.066
+       },
+       "cost_if_nothing_happens_per_t": 15.635233333333849,
+       "event_over_quiet_per_t": 99.28200000822015,
+       "fear_from_the_bills": 0.15748306170342372,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.16,
+        0.164
+       ],
+       "stock_mt": [
+        3.9468841240762274,
+        4.586080552021756
+       ],
+       "made_in_month_mt": {
+        "1": 0.6391964279455316
+       },
+       "made_by": {
+        "australia|month 1": 0.6392
+       },
+       "cost_if_nothing_happens_per_t": 15.621704445252899,
+       "event_over_quiet_per_t": 97.36091468759905,
+       "fear_from_the_bills": 0.16045149632558506,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.164,
+        0.168
+       ],
+       "stock_mt": [
+        4.586080552021756,
+        4.836973165000886
+       ],
+       "made_in_month_mt": {
+        "1": 0.2508926129791309
+       },
+       "made_by": {
+        "australia|month 1": 0.2509
+       },
+       "cost_if_nothing_happens_per_t": 16.025633333331363,
+       "event_over_quiet_per_t": 97.29769999999031,
+       "fear_from_the_bills": 0.16470721644327624,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.168,
+        0.172
+       ],
+       "stock_mt": [
+        4.836973165000886,
+        5.035190832187683
+       ],
+       "made_in_month_mt": {
+        "1": 0.19821766718679257
+       },
+       "made_by": {
+        "australia|month 1": 0.1982
+       },
+       "cost_if_nothing_happens_per_t": 16.02563333334205,
+       "event_over_quiet_per_t": 94.71680000044651,
+       "fear_from_the_bills": 0.16919525715888314,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.188,
+        0.192
+       ],
+       "stock_mt": [
+        5.035190832187683,
+        5.991626940639269
+       ],
+       "made_in_month_mt": {
+        "1": 0.9564361084515891
+       },
+       "made_by": {
+        "australia|month 1": 0.9564
+       },
+       "cost_if_nothing_happens_per_t": 16.265375638511923,
+       "event_over_quiet_per_t": 85.01421212513078,
+       "fear_from_the_bills": 0.19132537056946702,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.196,
+        0.2
+       ],
+       "stock_mt": [
+        5.991626940639269,
+        6.052479934596871
+       ],
+       "made_in_month_mt": {
+        "1": 0.06085299395760124
+       },
+       "made_by": {
+        "australia|month 1": 0.0609
+       },
+       "cost_if_nothing_happens_per_t": 17.182433333390943,
+       "event_over_quiet_per_t": 86.91533332559904,
+       "fear_from_the_bills": 0.19769162328380818,
+       "explained": true
+      }
+     ],
+     "weight_reaching_target": 0.168,
+     "seconds": 561.4
+    },
+    "6": {
+     "points": [
+      [
+       0.02,
+       1.0973
+      ],
+      [
+       0.024,
+       1.0973
+      ],
+      [
+       0.028,
+       1.0973
+      ],
+      [
+       0.032,
+       1.0973
+      ],
+      [
+       0.036,
+       1.0973
+      ],
+      [
+       0.04,
+       1.0973
+      ],
+      [
+       0.044,
+       1.0973
+      ],
+      [
+       0.048,
+       1.0973
+      ],
+      [
+       0.052,
+       1.0973
+      ],
+      [
+       0.056,
+       1.0973
+      ],
+      [
+       0.06,
+       3.8809
+      ],
+      [
+       0.064,
+       3.8809
+      ],
+      [
+       0.068,
+       3.8809
+      ],
+      [
+       0.072,
+       3.8809
+      ],
+      [
+       0.076,
+       3.8809
+      ],
+      [
+       0.08,
+       3.8809
+      ],
+      [
+       0.084,
+       3.8809
+      ],
+      [
+       0.088,
+       3.8809
+      ],
+      [
+       0.092,
+       3.8809
+      ],
+      [
+       0.096,
+       3.8809
+      ],
+      [
+       0.1,
+       4.837
+      ],
+      [
+       0.104,
+       5.0352
+      ],
+      [
+       0.108,
+       6.0525
+      ],
+      [
+       0.112,
+       6.1095
+      ],
+      [
+       0.116,
+       6.2639
+      ],
+      [
+       0.12,
+       6.2639
+      ],
+      [
+       0.124,
+       6.2639
+      ],
+      [
+       0.128,
+       6.2639
+      ],
+      [
+       0.132,
+       6.2639
+      ],
+      [
+       0.136,
+       6.2639
+      ],
+      [
+       0.14,
+       6.2639
+      ],
+      [
+       0.144,
+       6.2639
+      ],
+      [
+       0.148,
+       6.2639
+      ],
+      [
+       0.152,
+       6.2639
+      ],
+      [
+       0.156,
+       6.7495
+      ],
+      [
+       0.16,
+       6.7495
+      ],
+      [
+       0.164,
+       6.7495
+      ],
+      [
+       0.168,
+       6.7495
+      ],
+      [
+       0.172,
+       6.7495
+      ],
+      [
+       0.176,
+       7.0026
+      ],
+      [
+       0.18,
+       7.0026
+      ],
+      [
+       0.184,
+       7.0026
+      ],
+      [
+       0.188,
+       7.0026
+      ],
+      [
+       0.192,
+       7.0026
+      ],
+      [
+       0.196,
+       7.0026
+      ],
+      [
+       0.2,
+       7.7805
+      ]
+     ],
+     "monotone": true,
+     "steps": [
+      {
+       "weight_between": [
+        0.056,
+        0.06
+       ],
+       "stock_mt": [
+        1.0972602739726027,
+        3.8808664559199624
+       ],
+       "made_in_month_mt": {
+        "2": 2.783606181947362
+       },
+       "made_by": {
+        "united_states|month 2": 2.7836
+       },
+       "cost_if_nothing_happens_per_t": 17.257773710580295,
+       "event_over_quiet_per_t": 294.0902007715186,
+       "fear_from_the_bills": 0.05868190665757007,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.096,
+        0.1
+       ],
+       "stock_mt": [
+        3.8808664559199646,
+        4.836973165000885
+       ],
+       "made_in_month_mt": {
+        "1": 0.9561067090809199
+       },
+       "made_by": {
+        "australia|month 1": 0.9561
+       },
+       "cost_if_nothing_happens_per_t": 28.25808871848162,
+       "event_over_quiet_per_t": 285.9190763111846,
+       "fear_from_the_bills": 0.09883247065238304,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.1,
+        0.104
+       ],
+       "stock_mt": [
+        4.836973165000885,
+        5.035190832187683
+       ],
+       "made_in_month_mt": {
+        "1": 0.1982176671867979
+       },
+       "made_by": {
+        "australia|month 1": 0.1982
+       },
+       "cost_if_nothing_happens_per_t": 28.267133333361855,
+       "event_over_quiet_per_t": 281.736200004856,
+       "fear_from_the_bills": 0.10033191805978302,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.104,
+        0.108
+       ],
+       "stock_mt": [
+        5.035190832187683,
+        6.052479934596871
+       ],
+       "made_in_month_mt": {
+        "1": 1.0172891024091903
+       },
+       "made_by": {
+        "australia|month 1": 1.0173
+       },
+       "cost_if_nothing_happens_per_t": 28.561732911855895,
+       "event_over_quiet_per_t": 271.92818487794096,
+       "fear_from_the_bills": 0.10503410275281415,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.108,
+        0.112
+       ],
+       "stock_mt": [
+        6.052479934596871,
+        6.109519494287816
+       ],
+       "made_in_month_mt": {
+        "1": 0.05703955969094476
+       },
+       "made_by": {
+        "australia|month 1": 0.057
+       },
+       "cost_if_nothing_happens_per_t": 29.423933333341637,
+       "event_over_quiet_per_t": 271.70383330904855,
+       "fear_from_the_bills": 0.10829414136337742,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.112,
+        0.116
+       ],
+       "stock_mt": [
+        6.109519494287816,
+        6.263882028653585
+       ],
+       "made_in_month_mt": {
+        "1": 0.15436253436577008
+       },
+       "made_by": {
+        "united_states|month 1": 0.1544
+       },
+       "cost_if_nothing_happens_per_t": 30.90563333334449,
+       "event_over_quiet_per_t": 271.70383333486154,
+       "fear_from_the_bills": 0.11374750570874288,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.152,
+        0.156
+       ],
+       "stock_mt": [
+        6.263882028653577,
+        6.749473695320306
+       ],
+       "made_in_month_mt": {
+        "1": 0.4855916666667306
+       },
+       "made_by": {
+        "united_states|month 1": 0.4856
+       },
+       "cost_if_nothing_happens_per_t": 13.212433333328947,
+       "event_over_quiet_per_t": 85.01713333259102,
+       "fear_from_the_bills": 0.15540906656592723,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.172,
+        0.176
+       ],
+       "stock_mt": [
+        6.749473695320306,
+        7.00255716488384
+       ],
+       "made_in_month_mt": {
+        "1": 0.25308346956353267
+       },
+       "made_by": {
+        "united_states|month 1": 0.2531
+       },
+       "cost_if_nothing_happens_per_t": 14.695321395855437,
+       "event_over_quiet_per_t": 85.07432139598521,
+       "fear_from_the_bills": 0.17273509978945226,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.196,
+        0.2
+       ],
+       "stock_mt": [
+        7.002557164883839,
+        7.7804653619869715
+       ],
+       "made_in_month_mt": {
+        "1": 0.7779081971031314
+       },
+       "made_by": {
+        "united_states|month 1": 0.7779
+       },
+       "cost_if_nothing_happens_per_t": 14.978833333336258,
+       "event_over_quiet_per_t": 75.97665130682115,
+       "fear_from_the_bills": 0.19715048078186967,
+       "explained": true
+      }
+     ],
+     "weight_reaching_target": 0.1,
+     "seconds": 586.5
+    },
+    "7": {
+     "points": [
+      [
+       0.02,
+       1.0973
+      ],
+      [
+       0.024,
+       1.0973
+      ],
+      [
+       0.028,
+       1.0973
+      ],
+      [
+       0.032,
+       1.0973
+      ],
+      [
+       0.036,
+       1.0973
+      ],
+      [
+       0.04,
+       1.0973
+      ],
+      [
+       0.044,
+       1.0973
+      ],
+      [
+       0.048,
+       1.0973
+      ],
+      [
+       0.052,
+       1.0973
+      ],
+      [
+       0.056,
+       1.0973
+      ],
+      [
+       0.06,
+       3.8809
+      ],
+      [
+       0.064,
+       3.8809
+      ],
+      [
+       0.068,
+       3.8809
+      ],
+      [
+       0.072,
+       3.8809
+      ],
+      [
+       0.076,
+       3.8809
+      ],
+      [
+       0.08,
+       3.8809
+      ],
+      [
+       0.084,
+       3.8809
+      ],
+      [
+       0.088,
+       3.8809
+      ],
+      [
+       0.092,
+       3.8809
+      ],
+      [
+       0.096,
+       3.8809
+      ],
+      [
+       0.1,
+       5.0352
+      ],
+      [
+       0.104,
+       5.7934
+      ],
+      [
+       0.108,
+       6.1095
+      ],
+      [
+       0.112,
+       6.3968
+      ],
+      [
+       0.116,
+       7.7974
+      ],
+      [
+       0.12,
+       7.7974
+      ],
+      [
+       0.124,
+       7.9512
+      ],
+      [
+       0.128,
+       7.9512
+      ],
+      [
+       0.132,
+       8.2679
+      ],
+      [
+       0.136,
+       10.4734
+      ],
+      [
+       0.14,
+       10.4734
+      ],
+      [
+       0.144,
+       10.4734
+      ],
+      [
+       0.148,
+       11.6235
+      ],
+      [
+       0.152,
+       11.6235
+      ],
+      [
+       0.156,
+       11.6235
+      ],
+      [
+       0.16,
+       11.7013
+      ],
+      [
+       0.164,
+       11.9599
+      ],
+      [
+       0.168,
+       12.6983
+      ],
+      [
+       0.172,
+       13.0398
+      ],
+      [
+       0.176,
+       13.0859
+      ],
+      [
+       0.18,
+       13.0859
+      ],
+      [
+       0.184,
+       13.0859
+      ],
+      [
+       0.188,
+       13.0859
+      ],
+      [
+       0.192,
+       13.0859
+      ],
+      [
+       0.196,
+       13.0859
+      ],
+      [
+       0.2,
+       13.0859
+      ]
+     ],
+     "monotone": true,
+     "steps": [
+      {
+       "weight_between": [
+        0.056,
+        0.06
+       ],
+       "stock_mt": [
+        1.0972602739726027,
+        3.8808664559199624
+       ],
+       "made_in_month_mt": {
+        "2": 2.783606181947362
+       },
+       "made_by": {
+        "united_states|month 2": 2.7836
+       },
+       "cost_if_nothing_happens_per_t": 17.257773710580622,
+       "event_over_quiet_per_t": 294.090200771448,
+       "fear_from_the_bills": 0.05868190665758527,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.096,
+        0.1
+       ],
+       "stock_mt": [
+        3.880866455919964,
+        5.035190832187683
+       ],
+       "made_in_month_mt": {
+        "1": 1.1543243762677178
+       },
+       "made_by": {
+        "australia|month 1": 1.1543
+       },
+       "cost_if_nothing_happens_per_t": 28.258435093964174,
+       "event_over_quiet_per_t": 287.43690588470577,
+       "fear_from_the_bills": 0.09831178430962847,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.1,
+        0.104
+       ],
+       "stock_mt": [
+        5.035190832187683,
+        5.793409273452472
+       ],
+       "made_in_month_mt": {
+        "1": 0.7582184412647912
+       },
+       "made_by": {
+        "australia|month 1": 0.7582
+       },
+       "cost_if_nothing_happens_per_t": 28.2671333333273,
+       "event_over_quiet_per_t": 275.59705704599565,
+       "fear_from_the_bills": 0.10256689108479729,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.104,
+        0.108
+       ],
+       "stock_mt": [
+        5.793409273452472,
+        6.109519494287817
+       ],
+       "made_in_month_mt": {
+        "1": 0.3161102208353439
+       },
+       "made_by": {
+        "australia|month 1": 0.3161
+       },
+       "cost_if_nothing_happens_per_t": 29.423933333348792,
+       "event_over_quiet_per_t": 278.2524132307182,
+       "fear_from_the_bills": 0.10574547401661305,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.108,
+        0.112
+       ],
+       "stock_mt": [
+        6.109519494287817,
+        6.3968269406392695
+       ],
+       "made_in_month_mt": {
+        "1": 0.28730744635145367
+       },
+       "made_by": {
+        "united_states|month 1": 0.2873
+       },
+       "cost_if_nothing_happens_per_t": 30.90563333332788,
+       "event_over_quiet_per_t": 278.01543332815123,
+       "fear_from_the_bills": 0.11116517152790181,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.112,
+        0.116
+       ],
+       "stock_mt": [
+        6.3968269406392695,
+        7.79735716488384
+       ],
+       "made_in_month_mt": {
+        "1": 1.40053022424457
+       },
+       "made_by": {
+        "united_states|month 1": 1.4005
+       },
+       "cost_if_nothing_happens_per_t": 31.109314559443927,
+       "event_over_quiet_per_t": 274.1539689283004,
+       "fear_from_the_bills": 0.11347387995531795,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.12,
+        0.124
+       ],
+       "stock_mt": [
+        7.79735716488384,
+        7.951186160954482
+       ],
+       "made_in_month_mt": {
+        "1": 0.15382899607064227
+       },
+       "made_by": {
+        "united_states|month 1": 0.1538
+       },
+       "cost_if_nothing_happens_per_t": 31.24633333332643,
+       "event_over_quiet_per_t": 257.96482549559346,
+       "fear_from_the_bills": 0.12112633291495076,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.128,
+        0.132
+       ],
+       "stock_mt": [
+        7.951186160954482,
+        8.267852827621148
+       ],
+       "made_in_month_mt": {
+        "1": 0.31666666666666643
+       },
+       "made_by": {
+        "qatar|month 1": 0.3167
+       },
+       "cost_if_nothing_happens_per_t": 33.363733333325854,
+       "event_over_quiet_per_t": 257.7935666682991,
+       "fear_from_the_bills": 0.1294203488648524,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.132,
+        0.136
+       ],
+       "stock_mt": [
+        8.267852827621148,
+        10.473415252021713
+       ],
+       "made_in_month_mt": {
+        "1": 2.2055624244005636
+       },
+       "made_by": {
+        "qatar|month 1": 2.2056
+       },
+       "cost_if_nothing_happens_per_t": 34.51045131170011,
+       "event_over_quiet_per_t": 256.1457773275969,
+       "fear_from_the_bills": 0.1347297295772441,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.144,
+        0.148
+       ],
+       "stock_mt": [
+        10.473415252021711,
+        11.623528295320211
+       ],
+       "made_in_month_mt": {
+        "1": 1.1501130432985
+       },
+       "made_by": {
+        "united_states|month 1": 1.0889,
+        "qatar|month 1": 0.0612
+       },
+       "cost_if_nothing_happens_per_t": 34.83102145733003,
+       "event_over_quiet_per_t": 238.01793102849211,
+       "fear_from_the_bills": 0.1463378044957485,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.156,
+        0.16
+       ],
+       "stock_mt": [
+        11.623528295320211,
+        11.701327563243947
+       ],
+       "made_in_month_mt": {
+        "1": 0.07779926792373537
+       },
+       "made_by": {
+        "united_states|month 1": 0.0778
+       },
+       "cost_if_nothing_happens_per_t": 34.85073333205684,
+       "event_over_quiet_per_t": 221.05068561318083,
+       "fear_from_the_bills": 0.1576594672637322,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.16,
+        0.164
+       ],
+       "stock_mt": [
+        11.701327563243947,
+        11.959882648230595
+       ],
+       "made_in_month_mt": {
+        "1": 0.25855508498664737
+       },
+       "made_by": {
+        "united_states|month 1": 0.2586
+       },
+       "cost_if_nothing_happens_per_t": 36.00753333344117,
+       "event_over_quiet_per_t": 220.92443333343255,
+       "fear_from_the_bills": 0.16298574489991524,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.164,
+        0.168
+       ],
+       "stock_mt": [
+        11.959882648230595,
+        12.698309273452471
+       ],
+       "made_in_month_mt": {
+        "1": 0.7384266252218756
+       },
+       "made_by": {
+        "united_states|month 1": 0.7384
+       },
+       "cost_if_nothing_happens_per_t": 37.19917080943709,
+       "event_over_quiet_per_t": 223.00772792505072,
+       "fear_from_the_bills": 0.1668066445748424,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.168,
+        0.172
+       ],
+       "stock_mt": [
+        12.698309273452471,
+        13.039782648230593
+       ],
+       "made_in_month_mt": {
+        "1": 0.34147337477812467
+       },
+       "made_by": {
+        "united_states|month 1": 0.3415
+       },
+       "cost_if_nothing_happens_per_t": 37.70233333331549,
+       "event_over_quiet_per_t": 223.6519333331708,
+       "fear_from_the_bills": 0.16857593301977367,
+       "explained": true
+      },
+      {
+       "weight_between": [
+        0.172,
+        0.176
+       ],
+       "stock_mt": [
+        13.039782648230593,
+        13.08593251343542
+       ],
+       "made_in_month_mt": {
+        "1": 0.04614986520482578
+       },
+       "made_by": {
+        "united_states|month 1": 0.0461
+       },
+       "cost_if_nothing_happens_per_t": 39.2678333333624,
+       "event_over_quiet_per_t": 225.2174333396422,
+       "fear_from_the_bills": 0.17435521198815904,
+       "explained": true
+      }
+     ],
+     "weight_reaching_target": 0.1,
+     "seconds": 430.9
+    }
+   },
+   "three_duration": [
+    {
+     "multiple": 0.9,
+     "fear": 0.089496,
+     "predicted_low_mt": 3.881,
+     "predicted_high_mt": 3.881,
+     "each_alone_at_a_third_mt": 1.0973
+    },
+    {
+     "multiple": 1.1,
+     "fear": 0.10938400000000001,
+     "predicted_low_mt": 3.881,
+     "predicted_high_mt": 3.881,
+     "each_alone_at_a_third_mt": 1.0973
+    },
+    {
+     "multiple": 1.3,
+     "fear": 0.129272,
+     "predicted_low_mt": 6.053,
+     "predicted_high_mt": 6.109,
+     "each_alone_at_a_third_mt": 1.0973
+    }
+   ]
+  }
+ }
+}
